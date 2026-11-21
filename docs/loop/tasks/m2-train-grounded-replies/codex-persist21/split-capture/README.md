@@ -1,0 +1,11 @@
+# Ordinary split-space bridge capture
+
+This separately sealed bridge adds two new pairs and 16 ordinary attempts. Both swaps of each pair receive the familiar and paraphrased job and home questions used in the [initial capture](../capture/README.md). The full values are `vermilion astrolabe`, `verdant chronometer`, `vermilion portcullis` and `verdant trestle`. The bound tokenizer verified before the first invocation that the leading separator is a standalone space in each original job assertion. Every row has `job_value_start = job_entry_start + 1`. Decoding the first token recovers the single space, and decoding the whole span recovers the first turn's value with that space.
+
+The new full values and complete user turns had zero literal matches in the 42 prior documentation manifest files and the separately sealed initial 144-row manifest. Both full turns in all 16 rows also had zero bare or leading-space matches in the original pinned reader TRAIN. [Local novelty record](local-novelty.json) · [Reader TRAIN scan](train-overlap.json)
+
+All 16 processes exited zero. The actual first reply emitted EOS in all 16 rows, and its IDs through EOS are the exact prefix continuation of the first prompt in each actual second prompt. All eight job and eight home questions were reached. All 16 second replies hit the 48-token cap.
+
+The remote capture root is `/mnt/plexpool/uor-r4-corpus/runs/20261121-codex-persistent-cursor/split-capture`. Its [standalone Rust tool](tool) builds there with `CARGO_TARGET_DIR="$C/owned-split-target"`. The executable is `persistent-split-bridge-capture` and takes the same `ROOT prepare|capture` arguments as the initial capture tool. The source, manifest, scripts, bound reconstruction, frozen inputs and novelty checks were sealed before invocation. Each script, transcript and stderr was packed as a JSONL string and verified byte for byte against the corresponding original. [Preseal](PRESEAL.sha256) · [Capture seal](CAPTURE.sha256) · [Packed records seal](RECORDS.sha256)
+
+This component adds 16 rows to the adapter while preserving the initial panel's denominators and keeping the split-space cohort identifiable by the `split-bridge` cohort and `split-` row ID prefix. [Combined adapter seal](../capture/PAIRED.sha256)

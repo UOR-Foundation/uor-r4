@@ -10,8 +10,9 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 fn main() -> Result<()> {
     let args: Vec<_> = env::args().skip(1).collect();
-    let [tokenizer, capture, dispatch, expected_count] = args.as_slice() else {
-        return Err("TOKENIZER CAPTURE DISPATCH EXPECTED_COUNT".into());
+    let check_entry = args.first().is_some_and(|s| s == "--entry");
+    let [tokenizer, capture, dispatch, expected_count] = &args[usize::from(check_entry)..] else {
+        return Err("[--entry] TOKENIZER CAPTURE DISPATCH EXPECTED_COUNT".into());
     };
     let t = fs::read(tokenizer)?;
     if format!("{:x}", Sha256::digest(&t))
@@ -73,6 +74,15 @@ fn main() -> Result<()> {
                 format!("source span does not decode to the original job fact: {id}").into(),
             );
         }
+        if check_entry {
+            let entry = usize::try_from(s["job_entry_start"].as_u64().ok_or("entry missing")?)?;
+            if entry > at || at - entry > 1
+                || !codec.decode(&prompt[..entry]).ends_with("My current job is")
+                || codec.decode(&prompt[entry..end]) != format!(" {value}")
+            {
+                return Err(format!("entry does not align with the framed user value: {id}").into());
+            }
+        }
         match tr["turns"].as_array().ok_or("turns")?.len() {
             1 if first["stop"] != "eos" && !inputs.contains_key(id) => {}
             2 => {
@@ -80,6 +90,7 @@ fn main() -> Result<()> {
                 let second = &tr["turns"][1];
                 if first["stop"] != "eos"
                     || input["job_value_start"] != s["job_value_start"]
+                    || (check_entry && input["job_entry_start"] != s["job_entry_start"])
                     || input["role"] != row["role"]
                     || input["prompt"] != second["prompt_ids"]
                     || input["ordinary_reply"] != second["reply_ids"]
