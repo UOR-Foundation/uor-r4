@@ -1,0 +1,55 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -52,6 +52,9 @@
+ #[path = "home_entry.rs"]
+ mod home_entry;
+ pub use home_entry::{valid_home_entry, HomeEntryPolicy};
++#[path = "home_release.rs"]
++mod home_release;
++pub use home_release::HomeFactorial;
+
+ fn invalid(message: impl Into<String>) -> Error {
+     Error::Invalid(format!("conjunction: {}", message.into()))
+@@ -1812,9 +1815,17 @@
+                 .map(|diagnostic| diagnostic.begin_decision(tokens.len() - start, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
+-            let form_state = diagnostic
+-                .as_deref()
+-                .and_then(|trace| trace.form_state(decision?));
++            let home_release = diagnostic
++                .as_deref_mut()
++                .and_then(|trace| trace.home_span.as_mut())
++                .is_some_and(|span| span.begin_release(tokens.len() - start));
++            let form_state = if home_release {
++                Some(FormState::Nothing)
++            } else {
++                diagnostic
++                    .as_deref()
++                    .and_then(|trace| trace.form_state(decision?))
++            };
+             let active_forms = if form_state == Some(FormState::Home) {
+                 &[HOME_FORM][..]
+             } else {
+@@ -1866,7 +1877,9 @@
+                                 home.exhausted(decision);
+                             }
+                             diagnostic.retry.finish_step(None, None, &at, self.eos);
+-                            if lookup.is_some() {
++                            if home_release {
++                                diagnostic.home_release_lookup = lookup;
++                            } else if lookup.is_some() {
+                                 diagnostic.form_lookup = lookup;
+                             }
+                         }
+@@ -1884,7 +1897,9 @@
+                 }
+             };
+             if let (Some(diagnostic), Some(decision)) = (diagnostic.as_deref_mut(), decision) {
+-                if lookup.is_some() {
++                if home_release {
++                    diagnostic.home_release_lookup = lookup;
++                } else if lookup.is_some() {
+                     diagnostic.form_lookup = lookup;
+                 }
+                 diagnostic.step(

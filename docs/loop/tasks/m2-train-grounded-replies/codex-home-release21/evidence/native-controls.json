@@ -1,0 +1,1015 @@
+[
+  {
+    "fixture": "factorial_native",
+    "lookup": null,
+    "period_raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      9,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      16
+    ],
+    "release_raw": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33554448,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      1,
+      0,
+      0,
+      0,
+      999,
+      4294967295,
+      999
+    ],
+    "span": {
+      "copy_enabled": false,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": null,
+          "actual_token": 16,
+          "copy_action": "observed",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": false
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "baseline",
+      "release_enabled": false,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "terminal": "cap"
+  },
+  {
+    "fixture": "factorial_native",
+    "lookup": null,
+    "period_raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      9,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      16
+    ],
+    "release_raw": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      999,
+      4294967295,
+      999
+    ],
+    "span": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": 10,
+          "actual_token": 16,
+          "copy_action": "native_next",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "copy",
+      "release_enabled": false,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "terminal": "cap"
+  },
+  {
+    "fixture": "factorial_native",
+    "lookup": {
+      "ahead": null,
+      "empty_read": false,
+      "forms": [
+        1223
+      ],
+      "history": [
+        0,
+        22378,
+        1615911360,
+        33554448,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": null,
+      "index": 10,
+      "lookup_cursor": null,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": false,
+        "agree": false,
+        "explain": false,
+        "precise": false,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                999
+              ],
+              "right": 3,
+              "slot": 0,
+              "source": null,
+              "status": "rejected_non_eos",
+              "token": 999,
+              "wrong": 0
+            },
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "right": 3,
+              "slot": 1,
+              "source": null,
+              "status": "qualified",
+              "token": 1,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            22378,
+            1615911360,
+            33554448,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 4294967295,
+          "tier": "own"
+        }
+      ],
+      "state": "nothing",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 1223,
+        "form_index": 0,
+        "history": [
+          0,
+          22378,
+          1615911360,
+          33554448,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 4294967295,
+        "tier": "own",
+        "token": 1
+      }
+    },
+    "period_raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      9,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      16
+    ],
+    "release_raw": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      4294967295,
+      0,
+      22378,
+      1615911360,
+      33554448,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      4294967295,
+      1,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      1
+    ],
+    "span": {
+      "copy_enabled": false,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": null,
+          "actual_token": 16,
+          "copy_action": "observed",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": false
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "release",
+      "release_enabled": true,
+      "release_index": 10,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "terminal": "eos"
+  },
+  {
+    "fixture": "factorial_native",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223
+      ],
+      "outcome": "form",
+      "reads": {
+        "across": false,
+        "agree": false,
+        "explain": false,
+        "precise": false,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                999
+              ],
+              "right": 3,
+              "slot": 0,
+              "source": null,
+              "status": "rejected_non_eos",
+              "token": 999,
+              "wrong": 0
+            },
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "right": 3,
+              "slot": 1,
+              "source": null,
+              "status": "qualified",
+              "token": 1,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        }
+      ],
+      "state": "nothing",
+      "winner": {
+        "empty": false,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 1223,
+        "form_index": 0,
+        "history": [
+          0,
+          2,
+          3142779526,
+          3456110592,
+          0,
+          0,
+          0,
+          1
+        ],
+        "source": null,
+        "tail": 913,
+        "tier": "own",
+        "token": 1
+      }
+    },
+    "period_raw": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      9,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      16
+    ],
+    "release_raw": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      913,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      1,
+      0,
+      0,
+      0,
+      1,
+      4294967295,
+      1
+    ],
+    "span": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": 10,
+          "actual_token": 16,
+          "copy_action": "native_next",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": 10,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "terminal": "eos"
+  },
+  {
+    "both_span": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": 10,
+          "actual_token": 16,
+          "copy_action": "native_next",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": 10,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "fixture": "factorial_mismatch_no_hit",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223
+      ],
+      "outcome": "ladder",
+      "reads": {
+        "across": false,
+        "agree": false,
+        "explain": false,
+        "precise": false,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                999
+              ],
+              "right": 3,
+              "slot": 0,
+              "source": null,
+              "status": "rejected_non_eos",
+              "token": 999,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        }
+      ],
+      "state": "nothing",
+      "winner": null
+    },
+    "native_ladder": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      913
+    ],
+    "release_span": {
+      "copy_enabled": false,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": null,
+          "actual_token": 777,
+          "copy_action": "observed",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": false,
+          "source_matches": false
+        }
+      ],
+      "period_index": null,
+      "period_source": null,
+      "policy": "release",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "mismatch",
+      "turn_end": 12
+    }
+  },
+  {
+    "fixture": "factorial_native_fallback_eos",
+    "lookup": {
+      "ahead": 913,
+      "empty_read": false,
+      "forms": [
+        1223
+      ],
+      "history": [
+        0,
+        2,
+        3142779526,
+        3456110592,
+        0,
+        0,
+        0,
+        1
+      ],
+      "home_already_present": false,
+      "incoming_cursor": 10,
+      "index": 10,
+      "lookup_cursor": 10,
+      "missed_after_forms": false,
+      "missed_before": false,
+      "original_forms": [
+        1223
+      ],
+      "outcome": "ladder",
+      "reads": {
+        "across": false,
+        "agree": false,
+        "explain": false,
+        "precise": false,
+        "tail_row": false
+      },
+      "rows": [
+        {
+          "empty": false,
+          "entries": [
+            {
+              "entry": [
+                1,
+                0,
+                0,
+                0,
+                999
+              ],
+              "right": 3,
+              "slot": 0,
+              "source": null,
+              "status": "rejected_non_eos",
+              "token": 999,
+              "wrong": 0
+            }
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": true,
+          "stage": "answer",
+          "tail": 913,
+          "tier": "own"
+        },
+        {
+          "empty": false,
+          "entries": [],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            0,
+            2,
+            3142779526,
+            3456110592,
+            0,
+            0,
+            0,
+            1
+          ],
+          "present": false,
+          "stage": "answer",
+          "tail": 4294967294,
+          "tier": "shared"
+        }
+      ],
+      "state": "nothing",
+      "winner": null
+    },
+    "native_ladder": [
+      2,
+      4294967295,
+      4294967295,
+      0,
+      0,
+      4294967295,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      10,
+      913,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4294967295,
+      1
+    ]
+  },
+  {
+    "boundary": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": null,
+      "period_source": null,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "source_boundary",
+      "turn_end": 10
+    },
+    "cap": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": 10,
+          "actual_token": 16,
+          "copy_action": "native_next",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": 9,
+      "period_source": 10,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": true,
+      "start": 9,
+      "stop": "complete",
+      "turn_end": 12
+    },
+    "eos": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        },
+        {
+          "actual_source": null,
+          "actual_token": 1,
+          "copy_action": "native_eos",
+          "expected_source": 10,
+          "expected_token": 16,
+          "index": 9,
+          "matched": false,
+          "source_matches": false
+        }
+      ],
+      "period_index": null,
+      "period_source": null,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "native_eos",
+      "turn_end": 12
+    },
+    "exhausted": {
+      "copy_enabled": true,
+      "events": [
+        {
+          "actual_source": 9,
+          "actual_token": 911,
+          "copy_action": "entry",
+          "expected_source": 9,
+          "expected_token": 911,
+          "index": 8,
+          "matched": true,
+          "source_matches": true
+        }
+      ],
+      "period_index": null,
+      "period_source": null,
+      "policy": "both",
+      "release_enabled": true,
+      "release_index": null,
+      "release_pending_at_end": false,
+      "start": 9,
+      "stop": "exhausted",
+      "turn_end": 12
+    },
+    "fixture": "factorial_terminal_boundary"
+  }
+]

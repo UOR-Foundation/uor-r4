@@ -1,3 +1,5 @@
+#[path = "grade-release/home_factorial.rs"]
+mod home_factorial;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
@@ -184,6 +186,9 @@ fn verify_home_entry(prior: &Value, candidate: &Value) -> Result<()> {
 }
 fn main() -> Result<()> {
     let argv: Vec<_> = env::args().skip(1).collect();
+    if argv.first().is_some_and(|flag| flag == "--home-factorial") {
+        return home_factorial::run(&argv[1..]);
+    }
     let home_entry = argv.first().is_some_and(|flag| flag == "--home-entry");
     let (remaining, tokenizer, capture, stock, reference, pred, out) = match argv.as_slice() {
         [flag, t, c, s, r, p, o] if flag == "--retry" || home_entry => (true,t,c,s,Some(r),p,o),

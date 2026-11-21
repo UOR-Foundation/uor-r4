@@ -1,0 +1,20 @@
+[
+  {
+    "intent": "continue",
+    "count": 64,
+    "min": 14,
+    "max": 17
+  },
+  {
+    "intent": "extend",
+    "count": 64,
+    "min": 20,
+    "max": 25
+  },
+  {
+    "intent": "stop",
+    "count": 64,
+    "min": 7,
+    "max": 9
+  }
+]
