@@ -1,0 +1,95 @@
+[
+  {
+    "fixture": "coincident_wrong_address",
+    "discarded": true,
+    "unresolved": true,
+    "misses": [
+      {
+        "index": 3,
+        "resolution": "unresolved",
+        "source": 3,
+        "stock": [
+          3,
+          400
+        ],
+        "emit": [
+          1,
+          400
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": "combined_copy",
+    "discarded": false,
+    "unresolved": false,
+    "misses": [
+      {
+        "index": 3,
+        "resolution": "combined_copy",
+        "source": 1,
+        "stock": [
+          1,
+          400
+        ],
+        "emit": [
+          1,
+          400
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": "direct_anchor",
+    "discarded": false,
+    "unresolved": false,
+    "misses": [
+      {
+        "index": 1,
+        "resolution": "direct_anchor",
+        "source": 4,
+        "stock": [
+          4,
+          435
+        ],
+        "emit": [
+          4,
+          435
+        ]
+      }
+    ]
+  },
+  {
+    "fixture": "mixed",
+    "discarded": true,
+    "unresolved": true,
+    "misses": [
+      {
+        "index": 0,
+        "resolution": "unresolved",
+        "source": null,
+        "stock": [
+          4294967295,
+          2997
+        ],
+        "emit": [
+          4294967295,
+          2997
+        ]
+      },
+      {
+        "index": 1,
+        "resolution": "direct_anchor",
+        "source": 4,
+        "stock": [
+          4,
+          435
+        ],
+        "emit": [
+          4,
+          435
+        ]
+      }
+    ]
+  }
+]

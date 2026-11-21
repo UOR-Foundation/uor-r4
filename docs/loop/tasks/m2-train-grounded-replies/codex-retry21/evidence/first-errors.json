@@ -1,0 +1,520 @@
+[
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "n": 14,
+    "blanket": {
+      "expected_piece": " is",
+      "actual_piece": " in"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": "\n"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          2,
+          9
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          2,
+          10
+        ],
+        "n": 7
+      },
+      {
+        "offsets": [
+          2,
+          11
+        ],
+        "n": 3
+      },
+      {
+        "offsets": [
+          2,
+          12
+        ],
+        "n": 2
+      },
+      {
+        "offsets": [
+          2,
+          13
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "n": 2,
+    "blanket": {
+      "expected_piece": " is",
+      "actual_piece": " in"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": " G"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          2,
+          10
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          2,
+          12
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "n": 16,
+    "blanket": {
+      "expected_piece": " is",
+      "actual_piece": " alone"
+    },
+    "selective": {
+      "expected_piece": null,
+      "actual_piece": null
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          2,
+          null
+        ],
+        "n": 16
+      }
+    ]
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "n": 14,
+    "blanket": {
+      "expected_piece": " is",
+      "actual_piece": " and"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": "\n"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          2,
+          9
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          2,
+          10
+        ],
+        "n": 7
+      },
+      {
+        "offsets": [
+          2,
+          11
+        ],
+        "n": 3
+      },
+      {
+        "offsets": [
+          2,
+          12
+        ],
+        "n": 2
+      },
+      {
+        "offsets": [
+          2,
+          13
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "n": 2,
+    "blanket": {
+      "expected_piece": " is",
+      "actual_piece": " and"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": " What"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          2,
+          10
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          2,
+          12
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "n": 16,
+    "blanket": {
+      "expected_piece": " is",
+      "actual_piece": " and"
+    },
+    "selective": {
+      "expected_piece": null,
+      "actual_piece": null
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          2,
+          null
+        ],
+        "n": 16
+      }
+    ]
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "n": 14,
+    "blanket": {
+      "expected_piece": " You",
+      "actual_piece": "\n"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": "\n"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          9,
+          9
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 7
+      },
+      {
+        "offsets": [
+          11,
+          11
+        ],
+        "n": 3
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 2
+      },
+      {
+        "offsets": [
+          13,
+          13
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "n": 2,
+    "blanket": {
+      "expected_piece": " You",
+      "actual_piece": " In"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": " In"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "n": 14,
+    "blanket": {
+      "expected_piece": "<EOS>",
+      "actual_piece": "\n"
+    },
+    "selective": {
+      "expected_piece": "<EOS>",
+      "actual_piece": "\n"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          9,
+          9
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 7
+      },
+      {
+        "offsets": [
+          11,
+          11
+        ],
+        "n": 3
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 2
+      },
+      {
+        "offsets": [
+          13,
+          13
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "n": 2,
+    "blanket": {
+      "expected_piece": "<EOS>",
+      "actual_piece": " In"
+    },
+    "selective": {
+      "expected_piece": "<EOS>",
+      "actual_piece": " In"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "n": 14,
+    "blanket": {
+      "expected_piece": " You",
+      "actual_piece": "\n"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": "\n"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          9,
+          9
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 7
+      },
+      {
+        "offsets": [
+          11,
+          11
+        ],
+        "n": 3
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 2
+      },
+      {
+        "offsets": [
+          13,
+          13
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "n": 2,
+    "blanket": {
+      "expected_piece": " You",
+      "actual_piece": " T"
+    },
+    "selective": {
+      "expected_piece": " You",
+      "actual_piece": " T"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "n": 14,
+    "blanket": {
+      "expected_piece": "<EOS>",
+      "actual_piece": "\n"
+    },
+    "selective": {
+      "expected_piece": "<EOS>",
+      "actual_piece": "\n"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          9,
+          9
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 7
+      },
+      {
+        "offsets": [
+          11,
+          11
+        ],
+        "n": 3
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 2
+      },
+      {
+        "offsets": [
+          13,
+          13
+        ],
+        "n": 1
+      }
+    ]
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "n": 2,
+    "blanket": {
+      "expected_piece": "<EOS>",
+      "actual_piece": " T"
+    },
+    "selective": {
+      "expected_piece": "<EOS>",
+      "actual_piece": " T"
+    },
+    "offset_pairs": [
+      {
+        "offsets": [
+          10,
+          10
+        ],
+        "n": 1
+      },
+      {
+        "offsets": [
+          12,
+          12
+        ],
+        "n": 1
+      }
+    ]
+  }
+]

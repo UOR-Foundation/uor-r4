@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "baseline",
+    "rows": 128,
+    "passes": 256,
+    "steps": 8876,
+    "misses": 764,
+    "exact": true
+  },
+  {
+    "arm": "nothing",
+    "rows": 128,
+    "passes": 256,
+    "steps": 8108,
+    "misses": 764,
+    "exact": true
+  },
+  {
+    "arm": "home",
+    "rows": 128,
+    "passes": 256,
+    "steps": 10472,
+    "misses": 764,
+    "exact": true
+  }
+]

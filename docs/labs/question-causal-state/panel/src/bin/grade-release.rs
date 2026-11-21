@@ -102,11 +102,37 @@ fn verify_baseline(old: &Value, new: &Value) -> Result<()> {
     }
     Ok(())
 }
+fn verify_retry(blanket: &Value, selective: &Value) -> Result<()> {
+    let original = array(&blanket["passes"])?;
+    let kept = array(&selective["passes"])?;
+    if kept.is_empty() || kept.len() > original.len() || original.len() > 2 {
+        return Err("retry topology changed outside pass selection".into());
+    }
+    for (old, new) in original.iter().zip(kept) {
+        for key in ["steps", "reply", "empty_read", "terminal", "form_lookup"] {
+            if old.get(key).is_none() || old[key] != new[key] {
+                return Err(format!("policy changed generated pass field {key}").into());
+            }
+        }
+    }
+    if selective["reply"] != kept.last().unwrap()["reply"]
+        || selective["empty_read_retry"] != (kept.len() == 2)
+        || kept
+            .iter()
+            .enumerate()
+            .any(|(i, pass)| pass["discarded"] != (i + 1 < kept.len()))
+    {
+        return Err("retry disposition does not match returned pass".into());
+    }
+    Ok(())
+}
 fn main() -> Result<()> {
     let argv: Vec<_> = env::args().skip(1).collect();
-    let remaining = argv.first().is_some_and(|arg| arg == "--remaining");
-    let [tokenizer, capture, stock, pred, out] = &argv[usize::from(remaining)..] else {
-        return Err("[--remaining] TOKENIZER CAPTURE_DIR STOCK_COMBINED PREDICTIONS OUT".into());
+    let (remaining, tokenizer, capture, stock, reference, pred, out) = match argv.as_slice() {
+        [flag, t, c, s, r, p, o] if flag == "--retry" => (true,t,c,s,Some(r),p,o),
+        [flag, t, c, s, p, o] if flag == "--remaining" => (true,t,c,s,None,p,o),
+        [t,c,s,p,o] => (false,t,c,s,None,p,o),
+        _ => return Err("expected [--remaining] TOKENIZER CAPTURE STOCK PRED OUT or --retry TOKENIZER CAPTURE STOCK BLANKET SELECTIVE OUT".into()),
     };
     let bytes = fs::read(tokenizer)?;
     if format!("{:x}", Sha256::digest(&bytes)) != TOKENIZER {
@@ -117,6 +143,8 @@ fn main() -> Result<()> {
     let manifest = load(capture.join("manifest.json"))?;
     let stock = load(stock)?;
     let pred = load(pred)?;
+    let reference = reference.map(load).transpose()?;
+    let mut reference = reference.as_ref().map(indexed).transpose()?;
     let mut stock = indexed(&stock)?;
     let mut pred = indexed(&pred)?;
     let mut seen = BTreeSet::new();
@@ -196,7 +224,18 @@ fn main() -> Result<()> {
         {
             return Err("ordinary history or stock mismatch".into());
         }
-        verify_baseline(&original["combined"], &p["baseline"])?;
+        if let Some(blankets) = reference.as_mut() {
+            let blanket = blankets.remove(id).ok_or("missing blanket case")?;
+            if blanket["prompt"] != p["prompt"] {
+                return Err("retry policy prompt mismatch".into());
+            }
+            verify_baseline(&original["combined"], &blanket["baseline"])?;
+            for name in ["baseline", "nothing", "home"] {
+                verify_retry(&blanket[name], &p[name])?;
+            }
+        } else {
+            verify_baseline(&original["combined"], &p["baseline"])?;
+        }
         let arms = if remaining {
             let (correct, swapped) = if intent == "stop" {
                 ("nothing", "home")
@@ -235,6 +274,7 @@ fn main() -> Result<()> {
     }
     if !stock.is_empty()
         || !pred.is_empty()
+        || reference.is_some_and(|rows| !rows.is_empty())
         || pairs.values().any(|(_, classes)| classes.len() != 2)
     {
         return Err("coverage mismatch".into());
