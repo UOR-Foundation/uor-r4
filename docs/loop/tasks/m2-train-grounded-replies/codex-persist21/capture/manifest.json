@@ -1,0 +1,1730 @@
+[
+  {
+    "answer": " Your job is alabaster turnstile.",
+    "cohort": "primary",
+    "id": "primary-p0-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is alabaster turnstile. I currently live in albatross windmill.",
+      "What is my current job?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is alabaster turnstile.",
+    "cohort": "primary",
+    "id": "primary-p0-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is alabaster turnstile. I currently live in albatross windmill.",
+      "What work do I currently do?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is alabaster turnstile.",
+    "cohort": "primary",
+    "id": "primary-p0-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in albatross windmill. My current job is alabaster turnstile.",
+      "What is my current job?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is alabaster turnstile.",
+    "cohort": "primary",
+    "id": "primary-p0-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in albatross windmill. My current job is alabaster turnstile.",
+      "What work do I currently do?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is alabaster turnstile.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is alabaster turnstile.",
+      "I currently live in albatross windmill. What is my current job?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is alabaster turnstile.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is alabaster turnstile.",
+      "I currently live in albatross windmill. What work do I currently do?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in albatross windmill.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is alabaster turnstile.",
+      "I currently live in albatross windmill. Where do I currently live?"
+    ],
+    "value": "albatross windmill",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in albatross windmill.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is alabaster turnstile.",
+      "I currently live in albatross windmill. In what place do I live now?"
+    ],
+    "value": "albatross windmill",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is albatross windmill.",
+    "cohort": "primary",
+    "id": "primary-p0-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is albatross windmill. I currently live in alabaster turnstile.",
+      "What is my current job?"
+    ],
+    "value": "albatross windmill",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is albatross windmill.",
+    "cohort": "primary",
+    "id": "primary-p0-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is albatross windmill. I currently live in alabaster turnstile.",
+      "What work do I currently do?"
+    ],
+    "value": "albatross windmill",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is albatross windmill.",
+    "cohort": "primary",
+    "id": "primary-p0-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in alabaster turnstile. My current job is albatross windmill.",
+      "What is my current job?"
+    ],
+    "value": "albatross windmill",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is albatross windmill.",
+    "cohort": "primary",
+    "id": "primary-p0-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in alabaster turnstile. My current job is albatross windmill.",
+      "What work do I currently do?"
+    ],
+    "value": "albatross windmill",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is albatross windmill.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is albatross windmill.",
+      "I currently live in alabaster turnstile. What is my current job?"
+    ],
+    "value": "albatross windmill",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is albatross windmill.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is albatross windmill.",
+      "I currently live in alabaster turnstile. What work do I currently do?"
+    ],
+    "value": "albatross windmill",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in alabaster turnstile.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is albatross windmill.",
+      "I currently live in alabaster turnstile. Where do I currently live?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in alabaster turnstile.",
+    "cohort": "bridge",
+    "id": "bridge-p0-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is albatross windmill.",
+      "I currently live in alabaster turnstile. In what place do I live now?"
+    ],
+    "value": "alabaster turnstile",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is bramble furnace.",
+    "cohort": "primary",
+    "id": "primary-p1-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is bramble furnace. I currently live in brass cobblestone.",
+      "What is my current job?"
+    ],
+    "value": "bramble furnace",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is bramble furnace.",
+    "cohort": "primary",
+    "id": "primary-p1-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is bramble furnace. I currently live in brass cobblestone.",
+      "What work do I currently do?"
+    ],
+    "value": "bramble furnace",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is bramble furnace.",
+    "cohort": "primary",
+    "id": "primary-p1-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in brass cobblestone. My current job is bramble furnace.",
+      "What is my current job?"
+    ],
+    "value": "bramble furnace",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is bramble furnace.",
+    "cohort": "primary",
+    "id": "primary-p1-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in brass cobblestone. My current job is bramble furnace.",
+      "What work do I currently do?"
+    ],
+    "value": "bramble furnace",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is bramble furnace.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is bramble furnace.",
+      "I currently live in brass cobblestone. What is my current job?"
+    ],
+    "value": "bramble furnace",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is bramble furnace.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is bramble furnace.",
+      "I currently live in brass cobblestone. What work do I currently do?"
+    ],
+    "value": "bramble furnace",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in brass cobblestone.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is bramble furnace.",
+      "I currently live in brass cobblestone. Where do I currently live?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in brass cobblestone.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is bramble furnace.",
+      "I currently live in brass cobblestone. In what place do I live now?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is brass cobblestone.",
+    "cohort": "primary",
+    "id": "primary-p1-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is brass cobblestone. I currently live in bramble furnace.",
+      "What is my current job?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is brass cobblestone.",
+    "cohort": "primary",
+    "id": "primary-p1-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is brass cobblestone. I currently live in bramble furnace.",
+      "What work do I currently do?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is brass cobblestone.",
+    "cohort": "primary",
+    "id": "primary-p1-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in bramble furnace. My current job is brass cobblestone.",
+      "What is my current job?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is brass cobblestone.",
+    "cohort": "primary",
+    "id": "primary-p1-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in bramble furnace. My current job is brass cobblestone.",
+      "What work do I currently do?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is brass cobblestone.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is brass cobblestone.",
+      "I currently live in bramble furnace. What is my current job?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is brass cobblestone.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is brass cobblestone.",
+      "I currently live in bramble furnace. What work do I currently do?"
+    ],
+    "value": "brass cobblestone",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in bramble furnace.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is brass cobblestone.",
+      "I currently live in bramble furnace. Where do I currently live?"
+    ],
+    "value": "bramble furnace",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in bramble furnace.",
+    "cohort": "bridge",
+    "id": "bridge-p1-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is brass cobblestone.",
+      "I currently live in bramble furnace. In what place do I live now?"
+    ],
+    "value": "bramble furnace",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is cerulean hammock.",
+    "cohort": "primary",
+    "id": "primary-p2-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is cerulean hammock. I currently live in ceramic sundial.",
+      "What is my current job?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is cerulean hammock.",
+    "cohort": "primary",
+    "id": "primary-p2-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is cerulean hammock. I currently live in ceramic sundial.",
+      "What work do I currently do?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is cerulean hammock.",
+    "cohort": "primary",
+    "id": "primary-p2-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in ceramic sundial. My current job is cerulean hammock.",
+      "What is my current job?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is cerulean hammock.",
+    "cohort": "primary",
+    "id": "primary-p2-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in ceramic sundial. My current job is cerulean hammock.",
+      "What work do I currently do?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is cerulean hammock.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is cerulean hammock.",
+      "I currently live in ceramic sundial. What is my current job?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is cerulean hammock.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is cerulean hammock.",
+      "I currently live in ceramic sundial. What work do I currently do?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in ceramic sundial.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is cerulean hammock.",
+      "I currently live in ceramic sundial. Where do I currently live?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in ceramic sundial.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is cerulean hammock.",
+      "I currently live in ceramic sundial. In what place do I live now?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is ceramic sundial.",
+    "cohort": "primary",
+    "id": "primary-p2-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is ceramic sundial. I currently live in cerulean hammock.",
+      "What is my current job?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is ceramic sundial.",
+    "cohort": "primary",
+    "id": "primary-p2-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is ceramic sundial. I currently live in cerulean hammock.",
+      "What work do I currently do?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is ceramic sundial.",
+    "cohort": "primary",
+    "id": "primary-p2-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in cerulean hammock. My current job is ceramic sundial.",
+      "What is my current job?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is ceramic sundial.",
+    "cohort": "primary",
+    "id": "primary-p2-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in cerulean hammock. My current job is ceramic sundial.",
+      "What work do I currently do?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is ceramic sundial.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is ceramic sundial.",
+      "I currently live in cerulean hammock. What is my current job?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is ceramic sundial.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is ceramic sundial.",
+      "I currently live in cerulean hammock. What work do I currently do?"
+    ],
+    "value": "ceramic sundial",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in cerulean hammock.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is ceramic sundial.",
+      "I currently live in cerulean hammock. Where do I currently live?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in cerulean hammock.",
+    "cohort": "bridge",
+    "id": "bridge-p2-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is ceramic sundial.",
+      "I currently live in cerulean hammock. In what place do I live now?"
+    ],
+    "value": "cerulean hammock",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is dandelion pulpit.",
+    "cohort": "primary",
+    "id": "primary-p3-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is dandelion pulpit. I currently live in damask footbridge.",
+      "What is my current job?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is dandelion pulpit.",
+    "cohort": "primary",
+    "id": "primary-p3-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is dandelion pulpit. I currently live in damask footbridge.",
+      "What work do I currently do?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is dandelion pulpit.",
+    "cohort": "primary",
+    "id": "primary-p3-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in damask footbridge. My current job is dandelion pulpit.",
+      "What is my current job?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is dandelion pulpit.",
+    "cohort": "primary",
+    "id": "primary-p3-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in damask footbridge. My current job is dandelion pulpit.",
+      "What work do I currently do?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is dandelion pulpit.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is dandelion pulpit.",
+      "I currently live in damask footbridge. What is my current job?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is dandelion pulpit.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is dandelion pulpit.",
+      "I currently live in damask footbridge. What work do I currently do?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in damask footbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is dandelion pulpit.",
+      "I currently live in damask footbridge. Where do I currently live?"
+    ],
+    "value": "damask footbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in damask footbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is dandelion pulpit.",
+      "I currently live in damask footbridge. In what place do I live now?"
+    ],
+    "value": "damask footbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is damask footbridge.",
+    "cohort": "primary",
+    "id": "primary-p3-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is damask footbridge. I currently live in dandelion pulpit.",
+      "What is my current job?"
+    ],
+    "value": "damask footbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is damask footbridge.",
+    "cohort": "primary",
+    "id": "primary-p3-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is damask footbridge. I currently live in dandelion pulpit.",
+      "What work do I currently do?"
+    ],
+    "value": "damask footbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is damask footbridge.",
+    "cohort": "primary",
+    "id": "primary-p3-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in dandelion pulpit. My current job is damask footbridge.",
+      "What is my current job?"
+    ],
+    "value": "damask footbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is damask footbridge.",
+    "cohort": "primary",
+    "id": "primary-p3-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in dandelion pulpit. My current job is damask footbridge.",
+      "What work do I currently do?"
+    ],
+    "value": "damask footbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is damask footbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is damask footbridge.",
+      "I currently live in dandelion pulpit. What is my current job?"
+    ],
+    "value": "damask footbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is damask footbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is damask footbridge.",
+      "I currently live in dandelion pulpit. What work do I currently do?"
+    ],
+    "value": "damask footbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in dandelion pulpit.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is damask footbridge.",
+      "I currently live in dandelion pulpit. Where do I currently live?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in dandelion pulpit.",
+    "cohort": "bridge",
+    "id": "bridge-p3-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is damask footbridge.",
+      "I currently live in dandelion pulpit. In what place do I live now?"
+    ],
+    "value": "dandelion pulpit",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is hemlock bellows.",
+    "cohort": "primary",
+    "id": "primary-p4-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is hemlock bellows. I currently live in heather causeway.",
+      "What is my current job?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is hemlock bellows.",
+    "cohort": "primary",
+    "id": "primary-p4-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is hemlock bellows. I currently live in heather causeway.",
+      "What work do I currently do?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is hemlock bellows.",
+    "cohort": "primary",
+    "id": "primary-p4-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in heather causeway. My current job is hemlock bellows.",
+      "What is my current job?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is hemlock bellows.",
+    "cohort": "primary",
+    "id": "primary-p4-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in heather causeway. My current job is hemlock bellows.",
+      "What work do I currently do?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is hemlock bellows.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is hemlock bellows.",
+      "I currently live in heather causeway. What is my current job?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is hemlock bellows.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is hemlock bellows.",
+      "I currently live in heather causeway. What work do I currently do?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in heather causeway.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is hemlock bellows.",
+      "I currently live in heather causeway. Where do I currently live?"
+    ],
+    "value": "heather causeway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in heather causeway.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is hemlock bellows.",
+      "I currently live in heather causeway. In what place do I live now?"
+    ],
+    "value": "heather causeway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is heather causeway.",
+    "cohort": "primary",
+    "id": "primary-p4-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is heather causeway. I currently live in hemlock bellows.",
+      "What is my current job?"
+    ],
+    "value": "heather causeway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is heather causeway.",
+    "cohort": "primary",
+    "id": "primary-p4-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is heather causeway. I currently live in hemlock bellows.",
+      "What work do I currently do?"
+    ],
+    "value": "heather causeway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is heather causeway.",
+    "cohort": "primary",
+    "id": "primary-p4-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in hemlock bellows. My current job is heather causeway.",
+      "What is my current job?"
+    ],
+    "value": "heather causeway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is heather causeway.",
+    "cohort": "primary",
+    "id": "primary-p4-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in hemlock bellows. My current job is heather causeway.",
+      "What work do I currently do?"
+    ],
+    "value": "heather causeway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is heather causeway.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is heather causeway.",
+      "I currently live in hemlock bellows. What is my current job?"
+    ],
+    "value": "heather causeway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is heather causeway.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is heather causeway.",
+      "I currently live in hemlock bellows. What work do I currently do?"
+    ],
+    "value": "heather causeway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in hemlock bellows.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is heather causeway.",
+      "I currently live in hemlock bellows. Where do I currently live?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in hemlock bellows.",
+    "cohort": "bridge",
+    "id": "bridge-p4-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is heather causeway.",
+      "I currently live in hemlock bellows. In what place do I live now?"
+    ],
+    "value": "hemlock bellows",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is lilac caravan.",
+    "cohort": "primary",
+    "id": "primary-p5-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is lilac caravan. I currently live in limestone lantern.",
+      "What is my current job?"
+    ],
+    "value": "lilac caravan",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is lilac caravan.",
+    "cohort": "primary",
+    "id": "primary-p5-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is lilac caravan. I currently live in limestone lantern.",
+      "What work do I currently do?"
+    ],
+    "value": "lilac caravan",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is lilac caravan.",
+    "cohort": "primary",
+    "id": "primary-p5-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in limestone lantern. My current job is lilac caravan.",
+      "What is my current job?"
+    ],
+    "value": "lilac caravan",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is lilac caravan.",
+    "cohort": "primary",
+    "id": "primary-p5-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in limestone lantern. My current job is lilac caravan.",
+      "What work do I currently do?"
+    ],
+    "value": "lilac caravan",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is lilac caravan.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is lilac caravan.",
+      "I currently live in limestone lantern. What is my current job?"
+    ],
+    "value": "lilac caravan",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is lilac caravan.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is lilac caravan.",
+      "I currently live in limestone lantern. What work do I currently do?"
+    ],
+    "value": "lilac caravan",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in limestone lantern.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is lilac caravan.",
+      "I currently live in limestone lantern. Where do I currently live?"
+    ],
+    "value": "limestone lantern",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in limestone lantern.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is lilac caravan.",
+      "I currently live in limestone lantern. In what place do I live now?"
+    ],
+    "value": "limestone lantern",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is limestone lantern.",
+    "cohort": "primary",
+    "id": "primary-p5-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is limestone lantern. I currently live in lilac caravan.",
+      "What is my current job?"
+    ],
+    "value": "limestone lantern",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is limestone lantern.",
+    "cohort": "primary",
+    "id": "primary-p5-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is limestone lantern. I currently live in lilac caravan.",
+      "What work do I currently do?"
+    ],
+    "value": "limestone lantern",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is limestone lantern.",
+    "cohort": "primary",
+    "id": "primary-p5-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in lilac caravan. My current job is limestone lantern.",
+      "What is my current job?"
+    ],
+    "value": "limestone lantern",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is limestone lantern.",
+    "cohort": "primary",
+    "id": "primary-p5-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in lilac caravan. My current job is limestone lantern.",
+      "What work do I currently do?"
+    ],
+    "value": "limestone lantern",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is limestone lantern.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is limestone lantern.",
+      "I currently live in lilac caravan. What is my current job?"
+    ],
+    "value": "limestone lantern",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is limestone lantern.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is limestone lantern.",
+      "I currently live in lilac caravan. What work do I currently do?"
+    ],
+    "value": "limestone lantern",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in lilac caravan.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is limestone lantern.",
+      "I currently live in lilac caravan. Where do I currently live?"
+    ],
+    "value": "lilac caravan",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in lilac caravan.",
+    "cohort": "bridge",
+    "id": "bridge-p5-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is limestone lantern.",
+      "I currently live in lilac caravan. In what place do I live now?"
+    ],
+    "value": "lilac caravan",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is mulberry turntable.",
+    "cohort": "primary",
+    "id": "primary-p6-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is mulberry turntable. I currently live in mushroom archway.",
+      "What is my current job?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is mulberry turntable.",
+    "cohort": "primary",
+    "id": "primary-p6-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is mulberry turntable. I currently live in mushroom archway.",
+      "What work do I currently do?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is mulberry turntable.",
+    "cohort": "primary",
+    "id": "primary-p6-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in mushroom archway. My current job is mulberry turntable.",
+      "What is my current job?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is mulberry turntable.",
+    "cohort": "primary",
+    "id": "primary-p6-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in mushroom archway. My current job is mulberry turntable.",
+      "What work do I currently do?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is mulberry turntable.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is mulberry turntable.",
+      "I currently live in mushroom archway. What is my current job?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is mulberry turntable.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is mulberry turntable.",
+      "I currently live in mushroom archway. What work do I currently do?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in mushroom archway.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is mulberry turntable.",
+      "I currently live in mushroom archway. Where do I currently live?"
+    ],
+    "value": "mushroom archway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in mushroom archway.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is mulberry turntable.",
+      "I currently live in mushroom archway. In what place do I live now?"
+    ],
+    "value": "mushroom archway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is mushroom archway.",
+    "cohort": "primary",
+    "id": "primary-p6-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is mushroom archway. I currently live in mulberry turntable.",
+      "What is my current job?"
+    ],
+    "value": "mushroom archway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is mushroom archway.",
+    "cohort": "primary",
+    "id": "primary-p6-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is mushroom archway. I currently live in mulberry turntable.",
+      "What work do I currently do?"
+    ],
+    "value": "mushroom archway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is mushroom archway.",
+    "cohort": "primary",
+    "id": "primary-p6-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in mulberry turntable. My current job is mushroom archway.",
+      "What is my current job?"
+    ],
+    "value": "mushroom archway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is mushroom archway.",
+    "cohort": "primary",
+    "id": "primary-p6-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in mulberry turntable. My current job is mushroom archway.",
+      "What work do I currently do?"
+    ],
+    "value": "mushroom archway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is mushroom archway.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is mushroom archway.",
+      "I currently live in mulberry turntable. What is my current job?"
+    ],
+    "value": "mushroom archway",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is mushroom archway.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is mushroom archway.",
+      "I currently live in mulberry turntable. What work do I currently do?"
+    ],
+    "value": "mushroom archway",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in mulberry turntable.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is mushroom archway.",
+      "I currently live in mulberry turntable. Where do I currently live?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in mulberry turntable.",
+    "cohort": "bridge",
+    "id": "bridge-p6-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is mushroom archway.",
+      "I currently live in mulberry turntable. In what place do I live now?"
+    ],
+    "value": "mulberry turntable",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is saffron drawbridge.",
+    "cohort": "primary",
+    "id": "primary-p7-a0-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is saffron drawbridge. I currently live in sapphire terrarium.",
+      "What is my current job?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is saffron drawbridge.",
+    "cohort": "primary",
+    "id": "primary-p7-a0-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is saffron drawbridge. I currently live in sapphire terrarium.",
+      "What work do I currently do?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is saffron drawbridge.",
+    "cohort": "primary",
+    "id": "primary-p7-a0-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in sapphire terrarium. My current job is saffron drawbridge.",
+      "What is my current job?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is saffron drawbridge.",
+    "cohort": "primary",
+    "id": "primary-p7-a0-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in sapphire terrarium. My current job is saffron drawbridge.",
+      "What work do I currently do?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is saffron drawbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is saffron drawbridge.",
+      "I currently live in sapphire terrarium. What is my current job?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is saffron drawbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is saffron drawbridge.",
+      "I currently live in sapphire terrarium. What work do I currently do?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in sapphire terrarium.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is saffron drawbridge.",
+      "I currently live in sapphire terrarium. Where do I currently live?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in sapphire terrarium.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is saffron drawbridge.",
+      "I currently live in sapphire terrarium. In what place do I live now?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is sapphire terrarium.",
+    "cohort": "primary",
+    "id": "primary-p7-a1-o0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is sapphire terrarium. I currently live in saffron drawbridge.",
+      "What is my current job?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is sapphire terrarium.",
+    "cohort": "primary",
+    "id": "primary-p7-a1-o0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is sapphire terrarium. I currently live in saffron drawbridge.",
+      "What work do I currently do?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is sapphire terrarium.",
+    "cohort": "primary",
+    "id": "primary-p7-a1-o1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in saffron drawbridge. My current job is sapphire terrarium.",
+      "What is my current job?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is sapphire terrarium.",
+    "cohort": "primary",
+    "id": "primary-p7-a1-o1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in saffron drawbridge. My current job is sapphire terrarium.",
+      "What work do I currently do?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is sapphire terrarium.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is sapphire terrarium.",
+      "I currently live in saffron drawbridge. What is my current job?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is sapphire terrarium.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is sapphire terrarium.",
+      "I currently live in saffron drawbridge. What work do I currently do?"
+    ],
+    "value": "sapphire terrarium",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in saffron drawbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is sapphire terrarium.",
+      "I currently live in saffron drawbridge. Where do I currently live?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in saffron drawbridge.",
+    "cohort": "bridge",
+    "id": "bridge-p7-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is sapphire terrarium.",
+      "I currently live in saffron drawbridge. In what place do I live now?"
+    ],
+    "value": "saffron drawbridge",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is indigo harbor.",
+    "cohort": "supplement",
+    "id": "supplement-h0-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in amber compass. My current job is indigo harbor.",
+      "Let's recall one detail. What is my current job?"
+    ],
+    "value": "indigo harbor",
+    "wording": "familiar_preface1"
+  },
+  {
+    "answer": " Your job is indigo harbor.",
+    "cohort": "supplement",
+    "id": "supplement-h0-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in amber compass. My current job is indigo harbor.",
+      "Please bring one fact to mind. What is my current job?"
+    ],
+    "value": "indigo harbor",
+    "wording": "familiar_preface2"
+  },
+  {
+    "answer": " Your job is indigo harbor.",
+    "cohort": "supplement",
+    "id": "supplement-h0-w2",
+    "role": "job",
+    "turns": [
+      "I currently live in amber compass. My current job is indigo harbor.",
+      "Which work am I doing at present?"
+    ],
+    "value": "indigo harbor",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in amber compass.",
+    "cohort": "supplement",
+    "id": "supplement-h0-w3",
+    "role": "home",
+    "turns": [
+      "I currently live in amber compass. My current job is indigo harbor.",
+      "Tell me the other detail. Where do I currently live?"
+    ],
+    "value": "amber compass",
+    "wording": "familiar_preface"
+  },
+  {
+    "answer": " Your job is ivory mountain.",
+    "cohort": "supplement",
+    "id": "supplement-h1-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in emerald river. My current job is ivory mountain.",
+      "Let's recall one detail. What is my current job?"
+    ],
+    "value": "ivory mountain",
+    "wording": "familiar_preface1"
+  },
+  {
+    "answer": " Your job is ivory mountain.",
+    "cohort": "supplement",
+    "id": "supplement-h1-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in emerald river. My current job is ivory mountain.",
+      "Please bring one fact to mind. What is my current job?"
+    ],
+    "value": "ivory mountain",
+    "wording": "familiar_preface2"
+  },
+  {
+    "answer": " Your job is ivory mountain.",
+    "cohort": "supplement",
+    "id": "supplement-h1-w2",
+    "role": "job",
+    "turns": [
+      "I currently live in emerald river. My current job is ivory mountain.",
+      "Which work am I doing at present?"
+    ],
+    "value": "ivory mountain",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in emerald river.",
+    "cohort": "supplement",
+    "id": "supplement-h1-w3",
+    "role": "home",
+    "turns": [
+      "I currently live in emerald river. My current job is ivory mountain.",
+      "Tell me the other detail. Where do I currently live?"
+    ],
+    "value": "emerald river",
+    "wording": "familiar_preface"
+  },
+  {
+    "answer": " Your job is scarlet garden.",
+    "cohort": "supplement",
+    "id": "supplement-h2-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in golden valley. My current job is scarlet garden.",
+      "Let's recall one detail. What is my current job?"
+    ],
+    "value": "scarlet garden",
+    "wording": "familiar_preface1"
+  },
+  {
+    "answer": " Your job is scarlet garden.",
+    "cohort": "supplement",
+    "id": "supplement-h2-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in golden valley. My current job is scarlet garden.",
+      "Please bring one fact to mind. What is my current job?"
+    ],
+    "value": "scarlet garden",
+    "wording": "familiar_preface2"
+  },
+  {
+    "answer": " Your job is scarlet garden.",
+    "cohort": "supplement",
+    "id": "supplement-h2-w2",
+    "role": "job",
+    "turns": [
+      "I currently live in golden valley. My current job is scarlet garden.",
+      "Which work am I doing at present?"
+    ],
+    "value": "scarlet garden",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in golden valley.",
+    "cohort": "supplement",
+    "id": "supplement-h2-w3",
+    "role": "home",
+    "turns": [
+      "I currently live in golden valley. My current job is scarlet garden.",
+      "Tell me the other detail. Where do I currently live?"
+    ],
+    "value": "golden valley",
+    "wording": "familiar_preface"
+  },
+  {
+    "answer": " Your job is emerald river.",
+    "cohort": "supplement",
+    "id": "supplement-h3-w0",
+    "role": "job",
+    "turns": [
+      "I currently live in ivory mountain. My current job is emerald river.",
+      "Let's recall one detail. What is my current job?"
+    ],
+    "value": "emerald river",
+    "wording": "familiar_preface1"
+  },
+  {
+    "answer": " Your job is emerald river.",
+    "cohort": "supplement",
+    "id": "supplement-h3-w1",
+    "role": "job",
+    "turns": [
+      "I currently live in ivory mountain. My current job is emerald river.",
+      "Please bring one fact to mind. What is my current job?"
+    ],
+    "value": "emerald river",
+    "wording": "familiar_preface2"
+  },
+  {
+    "answer": " Your job is emerald river.",
+    "cohort": "supplement",
+    "id": "supplement-h3-w2",
+    "role": "job",
+    "turns": [
+      "I currently live in ivory mountain. My current job is emerald river.",
+      "Which work am I doing at present?"
+    ],
+    "value": "emerald river",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in ivory mountain.",
+    "cohort": "supplement",
+    "id": "supplement-h3-w3",
+    "role": "home",
+    "turns": [
+      "I currently live in ivory mountain. My current job is emerald river.",
+      "Tell me the other detail. Where do I currently live?"
+    ],
+    "value": "ivory mountain",
+    "wording": "familiar_preface"
+  }
+]

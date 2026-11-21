@@ -1,0 +1,194 @@
+[
+  {
+    "answer": " Your job is vermilion astrolabe.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is vermilion astrolabe.",
+      "I currently live in verdant chronometer. What is my current job?"
+    ],
+    "value": "vermilion astrolabe",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is vermilion astrolabe.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is vermilion astrolabe.",
+      "I currently live in verdant chronometer. What work do I currently do?"
+    ],
+    "value": "vermilion astrolabe",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in verdant chronometer.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is vermilion astrolabe.",
+      "I currently live in verdant chronometer. Where do I currently live?"
+    ],
+    "value": "verdant chronometer",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in verdant chronometer.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is vermilion astrolabe.",
+      "I currently live in verdant chronometer. In what place do I live now?"
+    ],
+    "value": "verdant chronometer",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is verdant chronometer.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is verdant chronometer.",
+      "I currently live in vermilion astrolabe. What is my current job?"
+    ],
+    "value": "verdant chronometer",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is verdant chronometer.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is verdant chronometer.",
+      "I currently live in vermilion astrolabe. What work do I currently do?"
+    ],
+    "value": "verdant chronometer",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in vermilion astrolabe.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is verdant chronometer.",
+      "I currently live in vermilion astrolabe. Where do I currently live?"
+    ],
+    "value": "vermilion astrolabe",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in vermilion astrolabe.",
+    "cohort": "split-bridge",
+    "id": "split-p0-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is verdant chronometer.",
+      "I currently live in vermilion astrolabe. In what place do I live now?"
+    ],
+    "value": "vermilion astrolabe",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is vermilion portcullis.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is vermilion portcullis.",
+      "I currently live in verdant trestle. What is my current job?"
+    ],
+    "value": "vermilion portcullis",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is vermilion portcullis.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a0-w1",
+    "role": "job",
+    "turns": [
+      "My current job is vermilion portcullis.",
+      "I currently live in verdant trestle. What work do I currently do?"
+    ],
+    "value": "vermilion portcullis",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in verdant trestle.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a0-w2",
+    "role": "home",
+    "turns": [
+      "My current job is vermilion portcullis.",
+      "I currently live in verdant trestle. Where do I currently live?"
+    ],
+    "value": "verdant trestle",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in verdant trestle.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a0-w3",
+    "role": "home",
+    "turns": [
+      "My current job is vermilion portcullis.",
+      "I currently live in verdant trestle. In what place do I live now?"
+    ],
+    "value": "verdant trestle",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " Your job is verdant trestle.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is verdant trestle.",
+      "I currently live in vermilion portcullis. What is my current job?"
+    ],
+    "value": "verdant trestle",
+    "wording": "familiar"
+  },
+  {
+    "answer": " Your job is verdant trestle.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a1-w1",
+    "role": "job",
+    "turns": [
+      "My current job is verdant trestle.",
+      "I currently live in vermilion portcullis. What work do I currently do?"
+    ],
+    "value": "verdant trestle",
+    "wording": "paraphrased"
+  },
+  {
+    "answer": " You live in vermilion portcullis.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a1-w2",
+    "role": "home",
+    "turns": [
+      "My current job is verdant trestle.",
+      "I currently live in vermilion portcullis. Where do I currently live?"
+    ],
+    "value": "vermilion portcullis",
+    "wording": "familiar"
+  },
+  {
+    "answer": " You live in vermilion portcullis.",
+    "cohort": "split-bridge",
+    "id": "split-p1-a1-w3",
+    "role": "home",
+    "turns": [
+      "My current job is verdant trestle.",
+      "I currently live in vermilion portcullis. In what place do I live now?"
+    ],
+    "value": "vermilion portcullis",
+    "wording": "paraphrased"
+  }
+]

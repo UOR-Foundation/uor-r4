@@ -46,13 +46,15 @@ fn origin(at: usize, first_prompt: usize, first_reply: usize, prompt: usize) -> 
 }
 fn main() -> Result<()> {
     let a: Vec<_> = env::args().skip(1).collect();
+    let persistent = a.first().is_some_and(|flag| flag == "--persistent");
     let (args, stock) = match a.as_slice() {
+        [_, path, rest @ ..] if persistent => (rest, Some(load(Path::new(path))?)),
         [flag, path, rest @ ..] if flag == "--cursor" => (rest, Some(load(Path::new(path))?)),
         rest => (rest, None),
     };
     let [tok, manifest, transcripts, pred, out] = args else {
         return Err(
-            "[--cursor STOCK_PROMOTED_REPLAY] TOKENIZER MANIFEST TRANSCRIPTS PRED OUT".into(),
+            "[--cursor STOCK_PROMOTED_REPLAY | --persistent STOCK_ONE_STEP_REPLAY] TOKENIZER MANIFEST TRANSCRIPTS PRED OUT".into(),
         );
     };
     let tb = fs::read(tok)?;
@@ -145,7 +147,7 @@ fn main() -> Result<()> {
         gold.push(1);
         let mut result = json!({"id":id,"cohort":cohort,"role":role,"wording":case["wording"],"value":case["value"],"answer":answer,"gold":gold,"reached":true});
         let mut baseline = None;
-        let arms = if stock.is_some() {
+        let arms: &[&str] = if stock.is_some() {
             let original = original_by_id
                 .remove(id)
                 .ok_or("missing independent promoted trajectory")?;
@@ -182,11 +184,23 @@ fn main() -> Result<()> {
             if raw(old)? != raw(measured)? {
                 return Err(format!("promoted raw-word divergence on {id}").into());
             }
-            ["promoted", "current", "original"]
+            if persistent {
+                let previous = &original["current"];
+                let measured = &p["current"];
+                if previous["reply"] != measured["reply"]
+                    || previous["empty_read_retry"] != measured["empty_read_retry"]
+                    || raw(previous)? != raw(measured)?
+                {
+                    return Err(format!("independent one-step replay diverges on {id}").into());
+                }
+                &["promoted", "entry", "continuation", "combined", "current"]
+            } else {
+                &["promoted", "current", "original"]
+            }
         } else {
-            ["lexical", "oracle", "promoted"]
+            &["lexical", "oracle", "promoted"]
         };
-        for arm in arms {
+        for &arm in arms {
             let ar = &p[arm];
             let reply = ids(&ar["reply"])?;
             if arm == "lexical" && reply != ids(&turns[1]["reply_ids"])? {

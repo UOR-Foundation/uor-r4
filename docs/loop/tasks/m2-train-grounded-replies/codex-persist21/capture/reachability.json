@@ -1,0 +1,132 @@
+[
+  {
+    "cohort": "bridge",
+    "role": "home",
+    "wording": "familiar",
+    "attempts": 16,
+    "first_stop": {
+      "eos": 16
+    },
+    "second_stop": {
+      "eos": 3,
+      "max_tokens": 13
+    }
+  },
+  {
+    "cohort": "bridge",
+    "role": "home",
+    "wording": "paraphrased",
+    "attempts": 16,
+    "first_stop": {
+      "eos": 16
+    },
+    "second_stop": {
+      "eos": 3,
+      "max_tokens": 13
+    }
+  },
+  {
+    "cohort": "bridge",
+    "role": "job",
+    "wording": "familiar",
+    "attempts": 16,
+    "first_stop": {
+      "eos": 16
+    },
+    "second_stop": {
+      "eos": 14,
+      "max_tokens": 2
+    }
+  },
+  {
+    "cohort": "bridge",
+    "role": "job",
+    "wording": "paraphrased",
+    "attempts": 16,
+    "first_stop": {
+      "eos": 16
+    },
+    "second_stop": {
+      "eos": 3,
+      "max_tokens": 13
+    }
+  },
+  {
+    "cohort": "primary",
+    "role": "job",
+    "wording": "familiar",
+    "attempts": 32,
+    "first_stop": {
+      "eos": 3,
+      "max_tokens": 29
+    },
+    "second_stop": {
+      "eos": 3,
+      "unreached": 29
+    }
+  },
+  {
+    "cohort": "primary",
+    "role": "job",
+    "wording": "paraphrased",
+    "attempts": 32,
+    "first_stop": {
+      "eos": 3,
+      "max_tokens": 29
+    },
+    "second_stop": {
+      "max_tokens": 3,
+      "unreached": 29
+    }
+  },
+  {
+    "cohort": "supplement",
+    "role": "home",
+    "wording": "familiar_preface",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "eos": 4
+    }
+  },
+  {
+    "cohort": "supplement",
+    "role": "job",
+    "wording": "familiar_preface1",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "eos": 3,
+      "max_tokens": 1
+    }
+  },
+  {
+    "cohort": "supplement",
+    "role": "job",
+    "wording": "familiar_preface2",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "eos": 3,
+      "max_tokens": 1
+    }
+  },
+  {
+    "cohort": "supplement",
+    "role": "job",
+    "wording": "paraphrased",
+    "attempts": 4,
+    "first_stop": {
+      "eos": 4
+    },
+    "second_stop": {
+      "eos": 4
+    }
+  }
+]
