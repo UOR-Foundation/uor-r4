@@ -556,6 +556,17 @@ impl Form {
         kept.into_iter()
             .map(move |(head, tail)| Self::open(turn, head, tail, trunk))
     }
+    /// The kept tokens, read back out of the three words.
+    fn kept(&self) -> Vec<u32> {
+        let mut tokens = Vec::new();
+        for &word in &self.words {
+            let places = (127 - word.leading_zeros()) / 12;
+            for place in (0..places).rev() {
+                tokens.push(((word >> (12 * place)) & 0xfff) as u32);
+            }
+        }
+        tokens
+    }
     /// The same form, marked as one over class codes: it never meets a form
     /// over tokens.
     fn classed(mut self) -> Self {
@@ -1089,6 +1100,9 @@ pub struct Asked {
     stand: std::sync::Arc<Stand>,
     seen: HashMap<Form, u32>,
     rows: HashMap<HeldKey, HeldRow>,
+    /// The whole turns among the kept forms, read out on the first routed
+    /// read. Not saved: the forms hold them.
+    routes: std::sync::OnceLock<route::Routes>,
 }
 
 impl Asked {
@@ -1105,6 +1119,7 @@ impl Asked {
             stand: Default::default(),
             seen: HashMap::new(),
             rows: HashMap::new(),
+            routes: Default::default(),
         }
     }
     pub fn forms(&self) -> usize {
@@ -1581,6 +1596,59 @@ impl Asked {
         let (reply, mut trace, _) = self.generate(ladder, &forms, prompt, limit, true, None);
         trace.insert(0, "empty read".into());
         (reply, true, trace)
+    }
+    /// The turns TRAIN asked often: the kept forms that leave nothing of
+    /// their turn out, each read back as its tokens. Empty beside a trunk
+    /// key, whose forms hold codes and not tokens.
+    pub fn routes(&self) -> &route::Routes {
+        self.routes.get_or_init(|| {
+            let turns = self
+                .seen
+                .keys()
+                .filter(|form| form.gap_len == 0 && self.trunk.is_none())
+                .map(Form::kept)
+                .collect();
+            route::Routes::of(turns, self.eos, FORM_TOKENS)
+        })
+    }
+    /// The prompt to read in place of `prompt` when no held row answers its
+    /// reply's first place: its asked turn replaced by the nearest turn
+    /// TRAIN asked often ([`route`]). `None` where a row answers, where the
+    /// turn is itself a kept one, and where two kept turns are as near as
+    /// each other.
+    pub fn routed(&self, prompt: &[u32]) -> Option<(Vec<u32>, route::Routed)> {
+        let start = prompt.len();
+        let forms = self.read_under(prompt, start);
+        if !forms.is_empty() {
+            let at = self.place(&self.stand, prompt, start, None);
+            let history = History::default();
+            if self
+                .answer(&forms, &history, &at, false, &mut false)
+                .is_some()
+            {
+                return None;
+            }
+        }
+        let turn = self.turn(prompt, start);
+        let how = self.routes().nearest(turn)?;
+        if how.tied > 1 {
+            return None;
+        }
+        let mut tokens = prompt[..start - turn.len()].to_vec();
+        tokens.extend(self.routes().turn(how.turn));
+        Some((tokens, how))
+    }
+    /// As [`Asked::reply_traced`] with the route taken first, and the route.
+    pub fn reply_routed(
+        &self,
+        ladder: &Ladder,
+        prompt: &[u32],
+        limit: usize,
+    ) -> (Vec<u32>, Vec<String>, Option<route::Routed>) {
+        let routed = self.routed(prompt);
+        let read = routed.as_ref().map_or(prompt, |(tokens, _)| tokens);
+        let (reply, _, trace) = self.reply_traced(ladder, read, limit);
+        (reply, trace, routed.map(|(_, how)| how))
     }
     /// As [`Asked::reply`], with the raw words of every step
     /// ([`STEP_WORDS`] a reply token) and whether the reply was read again
@@ -2511,6 +2579,44 @@ pub fn run_replies(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_whole_turn_form_gives_its_tokens_back() {
+        let turn: Vec<u32> = (0..25).map(|place| 4095 - 163 * place).collect();
+        assert_eq!(Form::of(&turn, 0, 0, None).kept(), turn);
+        assert_eq!(Form::of(&turn[..10], 0, 0, None).kept(), turn[..10]);
+        assert_eq!(Form::of(&[], 0, 0, None).kept(), [0u32; 0]);
+    }
+
+    #[test]
+    fn a_turn_no_row_answers_is_read_as_the_nearest_kept_turn() {
+        const EOS: u32 = 1;
+        let mut tokens = Vec::new();
+        let mut spans = Vec::new();
+        for _ in 0..FORM_SEEN {
+            for (turn, reply) in [(&[10u32, 11, 12, 13][..], 20u32), (&[10, 14, 15][..], 21)] {
+                tokens.extend(turn);
+                spans.push((tokens.len(), tokens.len() + 2));
+                tokens.extend([reply, EOS]);
+            }
+        }
+        let mut asked = Asked::new(64, 0, EOS);
+        for &(start, _) in &spans {
+            asked.count(&tokens, start);
+        }
+        asked.seal();
+        for &(start, end) in &spans {
+            asked.write(&tokens, start, end);
+        }
+        assert_eq!(asked.routes().len(), 2);
+        // A kept turn is read as it stands: a held row answers it.
+        assert_eq!(asked.routed(&[20, EOS, 10, 11, 12, 13]), None);
+        // One token more, and no form meets the turn: the first kept turn is
+        // one token away, the second four.
+        let (read, how) = asked.routed(&[20, EOS, 10, 11, 77, 12, 13]).unwrap();
+        assert_eq!(read, [20, EOS, 10, 11, 12, 13]);
+        assert_eq!((how.turn, how.distance, how.tied, how.next), (0, 1, 1, 6));
+    }
 
     fn held(memory: &Conjunction, a: u32, b: u32) -> Vec<[u32; 2]> {
         let row = memory.read(a, b).unwrap_or_default();

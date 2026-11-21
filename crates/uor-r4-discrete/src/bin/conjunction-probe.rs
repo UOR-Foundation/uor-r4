@@ -926,13 +926,16 @@ fn reader(args: &[String]) -> Result<(), String> {
     }
     let sharper = args.get(5).map(String::as_str) == Some("sharper");
     let rows = args.get(5).map(String::as_str) == Some("rows");
+    // `routed`: an asked turn no held row answers is read as the nearest
+    // turn TRAIN asked often (`conjunction::route`).
+    let routed = args.get(5).map(String::as_str) == Some("routed");
     let beside = match args.get(5).and_then(|text| text.strip_prefix("trunk:")) {
         None => None,
         Some(path) => Some(trunk_key(path)?),
     };
-    if args.len() != 5 && !(args.len() == 6 && (sharper || rows || beside.is_some())) {
+    if args.len() != 5 && !(args.len() == 6 && (sharper || rows || routed || beside.is_some())) {
         return Err(
-            "usage: conjunction-probe reader-replies READER_FILE PANEL_JSON OUT_JSON LIMIT [sharper|rows|trunk:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-replies READER_FILE PANEL_JSON OUT_JSON LIMIT [sharper|rows|routed|trunk:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -956,7 +959,12 @@ fn reader(args: &[String]) -> Result<(), String> {
     }
     let started = Instant::now();
     let (count, replies) = conjunction::count_replies_by(&panel, reader.asked.eos(), &|prompt| {
-        reader.reply(prompt, limit)
+        if routed {
+            let (reply, _, _) = reader.reply_routed(prompt, limit);
+            reply
+        } else {
+            reader.reply(prompt, limit)
+        }
     });
     let reply_us = (started.elapsed().as_micros() as u64).max(1);
     let ids: usize = replies.iter().map(Vec::len).sum();
@@ -1024,11 +1032,31 @@ fn reader(args: &[String]) -> Result<(), String> {
     let traces: Vec<Vec<String>> = panel
         .iter()
         .map(|row| {
-            let (_, trace) = reader.reply_traced(&row.prompt, limit);
-            trace
+            if routed {
+                let (_, trace, _) = reader.reply_routed(&row.prompt, limit);
+                trace
+            } else {
+                let (_, trace) = reader.reply_traced(&row.prompt, limit);
+                trace
+            }
         })
         .collect();
     report["trace"] = serde_json::json!(traces);
+    if routed {
+        // One line a row: the kept turn, the distance, the tied turns and
+        // the next distance; null where the prompt was read as given.
+        let routes: Vec<serde_json::Value> = panel
+            .iter()
+            .map(|row| match reader.asked.routed(&row.prompt) {
+                Some((_, how)) => serde_json::json!([how.turn, how.distance, how.tied, how.next]),
+                None => serde_json::Value::Null,
+            })
+            .collect();
+        report["kept_turns"] = serde_json::json!(reader.asked.routes().len());
+        report["routed"] =
+            serde_json::json!(routes.iter().filter(|route| !route.is_null()).count());
+        report["routes"] = serde_json::json!(routes);
+    }
     std::fs::write(
         &args[3],
         serde_json::to_vec(&report).map_err(|e| e.to_string())?,

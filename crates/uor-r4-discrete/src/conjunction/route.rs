@@ -65,7 +65,7 @@ impl Routes {
         longest: usize,
         least: u32,
     ) -> Self {
-        let mut routes = Self {
+        let routes = Self {
             eos,
             longest,
             ..Self::default()
@@ -75,13 +75,19 @@ impl Routes {
             let first = routes.turn_start(tokens, start);
             *seen.entry(&tokens[first..start]).or_default() += 1;
         }
-        let mut turns: Vec<Vec<u32>> = seen
+        let turns = seen
             .into_iter()
             .filter(|&(turn, count)| count >= least && !turn.is_empty())
             .map(|(turn, _)| turn.to_vec())
             .collect();
+        Self::of(turns, eos, longest)
+    }
+    /// The table of these kept turns, in token order whatever order they
+    /// are given in.
+    pub fn of(mut turns: Vec<Vec<u32>>, eos: u32, longest: usize) -> Self {
         turns.sort_unstable();
-        routes.sorted = turns
+        turns.dedup();
+        let sorted = turns
             .iter()
             .map(|turn| {
                 let mut sorted = turn.clone();
@@ -89,8 +95,12 @@ impl Routes {
                 sorted
             })
             .collect();
-        routes.turns = turns;
-        routes
+        Self {
+            eos,
+            longest,
+            turns,
+            sorted,
+        }
     }
     pub fn len(&self) -> usize {
         self.turns.len()

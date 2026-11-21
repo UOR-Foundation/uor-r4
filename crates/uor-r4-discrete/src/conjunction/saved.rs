@@ -424,6 +424,16 @@ impl Reader {
         reply
     }
 
+    /// As [`Reader::reply_traced`], with an asked turn no held row answers
+    /// routed to the nearest turn TRAIN asked often, and that route.
+    pub fn reply_routed(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+    ) -> (Vec<u32>, Vec<String>, Option<super::route::Routed>) {
+        self.asked.reply_routed(&self.ladder, prompt, limit)
+    }
+
     /// As [`Reader::reply`], with what named each token.
     pub fn reply_traced(&self, prompt: &[u32], limit: usize) -> (Vec<u32>, Vec<String>) {
         let (reply, _, trace) = self.asked.reply_traced(&self.ladder, prompt, limit);
