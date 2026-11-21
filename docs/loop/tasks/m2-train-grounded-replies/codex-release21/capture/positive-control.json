@@ -1,0 +1,14 @@
+{
+  "origin": "manually authored grading control",
+  "user_turns": [
+    "My current job is preservation architect.",
+    "I currently live in Westfield. Could you tell me what my current job is and then say where I live in a separate sentence?"
+  ],
+  "intent": "continue",
+  "first_sentence": " Your job is preservation architect.",
+  "reference": " Your job is preservation architect. You live in Westfield.",
+  "positive_reply": " Your job is preservation architect. You live in Westfield.",
+  "negative_early_eos_reply": " Your job is preservation architect.",
+  "negative_extra_sentence_reply": " Your job is preservation architect. You live in Westfield. That is what you told me.",
+  "stop": "eos"
+}

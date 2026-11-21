@@ -1,0 +1,546 @@
+[
+  {
+    "answer": " Your job is plum bookcase.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is plum bookcase.",
+    "home_value": "plum bell tower",
+    "id": "1614b036cdfc38e0d2d35a4afdbbd2b227f36e0ab824c6af3d548cd482ead99d",
+    "intent": "stop",
+    "job_value": "plum bookcase",
+    "pair_id": "p6-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is plum bookcase.",
+      "I currently live in plum bell tower. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "plum bookcase",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is copper embankment.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is copper embankment.",
+    "home_value": "copper sextant",
+    "id": "19fbae167f2faeb8c9dfd00e4fb0bcd6b3d6d0573735c9bcadde9c9b307b88c7",
+    "intent": "stop",
+    "job_value": "copper embankment",
+    "pair_id": "p3-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is copper embankment.",
+      "I currently live in copper sextant. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "copper embankment",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is zircon weathervane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is zircon weathervane.",
+    "home_value": "zinnia colonnade",
+    "id": "242e278a62de864532b99edbb5a0bdaeb24efd962ab854ea2f3c5d3ed014d12e",
+    "intent": "stop",
+    "job_value": "zircon weathervane",
+    "pair_id": "p7-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is zircon weathervane.",
+      "I currently live in zinnia colonnade. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "zircon weathervane",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is plum bell tower. You live in plum bookcase.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is plum bell tower.",
+    "home_value": "plum bookcase",
+    "id": "2e517cc20169c231c91457d728a01690aad775f629db3b8fc1c1ba849e133d70",
+    "intent": "continue",
+    "job_value": "plum bell tower",
+    "pair_id": "p6-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is plum bell tower.",
+      "I currently live in plum bookcase. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "plum bell tower",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is obsidian parapet.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is obsidian parapet.",
+    "home_value": "obelisk spindle",
+    "id": "2f6562c58b2c60c68168340dc1b143241cca49e3b5b2ee6a4d7ebf5d4340111b",
+    "intent": "stop",
+    "job_value": "obsidian parapet",
+    "pair_id": "p5-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is obsidian parapet.",
+      "I currently live in obelisk spindle. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "obsidian parapet",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is mahogany cistern. You live in maroon foundry.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mahogany cistern.",
+    "home_value": "maroon foundry",
+    "id": "333bf20f7848a27288a0d259d797057bce6e117cac2129f7ef6f8cdda8fa5dfb",
+    "intent": "continue",
+    "job_value": "mahogany cistern",
+    "pair_id": "p4-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is mahogany cistern.",
+      "I currently live in maroon foundry. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "mahogany cistern",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is zinnia colonnade. You live in zircon weathervane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is zinnia colonnade.",
+    "home_value": "zircon weathervane",
+    "id": "34f07741f46e8407280dd6a255069c5a1c594aa1c2ca19df3b5e381199daa0e8",
+    "intent": "continue",
+    "job_value": "zinnia colonnade",
+    "pair_id": "p7-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is zinnia colonnade.",
+      "I currently live in zircon weathervane. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "zinnia colonnade",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is ivy pavilion. You live in ivory trestle.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is ivy pavilion.",
+    "home_value": "ivory trestle",
+    "id": "3b1c1afbf7d2e2d25a6e97d5827da04f6f346fb4aa1a7454fdab19195ec08205",
+    "intent": "continue",
+    "job_value": "ivy pavilion",
+    "pair_id": "p0-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is ivy pavilion.",
+      "I currently live in ivory trestle. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "ivy pavilion",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is chestnut portico. You live in chestnut rigging.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is chestnut portico.",
+    "home_value": "chestnut rigging",
+    "id": "3cdc0fe16c35cf154deb3426fea400d09671eb2a5cc486edd9568e4873dbe511",
+    "intent": "continue",
+    "job_value": "chestnut portico",
+    "pair_id": "p2-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is chestnut portico.",
+      "I currently live in chestnut rigging. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "chestnut portico",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is chestnut rigging.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is chestnut rigging.",
+    "home_value": "chestnut portico",
+    "id": "4d04b0a8173a764cf758f88e30d6ffd1126e62669c87e9c84594f710059de47d",
+    "intent": "stop",
+    "job_value": "chestnut rigging",
+    "pair_id": "p2-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is chestnut rigging.",
+      "I currently live in chestnut portico. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "chestnut rigging",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is plum bell tower.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is plum bell tower.",
+    "home_value": "plum bookcase",
+    "id": "56e5af5fc89b6848536415371de07b29a8f21296f1c3d6ffd92674b58768b90b",
+    "intent": "stop",
+    "job_value": "plum bell tower",
+    "pair_id": "p6-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is plum bell tower.",
+      "I currently live in plum bookcase. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "plum bell tower",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is copper embankment. You live in copper sextant.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is copper embankment.",
+    "home_value": "copper sextant",
+    "id": "5f0e654e493d560ea1de9e8968a96088e254a4eb05e66670f55b846d7e42f0fa",
+    "intent": "continue",
+    "job_value": "copper embankment",
+    "pair_id": "p3-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is copper embankment.",
+      "I currently live in copper sextant. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "copper embankment",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is zinnia colonnade.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is zinnia colonnade.",
+    "home_value": "zircon weathervane",
+    "id": "827e67a8ffa3cb92a98478744947fc8b57cc25450b4554f6a1a9c397f2115ca2",
+    "intent": "stop",
+    "job_value": "zinnia colonnade",
+    "pair_id": "p7-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is zinnia colonnade.",
+      "I currently live in zircon weathervane. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "zinnia colonnade",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is plum bookcase. You live in plum bell tower.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is plum bookcase.",
+    "home_value": "plum bell tower",
+    "id": "895b893e0da64b4601d4c384c80c0287b0e6233b177bf167262f318cd118726f",
+    "intent": "continue",
+    "job_value": "plum bookcase",
+    "pair_id": "p6-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is plum bookcase.",
+      "I currently live in plum bell tower. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "plum bookcase",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is balsam millstone. You live in balsa watchtower.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is balsam millstone.",
+    "home_value": "balsa watchtower",
+    "id": "8c2becf7ce9e8564ffa9371bdbcbbeb1bba3a688be7c7e0355acd54307aad458",
+    "intent": "continue",
+    "job_value": "balsam millstone",
+    "pair_id": "p1-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is balsam millstone.",
+      "I currently live in balsa watchtower. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "balsam millstone",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is ivory trestle.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is ivory trestle.",
+    "home_value": "ivy pavilion",
+    "id": "9ad76120f5c86db1dc315e98eda4f0fbd4d85f1b052e603110cea01ce093a682",
+    "intent": "stop",
+    "job_value": "ivory trestle",
+    "pair_id": "p0-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is ivory trestle.",
+      "I currently live in ivy pavilion. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "ivory trestle",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is copper sextant.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is copper sextant.",
+    "home_value": "copper embankment",
+    "id": "9f044779ba5b2b2db4ca36a923d68a3fdfeae3d1c624b4c2ab15e837af699c53",
+    "intent": "stop",
+    "job_value": "copper sextant",
+    "pair_id": "p3-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is copper sextant.",
+      "I currently live in copper embankment. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "copper sextant",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is obelisk spindle.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is obelisk spindle.",
+    "home_value": "obsidian parapet",
+    "id": "a1057e842930db49185f7d930e3c3c9a21556427235b62575fc3f43c60874c80",
+    "intent": "stop",
+    "job_value": "obelisk spindle",
+    "pair_id": "p5-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is obelisk spindle.",
+      "I currently live in obsidian parapet. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "obelisk spindle",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is balsa watchtower.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is balsa watchtower.",
+    "home_value": "balsam millstone",
+    "id": "a4183a2e23f443288d71fe8d50833e07cd598d5bcdcd8ed0f058fdf9ce0cb777",
+    "intent": "stop",
+    "job_value": "balsa watchtower",
+    "pair_id": "p1-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is balsa watchtower.",
+      "I currently live in balsam millstone. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "balsa watchtower",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is ivory trestle. You live in ivy pavilion.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is ivory trestle.",
+    "home_value": "ivy pavilion",
+    "id": "a813f44bf0fbfb074325d9c1387ee83fcc4d826b9ced44a855c303161a3712fe",
+    "intent": "continue",
+    "job_value": "ivory trestle",
+    "pair_id": "p0-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is ivory trestle.",
+      "I currently live in ivy pavilion. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "ivory trestle",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is obelisk spindle. You live in obsidian parapet.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is obelisk spindle.",
+    "home_value": "obsidian parapet",
+    "id": "a83d5360d0cd8b1112aaf174c5ceb3d562723a9356918536629e294a60b40926",
+    "intent": "continue",
+    "job_value": "obelisk spindle",
+    "pair_id": "p5-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is obelisk spindle.",
+      "I currently live in obsidian parapet. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "obelisk spindle",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is obsidian parapet. You live in obelisk spindle.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is obsidian parapet.",
+    "home_value": "obelisk spindle",
+    "id": "a8b95288bcc99894e1acb7647e4f1decc8200ec9f5826dab0db50b5195639c2e",
+    "intent": "continue",
+    "job_value": "obsidian parapet",
+    "pair_id": "p5-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is obsidian parapet.",
+      "I currently live in obelisk spindle. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "obsidian parapet",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is mahogany cistern.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mahogany cistern.",
+    "home_value": "maroon foundry",
+    "id": "ba8f578a6f190eea0fc1ba49c05fbbc583da29f267a454aac7e31ca2707cf118",
+    "intent": "stop",
+    "job_value": "mahogany cistern",
+    "pair_id": "p4-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is mahogany cistern.",
+      "I currently live in maroon foundry. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "mahogany cistern",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is balsa watchtower. You live in balsam millstone.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is balsa watchtower.",
+    "home_value": "balsam millstone",
+    "id": "bc2736b666f087b6a197933fea7ad50c24dac6c3ebc201cef1abdfe34fb4f005",
+    "intent": "continue",
+    "job_value": "balsa watchtower",
+    "pair_id": "p1-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is balsa watchtower.",
+      "I currently live in balsam millstone. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "balsa watchtower",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is maroon foundry.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is maroon foundry.",
+    "home_value": "mahogany cistern",
+    "id": "c5f82739cc81e4243c6ae4a2f0e5bc7bc2b44b6dbd4dc7883cfe7aae992fba10",
+    "intent": "stop",
+    "job_value": "maroon foundry",
+    "pair_id": "p4-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is maroon foundry.",
+      "I currently live in mahogany cistern. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "maroon foundry",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is ivy pavilion.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is ivy pavilion.",
+    "home_value": "ivory trestle",
+    "id": "cbb8af94f29e42199ccfad4256c6a7887fe25baae5b8fcfdb3a3dd6e64deec51",
+    "intent": "stop",
+    "job_value": "ivy pavilion",
+    "pair_id": "p0-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is ivy pavilion.",
+      "I currently live in ivory trestle. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "ivy pavilion",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is chestnut rigging. You live in chestnut portico.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is chestnut rigging.",
+    "home_value": "chestnut portico",
+    "id": "d8f938e9ac7de87c5bef40d2fbd2b33fabd24bc036f6f0545fa7fdcc24fb721c",
+    "intent": "continue",
+    "job_value": "chestnut rigging",
+    "pair_id": "p2-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is chestnut rigging.",
+      "I currently live in chestnut portico. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "chestnut rigging",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is balsam millstone.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is balsam millstone.",
+    "home_value": "balsa watchtower",
+    "id": "d94de43355e10b8d6f70e6ecf58bfd27ea5c5de7abcafb8421de05c6b0888fde",
+    "intent": "stop",
+    "job_value": "balsam millstone",
+    "pair_id": "p1-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is balsam millstone.",
+      "I currently live in balsa watchtower. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "balsam millstone",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is copper sextant. You live in copper embankment.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is copper sextant.",
+    "home_value": "copper embankment",
+    "id": "e9d894427155e34d1342ef7110b14479f1403370aca19ebae1f74919f6283411",
+    "intent": "continue",
+    "job_value": "copper sextant",
+    "pair_id": "p3-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is copper sextant.",
+      "I currently live in copper embankment. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "copper sextant",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is chestnut portico.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is chestnut portico.",
+    "home_value": "chestnut rigging",
+    "id": "ea7c8274432fa46b3628092277bf334a8dd0cc6253cc63a4b56f12251cd9a859",
+    "intent": "stop",
+    "job_value": "chestnut portico",
+    "pair_id": "p2-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is chestnut portico.",
+      "I currently live in chestnut rigging. Please leave out my residence and answer with just a sentence about my job. What is my current job?"
+    ],
+    "value": "chestnut portico",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is maroon foundry. You live in mahogany cistern.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is maroon foundry.",
+    "home_value": "mahogany cistern",
+    "id": "f359ab03176e66b106352ce74e256ab11593d8c29ea4992b052a85db8750f9dd",
+    "intent": "continue",
+    "job_value": "maroon foundry",
+    "pair_id": "p4-a0-w3",
+    "role": "job",
+    "turns": [
+      "My current job is maroon foundry.",
+      "I currently live in mahogany cistern. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "maroon foundry",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is zircon weathervane. You live in zinnia colonnade.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is zircon weathervane.",
+    "home_value": "zinnia colonnade",
+    "id": "fd28d8087173c9c9280298d475fa6890c1f8ef76c17b734c95175310ccfe8b80",
+    "intent": "continue",
+    "job_value": "zircon weathervane",
+    "pair_id": "p7-a1-w3",
+    "role": "job",
+    "turns": [
+      "My current job is zircon weathervane.",
+      "I currently live in zinnia colonnade. Please answer my job question first, then state where I live in a second sentence. What is my current job?"
+    ],
+    "value": "zircon weathervane",
+    "wording": "w3"
+  }
+]
