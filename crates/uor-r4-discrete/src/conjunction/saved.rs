@@ -920,6 +920,86 @@ mod tests {
         Ok((reader, prompts))
     }
 
+    /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 40 w 20 21`, then asks
+    /// `30 12 22` and answers `12 v`, or asks `31 40 22` and answers `40 w`.
+    fn two_asked_stream() -> (Vec<u32>, Vec<usize>) {
+        let mut tokens = Vec::new();
+        let mut eligible = Vec::new();
+        for index in 0..32u32 {
+            let (v, w) = (50 + index, 90 + index);
+            tokens.extend([0, 10, 11, 12, v, 20, 21, 1]);
+            tokens.extend([13, 14, 40, w, 20, 21, 1]);
+            if index % 2 == 0 {
+                tokens.extend([30, 12, 22]);
+            } else {
+                tokens.extend([31, 40, 22]);
+            }
+            let at = tokens.len();
+            tokens.extend(if index % 2 == 0 {
+                [12, v, 1]
+            } else {
+                [40, w, 1]
+            });
+            eligible.extend(at..at + 3);
+        }
+        (tokens, eligible)
+    }
+
+    #[test]
+    fn level_kept_turns_are_parted_by_the_told_turn_asked_of() -> Result<()> {
+        let (tokens, eligible) = two_asked_stream();
+        let (reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        // As TRAIN asked: each question gives the value of its told turn.
+        let first = [
+            0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1, 30, 12, 22,
+        ];
+        let (reply, _, way) = reader.reply_routed(&first, 8);
+        assert_eq!((way.asked, &reply[..]), (None, &[12, 150, 1][..]));
+        let second = [
+            0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1, 31, 40, 22,
+        ];
+        let (reply, _, way) = reader.reply_routed(&second, 8);
+        assert_eq!((way.asked, &reply[..]), (None, &[40, 151, 1][..]));
+        // 12 and 40 are told and given: each names its told turn.
+        let frames = reader.asked.frames();
+        assert_eq!(frames.names(&first[..7]), [12]);
+        assert_eq!(frames.names(&first[8..14]), [40]);
+        // A question TRAIN never asked, as near the one kept question as
+        // the other: it holds 40, the name of the second told turn, and is
+        // read as the kept question that holds it too.
+        let level = [
+            0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1, 30, 40, 41, 22,
+        ];
+        let (reply, _, way) = reader.reply_routed(&level, 8);
+        let how = way.asked.expect("the level question is routed");
+        assert_eq!((how.tied, &reply[..]), (2, &[40, 151, 1][..]));
+        // With the second turn never told the question asks of no told
+        // turn, and is read as no kept question.
+        let untold = [
+            0, 10, 11, 12, 150, 20, 21, 1, 0, 10, 11, 12, 150, 20, 21, 1, 30, 40, 41, 22,
+        ];
+        let (_, _, way) = reader.reply_routed(&untold, 8);
+        assert_eq!(way.asked, None);
+        Ok(())
+    }
+
     /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 40 w 20 21` (each
     /// answered with nothing), asks `30 31 22` and answers `40 v`.
     fn told_stream() -> (Vec<u32>, Vec<usize>) {

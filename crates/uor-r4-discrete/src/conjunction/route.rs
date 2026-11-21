@@ -247,6 +247,64 @@ impl Frames {
         }
         best.filter(|(read, _)| !tied && read[..] != *turn)
     }
+    /// The tokens that name what a told turn tells, in token order: those
+    /// of the longest frame head the turn begins with (the turn ending in
+    /// that frame's tail, with a run between) that are not of the wording
+    /// alone. They are told and also given in replies: "job is", "live in".
+    /// Empty where no frame reads the turn.
+    pub fn names(&self, turn: &[u32]) -> Vec<u32> {
+        let reads = |frame: &&Frame| {
+            turn.len() > frame.head.len() + frame.tail.len()
+                && turn.starts_with(&frame.head)
+                && turn.ends_with(&frame.tail)
+        };
+        let Some(frame) = self
+            .frames
+            .iter()
+            .filter(reads)
+            .max_by_key(|frame| frame.head.len())
+        else {
+            return Vec::new();
+        };
+        let mut names: Vec<u32> = frame
+            .head
+            .iter()
+            .copied()
+            .filter(|token| self.wording.binary_search(token).is_err())
+            .collect();
+        names.sort_unstable();
+        names
+    }
+    /// What `turn` asks of among the turns of `told` (each closed by an
+    /// EOS): the names ([`Frames::names`]) of the told turn that share most
+    /// tokens with it. Two told turns of the same names are one. `None`
+    /// where the turn shares a token with no told turn's names and where
+    /// told turns of other names share as many.
+    pub fn link(&self, told: &[u32], turn: &[u32]) -> Option<Vec<u32>> {
+        let mut sorted = turn.to_vec();
+        sorted.sort_unstable();
+        let mut best: Option<(u32, Vec<u32>)> = None;
+        let mut level = false;
+        let mut first = 0;
+        for (place, &token) in told.iter().enumerate() {
+            if token != self.eos {
+                continue;
+            }
+            let names = self.names(&told[first..place]);
+            let count = shared(&sorted, &names);
+            first = place + 1;
+            match &best {
+                Some((held, _)) if count < *held => {}
+                Some((held, kept)) if count == *held => level |= *kept != names,
+                _ => {
+                    best = Some((count, names));
+                    level = false;
+                }
+            }
+        }
+        best.filter(|&(count, _)| count > 0 && !level)
+            .map(|(_, names)| names)
+    }
     /// The prompt with every told turn read as its nearest frame, and how
     /// many were. A told turn is one answered with nothing: it runs from one
     /// EOS (or the prompt's start) to the next. The asked turn, after the
@@ -347,6 +405,15 @@ impl Routes {
     }
     pub fn turn(&self, index: usize) -> &[u32] {
         &self.turns[index]
+    }
+    /// Tokens `turn` and each kept turn do not share, in table order.
+    pub fn apart(&self, turn: &[u32]) -> Vec<u32> {
+        let mut sorted = turn.to_vec();
+        sorted.sort_unstable();
+        self.sorted
+            .iter()
+            .map(|kept| apart(&sorted, kept))
+            .collect()
     }
     /// Where the turn asked before `start` begins.
     pub fn turn_start(&self, tokens: &[u32], start: usize) -> usize {

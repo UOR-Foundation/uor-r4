@@ -1139,6 +1139,19 @@ fn reader(args: &[String]) -> Result<(), String> {
         report["told_rows"] = serde_json::json!(told.iter().filter(|&&count| count > 0).count());
         report["told"] = serde_json::json!(told);
         report["kept_turns"] = serde_json::json!(reader.asked.routes().len());
+        // The kept turns in table order, and each row's asked turn's
+        // distance to every one of them.
+        let kept = reader.asked.routes();
+        report["turns"] =
+            serde_json::json!((0..kept.len()).map(|at| kept.turn(at)).collect::<Vec<_>>());
+        report["apart"] = serde_json::json!(panel
+            .iter()
+            .map(|row| {
+                let (prompt, _) = reader.asked.frames().route(&row.prompt);
+                let first = kept.turn_start(&prompt, prompt.len());
+                kept.apart(&prompt[first..])
+            })
+            .collect::<Vec<_>>());
         report["routed"] =
             serde_json::json!(routes.iter().filter(|route| !route.is_null()).count());
         report["routes"] = serde_json::json!(routes);

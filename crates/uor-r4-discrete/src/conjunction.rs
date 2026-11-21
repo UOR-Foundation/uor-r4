@@ -1619,7 +1619,9 @@ impl Asked {
     /// reply's first place: its asked turn replaced by the nearest turn
     /// TRAIN asked often ([`route`]). `None` where a row answers, where the
     /// turn is itself a kept one, and where two kept turns are as near as
-    /// each other.
+    /// each other and the told turns do not part them: of level kept turns
+    /// the one that asks of the same told turn of this prompt as the asked
+    /// turn does ([`route::Frames::link`]) is read, where there is one.
     pub fn routed(&self, prompt: &[u32]) -> Option<(Vec<u32>, route::Routed)> {
         let start = prompt.len();
         let forms = self.read_under(prompt, start);
@@ -1634,9 +1636,22 @@ impl Asked {
             }
         }
         let turn = self.turn(prompt, start);
-        let how = self.routes().nearest(turn)?;
+        let mut how = self.routes().nearest(turn)?;
         if how.tied > 1 {
-            return None;
+            // Kept turns as near as each other: the one that asks of the
+            // told turn this turn asks of is taken, where there is one.
+            let told = &prompt[..start - turn.len()];
+            let frames = self.frames();
+            let asked = frames.link(told, turn)?;
+            let apart = self.routes().apart(turn);
+            let mut level = (0..apart.len()).filter(|&kept| {
+                apart[kept] == how.distance
+                    && frames.link(told, self.routes().turn(kept)).as_ref() == Some(&asked)
+            });
+            how.turn = match (level.next(), level.next()) {
+                (Some(kept), None) => kept,
+                _ => return None,
+            };
         }
         let mut tokens = prompt[..start - turn.len()].to_vec();
         tokens.extend(self.routes().turn(how.turn));
