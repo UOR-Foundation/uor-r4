@@ -1,0 +1,210 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -41,6 +41,10 @@
+ mod persistent_cursor_diagnostic;
+ use persistent_cursor_diagnostic::CursorTrace;
+ pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep};
++#[path = "remaining_form.rs"]
++mod remaining_form;
++pub use remaining_form::FormLookup;
++use remaining_form::{FormState, RowTier, HOME_FORM};
+
+ fn invalid(message: impl Into<String>) -> Error {
+     Error::Invalid(format!("conjunction: {}", message.into()))
+@@ -1331,10 +1335,22 @@
+         empty: bool,
+         missed: &mut bool,
+     ) -> Option<(Named, usize, Hit)> {
++        self.answer_with_lookup(forms, history, at, empty, missed, None)
++    }
++
++    fn answer_with_lookup(
++        &self,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        missed: &mut bool,
++        mut lookup: Option<&mut FormLookup>,
++    ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = history.address();
+         let reads = at.stand.reads;
+-        let mut first = |history: [u128; 2], tail: u32, is_own: bool, empty: bool| {
++        let mut first = |history: [u128; 2], tail: u32, tier: RowTier, empty: bool| {
+             let row_of = |form: u32| {
+                 self.rows.get(&HeldKey {
+                     form,
+@@ -1345,11 +1361,22 @@
+             };
+             let mut found: Option<(Named, usize, Standing)> = None;
+             for (index, &form) in forms.iter().enumerate() {
+-                let Some(row) = row_of(form) else { continue };
++                let row = row_of(form);
++                let screened = lookup.as_deref_mut().and_then(|lookup| {
++                    lookup.attempt(
++                        tier, form, index, history, tail, empty, row, at, self.eos, "answer",
++                    )
++                });
++                let Some(row) = row else { continue };
+                 *missed |= row.empty_read(at, ROW_RIGHT);
+-                let Some((named, standing)) = row.best(at, ROW_RIGHT) else {
++                let Some((mut named, standing)) =
++                    screened.as_ref().unwrap_or(row).best(at, ROW_RIGHT)
++                else {
+                     continue;
+                 };
++                if screened.is_some() && reads.explain {
++                    named.source = row.source_of(at, named.token, 1);
++                }
+                 if !reads.across {
+                     found = Some((named, index, standing));
+                     break;
+@@ -1361,30 +1388,47 @@
+             }
+             let (mut named, index, _) = found?;
+             if reads.agree && named.source.is_none() {
+-                named.source = forms
+-                    .iter()
+-                    .filter_map(|&form| row_of(form))
+-                    .find_map(|row| row.source_of(at, named.token, ROW_RIGHT));
++                named.source = forms.iter().enumerate().find_map(|(index, &form)| {
++                    let row = row_of(form);
++                    if let Some(lookup) = lookup.as_deref_mut() {
++                        lookup.attempt(
++                            tier,
++                            form,
++                            index,
++                            history,
++                            tail,
++                            empty,
++                            row,
++                            at,
++                            self.eos,
++                            "agreement",
++                        );
++                    }
++                    row?.source_of(at, named.token, ROW_RIGHT)
++                });
+             }
+             let hit = Hit {
+-                own: is_own,
++                own: matches!(tier, RowTier::Own),
+                 history,
+                 tail,
+                 empty,
+             };
++            if let Some(lookup) = lookup.as_deref_mut() {
++                lookup.winner(tier, named, index, hit);
++            }
+             Some((named, index, hit))
+         };
+         let mut both = |empty: bool| {
+-            if let Some(found) = first(words, own, true, empty) {
++            if let Some(found) = first(words, own, RowTier::Own, empty) {
+                 return Some(found);
+             }
+             let shared = shared?;
+             if at.stand.reads.tail_row {
+-                if let Some(found) = first(ANY_HISTORY, own, false, empty) {
++                if let Some(found) = first(ANY_HISTORY, own, RowTier::Tail, empty) {
+                     return Some(found);
+                 }
+             }
+-            first(words, shared, false, empty)
++            first(words, shared, RowTier::Shared, empty)
+         };
+         if empty {
+             if let Some(found) = both(true) {
+@@ -1676,10 +1720,43 @@
+                 .map(|diagnostic| diagnostic.begin_decision(tokens.len() - start, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
+-            if self.dump {
+-                trace.extend(self.rows_at(forms, &history, &at, empty));
++            let form_state = diagnostic
++                .as_deref()
++                .and_then(|trace| trace.form_state(decision?));
++            let active_forms = if form_state == Some(FormState::Home) {
++                &[HOME_FORM][..]
++            } else {
++                forms
++            };
++            let mut lookup = form_state.zip(decision).map(|(state, decision)| {
++                FormLookup::new(
++                    decision,
++                    state,
++                    forms,
++                    active_forms,
++                    &history,
++                    &at,
++                    empty,
++                    missed,
++                )
++            });
++            if self.dump {
++                trace.extend(self.rows_at(active_forms, &history, &at, empty));
+             }
+-            let held = self.answer(forms, &history, &at, empty, &mut missed);
++            let held = if let Some(lookup) = lookup.as_mut() {
++                let held = self.answer_with_lookup(
++                    active_forms,
++                    &history,
++                    &at,
++                    empty,
++                    &mut missed,
++                    Some(lookup),
++                );
++                lookup.finish_forms(missed);
++                held
++            } else {
++                self.answer(active_forms, &history, &at, empty, &mut missed)
++            };
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -1695,9 +1772,15 @@
+                     let Some(token) = ladder.next(seen, true) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.exhaustion = decision;
++                            if lookup.is_some() {
++                                diagnostic.form_lookup = lookup;
++                            }
+                         }
+                         break;
+                     };
++                    if let Some(lookup) = lookup.as_mut() {
++                        lookup.ladder();
++                    }
+                     trace.push("ladder".into());
+                     Named {
+                         token,
+@@ -1707,13 +1790,25 @@
+                 }
+             };
+             if let (Some(diagnostic), Some(decision)) = (diagnostic.as_deref_mut(), decision) {
++                if lookup.is_some() {
++                    diagnostic.form_lookup = lookup;
++                }
+                 diagnostic.step(
+-                    &mut named, &tokens, start, self.bos, self.eos, forms, held, empty, &history,
+-                    &at, decision,
++                    &mut named,
++                    &tokens,
++                    start,
++                    self.bos,
++                    self.eos,
++                    active_forms,
++                    held,
++                    empty,
++                    &history,
++                    &at,
++                    decision,
+                 );
+             }
+             if let Some(words) = words.as_deref_mut() {
+-                step_words(words, forms, held, empty, &history, &at, named);
++                step_words(words, active_forms, held, empty, &history, &at, named);
+             }
+             cursor = named.source;
+             history.push(named.token, cursor);

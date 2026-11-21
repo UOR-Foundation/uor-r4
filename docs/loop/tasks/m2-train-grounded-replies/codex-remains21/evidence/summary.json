@@ -1,0 +1,826 @@
+{
+  "all": {
+    "attempted": 128,
+    "reached": 128,
+    "arms": {
+      "baseline": {
+        "through_period": 64,
+        "correct_next": 0,
+        "through_text": 32,
+        "exact": 0,
+        "ended_eos": 80,
+        "after_correct_period": {
+          "201": 64
+        },
+        "first_wrong": {
+          "2": 64,
+          "8": 4,
+          "9": 16,
+          "10": 24,
+          "11": 12,
+          "12": 8
+        },
+        "move_from_baseline": {
+          "same_offset": 128
+        },
+        "error_location": {
+          "after_period": 64,
+          "first_sentence": 64
+        }
+      },
+      "correct": {
+        "through_period": 64,
+        "correct_next": 0,
+        "through_text": 32,
+        "exact": 0,
+        "ended_eos": 80,
+        "after_correct_period": {
+          "201": 64
+        },
+        "first_wrong": {
+          "2": 64,
+          "8": 4,
+          "9": 16,
+          "10": 24,
+          "11": 12,
+          "12": 8
+        },
+        "move_from_baseline": {
+          "same_offset": 128
+        },
+        "error_location": {
+          "after_period": 64,
+          "first_sentence": 64
+        }
+      },
+      "swapped": {
+        "through_period": 64,
+        "correct_next": 0,
+        "through_text": 32,
+        "exact": 0,
+        "ended_eos": 80,
+        "after_correct_period": {
+          "201": 64
+        },
+        "first_wrong": {
+          "2": 64,
+          "8": 4,
+          "9": 16,
+          "10": 24,
+          "11": 12,
+          "12": 8
+        },
+        "move_from_baseline": {
+          "same_offset": 128
+        },
+        "error_location": {
+          "after_period": 64,
+          "first_sentence": 64
+        }
+      }
+    }
+  },
+  "intent": {
+    "continue": {
+      "attempted": 64,
+      "reached": 64,
+      "arms": {
+        "baseline": {
+          "through_period": 32,
+          "correct_next": 0,
+          "through_text": 0,
+          "exact": 0,
+          "ended_eos": 32,
+          "after_correct_period": {
+            "201": 32
+          },
+          "first_wrong": {
+            "2": 32,
+            "8": 2,
+            "9": 8,
+            "10": 12,
+            "11": 6,
+            "12": 4
+          },
+          "move_from_baseline": {
+            "same_offset": 64
+          },
+          "error_location": {
+            "after_period": 32,
+            "first_sentence": 32
+          }
+        },
+        "correct": {
+          "through_period": 32,
+          "correct_next": 0,
+          "through_text": 0,
+          "exact": 0,
+          "ended_eos": 32,
+          "after_correct_period": {
+            "201": 32
+          },
+          "first_wrong": {
+            "2": 32,
+            "8": 2,
+            "9": 8,
+            "10": 12,
+            "11": 6,
+            "12": 4
+          },
+          "move_from_baseline": {
+            "same_offset": 64
+          },
+          "error_location": {
+            "after_period": 32,
+            "first_sentence": 32
+          }
+        },
+        "swapped": {
+          "through_period": 32,
+          "correct_next": 0,
+          "through_text": 0,
+          "exact": 0,
+          "ended_eos": 32,
+          "after_correct_period": {
+            "201": 32
+          },
+          "first_wrong": {
+            "2": 32,
+            "8": 2,
+            "9": 8,
+            "10": 12,
+            "11": 6,
+            "12": 4
+          },
+          "move_from_baseline": {
+            "same_offset": 64
+          },
+          "error_location": {
+            "after_period": 32,
+            "first_sentence": 32
+          }
+        }
+      }
+    },
+    "stop": {
+      "attempted": 64,
+      "reached": 64,
+      "arms": {
+        "baseline": {
+          "through_period": 32,
+          "correct_next": 0,
+          "through_text": 32,
+          "exact": 0,
+          "ended_eos": 48,
+          "after_correct_period": {
+            "201": 32
+          },
+          "first_wrong": {
+            "2": 32,
+            "8": 2,
+            "9": 8,
+            "10": 12,
+            "11": 6,
+            "12": 4
+          },
+          "move_from_baseline": {
+            "same_offset": 64
+          },
+          "error_location": {
+            "after_period": 32,
+            "first_sentence": 32
+          }
+        },
+        "correct": {
+          "through_period": 32,
+          "correct_next": 0,
+          "through_text": 32,
+          "exact": 0,
+          "ended_eos": 48,
+          "after_correct_period": {
+            "201": 32
+          },
+          "first_wrong": {
+            "2": 32,
+            "8": 2,
+            "9": 8,
+            "10": 12,
+            "11": 6,
+            "12": 4
+          },
+          "move_from_baseline": {
+            "same_offset": 64
+          },
+          "error_location": {
+            "after_period": 32,
+            "first_sentence": 32
+          }
+        },
+        "swapped": {
+          "through_period": 32,
+          "correct_next": 0,
+          "through_text": 32,
+          "exact": 0,
+          "ended_eos": 48,
+          "after_correct_period": {
+            "201": 32
+          },
+          "first_wrong": {
+            "2": 32,
+            "8": 2,
+            "9": 8,
+            "10": 12,
+            "11": 6,
+            "12": 4
+          },
+          "move_from_baseline": {
+            "same_offset": 64
+          },
+          "error_location": {
+            "after_period": 32,
+            "first_sentence": 32
+          }
+        }
+      }
+    }
+  },
+  "wording": [
+    {
+      "wording": "w0",
+      "intent": "continue",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "correct": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "swapped": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w0",
+      "intent": "stop",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "correct": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "swapped": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w1",
+      "intent": "continue",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "correct": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "swapped": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w1",
+      "intent": "stop",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "correct": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          },
+          "swapped": {
+            "through_period": 0,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {},
+            "first_wrong": {
+              "2": 16
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "first_sentence": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w2",
+      "intent": "continue",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "correct": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "swapped": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w2",
+      "intent": "stop",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 16,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "correct": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 16,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "swapped": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 16,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w3",
+      "intent": "continue",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "correct": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "swapped": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 0,
+            "exact": 0,
+            "ended_eos": 0,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          }
+        }
+      }
+    },
+    {
+      "wording": "w3",
+      "intent": "stop",
+      "counts": {
+        "attempted": 16,
+        "reached": 16,
+        "arms": {
+          "baseline": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 16,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "correct": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 16,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          },
+          "swapped": {
+            "through_period": 16,
+            "correct_next": 0,
+            "through_text": 16,
+            "exact": 0,
+            "ended_eos": 16,
+            "after_correct_period": {
+              "201": 16
+            },
+            "first_wrong": {
+              "8": 1,
+              "9": 4,
+              "10": 6,
+              "11": 3,
+              "12": 2
+            },
+            "move_from_baseline": {
+              "same_offset": 16
+            },
+            "error_location": {
+              "after_period": 16
+            }
+          }
+        }
+      }
+    }
+  ],
+  "paired": {
+    "reached_pairs": 64,
+    "arms": {
+      "baseline": {
+        "both_next": 0,
+        "both_exact": 0
+      },
+      "correct": {
+        "both_next": 0,
+        "both_exact": 0
+      },
+      "swapped": {
+        "both_next": 0,
+        "both_exact": 0
+      }
+    }
+  }
+}

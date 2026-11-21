@@ -1,0 +1,101 @@
+{
+  "total": 128,
+  "changed_correct": 0,
+  "changed_swapped": 0,
+  "changed_between_states": 0,
+  "arms": {
+    "baseline": {
+      "retained": {
+        "lookups": 64,
+        "home_in_original": 0,
+        "consulted": 1792,
+        "present": 0,
+        "outcomes": {
+          "ladder": 64
+        },
+        "next_tokens": {
+          "201": 64
+        },
+        "slots": {}
+      },
+      "discarded": {
+        "lookups": 128,
+        "home_in_original": 0,
+        "consulted": 1344,
+        "present": 320,
+        "outcomes": {
+          "form": 64,
+          "ladder": 64
+        },
+        "next_tokens": {
+          "201": 64,
+          "617": 64
+        },
+        "slots": {
+          "qualified": 1280
+        }
+      }
+    },
+    "nothing": {
+      "retained": {
+        "lookups": 64,
+        "home_in_original": 0,
+        "consulted": 1792,
+        "present": 0,
+        "outcomes": {
+          "ladder": 64
+        },
+        "next_tokens": {
+          "201": 64
+        },
+        "slots": {}
+      },
+      "discarded": {
+        "lookups": 128,
+        "home_in_original": 0,
+        "consulted": 1344,
+        "present": 320,
+        "outcomes": {
+          "form": 64,
+          "ladder": 64
+        },
+        "next_tokens": {
+          "1": 64,
+          "201": 64
+        },
+        "slots": {
+          "qualified": 320,
+          "rejected_non_eos": 960
+        }
+      }
+    },
+    "home": {
+      "retained": {
+        "lookups": 64,
+        "home_in_original": 0,
+        "consulted": 256,
+        "present": 0,
+        "outcomes": {
+          "ladder": 64
+        },
+        "next_tokens": {
+          "201": 64
+        },
+        "slots": {}
+      },
+      "discarded": {
+        "lookups": 128,
+        "home_in_original": 0,
+        "consulted": 256,
+        "present": 0,
+        "outcomes": {
+          "ladder": 128
+        },
+        "next_tokens": {
+          "201": 128
+        },
+        "slots": {}
+      }
+    }
+  }
+}

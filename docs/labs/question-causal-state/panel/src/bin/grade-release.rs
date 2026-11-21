@@ -104,8 +104,9 @@ fn verify_baseline(old: &Value, new: &Value) -> Result<()> {
 }
 fn main() -> Result<()> {
     let argv: Vec<_> = env::args().skip(1).collect();
-    let [tokenizer, capture, stock, pred, out] = argv.as_slice() else {
-        return Err("TOKENIZER CAPTURE_DIR STOCK_COMBINED PREDICTIONS OUT".into());
+    let remaining = argv.first().is_some_and(|arg| arg == "--remaining");
+    let [tokenizer, capture, stock, pred, out] = &argv[usize::from(remaining)..] else {
+        return Err("[--remaining] TOKENIZER CAPTURE_DIR STOCK_COMBINED PREDICTIONS OUT".into());
     };
     let bytes = fs::read(tokenizer)?;
     if format!("{:x}", Sha256::digest(&bytes)) != TOKENIZER {
@@ -152,7 +153,7 @@ fn main() -> Result<()> {
         {
             return Err(format!("case binding: {id}").into());
         }
-        let pair_state = json!([job, home, turns[0], turns.len()]);
+        let pair_state = json!([job, home, turns[0], turns.len(), case["wording"]]);
         let (state, classes) = pairs
             .entry(pair.to_owned())
             .or_insert_with(|| (pair_state.clone(), BTreeSet::new()));
@@ -196,8 +197,28 @@ fn main() -> Result<()> {
             return Err("ordinary history or stock mismatch".into());
         }
         verify_baseline(&original["combined"], &p["baseline"])?;
-        for name in ["baseline", "signal", "forced"] {
-            let arm = &p[name];
+        let arms = if remaining {
+            let (correct, swapped) = if intent == "stop" {
+                ("nothing", "home")
+            } else {
+                ("home", "nothing")
+            };
+            row["correct_state"] = json!(correct);
+            row["swapped_state"] = json!(swapped);
+            [
+                ("baseline", "baseline"),
+                ("correct", correct),
+                ("swapped", swapped),
+            ]
+        } else {
+            [
+                ("baseline", "baseline"),
+                ("signal", "signal"),
+                ("forced", "forced"),
+            ]
+        };
+        for (name, key) in arms {
+            let arm = &p[key];
             let reply = ids(&arm["reply"])?;
             if reply.len() > 48
                 || reply
