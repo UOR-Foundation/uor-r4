@@ -1,0 +1,193 @@
+[
+  {
+    "entry": {
+      "action": "rebased",
+      "actual_source": 9,
+      "actual_token": 911,
+      "eligible": true,
+      "incoming_cursor": 5,
+      "index": 8,
+      "inherited_source": 6,
+      "inherited_token": 900,
+      "job_period_index": 4,
+      "lookup_cursor": 5,
+      "rebased": true,
+      "replacement_cursor": 8,
+      "requested_source": 9
+    },
+    "fixture": "native_next_rebase",
+    "reply": [
+      2997,
+      1541,
+      435,
+      400,
+      16,
+      617,
+      2097,
+      315,
+      911,
+      912,
+      1
+    ],
+    "successor": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      912,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      9,
+      912,
+      3,
+      0,
+      0,
+      0,
+      0,
+      10,
+      912
+    ]
+  },
+  {
+    "discarded": true,
+    "empty_read": false,
+    "entry": {
+      "action": "rebased",
+      "actual_source": 9,
+      "actual_token": 911,
+      "eligible": true,
+      "incoming_cursor": 5,
+      "index": 8,
+      "inherited_source": 6,
+      "inherited_token": 900,
+      "job_period_index": 4,
+      "lookup_cursor": 5,
+      "rebased": true,
+      "replacement_cursor": 8,
+      "requested_source": 9
+    },
+    "fixture": "retry_guard_reset"
+  },
+  {
+    "discarded": false,
+    "empty_read": true,
+    "entry": {
+      "action": "rebased",
+      "actual_source": 9,
+      "actual_token": 911,
+      "eligible": true,
+      "incoming_cursor": 5,
+      "index": 8,
+      "inherited_source": 6,
+      "inherited_token": 900,
+      "job_period_index": 4,
+      "lookup_cursor": 5,
+      "rebased": true,
+      "replacement_cursor": 8,
+      "requested_source": 9
+    },
+    "fixture": "retry_guard_reset"
+  },
+  {
+    "cap": {
+      "job_period_index": 4,
+      "opener_matched": 3,
+      "phase": "ready",
+      "policy": "rebase",
+      "requested_source": 9
+    },
+    "entry": {
+      "action": "non_next",
+      "actual_source": 6,
+      "actual_token": 900,
+      "eligible": false,
+      "incoming_cursor": 5,
+      "index": 8,
+      "inherited_source": 6,
+      "inherited_token": 900,
+      "job_period_index": 4,
+      "lookup_cursor": 5,
+      "rebased": false,
+      "replacement_cursor": null,
+      "requested_source": 9
+    },
+    "fixture": "no_trigger_non_next_and_cap",
+    "no_job": {
+      "job_period_index": null,
+      "opener_matched": 0,
+      "phase": "dormant",
+      "policy": "rebase",
+      "requested_source": 9
+    },
+    "wrong": {
+      "job_period_index": 4,
+      "opener_matched": 0,
+      "phase": "closed",
+      "policy": "rebase",
+      "requested_source": 9
+    }
+  },
+  {
+    "entry": {
+      "action": "rebased",
+      "actual_source": 9,
+      "actual_token": 900,
+      "eligible": true,
+      "incoming_cursor": 5,
+      "index": 8,
+      "inherited_source": 6,
+      "inherited_token": 900,
+      "job_period_index": 4,
+      "lookup_cursor": 5,
+      "rebased": true,
+      "replacement_cursor": 8,
+      "requested_source": 9
+    },
+    "fixture": "same_id_new_source",
+    "reply": [
+      2997,
+      1541,
+      435,
+      400,
+      16,
+      617,
+      2097,
+      315,
+      900,
+      912,
+      1
+    ],
+    "successor": [
+      0,
+      0,
+      1223,
+      0,
+      0,
+      912,
+      0,
+      2,
+      3142779526,
+      3456110592,
+      0,
+      0,
+      0,
+      1,
+      9,
+      912,
+      3,
+      0,
+      0,
+      0,
+      0,
+      10,
+      912
+    ]
+  }
+]

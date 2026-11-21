@@ -126,13 +126,70 @@ fn verify_retry(blanket: &Value, selective: &Value) -> Result<()> {
     }
     Ok(())
 }
+// Every pass starts at the original prompt. Only an earlier real entry
+// intervention can explain the appearance or disappearance of a retry pass.
+fn verify_home_entry(prior: &Value, candidate: &Value) -> Result<()> {
+    let old = array(&prior["passes"])?;
+    let new = array(&candidate["passes"])?;
+    if new.is_empty()
+        || new.len() > 2
+        || candidate["empty_read_retry"] != (new.len() == 2)
+        || candidate["reply"] != new.last().unwrap()["reply"]
+        || candidate["steps"] != new.last().unwrap()["steps"]
+    {
+        return Err("invalid retained home-entry pass".into());
+    }
+    let mut changed = false;
+    for (i, pass) in new.iter().enumerate() {
+        if pass["discarded"] != (i + 1 < new.len()) {
+            return Err("invalid home-entry pass disposition".into());
+        }
+        let Some(reference) = old.get(i) else {
+            if changed {
+                continue;
+            }
+            return Err("additional pass before any home entry".into());
+        };
+        let steps = array(&pass["steps"])?;
+        let stock = array(&reference["steps"])?;
+        let entry = &pass["home_entry"];
+        if entry["rebased"] == true {
+            let k = entry["index"].as_u64().ok_or("missing entry index")? as usize;
+            let row = steps.get(k).ok_or("entry beyond reply")?;
+            let original = stock.get(k).ok_or("entry beyond original pass")?;
+            if steps[..k] != stock[..k]
+                || row["proposal_raw"] != original["proposal_raw"]
+                || row["entry"] != original["entry"]
+                || row["incoming_cursor"] != original["incoming_cursor"]
+                || row["source"] != entry["requested_source"]
+                || row["emitted"] != entry["actual_token"]
+            {
+                return Err(
+                    "home entry differs before intervention or selected wrong source".into(),
+                );
+            }
+            changed = true;
+        } else {
+            for (key, value) in reference.as_object().ok_or("invalid prior pass")? {
+                if pass.get(key) != Some(value) {
+                    return Err(format!("unchanged home pass differs in {key}").into());
+                }
+            }
+        }
+    }
+    if !changed && old.len() != new.len() {
+        return Err("retry count changed without intervention".into());
+    }
+    Ok(())
+}
 fn main() -> Result<()> {
     let argv: Vec<_> = env::args().skip(1).collect();
+    let home_entry = argv.first().is_some_and(|flag| flag == "--home-entry");
     let (remaining, tokenizer, capture, stock, reference, pred, out) = match argv.as_slice() {
-        [flag, t, c, s, r, p, o] if flag == "--retry" => (true,t,c,s,Some(r),p,o),
+        [flag, t, c, s, r, p, o] if flag == "--retry" || home_entry => (true,t,c,s,Some(r),p,o),
         [flag, t, c, s, p, o] if flag == "--remaining" => (true,t,c,s,None,p,o),
         [t,c,s,p,o] => (false,t,c,s,None,p,o),
-        _ => return Err("expected [--remaining] TOKENIZER CAPTURE STOCK PRED OUT or --retry TOKENIZER CAPTURE STOCK BLANKET SELECTIVE OUT".into()),
+        _ => return Err("expected [--remaining] TOKENIZER CAPTURE STOCK PRED OUT or --retry/--home-entry TOKENIZER CAPTURE STOCK REFERENCE PRED OUT".into()),
     };
     let bytes = fs::read(tokenizer)?;
     if format!("{:x}", Sha256::digest(&bytes)) != TOKENIZER {
@@ -229,9 +286,15 @@ fn main() -> Result<()> {
             if blanket["prompt"] != p["prompt"] {
                 return Err("retry policy prompt mismatch".into());
             }
-            verify_baseline(&original["combined"], &blanket["baseline"])?;
-            for name in ["baseline", "nothing", "home"] {
-                verify_retry(&blanket[name], &p[name])?;
+            if home_entry {
+                for name in ["baseline", "nothing", "home"] {
+                    verify_home_entry(&blanket[name], &p[name])?;
+                }
+            } else {
+                verify_baseline(&original["combined"], &blanket["baseline"])?;
+                for name in ["baseline", "nothing", "home"] {
+                    verify_retry(&blanket[name], &p[name])?;
+                }
             }
         } else {
             verify_baseline(&original["combined"], &p["baseline"])?;
