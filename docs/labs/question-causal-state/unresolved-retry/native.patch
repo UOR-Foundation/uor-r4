@@ -1,0 +1,281 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -45,6 +45,10 @@
+ mod remaining_form;
+ pub use remaining_form::FormLookup;
+ use remaining_form::{FormState, RowTier, HOME_FORM};
++#[path = "retry.rs"]
++mod retry;
++pub use retry::RetryPolicy;
++use retry::{ReadWitness, RetryTrace};
+
+ fn invalid(message: impl Into<String>) -> Error {
+     Error::Invalid(format!("conjunction: {}", message.into()))
+@@ -645,14 +649,27 @@
+     wide: bool,
+     before: Option<u16>,
+ ) -> Option<usize> {
++    pointer_read(at, back, ahead, wide, before).ok()
++}
++
++fn pointer_read(
++    at: &Place,
++    back: u8,
++    ahead: u8,
++    wide: bool,
++    before: Option<u16>,
++) -> std::result::Result<usize, &'static str> {
+     let tokens = at.tokens;
+-    let anchor = at.start.checked_sub(1 + usize::from(back))?;
++    let anchor = at
++        .start
++        .checked_sub(1 + usize::from(back))
++        .ok_or("anchor_before_prompt")?;
+     let low = at.floor + usize::from(wide);
+     if anchor < low {
+-        return None;
++        return Err("anchor_outside_window");
+     }
+     if ahead == 0 {
+-        return Some(anchor);
++        return Ok(anchor);
+     }
+     let reach = usize::from(ahead);
+     let key = tokens[anchor];
+@@ -683,23 +700,27 @@
+         StandBy::Latest => {
+             let stand = (low..anchor)
+                 .rev()
+-                .find(|&place| wide_holds(place) && tokens[place] == key)?;
++                .find(|&place| wide_holds(place) && tokens[place] == key)
++                .ok_or("no_native_stand")?;
+             stand + reach
+         }
+         _ => {
+             (low..anchor)
+                 .rev()
+                 .filter(|&place| place + reach < anchor)
+-                .find(|&place| wide_holds(place) && holds(place))?
++                .find(|&place| wide_holds(place) && holds(place))
++                .ok_or("no_bound_stand")?
+                 + reach
+         }
+     };
+     if source >= anchor {
+-        return None;
++        return Err("source_crosses_anchor");
+     }
+     match before {
+-        Some(word) if by == StandBy::Latest && tokens[source - 1] != u32::from(word) => None,
+-        _ => Some(source),
++        Some(word) if by == StandBy::Latest && tokens[source - 1] != u32::from(word) => {
++            Err("predecessor_mismatch")
++        }
++        _ => Ok(source),
+     }
+ }
+
+@@ -810,6 +831,10 @@
+     /// Live slots with their counts, most often right first (the lower slot
+     /// on a tie).
+     fn ranked(&self, precise: bool) -> impl Iterator<Item = (Entry, u32)> + '_ {
++        self.ranked_slots(precise)
++            .map(|slot| (self.entry[slot], self.count[slot]))
++    }
++    fn ranked_slots(&self, precise: bool) -> impl Iterator<Item = usize> + '_ {
+         let mut slots: [usize; MAX_SLOTS] = std::array::from_fn(|slot| slot);
+         // Right of the times it named anything, with one doubt added so two
+         // lucky reads do not outrank a long record.
+@@ -825,10 +850,7 @@
+                 .then(is_token(a).cmp(&is_token(b)))
+                 .then(by_count)
+         });
+-        slots
+-            .into_iter()
+-            .filter(|&slot| self.count[slot] > 0)
+-            .map(|slot| (self.entry[slot], self.count[slot]))
++        slots.into_iter().filter(|&slot| self.count[slot] > 0)
+     }
+     /// The first ranked slot, right at least `least` times, that names
+     /// anything here. Its place is the one any such slot read that token
+@@ -867,21 +889,28 @@
+     /// True when the best slot (right at least `least` times) is a pointer
+     /// or the copy read and it names nothing here: the row is about to
+     /// answer from a lower slot for a fact the context does not hold.
+-    fn empty_read(&self, at: &Place, least: u32) -> bool {
+-        self.ranked(at.stand.reads.precise)
+-            .find(|&(_, count)| count >= least)
+-            .is_some_and(|(entry, _)| {
+-                matches!(entry, Entry::Pointer { .. } | Entry::Copy) && entry.name(at).is_none()
+-            })
++    fn failed_read(&self, at: &Place, least: u32) -> Option<(usize, usize)> {
++        let (rank, slot) = self
++            .ranked_slots(at.stand.reads.precise)
++            .enumerate()
++            .find(|&(_, slot)| self.count[slot] >= least)?;
++        let entry = self.entry[slot];
++        (matches!(entry, Entry::Pointer { .. } | Entry::Copy) && entry.name(at).is_none())
++            .then_some((rank, slot))
+     }
+     /// The place the first ranked copying slot, right at least `least`
+     /// times, read `target` from.
+     fn source_of(&self, at: &Place, target: u32, least: u32) -> Option<usize> {
+-        self.ranked(at.stand.reads.precise)
+-            .filter(|&(_, count)| count >= least)
+-            .filter_map(|(entry, _)| entry.name(at))
+-            .find(|named| named.token == target && named.source.is_some())
+-            .and_then(|named| named.source)
++        self.source_read(at, target, least)
++            .and_then(|(_, _, named)| named.source)
++    }
++
++    fn source_read(&self, at: &Place, target: u32, least: u32) -> Option<(usize, usize, Named)> {
++        self.ranked_slots(at.stand.reads.precise)
++            .enumerate()
++            .filter(|&(_, slot)| self.count[slot] >= least)
++            .filter_map(|(rank, slot)| self.entry[slot].name(at).map(|named| (rank, slot, named)))
++            .find(|(_, _, named)| named.token == target && named.source.is_some())
+     }
+     fn insert(&mut self, entry: Entry) {
+         if let Some(slot) = (0..MAX_SLOTS).find(|&slot| self.count[slot] == 0) {
+@@ -1335,7 +1364,7 @@
+         empty: bool,
+         missed: &mut bool,
+     ) -> Option<(Named, usize, Hit)> {
+-        self.answer_with_lookup(forms, history, at, empty, missed, None)
++        self.answer_with_lookup(forms, history, at, empty, missed, None, None)
+     }
+
+     fn answer_with_lookup(
+@@ -1346,6 +1375,7 @@
+         empty: bool,
+         missed: &mut bool,
+         mut lookup: Option<&mut FormLookup>,
++        mut retry_trace: Option<&mut RetryTrace>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = history.address();
+@@ -1368,7 +1398,18 @@
+                     )
+                 });
+                 let Some(row) = row else { continue };
+-                *missed |= row.empty_read(at, ROW_RIGHT);
++                if let Some((rank, slot)) = row.failed_read(at, ROW_RIGHT) {
++                    *missed = true;
++                    if let Some(retry_trace) = retry_trace.as_deref_mut() {
++                        let key = HeldKey {
++                            form,
++                            history,
++                            tail,
++                            empty,
++                        };
++                        retry_trace.record(at, tier, key, index, row, rank, slot);
++                    }
++                }
+                 let Some((mut named, standing)) =
+                     screened.as_ref().unwrap_or(row).best(at, ROW_RIGHT)
+                 else {
+@@ -1387,6 +1428,32 @@
+                 }
+             }
+             let (mut named, index, _) = found?;
++            if named.source.is_some() {
++                if let Some(retry_trace) = retry_trace
++                    .as_deref_mut()
++                    .filter(|trace| trace.has_pending())
++                {
++                    let form = forms[index];
++                    if let Some(row) = row_of(form) {
++                        let key = HeldKey {
++                            form,
++                            history,
++                            tail,
++                            empty,
++                        };
++                        let least = if reads.explain { 1 } else { ROW_RIGHT };
++                        retry_trace.witness(ReadWitness::from_row(
++                            at,
++                            key,
++                            index,
++                            row,
++                            named,
++                            least,
++                            "selected_row",
++                        ));
++                    }
++                }
++            }
+             if reads.agree && named.source.is_none() {
+                 named.source = forms.iter().enumerate().find_map(|(index, &form)| {
+                     let row = row_of(form);
+@@ -1404,7 +1471,29 @@
+                             "agreement",
+                         );
+                     }
+-                    row?.source_of(at, named.token, ROW_RIGHT)
++                    let row = row?;
++                    let (_, _, source_read) = row.source_read(at, named.token, ROW_RIGHT)?;
++                    if let Some(retry_trace) = retry_trace
++                        .as_deref_mut()
++                        .filter(|trace| trace.has_pending())
++                    {
++                        let key = HeldKey {
++                            form,
++                            history,
++                            tail,
++                            empty,
++                        };
++                        retry_trace.witness(ReadWitness::from_row(
++                            at,
++                            key,
++                            index,
++                            row,
++                            source_read,
++                            ROW_RIGHT,
++                            "agreement",
++                        ));
++                    }
++                    source_read.source
+                 });
+             }
+             let hit = Hit {
+@@ -1743,20 +1832,18 @@
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, &history, &at, empty));
+             }
+-            let held = if let Some(lookup) = lookup.as_mut() {
+-                let held = self.answer_with_lookup(
+-                    active_forms,
+-                    &history,
+-                    &at,
+-                    empty,
+-                    &mut missed,
+-                    Some(lookup),
+-                );
++            let held = self.answer_with_lookup(
++                active_forms,
++                &history,
++                &at,
++                empty,
++                &mut missed,
++                lookup.as_mut(),
++                diagnostic.as_deref_mut().map(|trace| &mut trace.retry),
++            );
++            if let Some(lookup) = lookup.as_mut() {
+                 lookup.finish_forms(missed);
+-                held
+-            } else {
+-                self.answer(active_forms, &history, &at, empty, &mut missed)
+-            };
++            }
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -1772,6 +1859,7 @@
+                     let Some(token) = ladder.next(seen, true) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.exhaustion = decision;
++                            diagnostic.retry.finish_step(None, None, &at, self.eos);
+                             if lookup.is_some() {
+                                 diagnostic.form_lookup = lookup;
+                             }
