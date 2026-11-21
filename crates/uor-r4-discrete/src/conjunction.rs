@@ -1661,9 +1661,8 @@ impl Asked {
                     empty: false,
                 };
                 self.rows.get(&key).is_some_and(|row| {
-                    row.ranked(self.stand.reads.precise).any(|(entry, count)| {
-                        entry == Entry::Token(self.eos) && count >= ROW_RIGHT
-                    })
+                    row.ranked(self.stand.reads.precise)
+                        .any(|(entry, count)| entry == Entry::Token(self.eos) && count >= ROW_RIGHT)
                 })
             };
             let marks = CLASS_FORM | OPEN_FORM | TRUNK_FORM;
