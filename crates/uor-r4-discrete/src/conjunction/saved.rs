@@ -984,7 +984,8 @@ mod tests {
         let (bytes, _) = reader.to_bytes(1);
         let saved = Reader::from_bytes(&bytes)?;
         assert_eq!(saved.asked.frames().len(), reader.asked.frames().len());
-        assert_eq!(saved.reply_routed(&reworded, 8).0, reply);
+        let (again, _, _) = saved.reply_routed(&reworded, 8);
+        assert_eq!(again, reply);
         Ok(())
     }
 
