@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "passes": 128,
+    "copied_period": 96,
+    "release_steps": 96,
+    "release_to_eos": 12,
+    "release_exhaustions": 0,
+    "stopped_at_cap_with_pending": 0,
+    "forced_replacements": 0,
+    "natural_eos_at_release": 12,
+    "cleared_lookup_on_release": 0
+  },
+  "signal": {
+    "passes": 128,
+    "copied_period": 96,
+    "release_steps": 96,
+    "release_to_eos": 12,
+    "release_exhaustions": 0,
+    "stopped_at_cap_with_pending": 0,
+    "forced_replacements": 0,
+    "natural_eos_at_release": 12,
+    "cleared_lookup_on_release": 96
+  },
+  "forced": {
+    "passes": 128,
+    "copied_period": 96,
+    "release_steps": 96,
+    "release_to_eos": 96,
+    "release_exhaustions": 0,
+    "stopped_at_cap_with_pending": 0,
+    "forced_replacements": 84,
+    "natural_eos_at_release": 12,
+    "cleared_lookup_on_release": 0
+  },
+  "matched_release_decisions": 96,
+  "signal_stock_token_changes": 0,
+  "signal_stock_route_changes": 0
+}

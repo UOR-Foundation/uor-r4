@@ -1,0 +1,3 @@
+14fad1e16b3d784276d722a7fda144732d4da43e2eeae04ece4158f1fe81c30c  ../shipped.patch
+add55ff80760abd4498b370bf70baeeae5df05535e018ad325ebb30d8f997921  crates/uor-r4-discrete/src/conjunction.rs
+66d0df0fb84693165e4fe8af8e004958d8eac85e3aca6708b260f9abf29ec0f7  crates/uor-r4-discrete/src/conjunction/free.rs
