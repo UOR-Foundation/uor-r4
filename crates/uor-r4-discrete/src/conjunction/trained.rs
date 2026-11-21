@@ -49,6 +49,34 @@ pub fn runs(eligible: &[usize]) -> Vec<[usize; 2]> {
     runs
 }
 
+/// The replies TRAIN counts and writes held rows for, as `[start, end)` in
+/// stream order: every run of adjacent TRAIN targets, and every told turn's
+/// EOS as a reply of that one token. A told turn is a turn answered with
+/// nothing: its EOS is no TRAIN target, and the token before it is a token
+/// of the turn (no TRAIN target, not an EOS and not the BOS). The suffix
+/// rows are written from the TRAIN targets alone.
+pub fn replies(tokens: &[u32], eligible: &[usize], bos: u32, eos: u32) -> Vec<[usize; 2]> {
+    let given = runs(eligible);
+    let mut replies: Vec<[usize; 2]> = Vec::with_capacity(given.len());
+    let mut place = 1;
+    let told = |from: usize, to: usize, replies: &mut Vec<[usize; 2]>| {
+        for at in from.max(1)..to {
+            if tokens[at] == eos && tokens[at - 1] != eos && tokens[at - 1] != bos {
+                replies.push([at, at + 1]);
+            }
+        }
+    };
+    for run in given {
+        // The token after a reply is not a turn's: a reply cut short of its
+        // EOS is not a told turn.
+        told(place, run[0], &mut replies);
+        replies.push(run);
+        place = run[1] + 1;
+    }
+    told(place, tokens.len(), &mut replies);
+    replies
+}
+
 /// Every pair's TRAIN targets in stream order. `keys` rises; pair `p` owns
 /// `positions[offsets[p]..offsets[p + 1]]`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -403,6 +431,19 @@ mod tests {
     }
 
     /// Tables of every row and slot make the reader they were taken from,
+
+    #[test]
+    fn a_told_turn_is_a_reply_of_its_eos() {
+        // BOS 5 6 EOS | BOS EOS | BOS 7 [8 9] EOS | BOS 7 [8 EOS] EOS 5 EOS
+        let tokens = [0, 5, 6, 1, 0, 1, 0, 7, 8, 9, 1, 0, 7, 8, 1, 1, 5, 1];
+        let eligible = [8, 9, 13, 14];
+        let found = replies(&tokens, &eligible, 0, 1);
+        // The turn told, the reply cut short of its EOS, the whole reply and
+        // the turn told last. A lone BOS is no turn; an EOS after an EOS and
+        // the EOS a cut reply stops before are no told turns.
+        assert_eq!(found, [[3, 4], [8, 10], [13, 15], [17, 18]]);
+        assert_eq!(runs(&eligible), [[8, 10], [13, 15]]);
+    }
     /// map for map and byte for byte; one changed count is told apart.
     #[test]
     fn tables_make_the_reader_they_were_taken_from() -> Result<()> {

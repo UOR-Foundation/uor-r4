@@ -114,7 +114,7 @@ pub fn train(
     }
     let small = |value: usize| u32::try_from(value).map_err(|_| invalid("a size is past u32"));
     small(tokens.len())?;
-    let runs = trained::runs(eligible);
+    let runs = trained::replies(tokens, eligible, bos, eos);
     let run_start: Vec<u32> = runs.iter().map(|run| run[0] as u32).collect();
     let pairs = trained::pairs(tokens, eligible, window, bos);
     let stride = window + limit;

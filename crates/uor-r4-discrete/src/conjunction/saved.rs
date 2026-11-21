@@ -367,13 +367,9 @@ impl Reader {
         for &position in eligible {
             ladder.write(window_at(tokens, position, window, bos), tokens[position]);
         }
-        let mut runs: Vec<[usize; 2]> = Vec::new();
-        for &position in eligible {
-            match runs.last_mut() {
-                Some(run) if run[1] == position => run[1] = position + 1,
-                _ => runs.push([position, position + 1]),
-            }
-        }
+        // A told turn's EOS is a reply of one token: its forms are kept and
+        // the EOS is written under them (`Asked::frames`).
+        let runs = super::trained::replies(tokens, eligible, bos, eos);
         let mut asked = Asked::new(window, bos, eos)
             .with_codes(codes.to_vec())?
             .with_trunk(trunk)?
@@ -912,7 +908,8 @@ mod tests {
             Update::InOrder,
             trunk,
         )?;
-        assert_eq!(trained.replies, 22);
+        // 22 replies TRAIN gives and the 13 told turns ("x IS v DOT").
+        assert_eq!(trained.replies, 35);
         assert_eq!(trained.replies_with_an_empty_read, 9);
         let prompts = vec![
             told(60, 61)[..10].to_vec(),
@@ -921,6 +918,59 @@ mod tests {
             told(21, 41)[..10].to_vec(),
         ];
         Ok((reader, prompts))
+    }
+
+    /// TRAIN tells `BOS 10 11 12 v 20 21` (answered with nothing), asks
+    /// `30 31 22` and answers `40 v`.
+    fn told_stream() -> (Vec<u32>, Vec<usize>) {
+        let mut tokens = Vec::new();
+        let mut eligible = Vec::new();
+        for index in 0..16u32 {
+            tokens.extend([0, 10, 11, 12, 50 + index, 20, 21, 1, 30, 31, 22]);
+            let at = tokens.len();
+            tokens.extend([40, 50 + index, 1]);
+            eligible.extend(at..at + 3);
+        }
+        (tokens, eligible)
+    }
+
+    #[test]
+    fn a_reader_holds_the_frames_of_the_turns_train_told() -> Result<()> {
+        let (tokens, eligible) = told_stream();
+        let (reader, trained) = Reader::train_by(
+            &tokens,
+            &eligible,
+            128,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        // Sixteen replies and the sixteen told turns before them.
+        assert_eq!(trained.replies, 32);
+        assert!(!reader.asked.frames().is_empty());
+        let told = [0, 10, 11, 12, 90, 20, 21, 1, 30, 31, 22];
+        assert_eq!(reader.reply(&told, 8), [40, 90, 1]);
+        // A word more in the told turn: read as the frame TRAIN told.
+        let reworded = [0, 10, 99, 11, 12, 90, 20, 21, 1, 30, 31, 22];
+        let (reply, _, way) = reader.reply_routed(&reworded, 8);
+        assert_eq!(way.told, 1);
+        assert_eq!(reply, [40, 90, 1]);
+        // The saved file holds the frames too.
+        let (bytes, _) = reader.to_bytes(1);
+        let saved = Reader::from_bytes(&bytes)?;
+        assert_eq!(saved.asked.frames().len(), reader.asked.frames().len());
+        assert_eq!(saved.reply_routed(&reworded, 8).0, reply);
+        Ok(())
     }
 
     #[test]
