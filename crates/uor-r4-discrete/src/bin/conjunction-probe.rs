@@ -543,6 +543,118 @@ fn m2_reword(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// conjunction-probe reader-route TOKENS_U16 MASK_U8 EOS LEAST REPORT_JSON PANEL_JSON OUT_PANEL_JSON
+///
+/// A host check of `conjunction::route` in front of a saved reader. The
+/// turns TRAIN asked at least LEAST times are kept; every panel prompt whose
+/// reply in REPORT_JSON (a `reader-replies` report of the same panel) takes
+/// its first place from the ladder, so that no held row answered, has its
+/// asked turn replaced by the nearest kept turn, unless two kept turns are as
+/// near as each other. Prompts a row answered are written unchanged, as are
+/// the references. The routed panel is then read
+/// by `reader-replies` again.
+fn reader_route(args: &[String]) -> Result<(), String> {
+    use sha2::{Digest, Sha256};
+    use uor_r4_discrete::conjunction::{route::Routes, FORM_TOKENS};
+
+    if args.len() != 8 {
+        return Err(
+            "usage: conjunction-probe reader-route TOKENS_U16 MASK_U8 EOS LEAST REPORT_JSON PANEL_JSON OUT_PANEL_JSON"
+                .into(),
+        );
+    }
+    let read = |path: &String| std::fs::read(path).map_err(|e| format!("{path}: {e}"));
+    let hex = |bytes: &[u8]| bytes.iter().map(|b| format!("{b:02x}")).collect::<String>();
+    let number = |text: &String| text.parse::<u32>().map_err(|e| format!("{text}: {e}"));
+    let tokens: Vec<u32> = uor_r4_discrete::w2_capacity::parse_uort_tokens(&read(&args[1])?)?
+        .into_iter()
+        .map(u32::from)
+        .collect();
+    let mask = read(&args[2])?;
+    if mask.len() != tokens.len() {
+        return Err("the mask and the stream differ in length".into());
+    }
+    let starts = (0..tokens.len()).filter(|&at| mask[at] != 0 && (at == 0 || mask[at - 1] == 0));
+    let routes = Routes::count(
+        &tokens,
+        starts,
+        number(&args[3])?,
+        FORM_TOKENS,
+        number(&args[4])?,
+    );
+    let report: serde_json::Value =
+        serde_json::from_slice(&read(&args[5])?).map_err(|e| format!("{}: {e}", args[5]))?;
+    let panel_bytes = read(&args[6])?;
+    if report["panel_sha256"].as_str()
+        != Some(hex(Sha256::digest(&panel_bytes).as_slice()).as_str())
+    {
+        return Err("the report is not of this panel".into());
+    }
+    let panel: Vec<serde_json::Value> =
+        serde_json::from_slice(&panel_bytes).map_err(|e| format!("{}: {e}", args[6]))?;
+    let trace = report["trace"]
+        .as_array()
+        .ok_or("the report has no trace")?;
+    if trace.len() != panel.len() {
+        return Err("the report's trace is not one line a panel row".into());
+    }
+    if std::path::Path::new(&args[7]).exists() {
+        return Err(format!("{} already exists", args[7]));
+    }
+
+    let mut unanswered = 0u64;
+    let mut routed = 0u64;
+    let mut tied = 0u64;
+    let mut distances = std::collections::BTreeMap::<u32, u64>::new();
+    let mut rows = Vec::with_capacity(panel.len());
+    // One line a row: the kept turn, the distance, the tied turns and the
+    // next distance; null where the prompt was not routed.
+    let mut each = Vec::with_capacity(panel.len());
+    for (row, steps) in panel.iter().zip(trace) {
+        let mut prompt: Vec<u32> = serde_json::from_value(row["prompt"].clone())
+            .map_err(|e| format!("{}: {e}", row["id"]))?;
+        let mut taken = serde_json::Value::Null;
+        if steps[0].as_str() == Some("ladder") {
+            unanswered += 1;
+            if let Some((tokens, how)) = routes.route(&prompt) {
+                taken = serde_json::json!([how.turn, how.distance, how.tied, how.next]);
+                // Two kept turns as near as each other name no route.
+                if how.tied > 1 {
+                    tied += 1;
+                } else {
+                    routed += 1;
+                    *distances.entry(how.distance).or_default() += 1;
+                    prompt = tokens;
+                }
+            }
+        }
+        each.push(taken);
+        rows.push(serde_json::json!({
+            "id": row["id"],
+            "prompt": prompt,
+            "reference": row["reference"],
+        }));
+    }
+    let out = serde_json::to_vec(&rows).map_err(|e| e.to_string())?;
+    std::fs::write(&args[7], &out).map_err(|e| format!("{}: {e}", args[7]))?;
+    println!(
+        "{}",
+        serde_json::json!({
+            "kept_turns": routes.len(),
+            "rows": panel.len(),
+            "first_place_from_the_ladder": unanswered,
+            "routed": routed,
+            "left_on_a_tie": tied,
+            "routed_by_distance": distances,
+            "routes": each,
+            "reader_sha256": report["reader_sha256"],
+            "panel_sha256": report["panel_sha256"],
+            "routed_panel_sha256": hex(Sha256::digest(&out).as_slice()),
+        })
+    );
+    Ok(())
+}
+
 /// A segment with only the fields the format reads.
 fn strip(segment: &serde_json::Value) -> serde_json::Value {
     match segment["kind"].as_str() {
@@ -1323,6 +1435,8 @@ fn main() -> ExitCode {
         m2_format(&args)
     } else if args.first().map(String::as_str) == Some("m2-reword") {
         m2_reword(&args)
+    } else if args.first().map(String::as_str) == Some("reader-route") {
+        reader_route(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu") {
         reader_gpu(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu-train") {
