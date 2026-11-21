@@ -1,0 +1,19 @@
+{
+  "rows": 192,
+  "passes": 288,
+  "retained_entered": 96,
+  "retained_stop": {
+    "complete": 96,
+    "not_entered": 96
+  },
+  "retained_terminal": {
+    "cap": 94,
+    "eos": 98
+  },
+  "retained_period": 96,
+  "retained_period_owned": 0,
+  "retained_release": {
+    "ladder": 96
+  },
+  "retained_release_eos": 42
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "intent": "continue",
+    "rows": 64,
+    "max": 17
+  },
+  {
+    "intent": "extend",
+    "rows": 64,
+    "max": 25
+  },
+  {
+    "intent": "stop",
+    "rows": 64,
+    "max": 9
+  }
+]

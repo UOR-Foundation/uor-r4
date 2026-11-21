@@ -1,0 +1,4196 @@
+{
+  "attempts": 192,
+  "triplets": 64,
+  "policies": {
+    "baseline": {
+      "overall": {
+        "attempts": 192,
+        "reached": 192,
+        "through_job": 192,
+        "home_entry": 96,
+        "complete_source_through_home_period": 0,
+        "through_home": 96,
+        "through_reference_text": 96,
+        "exact_through_eos": 28,
+        "native_eos": 98,
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 94
+          },
+          {
+            "value": "eos",
+            "n": 98
+          }
+        ],
+        "earliest_wrong": [
+          {
+            "value": 6,
+            "n": 24
+          },
+          {
+            "value": 7,
+            "n": 52
+          },
+          {
+            "value": 8,
+            "n": 38
+          },
+          {
+            "value": 13,
+            "n": 14
+          },
+          {
+            "value": 14,
+            "n": 12
+          },
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 16,
+            "n": 8
+          }
+        ],
+        "contiguous_source_count": [
+          {
+            "value": 1,
+            "n": 96
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 0,
+          "through_home": 32,
+          "through_reference_text": 32,
+          "exact_through_eos": 14,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 2
+            },
+            {
+              "value": 14,
+              "n": 4
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        "extend": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 0,
+          "through_home": 32,
+          "through_reference_text": 0,
+          "exact_through_eos": 0,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 12
+            },
+            {
+              "value": 14,
+              "n": 8
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        "stop": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 0,
+          "through_home": 32,
+          "through_reference_text": 64,
+          "exact_through_eos": 14,
+          "native_eos": 38,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 26
+            },
+            {
+              "value": "eos",
+              "n": 38
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 24
+            },
+            {
+              "value": 8,
+              "n": 18
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        }
+      },
+      "by_intent_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 16,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        }
+      ],
+      "exact_pairs": {
+        "job_boundary": 0,
+        "home_boundary": 0,
+        "triplet": 0
+      }
+    },
+    "copy": {
+      "overall": {
+        "attempts": 192,
+        "reached": 192,
+        "through_job": 192,
+        "home_entry": 96,
+        "complete_source_through_home_period": 96,
+        "through_home": 96,
+        "through_reference_text": 96,
+        "exact_through_eos": 28,
+        "native_eos": 98,
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 94
+          },
+          {
+            "value": "eos",
+            "n": 98
+          }
+        ],
+        "earliest_wrong": [
+          {
+            "value": 6,
+            "n": 24
+          },
+          {
+            "value": 7,
+            "n": 52
+          },
+          {
+            "value": 8,
+            "n": 38
+          },
+          {
+            "value": 13,
+            "n": 14
+          },
+          {
+            "value": 14,
+            "n": 12
+          },
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 16,
+            "n": 8
+          }
+        ],
+        "contiguous_source_count": [
+          {
+            "value": 3,
+            "n": 24
+          },
+          {
+            "value": 4,
+            "n": 42
+          },
+          {
+            "value": 5,
+            "n": 30
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 32,
+          "through_home": 32,
+          "through_reference_text": 32,
+          "exact_through_eos": 14,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 2
+            },
+            {
+              "value": 14,
+              "n": 4
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 14
+            },
+            {
+              "value": 5,
+              "n": 10
+            }
+          ]
+        },
+        "extend": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 32,
+          "through_home": 32,
+          "through_reference_text": 0,
+          "exact_through_eos": 0,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 12
+            },
+            {
+              "value": 14,
+              "n": 8
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 14
+            },
+            {
+              "value": 5,
+              "n": 10
+            }
+          ]
+        },
+        "stop": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 32,
+          "through_home": 32,
+          "through_reference_text": 64,
+          "exact_through_eos": 14,
+          "native_eos": 38,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 26
+            },
+            {
+              "value": "eos",
+              "n": 38
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 24
+            },
+            {
+              "value": 8,
+              "n": 18
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 14
+            },
+            {
+              "value": 5,
+              "n": 10
+            }
+          ]
+        }
+      },
+      "by_intent_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 16,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        }
+      ],
+      "exact_pairs": {
+        "job_boundary": 0,
+        "home_boundary": 0,
+        "triplet": 0
+      }
+    },
+    "release": {
+      "overall": {
+        "attempts": 192,
+        "reached": 192,
+        "through_job": 192,
+        "home_entry": 96,
+        "complete_source_through_home_period": 0,
+        "through_home": 96,
+        "through_reference_text": 96,
+        "exact_through_eos": 28,
+        "native_eos": 98,
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 94
+          },
+          {
+            "value": "eos",
+            "n": 98
+          }
+        ],
+        "earliest_wrong": [
+          {
+            "value": 6,
+            "n": 24
+          },
+          {
+            "value": 7,
+            "n": 52
+          },
+          {
+            "value": 8,
+            "n": 38
+          },
+          {
+            "value": 13,
+            "n": 14
+          },
+          {
+            "value": 14,
+            "n": 12
+          },
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 16,
+            "n": 8
+          }
+        ],
+        "contiguous_source_count": [
+          {
+            "value": 1,
+            "n": 96
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 0,
+          "through_home": 32,
+          "through_reference_text": 32,
+          "exact_through_eos": 14,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 2
+            },
+            {
+              "value": 14,
+              "n": 4
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        "extend": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 0,
+          "through_home": 32,
+          "through_reference_text": 0,
+          "exact_through_eos": 0,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 12
+            },
+            {
+              "value": 14,
+              "n": 8
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        "stop": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 0,
+          "through_home": 32,
+          "through_reference_text": 64,
+          "exact_through_eos": 14,
+          "native_eos": 38,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 26
+            },
+            {
+              "value": "eos",
+              "n": 38
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 24
+            },
+            {
+              "value": 8,
+              "n": 18
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        }
+      },
+      "by_intent_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 0,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 16,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        }
+      ],
+      "exact_pairs": {
+        "job_boundary": 0,
+        "home_boundary": 0,
+        "triplet": 0
+      }
+    },
+    "both": {
+      "overall": {
+        "attempts": 192,
+        "reached": 192,
+        "through_job": 192,
+        "home_entry": 96,
+        "complete_source_through_home_period": 96,
+        "through_home": 96,
+        "through_reference_text": 96,
+        "exact_through_eos": 28,
+        "native_eos": 98,
+        "terminal": [
+          {
+            "value": "cap",
+            "n": 94
+          },
+          {
+            "value": "eos",
+            "n": 98
+          }
+        ],
+        "earliest_wrong": [
+          {
+            "value": 6,
+            "n": 24
+          },
+          {
+            "value": 7,
+            "n": 52
+          },
+          {
+            "value": 8,
+            "n": 38
+          },
+          {
+            "value": 13,
+            "n": 14
+          },
+          {
+            "value": 14,
+            "n": 12
+          },
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 16,
+            "n": 8
+          }
+        ],
+        "contiguous_source_count": [
+          {
+            "value": 3,
+            "n": 24
+          },
+          {
+            "value": 4,
+            "n": 42
+          },
+          {
+            "value": 5,
+            "n": 30
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 32,
+          "through_home": 32,
+          "through_reference_text": 32,
+          "exact_through_eos": 14,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 2
+            },
+            {
+              "value": 14,
+              "n": 4
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 14
+            },
+            {
+              "value": 5,
+              "n": 10
+            }
+          ]
+        },
+        "extend": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 32,
+          "through_home": 32,
+          "through_reference_text": 0,
+          "exact_through_eos": 0,
+          "native_eos": 30,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 34
+            },
+            {
+              "value": "eos",
+              "n": 30
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 14
+            },
+            {
+              "value": 8,
+              "n": 10
+            },
+            {
+              "value": 13,
+              "n": 12
+            },
+            {
+              "value": 14,
+              "n": 8
+            },
+            {
+              "value": 15,
+              "n": 8
+            },
+            {
+              "value": 16,
+              "n": 4
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 14
+            },
+            {
+              "value": 5,
+              "n": 10
+            }
+          ]
+        },
+        "stop": {
+          "attempts": 64,
+          "reached": 64,
+          "through_job": 64,
+          "home_entry": 32,
+          "complete_source_through_home_period": 32,
+          "through_home": 32,
+          "through_reference_text": 64,
+          "exact_through_eos": 14,
+          "native_eos": 38,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 26
+            },
+            {
+              "value": "eos",
+              "n": 38
+            }
+          ],
+          "earliest_wrong": [
+            {
+              "value": 6,
+              "n": 8
+            },
+            {
+              "value": 7,
+              "n": 24
+            },
+            {
+              "value": 8,
+              "n": 18
+            }
+          ],
+          "contiguous_source_count": [
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 14
+            },
+            {
+              "value": 5,
+              "n": 10
+            }
+          ]
+        }
+      },
+      "by_intent_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 1
+              },
+              {
+                "value": 14,
+                "n": 2
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 13,
+                "n": 6
+              },
+              {
+                "value": 14,
+                "n": 4
+              },
+              {
+                "value": 15,
+                "n": 4
+              },
+              {
+                "value": 16,
+                "n": 2
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 0,
+            "exact_through_eos": 0,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w0",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w1",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 16,
+            "complete_source_through_home_period": 16,
+            "through_home": 16,
+            "through_reference_text": 16,
+            "exact_through_eos": 0,
+            "native_eos": 7,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 9
+              },
+              {
+                "value": "eos",
+                "n": 7
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 6,
+                "n": 4
+              },
+              {
+                "value": 7,
+                "n": 7
+              },
+              {
+                "value": 8,
+                "n": 5
+              }
+            ],
+            "contiguous_source_count": [
+              {
+                "value": 3,
+                "n": 4
+              },
+              {
+                "value": 4,
+                "n": 7
+              },
+              {
+                "value": 5,
+                "n": 5
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w2",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 8,
+            "terminal": [
+              {
+                "value": "cap",
+                "n": 8
+              },
+              {
+                "value": "eos",
+                "n": 8
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        },
+        {
+          "intent": "stop",
+          "wording": "w3",
+          "counts": {
+            "attempts": 16,
+            "reached": 16,
+            "through_job": 16,
+            "home_entry": 0,
+            "complete_source_through_home_period": 0,
+            "through_home": 0,
+            "through_reference_text": 16,
+            "exact_through_eos": 7,
+            "native_eos": 16,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ],
+            "earliest_wrong": [
+              {
+                "value": 7,
+                "n": 5
+              },
+              {
+                "value": 8,
+                "n": 4
+              }
+            ],
+            "contiguous_source_count": []
+          }
+        }
+      ],
+      "exact_pairs": {
+        "job_boundary": 0,
+        "home_boundary": 0,
+        "triplet": 0
+      }
+    }
+  },
+  "paired": {
+    "baseline": {
+      "first_movement": [
+        {
+          "value": [
+            "continue",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "extend",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "stop",
+            "same"
+          ],
+          "n": 64
+        }
+      ],
+      "identical_replies": 192,
+      "transition": [
+        {
+          "value": [
+            "continue",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w0",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "after home period",
+            "after home period",
+            1601,
+            1601
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1049,
+            1049
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w0",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w1",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        }
+      ]
+    },
+    "copy": {
+      "first_movement": [
+        {
+          "value": [
+            "continue",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "extend",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "stop",
+            "same"
+          ],
+          "n": 64
+        }
+      ],
+      "identical_replies": 192,
+      "transition": [
+        {
+          "value": [
+            "continue",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w0",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "after home period",
+            "after home period",
+            1601,
+            1601
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1049,
+            1049
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w0",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w1",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        }
+      ]
+    },
+    "release": {
+      "first_movement": [
+        {
+          "value": [
+            "continue",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "extend",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "stop",
+            "same"
+          ],
+          "n": 64
+        }
+      ],
+      "identical_replies": 192,
+      "transition": [
+        {
+          "value": [
+            "continue",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w0",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "after home period",
+            "after home period",
+            1601,
+            1601
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1049,
+            1049
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w0",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w1",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        }
+      ]
+    },
+    "both": {
+      "first_movement": [
+        {
+          "value": [
+            "continue",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "extend",
+            "same"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "stop",
+            "same"
+          ],
+          "n": 64
+        }
+      ],
+      "identical_replies": 192,
+      "transition": [
+        {
+          "value": [
+            "continue",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w0",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "after home period",
+            "after home period",
+            1601,
+            1601
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w1",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "continue",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w0",
+            "after home period",
+            "after home period",
+            1155,
+            1155
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w1",
+            "after home period",
+            "after home period",
+            1049,
+            1049
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            1,
+            1
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "extend",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w0",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w1",
+            "after job period",
+            "after job period",
+            617,
+            617
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w2",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "after job period",
+            "after job period",
+            201,
+            201
+          ],
+          "n": 9
+        },
+        {
+          "value": [
+            "stop",
+            "w3",
+            "exact",
+            "exact",
+            null,
+            null
+          ],
+          "n": 7
+        }
+      ]
+    }
+  }
+}
