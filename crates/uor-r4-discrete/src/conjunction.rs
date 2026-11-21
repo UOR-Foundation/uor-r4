@@ -1103,6 +1103,9 @@ pub struct Asked {
     /// The whole turns among the kept forms, read out on the first routed
     /// read. Not saved: the forms hold them.
     routes: std::sync::OnceLock<route::Routes>,
+    /// The frames of the told turns among the kept forms, read out on the
+    /// first routed read. Not saved: the forms and rows hold them.
+    frames: std::sync::OnceLock<route::Frames>,
 }
 
 impl Asked {
@@ -1120,6 +1123,7 @@ impl Asked {
             seen: HashMap::new(),
             rows: HashMap::new(),
             routes: Default::default(),
+            frames: Default::default(),
         }
     }
     pub fn forms(&self) -> usize {
@@ -1638,17 +1642,66 @@ impl Asked {
         tokens.extend(self.routes().turn(how.turn));
         Some((tokens, how))
     }
-    /// As [`Asked::reply_traced`] with the route taken first, and the route.
+    /// The frames of the turns TRAIN told: the kept forms with a run left
+    /// out whose reply TRAIN gave as nothing (the row at the reply's first
+    /// place answers with the EOS), each read back as the tokens before the
+    /// run and after it. A reply is written under the most specific kept
+    /// forms of its turn alone, so these are the frames that leave least
+    /// out. Empty beside a trunk key.
+    pub fn frames(&self) -> &route::Frames {
+        self.frames.get_or_init(|| {
+            let start = History::default().address();
+            let told = |form: u32| {
+                let key = HeldKey {
+                    form,
+                    history: start,
+                    tail: AT_START,
+                    empty: false,
+                };
+                self.rows
+                    .get(&key)
+                    .and_then(|row| row.ranked(self.stand.reads.precise).next())
+                    .is_some_and(|(entry, count)| {
+                        entry == Entry::Token(self.eos) && count >= ROW_RIGHT
+                    })
+            };
+            let marks = CLASS_FORM | OPEN_FORM | TRUNK_FORM;
+            let frames = self
+                .seen
+                .iter()
+                .filter(|&(form, &id)| {
+                    self.trunk.is_none()
+                        && form.gap_len > 0
+                        && form.gap_len & marks == 0
+                        && told(id)
+                })
+                .map(|(form, _)| {
+                    let mut head = form.kept();
+                    let tail = head.split_off(usize::from(form.gap_at));
+                    (head, tail)
+                });
+            route::Frames::of(frames, self.eos)
+        })
+    }
+    /// As [`Asked::reply_traced`] with the routes taken first, and the
+    /// routes: every told turn is read as its nearest frame
+    /// ([`route::Frames::route`]), then the asked turn as [`Asked::routed`]
+    /// reads it.
     pub fn reply_routed(
         &self,
         ladder: &Ladder,
         prompt: &[u32],
         limit: usize,
-    ) -> (Vec<u32>, Vec<String>, Option<route::Routed>) {
-        let routed = self.routed(prompt);
-        let read = routed.as_ref().map_or(prompt, |(tokens, _)| tokens);
+    ) -> (Vec<u32>, Vec<String>, route::Way) {
+        let (prompt, told) = self.frames().route(prompt);
+        let routed = self.routed(&prompt);
+        let read = routed.as_ref().map_or(&prompt, |(tokens, _)| tokens);
         let (reply, _, trace) = self.reply_traced(ladder, read, limit);
-        (reply, trace, routed.map(|(_, how)| how))
+        let way = route::Way {
+            told,
+            asked: routed.map(|(_, how)| how),
+        };
+        (reply, trace, way)
     }
     /// As [`Asked::reply`], with the raw words of every step
     /// ([`STEP_WORDS`] a reply token) and whether the reply was read again

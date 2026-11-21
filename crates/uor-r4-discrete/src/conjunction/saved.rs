@@ -424,13 +424,14 @@ impl Reader {
         reply
     }
 
-    /// As [`Reader::reply_traced`], with an asked turn no held row answers
-    /// routed to the nearest turn TRAIN asked often, and that route.
+    /// As [`Reader::reply_traced`], with every told turn read as its nearest
+    /// frame and an asked turn no held row answers routed to the nearest
+    /// turn TRAIN asked often, and those routes.
     pub fn reply_routed(
         &self,
         prompt: &[u32],
         limit: usize,
-    ) -> (Vec<u32>, Vec<String>, Option<super::route::Routed>) {
+    ) -> (Vec<u32>, Vec<String>, super::route::Way) {
         self.asked.reply_routed(&self.ladder, prompt, limit)
     }
 

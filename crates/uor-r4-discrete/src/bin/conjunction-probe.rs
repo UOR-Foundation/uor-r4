@@ -655,6 +655,78 @@ fn reader_route(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// A pre-pass in front of a saved reader, for the told turns: every frame
+/// the TRAIN stream's told turns hold often (a told turn is one whose EOS
+/// stands outside the reply mask: it is answered with nothing) is counted
+/// over the first `TURNS` of them, and each panel prompt is written with its
+/// told turns read as their nearest frames. References are unchanged.
+fn reader_told(args: &[String]) -> Result<(), String> {
+    use uor_r4_discrete::conjunction::{route::Frames, FORM_GAP};
+
+    if args.len() != 8 {
+        return Err(
+            "usage: conjunction-probe reader-told TOKENS_U16 MASK_U8 EOS LEAST TURNS PANEL_JSON OUT_PANEL_JSON"
+                .into(),
+        );
+    }
+    let read = |path: &String| std::fs::read(path).map_err(|e| format!("{path}: {e}"));
+    let number = |text: &String| text.parse::<u32>().map_err(|e| format!("{text}: {e}"));
+    let tokens: Vec<u32> = uor_r4_discrete::w2_capacity::parse_uort_tokens(&read(&args[1])?)?
+        .into_iter()
+        .map(u32::from)
+        .collect();
+    let mask = read(&args[2])?;
+    if mask.len() != tokens.len() {
+        return Err("the mask and the stream differ in length".into());
+    }
+    let eos = number(&args[3])?;
+    let ends: Vec<usize> = (1..tokens.len())
+        .filter(|&at| tokens[at] == eos && mask[at] == 0 && tokens[at - 1] != eos)
+        .take(number(&args[5])? as usize)
+        .collect();
+    let frames = Frames::count(
+        &tokens,
+        ends.iter().copied(),
+        eos,
+        64,
+        FORM_GAP,
+        number(&args[4])?,
+    );
+    let panel: Vec<serde_json::Value> =
+        serde_json::from_slice(&read(&args[6])?).map_err(|e| format!("{}: {e}", args[6]))?;
+    if std::path::Path::new(&args[7]).exists() {
+        return Err(format!("{} already exists", args[7]));
+    }
+    let mut told_rows = 0u64;
+    let mut told_turns = 0u64;
+    let mut rows = Vec::with_capacity(panel.len());
+    for row in &panel {
+        let prompt: Vec<u32> = serde_json::from_value(row["prompt"].clone())
+            .map_err(|e| format!("{}: {e}", row["id"]))?;
+        let (prompt, told) = frames.route(&prompt);
+        told_rows += u64::from(told > 0);
+        told_turns += u64::from(told);
+        rows.push(serde_json::json!({
+            "id": row["id"],
+            "prompt": prompt,
+            "reference": row["reference"],
+        }));
+    }
+    let out = serde_json::to_vec(&rows).map_err(|e| e.to_string())?;
+    std::fs::write(&args[7], &out).map_err(|e| format!("{}: {e}", args[7]))?;
+    println!(
+        "{}",
+        serde_json::json!({
+            "told_turns_counted": ends.len(),
+            "kept_frames": frames.len(),
+            "rows": panel.len(),
+            "rows_with_a_told_turn_read_as_a_frame": told_rows,
+            "told_turns_read_as_a_frame": told_turns,
+        })
+    );
+    Ok(())
+}
+
 /// A segment with only the fields the format reads.
 fn strip(segment: &serde_json::Value) -> serde_json::Value {
     match segment["kind"].as_str() {
@@ -1045,13 +1117,25 @@ fn reader(args: &[String]) -> Result<(), String> {
     if routed {
         // One line a row: the kept turn, the distance, the tied turns and
         // the next distance; null where the prompt was read as given.
+        // The told turns are read as their nearest frames first, as the
+        // routed read takes them; `told` counts them a row.
+        let mut told = Vec::with_capacity(panel.len());
         let routes: Vec<serde_json::Value> = panel
             .iter()
-            .map(|row| match reader.asked.routed(&row.prompt) {
-                Some((_, how)) => serde_json::json!([how.turn, how.distance, how.tied, how.next]),
-                None => serde_json::Value::Null,
+            .map(|row| {
+                let (prompt, frames) = reader.asked.frames().route(&row.prompt);
+                told.push(frames);
+                match reader.asked.routed(&prompt) {
+                    Some((_, how)) => {
+                        serde_json::json!([how.turn, how.distance, how.tied, how.next])
+                    }
+                    None => serde_json::Value::Null,
+                }
             })
             .collect();
+        report["kept_frames"] = serde_json::json!(reader.asked.frames().len());
+        report["told_rows"] = serde_json::json!(told.iter().filter(|&&count| count > 0).count());
+        report["told"] = serde_json::json!(told);
         report["kept_turns"] = serde_json::json!(reader.asked.routes().len());
         report["routed"] =
             serde_json::json!(routes.iter().filter(|route| !route.is_null()).count());
@@ -1465,6 +1549,8 @@ fn main() -> ExitCode {
         m2_reword(&args)
     } else if args.first().map(String::as_str) == Some("reader-route") {
         reader_route(&args)
+    } else if args.first().map(String::as_str) == Some("reader-told") {
+        reader_told(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu") {
         reader_gpu(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu-train") {

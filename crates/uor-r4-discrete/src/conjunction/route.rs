@@ -37,6 +37,201 @@ pub struct Routed {
     pub next: u32,
 }
 
+/// A turn TRAIN asked often with one run of its tokens left out: the tokens
+/// kept before the run and after it. "My job is ▢." is one frame whatever
+/// fills the run.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+struct Frame {
+    head: Vec<u32>,
+    tail: Vec<u32>,
+}
+
+/// The frames of the kept forms, and each head with its tokens sorted.
+#[derive(Debug, Clone, Default)]
+pub struct Frames {
+    eos: u32,
+    frames: Vec<Frame>,
+    sorted: Vec<Vec<u32>>,
+}
+
+/// How a told turn met its nearest frame.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Framed {
+    /// Index of the frame.
+    pub frame: usize,
+    /// Tokens the frame's head and the turn before the cut share.
+    pub shared: u32,
+    /// Tokens they do not share.
+    pub distance: u32,
+    /// Where the left-out run begins in the turn.
+    pub cut: usize,
+}
+
+/// The routes one read took: told turns read as their nearest frame, and the
+/// asked turn's route.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Way {
+    pub told: u32,
+    pub asked: Option<Routed>,
+}
+
+/// Tokens two sorted turns share.
+fn shared(left: &[u32], right: &[u32]) -> u32 {
+    ((left.len() + right.len()) as u32 - apart(left, right)) / 2
+}
+
+impl Frames {
+    /// Keeps every frame of the told turns that end at `ends` seen at least
+    /// `least` times: the turn is the tokens after the latest EOS, at most
+    /// `longest` of them, and a frame leaves out one run of at most `gap`
+    /// tokens with tokens kept on both sides of it.
+    pub fn count(
+        tokens: &[u32],
+        ends: impl Iterator<Item = usize>,
+        eos: u32,
+        longest: usize,
+        gap: usize,
+        least: u32,
+    ) -> Self {
+        let mut seen: HashMap<(&[u32], &[u32]), u32> = HashMap::new();
+        for end in ends {
+            let low = end.saturating_sub(longest);
+            let first = (low..end)
+                .rev()
+                .find(|&place| tokens[place] == eos)
+                .map_or(low, |place| place + 1);
+            let turn = &tokens[first..end];
+            for len in 1..=gap.min(turn.len()) {
+                for at in 1..turn.len() - len {
+                    *seen.entry((&turn[..at], &turn[at + len..])).or_default() += 1;
+                }
+            }
+        }
+        let kept = seen
+            .into_iter()
+            .filter(|&(_, count)| count >= least)
+            .map(|((head, tail), _)| (head.to_vec(), tail.to_vec()));
+        Self::of(kept, eos)
+    }
+    /// The table of these frames, each given as its head and its tail, in
+    /// token order whatever order they are given in. A frame with no head
+    /// or no tail is not kept: the head ends in the word the run follows and
+    /// the tail is where the turn ends.
+    pub fn of(frames: impl Iterator<Item = (Vec<u32>, Vec<u32>)>, eos: u32) -> Self {
+        let mut frames: Vec<Frame> = frames
+            .filter(|(head, tail)| !head.is_empty() && !tail.is_empty())
+            .map(|(head, tail)| Frame { head, tail })
+            .collect();
+        frames.sort_unstable();
+        frames.dedup();
+        let sorted = frames
+            .iter()
+            .map(|frame| {
+                let mut sorted = frame.head.clone();
+                sorted.sort_unstable();
+                sorted
+            })
+            .collect();
+        Self {
+            eos,
+            frames,
+            sorted,
+        }
+    }
+    pub fn len(&self) -> usize {
+        self.frames.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.frames.is_empty()
+    }
+    /// A told turn read as its nearest frame: the frame's head, the run the
+    /// turn holds after the head's last word, and the frame's tail.
+    ///
+    /// A frame meets the turn where the turn ends in the frame's tail and
+    /// the head's last word stands in it with tokens after it; the cut is
+    /// taken after that word. Of the cuts, the one whose turn before it
+    /// shares most tokens with the head is taken, the nearer on a tie.
+    /// `None` where no frame meets the turn, where the turn read that way is
+    /// the turn itself, and where two frames as near as each other read it
+    /// two ways.
+    pub fn told(&self, turn: &[u32]) -> Option<(Vec<u32>, Framed)> {
+        let mut best: Option<(Vec<u32>, Framed)> = None;
+        let mut tied = false;
+        for (index, frame) in self.frames.iter().enumerate() {
+            let Some(body) = turn.len().checked_sub(frame.tail.len()) else {
+                continue;
+            };
+            if turn[body..] != frame.tail[..] {
+                continue;
+            }
+            let last = frame.head[frame.head.len() - 1];
+            let mut before: Vec<u32> = Vec::with_capacity(body);
+            for place in 0..body.saturating_sub(1) {
+                let token = turn[place];
+                let at = before.partition_point(|&held| held < token);
+                before.insert(at, token);
+                if token != last {
+                    continue;
+                }
+                let shared = shared(&before, &self.sorted[index]);
+                let how = Framed {
+                    frame: index,
+                    shared,
+                    distance: (before.len() + frame.head.len()) as u32 - 2 * shared,
+                    cut: place + 1,
+                };
+                let read = || {
+                    let mut read = frame.head.clone();
+                    read.extend(&turn[place + 1..]);
+                    read
+                };
+                let nearer = |held: &Framed| {
+                    how.shared > held.shared
+                        || (how.shared == held.shared && how.distance < held.distance)
+                };
+                match &best {
+                    Some((_, held)) if !nearer(held) => {
+                        let level = how.shared == held.shared && how.distance == held.distance;
+                        if level && best.as_ref().is_some_and(|(kept, _)| *kept != read()) {
+                            tied = true;
+                        }
+                    }
+                    _ => {
+                        best = Some((read(), how));
+                        tied = false;
+                    }
+                }
+            }
+        }
+        best.filter(|(read, _)| !tied && read[..] != *turn)
+    }
+    /// The prompt with every told turn read as its nearest frame, and how
+    /// many were. A told turn is one answered with nothing: it runs from one
+    /// EOS (or the prompt's start) to the next. The asked turn, after the
+    /// last EOS, is left as it is.
+    pub fn route(&self, prompt: &[u32]) -> (Vec<u32>, u32) {
+        let mut tokens = Vec::with_capacity(prompt.len());
+        let mut told = 0;
+        let mut first = 0;
+        for (place, &token) in prompt.iter().enumerate() {
+            if token != self.eos {
+                continue;
+            }
+            match self.told(&prompt[first..place]) {
+                Some((read, _)) => {
+                    tokens.extend(read);
+                    told += 1;
+                }
+                None => tokens.extend(&prompt[first..place]),
+            }
+            tokens.push(token);
+            first = place + 1;
+        }
+        tokens.extend(&prompt[first..]);
+        (tokens, told)
+    }
+}
+
 /// Tokens two sorted turns do not share.
 fn apart(left: &[u32], right: &[u32]) -> u32 {
     let (mut i, mut j, mut shared) = (0, 0, 0);
@@ -189,6 +384,57 @@ mod tests {
         starts.push(tokens.len());
         tokens.extend([99, EOS]);
         Routes::count(&tokens, starts.into_iter(), EOS, 30, 3)
+    }
+
+    /// Two told turns, each told with three values and answered with
+    /// nothing: `10 11 12 ▢ ▢ 20 21` and `10 13 14 ▢ ▢ 20 21`.
+    fn frames() -> Frames {
+        let mut tokens = Vec::new();
+        let mut ends = Vec::new();
+        for value in [[50u32, 51], [52, 53], [54, 55]] {
+            for head in [&[10u32, 11, 12][..], &[10, 13, 14][..]] {
+                tokens.extend(head);
+                tokens.extend(value);
+                tokens.extend([20, 21]);
+                ends.push(tokens.len());
+                tokens.push(EOS);
+            }
+        }
+        Frames::count(&tokens, ends.into_iter(), EOS, 30, 4, 3)
+    }
+
+    #[test]
+    fn a_told_turn_is_read_as_its_nearest_frame() {
+        let frames = frames();
+        // Told as TRAIN told it, with a value TRAIN never gave: left as it
+        // is.
+        assert_eq!(frames.told(&[10, 11, 12, 60, 61, 20, 21]), None);
+        // Two words more before the word the value follows.
+        let (read, how) = frames.told(&[10, 77, 11, 78, 12, 60, 61, 20, 21]).unwrap();
+        assert_eq!(read, [10, 11, 12, 60, 61, 20, 21]);
+        assert_eq!((how.shared, how.distance, how.cut), (3, 2, 5));
+        // The word the value follows is gone: the frames that still meet
+        // the turn read it as it stands.
+        assert_eq!(frames.told(&[10, 11, 77, 60, 61, 20, 21]), None);
+        // A turn that does not end as a told turn ends meets no frame.
+        assert_eq!(frames.told(&[10, 11, 12, 60, 61, 20]), None);
+    }
+
+    #[test]
+    fn told_turns_are_routed_and_the_asked_turn_is_left() {
+        let frames = frames();
+        let prompt = [
+            10, 77, 11, 12, 60, 61, 20, 21, EOS, 10, 13, 14, 62, 63, 20, 21, EOS, 10, 77, 11, 12,
+            60, 61, 20, 21,
+        ];
+        let (read, told) = frames.route(&prompt);
+        let wanted = [
+            10, 11, 12, 60, 61, 20, 21, EOS, 10, 13, 14, 62, 63, 20, 21, EOS, 10, 77, 11, 12, 60,
+            61, 20, 21,
+        ];
+        assert_eq!(read, wanted);
+        assert_eq!(told, 1);
+        assert_eq!(Frames::default().route(&prompt), (prompt.to_vec(), 0));
     }
 
     #[test]
