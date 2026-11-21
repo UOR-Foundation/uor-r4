@@ -18,3 +18,7 @@ The old combined writer is the prior persistent-cursor release; the new writer's
 The complete native trace can be reconstructed from the checked-in JSON Lines using `jq -c --arg mode unpack -f evidence/trace-format.jq evidence/steps.jsonl | jq -s .`. Packing stores all 23 words and the original proposal's source and token when they differ. The release event, incoming/effective cursor and pass metadata are retained. The run verifies equality of every unpacked native JSON object.
 
 The packaged patch omits three lines of leading diff context from the remote run copy. Applying it with no fuzz to the unmodified source produced both Wick source files byte for byte. [Patch and resulting source checksums](evidence/shipped-patch.sha256)
+
+## Result custody
+
+Git records the exact ordinary captures and the losslessly reconstructible traces. Wick retains the uncompressed originals. The private Hugging Face store rejected the archive commit because the account had reached its private storage limit (zero files committed). No private-store readback is claimed. Two checksum-verified archives are preserved in the lab scratch directory `local/codex/value-release/store/`: the raw Wick output and the source/evidence record at Git head `6969f4c60cfb8342c0236e7d5bff74567f7dd76d`. Their intended store path is `results/codex/value-release-2026-11-21-6969f4c6/`. [Staged archive checksums](evidence/store-staging.sha256)
