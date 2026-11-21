@@ -1,0 +1,23 @@
+{
+  "rows": 128,
+  "passes": 192,
+  "retained_lookups": 64,
+  "retained_outcomes": {
+    "form": 64
+  },
+  "retained_raw_winners": {
+    "1223": 64
+  },
+  "retained_eos": 0,
+  "retained_native_job_anchors": 64,
+  "retained_native_job_winner": 64,
+  "retained_placements": {
+    "1223/installed": 64
+  },
+  "retained_reorders": 0,
+  "retained_terminal": {
+    "cap": 48,
+    "eos": 16,
+    "exhausted": 64
+  }
+}

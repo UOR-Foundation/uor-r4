@@ -1,0 +1,117 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -55,6 +55,12 @@
+ #[path = "home_release.rs"]
+ mod home_release;
+ pub use home_release::HomeFactorial;
++#[path = "post_home.rs"]
++mod post_home;
++use post_home::PostHomeProbe;
++pub use post_home::{
++    PostHomePolicy, EOS_FORM as POST_HOME_EOS_FORM, JOB_FORM as POST_HOME_JOB_FORM,
++};
+
+ fn invalid(message: impl Into<String>) -> Error {
+     Error::Invalid(format!("conjunction: {}", message.into()))
+@@ -1370,7 +1376,7 @@
+         empty: bool,
+         missed: &mut bool,
+     ) -> Option<(Named, usize, Hit)> {
+-        self.answer_with_lookup(forms, history, at, empty, missed, None, None)
++        self.answer_with_lookup(forms, history, at, empty, missed, None, None, None)
+     }
+
+     fn answer_with_lookup(
+@@ -1382,18 +1388,22 @@
+         missed: &mut bool,
+         mut lookup: Option<&mut FormLookup>,
+         mut retry_trace: Option<&mut RetryTrace>,
++        overlay: Option<&PostHomeProbe>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = history.address();
+         let reads = at.stand.reads;
+         let mut first = |history: [u128; 2], tail: u32, tier: RowTier, empty: bool| {
+             let row_of = |form: u32| {
+-                self.rows.get(&HeldKey {
++                let key = HeldKey {
+                     form,
+                     history,
+                     tail,
+                     empty,
+-                })
++                };
++                overlay
++                    .and_then(|probe| probe.row(&key))
++                    .or_else(|| self.rows.get(&key))
+             };
+             let mut found: Option<(Named, usize, Standing)> = None;
+             for (index, &form) in forms.iter().enumerate() {
+@@ -1819,14 +1829,37 @@
+                 .as_deref_mut()
+                 .and_then(|trace| trace.home_span.as_mut())
+                 .is_some_and(|span| span.begin_release(tokens.len() - start));
++            let post_home = home_release
++                .then(|| {
++                    let trace = diagnostic.as_deref()?;
++                    let policy = trace.post_home_policy?;
++                    Some(PostHomeProbe::new(
++                        self,
++                        policy,
++                        tokens.len() - start,
++                        forms,
++                        &history,
++                        &at,
++                        empty,
++                        trace.first_step(),
++                    ))
++                })
++                .flatten();
+             let form_state = if home_release {
+-                Some(FormState::Nothing)
++                Some(
++                    diagnostic
++                        .as_deref()
++                        .and_then(|trace| trace.post_home_policy)
++                        .map_or(FormState::Nothing, PostHomePolicy::state),
++                )
+             } else {
+                 diagnostic
+                     .as_deref()
+                     .and_then(|trace| trace.form_state(decision?))
+             };
+-            let active_forms = if form_state == Some(FormState::Home) {
++            let active_forms = if let Some(probe) = post_home.as_ref() {
++                probe.effective_forms.as_slice()
++            } else if form_state == Some(FormState::Home) {
+                 &[HOME_FORM][..]
+             } else {
+                 forms
+@@ -1854,6 +1887,7 @@
+                 &mut missed,
+                 lookup.as_mut(),
+                 diagnostic.as_deref_mut().map(|trace| &mut trace.retry),
++                post_home.as_ref(),
+             );
+             if let Some(lookup) = lookup.as_mut() {
+                 lookup.finish_forms(missed);
+@@ -1878,6 +1912,7 @@
+                             }
+                             diagnostic.retry.finish_step(None, None, &at, self.eos);
+                             if home_release {
++                                diagnostic.post_home_probe = post_home;
+                                 diagnostic.home_release_lookup = lookup;
+                             } else if lookup.is_some() {
+                                 diagnostic.form_lookup = lookup;
+@@ -1919,6 +1954,11 @@
+             if let Some(words) = words.as_deref_mut() {
+                 step_words(words, active_forms, held, empty, &history, &at, named);
+             }
++            if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                if home_release {
++                    diagnostic.post_home_probe = post_home;
++                }
++            }
+             cursor = named.source;
+             history.push(named.token, cursor);
+             tokens.push(named.token);

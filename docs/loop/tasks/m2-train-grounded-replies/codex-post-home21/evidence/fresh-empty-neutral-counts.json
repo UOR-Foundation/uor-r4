@@ -1,0 +1,18 @@
+{
+  "rows": 128,
+  "passes": 192,
+  "retained_lookups": 64,
+  "retained_outcomes": {
+    "ladder": 64
+  },
+  "retained_raw_winners": {},
+  "retained_eos": 8,
+  "retained_native_job_anchors": 64,
+  "retained_native_job_winner": 0,
+  "retained_placements": {},
+  "retained_reorders": 0,
+  "retained_terminal": {
+    "cap": 104,
+    "eos": 24
+  }
+}

@@ -71,7 +71,7 @@ fn source_grade(
     )
 }
 
-pub(super) fn run(args: &[String]) -> Result<()> {
+pub(super) fn run(args: &[String], post_home: bool) -> Result<()> {
     let [tokenizer, capture, results, out] = args else {
         return Err("--home-factorial TOKENIZER CAPTURE RESULTS NEW_OUTPUT".into());
     };
@@ -84,7 +84,22 @@ pub(super) fn run(args: &[String]) -> Result<()> {
     let manifest = load(capture.join("manifest.json"))?;
     let mut spans = read_rows(capture.join("home-source-spans.json"))?;
     let mut preds = BTreeMap::new();
-    for key in POLICIES {
+    let post_home_policies = [
+        "baseline",
+        "empty-neutral",
+        "eos-nothing",
+        "job-nothing",
+        "eos-neutral",
+        "job-neutral",
+        "both-neutral",
+        "both-neutral-reversed",
+    ];
+    let policies = if post_home {
+        post_home_policies.as_slice()
+    } else {
+        POLICIES.as_slice()
+    };
+    for &key in policies {
         preds.insert(
             key,
             read_rows(Path::new(results).join(format!("{key}.json")))?,
@@ -102,7 +117,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         let first = format!(" Your job is {job}.");
         let two = format!("{first} You live in {home}.");
         let answer = match intent {
-            "stop" => first.clone(),
+            "stop" if !post_home => first.clone(),
             "continue" => two.clone(),
             "extend" => format!("{two}{first}"),
             _ => return Err("unknown intent".into()),
@@ -216,9 +231,10 @@ pub(super) fn run(args: &[String]) -> Result<()> {
         }
         grades.push(row);
     }
+    let intents = if post_home { 2 } else { 3 };
     if groups.len() != 64
-        || grades.len() != 192
-        || groups.values().any(|(_, s)| s.len() != 3)
+        || grades.len() != 64 * intents
+        || groups.values().any(|(_, s)| s.len() != intents)
         || !spans.is_empty()
         || preds.values().any(|p| !p.is_empty())
     {
@@ -229,7 +245,7 @@ pub(super) fn run(args: &[String]) -> Result<()> {
             .write(true)
             .create_new(true)
             .open(out)?,
-        &json!({"triplets":groups.len(),"rows":grades}),
+        &json!({(if post_home {"pairs"} else {"triplets"}):groups.len(),"rows":grades}),
     )?;
     Ok(())
 }

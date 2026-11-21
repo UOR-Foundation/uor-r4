@@ -1,0 +1,285 @@
+{
+  "submitted": 64,
+  "raw_form_comparison": [
+    {
+      "value": [
+        "w0",
+        true,
+        true
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "w1",
+        true,
+        true
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "w2",
+        true,
+        true
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "w3",
+        true,
+        true
+      ],
+      "n": 16
+    }
+  ],
+  "reach": [
+    {
+      "value": [
+        "w0",
+        [
+          true,
+          true
+        ]
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "w1",
+        [
+          true,
+          true
+        ]
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "w2",
+        [
+          false,
+          false
+        ]
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "w3",
+        [
+          false,
+          false
+        ]
+      ],
+      "n": 16
+    }
+  ],
+  "reached": [
+    {
+      "wording": "w0",
+      "n": 16,
+      "forms": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "history": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "histories_on_the_way": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "prefix": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "ahead": [
+        {
+          "value": [
+            1155,
+            1155
+          ],
+          "n": 16
+        }
+      ],
+      "ahead_in_changed_part": [
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 16
+        }
+      ],
+      "emitted_from_extra_clause": [
+        {
+          "value": 0,
+          "n": 16
+        }
+      ],
+      "mask": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "retry_flags_equal": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "without_tail": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "query_keys": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "keys_differ_at": [
+        {
+          "value": [],
+          "n": 16
+        }
+      ],
+      "actions": [
+        {
+          "value": [
+            1,
+            1
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            1155,
+            1155
+          ],
+          "n": 14
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "n": 16,
+      "forms": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "history": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "histories_on_the_way": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "prefix": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "ahead": [
+        {
+          "value": [
+            1601,
+            1049
+          ],
+          "n": 16
+        }
+      ],
+      "ahead_in_changed_part": [
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 16
+        }
+      ],
+      "emitted_from_extra_clause": [
+        {
+          "value": 0,
+          "n": 16
+        }
+      ],
+      "mask": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "retry_flags_equal": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "without_tail": [
+        {
+          "value": true,
+          "n": 16
+        }
+      ],
+      "query_keys": [
+        {
+          "value": false,
+          "n": 16
+        }
+      ],
+      "keys_differ_at": [
+        {
+          "value": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "n": 16
+        }
+      ],
+      "actions": [
+        {
+          "value": [
+            1,
+            1
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            1601,
+            1049
+          ],
+          "n": 14
+        }
+      ]
+    }
+  ]
+}

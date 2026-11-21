@@ -1,0 +1,7860 @@
+{
+  "pairs": 64,
+  "attempted": 128,
+  "policies": {
+    "baseline": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 4,
+        "entered_exact": 4,
+        "gained": 0,
+        "lost": 0,
+        "through_text": 32,
+        "changed": 0,
+        "moves": [
+          {
+            "value": "same offset",
+            "n": 128
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 60
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "exact",
+            "n": 4
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 1,
+            "n": 8
+          },
+          {
+            "value": 1049,
+            "n": 14
+          },
+          {
+            "value": 1155,
+            "n": 28
+          },
+          {
+            "value": 1601,
+            "n": 14
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              " G"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              " R"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " G"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " What"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 4,
+          "entered_exact": 4,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 32,
+          "changed": 0,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 28
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "exact",
+              "n": 4
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 4
+            },
+            {
+              "value": 1155,
+              "n": 14
+            },
+            {
+              "value": 1601,
+              "n": 14
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " G"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " What"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 0,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 4
+            },
+            {
+              "value": 1049,
+              "n": 14
+            },
+            {
+              "value": 1155,
+              "n": 14
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                " G"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                " R"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 2,
+            "entered_exact": 2,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 14
+              },
+              {
+                "value": "exact",
+                "n": 2
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1155,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 2,
+            "entered_exact": 2,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 14
+              },
+              {
+                "value": "exact",
+                "n": 2
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1601,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1155,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  " G"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1049,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  " R"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "both-neutral": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 0,
+        "entered_exact": 0,
+        "gained": 0,
+        "lost": 4,
+        "through_text": 32,
+        "changed": 64,
+        "moves": [
+          {
+            "value": "earlier",
+            "n": 4
+          },
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "same offset",
+            "n": 92
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 32
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "later",
+            "n": 32
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 2997,
+            "n": 64
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "later",
+              15,
+              " job",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "later",
+              16,
+              " job",
+              null
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "later",
+              17,
+              " job",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "later",
+              18,
+              " job",
+              null
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 4,
+          "through_text": 32,
+          "changed": 32,
+          "moves": [
+            {
+              "value": "earlier",
+              "n": 4
+            },
+            {
+              "value": "same offset",
+              "n": 60
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 2997,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 32,
+          "moves": [
+            {
+              "value": "later",
+              "n": 32
+            },
+            {
+              "value": "same offset",
+              "n": 32
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "later",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 2997,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "later",
+                15,
+                " job",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "later",
+                16,
+                " job",
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "later",
+                17,
+                " job",
+                null
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "later",
+                18,
+                " job",
+                null
+              ],
+              "n": 8
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 2,
+            "through_text": 16,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "earlier",
+                "n": 2
+              },
+              {
+                "value": "same offset",
+                "n": 14
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 2,
+            "through_text": 16,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "earlier",
+                "n": 2
+              },
+              {
+                "value": "same offset",
+                "n": 14
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "later",
+                  15,
+                  " job",
+                  null
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "later",
+                  16,
+                  " job",
+                  null
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "later",
+                  17,
+                  " job",
+                  null
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "later",
+                  18,
+                  " job",
+                  null
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "later",
+                  15,
+                  " job",
+                  null
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "later",
+                  16,
+                  " job",
+                  null
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "later",
+                  17,
+                  " job",
+                  null
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "later",
+                  18,
+                  " job",
+                  null
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "both-neutral-reversed": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 32,
+        "entered_exact": 32,
+        "gained": 28,
+        "lost": 0,
+        "through_text": 32,
+        "changed": 56,
+        "moves": [
+          {
+            "value": "later",
+            "n": 28
+          },
+          {
+            "value": "same offset",
+            "n": 100
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 32
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "exact",
+            "n": 32
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 1,
+            "n": 64
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 32,
+          "entered_exact": 32,
+          "gained": 28,
+          "lost": 0,
+          "through_text": 32,
+          "changed": 28,
+          "moves": [
+            {
+              "value": "later",
+              "n": 28
+            },
+            {
+              "value": "same offset",
+              "n": 36
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "exact",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 28,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 16,
+            "entered_exact": 16,
+            "gained": 14,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "later",
+                "n": 14
+              },
+              {
+                "value": "same offset",
+                "n": 2
+              }
+            ],
+            "stages": [
+              {
+                "value": "exact",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 16,
+            "entered_exact": 16,
+            "gained": 14,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "later",
+                "n": 14
+              },
+              {
+                "value": "same offset",
+                "n": 2
+              }
+            ],
+            "stages": [
+              {
+                "value": "exact",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "empty-neutral": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 4,
+        "entered_exact": 4,
+        "gained": 0,
+        "lost": 0,
+        "through_text": 32,
+        "changed": 0,
+        "moves": [
+          {
+            "value": "same offset",
+            "n": 128
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 60
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "exact",
+            "n": 4
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 1,
+            "n": 8
+          },
+          {
+            "value": 1049,
+            "n": 14
+          },
+          {
+            "value": 1155,
+            "n": 28
+          },
+          {
+            "value": 1601,
+            "n": 14
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              " G"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              " R"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " G"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " What"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 4,
+          "entered_exact": 4,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 32,
+          "changed": 0,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 28
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "exact",
+              "n": 4
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 4
+            },
+            {
+              "value": 1155,
+              "n": 14
+            },
+            {
+              "value": 1601,
+              "n": 14
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " G"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " What"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 0,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 4
+            },
+            {
+              "value": 1049,
+              "n": 14
+            },
+            {
+              "value": 1155,
+              "n": 14
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                " G"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                " R"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 2,
+            "entered_exact": 2,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 14
+              },
+              {
+                "value": "exact",
+                "n": 2
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1155,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 2,
+            "entered_exact": 2,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 14
+              },
+              {
+                "value": "exact",
+                "n": 2
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1601,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1155,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  " G"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1049,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  " R"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "eos-neutral": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 32,
+        "entered_exact": 32,
+        "gained": 28,
+        "lost": 0,
+        "through_text": 32,
+        "changed": 56,
+        "moves": [
+          {
+            "value": "later",
+            "n": 28
+          },
+          {
+            "value": "same offset",
+            "n": 100
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 32
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "exact",
+            "n": 32
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 1,
+            "n": 64
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 32,
+          "entered_exact": 32,
+          "gained": 28,
+          "lost": 0,
+          "through_text": 32,
+          "changed": 28,
+          "moves": [
+            {
+              "value": "later",
+              "n": 28
+            },
+            {
+              "value": "same offset",
+              "n": 36
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "exact",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 28,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 16,
+            "entered_exact": 16,
+            "gained": 14,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "later",
+                "n": 14
+              },
+              {
+                "value": "same offset",
+                "n": 2
+              }
+            ],
+            "stages": [
+              {
+                "value": "exact",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 16,
+            "entered_exact": 16,
+            "gained": 14,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "later",
+                "n": 14
+              },
+              {
+                "value": "same offset",
+                "n": 2
+              }
+            ],
+            "stages": [
+              {
+                "value": "exact",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "eos-nothing": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 32,
+        "entered_exact": 32,
+        "gained": 28,
+        "lost": 0,
+        "through_text": 32,
+        "changed": 56,
+        "moves": [
+          {
+            "value": "later",
+            "n": 28
+          },
+          {
+            "value": "same offset",
+            "n": 100
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 32
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "exact",
+            "n": 32
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 1,
+            "n": 64
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 32,
+          "entered_exact": 32,
+          "gained": 28,
+          "lost": 0,
+          "through_text": 32,
+          "changed": 28,
+          "moves": [
+            {
+              "value": "later",
+              "n": 28
+            },
+            {
+              "value": "same offset",
+              "n": 36
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "exact",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 28,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 16,
+            "entered_exact": 16,
+            "gained": 14,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "later",
+                "n": 14
+              },
+              {
+                "value": "same offset",
+                "n": 2
+              }
+            ],
+            "stages": [
+              {
+                "value": "exact",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 16,
+            "entered_exact": 16,
+            "gained": 14,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "later",
+                "n": 14
+              },
+              {
+                "value": "same offset",
+                "n": 2
+              }
+            ],
+            "stages": [
+              {
+                "value": "exact",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": []
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 14,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "job-neutral": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 0,
+        "entered_exact": 0,
+        "gained": 0,
+        "lost": 4,
+        "through_text": 32,
+        "changed": 64,
+        "moves": [
+          {
+            "value": "earlier",
+            "n": 4
+          },
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "same offset",
+            "n": 92
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 32
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "later",
+            "n": 32
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 2997,
+            "n": 64
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 1,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "later",
+              15,
+              " job",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "later",
+              16,
+              " job",
+              null
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              "later",
+              17,
+              " job",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "later",
+              18,
+              " job",
+              null
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 4,
+          "through_text": 32,
+          "changed": 32,
+          "moves": [
+            {
+              "value": "earlier",
+              "n": 4
+            },
+            {
+              "value": "same offset",
+              "n": 60
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 2997,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 32,
+          "moves": [
+            {
+              "value": "later",
+              "n": 32
+            },
+            {
+              "value": "same offset",
+              "n": 32
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "later",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 2997,
+              "n": 32
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "later",
+                15,
+                " job",
+                null
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                "later",
+                16,
+                " job",
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                "later",
+                17,
+                " job",
+                null
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "later",
+                18,
+                " job",
+                null
+              ],
+              "n": 8
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 2,
+            "through_text": 16,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "earlier",
+                "n": 2
+              },
+              {
+                "value": "same offset",
+                "n": 14
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 2,
+            "through_text": 16,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "earlier",
+                "n": 2
+              },
+              {
+                "value": "same offset",
+                "n": 14
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " Your"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "later",
+                  15,
+                  " job",
+                  null
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "later",
+                  16,
+                  " job",
+                  null
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "later",
+                  17,
+                  " job",
+                  null
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "later",
+                  18,
+                  " job",
+                  null
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 16,
+            "moves": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "later",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 2997,
+                "n": 16
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 1,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "later",
+                  15,
+                  " job",
+                  null
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "later",
+                  16,
+                  " job",
+                  null
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  "later",
+                  17,
+                  " job",
+                  null
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "later",
+                  18,
+                  " job",
+                  null
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "job-nothing": {
+      "all": {
+        "n": 128,
+        "reached_home": 64,
+        "exact": 4,
+        "entered_exact": 4,
+        "gained": 0,
+        "lost": 0,
+        "through_text": 32,
+        "changed": 0,
+        "moves": [
+          {
+            "value": "same offset",
+            "n": 128
+          }
+        ],
+        "stages": [
+          {
+            "value": "after_home",
+            "n": 60
+          },
+          {
+            "value": "after_job",
+            "n": 64
+          },
+          {
+            "value": "exact",
+            "n": 4
+          }
+        ],
+        "boundary_when_entered": [
+          {
+            "value": 1,
+            "n": 8
+          },
+          {
+            "value": 1049,
+            "n": 14
+          },
+          {
+            "value": 1155,
+            "n": 28
+          },
+          {
+            "value": 1601,
+            "n": 14
+          }
+        ],
+        "entered_third_prefix": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "first_errors": [
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              14,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              " Your",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              15,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              " G"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              " Your",
+              " R"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " G"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              16,
+              "<EOS>",
+              " What"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              " Your",
+              " R"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " G"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_home",
+              17,
+              "<EOS>",
+              " What"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              "after_job",
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              "after_job",
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 28
+          },
+          {
+            "value": [
+              "after_job",
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          }
+        ]
+      },
+      "by_intent": {
+        "continue": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 4,
+          "entered_exact": 4,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 32,
+          "changed": 0,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 28
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            },
+            {
+              "value": "exact",
+              "n": 4
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 4
+            },
+            {
+              "value": 1155,
+              "n": 14
+            },
+            {
+              "value": 1601,
+              "n": 14
+            }
+          ],
+          "entered_third_prefix": [],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                14,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " G"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                "<EOS>",
+                " What"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                "<EOS>",
+                " What"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        },
+        "extend": {
+          "n": 64,
+          "reached_home": 32,
+          "exact": 0,
+          "entered_exact": 0,
+          "gained": 0,
+          "lost": 0,
+          "through_text": 0,
+          "changed": 0,
+          "moves": [
+            {
+              "value": "same offset",
+              "n": 64
+            }
+          ],
+          "stages": [
+            {
+              "value": "after_home",
+              "n": 32
+            },
+            {
+              "value": "after_job",
+              "n": 32
+            }
+          ],
+          "boundary_when_entered": [
+            {
+              "value": 1,
+              "n": 4
+            },
+            {
+              "value": 1049,
+              "n": 14
+            },
+            {
+              "value": 1155,
+              "n": 14
+            }
+          ],
+          "entered_third_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "first_errors": [
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                14,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                15,
+                " Your",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                " G"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                16,
+                " Your",
+                " R"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                " G"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_home",
+                17,
+                " Your",
+                " R"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "\n"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                "after_job",
+                7,
+                " You",
+                "<EOS>"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                "after_job",
+                8,
+                " You",
+                "\n"
+              ],
+              "n": 14
+            },
+            {
+              "value": [
+                "after_job",
+                9,
+                " You",
+                "\n"
+              ],
+              "n": 4
+            }
+          ]
+        }
+      },
+      "exact_pairs": 0,
+      "by_wording": [
+        {
+          "intent": "continue",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 2,
+            "entered_exact": 2,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 14
+              },
+              {
+                "value": "exact",
+                "n": 2
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1155,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " G"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 2,
+            "entered_exact": 2,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 16,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 14
+              },
+              {
+                "value": "exact",
+                "n": 2
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1601,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  "<EOS>",
+                  " What"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "continue",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w0",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1155,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  " G"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  " G"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w1",
+          "counts": {
+            "n": 16,
+            "reached_home": 16,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_home",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [
+              {
+                "value": 1,
+                "n": 2
+              },
+              {
+                "value": 1049,
+                "n": 14
+              }
+            ],
+            "entered_third_prefix": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "first_errors": [
+              {
+                "value": [
+                  "after_home",
+                  14,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  "after_home",
+                  15,
+                  " Your",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  16,
+                  " Your",
+                  " R"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_home",
+                  17,
+                  " Your",
+                  " R"
+                ],
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w2",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        },
+        {
+          "intent": "extend",
+          "wording": "w3",
+          "counts": {
+            "n": 16,
+            "reached_home": 0,
+            "exact": 0,
+            "entered_exact": 0,
+            "gained": 0,
+            "lost": 0,
+            "through_text": 0,
+            "changed": 0,
+            "moves": [
+              {
+                "value": "same offset",
+                "n": 16
+              }
+            ],
+            "stages": [
+              {
+                "value": "after_job",
+                "n": 16
+              }
+            ],
+            "boundary_when_entered": [],
+            "entered_third_prefix": [],
+            "first_errors": [
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "\n"
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  "after_job",
+                  7,
+                  " You",
+                  "<EOS>"
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  "after_job",
+                  8,
+                  " You",
+                  "\n"
+                ],
+                "n": 7
+              },
+              {
+                "value": [
+                  "after_job",
+                  9,
+                  " You",
+                  "\n"
+                ],
+                "n": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
