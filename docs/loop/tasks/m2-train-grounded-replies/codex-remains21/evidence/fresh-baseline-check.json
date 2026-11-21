@@ -1,0 +1,8 @@
+{
+  "rows": 128,
+  "passes": 256,
+  "steps": 8876,
+  "release_steps": 192,
+  "release_exhaustions": 0,
+  "exact_baseline": true
+}
