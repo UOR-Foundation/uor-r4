@@ -920,13 +920,14 @@ mod tests {
         Ok((reader, prompts))
     }
 
-    /// TRAIN tells `BOS 10 11 12 v 20 21` (answered with nothing), asks
-    /// `30 31 22` and answers `40 v`.
+    /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 15 w 20 21` (each
+    /// answered with nothing), asks `30 31 22` and answers `40 v`.
     fn told_stream() -> (Vec<u32>, Vec<usize>) {
         let mut tokens = Vec::new();
         let mut eligible = Vec::new();
         for index in 0..16u32 {
-            tokens.extend([0, 10, 11, 12, 50 + index, 20, 21, 1, 30, 31, 22]);
+            tokens.extend([0, 10, 11, 12, 50 + index, 20, 21, 1]);
+            tokens.extend([13, 14, 15, 70 + index, 20, 21, 1, 30, 31, 22]);
             let at = tokens.len();
             tokens.extend([40, 50 + index, 1]);
             eligible.extend(at..at + 3);
@@ -955,16 +956,30 @@ mod tests {
             Update::Free { passes: 2 },
             None,
         )?;
-        // Sixteen replies and the sixteen told turns before them.
-        assert_eq!(trained.replies, 32);
-        assert!(!reader.asked.frames().is_empty());
-        let told = [0, 10, 11, 12, 90, 20, 21, 1, 30, 31, 22];
-        assert_eq!(reader.reply(&told, 8), [40, 90, 1]);
-        // A word more in the told turn: read as the frame TRAIN told.
-        let reworded = [0, 10, 99, 11, 12, 90, 20, 21, 1, 30, 31, 22];
+        // Sixteen replies and the two told turns before each.
+        assert_eq!(trained.replies, 48);
+        // The first told turn's frames and the second's, whose EOS a copy
+        // of the first's also names.
+        let heads: Vec<u32> = reader
+            .asked
+            .frames()
+            .each()
+            .map(|(head, _)| head[0])
+            .collect();
+        assert!(heads.contains(&0) && heads.contains(&13));
+        // As TRAIN told it: no turn is read as another.
+        let told = [
+            0, 10, 11, 12, 90, 20, 21, 1, 13, 14, 15, 91, 20, 21, 1, 30, 31, 22,
+        ];
+        let (reply, _, way) = reader.reply_routed(&told, 8);
+        assert_eq!((way.told, &reply[..]), (0, &[40, 90, 1][..]));
+        // A word more in each told turn: each is read as the frame TRAIN
+        // told.
+        let reworded = [
+            0, 10, 99, 11, 12, 90, 20, 21, 1, 13, 99, 14, 15, 91, 20, 21, 1, 30, 31, 22,
+        ];
         let (reply, _, way) = reader.reply_routed(&reworded, 8);
-        assert_eq!(way.told, 1);
-        assert_eq!(reply, [40, 90, 1]);
+        assert_eq!((way.told, &reply[..]), (2, &[40, 90, 1][..]));
         // The saved file holds the frames too.
         let (bytes, _) = reader.to_bytes(1);
         let saved = Reader::from_bytes(&bytes)?;

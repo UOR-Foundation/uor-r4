@@ -144,6 +144,12 @@ impl Frames {
     pub fn is_empty(&self) -> bool {
         self.frames.is_empty()
     }
+    /// Every frame as its head and its tail, in table order.
+    pub fn each(&self) -> impl Iterator<Item = (&[u32], &[u32])> {
+        self.frames
+            .iter()
+            .map(|frame| (&frame.head[..], &frame.tail[..]))
+    }
     /// A told turn read as its nearest frame: the frame's head, the run the
     /// turn holds after the head's last word, and the frame's tail.
     ///

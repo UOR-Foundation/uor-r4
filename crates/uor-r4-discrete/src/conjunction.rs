@@ -1644,10 +1644,12 @@ impl Asked {
     }
     /// The frames of the turns TRAIN told: the kept forms with a run left
     /// out whose reply TRAIN gave as nothing (the row at the reply's first
-    /// place answers with the EOS), each read back as the tokens before the
-    /// run and after it. A reply is written under the most specific kept
-    /// forms of its turn alone, so these are the frames that leave least
-    /// out. Empty beside a trunk key.
+    /// place holds the EOS as a token, right [`ROW_RIGHT`] times), each read
+    /// back as the tokens before the run and after it. The EOS need not be
+    /// the row's first slot: after an earlier told turn the copy of that
+    /// turn's EOS is as often right and stands before it. A reply is
+    /// written under the most specific kept forms of its turn alone, so
+    /// these are the frames that leave least out. Empty beside a trunk key.
     pub fn frames(&self) -> &route::Frames {
         self.frames.get_or_init(|| {
             let start = History::default().address();
@@ -1658,12 +1660,11 @@ impl Asked {
                     tail: AT_START,
                     empty: false,
                 };
-                self.rows
-                    .get(&key)
-                    .and_then(|row| row.ranked(self.stand.reads.precise).next())
-                    .is_some_and(|(entry, count)| {
+                self.rows.get(&key).is_some_and(|row| {
+                    row.ranked(self.stand.reads.precise).any(|(entry, count)| {
                         entry == Entry::Token(self.eos) && count >= ROW_RIGHT
                     })
+                })
             };
             let marks = CLASS_FORM | OPEN_FORM | TRUNK_FORM;
             let frames = self

@@ -1134,6 +1134,7 @@ fn reader(args: &[String]) -> Result<(), String> {
             })
             .collect();
         report["kept_frames"] = serde_json::json!(reader.asked.frames().len());
+        report["frames"] = serde_json::json!(reader.asked.frames().each().collect::<Vec<_>>());
         report["told_rows"] = serde_json::json!(told.iter().filter(|&&count| count > 0).count());
         report["told"] = serde_json::json!(told);
         report["kept_turns"] = serde_json::json!(reader.asked.routes().len());
