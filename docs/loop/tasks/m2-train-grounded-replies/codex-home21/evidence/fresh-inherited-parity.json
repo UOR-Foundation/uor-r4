@@ -1,0 +1,29 @@
+[
+  {
+    "arm": "baseline",
+    "rows": 128,
+    "passes": 192,
+    "steps": 7448,
+    "opportunities": 64,
+    "eligible": 64,
+    "exact": true
+  },
+  {
+    "arm": "nothing",
+    "rows": 128,
+    "passes": 192,
+    "steps": 6680,
+    "opportunities": 0,
+    "eligible": 0,
+    "exact": true
+  },
+  {
+    "arm": "home",
+    "rows": 128,
+    "passes": 192,
+    "steps": 9020,
+    "opportunities": 0,
+    "eligible": 0,
+    "exact": true
+  }
+]
