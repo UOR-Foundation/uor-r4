@@ -1,0 +1,7 @@
+{
+  "matched_pairs": 64,
+  "equal_job_spans": 64,
+  "equal_home_spans": 64,
+  "changes_after_home": 64,
+  "shared_first_two_answers": 64
+}
