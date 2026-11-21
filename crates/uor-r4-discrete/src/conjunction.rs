@@ -1680,7 +1680,27 @@ impl Asked {
                     let tail = head.split_off(usize::from(form.gap_at));
                     (head, tail)
                 });
-            route::Frames::of(frames, self.eos)
+            let frames = route::Frames::of(frames, self.eos);
+            // The wording alone: tokens the frames keep that no held row
+            // gives as a token. A value is copied into the reply, so a
+            // token TRAIN told and never gave was never seen in a value.
+            let mut given: Vec<u32> = self
+                .rows
+                .values()
+                .flat_map(|row| row.ranked(self.stand.reads.precise))
+                .filter_map(|(entry, count)| match entry {
+                    Entry::Token(token) if count >= ROW_RIGHT => Some(token),
+                    _ => None,
+                })
+                .collect();
+            given.sort_unstable();
+            given.dedup();
+            let wording = frames
+                .tokens()
+                .into_iter()
+                .filter(|token| given.binary_search(token).is_err())
+                .collect();
+            frames.telling(wording)
         })
     }
     /// As [`Asked::reply_traced`] with the routes taken first, and the

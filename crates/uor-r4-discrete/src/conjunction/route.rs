@@ -52,6 +52,8 @@ pub struct Frames {
     eos: u32,
     frames: Vec<Frame>,
     sorted: Vec<Vec<u32>>,
+    /// Tokens of the wording alone ([`Frames::telling`]), in token order.
+    wording: Vec<u32>,
 }
 
 /// How a told turn met its nearest frame.
@@ -136,6 +138,7 @@ impl Frames {
             eos,
             frames,
             sorted,
+            wording: Vec::new(),
         }
     }
     pub fn len(&self) -> usize {
@@ -143,6 +146,30 @@ impl Frames {
     }
     pub fn is_empty(&self) -> bool {
         self.frames.is_empty()
+    }
+    /// Every token a frame keeps, in token order.
+    pub fn tokens(&self) -> Vec<u32> {
+        let mut tokens: Vec<u32> = self
+            .frames
+            .iter()
+            .flat_map(|frame| frame.head.iter().chain(&frame.tail).copied())
+            .collect();
+        tokens.sort_unstable();
+        tokens.dedup();
+        tokens
+    }
+    /// These frames with `wording` as the tokens of the wording alone:
+    /// tokens the frames keep that are never part of what a run holds. A
+    /// told turn's run is read from after any such tokens that follow the
+    /// frame's last word ([`Frames::told`]).
+    pub fn telling(mut self, mut wording: Vec<u32>) -> Self {
+        wording.sort_unstable();
+        wording.dedup();
+        self.wording = wording;
+        self
+    }
+    pub fn wording(&self) -> &[u32] {
+        &self.wording
     }
     /// Every frame as its head and its tail, in table order.
     pub fn each(&self) -> impl Iterator<Item = (&[u32], &[u32])> {
@@ -155,7 +182,9 @@ impl Frames {
     ///
     /// A frame meets the turn where the turn ends in the frame's tail and
     /// the head's last word stands in it with tokens after it; the cut is
-    /// taken after that word. Of the cuts, the one whose turn before it
+    /// taken after that word and after the tokens of the wording alone that
+    /// follow it ([`Frames::telling`]), short of the run's last token. Of
+    /// the cuts, the one whose turn before it
     /// shares most tokens with the head is taken, the nearer on a tie.
     /// `None` where no frame meets the turn, where the turn read that way is
     /// the turn itself, and where two frames as near as each other read it
@@ -179,16 +208,23 @@ impl Frames {
                 if token != last {
                     continue;
                 }
+                // The run begins after the tokens of the wording alone that
+                // follow the head's last word; its last token is never
+                // taken for one.
+                let mut from = place + 1;
+                while from + 1 < body && self.wording.binary_search(&turn[from]).is_ok() {
+                    from += 1;
+                }
                 let shared = shared(&before, &self.sorted[index]);
                 let how = Framed {
                     frame: index,
                     shared,
                     distance: (before.len() + frame.head.len()) as u32 - 2 * shared,
-                    cut: place + 1,
+                    cut: from,
                 };
                 let read = || {
                     let mut read = frame.head.clone();
-                    read.extend(&turn[place + 1..]);
+                    read.extend(&turn[from..]);
                     read
                 };
                 let nearer = |held: &Framed| {
@@ -424,6 +460,29 @@ mod tests {
         assert_eq!(frames.told(&[10, 11, 77, 60, 61, 20, 21]), None);
         // A turn that does not end as a told turn ends meets no frame.
         assert_eq!(frames.told(&[10, 11, 12, 60, 61, 20]), None);
+    }
+
+    #[test]
+    fn a_run_begins_after_the_wording_that_follows_the_frame() {
+        // 13 is of the wording alone; 14 and 20 are not.
+        let frames = frames().telling(vec![13]);
+        assert_eq!(frames.wording(), [13]);
+        // A word of the wording between the frame's last word and the run.
+        let (read, how) = frames.told(&[10, 11, 12, 13, 60, 61, 20, 21]).unwrap();
+        assert_eq!(read, [10, 11, 12, 60, 61, 20, 21]);
+        assert_eq!(how.cut, 4);
+        // Two of them.
+        let (read, _) = frames.told(&[10, 11, 12, 13, 13, 60, 20, 21]).unwrap();
+        assert_eq!(read, [10, 11, 12, 60, 20, 21]);
+        // A run that opens with a word the frames keep and the wording
+        // alone does not hold is left whole.
+        assert_eq!(frames.told(&[10, 11, 12, 14, 60, 61, 20, 21]), None);
+        assert_eq!(frames.told(&[10, 11, 12, 20, 60, 20, 21]), None);
+        // A run of that one word is the run.
+        assert_eq!(frames.told(&[10, 11, 12, 13, 20, 21]), None);
+        // With no wording named the run begins after the frame's last word.
+        let plain = self::frames();
+        assert_eq!(plain.told(&[10, 11, 12, 13, 60, 61, 20, 21]), None);
     }
 
     #[test]

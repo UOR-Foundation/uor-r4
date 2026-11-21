@@ -920,14 +920,14 @@ mod tests {
         Ok((reader, prompts))
     }
 
-    /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 15 w 20 21` (each
+    /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 40 w 20 21` (each
     /// answered with nothing), asks `30 31 22` and answers `40 v`.
     fn told_stream() -> (Vec<u32>, Vec<usize>) {
         let mut tokens = Vec::new();
         let mut eligible = Vec::new();
         for index in 0..16u32 {
             tokens.extend([0, 10, 11, 12, 50 + index, 20, 21, 1]);
-            tokens.extend([13, 14, 15, 70 + index, 20, 21, 1, 30, 31, 22]);
+            tokens.extend([13, 14, 40, 70 + index, 20, 21, 1, 30, 31, 22]);
             let at = tokens.len();
             tokens.extend([40, 50 + index, 1]);
             eligible.extend(at..at + 3);
@@ -969,14 +969,14 @@ mod tests {
         assert!(heads.contains(&0) && heads.contains(&13));
         // As TRAIN told it: no turn is read as another.
         let told = [
-            0, 10, 11, 12, 90, 20, 21, 1, 13, 14, 15, 91, 20, 21, 1, 30, 31, 22,
+            0, 10, 11, 12, 90, 20, 21, 1, 13, 14, 40, 91, 20, 21, 1, 30, 31, 22,
         ];
         let (reply, _, way) = reader.reply_routed(&told, 8);
         assert_eq!((way.told, &reply[..]), (0, &[40, 90, 1][..]));
         // A word more in each told turn: each is read as the frame TRAIN
         // told.
         let reworded = [
-            0, 10, 99, 11, 12, 90, 20, 21, 1, 13, 99, 14, 15, 91, 20, 21, 1, 30, 31, 22,
+            0, 10, 99, 11, 12, 90, 20, 21, 1, 13, 99, 14, 40, 91, 20, 21, 1, 30, 31, 22,
         ];
         let (reply, _, way) = reader.reply_routed(&reworded, 8);
         assert_eq!((way.told, &reply[..]), (2, &[40, 90, 1][..]));
@@ -985,6 +985,19 @@ mod tests {
         let saved = Reader::from_bytes(&bytes)?;
         assert_eq!(saved.asked.frames().len(), reader.asked.frames().len());
         let (again, _, _) = saved.reply_routed(&reworded, 8);
+        assert_eq!(again, reply);
+        // The wording alone is what TRAIN told and never gave: 40 stands
+        // in the replies, 14 in a told turn only.
+        let wording = reader.asked.frames().wording();
+        assert!(wording.contains(&14) && !wording.contains(&40));
+        // A word of the wording alone after the word the value follows is
+        // not read as the value.
+        let between = [
+            0, 10, 11, 12, 14, 90, 20, 21, 1, 13, 14, 40, 91, 20, 21, 1, 30, 31, 22,
+        ];
+        let (reply, _, way) = reader.reply_routed(&between, 8);
+        assert_eq!((way.told, &reply[..]), (1, &[40, 90, 1][..]));
+        let (again, _, _) = saved.reply_routed(&between, 8);
         assert_eq!(again, reply);
         Ok(())
     }
