@@ -1,0 +1,18 @@
+{
+  "policy": "verified",
+  "n": 192,
+  "identical_first_passes": 192,
+  "first_steps": 7518,
+  "changed_miss_decisions": 96,
+  "different_retained_trajectories": 96,
+  "pass_counts": [
+    [
+      1,
+      96
+    ],
+    [
+      2,
+      96
+    ]
+  ]
+}

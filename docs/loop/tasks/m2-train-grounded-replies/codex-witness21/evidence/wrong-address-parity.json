@@ -1,0 +1,14 @@
+{
+  "policy": "wrong-address",
+  "n": 192,
+  "identical_first_passes": 192,
+  "first_steps": 7518,
+  "changed_miss_decisions": 0,
+  "different_retained_trajectories": 0,
+  "pass_counts": [
+    [
+      2,
+      192
+    ]
+  ]
+}
