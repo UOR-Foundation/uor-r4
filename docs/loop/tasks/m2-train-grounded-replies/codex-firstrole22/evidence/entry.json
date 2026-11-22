@@ -1,0 +1,169 @@
+{
+  "all": [
+    {
+      "arm": "baseline",
+      "complete_requested_openers": 144,
+      "actual_home": 0,
+      "home_requests_this_opener": 0,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [],
+      "first_home_error_after_open": []
+    },
+    {
+      "arm": "neutral",
+      "complete_requested_openers": 144,
+      "actual_home": 0,
+      "home_requests_this_opener": 0,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [],
+      "first_home_error_after_open": []
+    },
+    {
+      "arm": "inferred",
+      "complete_requested_openers": 256,
+      "actual_home": 112,
+      "home_requests_this_opener": 112,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [
+        {
+          "value": [
+            "opener_mismatch",
+            "dormant",
+            true,
+            null
+          ],
+          "n": 112
+        }
+      ],
+      "first_home_error_after_open": [
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            8,
+            2997,
+            955
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            9,
+            2997,
+            955
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 4
+        }
+      ]
+    },
+    {
+      "arm": "inverted",
+      "complete_requested_openers": 32,
+      "actual_home": 112,
+      "home_requests_this_opener": 0,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [],
+      "first_home_error_after_open": []
+    },
+    {
+      "arm": "job",
+      "complete_requested_openers": 144,
+      "actual_home": 0,
+      "home_requests_this_opener": 0,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [],
+      "first_home_error_after_open": []
+    },
+    {
+      "arm": "home",
+      "complete_requested_openers": 144,
+      "actual_home": 288,
+      "home_requests_this_opener": 144,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [
+        {
+          "value": [
+            "opener_mismatch",
+            "dormant",
+            true,
+            null
+          ],
+          "n": 144
+        }
+      ],
+      "first_home_error_after_open": [
+        {
+          "value": [
+            7,
+            2997,
+            1
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            8,
+            2997,
+            1
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            8,
+            2997,
+            955
+          ],
+          "n": 40
+        },
+        {
+          "value": [
+            9,
+            2997,
+            955
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            10,
+            2997,
+            955
+          ],
+          "n": 4
+        }
+      ]
+    },
+    {
+      "arm": "stored",
+      "complete_requested_openers": 144,
+      "actual_home": 0,
+      "home_requests_this_opener": 0,
+      "correctly_opened_home_entry": 0,
+      "correctly_opened_home_rejections": [],
+      "first_home_error_after_open": []
+    }
+  ]
+}

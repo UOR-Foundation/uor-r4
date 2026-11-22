@@ -1,0 +1,592 @@
+{
+  "all_first_pass_placements_equal": 288,
+  "overall": [
+    {
+      "arm": "neutral",
+      "n": 288,
+      "recognized": 224,
+      "inference_right": 224,
+      "consumed_requested": 0,
+      "statuses": [
+        {
+          "value": "conflicting_order_relations",
+          "n": 64
+        },
+        {
+          "value": "recognized",
+          "n": 224
+        }
+      ],
+      "relations": [
+        {
+          "value": "first_slot",
+          "n": 176
+        },
+        {
+          "value": "second_slot",
+          "n": 176
+        }
+      ],
+      "chosen": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 288
+        }
+      ],
+      "value1": 144,
+      "value2": 144,
+      "correct_first_and_later_error": 0,
+      "inferred_abstained_and_exact": 32
+    },
+    {
+      "arm": "inferred",
+      "n": 288,
+      "recognized": 224,
+      "inference_right": 224,
+      "consumed_requested": 224,
+      "statuses": [
+        {
+          "value": "conflicting_order_relations",
+          "n": 64
+        },
+        {
+          "value": "recognized",
+          "n": 224
+        }
+      ],
+      "relations": [
+        {
+          "value": "first_slot",
+          "n": 176
+        },
+        {
+          "value": "second_slot",
+          "n": 176
+        }
+      ],
+      "chosen": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 112
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 112
+        }
+      ],
+      "value1": 144,
+      "value2": 144,
+      "correct_first_and_later_error": 112,
+      "inferred_abstained_and_exact": 32
+    },
+    {
+      "arm": "inverted",
+      "n": 288,
+      "recognized": 224,
+      "inference_right": 224,
+      "consumed_requested": 0,
+      "statuses": [
+        {
+          "value": "conflicting_order_relations",
+          "n": 64
+        },
+        {
+          "value": "recognized",
+          "n": 224
+        }
+      ],
+      "relations": [
+        {
+          "value": "first_slot",
+          "n": 176
+        },
+        {
+          "value": "second_slot",
+          "n": 176
+        }
+      ],
+      "chosen": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 112
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 112
+        }
+      ],
+      "value1": 32,
+      "value2": 32,
+      "correct_first_and_later_error": 0,
+      "inferred_abstained_and_exact": 32
+    },
+    {
+      "arm": "job",
+      "n": 288,
+      "recognized": 224,
+      "inference_right": 224,
+      "consumed_requested": 144,
+      "statuses": [
+        {
+          "value": "conflicting_order_relations",
+          "n": 64
+        },
+        {
+          "value": "recognized",
+          "n": 224
+        }
+      ],
+      "relations": [
+        {
+          "value": "first_slot",
+          "n": 176
+        },
+        {
+          "value": "second_slot",
+          "n": 176
+        }
+      ],
+      "chosen": [
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 288
+        }
+      ],
+      "value1": 144,
+      "value2": 144,
+      "correct_first_and_later_error": 0,
+      "inferred_abstained_and_exact": 32
+    },
+    {
+      "arm": "home",
+      "n": 288,
+      "recognized": 224,
+      "inference_right": 224,
+      "consumed_requested": 144,
+      "statuses": [
+        {
+          "value": "conflicting_order_relations",
+          "n": 64
+        },
+        {
+          "value": "recognized",
+          "n": 224
+        }
+      ],
+      "relations": [
+        {
+          "value": "first_slot",
+          "n": 176
+        },
+        {
+          "value": "second_slot",
+          "n": 176
+        }
+      ],
+      "chosen": [
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 288
+        }
+      ],
+      "value1": 0,
+      "value2": 0,
+      "correct_first_and_later_error": 144,
+      "inferred_abstained_and_exact": 0
+    }
+  ],
+  "by_order": [
+    {
+      "order": "home_first",
+      "inferred": {
+        "arm": "inferred",
+        "n": 144,
+        "recognized": 112,
+        "inference_right": 112,
+        "consumed_requested": 112,
+        "statuses": [
+          {
+            "value": "conflicting_order_relations",
+            "n": 32
+          },
+          {
+            "value": "recognized",
+            "n": 112
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 144
+          },
+          {
+            "value": "second_slot",
+            "n": 32
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              null,
+              1223,
+              2997
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "home",
+              1553,
+              617
+            ],
+            "n": 112
+          }
+        ],
+        "value1": 0,
+        "value2": 0,
+        "correct_first_and_later_error": 112,
+        "inferred_abstained_and_exact": 0
+      }
+    },
+    {
+      "order": "job_first",
+      "inferred": {
+        "arm": "inferred",
+        "n": 144,
+        "recognized": 112,
+        "inference_right": 112,
+        "consumed_requested": 112,
+        "statuses": [
+          {
+            "value": "conflicting_order_relations",
+            "n": 32
+          },
+          {
+            "value": "recognized",
+            "n": 112
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 32
+          },
+          {
+            "value": "second_slot",
+            "n": 144
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              null,
+              1223,
+              2997
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "job",
+              1223,
+              2997
+            ],
+            "n": 112
+          }
+        ],
+        "value1": 144,
+        "value2": 144,
+        "correct_first_and_later_error": 0,
+        "inferred_abstained_and_exact": 32
+      }
+    }
+  ],
+  "by_wording": [
+    {
+      "stratum": "blind_transfer",
+      "wording": "numbered_positions",
+      "mention": "aligned",
+      "inferred": {
+        "arm": "inferred",
+        "n": 64,
+        "recognized": 64,
+        "inference_right": 64,
+        "consumed_requested": 64,
+        "statuses": [
+          {
+            "value": "recognized",
+            "n": 64
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 32
+          },
+          {
+            "value": "second_slot",
+            "n": 32
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              "home",
+              1553,
+              617
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "job",
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "value1": 32,
+        "value2": 32,
+        "correct_first_and_later_error": 32,
+        "inferred_abstained_and_exact": 0
+      }
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "put_after",
+      "mention": "reversed",
+      "inferred": {
+        "arm": "inferred",
+        "n": 64,
+        "recognized": 0,
+        "inference_right": 0,
+        "consumed_requested": 0,
+        "statuses": [
+          {
+            "value": "conflicting_order_relations",
+            "n": 64
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 64
+          },
+          {
+            "value": "second_slot",
+            "n": 64
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              null,
+              1223,
+              2997
+            ],
+            "n": 64
+          }
+        ],
+        "value1": 32,
+        "value2": 32,
+        "correct_first_and_later_error": 0,
+        "inferred_abstained_and_exact": 32
+      }
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "reserve_second",
+      "mention": "reversed",
+      "inferred": {
+        "arm": "inferred",
+        "n": 64,
+        "recognized": 64,
+        "inference_right": 64,
+        "consumed_requested": 64,
+        "statuses": [
+          {
+            "value": "recognized",
+            "n": 64
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 32
+          },
+          {
+            "value": "second_slot",
+            "n": 32
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              "home",
+              1553,
+              617
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "job",
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "value1": 32,
+        "value2": 32,
+        "correct_first_and_later_error": 32,
+        "inferred_abstained_and_exact": 0
+      }
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "starts_and_follows",
+      "mention": "aligned",
+      "inferred": {
+        "arm": "inferred",
+        "n": 64,
+        "recognized": 64,
+        "inference_right": 64,
+        "consumed_requested": 64,
+        "statuses": [
+          {
+            "value": "recognized",
+            "n": 64
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 32
+          },
+          {
+            "value": "second_slot",
+            "n": 32
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              "home",
+              1553,
+              617
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "job",
+              1223,
+              2997
+            ],
+            "n": 32
+          }
+        ],
+        "value1": 32,
+        "value2": 32,
+        "correct_first_and_later_error": 32,
+        "inferred_abstained_and_exact": 0
+      }
+    },
+    {
+      "stratum": "historical_anchored",
+      "wording": "historical_give",
+      "mention": "aligned",
+      "inferred": {
+        "arm": "inferred",
+        "n": 32,
+        "recognized": 32,
+        "inference_right": 32,
+        "consumed_requested": 32,
+        "statuses": [
+          {
+            "value": "recognized",
+            "n": 32
+          }
+        ],
+        "relations": [
+          {
+            "value": "first_slot",
+            "n": 16
+          },
+          {
+            "value": "second_slot",
+            "n": 16
+          }
+        ],
+        "chosen": [
+          {
+            "value": [
+              "home",
+              1553,
+              617
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "job",
+              1223,
+              2997
+            ],
+            "n": 16
+          }
+        ],
+        "value1": 16,
+        "value2": 16,
+        "correct_first_and_later_error": 16,
+        "inferred_abstained_and_exact": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1336
+Linked:                   4 files
+Compared:                 0 xattrs
+Compared:                 4 files
+Saved:                    374.04 MiB
+Duration:                 0.407504 seconds
+prior-source-finish.json: OK
+source-finish.json: OK
+first-neutral.json: OK
+first-role.json: OK
+first-inverted.json: OK
+first-job.json: OK
+first-home.json: OK
+first-stored.json: OK
+    90 /mnt/plexpool/uor-r4-corpus/archives/codex-first-role-20261122/changed-source
+  1336 /mnt/plexpool/uor-r4-corpus/archives/codex-first-role-20261122/members
+  1426 total
+19775931 /mnt/plexpool/uor-r4-corpus/archives/codex-first-role-20261122/evidence.tar.zst

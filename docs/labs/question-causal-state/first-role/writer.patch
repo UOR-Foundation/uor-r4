@@ -1,0 +1,260 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -68,9 +68,11 @@
+ pub use home_release::HomeFactorial;
+ #[path = "post_home.rs"]
+ mod post_home;
++use instruction_carry::first_role;
+ use post_home::PostHomeProbe;
+ #[path = "instruction_carry.rs"]
+ mod instruction_carry;
++pub use first_role::FirstRoleMode;
+ #[path = "third_period.rs"]
+ mod third_period;
+ use instruction_carry::InstructionCarry;
+@@ -2120,6 +2122,15 @@
+                 .map(|diagnostic| diagnostic.begin_decision(index, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
++            let opening = diagnostic
++                .as_deref_mut()
++                .and_then(|trace| trace.first_role.as_mut())
++                .and_then(|opening| {
++                    opening
++                        .consume(index)
++                        .map(|order| (order, opening.rows(self, &history, &at, empty)))
++                });
++            let (opening_order, mut opening_rows) = opening.unzip();
+             let home_release = diagnostic
+                 .as_deref_mut()
+                 .and_then(|trace| trace.home_span.as_mut())
+@@ -2195,7 +2206,9 @@
+                     .as_deref()
+                     .and_then(|trace| trace.form_state(decision?))
+             };
+-            let active_forms = if let Some(order) = &carrier_order {
++            let active_forms = if let Some(order) = &opening_order {
++                &order[..]
++            } else if let Some(order) = &carrier_order {
+                 &order[..]
+             } else if let Some(probe) = post_home.as_ref() {
+                 probe.effective_forms.as_slice()
+@@ -2319,7 +2332,8 @@
+                 .as_ref()
+                 .map(|probe| probe as &dyn RowOverlay)
+                 .or_else(|| third_rows.as_ref().map(|rows| rows as &dyn RowOverlay))
+-                .or_else(|| fourth_eos.as_ref().map(|rows| rows as &dyn RowOverlay));
++                .or_else(|| fourth_eos.as_ref().map(|rows| rows as &dyn RowOverlay))
++                .or_else(|| opening_rows.as_ref().map(|rows| rows as &dyn RowOverlay));
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty, lookup_key));
+             }
+@@ -2337,7 +2351,7 @@
+                     });
+                 (Some(&mut trace.retry), order)
+             });
+-            let compare_stand = carrier_order.map(|_| Stand {
++            let compare_stand = opening_order.or(carrier_order).map(|_| Stand {
+                 reads: Reads {
+                     across: true,
+                     ..at.stand.reads
+@@ -2348,13 +2362,28 @@
+                 stand: compare_stand.as_ref().unwrap_or(at.stand),
+                 ..at
+             };
++            let mut opening_lookup = decision.zip(opening_order).map(|(decision, _)| {
++                FormLookup::new(
++                    decision,
++                    FormState::Neutral,
++                    forms,
++                    active_forms,
++                    query_history,
++                    &compare_at,
++                    empty,
++                    missed,
++                )
++            });
+             let held = self.answer_with_lookup(
+                 active_forms,
+                 query_history,
+                 &compare_at,
+                 empty,
+                 &mut missed,
+-                lookup.as_mut().or(observed_lookup.as_mut()),
++                opening_lookup
++                    .as_mut()
++                    .or(lookup.as_mut())
++                    .or(observed_lookup.as_mut()),
+                 retry,
+                 overlay,
+                 lookup_key,
+@@ -2362,6 +2391,12 @@
+             );
+             let fallback_read = if held.is_none() { fallback() } else { None };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            if let Some(opening) = opening_lookup.as_mut() {
++                opening.finish_forms(missed);
++                if ladder_read.is_some() {
++                    opening.ladder();
++                }
++            }
+             if let Some(order) = diagnostic
+                 .as_deref_mut()
+                 .and_then(|trace| trace.form_order_at(index))
+@@ -2558,6 +2593,13 @@
+                         .or(job_copy)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            if let (Some(opening), Some(rows), Some(lookup)) = (
++                                diagnostic.first_role.as_mut(),
++                                opening_rows.take(),
++                                opening_lookup.take(),
++                            ) {
++                                opening.observe(rows, lookup, None);
++                            }
+                             diagnostic.finish_assistant_next(index, None);
+                             if let Some(decision) = decision {
+                                 diagnostic.observe_job_advance(
+@@ -2644,6 +2686,13 @@
+                     job_value,
+                     job_copy,
+                 );
++                if let (Some(opening), Some(rows), Some(lookup)) = (
++                    diagnostic.first_role.as_mut(),
++                    opening_rows.take(),
++                    opening_lookup.take(),
++                ) {
++                    opening.observe(rows, lookup, Some(named));
++                }
+                 if let Some(finish) = diagnostic.source_finish.as_mut() {
+                     if let Some(step) = diagnostic.steps.last() {
+                         finish.observe_copy(step, prompt);
+--- a/crates/uor-r4-discrete/src/instruction_carry.rs
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -14,6 +14,9 @@
+ #[path = "instruction_source_finish.rs"]
+ pub(super) mod source_finish;
+ 
++#[path = "instruction_first_role.rs"]
++pub(super) mod first_role;
++
+ include!("instruction_prototypes.rs");
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1,4 +1,5 @@
+ use super::assistant_next::{AssistantNextDecision, AssistantNextMode};
++use super::first_role::FirstRoleTrace;
+ use super::form_order::{FormOrder, FormOrderMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+@@ -148,6 +149,7 @@
+     pub third_period: Option<ThirdPeriodTrace>,
+     pub instruction_carry: Option<InstructionCarry>,
+     pub source_finish: Option<SourceFinish>,
++    pub first_role: Option<FirstRoleTrace>,
+     pub fourth_home: Option<FourthHome>,
+     pub post_job: Option<serde_json::Value>,
+     pub assistant_next: Vec<AssistantNextDecision>,
+@@ -191,6 +193,7 @@
+     pub(super) third_period: Option<ThirdPeriodTrace>,
+     pub(super) instruction_carry: Option<InstructionCarry>,
+     pub(super) source_finish: Option<SourceFinish>,
++    pub(super) first_role: Option<FirstRoleTrace>,
+     pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
+     pub(super) fourth_home: Option<FourthHome>,
+     pub(super) post_job: Option<serde_json::Value>,
+@@ -768,7 +771,14 @@
+             trace.post_home_policy = post_home;
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+-            trace.third_period_policy = third_period_policy;
++            trace.third_period_policy = match third_period_policy {
++                Some(ThirdPeriodPolicy::FirstRole(mode)) => {
++                    trace.first_role =
++                        Some(FirstRoleTrace::intake(mode, prompt, self.bos, self.eos));
++                    Some(ThirdPeriodPolicy::SourceFinish)
++                }
++                other => other,
++            };
+             trace.fourth_home =
+                 fourth_home_policy.map(|(policy, _, _, _, _)| FourthHome::new(policy));
+             trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode, _, _, _)| mode);
+@@ -906,6 +916,7 @@
+                 third_period: trace.third_period,
+                 instruction_carry: trace.instruction_carry,
+                 source_finish: trace.source_finish,
++                first_role: trace.first_role,
+                 fourth_home: trace.fourth_home,
+                 post_job: trace.post_job,
+                 opening_reads: trace.opening_reads,
+@@ -943,6 +954,7 @@
+             third_period: None,
+             instruction_carry: None,
+             source_finish: None,
++            first_role: None,
+             third_period_policy: None,
+             fourth_home: None,
+             post_job: None,
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -18,6 +18,7 @@
+     ResolveSource,
+     DeferFinish,
+     SourceFinish,
++    FirstRole(super::FirstRoleMode),
+     WrongAddress,
+     EarlyFinish,
+     Disabled,
+@@ -43,6 +44,7 @@
+             | Self::ResolveSource
+             | Self::DeferFinish
+             | Self::SourceFinish
++            | Self::FirstRole(_)
+             | Self::WrongAddress
+             | Self::EarlyFinish
+             | Self::Disabled
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -4,7 +4,7 @@
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+     saved::Reader, valid_home_entry, CursorArm, DirectRetryEvidencePolicy, EntryCursorMode,
+-    ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM, POST_HOME_JOB_FORM, STEP_WORDS,
++    FirstRoleMode, ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM, POST_HOME_JOB_FORM, STEP_WORDS,
+ };
+ 
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+@@ -194,6 +194,9 @@
+         if let Some(finish) = pass.source_finish {
+             value["source_finish"] = serde_json::to_value(finish)?;
+         }
++        if let Some(opening) = pass.first_role {
++            value["first_role"] = serde_json::to_value(opening)?;
++        }
+         if let Some(evidence) = pass.direct_retry_evidence {
+             value["direct_retry_evidence"] = serde_json::to_value(evidence)?;
+         }
+@@ -319,7 +322,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -332,6 +335,12 @@
+         "resolve-source" => ThirdPeriodPolicy::ResolveSource,
+         "defer-finish" => ThirdPeriodPolicy::DeferFinish,
+         "source-finish" => ThirdPeriodPolicy::SourceFinish,
++        "first-neutral" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Neutral),
++        "first-role" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Inferred),
++        "first-inverted" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Inverted),
++        "first-job" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Job),
++        "first-home" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Home),
++        "first-stored" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Stored),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,
