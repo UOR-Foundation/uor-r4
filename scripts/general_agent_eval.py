@@ -114,6 +114,10 @@ MONTH_NUMBER = {
 DATE = re.compile(r"^(\d{1,2}) ([a-z]+)$")
 
 
+MODEL_OVERRIDE = None
+NO_THINKING = False
+
+
 def passes(answer, expected, abstain):
     lowered = answer.lower()
     if abstain:
@@ -139,16 +143,22 @@ def run(text, model_only=False, no_calendar=False):
         TODAY,
         "--endpoint",
         "http://127.0.0.1:8088/v1",
-        "--model",
-        "qwen2.5-14b",
         "--trim-chars",
         "3000",
         "--json",
     ]
     if model_only:
         command.append("--model-only")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     if no_calendar:
         command.append("--no-calendar")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     started = time.time()
     completed = subprocess.run(
         command, input=text, capture_output=True, text=True, timeout=3600
@@ -238,7 +248,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--suite", choices=["mixed", "memory", "both"], default="both")
     parser.add_argument("--out", default="/tmp/opencode/general-agent-eval.json")
+    parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
+    parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
     args = parser.parse_args()
+    global MODEL_OVERRIDE, NO_THINKING
+    MODEL_OVERRIDE = args.model
+    NO_THINKING = args.no_thinking
 
     report = {"schema": "uor-r4.general-agent-eval/1", "today": TODAY}
     if args.suite in ("mixed", "both"):

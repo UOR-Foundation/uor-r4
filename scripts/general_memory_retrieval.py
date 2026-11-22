@@ -96,6 +96,10 @@ JOBS = [
 ]
 
 
+MODEL_OVERRIDE = None
+NO_THINKING = False
+
+
 def distractor_calls(count):
     """Deterministic, fabricated facts. No real person is described: the names are drawn from two
     fixed lists and every value is invented."""
@@ -129,8 +133,6 @@ def run(mode, seed_path, top, model_only=False):
         "local/probe-target/release/open-memory",
         "--endpoint",
         "http://127.0.0.1:8088/v1",
-        "--model",
-        "qwen2.5-14b",
         "--trim-chars",
         "3000",
         "--json",
@@ -145,6 +147,10 @@ def run(mode, seed_path, top, model_only=False):
         command += ["--no-notebook", "--actions"]
     if model_only:
         command.append("--model-only")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     if seed_path:
         command += ["--seed", seed_path]
     script = FACTS + FILLER + [question for question, _, _ in QUESTIONS]
@@ -197,7 +203,12 @@ def main():
     parser.add_argument("--facts", type=int, default=200)
     parser.add_argument("--top", type=int, default=8)
     parser.add_argument("--out", default="/tmp/opencode/general-memory-retrieval.json")
+    parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
+    parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
     args = parser.parse_args()
+    global MODEL_OVERRIDE, NO_THINKING
+    MODEL_OVERRIDE = args.model
+    NO_THINKING = args.no_thinking
 
     seed_path = "/tmp/opencode/general-memory-retrieval-seed.jsonl"
     calls = distractor_calls(args.facts // 5)

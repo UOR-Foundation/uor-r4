@@ -83,6 +83,10 @@ ABSTAIN = [
 ]
 
 
+MODEL_OVERRIDE = None
+NO_THINKING = False
+
+
 def run(script, memory_tool, model_only):
     command = [
         sys.executable,
@@ -91,14 +95,16 @@ def run(script, memory_tool, model_only):
         memory_tool,
         "--endpoint",
         "http://127.0.0.1:8088/v1",
-        "--model",
-        "qwen2.5-14b",
         "--trim-chars",
         "3000",
         "--json",
     ]
     if model_only:
         command.append("--model-only")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     text = "\n".join(FACTS + FILLER + [question for question, _, _ in QUESTIONS]) + "\n"
     completed = subprocess.run(
         command, input=text, capture_output=True, text=True, timeout=1800
@@ -137,7 +143,12 @@ def passes(answer, expected, abstain):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="/tmp/opencode/general-memory-eval.json")
+    parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
+    parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
     args = parser.parse_args()
+    global MODEL_OVERRIDE, NO_THINKING
+    MODEL_OVERRIDE = args.model
+    NO_THINKING = args.no_thinking
     hybrid = run("scripts/general_memory_chat.py", "local/probe-target/release/open-memory", False)
     plain = run("scripts/general_memory_chat.py", "local/probe-target/release/open-memory", True)
     rows = []

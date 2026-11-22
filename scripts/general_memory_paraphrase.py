@@ -65,6 +65,10 @@ ABSTAIN = [
 ]
 
 
+MODEL_OVERRIDE = None
+NO_THINKING = False
+
+
 def run(memory_tool, model_only, no_notebook):
     command = [
         sys.executable,
@@ -73,16 +77,22 @@ def run(memory_tool, model_only, no_notebook):
         memory_tool,
         "--endpoint",
         "http://127.0.0.1:8088/v1",
-        "--model",
-        "qwen2.5-14b",
         "--trim-chars",
         "3000",
         "--json",
     ]
     if model_only:
         command.append("--model-only")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     if no_notebook:
         command.append("--no-notebook")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     script = FACTS + FILLER + [question for question, _, _ in QUESTIONS]
     completed = subprocess.run(
         command, input="\n".join(script) + "\n", capture_output=True, text=True, timeout=1800
@@ -119,7 +129,12 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="/tmp/opencode/general-memory-paraphrase.json")
     parser.add_argument("--no-notebook", action="store_true")
+    parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
+    parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
     args = parser.parse_args()
+    global MODEL_OVERRIDE, NO_THINKING
+    MODEL_OVERRIDE = args.model
+    NO_THINKING = args.no_thinking
     hybrid = run("local/probe-target/release/open-memory", False, args.no_notebook)
     plain = run("local/probe-target/release/open-memory", True, args.no_notebook)
     rows = []

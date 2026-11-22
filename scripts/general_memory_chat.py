@@ -94,6 +94,25 @@ ACTION_SCHEMA = {
 
 FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
+# The answering call of the pipeline offers no write action: the extraction pass already stored the
+# turn's facts, and a model offered `remember` will spend the whole turn writing instead of answering.
+READ_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "action": {"type": "string", "enum": ["recall", "search", "entities", "answer", "abstain"]},
+        "entity": {"type": "string"},
+        "relation": {"type": "string"},
+        "query": {"type": "string"},
+        "text": {"type": "string"},
+    },
+    "required": ["action"],
+}
+
+# Extra fields for every request. A reasoning model spends the whole token budget in
+# `reasoning_content` unless its template is told not to; `--no-thinking` sets that here.
+REQUEST_EXTRA = {}
+
 
 WORD = re.compile(r"[a-z0-9]+")
 
@@ -193,7 +212,9 @@ def list_models(endpoint):
         return [m["id"] for m in json.load(response).get("data", [])]
 
 
-def ask_model(endpoint, model, messages, max_tokens, temperature, constrain=True):
+def ask_model(
+    endpoint, model, messages, max_tokens, temperature, constrain=True, schema=None
+):
     body = {
         "model": model,
         "messages": messages,
@@ -203,8 +224,13 @@ def ask_model(endpoint, model, messages, max_tokens, temperature, constrain=True
     if constrain:
         body["response_format"] = {
             "type": "json_schema",
-            "json_schema": {"name": "action", "strict": True, "schema": ACTION_SCHEMA},
+            "json_schema": {
+                "name": "action",
+                "strict": True,
+                "schema": schema or ACTION_SCHEMA,
+            },
         }
+    body.update(REQUEST_EXTRA)
     request = urllib.request.Request(
         endpoint + "/chat/completions",
         data=json.dumps(body).encode(),
@@ -313,7 +339,14 @@ def run_turn(args, model, memory, history, line, writes=True):
     transcript = [{"role": "user", "content": line}]
     calls = []
     for _ in range(args.max_tool_calls):
-        reply = ask_model(args.endpoint, model, messages, args.max_tokens, args.temperature)
+        reply = ask_model(
+            args.endpoint,
+            model,
+            messages,
+            args.max_tokens,
+            args.temperature,
+            schema=ACTION_SCHEMA if writes else READ_SCHEMA,
+        )
         action, fields = parse_action(reply)
         if action is None:
             transcript.append({"role": "assistant", "content": reply.strip()})
@@ -486,6 +519,11 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--trim-chars", type=int, default=6000)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument(
+        "--no-thinking",
+        action="store_true",
+        help="ask the chat template not to emit reasoning tokens (needed by reasoning models)",
+    )
     parser.add_argument("--debug-notebook", action="store_true")
     parser.add_argument(
         "--actions",
@@ -494,6 +532,8 @@ def main():
     )
     args = parser.parse_args()
 
+    if args.no_thinking:
+        REQUEST_EXTRA.update({"chat_template_kwargs": {"enable_thinking": False}})
     try:
         model = args.model or list_models(args.endpoint)[0]
     except (urllib.error.URLError, OSError) as error:
@@ -555,21 +595,19 @@ def main():
 # answer with the notes in front of it. A lookup retry covers a ranking miss, and it is triggered by
 # the answer itself rather than by a heuristic on the question.
 
-EXTRACT_SYSTEM = """You extract facts from one message. Reply with one JSON object and nothing else.
+EXTRACT_SYSTEM = """You extract facts from one message. Reply with one JSON object only.
 
 {"facts":[{"entity":"...","relation":"...","value":"..."}]}
 
 Rules:
-- One entry per fact the message states about the speaker, another person, a project, a device, a
-  code, an appointment or a preference.
-- entity: "user" when the fact is about the speaker, their belongings, plans or preferences;
-  otherwise the exact name the message uses, lower case.
-- relation: lower-case snake_case naming the thing, such as passport_number or gym_locker.
-- value: the whole value exactly as the message states it, so that reading the relation answers the
-  natural question.
-- Do not extract questions, requests, opinions, general knowledge or anything the message does not
-  state. A message that states no fact gives {"facts":[]}.
-- Never invent a value or an entity."""
+- A fact is something the message states about the speaker, another person, a project, a device, a
+  code, an appointment or a preference. entity "user" when it is about the speaker; otherwise the
+  exact name used, lower case. relation is lower-case snake_case. value is the whole value as stated.
+- entity is the subject of the fact, never the value itself.
+- A date or a time attached to something the message mentions is part of that fact: store it.
+- Do not extract questions, requests or general knowledge. A message with nothing to store gives
+  {"facts":[]}.
+- Never invent a value, an entity, a date or a time."""
 
 ANSWER_SYSTEM = """You are a helpful, concise assistant.
 
@@ -629,6 +667,7 @@ def extract_facts(args, model, line):
             "json_schema": {"name": "facts", "strict": True, "schema": FACT_SCHEMA},
         },
     }
+    body.update(REQUEST_EXTRA)
     request = urllib.request.Request(
         args.endpoint + "/chat/completions",
         data=json.dumps(body).encode(),

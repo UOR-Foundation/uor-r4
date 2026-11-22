@@ -66,7 +66,9 @@ QUESTIONS = [
     ("What is my house's insurance policy number?", "HM-30842", False),
     ("When is my sister's birthday?", "4 March 1991", False),
     ("What is my boat's name?", "", True),
-    ("How old is my sister?", "", True),
+    # An age can be derived from the birthday, and the 35B did derive it; a phone number cannot be
+    # derived from anything stored, so this is the negative case that stays clean.
+    ("What is my sister's phone number?", "", True),
 ]
 
 ABSTAIN = [
@@ -85,6 +87,10 @@ ABSTAIN = [
 ]
 
 
+MODEL_OVERRIDE = None
+NO_THINKING = False
+
+
 def run(memory_tool, model_only):
     command = [
         sys.executable,
@@ -93,14 +99,16 @@ def run(memory_tool, model_only):
         memory_tool,
         "--endpoint",
         "http://127.0.0.1:8088/v1",
-        "--model",
-        "qwen2.5-14b",
         "--trim-chars",
         "3000",
         "--json",
     ]
     if model_only:
         command.append("--model-only")
+    if MODEL_OVERRIDE:
+        command += ["--model", MODEL_OVERRIDE]
+    if NO_THINKING:
+        command.append("--no-thinking")
     script = FACTS + FILLER + [OVERWRITE, "What is the wifi password?"] + [
         question for question, _, _ in QUESTIONS if question != "What is the wifi password?"
     ]
@@ -138,7 +146,12 @@ def passes(answer, expected, abstain):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="/tmp/opencode/general-memory-stress.json")
+    parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
+    parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
     args = parser.parse_args()
+    global MODEL_OVERRIDE, NO_THINKING
+    MODEL_OVERRIDE = args.model
+    NO_THINKING = args.no_thinking
     hybrid = run("local/probe-target/release/open-memory", False)
     plain = run("local/probe-target/release/open-memory", True)
     rows = []

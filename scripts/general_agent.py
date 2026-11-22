@@ -27,6 +27,7 @@ import urllib.error
 import urllib.request
 
 from general_memory_chat import (
+    REQUEST_EXTRA,
     ISO_DATE,
     Memory,
     ask_model,
@@ -162,6 +163,39 @@ EXTRACT_SCHEMA = {
 }
 
 
+ANSWER_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        # Reads and a reply. There is no write action here: this turn's facts and events were
+        # extracted before the call, and a model offered `remember` will spend the turn writing.
+        "action": {
+            "type": "string",
+            "enum": [
+                "recall",
+                "search",
+                "entities",
+                "list_events",
+                "next_event",
+                "cancel_event",
+                "answer",
+                "abstain",
+            ],
+        },
+        "entity": {"type": "string"},
+        "relation": {"type": "string"},
+        "query": {"type": "string"},
+        "date": {"type": "string"},
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "after": {"type": "string"},
+        "id": {"type": "integer"},
+        "text": {"type": "string"},
+    },
+    "required": ["action"],
+}
+
+
 def constrained(endpoint, model, messages, schema, name, max_tokens=400):
     body = {
         "model": model,
@@ -173,6 +207,7 @@ def constrained(endpoint, model, messages, schema, name, max_tokens=400):
             "json_schema": {"name": name, "strict": True, "schema": schema},
         },
     }
+    body.update(REQUEST_EXTRA)
     request = urllib.request.Request(
         endpoint + "/chat/completions",
         data=json.dumps(body).encode(),
@@ -399,7 +434,14 @@ def run_turn(args, model, memory, calendar, history, line, today):
     prompt_chars = len(system) + sum(len(m["content"]) for m in messages[1:-1]) + len(line)
     transcript = [{"role": "user", "content": line}]
     for _ in range(args.max_tool_calls):
-        reply = ask_model(args.endpoint, model, messages, args.max_tokens, args.temperature)
+        reply = ask_model(
+            args.endpoint,
+            model,
+            messages,
+            args.max_tokens,
+            args.temperature,
+            schema=ANSWER_SCHEMA,
+        )
         try:
             fields = json.loads(reply.strip())
         except json.JSONDecodeError:
@@ -449,8 +491,11 @@ def main():
     parser.add_argument("--seed", help="a JSONL file of remember calls loaded before the conversation")
     parser.add_argument("--seed-events", help="a JSONL file of add_event calls loaded before the conversation")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--no-thinking", action="store_true")
     args = parser.parse_args()
 
+    if args.no_thinking:
+        REQUEST_EXTRA.update({"chat_template_kwargs": {"enable_thinking": False}})
     try:
         model = args.model or list_models(args.endpoint)[0]
     except (urllib.error.URLError, OSError) as error:
