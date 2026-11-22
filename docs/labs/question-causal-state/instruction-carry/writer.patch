@@ -1,0 +1,735 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -69,8 +69,11 @@
+ #[path = "post_home.rs"]
+ mod post_home;
+ use post_home::PostHomeProbe;
++#[path = "instruction_carry.rs"]
++mod instruction_carry;
+ #[path = "third_period.rs"]
+ mod third_period;
++use instruction_carry::InstructionCarry;
+ pub use third_period::ThirdPeriodPolicy;
+ use third_period::{RowOverlay, ThirdPeriodRows, ThirdPeriodTrace};
+ #[path = "fourth_home.rs"]
+@@ -2085,6 +2088,11 @@
+         let mut tokens = prompt.to_vec();
+         let mut cursor = None;
+         let mut history = History::default();
++        let mut instruction = diagnostic
++            .as_deref()
++            .and_then(|trace| trace.third_period_policy)
++            .filter(|policy| policy.carries())
++            .map(|_| InstructionCarry::intake(prompt, self.bos, self.eos));
+         while tokens.len() - start < limit {
+             let index = tokens.len() - start;
+             let carry = diagnostic
+@@ -2125,7 +2133,15 @@
+             let third_policy = restoring
+                 .then(|| diagnostic.as_deref()?.third_period_policy)
+                 .flatten();
++            let instruction_state = third_policy
++                .filter(|policy| policy.carries())
++                .and_then(|policy| instruction.as_mut()?.consume(policy, index));
+             let third_state = third_policy.and_then(ThirdPeriodPolicy::state);
++            let third_rows = third_policy
++                .filter(|policy| policy.populate())
++                .map(|_| ThirdPeriodRows::new(self, forms, &history, &at, empty));
++            let carrier_order =
++                instruction_state.and_then(|state| third_rows.as_ref()?.carrier_order(state));
+             let ordinary_forms = matches!(
+                 third_policy,
+                 Some(ThirdPeriodPolicy::Native | ThirdPeriodPolicy::Ordinary)
+@@ -2156,7 +2172,9 @@
+                     .as_deref()
+                     .and_then(|trace| trace.form_state(decision?))
+             };
+-            let active_forms = if let Some(probe) = post_home.as_ref() {
++            let active_forms = if let Some(order) = &carrier_order {
++                &order[..]
++            } else if let Some(probe) = post_home.as_ref() {
+                 probe.effective_forms.as_slice()
+             } else if let Some(form) = carry_query.as_ref().and_then(|query| query.form.as_ref()) {
+                 std::slice::from_ref(form)
+@@ -2238,43 +2256,42 @@
+             };
+             // Replay the unmodified query for observation only. Its misses cannot
+             // affect the active pass and it never advances any carried state.
+-            let original = third_state.zip(decision).map(|(_, decision)| {
+-                let mut original_missed = missed;
+-                let mut original_lookup = FormLookup::new(
+-                    decision,
+-                    FormState::Neutral,
+-                    forms,
+-                    forms,
+-                    &history,
+-                    &at,
+-                    empty,
+-                    missed,
+-                );
+-                let original = self
+-                    .answer_with_lookup(
++            let original = decision
++                .filter(|_| third_state.is_some() || instruction_state.is_some())
++                .map(|decision| {
++                    let mut original_missed = missed;
++                    let mut original_lookup = FormLookup::new(
++                        decision,
++                        FormState::Neutral,
+                         forms,
++                        forms,
+                         &history,
+                         &at,
+                         empty,
+-                        &mut original_missed,
+-                        Some(&mut original_lookup),
+-                        None,
+-                        None,
+-                        None,
+-                        None,
+-                    )
+-                    .map(|(named, _, _)| named)
+-                    .or_else(|| {
+-                        let (named, _, _) = fallback()?;
+-                        original_lookup.ladder();
+-                        Some(named)
+-                    });
+-                original_lookup.finish_forms(original_missed);
+-                (original_lookup, original)
+-            });
+-            let third_rows = third_policy
+-                .filter(|policy| policy.populate())
+-                .map(|_| ThirdPeriodRows::new(self, forms, &history, &at, empty));
++                        missed,
++                    );
++                    let original = self
++                        .answer_with_lookup(
++                            forms,
++                            &history,
++                            &at,
++                            empty,
++                            &mut original_missed,
++                            Some(&mut original_lookup),
++                            None,
++                            None,
++                            None,
++                            None,
++                        )
++                        .map(|(named, _, _)| named)
++                        .or_else(|| {
++                            let (named, _, _) = fallback()?;
++                            original_lookup.ladder();
++                            Some(named)
++                        });
++                    original_lookup.finish_forms(original_missed);
++                    (original_lookup, original)
++                });
+             let overlay: Option<&dyn RowOverlay> = post_home
+                 .as_ref()
+                 .map(|probe| probe as &dyn RowOverlay)
+@@ -2297,10 +2314,21 @@
+                     });
+                 (Some(&mut trace.retry), order)
+             });
++            let compare_stand = carrier_order.map(|_| Stand {
++                reads: Reads {
++                    across: true,
++                    ..at.stand.reads
++                },
++                ..at.stand.clone()
++            });
++            let compare_at = Place {
++                stand: compare_stand.as_ref().unwrap_or(at.stand),
++                ..at
++            };
+             let held = self.answer_with_lookup(
+                 active_forms,
+                 query_history,
+-                &at,
++                &compare_at,
+                 empty,
+                 &mut missed,
+                 lookup.as_mut().or(observed_lookup.as_mut()),
+@@ -2402,11 +2430,34 @@
+                     policy,
+                     original_lookup,
+                     original_read,
+-                    third_state.map(|_| lookup.clone()),
+-                    third_rows,
++                    (third_state.is_some() || instruction_state.is_some()).then(|| lookup.clone()),
++                    third_rows.as_ref(),
+                     forms,
+                     proposal,
+                 );
++                if let Some(state) = instruction_state {
++                    let winner = held.and_then(|(named, rank, hit)| {
++                        let form = *active_forms.get(rank)?;
++                        Some(serde_json::json!({
++                            "form": form,
++                            "rank": rank,
++                            "history": remaining_form::words(hit.history),
++                            "tail": hit.tail,
++                            "empty": hit.empty,
++                            "token": named.token,
++                            "source": named.source,
++                            "entry": saved::entry_fields(named.by),
++                            "installed_row": third_rows.as_ref()?.installed_winner(form, hit),
++                        }))
++                    });
++                    third.instruction_read = Some(serde_json::json!({
++                        "state": state,
++                        "carrier_order": carrier_order,
++                        "scan_across": compare_at.stand.reads.across,
++                        "winner": winner,
++                        "fourth_restore_winner": fourth_restore,
++                    }));
++                }
+                 if let (Some(ordinary), Some(decision)) = (&ordinary_forms, decision) {
+                     let inventory = self.post_job_inventory(
+                         decision,
+@@ -2623,6 +2674,10 @@
+                 break;
+             }
+         }
++        if let (Some(mut carry), Some(diagnostic)) = (instruction, diagnostic) {
++            carry.reset();
++            diagnostic.instruction_carry = Some(carry);
++        }
+         (tokens.split_off(start), trace, missed)
+     }
+ }
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -4,6 +4,7 @@
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+ use super::home_handoff::{HomeHandoff, HomeHandoffMode};
+ use super::home_release::{HomeFactorial, HomeSpan};
++use super::instruction_carry::InstructionCarry;
+ use super::job_carry::{CarryPolicy, JobCarry};
+ use super::job_copy::JobCopy;
+ use super::job_value::JobValueMode;
+@@ -145,6 +146,7 @@
+     pub post_home_probe: Option<PostHomeProbe>,
+     pub job_carry: Option<JobCarry>,
+     pub third_period: Option<ThirdPeriodTrace>,
++    pub instruction_carry: Option<InstructionCarry>,
+     pub fourth_home: Option<FourthHome>,
+     pub post_job: Option<serde_json::Value>,
+     pub assistant_next: Vec<AssistantNextDecision>,
+@@ -186,6 +188,7 @@
+     pub(super) carry_policy: Option<CarryPolicy>,
+     pub(super) job_carry: Option<JobCarry>,
+     pub(super) third_period: Option<ThirdPeriodTrace>,
++    pub(super) instruction_carry: Option<InstructionCarry>,
+     pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
+     pub(super) fourth_home: Option<FourthHome>,
+     pub(super) post_job: Option<serde_json::Value>,
+@@ -896,6 +899,7 @@
+                 post_home_probe: trace.post_home_probe,
+                 job_carry: trace.job_carry,
+                 third_period: trace.third_period,
++                instruction_carry: trace.instruction_carry,
+                 fourth_home: trace.fourth_home,
+                 post_job: trace.post_job,
+                 opening_reads: trace.opening_reads,
+@@ -931,6 +935,7 @@
+             carry_policy: None,
+             job_carry: None,
+             third_period: None,
++            instruction_carry: None,
+             third_period_policy: None,
+             fourth_home: None,
+             post_job: None,
+@@ -2609,7 +2614,50 @@
+                     "restore_raw":pass.steps[15].raw,
+                     "next_raw":pass.steps.get(16).map(|step| step.raw),
+                     "terminal":pass.terminal
++                })
++            );
++        }
++        for (policy, expected, state) in [
++            (ThirdPeriodPolicy::Carry, 1, "abstain"),
++            (ThirdPeriodPolicy::Disabled, 1, "abstain"),
++            (ThirdPeriodPolicy::Inverted, 1, "abstain"),
++            (ThirdPeriodPolicy::CarryStop, 1, "stop"),
++            (ThirdPeriodPolicy::CarryHome, HOME_OPENER[0], "home"),
++        ] {
++            let passes = run(&asked, policy, 17);
++            let pass = &passes[0];
++            let third = to_value(&pass.third_period).expect("instruction restore trace");
++            let read = &third["instruction_read"];
++            let carry = to_value(&pass.instruction_carry).expect("instruction carry trace");
++            assert_eq!(raw_words(pass), raw_words(&native[0]));
++            assert_eq!(
++                third["placements"],
++                *placements.as_ref().expect("control placements")
++            );
++            assert_eq!(third["actual_token"], expected);
++            assert_eq!(read["state"], state);
++            assert_eq!(read["scan_across"], true);
++            assert_eq!(read["winner"]["installed_row"], true);
++            assert_eq!(read["winner"]["token"], expected);
++            assert_eq!(read["fourth_restore_winner"], expected == HOME_OPENER[0]);
++            assert_eq!(carry["consume"]["index"], 15);
++            assert_eq!(carry["consume"]["before"], "abstain");
++            assert_eq!(carry["consume"]["state"], state);
++            assert!(carry["live"].is_null());
++            let qualified_rows = third["state_lookup"]["rows"]
++                .as_array()
++                .expect("answer attempts")
++                .iter()
++                .filter(|row| {
++                    row["tier"] == "own"
++                        && row["stage"] == "answer"
++                        && row["entries"][0]["status"] == "qualified"
+                 })
++                .count();
++            assert_eq!(qualified_rows, 2);
++            println!(
++                "{}",
++                json!({"fixture":"equal_bank_restore", "third_period":third, "instruction_carry":carry})
+             );
+         }
+         assert_eq!(asked.rows.len(), row_count);
+--- a/crates/uor-r4-discrete/src/remaining_form.rs
++++ b/crates/uor-r4-discrete/src/remaining_form.rs
+@@ -76,7 +76,7 @@
+     source: Option<usize>,
+ }
+ 
+-fn words(history: [u128; 2]) -> [u32; 8] {
++pub(super) fn words(history: [u128; 2]) -> [u32; 8] {
+     std::array::from_fn(|index| (history[index / 4] >> (96 - 32 * (index % 4))) as u32)
+ }
+ 
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -10,6 +10,11 @@
+ pub enum ThirdPeriodPolicy {
+     Native,
+     Ordinary,
++    Carry,
++    Disabled,
++    Inverted,
++    CarryStop,
++    CarryHome,
+     StoredNothing,
+     StoredHome,
+     PopulatedNothing,
+@@ -19,15 +24,27 @@
+ impl ThirdPeriodPolicy {
+     pub(super) fn state(self) -> Option<FormState> {
+         match self {
+-            Self::Native | Self::Ordinary => None,
++            Self::Native
++            | Self::Ordinary
++            | Self::Carry
++            | Self::Disabled
++            | Self::Inverted
++            | Self::CarryStop
++            | Self::CarryHome => None,
+             Self::StoredNothing | Self::PopulatedNothing => Some(FormState::Nothing),
+             Self::StoredHome | Self::PopulatedHome => Some(FormState::Home),
+         }
+     }
+ 
+     pub(super) fn populate(self) -> bool {
+-        matches!(self, Self::PopulatedNothing | Self::PopulatedHome)
++        self.carries() || matches!(self, Self::PopulatedNothing | Self::PopulatedHome)
+     }
++    pub(super) fn carries(self) -> bool {
++        matches!(
++            self,
++            Self::Carry | Self::Disabled | Self::Inverted | Self::CarryStop | Self::CarryHome
++        )
++    }
+ }
+ 
+ pub(super) trait RowOverlay {
+@@ -39,7 +56,7 @@
+     overlay: Vec<(HeldKey, HeldRow)>,
+ }
+ 
+-#[derive(serde::Serialize)]
++#[derive(Clone, serde::Serialize)]
+ struct Placement {
+     form: Option<u32>,
+     history: [u32; 8],
+@@ -52,6 +69,27 @@
+ }
+ 
+ impl ThirdPeriodRows {
++    pub(super) fn carrier_order(&self, state: super::instruction_carry::State) -> Option<[u32; 2]> {
++        let stop = self.placements.first()?.form?;
++        Some(if state == super::instruction_carry::State::Home {
++            [HOME_FORM, stop]
++        } else {
++            [stop, HOME_FORM]
++        })
++    }
++
++    pub(super) fn installed_winner(&self, form: u32, hit: Hit) -> bool {
++        hit.own
++            && self
++                .row(&HeldKey {
++                    form,
++                    history: hit.history,
++                    tail: hit.tail,
++                    empty: hit.empty,
++                })
++                .is_some()
++    }
++
+     pub(super) fn home_won(&self, form: Option<&u32>, named: Named, hit: Hit) -> bool {
+         form == Some(&HOME_FORM)
+             && hit.own
+@@ -136,6 +174,8 @@
+     actual_source: Option<usize>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub(super) native_read: Option<serde_json::Value>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub(super) instruction_read: Option<serde_json::Value>,
+ }
+ 
+ impl ThirdPeriodTrace {
+@@ -144,7 +184,7 @@
+         original_lookup: FormLookup,
+         original: Option<Named>,
+         state_lookup: Option<FormLookup>,
+-        rows: Option<ThirdPeriodRows>,
++        rows: Option<&ThirdPeriodRows>,
+         forms: &[u32],
+         actual: Option<Named>,
+     ) -> Self {
+@@ -152,13 +192,14 @@
+             policy,
+             original_lookup,
+             state_lookup,
+-            placements: rows.map_or_else(Vec::new, |rows| rows.placements),
++            placements: rows.map_or_else(Vec::new, |rows| rows.placements.clone()),
+             home_form_present: forms.contains(&HOME_FORM),
+             original_token: original.map(|named| named.token),
+             original_source: original.and_then(|named| named.source),
+             actual_token: actual.map(|named| named.token),
+             actual_source: actual.and_then(|named| named.source),
+             native_read: None,
++            instruction_read: None,
+         }
+     }
+ 
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -188,6 +188,9 @@
+             "post_home_probe":pass.post_home_probe,"job_carry":pass.job_carry,
+             "form_order":pass.form_order,"job_is":pass.form_order.as_ref().and_then(|order| order.job_is()),"home_handoff":pass.home_handoff,"third_period":pass.third_period,"assistant_next":pass.assistant_next
+         });
++        if let Some(carry) = pass.instruction_carry {
++            value["instruction_carry"] = serde_json::to_value(carry)?;
++        }
+         if let Some(evidence) = pass.direct_retry_evidence {
+             value["direct_retry_evidence"] = serde_json::to_value(evidence)?;
+         }
+@@ -313,11 +316,16 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+     let policy = match args[2].as_str() {
++        "carry" => ThirdPeriodPolicy::Carry,
++        "disabled" => ThirdPeriodPolicy::Disabled,
++        "inverted" => ThirdPeriodPolicy::Inverted,
++        "carry-stop" => ThirdPeriodPolicy::CarryStop,
++        "carry-home" => ThirdPeriodPolicy::CarryHome,
+         "native" => ThirdPeriodPolicy::Native,
+         "ordinary" => ThirdPeriodPolicy::Ordinary,
+         "nothing" => ThirdPeriodPolicy::PopulatedNothing,
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -0,0 +1,202 @@
++use super::persistent_cursor_diagnostic::{ASSISTANT_MARKER, NEWLINE, USER_MARKER};
++use super::third_period::ThirdPeriodPolicy;
++use super::Ladder;
++use std::collections::BTreeSet;
++
++include!("instruction_prototypes.rs");
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum State {
++    Stop,
++    Home,
++    Abstain,
++}
++
++#[derive(serde::Serialize)]
++struct Feature {
++    scan_start: Option<usize>,
++    scan_end: Option<usize>,
++    token_ids: Vec<u32>,
++    matched_tape_keys: Vec<TapeKey>,
++    stop_matches: Vec<[u32; 2]>,
++    home_matches: Vec<[u32; 2]>,
++    stop_score: usize,
++    home_score: usize,
++    reason: &'static str,
++}
++
++#[derive(serde::Serialize)]
++struct TapeKey {
++    offset: usize,
++    address: [u32; 2],
++}
++
++#[derive(serde::Serialize)]
++struct Consumption {
++    index: usize,
++    before: State,
++    state: State,
++}
++
++#[derive(serde::Serialize)]
++pub struct InstructionCarry {
++    feature: Feature,
++    written_state: State,
++    live: Option<State>,
++    consume: Option<Consumption>,
++    reset_unconsumed: bool,
++}
++
++fn current_content(prompt: &[u32], bos: u32, eos: u32) -> Option<(usize, &[u32])> {
++    let body = prompt
++        .strip_suffix(&ASSISTANT_MARKER)?
++        .strip_suffix(&[NEWLINE])?;
++    let tail = if let Some(last) = body.iter().rposition(|&token| token == eos) {
++        body.get(last + 1..)?.strip_prefix(&[NEWLINE])?
++    } else {
++        body.strip_prefix(&[bos])?
++    };
++    let content = tail.strip_prefix(&USER_MARKER)?;
++    Some((body.len() - content.len(), content))
++}
++
++impl InstructionCarry {
++    pub(super) fn intake(prompt: &[u32], bos: u32, eos: u32) -> Self {
++        let slice = current_content(prompt, bos, eos);
++        let tokens = slice.map_or(&[][..], |(_, tokens)| tokens);
++        // The saved ladder's exact ordered address uses 12-bit token words.
++        // Refuse out-of-vocabulary words before packing to avoid aliasing.
++        let address = |pair: &[u32]| {
++            pair.iter()
++                .all(|&token| token < (1 << 12))
++                .then(|| Ladder::address(pair).map(|word| word as u32))
++        };
++        let tape_keys = tokens
++            .windows(2)
++            .enumerate()
++            .filter_map(|(index, pair)| {
++                Some(TapeKey {
++                    offset: slice?.0 + index,
++                    address: address(pair)?,
++                })
++            })
++            .collect::<Vec<_>>();
++        let keys: BTreeSet<_> = tape_keys.iter().map(|key| key.address).collect();
++        let matches = |prototypes: &[[u32; 2]]| {
++            prototypes
++                .iter()
++                .filter_map(|pair| address(pair))
++                .filter(|key| keys.contains(key))
++                .collect::<Vec<_>>()
++        };
++        let stop_matches = matches(STOP);
++        let home_matches = matches(HOME);
++        let stop_score = stop_matches.len();
++        let home_score = home_matches.len();
++        let (written_state, reason) = match stop_score.cmp(&home_score) {
++            std::cmp::Ordering::Greater => (State::Stop, "stop_overlap"),
++            std::cmp::Ordering::Less => (State::Home, "home_overlap"),
++            std::cmp::Ordering::Equal if slice.is_none() => (State::Abstain, "role_fence_absent"),
++            std::cmp::Ordering::Equal if stop_score == 0 => (State::Abstain, "no_overlap"),
++            std::cmp::Ordering::Equal => (State::Abstain, "equal_overlap"),
++        };
++        Self {
++            feature: Feature {
++                scan_start: slice.map(|(start, _)| start),
++                scan_end: slice.map(|(start, content)| start + content.len()),
++                token_ids: tokens.to_vec(),
++                matched_tape_keys: tape_keys
++                    .into_iter()
++                    .filter(|key| {
++                        stop_matches.contains(&key.address) || home_matches.contains(&key.address)
++                    })
++                    .collect(),
++                stop_matches,
++                home_matches,
++                stop_score,
++                home_score,
++                reason,
++            },
++            written_state,
++            live: Some(written_state),
++            consume: None,
++            reset_unconsumed: false,
++        }
++    }
++
++    pub(super) fn consume(&mut self, policy: ThirdPeriodPolicy, index: usize) -> Option<State> {
++        let live = self.live.as_mut()?;
++        let before = *live;
++        *live = match policy {
++            ThirdPeriodPolicy::Disabled => State::Abstain,
++            ThirdPeriodPolicy::CarryStop => State::Stop,
++            ThirdPeriodPolicy::CarryHome => State::Home,
++            ThirdPeriodPolicy::Inverted => match before {
++                State::Stop => State::Home,
++                State::Home => State::Stop,
++                State::Abstain => State::Abstain,
++            },
++            _ => before,
++        };
++        let state = self.live.take()?;
++        self.consume = Some(Consumption {
++            index,
++            before,
++            state,
++        });
++        Some(state)
++    }
++
++    pub(super) fn reset(&mut self) {
++        self.reset_unconsumed = self.live.take().is_some();
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn role_fence_sets_and_consumes_only_current_user_evidence() {
++        let stop = STOP[0];
++        let home = HOME[0];
++        assert!(STOP.iter().all(|key| !HOME.contains(key)));
++        let tape = |current: &[u32]| {
++            let mut ids = vec![0];
++            ids.extend(USER_MARKER);
++            ids.extend(stop);
++            ids.extend([1, NEWLINE]);
++            ids.extend(USER_MARKER);
++            ids.extend(current);
++            ids.push(NEWLINE);
++            ids.extend(ASSISTANT_MARKER);
++            ids
++        };
++        let mut carry = InstructionCarry::intake(&tape(&home), 0, 1);
++        assert_eq!(carry.written_state, State::Home);
++        assert_eq!((carry.feature.stop_score, carry.feature.home_score), (0, 1));
++        assert_eq!(
++            carry.consume(ThirdPeriodPolicy::Inverted, 15),
++            Some(State::Stop)
++        );
++        assert_eq!(carry.consume(ThirdPeriodPolicy::Inverted, 28), None);
++        carry.reset();
++        assert!(!carry.reset_unconsumed);
++
++        let mut no_hit = InstructionCarry::intake(&tape(&[u32::MAX]), 0, 1);
++        assert_eq!(no_hit.written_state, State::Abstain);
++        no_hit.reset();
++        assert!(no_hit.reset_unconsumed);
++        assert_eq!(no_hit.consume(ThirdPeriodPolicy::CarryHome, 28), None);
++
++        let tied = [stop[0], stop[1], u32::MAX, home[0], home[1]];
++        let mut carry = InstructionCarry::intake(&tape(&tied), 0, 1);
++        assert_eq!(carry.written_state, State::Abstain);
++        assert_eq!(carry.feature.reason, "equal_overlap");
++        assert_eq!(
++            carry.consume(ThirdPeriodPolicy::Disabled, 10),
++            Some(State::Abstain)
++        );
++    }
++}
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/instruction_prototypes.rs
+@@ -0,0 +1,78 @@
++const STOP: &[[u32; 2]] = &[
++    [1012,262],
++    [1194,403],
++    [1482,262],
++    [1691,631],
++    [2130,605],
++    [264,265],
++    [265,312],
++    [265,3296],
++    [311,452],
++    [3296,463],
++    [379,420],
++    [3910,1482],
++    [420,265],
++    [434,340],
++    [452,3910],
++    [463,1194],
++    [484,434],
++    [605,311],
++    [631,2235],
++    [737,264],
++    [841,1012],
++    [85,484],
++];
++const HOME: &[[u32; 2]] = &[
++    [1010,269],
++    [1049,401],
++    [1082,2708],
++    [1082,388],
++    [1115,421],
++    [1257,264],
++    [14,708],
++    [1673,295],
++    [1691,1082],
++    [1691,261],
++    [1691,262],
++    [1691,3049],
++    [1691,450],
++    [1875,2708],
++    [1935,860],
++    [2235,2422],
++    [2422,14],
++    [261,3049],
++    [261,459],
++    [264,400],
++    [265,1673],
++    [265,1875],
++    [265,2235],
++    [266,656],
++    [269,1115],
++    [2708,300],
++    [295,1691],
++    [299,372],
++    [300,583],
++    [3049,1010],
++    [306,265],
++    [311,486],
++    [3431,265],
++    [3742,299],
++    [375,265],
++    [388,261],
++    [397,2804],
++    [400,14],
++    [401,311],
++    [421,262],
++    [423,708],
++    [450,262],
++    [459,1257],
++    [486,331],
++    [583,262],
++    [656,3742],
++    [708,266],
++    [708,397],
++    [772,78],
++    [78,1935],
++    [860,3431],
++    [91,262],
++];

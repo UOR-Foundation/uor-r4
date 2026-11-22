@@ -1,0 +1,48 @@
+{
+  "pairs": 128,
+  "shorter_continue": 64,
+  "equal_length": 0,
+  "longer_continue": 64,
+  "by_wording": [
+    {
+      "wording": "w0",
+      "pairs": 32,
+      "stop": [
+        27
+      ],
+      "continue": [
+        15
+      ]
+    },
+    {
+      "wording": "w1",
+      "pairs": 32,
+      "stop": [
+        10
+      ],
+      "continue": [
+        24
+      ]
+    },
+    {
+      "wording": "w2",
+      "pairs": 32,
+      "stop": [
+        35
+      ],
+      "continue": [
+        13
+      ]
+    },
+    {
+      "wording": "w3",
+      "pairs": 32,
+      "stop": [
+        5
+      ],
+      "continue": [
+        29
+      ]
+    }
+  ]
+}
