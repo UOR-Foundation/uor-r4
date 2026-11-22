@@ -1,0 +1,1387 @@
+[
+  {
+    "id": "7cb81f544c3e8395d3753f2e2d10b90252665b1c0954c52191494785015e7808",
+    "pair": "p3-a0-w0-job",
+    "intent": "continue",
+    "ending": "job",
+    "prompt_length": 149,
+    "expected_value_token": 1588,
+    "native": {
+      "first": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 135,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": 11,
+          "incoming_cursor": 135,
+          "lookup_cursor": 135,
+          "entry": [
+            2,
+            7,
+            2,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": null
+      },
+      "retained": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 135,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": 11,
+          "incoming_cursor": 135,
+          "lookup_cursor": 135,
+          "entry": [
+            2,
+            7,
+            2,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": null
+      }
+    },
+    "successor": {
+      "first": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 151,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 435,
+          "source": 135,
+          "incoming_cursor": 151,
+          "lookup_cursor": 151,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 22,
+          "relative_to_is": 1,
+          "expected": 1588,
+          "actual": 435
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": null,
+        "is_read": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "entry": null
+        },
+        "value_step": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": null,
+          "form": null,
+          "kind": null
+        },
+        "first_wrong": {
+          "index": 2,
+          "relative_to_is": null,
+          "expected": 435,
+          "actual": 262
+        }
+      }
+    },
+    "literal": {
+      "first": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": null,
+        "is_read": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "entry": null
+        },
+        "value_step": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": null,
+          "form": null,
+          "kind": null
+        },
+        "first_wrong": {
+          "index": 2,
+          "relative_to_is": null,
+          "expected": 435,
+          "actual": 262
+        }
+      }
+    }
+  },
+  {
+    "id": "53ef1ce6a4f008dafc6b55fe5ba2addd233b100afb11f2035d6e2fa8d8622963",
+    "pair": "p0-a0-w0-job",
+    "intent": "continue",
+    "ending": "job",
+    "prompt_length": 142,
+    "expected_value_token": 1074,
+    "native": {
+      "first": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 128,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": 11,
+          "incoming_cursor": 128,
+          "lookup_cursor": 128,
+          "entry": [
+            2,
+            7,
+            2,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": null
+      },
+      "retained": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 128,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": 11,
+          "incoming_cursor": 128,
+          "lookup_cursor": 128,
+          "entry": [
+            2,
+            7,
+            2,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": null
+      }
+    },
+    "successor": {
+      "first": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 144,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 435,
+          "source": 128,
+          "incoming_cursor": 144,
+          "lookup_cursor": 144,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 15,
+          "relative_to_is": 1,
+          "expected": 1074,
+          "actual": 435
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": null,
+        "is_read": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "entry": null
+        },
+        "value_step": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": null,
+          "form": null,
+          "kind": null
+        },
+        "first_wrong": {
+          "index": 2,
+          "relative_to_is": null,
+          "expected": 435,
+          "actual": 262
+        }
+      }
+    },
+    "literal": {
+      "first": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": null,
+        "is_read": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "entry": null
+        },
+        "value_step": {
+          "index": null,
+          "emitted": null,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": null,
+          "form": null,
+          "kind": null
+        },
+        "first_wrong": {
+          "index": 2,
+          "relative_to_is": null,
+          "expected": 435,
+          "actual": 262
+        }
+      }
+    }
+  },
+  {
+    "id": "8f4d1c2a8825cfe3a5768ce790f6153ba7e56726ebd35a90fa1ced557f5f78eb",
+    "pair": "p3-a0-w0-now",
+    "intent": "continue",
+    "ending": "now",
+    "prompt_length": 149,
+    "expected_value_token": 1588,
+    "native": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 1146,
+          "source": 135,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 3910,
+          "source": null,
+          "incoming_cursor": 135,
+          "lookup_cursor": 135,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            3910
+          ],
+          "form": 1223,
+          "kind": 1
+        },
+        "first_wrong": {
+          "index": 21,
+          "relative_to_is": 0,
+          "expected": 435,
+          "actual": 1146
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      }
+    },
+    "successor": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 151,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1146,
+          "source": 135,
+          "incoming_cursor": 151,
+          "lookup_cursor": 151,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 22,
+          "relative_to_is": 1,
+          "expected": 1588,
+          "actual": 1146
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 151,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 435,
+          "source": null,
+          "incoming_cursor": 151,
+          "lookup_cursor": 151,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 22,
+          "relative_to_is": 1,
+          "expected": 1588,
+          "actual": 435
+        }
+      }
+    },
+    "literal": {
+      "first": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 150,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      }
+    }
+  },
+  {
+    "id": "69ed1f3280381a17ee863f6bda402752b2352b1abb8b0609bbe813322a030c87",
+    "pair": "p0-a0-w0-now",
+    "intent": "continue",
+    "ending": "now",
+    "prompt_length": 142,
+    "expected_value_token": 1074,
+    "native": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 1146,
+          "source": 128,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 3910,
+          "source": null,
+          "incoming_cursor": 128,
+          "lookup_cursor": 128,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            3910
+          ],
+          "form": 1223,
+          "kind": 1
+        },
+        "first_wrong": {
+          "index": 14,
+          "relative_to_is": 0,
+          "expected": 435,
+          "actual": 1146
+        }
+      },
+      "retained": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      }
+    },
+    "successor": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 144,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1146,
+          "source": 128,
+          "incoming_cursor": 144,
+          "lookup_cursor": 144,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 15,
+          "relative_to_is": 1,
+          "expected": 1074,
+          "actual": 1146
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 144,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 435,
+          "source": null,
+          "incoming_cursor": 144,
+          "lookup_cursor": 144,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 15,
+          "relative_to_is": 1,
+          "expected": 1074,
+          "actual": 435
+        }
+      }
+    },
+    "literal": {
+      "first": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      },
+      "retained": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 143,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      }
+    }
+  },
+  {
+    "id": "e3020b20afdaee2da5dfa238785e9f83ed52b556c8b38ab9e30286714cb5343a",
+    "pair": "p3-a0-w0-present",
+    "intent": "continue",
+    "ending": "present",
+    "prompt_length": 154,
+    "expected_value_token": 1588,
+    "native": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 155,
+        "is_read": {
+          "index": 21,
+          "emitted": 1643,
+          "source": 140,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 3910,
+          "source": null,
+          "incoming_cursor": 140,
+          "lookup_cursor": 140,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            3910
+          ],
+          "form": 1223,
+          "kind": 1
+        },
+        "first_wrong": {
+          "index": 21,
+          "relative_to_is": 0,
+          "expected": 435,
+          "actual": 1643
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 155,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      }
+    },
+    "successor": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 155,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 156,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1643,
+          "source": 140,
+          "incoming_cursor": 156,
+          "lookup_cursor": 156,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 22,
+          "relative_to_is": 1,
+          "expected": 1588,
+          "actual": 1643
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 155,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": 156,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 435,
+          "source": null,
+          "incoming_cursor": 156,
+          "lookup_cursor": 156,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 22,
+          "relative_to_is": 1,
+          "expected": 1588,
+          "actual": 435
+        }
+      }
+    },
+    "literal": {
+      "first": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 155,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "eos",
+        "job_address": 155,
+        "is_read": {
+          "index": 21,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 22,
+          "emitted": 1588,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": {
+          "index": 23,
+          "relative_to_is": 2,
+          "expected": 317,
+          "actual": 1667
+        }
+      }
+    }
+  },
+  {
+    "id": "2cd5fbc4c01431dd9182b9f397cb7264bc7e8dd748138629593b1784b1091a54",
+    "pair": "p0-a0-w0-present",
+    "intent": "continue",
+    "ending": "present",
+    "prompt_length": 147,
+    "expected_value_token": 1074,
+    "native": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 148,
+        "is_read": {
+          "index": 14,
+          "emitted": 1643,
+          "source": 133,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 3910,
+          "source": null,
+          "incoming_cursor": 133,
+          "lookup_cursor": 133,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            3910
+          ],
+          "form": 1223,
+          "kind": 1
+        },
+        "first_wrong": {
+          "index": 14,
+          "relative_to_is": 0,
+          "expected": 435,
+          "actual": 1643
+        }
+      },
+      "retained": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 148,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      }
+    },
+    "successor": {
+      "first": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 148,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 149,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1643,
+          "source": 133,
+          "incoming_cursor": 149,
+          "lookup_cursor": 149,
+          "entry": [
+            2,
+            13,
+            0,
+            0,
+            0
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 15,
+          "relative_to_is": 1,
+          "expected": 1074,
+          "actual": 1643
+        }
+      },
+      "retained": {
+        "exact": false,
+        "terminal": "exhausted",
+        "job_address": 148,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": 149,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 435,
+          "source": null,
+          "incoming_cursor": 149,
+          "lookup_cursor": 149,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ],
+          "form": 1223,
+          "kind": 0
+        },
+        "first_wrong": {
+          "index": 15,
+          "relative_to_is": 1,
+          "expected": 1074,
+          "actual": 435
+        }
+      }
+    },
+    "literal": {
+      "first": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 148,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      },
+      "retained": {
+        "exact": true,
+        "terminal": "eos",
+        "job_address": 148,
+        "is_read": {
+          "index": 14,
+          "emitted": 435,
+          "source": null,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            435
+          ]
+        },
+        "value_step": {
+          "index": 15,
+          "emitted": 1074,
+          "source": null,
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "kind": 2
+        },
+        "first_wrong": null
+      }
+    }
+  }
+]

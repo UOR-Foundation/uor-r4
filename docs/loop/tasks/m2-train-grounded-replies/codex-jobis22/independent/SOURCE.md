@@ -1,0 +1,9 @@
+# Independent address and reply scorer
+
+The scorer reads separately sealed answer references after the integer writer has run. It checks the previous assistant-mode executable against new native output on the same inputs and same third-period state. Full JSON equality permits only removal of the new per-pass `job_is` observation. An arm comparison uses every available corresponding raw step through the authenticated job token, retaining the raw proposal, selected entry, source, cursor, state and token fields.
+
+The physical job address is the second token of the first assistant sentence. The step immediately before the experiment must have emitted the job token from that exact address. The successor must live one address later in the completed first sentence and within the live tape. The selected successor source appears in the emitted raw step. The alternative literal must leave that same field empty even when the raw stock proposal carries a physical source. Every non-null emitted source is checked against its live tape prefix.
+
+The first repeated job value is the first step after the intervention. Its incoming cursor, lookup cursor and selected source are read separately. A generated-assistant incoming cursor can coexist with a selected source in the user prompt. The first wrong token is scored from the actual emitted stream. Its preceding step and the first downstream wrong token retain address, role, lookup and raw entry information. An exhausted reply has no emitted step at the first omitted token.
+
+Exact reply requires the reference token stream, including EOS. Content exact and EOS are counted separately. First and retained passes are scored separately for both fixed states, matched intent and the crossed intent/state combination. EOS is also counted as a paired outcome across interventions, fixed states and same-scenario stop/continue pairs.
