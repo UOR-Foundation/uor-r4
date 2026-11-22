@@ -1039,6 +1039,8 @@ fn reader(args: &[String]) -> Result<(), String> {
         }
     });
     let reply_us = (started.elapsed().as_micros() as u64).max(1);
+    // Kept turns read to place them while the replies were read.
+    let placement_reads = reader.asked.placement_reads();
     let ids: usize = replies.iter().map(Vec::len).sum();
     // Where class forms could matter: prompts with no token form, with any
     // class form, and with a class form of a shorter gap than the token form.
@@ -1096,6 +1098,7 @@ fn reader(args: &[String]) -> Result<(), String> {
         "open_read_exact": open_read_exact,
         "load_ms": load_ms,
         "reply_us": reply_us,
+        "placement_reads": placement_reads,
         "reply_ids": ids,
         "ids_per_second": ids as u64 * 1_000_000 / reply_us,
     });

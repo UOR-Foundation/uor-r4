@@ -420,8 +420,10 @@ impl Routes {
     }
     /// Which told turn an asked turn asks of, of told turns whose names
     /// are `names` (each in token order) with kept turn `k` placed at told
-    /// turn `placed[k]`: the one a read of that kept turn gives the run of,
-    /// or `None`.
+    /// turn `placed(k)`: the one a read of that kept turn gives the run of,
+    /// or `None`. A placement is asked only of a kept turn that holds a
+    /// token of the asked turn, and no further than settles the count, so
+    /// `placed` may read as it is asked.
     ///
     /// The names are asked first. A name counts for its told turn where no
     /// kept turn placed elsewhere, or nowhere, holds it: "is" stands in
@@ -434,11 +436,36 @@ impl Routes {
     /// where the asked turn holds a token that only kept turns placed
     /// nowhere hold, nothing places it: that token speaks for a told turn
     /// that is not here. A token is counted once.
-    pub fn asks(&self, turn: &[u32], placed: &[Option<usize>], names: &[Vec<u32>]) -> Asks {
+    pub fn asks(
+        &self,
+        turn: &[u32],
+        placed: &dyn Fn(usize) -> Option<usize>,
+        names: &[Vec<u32>],
+    ) -> Asks {
         let mut tokens = turn.to_vec();
         tokens.sort_unstable();
         tokens.dedup();
         let holds = |kept: usize, token: u32| self.sorted[kept].binary_search(&token).is_ok();
+        // What was asked of `placed` here, so that no kept turn is asked
+        // twice and one known not to fit spares the others a read.
+        let seen = std::cell::RefCell::new(vec![None; self.turns.len()]);
+        let at = |kept: usize| {
+            if let Some(known) = seen.borrow()[kept] {
+                return known;
+            }
+            let found = placed(kept);
+            seen.borrow_mut()[kept] = Some(found);
+            found
+        };
+        // Whether every kept turn that holds `token` is placed as `fits`
+        // asks. Those already asked are tried first.
+        let every = |token: u32, fits: &dyn Fn(Option<usize>) -> bool| {
+            let holders = || (0..self.turns.len()).filter(|&kept| holds(kept, token));
+            let known = seen.borrow().clone();
+            !holders().any(|kept| known[kept].is_some_and(|found| !fits(found)))
+                && holders().all(|kept| fits(at(kept)))
+        };
+        let held = |token: u32| (0..self.turns.len()).any(|kept| holds(kept, token));
         // The told turn most tokens count for, or that two are level.
         let most = |counts: &dyn Fn(usize, u32) -> bool| {
             let mut best: Option<(usize, usize)> = None;
@@ -458,34 +485,19 @@ impl Routes {
                 .map(|(_, told)| (told, level))
         };
         let named = |told: usize, token: u32| {
-            names[told].binary_search(&token).is_ok()
-                && (0..self.turns.len())
-                    .all(|kept| placed[kept] == Some(told) || !holds(kept, token))
+            names[told].binary_search(&token).is_ok() && every(token, &|found| found == Some(told))
         };
         if let Some((told, level)) = most(&named) {
             return if level { Asks::Level } else { Asks::Of(told) };
         }
         // A token only kept turns placed nowhere hold speaks for a told
         // turn that is not here: the turn is placed by no other token.
-        let absent = |token: u32| {
-            let mut held = (0..self.turns.len()).filter(|&kept| holds(kept, token));
-            let mut any = false;
-            held.all(|kept| {
-                any = true;
-                placed[kept].is_none()
-            }) && any
-        };
+        let absent = |token: u32| held(token) && every(token, &|found| found.is_none());
         if tokens.iter().any(|&token| absent(token)) {
             return Asks::Nothing;
         }
-        let parts = |told: usize, token: u32| {
-            let mut held = (0..self.turns.len()).filter(|&kept| holds(kept, token));
-            let mut any = false;
-            held.all(|kept| {
-                any = true;
-                placed[kept] == Some(told)
-            }) && any
-        };
+        let parts =
+            |told: usize, token: u32| held(token) && every(token, &|found| found == Some(told));
         match most(&parts) {
             Some((_, true)) => Asks::Level,
             Some((told, false)) => Asks::Of(told),
@@ -493,17 +505,26 @@ impl Routes {
         }
     }
     /// The nearest kept turn of those placed at `told`, the earliest in the
-    /// table on a tie; `tied` and `next` are counted among them.
+    /// table on a tie; `tied` and `next` are counted among them. The kept
+    /// turns are asked nearest first, and no further than the first one
+    /// placed at `told` past the nearest distance: `placed` may read as it
+    /// is asked.
     pub fn nearest_of(
         &self,
         turn: &[u32],
-        placed: &[Option<usize>],
+        placed: &dyn Fn(usize) -> Option<usize>,
         told: usize,
     ) -> Option<Routed> {
         let apart = self.apart(turn);
+        let mut order: Vec<usize> = (0..apart.len()).collect();
+        order.sort_by_key(|&index| apart[index]);
         let mut found: Option<Routed> = None;
-        for (index, &distance) in apart.iter().enumerate() {
-            if placed[index] != Some(told) {
+        for index in order {
+            let distance = apart[index];
+            if found.is_some_and(|held| distance > held.distance && held.next != u32::MAX) {
+                break;
+            }
+            if placed(index) != Some(told) {
                 continue;
             }
             found = Some(match found {
@@ -513,18 +534,12 @@ impl Routes {
                     tied: 1,
                     next: u32::MAX,
                 },
-                Some(held) if distance < held.distance => Routed {
-                    turn: index,
-                    distance,
-                    tied: 1,
-                    next: held.distance,
-                },
                 Some(held) if distance == held.distance => Routed {
                     tied: held.tied + 1,
                     ..held
                 },
                 Some(held) => Routed {
-                    next: held.next.min(distance),
+                    next: distance,
                     ..held
                 },
             });
@@ -744,5 +759,59 @@ mod tests {
         };
         assert_eq!(routes.nearest(&[10, 15, 20]), Some(nearer));
         assert_eq!(Routes::default().nearest(&[10]), None);
+    }
+
+    #[test]
+    fn a_placement_is_asked_only_where_it_settles_the_turn() {
+        // Two kept turns of each of two told turns; 9 closes all four.
+        let turns = vec![
+            vec![30, 31, 9],
+            vec![30, 32, 9],
+            vec![40, 41, 9],
+            vec![40, 42, 9],
+        ];
+        let routes = Routes::of(turns, EOS, 30);
+        let names = [vec![50], vec![51]];
+        let asked = std::cell::RefCell::new(Vec::new());
+        let placed = |kept: usize| {
+            asked.borrow_mut().push(kept);
+            Some(kept / 2)
+        };
+        let seen = || {
+            let mut seen = std::mem::take(&mut *asked.borrow_mut());
+            seen.sort_unstable();
+            seen.dedup();
+            seen
+        };
+        // A name no kept turn holds places the turn with no placement asked.
+        assert_eq!(routes.asks(&[50, 33], &placed, &names), Asks::Of(0));
+        assert_eq!(seen(), Vec::<usize>::new());
+        // 30 parts the turn: the last kept turn of the other told turn is
+        // never asked, for the third already leaves 9 uncounted.
+        assert_eq!(routes.asks(&[30, 33, 9], &placed, &names), Asks::Of(0));
+        assert_eq!(seen(), [0, 1, 2]);
+        // A kept turn already known to be placed elsewhere leaves a token
+        // uncounted with no more read: the second kept turn is never asked.
+        assert_eq!(routes.asks(&[40, 9], &placed, &names), Asks::Of(1));
+        assert_eq!(seen(), [0, 2, 3]);
+        // Nearest first, and no further than the next distance.
+        let nearest = Routed {
+            turn: 0,
+            distance: 2,
+            tied: 1,
+            next: 4,
+        };
+        assert_eq!(routes.nearest_of(&[30, 31, 33], &placed, 0), Some(nearest));
+        assert_eq!(seen(), [0, 1]);
+        // A tie with nothing past it is asked to the end, and counted as
+        // the whole table read in order would count it.
+        let tied = Routed {
+            turn: 2,
+            distance: 3,
+            tied: 2,
+            next: u32::MAX,
+        };
+        assert_eq!(routes.nearest_of(&[30, 9], &placed, 1), Some(tied));
+        assert_eq!(seen(), [0, 1, 2, 3]);
     }
 }

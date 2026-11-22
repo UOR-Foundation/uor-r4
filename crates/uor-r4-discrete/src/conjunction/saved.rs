@@ -1062,6 +1062,8 @@ mod tests {
         let (turn, reply) = ask(&other, &[31, 12, 36, 22]);
         assert_eq!((turn, &reply[..]), (Some(1), &[40, 153, 1][..]));
         assert_eq!(kept(), 1);
+        // Each kept question was read once to place it, and never again.
+        assert_eq!(reader.asked.placement_reads(), 2);
         // A told value the reader holds as a token (31, of the second kept
         // question) is kept in the key, and is read afresh.
         let held = [0, 10, 11, 12, 152, 20, 21, 1, 13, 14, 40, 31, 20, 21, 1];
