@@ -114,24 +114,37 @@
 @@ -528 +534 @@
 -                i += 2;
 +                i += 1 + ch.len_utf8();
-@@ -2129,0 +2136,6 @@
-+                        );
-+                    }
+@@ -1623,2 +1629 @@
+-                            if j < bytes.len() {
+-                                let spec = bytes[j] as char;
++                            if let Some(spec) = fmt.get(j..).and_then(|s| s.chars().next()) {
+@@ -1699 +1704 @@
+-                                i = j + 1;
++                                i = j + spec.len_utf8();
+@@ -1703 +1708 @@
+-                        let ch = fmt[i..].chars().next().unwrap_or('\0');
++                        let ch = fmt.get(i..).and_then(|s| s.chars().next()).unwrap_or('\0');
+@@ -2131,0 +2137,6 @@
 +                    if Self::is_protected_guest_path(&norm) {
 +                        return StageExecBytesOutcome::err(
 +                            1,
 +                            format!("mvm: refused mkdir on protected path '{norm}'\n"),
-@@ -2159,0 +2172,6 @@
++                        );
++                    }
+@@ -2159,0 +2171,6 @@
 +                    if Self::is_protected_guest_path(&norm) {
 +                        return StageExecBytesOutcome::err(
 +                            1,
 +                            format!("rmdir: refusing to remove protected path '{norm}'\n"),
 +                        );
 +                    }
-@@ -2171 +2189 @@
+@@ -2171 +2188 @@
 -                    if non_empty || norm == "/" || norm == "/workspace" {
 +                    if non_empty {
-@@ -2229,2 +2247,6 @@
+@@ -2225 +2242 @@
+-                            format!("{dst_norm}/{src_base}")
++                            Self::normalize_guest_path(&dst_norm, src_base)
+@@ -2229,2 +2246,6 @@
 -                        self.ensure_parent_dirs(&target_root);
 -                        self.dirs.insert(target_root.clone());
 +                        if Self::is_protected_guest_path(&target_root) {
@@ -140,13 +153,13 @@
 +                                format!("mvm: refused copy to protected path '{target_root}'\n"),
 +                            );
 +                        }
-@@ -2238 +2260,2 @@
+@@ -2238 +2259,2 @@
 -                        for cd in child_dirs {
 +                        let mut dst_dirs = Vec::with_capacity(child_dirs.len());
 +                        for cd in &child_dirs {
-@@ -2240 +2263,8 @@
+@@ -2240 +2262,8 @@
 -                                self.dirs.insert(format!("{target_root}/{rel}"));
-+                                let dst_cd = format!("{target_root}/{rel}");
++                                let dst_cd = Self::normalize_guest_path(&target_root, rel);
 +                                if Self::is_protected_guest_path(&dst_cd) {
 +                                    return StageExecBytesOutcome::err(
 +                                        1,
@@ -154,10 +167,10 @@
 +                                    );
 +                                }
 +                                dst_dirs.push(dst_cd);
-@@ -2250,0 +2281,16 @@
+@@ -2250,0 +2280,16 @@
 +                        for (cf, _, _) in &child_files {
 +                            if let Some(rel) = cf.strip_prefix(&prefix) {
-+                                let out_p = format!("{target_root}/{rel}");
++                                let out_p = Self::normalize_guest_path(&target_root, rel);
 +                                if Self::is_protected_guest_path(&out_p) {
 +                                    return StageExecBytesOutcome::err(
 +                                        1,
@@ -171,7 +184,10 @@
 +                        for dst_cd in dst_dirs {
 +                            self.dirs.insert(dst_cd);
 +                        }
-@@ -2315,6 +2361 @@
+@@ -2253 +2298 @@
+-                                let out_p = format!("{target_root}/{rel}");
++                                let out_p = Self::normalize_guest_path(&target_root, rel);
+@@ -2315,6 +2360 @@
 -                    if Self::is_protected_canonical_guest_path(&src_norm)
 -                        || src_norm == "/"
 -                        || src_norm == "/bin"
@@ -179,46 +195,66 @@
 -                        || src_norm == "/workspace"
 -                    {
 +                    if Self::is_protected_guest_path(&src_norm) {
-@@ -2332,0 +2374,6 @@
+@@ -2329 +2369 @@
+-                            format!("{dst_norm}/{base}")
++                            Self::normalize_guest_path(&dst_norm, base)
+@@ -2332,0 +2373,6 @@
 +                        if Self::is_protected_guest_path(&target_root) {
 +                            return StageExecBytesOutcome::err(
 +                                1,
 +                                format!("mvm: refused write to protected canonical path '{target_root}'\n"),
 +                            );
 +                        }
-@@ -2341 +2388 @@
+@@ -2341 +2387 @@
 -                            if Self::is_protected_canonical_guest_path(cf) {
 +                            if Self::is_protected_guest_path(cf) {
-@@ -2351 +2398 @@
+@@ -2350,2 +2396,2 @@
+-                                let np = format!("{target_root}/{rel}");
 -                                if Self::is_protected_canonical_guest_path(&np) {
++                                let np = Self::normalize_guest_path(&target_root, rel);
 +                                if Self::is_protected_guest_path(&np) {
-@@ -2377 +2424,5 @@
+@@ -2370 +2416 @@
+-                                self.dirs.insert(format!("{target_root}/{rel}"));
++                                self.dirs.insert(Self::normalize_guest_path(&target_root, rel));
+@@ -2377 +2423,5 @@
 -                                self.inodes.insert(format!("{target_root}/{rel}"), ino);
-+                                let dst_child = format!("{target_root}/{rel}");
++                                let dst_child = Self::normalize_guest_path(&target_root, rel);
 +                                if let Some(old) = self.inodes.remove(&dst_child) {
 +                                    self.free_inode_sectors(&old);
 +                                }
 +                                self.inodes.insert(dst_child, ino);
-@@ -2391 +2442 @@
+@@ -2391 +2441 @@
 -                        if Self::is_protected_canonical_guest_path(&out_p) {
 +                        if Self::is_protected_guest_path(&out_p) {
-@@ -2400,0 +2452,3 @@
+@@ -2400,0 +2451,3 @@
 +                        if let Some(old) = self.inodes.remove(&out_p) {
 +                            self.free_inode_sectors(&old);
 +                        }
-@@ -2436 +2490 @@
+@@ -2436 +2489 @@
 -                    if Self::is_protected_canonical_guest_path(&norm) {
 +                    if Self::is_protected_guest_path(&norm) {
-@@ -2472 +2526 @@
+@@ -2472 +2525 @@
 -                    if Self::is_protected_canonical_guest_path(&norm) {
 +                    if Self::is_protected_guest_path(&norm) {
-@@ -2485 +2539 @@
+@@ -2485 +2538 @@
 -                                    if Self::is_protected_canonical_guest_path(k) {
 +                                    if Self::is_protected_guest_path(k) {
-@@ -2558 +2612 @@
+@@ -2555,2 +2608,9 @@
+-                    let base = target_raw.rsplit('/').next().unwrap_or("link");
+-                    link_norm = format!("{link_norm}/{base}");
++                    let trimmed_target = target_raw.trim_end_matches('/');
++                    let base = trimmed_target.rsplit('/').next().unwrap_or("");
++                    if base.is_empty() || base == "." || base == ".." {
++                        return StageExecBytesOutcome::err(
++                            1,
++                            format!("ln: failed to create link '{target_raw}': invalid link name\n"),
++                        );
++                    }
++                    link_norm = Self::normalize_guest_path(&link_norm, base);
+@@ -2558 +2618 @@
 -                if Self::is_protected_canonical_guest_path(&link_norm) {
 +                if Self::is_protected_guest_path(&link_norm) {
-@@ -2571,10 +2625 @@
+@@ -2571,10 +2631,3 @@
 -                    self.ensure_parent_dirs(&link_norm);
 -                    self.inodes.insert(
 -                        link_norm,
@@ -229,43 +265,47 @@
 -                            },
 -                        },
 -                    );
-+                    self.write_symlink_inode(&link_norm, target_raw);
-@@ -2840 +2885,2 @@
++                    if let Err(msg) = self.write_symlink_inode(&link_norm, target_raw) {
++                        return StageExecBytesOutcome::err(1, format!("{msg}\n"));
++                    }
+@@ -2840 +2893,2 @@
 -            let (prefix_part, name_part) = if name.len() > 100 {
 +            let full_bytes = name.as_bytes();
 +            let (pb, nb) = if full_bytes.len() > 100 {
-@@ -2842,2 +2888,2 @@
+@@ -2842,2 +2896,2 @@
 -                    let p = &name[..pos];
 -                    let n = &name[pos + 1..];
 +                    let p = &full_bytes[..pos];
 +                    let n = &full_bytes[pos + 1..];
-@@ -2847 +2893 @@
+@@ -2847 +2901 @@
 -                        ("", &name[..100])
 +                        (&[][..], &full_bytes[..100])
-@@ -2850 +2896 @@
+@@ -2850 +2904 @@
 -                    ("", &name[..100])
 +                    (&[][..], &full_bytes[..100])
-@@ -2853 +2899 @@
+@@ -2853 +2907 @@
 -                ("", name)
 +                (&[][..], full_bytes)
-@@ -2855 +2900,0 @@
+@@ -2855 +2908,0 @@
 -            let nb = name_part.as_bytes();
-@@ -2872 +2916,0 @@
+@@ -2872 +2924,0 @@
 -            let pb = prefix_part.as_bytes();
-@@ -3169,0 +3214,6 @@
+@@ -3169,0 +3222,6 @@
 +                                if Self::is_protected_guest_path(&dst) {
 +                                    return StageExecBytesOutcome::err(
 +                                        2,
 +                                        format!("mvm: refused extract to protected path '{dst}'\n"),
 +                                    );
 +                                }
-@@ -3174,16 +3224 @@
+@@ -3174,5 +3232,2 @@
 -                                    if Self::is_protected_canonical_guest_path(&dst) {
 -                                        return StageExecBytesOutcome::err(
 -                                    2,
 -                                    format!("mvm: refused extract to protected canonical path '{dst}'\n"),
 -                                );
--                                    }
++                                    if let Err(msg) = self.write_symlink_inode(&dst, &ent.linkname) {
++                                        return StageExecBytesOutcome::err(2, format!("{msg}\n"));
+@@ -3180,10 +3234,0 @@
 -                                    self.ensure_parent_dirs(&dst);
 -                                    self.inodes.insert(
 -                                        dst,
@@ -276,12 +316,30 @@
 -                                            },
 -                                        },
 -                                    );
-+                                    self.write_symlink_inode(&dst, &ent.linkname);
-@@ -3264 +3299 @@
+@@ -3264 +3309 @@
 -                        if !keep && Self::is_protected_canonical_guest_path(&norm) {
 +                        if !keep && Self::is_protected_guest_path(&norm) {
-@@ -3284,2 +3319,2 @@
+@@ -3284,2 +3329,2 @@
 -                        if !keep && !Self::is_protected_canonical_guest_path(&norm) {
 -                            self.inodes.remove(&norm);
 +                        if !keep && !Self::is_protected_guest_path(&norm) {
 +                            self.remove_inode_reclaiming(&norm);
+@@ -4163,5 +4208,6 @@
+-                let rest = &spec[i..];
+-                if let Some((class_bytes, adv)) = match_tr_posix_class(rest) {
+-                    out.extend_from_slice(&class_bytes);
+-                    i += adv;
+-                    continue;
++                if let Some(rest) = spec.get(i..) {
++                    if let Some((class_bytes, adv)) = match_tr_posix_class(rest) {
++                        out.extend_from_slice(&class_bytes);
++                        i += adv;
++                        continue;
++                    }
+@@ -8682 +8728,5 @@
+-                        _ if depth == 0 && s[i..].starts_with(kw) => {
++                        _ if depth == 0
++                            && s.is_char_boundary(i)
++                            && s.as_bytes()[i..].starts_with(kw.as_bytes())
++                            && s.is_char_boundary(i + kw.len()) =>
++                        {

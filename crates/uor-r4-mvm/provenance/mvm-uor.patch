@@ -231,7 +231,7 @@
 +        self.remove_inode_reclaiming(&guest)
 @@ -1010,0 +1051 @@
 +            next_sector: self.next_sector,
-@@ -1020,0 +1062,168 @@
+@@ -1020,0 +1062,48 @@
 +        self.next_sector = snap.next_sector;
 +    }
 +
@@ -280,8 +280,7 @@
 +        out.extend_from_slice(&checksum);
 +        out.extend_from_slice(&body);
 +        Ok(out)
-+    }
-+
+@@ -1022,0 +1112,121 @@
 +    /// Restore a binary Copy-on-Write snapshot, validating header bounds, full SHA-256 integrity,
 +    /// VFS consistency, and cwd normalization.
 +    pub fn import_cow_snapshot_bytes(&mut self, bytes: &[u8]) -> Result<(), String> {
@@ -361,7 +360,8 @@
 +                byte_len,
 +            } = &inode.kind
 +            {
-+                let needed = (*byte_len).div_ceil(MVM_COW_SECTOR_BYTES).max(1) as u32;
++                let needed = u32::try_from((*byte_len).div_ceil(MVM_COW_SECTOR_BYTES).max(1))
++                    .map_err(|_| "snapshot sector count overflow".to_string())?;
 +                for off in 0..needed {
 +                    let sid = sector_start
 +                        .checked_add(off)
@@ -400,13 +400,31 @@
 +            return Err("UORCOW01 snapshot VFS/SHA-256 verification failed".to_string());
 +        }
 +        Ok(())
-@@ -1263,0 +1473,3 @@
++    }
++
+@@ -1064 +1274,5 @@
+-            if cur + path_len + data_len > raw_img.len() {
++            if path_len
++                .checked_add(data_len)
++                .and_then(|sum| cur.checked_add(sum))
++                .is_none_or(|end| end > raw_img.len())
++            {
+@@ -1263,0 +1478,3 @@
 +        if let Some(old) = self.inodes.remove(&norm) {
 +            self.free_inode_sectors(&old);
 +        }
-@@ -1290,0 +1503,17 @@
-+    pub(super) fn write_symlink_inode(&mut self, path: &str, target: &str) {
+@@ -1284,0 +1502,21 @@
++                },
++            },
++        );
++        Ok(())
++    }
++
++    pub(super) fn write_symlink_inode(&mut self, path: &str, target: &str) -> Result<(), String> {
 +        let norm = Self::normalize_guest_path("/", path);
++        if Self::is_protected_guest_path(&norm) {
++            return Err(format!("mvm: refused write to protected path '{norm}'"));
++        }
 +        self.ensure_parent_dirs(&norm);
 +        if let Some(old) = self.inodes.remove(&norm) {
 +            self.free_inode_sectors(&old);
@@ -417,30 +435,29 @@
 +                mode: 0o120777,
 +                kind: InodeKind::Symlink {
 +                    target: target.to_string(),
-+                },
-+            },
-+        );
-+    }
-+
-@@ -1305 +1534 @@
+@@ -1305 +1543 @@
 -    /// refusing protected canonical paths (`prism/*.lex.tex`, `app/state`) and symlinks to them.
 +    /// refusing protected canonical/system paths (`prism/*.lex.tex`, `app/state`, `/bin`, `/sbin`, `/usr`, `/etc`) and symlinks to them.
-@@ -1310 +1539 @@
+@@ -1310 +1548 @@
 -            if Self::is_protected_canonical_guest_path(&cur) {
 +            if Self::is_protected_guest_path(&cur) {
-@@ -1393 +1622 @@
+@@ -1393 +1631 @@
 -            self.inodes.remove(&guest_path);
 +            self.remove_inode_reclaiming(&guest_path);
-@@ -1554 +1783 @@
+@@ -1554 +1792 @@
 -                if self.inodes.remove(&guest_path).is_some() {
 +                if self.remove_inode_reclaiming(&guest_path) {
-@@ -1709 +1938 @@
+@@ -1709 +1947 @@
 -                self.inodes.remove(&k);
 +                self.remove_inode_reclaiming(&k);
-@@ -1718 +1947 @@
+@@ -1718 +1956 @@
 -        self.inodes.remove(&prefix).is_some()
 +        self.remove_inode_reclaiming(&prefix)
-@@ -1759,8 +1988,4 @@
+@@ -1746,2 +1984 @@
+-        if Self::is_protected_canonical_guest_path(&from_guest)
+-            || Self::is_protected_canonical_guest_path(&to_guest)
++        if Self::is_protected_guest_path(&from_guest) || Self::is_protected_guest_path(&to_guest)
+@@ -1759,8 +1996,5 @@
 -                self.ensure_parent_dirs(&to_guest);
 -                self.inodes.insert(
 -                    to_guest,
@@ -449,23 +466,24 @@
 -                        kind: InodeKind::Symlink { target },
 -                    },
 -                );
-+                self.write_symlink_inode(&to_guest, &target);
++                self.write_symlink_inode(&to_guest, &target)
++                    .map_err(MvmError::CanonicalPathProtected)?;
 +                if let Some(ino) = self.inodes.get_mut(&to_guest) {
 +                    ino.mode = inode.mode;
 +                }
-@@ -1773 +1998 @@
+@@ -1773 +2007 @@
 -        self.inodes.remove(&from_guest);
 +        self.remove_inode_reclaiming(&from_guest);
-@@ -1791,3 +2016,3 @@
+@@ -1791,3 +2025,3 @@
 -    /// Formal R4.MvmLinuxContainer.
 -    fn remove_guest_path(&mut self, norm_path: &str, recursive: bool) -> Result<usize, String> {
 -        if norm_path == "/"
 +    /// Unified check enforcing protected canonical paths and read-only system directories/binaries.
 +    pub(super) fn is_protected_guest_path(norm_path: &str) -> bool {
 +        norm_path == "/"
-@@ -1794,0 +2020 @@
+@@ -1794,0 +2029 @@
 +            || norm_path.starts_with("/bin/")
-@@ -1795,0 +2022,11 @@
+@@ -1795,0 +2031,11 @@
 +            || norm_path.starts_with("/sbin/")
 +            || norm_path == "/usr"
 +            || norm_path == "/usr/bin"
@@ -477,32 +495,32 @@
 +            || norm_path == "/usr/local"
 +            || norm_path == "/etc"
 +            || norm_path.starts_with("/etc/")
-@@ -1798 +2035,5 @@
+@@ -1798 +2044,5 @@
 -        {
 +    }
 +
 +    /// Formal R4.MvmLinuxContainer.
 +    fn remove_guest_path(&mut self, norm_path: &str, recursive: bool) -> Result<usize, String> {
 +        if Self::is_protected_guest_path(norm_path) {
-@@ -1806 +2047 @@
+@@ -1806 +2056 @@
 -                .any(|k| k.starts_with(&prefix) && Self::is_protected_canonical_guest_path(k))
 +                .any(|k| k.starts_with(&prefix) && Self::is_protected_guest_path(k))
-@@ -1809 +2050 @@
+@@ -1809 +2059 @@
 -                "rm: refusing to remove '{norm_path}' containing protected canonical files"
 +                "rm: refusing to remove '{norm_path}' containing protected files"
-@@ -1813 +2054 @@
+@@ -1813 +2063 @@
 -        if self.inodes.remove(norm_path).is_some() {
 +        if self.remove_inode_reclaiming(norm_path) {
-@@ -1820 +2061 @@
+@@ -1820 +2070 @@
 -                .filter(|k| k.starts_with(&prefix) && !Self::is_protected_canonical_guest_path(k))
 +                .filter(|k| k.starts_with(&prefix) && !Self::is_protected_guest_path(k))
-@@ -1824,2 +2065,3 @@
+@@ -1824,2 +2074,3 @@
 -                self.inodes.remove(&k);
 -                removed += 1;
 +                if self.remove_inode_reclaiming(&k) {
 +                    removed += 1;
 +                }
-@@ -1835,4 +2077,5 @@
+@@ -1835,4 +2086,5 @@
 -                let has_protected_below = self.inodes.keys().any(|k| {
 -                    k.starts_with(&d_prefix) && Self::is_protected_canonical_guest_path(k)
 -                });
@@ -512,17 +530,17 @@
 +                    .keys()
 +                    .any(|k| k.starts_with(&d_prefix) && Self::is_protected_guest_path(k));
 +                if !Self::is_protected_guest_path(&d) && !has_protected_below {
-@@ -1941,0 +2185,3 @@
+@@ -1941,0 +2194,3 @@
 +        if payload.len() > SPIRALCORE_MAX_PAYLOAD {
 +            return Err(MvmError::FrameRejected(FrameVerdict::RefusedPayloadTooLarge));
 +        }
-@@ -1975 +2221 @@
+@@ -1975 +2230 @@
 -        if wire.len() < end {
 +        if wire.len() != end {
-@@ -2412 +2658 @@
+@@ -2412 +2667 @@
 -                    let _ = self.write_guest_file("/etc/pkg/installed.json", &cat_bytes);
 +                    let _ = self.write_inode_with_mode("/etc/pkg/installed.json", &cat_bytes, 0o100644);
-@@ -3040,8 +3286 @@
+@@ -3040,8 +3295,2 @@
 -                    self.ensure_parent_dirs(&norm);
 -                    self.inodes.insert(
 -                        norm,
@@ -531,82 +549,83 @@
 -                            kind: InodeKind::Symlink { target: sym_target },
 -                        },
 -                    );
-+                    self.write_symlink_inode(&norm, &sym_target);
-@@ -3455 +3694 @@
++                    self.write_symlink_inode(&norm, &sym_target)
++                        .map_err(MvmError::CanonicalPathProtected)?;
+@@ -3455 +3704 @@
 -        if Self::is_protected_canonical_guest_path(&target_path) {
 +        if Self::is_protected_guest_path(&target_path) {
-@@ -4044 +4283 @@
+@@ -4044 +4293 @@
 -            let mut expanded = String::with_capacity(raw_line.len());
 +            let mut expanded = Vec::with_capacity(raw_line.len());
-@@ -4051 +4290 @@
+@@ -4051 +4300 @@
 -                        expanded.push_str(&pos_args.len().to_string());
 +                        expanded.extend_from_slice(pos_args.len().to_string().as_bytes());
-@@ -4056 +4295 @@
+@@ -4056 +4305 @@
 -                        expanded.push_str(&pos_args.join(" "));
 +                        expanded.extend_from_slice(pos_args.join(" ").as_bytes());
-@@ -4063 +4302 @@
+@@ -4063 +4312 @@
 -                            expanded.push_str(&script_name);
 +                            expanded.extend_from_slice(script_name.as_bytes());
-@@ -4065 +4304 @@
+@@ -4065 +4314 @@
 -                            expanded.push_str(val);
 +                            expanded.extend_from_slice(val.as_bytes());
-@@ -4077 +4316 @@
+@@ -4077 +4326 @@
 -                            expanded.push_str(&script_name);
 +                            expanded.extend_from_slice(script_name.as_bytes());
-@@ -4079 +4318 @@
+@@ -4079 +4328 @@
 -                            expanded.push_str(val);
 +                            expanded.extend_from_slice(val.as_bytes());
-@@ -4085 +4324 @@
+@@ -4085 +4334 @@
 -                expanded.push(bytes[i] as char);
 +                expanded.push(bytes[i]);
-@@ -4088 +4327,2 @@
+@@ -4088 +4337,2 @@
 -            let step = self.exec_command(&expanded, &sub_cwd)?;
 +            let expanded_str = String::from_utf8_lossy(&expanded).into_owned();
 +            let step = self.exec_command(&expanded_str, &sub_cwd)?;
-@@ -4373 +4613 @@
+@@ -4373 +4623 @@
 -                let mut next = String::with_capacity(cur.len());
 +                let mut next = Vec::with_capacity(cur.len());
-@@ -4380 +4620 @@
+@@ -4380 +4630 @@
 -                            next.push('$');
 +                            next.push(b'$');
-@@ -4385 +4625 @@
+@@ -4385 +4635 @@
 -                            next.push_str(target);
 +                            next.extend_from_slice(target.as_bytes());
-@@ -4392 +4632 @@
+@@ -4392 +4642 @@
 -                                next.push_str(first_dep);
 +                                next.extend_from_slice(first_dep.as_bytes());
-@@ -4399 +4639 @@
+@@ -4399 +4649 @@
 -                            next.push_str(&deps.join(" "));
 +                            next.extend_from_slice(deps.join(" ").as_bytes());
-@@ -4407,3 +4647,3 @@
+@@ -4407,3 +4657,3 @@
 -                                let key = &cur[i + 2..i + 2 + rel_end];
 -                                if let Some(val) = vars.get(key) {
 -                                    next.push_str(val);
 +                                let key = String::from_utf8_lossy(&b[i + 2..i + 2 + rel_end]);
 +                                if let Some(val) = vars.get(key.as_ref()) {
 +                                    next.extend_from_slice(val.as_bytes());
-@@ -4417 +4657 @@
+@@ -4417 +4667 @@
 -                    next.push(b[i] as char);
 +                    next.push(b[i]);
-@@ -4420 +4660 @@
+@@ -4420 +4670 @@
 -                cur = next;
 +                cur = String::from_utf8_lossy(&next).into_owned();
-@@ -4545 +4785 @@
+@@ -4545 +4795 @@
 -    /// Formal R4.MvmPolyglotToolchain execute in-guest `cargo` / `rustc` against `/workspace` Rust sources (`R4-67`).
 +    /// Refuse in-guest `cargo` / `rustc` honestly (no fake AST evaluator or guest Rust toolchain).
-@@ -4549,2 +4789,2 @@
+@@ -4549,2 +4799,2 @@
 -        args: &[String],
 -        working_cwd: &str,
 +        _args: &[String],
 +        _working_cwd: &str,
-@@ -4552,2 +4792,4 @@
+@@ -4552,2 +4802,4 @@
 -        use crate::lexlean_generated::r4_mvm_polyglot_toolchain::{
 -            admit_cargo_terminal_subcommand, PolyglotToolchainVerdict,
 +        let tool = if prog == "rustc" || prog.ends_with("/rustc") {
 +            "rustc"
 +        } else {
 +            "cargo"
-@@ -4555,189 +4797,6 @@
+@@ -4555,189 +4807,6 @@
 -
 -        let is_rustc = prog == "rustc" || prog.ends_with("/rustc");
 -        if args.is_empty()
@@ -802,13 +821,13 @@
 +                "{tool}: unavailable inside RV64IMAC MVM sandbox (no AST evaluator or guest Rust toolchain installed; use cc for in-sandbox RV64 C compilation)\n"
 +            ),
 +        ))
-@@ -4775,4 +4834 @@
+@@ -4775,4 +4844 @@
 -        let adm = admit_elf64_riscv(&elf);
 -        if adm != ElfAdmission::ElfAdmitted {
 -            return Err(MvmError::ElfRejected(adm));
 -        }
 +        let image = crate::elf::parse(&elf, proc_state.ram.len()).map_err(MvmError::ElfRejected)?;
-@@ -4784,8 +4840 @@
+@@ -4784,8 +4850 @@
 -        let entry = u64::from_le_bytes([
 -            elf[24], elf[25], elf[26], elf[27], elf[28], elf[29], elf[30], elf[31],
 -        ]);
@@ -818,7 +837,7 @@
 -        let phentsize = u16::from_le_bytes([elf[54], elf[55]]) as usize;
 -        let phnum = u16::from_le_bytes([elf[56], elf[57]]) as usize;
 +        let entry = image.entry;
-@@ -4794,55 +4843,3 @@
+@@ -4794,55 +4853,3 @@
 -        for i in 0..phnum {
 -            let off = phoff + i * phentsize;
 -            let p_type = u32::from_le_bytes([elf[off], elf[off + 1], elf[off + 2], elf[off + 3]]);
@@ -877,12 +896,12 @@
 +        for segment in image.segments {
 +            proc_state.write_bytes(segment.address, segment.data)?;
 +            max_end = max_end.max(segment.end);
-@@ -4850 +4846,0 @@
+@@ -4850 +4856,0 @@
 -
-@@ -5463 +5459 @@
+@@ -5463 +5469 @@
 -                if (a1 as usize) <= bytes.len() {
 +                if (a1 as u128) <= (bytes.len() as u128) {
-@@ -5486,3 +5482,7 @@
+@@ -5486,3 +5492,7 @@
 -                self.ensure_parent_dirs(&norm);
 -                self.dirs.insert(norm);
 -                p.regs[10] = 0;
@@ -893,7 +912,7 @@
 +                    self.dirs.insert(norm);
 +                    p.regs[10] = 0;
 +                }
-@@ -5496,10 +5496,5 @@
+@@ -5496,10 +5506,5 @@
 -                    && self.inodes.keys().any(|k| {
 -                        k.starts_with(&dir_prefix) && Self::is_protected_canonical_guest_path(k)
 -                    });
@@ -909,18 +928,18 @@
 +                        .keys()
 +                        .any(|k| k.starts_with(&dir_prefix) && Self::is_protected_guest_path(k));
 +                if Self::is_protected_guest_path(&norm) || protects_descendant {
-@@ -5507 +5502 @@
+@@ -5507 +5512 @@
 -                } else if self.inodes.remove(&norm).is_some() || self.dirs.remove(&norm) {
 +                } else if self.remove_inode_reclaiming(&norm) || self.dirs.remove(&norm) {
-@@ -5557,2 +5552,2 @@
+@@ -5557,2 +5562,2 @@
 -                        && (Self::is_protected_canonical_guest_path(&norm)
 -                            || Self::is_protected_canonical_guest_path(&target_norm))
 +                        && (Self::is_protected_guest_path(&norm)
 +                            || Self::is_protected_guest_path(&target_norm))
-@@ -5621 +5616 @@
+@@ -5621 +5626 @@
 -                let max_bytes = a2 as usize;
 +                let max_bytes = usize::try_from(a2).unwrap_or(usize::MAX).min(1024 * 1024);
-@@ -5676 +5671,13 @@
+@@ -5676 +5681,13 @@
 -                    let next = (base + off).max(0) as usize;
 +                    let Some(signed_next) = base.checked_add(off) else {
 +                        p.regs[10] = LINUX_EINVAL as u64;
@@ -935,12 +954,12 @@
 +                        };
 +                        pos
 +                    };
-@@ -5684 +5691,3 @@
+@@ -5684 +5701,3 @@
 -                let count = a2 as usize;
 +                let count = usize::try_from(a2)
 +                    .unwrap_or(usize::MAX)
 +                    .min(MAX_GUEST_FILE_BYTES);
-@@ -5752,6 +5761,6 @@
+@@ -5752,6 +5771,6 @@
 -                let count = a2 as usize;
 -                let idx = a1 as usize;
 -                if idx.saturating_add(count) > p.ram.len() {
@@ -953,10 +972,10 @@
 +                    MvmError::CpuTrap("SYS_write buffer fault".to_string())
 +                })?;
 +                let data = p.ram[range].to_vec();
-@@ -5782 +5791 @@
+@@ -5782 +5801 @@
 -                        if Self::is_protected_canonical_guest_path(&path) {
 +                        if Self::is_protected_guest_path(&path) {
-@@ -5788,2 +5797,9 @@
+@@ -5788,2 +5807,9 @@
 -                        if pos + data.len() > cur.len() {
 -                            cur.resize(pos + data.len(), 0);
 +                        let new_end = match pos.checked_add(data.len()) {
@@ -968,19 +987,19 @@
 +                        };
 +                        if new_end > cur.len() {
 +                            cur.resize(new_end, 0);
-@@ -5791 +5807 @@
+@@ -5791 +5817 @@
 -                        cur[pos..pos + data.len()].copy_from_slice(&data);
 +                        cur[pos..new_end].copy_from_slice(&data);
-@@ -5802 +5818 @@
+@@ -5802 +5828 @@
 -                            *off_mut = pos + data.len();
 +                            *off_mut = new_end;
-@@ -5859 +5875 @@
+@@ -5859 +5885 @@
 -                use crate::lexlean_generated::r4_mvm_linux_container::MvmSocketVerdict;
 +                use crate::lexlean_admission::r4_mvm_linux_container::MvmSocketVerdict;
-@@ -5900 +5916 @@
+@@ -5900 +5926 @@
 -                use crate::lexlean_generated::r4_mvm_linux_container::MvmSocketVerdict;
 +                use crate::lexlean_admission::r4_mvm_linux_container::MvmSocketVerdict;
-@@ -5909,2 +5925,8 @@
+@@ -5909,2 +5935,8 @@
 -                        let port = p.read_u32(a1 + 4)? as u16;
 -                        let cid = p.read_u32(a1 + 8)? as u16;
 +                        let port_addr = a1.checked_add(4).ok_or_else(|| {
@@ -991,7 +1010,7 @@
 +                        })?;
 +                        let port = p.read_u32(port_addr)? as u16;
 +                        let cid = p.read_u32(cid_addr)? as u16;
-@@ -5925,6 +5947,4 @@
+@@ -5925,6 +5957,4 @@
 -                        let off = a1 as usize;
 -                        let port = if off + 4 <= p.ram.len() {
 -                            u16::from_be_bytes([p.ram[off + 2], p.ram[off + 3]])
@@ -1002,7 +1021,7 @@
 +                        let port = range4.map_or(0, |r| {
 +                            u16::from_be_bytes([p.ram[r.start + 2], p.ram[r.start + 3]])
 +                        });
-@@ -5932,5 +5952,3 @@
+@@ -5932,5 +5962,3 @@
 -                            if off + 8 > p.ram.len() {
 -                                return Err(MvmError::CpuTrap(
 -                                    "SYS_connect sockaddr_in fault".to_string(),
@@ -1011,7 +1030,7 @@
 +                            let r8 = p.guest_range(a1, 8).map_err(|_| {
 +                                MvmError::CpuTrap("SYS_connect sockaddr_in fault".to_string())
 +                            })?;
-@@ -5939,4 +5957,4 @@
+@@ -5939,4 +5967,4 @@
 -                                p.ram[off + 4],
 -                                p.ram[off + 5],
 -                                p.ram[off + 6],
@@ -1020,20 +1039,19 @@
 +                                p.ram[r8.start + 5],
 +                                p.ram[r8.start + 6],
 +                                p.ram[r8.start + 7]
-@@ -5945 +5963 @@
+@@ -5945 +5973,5 @@
 -                            if a2 < 24 || off + 24 > p.ram.len() {
 +                            let Ok(r24) = p.guest_range(a1, 24) else {
-@@ -5947,0 +5966,4 @@
-+                            };
-+                            if a2 < 24 {
 +                                p.regs[10] = LINUX_EINVAL as u64;
 +                                return Ok(None);
-@@ -5952,2 +5974,2 @@
++                            };
++                            if a2 < 24 {
+@@ -5952,2 +5984,2 @@
 -                                    p.ram[off + 8 + hi * 2],
 -                                    p.ram[off + 8 + hi * 2 + 1],
 +                                    p.ram[r24.start + 8 + hi * 2],
 +                                    p.ram[r24.start + 8 + hi * 2 + 1],
-@@ -5990,6 +6012,6 @@
+@@ -5990,6 +6022,6 @@
 -                let len = a2 as usize;
 -                let idx = a1 as usize;
 -                if idx.saturating_add(len) > p.ram.len() {
@@ -1046,32 +1064,32 @@
 +                    .guest_range(a1, len)
 +                    .map_err(|_| MvmError::CpuTrap("SYS_sendto fault".to_string()))?;
 +                let payload = p.ram[range].to_vec();
-@@ -6003 +6025,3 @@
+@@ -6003 +6035,3 @@
 -                let max_len = a2 as usize;
 +                let max_len = usize::try_from(a2)
 +                    .unwrap_or(usize::MAX)
 +                    .min(MAX_GUEST_FILE_BYTES);
-@@ -6031 +6055 @@
+@@ -6031 +6065 @@
 -                if a0 >= p.brk_addr && (a0 as usize) < GUEST_MMAP_BASE as usize {
 +                if a0 >= p.brk_addr && a0 < GUEST_MMAP_BASE {
-@@ -6090 +6114,4 @@
+@@ -6090 +6124,4 @@
 -                let aligned = (a1.max(4096) + 4095) & !4095;
 +                let Some(aligned) = a1.max(4096).checked_add(4095).map(|v| v & !4095) else {
 +                    p.regs[10] = (-12i64) as u64; // -ENOMEM
 +                    return Ok(None);
 +                };
-@@ -6092 +6119,4 @@
+@@ -6092 +6129,4 @@
 -                if (out.saturating_add(aligned)) >= GUEST_STACK_TOP - 65536 {
 +                if out
 +                    .checked_add(aligned)
 +                    .is_none_or(|end| end >= GUEST_STACK_TOP - 65536)
 +                {
-@@ -6208,2 +6238,2 @@
+@@ -6208,2 +6248,2 @@
 -    ) -> crate::lexlean_generated::r4_mvm_linux_container::MvmSocketVerdict {
 -        use crate::lexlean_generated::r4_mvm_linux_container::{admit_mvm_socket, MvmNetworkMode};
 +    ) -> crate::lexlean_admission::r4_mvm_linux_container::MvmSocketVerdict {
 +        use crate::lexlean_admission::r4_mvm_linux_container::{admit_mvm_socket, MvmNetworkMode};
-@@ -7015 +7045,11 @@
+@@ -7015 +7055,11 @@
 -                let state = self.load_git_state(&repo_root).unwrap();
 +                let Some(state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1084,7 +1102,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7101 +7141,11 @@
+@@ -7101 +7151,11 @@
 -                let mut state = self.load_git_state(&repo_root).unwrap();
 +                let Some(mut state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1097,7 +1115,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7151 +7201,11 @@
+@@ -7151 +7211,11 @@
 -                let mut state = self.load_git_state(&repo_root).unwrap();
 +                let Some(mut state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1110,7 +1128,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7251 +7311,11 @@
+@@ -7251 +7321,11 @@
 -                let state = self.load_git_state(&repo_root).unwrap();
 +                let Some(state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1123,7 +1141,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7283 +7353,11 @@
+@@ -7283 +7363,11 @@
 -                let state = self.load_git_state(&repo_root).unwrap();
 +                let Some(state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1136,7 +1154,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7350 +7430,11 @@
+@@ -7350 +7440,11 @@
 -                let mut state = self.load_git_state(&repo_root).unwrap();
 +                let Some(mut state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1149,7 +1167,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7406 +7496,11 @@
+@@ -7406 +7506,11 @@
 -                    let state = self.load_git_state(&repo_root).unwrap();
 +                    let Some(state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1162,7 +1180,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7496 +7596,11 @@
+@@ -7496 +7606,11 @@
 -                let mut state = self.load_git_state(&repo_root).unwrap();
 +                let Some(mut state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1175,7 +1193,7 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7627 +7737,11 @@
+@@ -7627 +7747,11 @@
 -                let state = self.load_git_state(&repo_root).unwrap();
 +                let Some(state) = self.load_git_state(&repo_root) else {
 +                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
@@ -1188,21 +1206,14 @@
 +                        cow_state_sha256: self.cow_state_sha256(),
 +                    }));
 +                };
-@@ -7768,6 +7888,7 @@
+@@ -7768,16 +7898,13 @@
 -                    let body = if trimmed.len() > 4
 -                        && trimmed[..4].chars().all(|c| c.is_ascii_hexdigit())
 -                    {
 -                        &trimmed[4..]
 -                    } else {
 -                        trimmed
-+                    let body = match trimmed.get(..4) {
-+                        Some(head)
-+                            if trimmed.len() > 4 && head.bytes().all(|b| b.is_ascii_hexdigit()) =>
-+                        {
-+                            trimmed.get(4..).unwrap_or(trimmed)
-+                        }
-+                        _ => trimmed,
-@@ -7775,9 +7896,5 @@
+-                    };
 -                    if body.len() >= 41 && body[..40].chars().all(|c| c.is_ascii_hexdigit()) {
 -                        let oid_cand = &body[..40];
 -                        let rest = body[40..].split('\0').next().unwrap_or("").trim();
@@ -1212,12 +1223,20 @@
 -                            if head_oid.as_deref() == Some(oid_cand) || head_oid.is_none() {
 -                                branch = bname.to_string();
 -                                if head_oid.is_none() {
++                    let body = match trimmed.get(..4) {
++                        Some(head)
++                            if trimmed.len() > 4 && head.bytes().all(|b| b.is_ascii_hexdigit()) =>
++                        {
++                            trimmed.get(4..).unwrap_or(trimmed)
++                        }
++                        _ => trimmed,
++                    };
 +                    if body.len() >= 41 {
 +                        if let (Some(oid_cand), Some(rest_raw)) = (body.get(..40), body.get(40..)) {
 +                            if oid_cand.bytes().all(|b| b.is_ascii_hexdigit()) {
 +                                let rest = rest_raw.split('\0').next().unwrap_or("").trim();
 +                                if rest == "HEAD" && head_oid.is_none() {
-@@ -7784,0 +7902,7 @@
+@@ -7784,0 +7912,7 @@
 +                                } else if let Some(bname) = rest.strip_prefix("refs/heads/") {
 +                                    if head_oid.as_deref() == Some(oid_cand) || head_oid.is_none() {
 +                                        branch = bname.to_string();
@@ -1225,10 +1244,10 @@
 +                                            head_oid = Some(oid_cand.to_string());
 +                                        }
 +                                    }
-@@ -7861 +7985 @@
+@@ -7861 +7995 @@
 -        let short_oid = &resolved_oid[..7.min(resolved_oid.len())];
 +        let short_oid: String = resolved_oid.chars().take(7).collect();
-@@ -8106,0 +8231,70 @@
+@@ -8106,0 +8241,73 @@
 +
 +#[cfg(test)]
 +mod hardening_tests {
@@ -1297,5 +1316,8 @@
 +                &bridge_resp,
 +            )
 +            .is_ok());
++
++        vm.write_guest_file("/workspace/a.txt", b"ok").unwrap();
++        assert!(vm.rename_workspace_file("a.txt", ".").is_err());
 +    }
 +}

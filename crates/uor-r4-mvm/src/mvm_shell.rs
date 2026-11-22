@@ -1626,8 +1626,7 @@ impl MvmSandbox {
                                         .unwrap_or(0),
                                 );
                             }
-                            if j < bytes.len() {
-                                let spec = bytes[j] as char;
+                            if let Some(spec) = fmt.get(j..).and_then(|s| s.chars().next()) {
                                 let arg_val = vals.get(arg_idx).map(String::as_str).unwrap_or("");
                                 arg_idx += 1;
                                 let rendered = match spec {
@@ -1702,11 +1701,11 @@ impl MvmSandbox {
                                     other => format!("%{other}"),
                                 };
                                 out.extend_from_slice(rendered.as_bytes());
-                                i = j + 1;
+                                i = j + spec.len_utf8();
                                 continue;
                             }
                         }
-                        let ch = fmt[i..].chars().next().unwrap_or('\0');
+                        let ch = fmt.get(i..).and_then(|s| s.chars().next()).unwrap_or('\0');
                         let mut tmp = [0u8; 4];
                         out.extend_from_slice(ch.encode_utf8(&mut tmp).as_bytes());
                         i += ch.len_utf8();
@@ -2240,7 +2239,7 @@ impl MvmSandbox {
                         }
                         let src_base = src_norm.rsplit('/').next().unwrap_or("dir");
                         let target_root = if dst_is_dir {
-                            format!("{dst_norm}/{src_base}")
+                            Self::normalize_guest_path(&dst_norm, src_base)
                         } else {
                             dst_norm.clone()
                         };
@@ -2260,7 +2259,7 @@ impl MvmSandbox {
                         let mut dst_dirs = Vec::with_capacity(child_dirs.len());
                         for cd in &child_dirs {
                             if let Some(rel) = cd.strip_prefix(&prefix) {
-                                let dst_cd = format!("{target_root}/{rel}");
+                                let dst_cd = Self::normalize_guest_path(&target_root, rel);
                                 if Self::is_protected_guest_path(&dst_cd) {
                                     return StageExecBytesOutcome::err(
                                         1,
@@ -2280,7 +2279,7 @@ impl MvmSandbox {
                             .collect();
                         for (cf, _, _) in &child_files {
                             if let Some(rel) = cf.strip_prefix(&prefix) {
-                                let out_p = format!("{target_root}/{rel}");
+                                let out_p = Self::normalize_guest_path(&target_root, rel);
                                 if Self::is_protected_guest_path(&out_p) {
                                     return StageExecBytesOutcome::err(
                                         1,
@@ -2296,7 +2295,7 @@ impl MvmSandbox {
                         }
                         for (cf, mode, bytes) in child_files {
                             if let Some(rel) = cf.strip_prefix(&prefix) {
-                                let out_p = format!("{target_root}/{rel}");
+                                let out_p = Self::normalize_guest_path(&target_root, rel);
                                 if let Err(msg) = self.write_redirected_bytes(
                                     "/",
                                     &out_p,
@@ -2367,7 +2366,7 @@ impl MvmSandbox {
                     if self.dirs.contains(&src_norm) && !self.inodes.contains_key(&src_norm) {
                         let target_root = if dst_is_dir {
                             let base = src_norm.rsplit('/').next().unwrap_or("dir");
-                            format!("{dst_norm}/{base}")
+                            Self::normalize_guest_path(&dst_norm, base)
                         } else {
                             dst_norm.clone()
                         };
@@ -2394,7 +2393,7 @@ impl MvmSandbox {
                                 );
                             }
                             if let Some(rel) = cf.strip_prefix(&prefix) {
-                                let np = format!("{target_root}/{rel}");
+                                let np = Self::normalize_guest_path(&target_root, rel);
                                 if Self::is_protected_guest_path(&np) {
                                     return StageExecBytesOutcome::err(
                                         1,
@@ -2414,14 +2413,14 @@ impl MvmSandbox {
                         for cd in child_dirs {
                             self.dirs.remove(&cd);
                             if let Some(rel) = cd.strip_prefix(&prefix) {
-                                self.dirs.insert(format!("{target_root}/{rel}"));
+                                self.dirs.insert(Self::normalize_guest_path(&target_root, rel));
                             }
                         }
                         self.dirs.remove(&src_norm);
                         for (cf, ino) in child_files {
                             self.inodes.remove(&cf);
                             if let Some(rel) = cf.strip_prefix(&prefix) {
-                                let dst_child = format!("{target_root}/{rel}");
+                                let dst_child = Self::normalize_guest_path(&target_root, rel);
                                 if let Some(old) = self.inodes.remove(&dst_child) {
                                     self.free_inode_sectors(&old);
                                 }
@@ -2606,8 +2605,15 @@ impl MvmSandbox {
                 let link_raw = paths[1];
                 let mut link_norm = Self::normalize_guest_path(cwd, link_raw);
                 if self.dirs.contains(&link_norm) {
-                    let base = target_raw.rsplit('/').next().unwrap_or("link");
-                    link_norm = format!("{link_norm}/{base}");
+                    let trimmed_target = target_raw.trim_end_matches('/');
+                    let base = trimmed_target.rsplit('/').next().unwrap_or("");
+                    if base.is_empty() || base == "." || base == ".." {
+                        return StageExecBytesOutcome::err(
+                            1,
+                            format!("ln: failed to create link '{target_raw}': invalid link name\n"),
+                        );
+                    }
+                    link_norm = Self::normalize_guest_path(&link_norm, base);
                 }
                 if Self::is_protected_guest_path(&link_norm) {
                     return StageExecBytesOutcome::err(
@@ -2622,7 +2628,9 @@ impl MvmSandbox {
                     );
                 }
                 if symlink {
-                    self.write_symlink_inode(&link_norm, target_raw);
+                    if let Err(msg) = self.write_symlink_inode(&link_norm, target_raw) {
+                        return StageExecBytesOutcome::err(1, format!("{msg}\n"));
+                    }
                     StageExecBytesOutcome::ok_empty()
                 } else {
                     let src_norm = Self::normalize_guest_path(cwd, target_raw);
@@ -3221,7 +3229,9 @@ impl MvmSandbox {
                                     self.ensure_parent_dirs(&dst);
                                     self.dirs.insert(dst);
                                 } else if ent.typeflag == b'2' {
-                                    self.write_symlink_inode(&dst, &ent.linkname);
+                                    if let Err(msg) = self.write_symlink_inode(&dst, &ent.linkname) {
+                                        return StageExecBytesOutcome::err(2, format!("{msg}\n"));
+                                    }
                                 } else {
                                     if let Err(msg) = self.write_redirected_bytes(
                                         "/",
@@ -4195,11 +4205,12 @@ impl MvmSandbox {
             let bytes = spec.as_bytes();
             let mut i = 0usize;
             while i < bytes.len() {
-                let rest = &spec[i..];
-                if let Some((class_bytes, adv)) = match_tr_posix_class(rest) {
-                    out.extend_from_slice(&class_bytes);
-                    i += adv;
-                    continue;
+                if let Some(rest) = spec.get(i..) {
+                    if let Some((class_bytes, adv)) = match_tr_posix_class(rest) {
+                        out.extend_from_slice(&class_bytes);
+                        i += adv;
+                        continue;
+                    }
                 }
                 let ch = if bytes[i] == b'\\' {
                     let (seq, adv) = parse_c_escape_at(bytes, i);
@@ -8714,7 +8725,11 @@ pub(super) fn parse_jq_filter(raw: &str) -> Result<JqFilter, String> {
                         0x22 => in_str = true,
                         b'(' | b'[' | b'{' => depth += 1,
                         b')' | b']' | b'}' => depth -= 1,
-                        _ if depth == 0 && s[i..].starts_with(kw) => {
+                        _ if depth == 0
+                            && s.is_char_boundary(i)
+                            && s.as_bytes()[i..].starts_with(kw.as_bytes())
+                            && s.is_char_boundary(i + kw.len()) =>
+                        {
                             return Some((
                                 s[..i].trim().to_string(),
                                 s[i + kw.len()..].trim().to_string(),

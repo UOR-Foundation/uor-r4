@@ -1188,7 +1188,8 @@ impl MvmSandbox {
                 byte_len,
             } = &inode.kind
             {
-                let needed = (*byte_len).div_ceil(MVM_COW_SECTOR_BYTES).max(1) as u32;
+                let needed = u32::try_from((*byte_len).div_ceil(MVM_COW_SECTOR_BYTES).max(1))
+                    .map_err(|_| "snapshot sector count overflow".to_string())?;
                 for off in 0..needed {
                     let sid = sector_start
                         .checked_add(off)
@@ -1270,7 +1271,11 @@ impl MvmSandbox {
             ]) as usize;
             let expected_sha = &raw_img[cur + 10..cur + 42];
             cur += 42;
-            if cur + path_len + data_len > raw_img.len() {
+            if path_len
+                .checked_add(data_len)
+                .and_then(|sum| cur.checked_add(sum))
+                .is_none_or(|end| end > raw_img.len())
+            {
                 return Err(MvmError::CorruptInitramfs(
                     "truncated entry payload".to_string(),
                 ));
@@ -1500,8 +1505,11 @@ impl MvmSandbox {
         Ok(())
     }
 
-    pub(super) fn write_symlink_inode(&mut self, path: &str, target: &str) {
+    pub(super) fn write_symlink_inode(&mut self, path: &str, target: &str) -> Result<(), String> {
         let norm = Self::normalize_guest_path("/", path);
+        if Self::is_protected_guest_path(&norm) {
+            return Err(format!("mvm: refused write to protected path '{norm}'"));
+        }
         self.ensure_parent_dirs(&norm);
         if let Some(old) = self.inodes.remove(&norm) {
             self.free_inode_sectors(&old);
@@ -1515,6 +1523,7 @@ impl MvmSandbox {
                 },
             },
         );
+        Ok(())
     }
 
     fn resolve_symlink_step(link_path: &str, target: &str) -> String {
@@ -1972,8 +1981,7 @@ impl MvmSandbox {
         }
         let from_guest = Self::normalize_guest_path("/workspace", from_clean);
         let to_guest = Self::normalize_guest_path("/workspace", to_clean);
-        if Self::is_protected_canonical_guest_path(&from_guest)
-            || Self::is_protected_canonical_guest_path(&to_guest)
+        if Self::is_protected_guest_path(&from_guest) || Self::is_protected_guest_path(&to_guest)
         {
             return Err(MvmError::CanonicalPathProtected(from_guest));
         }
@@ -1985,7 +1993,8 @@ impl MvmSandbox {
         }
         match inode.kind {
             InodeKind::Symlink { target } => {
-                self.write_symlink_inode(&to_guest, &target);
+                self.write_symlink_inode(&to_guest, &target)
+                    .map_err(MvmError::CanonicalPathProtected)?;
                 if let Some(ino) = self.inodes.get_mut(&to_guest) {
                     ino.mode = inode.mode;
                 }
@@ -3283,7 +3292,8 @@ impl MvmSandbox {
         for (norm, mut_kind) in staged_writes {
             match mut_kind {
                 StagedPolyglotWrite::Symlink(sym_target) => {
-                    self.write_symlink_inode(&norm, &sym_target);
+                    self.write_symlink_inode(&norm, &sym_target)
+                        .map_err(MvmError::CanonicalPathProtected)?;
                 }
                 StagedPolyglotWrite::Regular { bytes, mode } => {
                     self.write_inode_with_mode(&norm, &bytes, mode)?;
@@ -8296,5 +8306,8 @@ mod hardening_tests {
                 &bridge_resp,
             )
             .is_ok());
+
+        vm.write_guest_file("/workspace/a.txt", b"ok").unwrap();
+        assert!(vm.rename_workspace_file("a.txt", ".").is_err());
     }
 }

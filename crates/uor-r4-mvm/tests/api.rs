@@ -102,6 +102,13 @@ fn sandbox_virtual_files_and_protected_paths_enforced() {
     assert_ne!(vm.exec("rmdir /usr/bin", "").exit_code, 0);
     vm.write_file("/workspace/sub/f.txt", b"y").unwrap();
     assert_ne!(vm.exec("cp -r /workspace/sub /bin/sub", "").exit_code, 0);
+    assert_ne!(vm.exec("ln -s /workspace/bin /", "").exit_code, 0);
+    assert_ne!(vm.exec("ln -s / /workspace", "").exit_code, 0);
+    assert_ne!(vm.exec("ln -s /workspace/. /workspace", "").exit_code, 0);
+    assert_ne!(vm.exec("ln -s x/.. /workspace", "").exit_code, 0);
+    assert_eq!(vm.exec("mkdir -p /workspace/bin", "").exit_code, 0);
+    assert_ne!(vm.exec("mv /workspace/bin /", "").exit_code, 0);
+    assert_ne!(vm.exec("cp -r /workspace/bin /", "").exit_code, 0);
     assert!(vm.read_file("/sbin/mvm-agent").is_some());
     assert!(vm.read_file("/bin/mvmbox").is_some());
     assert!(vm.read_file("/etc/evil").is_none());
@@ -234,6 +241,16 @@ fn sandbox_utf8_paths_tar_slicing_sector_reclamation_and_malformed_git_are_safe(
     );
     assert_eq!(utf8_res.exit_code, 0, "{}", utf8_res.stderr);
     assert_eq!(utf8_res.stdout, "héllo\n");
+
+    let printf_utf8 = vm.exec("printf '%é' 1", "/workspace");
+    assert_eq!(printf_utf8.exit_code, 0, "{}", printf_utf8.stderr);
+    let tr_utf8 = vm.exec("echo abc | tr é x", "/workspace");
+    assert_eq!(tr_utf8.exit_code, 0, "{}", tr_utf8.stderr);
+    let jq_utf8 = vm.exec("echo '{\"café\":7}' | jq '.café'", "/workspace");
+    assert_eq!(jq_utf8.exit_code, 3);
+    let jq_utf8_key = vm.exec("echo '{\"café\":7}' | jq '.[\"café\"]'", "/workspace");
+    assert_eq!(jq_utf8_key.exit_code, 0, "{}", jq_utf8_key.stderr);
+    assert_eq!(jq_utf8_key.stdout.trim(), "7");
 
     // Multi-byte UTF-8 filename longer than 100 bytes spanning byte 100 must not panic in tar.
     let long_utf8 = format!("{}.txt", "café_naïve_".repeat(12));
