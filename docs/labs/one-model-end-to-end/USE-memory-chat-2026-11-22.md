@@ -100,6 +100,30 @@ user: Which bus does my sister take?
 assistant: I don't know that.
 ```
 
+## Field test
+
+A 14-turn conversation across all nine attributes, with forms the frozen panel does not use:
+
+```
+My sister's name is Dana.
+Dana works as a nurse.
+Our neighbour Tomas drives a Volvo.
+Tomas was born in March.
+Dana plays tennis.
+What does Dana do for work?      -> a nurse
+What car does Tomas drive?       -> a Volvo
+When was Tomas born?             -> March
+What sport does Dana play?       -> tennis
+Where does Dana work?            -> a nurse
+What is Dana's favourite colour? -> I don't know that. [dana / colour]
+Dana moved to Oslo.
+Where does Dana live?            -> Oslo
+What is Tomas's pet called?      -> I don't know that. [tomas / name]
+```
+
+All intended reads passed: possessive facts, sentence-initial names, paraphrases, an overwrite, a
+typed abstention and an out-of-scope question.
+
 ## Limits
 
 - Nine attributes only. A question about a bus, a room, a locker number, a garage code, a holiday,
@@ -107,6 +131,11 @@ assistant: I don't know that.
 - The store is per conversation. Each process starts with an empty store.
 - Two discourse forms are not read: "we picked that one" and "we were going to call it Kevin"; the
   surface reader abstains rather than guessing the tentative name.
+- "Where does X work?" answers the **job** value: the closed set has one `job` attribute and does not
+  separate the job from its workplace.
+- A name binds to the mention in the statement. "My sister's name is Dana" answers "What is my
+  sister's name?" but not "What is Dana's name?"; there is no identity link between the mention and
+  the name value.
 - No open-ended generation. For that, the LM line would have to be reopened with a fair run and a
   gate; it is not part of this product.
 
