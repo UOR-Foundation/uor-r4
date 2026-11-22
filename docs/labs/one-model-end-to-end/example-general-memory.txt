@@ -1,0 +1,25 @@
+A real transcript from `scripts/general_memory_chat.py` against the 14B, unedited. The relations are
+not from the nine attributes: landlord's number, a spare key's place, a gym locker. The boiler
+question is answered by inference, not by a stored sentence. The last question was never stated, so
+the assistant abstains instead of inventing a number.
+
+    python3 scripts/general_memory_chat.py \
+      --memory-tool local/probe-target/release/open-memory \
+      --endpoint http://127.0.0.1:8088/v1 --model qwen2.5-14b
+
+    # then type the user lines below, one per line
+
+user: My landlord's number is 07700 900312.
+assistant: Noted.
+user: The spare key is in the blue pot.
+assistant: Noted.
+user: My gym locker is 214.
+assistant: Noted.
+user: Who do I call if the boiler breaks?
+assistant: You should call your landlord at 07700 900312 if the boiler breaks.
+user: Where do I keep the spare key?
+assistant: You keep the spare key in the blue pot.
+user: What is my gym locker number?
+assistant: Your gym locker number is 214.
+user: What is my dentist's number?
+assistant: I don't have that information.

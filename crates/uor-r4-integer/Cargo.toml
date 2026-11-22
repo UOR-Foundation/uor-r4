@@ -126,6 +126,10 @@ path = "src/bin/memory-chat.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
+name = "open-memory"
+path = "src/bin/open-memory.rs"
+
+[[bin]]
 name = "encode-dialogue"
 path = "src/bin/encode-dialogue.rs"
 required-features = ["serving-wasm"]

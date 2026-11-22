@@ -99,3 +99,11 @@ The one-day scaling probe (`PROBE-scaling-2026-11-22.md`) refuted the no-matmul 
 6.3 M parameters it was 2.80 bits worse and 31× slower than a matched transformer. The capability
 path is a proven open-weight model for language plus the exact memory for facts; the memory product
 stays as it is (45/64, 21–0 against the best constant).
+
+## Superseded as the general path
+
+This document describes the **scaffold**: a nine-attribute tagger in front of the exact store, which
+can only remember the nine attributes. The generalized replacement is
+`GENERAL-memory-tool-2026-11-22.md`: an open-relation store (`open_memory.rs`, `open-memory`), a
+model that chooses every write with a grounding guard, and 9/9, 8/8 and 6/6 against the model alone
+on three suites. The numbers above remain the record for the closed product and for `memory-chat`.
