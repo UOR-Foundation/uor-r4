@@ -1,0 +1,22 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1485
+Linked:                   9 files
+Compared:                 0 xattrs
+Compared:                 10 files
+Saved:                    711.89 MiB
+Duration:                 1.033975 seconds
+prior-first-stored.json: OK
+first-stored.json: OK
+role-eligible.json: OK
+home-handoff.json: OK
+role-handoff.json: OK
+handoff-wrong.json: OK
+handoff-home.json: OK
+handoff-key.json: OK
+handoff-bad-key.json: OK
+    91 /mnt/plexpool/uor-r4-corpus/archives/codex-role-handoff-20261122/changed-source
+  1485 /mnt/plexpool/uor-r4-corpus/archives/codex-role-handoff-20261122/members
+  1576 total
+29146424 /mnt/plexpool/uor-r4-corpus/archives/codex-role-handoff-20261122/evidence.tar.zst

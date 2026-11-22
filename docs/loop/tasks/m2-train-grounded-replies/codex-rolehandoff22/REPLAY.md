@@ -1,0 +1,15 @@
+# Replay native opening eligibility and the home-to-job handoff
+
+The [order](ORDER.md) specifies the interventions. The predecessor is the [#4177 original stored-row first-role reader](../codex-firstrole22/REPLAY.md). The frozen D11 artifact has SHA-256 `2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302`. The run root on Wick is `/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-role-handoff`.
+
+The [dispatcher](evidence/dispatch-wick.sh) takes the run root and the independent FIT checksum path. It verifies both binaries, D11 and the strict packet before running each policy, and byte-compares the predecessor and candidate frozen outputs. The input contains both declaration entry addresses on every case. Their existence is independent of the requested order. The scorer receives the reference tokens, order labels, pair identifiers and capture-side source ranges separately from the writer.
+
+Stage the [grader](evidence/grade-wick.sh) with its sibling jq files. Passing the run root checks each emitted token and recorded source against the tape. Each physical sentence requires the complete requested token sequence and every value token through the source period at the correct consecutive prompt addresses. A correct literal response without that address sequence earns text credit only. Full reply exactness requires equality through an emitted EOS.
+
+The eight measured policies and one predecessor ran with the [independently sealed inputs](FIT.md). The paired grader reports before/after retry and terminal causes. The [independent scorer](independent/readback-wick.sh) checks individual attempt and source traces directly from all nine raw files. To reproduce the additional question-word check, run this command from the restored run root.
+
+```sh
+jq -ef analysis/question-pointer.jq --slurpfile gold capture/reference-final.json results/handoff-key.json | cmp - grade/question-pointer.json
+```
+
+The [pinned evidence bundle](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/909b302536b454981afa967865790f41861411f0/results/codex/role-handoff-20261122) is 29,146,424 bytes. To restore, extract the [full pinned writer base](https://huggingface.co/datasets/caseyallard/uor-r4-store/resolve/56301f7a82c5ebf2f3a9b6fc78b81a8aca44052c/results/codex/form-order-20261122/writer-source.tar.zst) in a new `writer/` directory and extract the evidence bundle in its parent. The source delta and candidate executable are included. The [restore check](evidence/archive-check.txt) compared 1,485 members to the originals, verified 91 changes relative to the base, the complete writer source and symlink inventory, executable, FIT and all nine raw runs. Verify `sha256sum -c source-tree.sha256 CANDIDATE.sha256` in writer and `sha256sum -c raw.sha256` in results. Historical path bindings refer to Wick; rebind equivalent absolute paths for execution elsewhere. The ZFS archive and a fresh pinned Hub download matched byte for byte. The local copy in `~/uor-r4/local/codex/role-handoff-20261122/` passed the same [checksum](evidence/archive.sha256).

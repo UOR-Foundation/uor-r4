@@ -1,0 +1,680 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -69,7 +69,10 @@
+ #[path = "post_home.rs"]
+ mod post_home;
+ use instruction_carry::first_role;
++#[path = "role_handoff.rs"]
++mod role_handoff;
+ use post_home::PostHomeProbe;
++pub use role_handoff::RoleHandoffMode;
+ #[path = "instruction_carry.rs"]
+ mod instruction_carry;
+ pub use first_role::FirstRoleMode;
+@@ -753,6 +756,12 @@
+     empty: bool,
+ }
+ 
++#[derive(Clone, Copy)]
++enum LookupKey {
++    History([u128; 2]),
++    Exact(HeldKey),
++}
++
+ /// A slot's answer and, for a copying slot, the place it read.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ struct Named {
+@@ -1525,11 +1534,14 @@
+         mut lookup: Option<&mut FormLookup>,
+         mut retry_trace: Option<&mut RetryTrace>,
+         overlay: Option<&dyn RowOverlay>,
+-        lookup_key: Option<[u128; 2]>,
++        lookup_key: Option<LookupKey>,
+         mut form_order: Option<&mut FormOrder>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+-        let words = lookup_key.unwrap_or_else(|| history.address());
++        let words = match lookup_key {
++            Some(LookupKey::History(words)) => words,
++            _ => history.address(),
++        };
+         let reads = at.stand.reads;
+         let mut first = |history: [u128; 2], tail: u32, tier: RowTier, empty: bool| {
+             let row_of = |form: u32| {
+@@ -1685,6 +1697,11 @@
+             }
+             Some((named, index, hit))
+         };
++        if let Some(LookupKey::Exact(key)) = lookup_key {
++            return (forms == [key.form])
++                .then(|| first(key.history, key.tail, RowTier::Own, key.empty))
++                .flatten();
++        }
+         let mut both = |empty: bool| {
+             if let Some(found) = first(words, own, RowTier::Own, empty) {
+                 return Some(found);
+@@ -2126,11 +2143,22 @@
+                 .as_deref_mut()
+                 .and_then(|trace| trace.first_role.as_mut())
+                 .and_then(|opening| {
+-                    opening
+-                        .consume(index)
+-                        .map(|order| (order, opening.rows(self, &history, &at, empty)))
++                    opening.consume(index).map(|order| {
++                        (
++                            order,
++                            opening.eligible_form(),
++                            opening.rows(self, &history, &at, empty),
++                        )
++                    })
+                 });
+-            let (opening_order, mut opening_rows) = opening.unzip();
++            let (opening_order, opening_eligible, mut opening_rows) = match opening {
++                Some((order, eligible, rows)) => (Some(order), eligible, Some(rows)),
++                None => (None, None, None),
++            };
++            let role_release = diagnostic
++                .as_deref()
++                .and_then(|trace| trace.role_handoff.as_ref())
++                .is_some_and(|handoff| handoff.begin_release(index));
+             let home_release = diagnostic
+                 .as_deref_mut()
+                 .and_then(|trace| trace.home_span.as_mut())
+@@ -2206,8 +2234,12 @@
+                     .as_deref()
+                     .and_then(|trace| trace.form_state(decision?))
+             };
+-            let active_forms = if let Some(order) = &opening_order {
++            let active_forms = if let Some(form) = &opening_eligible {
++                std::slice::from_ref(form)
++            } else if let Some(order) = &opening_order {
+                 &order[..]
++            } else if role_release {
++                &[post_home::JOB_FORM][..]
+             } else if let Some(order) = &carrier_order {
+                 &order[..]
+             } else if let Some(probe) = post_home.as_ref() {
+@@ -2334,6 +2366,7 @@
+                 .or_else(|| third_rows.as_ref().map(|rows| rows as &dyn RowOverlay))
+                 .or_else(|| fourth_eos.as_ref().map(|rows| rows as &dyn RowOverlay))
+                 .or_else(|| opening_rows.as_ref().map(|rows| rows as &dyn RowOverlay));
++            let overlay = (!role_release).then_some(overlay).flatten();
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty, lookup_key));
+             }
+@@ -2362,19 +2395,21 @@
+                 stand: compare_stand.as_ref().unwrap_or(at.stand),
+                 ..at
+             };
+-            let mut opening_lookup = decision.zip(opening_order).map(|(decision, _)| {
+-                FormLookup::new(
+-                    decision,
+-                    FormState::Neutral,
+-                    forms,
+-                    active_forms,
+-                    query_history,
+-                    &compare_at,
+-                    empty,
+-                    missed,
+-                )
+-            });
+-            let held = self.answer_with_lookup(
++            let mut opening_lookup = decision
++                .filter(|_| opening_order.is_some() || role_release)
++                .map(|decision| {
++                    FormLookup::new(
++                        decision,
++                        FormState::Neutral,
++                        forms,
++                        active_forms,
++                        query_history,
++                        &compare_at,
++                        empty,
++                        missed,
++                    )
++                });
++            let live = self.answer_with_lookup(
+                 active_forms,
+                 query_history,
+                 &compare_at,
+@@ -2386,11 +2421,43 @@
+                     .or(observed_lookup.as_mut()),
+                 retry,
+                 overlay,
+-                lookup_key,
++                lookup_key.map(LookupKey::History),
+                 order,
+             );
++            if let Some(decision) = decision.filter(|decision| decision.index == 0) {
++                if let Some(handoff) = diagnostic
++                    .as_deref_mut()
++                    .and_then(|trace| trace.role_handoff.as_mut())
++                {
++                    handoff.capture_key(self, decision, forms, query_history, &compare_at, empty);
++                }
++            }
++            let recovered = if role_release && live.is_none() {
++                diagnostic.as_deref_mut().and_then(|trace| {
++                    trace.role_handoff.as_mut()?.recover_key(
++                        self,
++                        decision?,
++                        forms,
++                        query_history,
++                        &at,
++                        empty,
++                    )
++                })
++            } else {
++                None
++            };
++            let held = live.or(recovered);
+             let fallback_read = if held.is_none() { fallback() } else { None };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            let role_release_ladder = (role_release && live.is_none()).then(|| {
++                let window = window_at(&tokens, tokens.len(), self.context, self.bos);
++                let native_fallback = if recovered.is_some() {
++                    fallback()
++                } else {
++                    fallback_read
++                };
++                ladder.post_job_trace(window, native_fallback.map(|(named, _, _)| named.token))
++            });
+             if let Some(opening) = opening_lookup.as_mut() {
+                 opening.finish_forms(missed);
+                 if ladder_read.is_some() {
+@@ -2575,6 +2642,16 @@
+                 .and_then(|(trace, decision)| {
+                     trace.next_job_copy(decision, &at, self.bos, self.eos)
+                 });
++            let role_copy =
++                diagnostic
++                    .as_deref_mut()
++                    .zip(decision)
++                    .and_then(|(trace, decision)| {
++                        trace
++                            .role_handoff
++                            .as_mut()?
++                            .next(decision, &at, self.bos, self.eos)
++                    });
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -2591,8 +2668,22 @@
+                         .or(job_is)
+                         .or(job_value.map(|(named, _)| named))
+                         .or(job_copy)
++                        .or(role_copy)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            if role_release {
++                                if let (Some(handoff), Some(lookup)) =
++                                    (diagnostic.role_handoff.as_mut(), opening_lookup.take())
++                                {
++                                    handoff.observe_release(
++                                        index,
++                                        lookup,
++                                        role_release_ladder,
++                                        None,
++                                        false,
++                                    );
++                                }
++                            }
+                             if let (Some(opening), Some(rows), Some(lookup)) = (
+                                 diagnostic.first_role.as_mut(),
+                                 opening_rows.take(),
+@@ -2685,7 +2776,27 @@
+                     job_is,
+                     job_value,
+                     job_copy,
++                    role_copy,
+                 );
++                if role_release {
++                    if let (Some(handoff), Some(lookup)) =
++                        (diagnostic.role_handoff.as_mut(), opening_lookup.take())
++                    {
++                        let selected = held.is_some_and(|(winner, _, _)| {
++                            winner == named
++                                && winner.by
++                                    == Entry::Token(persistent_cursor_diagnostic::JOB_OPENER[0])
++                                && winner.source.is_none()
++                        });
++                        handoff.observe_release(
++                            index,
++                            lookup,
++                            role_release_ladder,
++                            Some(named),
++                            selected,
++                        );
++                    }
++                }
+                 if let (Some(opening), Some(rows), Some(lookup)) = (
+                     diagnostic.first_role.as_mut(),
+                     opening_rows.take(),
+@@ -2717,14 +2828,16 @@
+             if let Some(words) = words.as_deref_mut() {
+                 step_words(words, active_forms, held, empty, query_history, &at, named);
+             }
+-            let anchor_form = home_release
++            let anchor_form = (home_release || role_release)
+                 .then(|| held.and_then(|(_, rank, _)| active_forms.get(rank).copied()))
+                 .flatten();
+             cursor = named.source;
+             history.push(named.token, cursor);
+             if let Some(diagnostic) = diagnostic.as_deref_mut() {
+-                if home_release {
+-                    diagnostic.post_home_probe = post_home;
++                if home_release || role_release {
++                    if home_release {
++                        diagnostic.post_home_probe = post_home;
++                    }
+                     if let (Some(policy), Some(form)) = (diagnostic.carry_policy, anchor_form) {
+                         diagnostic.job_carry =
+                             JobCarry::from_winner(policy, index, form, held, named, &history);
+--- a/crates/uor-r4-discrete/src/instruction_first_role.rs
++++ b/crates/uor-r4-discrete/src/instruction_first_role.rs
+@@ -28,6 +28,10 @@
+     Home,
+     #[serde(rename = "first-stored")]
+     Stored,
++    #[serde(rename = "role-eligible")]
++    Eligible,
++    #[serde(rename = "home-eligible")]
++    HomeEligible,
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+@@ -448,15 +452,26 @@
+         self.consume_index = Some(index);
+         self.consumed = match self.mode {
+             FirstRoleMode::Neutral => None,
+-            FirstRoleMode::Inferred | FirstRoleMode::Stored => self.inferred,
++            FirstRoleMode::Inferred | FirstRoleMode::Stored | FirstRoleMode::Eligible => {
++                self.inferred
++            }
+             FirstRoleMode::Inverted => self.inferred.map(Role::other),
+             FirstRoleMode::Job => Some(Role::Job),
+-            FirstRoleMode::Home => Some(Role::Home),
++            FirstRoleMode::Home | FirstRoleMode::HomeEligible => Some(Role::Home),
+         };
+         let first = self.consumed.unwrap_or(Role::Job);
+         Some([first.form(), first.other().form()])
+     }
+ 
++    pub(in crate::conjunction) fn eligible_form(&self) -> Option<u32> {
++        matches!(
++            self.mode,
++            FirstRoleMode::Eligible | FirstRoleMode::HomeEligible
++        )
++        .then_some(self.consumed?)
++        .map(Role::form)
++    }
++
+     pub(in crate::conjunction) fn rows(
+         &self,
+         asked: &Asked,
+@@ -469,7 +484,10 @@
+             history,
+             at,
+             empty,
+-            self.mode != FirstRoleMode::Stored,
++            !matches!(
++                self.mode,
++                FirstRoleMode::Stored | FirstRoleMode::Eligible | FirstRoleMode::HomeEligible
++            ),
+         )
+     }
+ 
+@@ -628,6 +646,11 @@
+             .find(|(placed, _)| placed == key)
+             .map(|(_, row)| row)
+     }
++}
++
++#[cfg(test)]
++pub(in crate::conjunction) fn fixture_tokens(text: &[u8]) -> impl Iterator<Item = u32> + '_ {
++    text.iter().map(|&byte| locator::test_token(&[byte]))
+ }
+ 
+ #[cfg(test)]
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -16,6 +16,7 @@
+     IsWitnessPolicy, IsWitnessResult, MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy,
+     SourceWitnessScope,
+ };
++use super::role_handoff::RoleHandoff;
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+@@ -150,6 +151,7 @@
+     pub instruction_carry: Option<InstructionCarry>,
+     pub source_finish: Option<SourceFinish>,
+     pub first_role: Option<FirstRoleTrace>,
++    pub role_handoff: Option<RoleHandoff>,
+     pub fourth_home: Option<FourthHome>,
+     pub post_job: Option<serde_json::Value>,
+     pub assistant_next: Vec<AssistantNextDecision>,
+@@ -194,6 +196,7 @@
+     pub(super) instruction_carry: Option<InstructionCarry>,
+     pub(super) source_finish: Option<SourceFinish>,
+     pub(super) first_role: Option<FirstRoleTrace>,
++    pub(super) role_handoff: Option<RoleHandoff>,
+     pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
+     pub(super) fourth_home: Option<FourthHome>,
+     pub(super) post_job: Option<serde_json::Value>,
+@@ -775,6 +778,21 @@
+                 Some(ThirdPeriodPolicy::FirstRole(mode)) => {
+                     trace.first_role =
+                         Some(FirstRoleTrace::intake(mode, prompt, self.bos, self.eos));
++                    Some(ThirdPeriodPolicy::SourceFinish)
++                }
++                Some(ThirdPeriodPolicy::RoleHandoff(mode)) => {
++                    trace.first_role = Some(FirstRoleTrace::intake(
++                        mode.opening(),
++                        prompt,
++                        self.bos,
++                        self.eos,
++                    ));
++                    let job = match arm {
++                        CursorArm::Combined(job) => Some(job),
++                        _ => None,
++                    };
++                    trace.role_handoff =
++                        Some(RoleHandoff::new(mode, job, home.map(|(_, source)| source)));
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+                 other => other,
+@@ -880,6 +898,9 @@
+             if let Some(span) = trace.home_span.as_mut() {
+                 span.finish(terminal);
+             }
++            if let Some(handoff) = trace.role_handoff.as_mut() {
++                handoff.finish(terminal);
++            }
+             if let Some(fourth) = &mut trace.fourth_home {
+                 fourth.finish(terminal);
+             }
+@@ -917,6 +938,7 @@
+                 instruction_carry: trace.instruction_carry,
+                 source_finish: trace.source_finish,
+                 first_role: trace.first_role,
++                role_handoff: trace.role_handoff,
+                 fourth_home: trace.fourth_home,
+                 post_job: trace.post_job,
+                 opening_reads: trace.opening_reads,
+@@ -955,6 +977,7 @@
+             instruction_carry: None,
+             source_finish: None,
+             first_role: None,
++            role_handoff: None,
+             third_period_policy: None,
+             fourth_home: None,
+             post_job: None,
+@@ -1214,7 +1237,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None, None,
++            false, None, None, None, None, None,
+         );
+     }
+ 
+@@ -1239,10 +1262,13 @@
+         job_is: Option<Named>,
+         job_value: Option<(Named, JobValueMode)>,
+         job_copy: Option<Named>,
++        role_copy: Option<Named>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+-        let (action, attempt_source) = if decision.release_consumed
++        let (action, attempt_source) = if role_copy.is_some() {
++            ("role_copy", None)
++        } else if decision.release_consumed
+             && matches!(self.arm, CursorArm::Forced(_))
+             && proposal.token != eos
+         {
+@@ -1366,16 +1392,28 @@
+             ("job_value_copy", replacement.source)
+         } else {
+             (action, attempt_source)
++        };
++        let (action, attempt_source) = match (role_copy, self.role_handoff.as_mut()) {
++            (Some(read), Some(handoff)) => {
++                *named = read;
++                (handoff.emitted(decision, read), read.source)
++            }
++            _ => (action, attempt_source),
+         };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if copy_read.is_some() {
++        if role_copy.is_some() {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
++            raw[0] = 9;
++        } else if copy_read.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
+             raw[0] = 8;
+         } else if let Some(replacement) = job_is {
+             let from_row = replacement.by != super::Entry::Next;
+@@ -1595,7 +1633,141 @@
+                 empty,
+             },
+             row,
++        );
++    }
++
++    #[test]
++    fn role_handoff_uses_live_or_addressed_stored_rows_and_rejects_wrong_roles() -> crate::Result<()>
++    {
++        use crate::conjunction::{
++            first_role::fixture_tokens, home_entry::HOME_OPENER, RoleHandoffMode,
++        };
++
++        let ladder = Ladder::new(4096, 1, &[])?;
++        let mut prompt = vec![0];
++        prompt.extend(USER_MARKER);
++        prompt.extend(JOB_OPENER);
++        let job = prompt.len();
++        prompt.extend([777, 778, PERIOD, NEWLINE]);
++        prompt.extend(ASSISTANT_MARKER);
++        prompt.extend([1, NEWLINE]);
++        prompt.extend(USER_MARKER);
++        prompt.extend(HOME_OPENER);
++        let home = prompt.len();
++        prompt.extend([777, 779, PERIOD]);
++        prompt.extend(fixture_tokens(b" Put my home first."));
++        prompt.push(NEWLINE);
++        prompt.extend(ASSISTANT_MARKER);
++
++        let mut base = Asked::new(64, 0, 1);
++        let mut home_history = History::default();
++        let mut job_history = History::default();
++        for token in HOME_OPENER {
++            put_form_row(
++                &mut base,
++                HOME_FORM,
++                &home_history,
++                AT_START,
++                false,
++                &[Entry::Token(token)],
++            );
++            home_history.push(token, None);
++        }
++        for token in JOB_OPENER {
++            put_row(
++                &mut base,
++                &job_history,
++                AT_START,
++                false,
++                &[Entry::Token(token)],
++            );
++            job_history.push(token, None);
++        }
++        for source in home..=home + 2 {
++            home_history.push(prompt[source], Some(source));
++        }
++        let mut live = base.clone();
++        put_row(
++            &mut live,
++            &home_history,
++            prompt[home + 3],
++            false,
++            &[Entry::Token(JOB_OPENER[0])],
+         );
++
++        for (asked, mode, expected) in [
++            (&live, RoleHandoffMode::RoleHandoff, "job_period_emitted"),
++            (&base, RoleHandoffMode::RoleHandoff, "job_opening_miss"),
++            (&base, RoleHandoffMode::HandoffKey, "job_period_emitted"),
++            (&base, RoleHandoffMode::HandoffBadKey, "job_opening_miss"),
++            (&base, RoleHandoffMode::HandoffWrong, "wrong_address"),
++        ] {
++            let passes = asked.entry_cursor_diagnostic(
++                &ladder,
++                &prompt,
++                12,
++                &[FORM, HOME_FORM],
++                CursorArm::Combined(job),
++                ThirdPeriodPolicy::RoleHandoff(mode),
++                EntryCursorMode::Direct,
++                Some(home),
++            );
++            assert_eq!(passes.len(), 1);
++            let pass = &passes[0];
++            let trace = serde_json::to_value(&pass.role_handoff).expect("role handoff trace");
++            assert_eq!(trace["status"], expected, "{trace}");
++            assert_eq!(pass.reply[..3], HOME_OPENER);
++            if mode == RoleHandoffMode::HandoffWrong {
++                assert_eq!(trace["home_entry"]["candidate_source"], job);
++                assert_eq!(trace["home_entry"]["expected_source"], home);
++                assert_eq!(trace["home_entry"]["same_token"], true);
++                assert_eq!(trace["home_reads"], serde_json::json!([]));
++                assert!(trace["release"].is_null());
++                continue;
++            }
++            assert_eq!(trace["home_period"]["source"], home + 2);
++            assert_eq!(trace["release"]["lookup"]["lookup_cursor"], home + 2);
++            if expected == "job_period_emitted" {
++                assert_eq!(
++                    pass.reply,
++                    [617, 2097, 315, 777, 779, 16, 2997, 1541, 435, 777, 778, 16]
++                );
++                assert_eq!(trace["job_period"]["source"], job + 2);
++                assert_eq!(trace["job_entry"]["expected_source"], job);
++                assert_eq!(trace["job_reads"][1]["incoming_cursor"], job);
++                assert_eq!(trace["job_reads"][2]["lookup_cursor"], job + 1);
++                assert_eq!(pass.steps[11].raw[16..21], [3, 0, 0, 0, 0]);
++                assert_eq!(pass.steps[11].raw[21], (job + 2) as u32);
++                assert_eq!(trace["release"]["job_selected"], true);
++            } else {
++                assert_eq!(trace["release"]["job_selected"], false);
++                assert!(trace["job_entry"].is_null());
++            }
++            match mode {
++                RoleHandoffMode::HandoffKey => {
++                    let key = &trace["key_recovery"];
++                    assert_eq!(key["status"], "consumed");
++                    assert_eq!(key["origin"]["index"], 0);
++                    assert_eq!(key["origin"]["winner"], key["reread"]["winner"]);
++                    assert_eq!(key["origin"]["rows"], key["reread"]["rows"]);
++                    assert_eq!(key["reread"]["lookup_cursor"], home + 2);
++                    assert_ne!(
++                        key["identity"]["history"],
++                        trace["release"]["lookup"]["history"]
++                    );
++                    assert!(trace["release"]["lookup"]["winner"].is_null());
++                    assert_eq!(key["consumed_token"], JOB_OPENER[0]);
++                }
++                RoleHandoffMode::HandoffBadKey => {
++                    let key = &trace["key_recovery"];
++                    assert_eq!(key["identity"]["form"], HOME_FORM);
++                    assert_eq!(key["status"], "pending_role_mismatch");
++                    assert!(key["reread"].is_null() && key["consumed_token"].is_null());
++                }
++                _ => {}
++            }
++        }
++        Ok(())
+     }
+ 
+     fn release_fixture(retry: bool, entry: usize, after_period: Option<(Entry, Entry)>) -> Asked {
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -19,6 +19,7 @@
+     DeferFinish,
+     SourceFinish,
+     FirstRole(super::FirstRoleMode),
++    RoleHandoff(super::RoleHandoffMode),
+     WrongAddress,
+     EarlyFinish,
+     Disabled,
+@@ -45,6 +46,7 @@
+             | Self::DeferFinish
+             | Self::SourceFinish
+             | Self::FirstRole(_)
++            | Self::RoleHandoff(_)
+             | Self::WrongAddress
+             | Self::EarlyFinish
+             | Self::Disabled
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -4,7 +4,8 @@
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+     saved::Reader, valid_home_entry, CursorArm, DirectRetryEvidencePolicy, EntryCursorMode,
+-    FirstRoleMode, ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM, POST_HOME_JOB_FORM, STEP_WORDS,
++    FirstRoleMode, RoleHandoffMode, ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM,
++    POST_HOME_JOB_FORM, STEP_WORDS,
+ };
+ 
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+@@ -137,6 +138,8 @@
+                                 | "job_value_assistant"
+                                 | "job_value_user"
+                                 | "job_value_copy"
++                                | "role_home_copy"
++                                | "role_job_copy"
+                         ) => {}
+                 _ => return Err("invalid stock proposal".into()),
+             }
+@@ -197,6 +200,9 @@
+         if let Some(opening) = pass.first_role {
+             value["first_role"] = serde_json::to_value(opening)?;
+         }
++        if let Some(handoff) = pass.role_handoff {
++            value["role_handoff"] = serde_json::to_value(handoff)?;
++        }
+         if let Some(evidence) = pass.direct_retry_evidence {
+             value["direct_retry_evidence"] = serde_json::to_value(evidence)?;
+         }
+@@ -322,7 +328,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -341,6 +347,13 @@
+         "first-job" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Job),
+         "first-home" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Home),
+         "first-stored" => ThirdPeriodPolicy::FirstRole(FirstRoleMode::Stored),
++        "role-eligible" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RoleEligible),
++        "home-handoff" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HomeHandoff),
++        "role-handoff" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RoleHandoff),
++        "handoff-wrong" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffWrong),
++        "handoff-home" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffHome),
++        "handoff-key" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffKey),
++        "handoff-bad-key" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffBadKey),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

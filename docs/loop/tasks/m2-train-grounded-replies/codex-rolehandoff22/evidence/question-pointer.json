@@ -1,0 +1,121 @@
+{
+  "groups": [
+    {
+      "attempt": 0,
+      "n": 144,
+      "forms": [
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "bound_to_question": 144,
+      "token_mismatches": [
+        {
+          "value": [
+            1541,
+            960
+          ],
+          "n": 72
+        },
+        {
+          "value": [
+            1541,
+            2911
+          ],
+          "n": 72
+        }
+      ],
+      "endings": [
+        {
+          "value": "exhausted",
+          "n": 144
+        }
+      ],
+      "emitted_length": [
+        11,
+        14
+      ],
+      "exhaustion_at_end": 144
+    },
+    {
+      "attempt": 1,
+      "n": 144,
+      "forms": [
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "bound_to_question": 144,
+      "token_mismatches": [
+        {
+          "value": [
+            1541,
+            960
+          ],
+          "n": 72
+        },
+        {
+          "value": [
+            1541,
+            2911
+          ],
+          "n": 72
+        }
+      ],
+      "endings": [
+        {
+          "value": "exhausted",
+          "n": 144
+        }
+      ],
+      "emitted_length": [
+        10,
+        13
+      ],
+      "exhaustion_at_end": 144
+    }
+  ],
+  "example": {
+    "id": "01aef4f2babe9f81d2b3c356a3315b5a1dc51f50ba865d92a9e3e8968941add4",
+    "ending": "now",
+    "attempt": 0,
+    "release": 8,
+    "output": 9,
+    "expected": 1541,
+    "token": 960,
+    "source": 122,
+    "ordinary_prompt_length": 130,
+    "source_at_final_question_word": true,
+    "form": 1223,
+    "entry": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ],
+    "terminal": "exhausted",
+    "last_index": 12,
+    "reply_len": 12
+  }
+}
