@@ -21,9 +21,13 @@ use std::collections::BTreeMap;
 use crate::clifford_address::{dense_address, sign_code, Element};
 
 /// The closed attribute set. The tagger is a table, so its range is closed and stated.
-pub const ATTRIBUTES: [&str; 8] = [
-    "colour", "city", "job", "pet", "drink", "car", "birthday", "sport",
+pub const ATTRIBUTES: [&str; 9] = [
+    "colour", "city", "job", "pet", "drink", "car", "birthday", "sport", "name",
 ];
+
+/// The index of the name attribute: a fact can carry both a class word and a name ("plays in a band
+/// called Bruno"), and the name is what the question asks for.
+const NAME_ATTRIBUTE: u8 = 8;
 
 /// The address of a slot: a **dense Clifford address**, `entity * attribute_blade`.
 ///
@@ -95,6 +99,18 @@ impl SlotTagger {
             .collect();
         // Exact words first, then a simple stem: "works" must find "work", "lives" must find
         // "live", and "plays" must find "play". The stem rule is deterministic and integer.
+        // "called"/"named" name the attribute even when the sentence also carries the object's
+        // class ("plays in a band called Bruno"): the question asks for the name, and a class word
+        // alone would send the fact to sport and the question to a different address.
+        if tokens.contains("called") || tokens.contains("named") {
+            if let Some(&attribute) = self
+                .words
+                .get("called")
+                .or_else(|| self.words.get("named"))
+            {
+                return Some(attribute);
+            }
+        }
         let mut best: Option<u8> = None;
         for token in &tokens {
             for candidate in stems(token) {
@@ -115,6 +131,19 @@ impl SlotTagger {
             .collect();
         entities.into_iter().find(|e| tokens.contains(e.to_ascii_lowercase().as_str()))
     }
+}
+
+/// The clauses of one user turn, split on the conjunctions a stated fact pair uses. Deterministic
+/// and surface-level: it keeps the original text, and a clause with no parseable fact is skipped.
+fn statement_clauses(statement: &str) -> Vec<&str> {
+    let mut parts = vec![statement];
+    for separator in ["; ", ", and ", ", but "] {
+        parts = parts
+            .into_iter()
+            .flat_map(|part| part.split(separator))
+            .collect();
+    }
+    parts
 }
 
 /// The entity a statement names, in the part before its value: the word before a possessive
@@ -218,16 +247,29 @@ impl SlotMemory {
         tagger: &SlotTagger,
         statement: &str,
     ) -> Option<(String, u8)> {
+        // A turn can state more than one fact ("my grandpa's boat is called Karen, and my uncle's
+        // boat is called Tyler"). Each clause is read on its own and the last write wins, as a
+        // later turn would; the returned fact is the last one written.
+        let mut last = None;
+        for clause in statement_clauses(statement) {
+            if let Some(fact) = self.write_clause(tagger, clause) {
+                last = Some(fact);
+            }
+        }
+        last
+    }
+
+    fn write_clause(&mut self, tagger: &SlotTagger, statement: &str) -> Option<(String, u8)> {
         let attribute = tagger.attribute_of(statement)?;
-        // The value is what follows the last " is " / " in " / " as " marker. Everything before it
-        // is where the entity is named.
-        // A verb+preposition marker ("moved to", "lives in") names the value directly; a
-        // generic one ("is", "in") can also introduce a trailing time phrase. The first specific
-        // marker wins, and only a statement without one falls back to the last generic marker.
+        // The value is what follows the attribute's marker. A verb+preposition marker ("moved to",
+        // "lives in") names the value directly; a generic one ("is", "in") can also introduce a
+        // trailing time phrase. The first specific marker wins, and only a statement without one
+        // falls back to the last generic marker.
         let low = statement.to_lowercase();
-        const SPECIFIC: [&str; 12] = [
+        const SPECIFIC: [&str; 14] = [
             " moved to ", " went to ", " lives in ", " resides in ", " works as ", " works at ",
             " was born in ", " drinks ", " drives ", " plays ", " has a pet ", " is called ",
+            " called ", " named ",
         ];
         const GENERIC: [&str; 5] = [" is ", " was ", " in ", " at ", " as "];
         let specific = SPECIFIC
@@ -238,7 +280,17 @@ impl SlotMemory {
             .iter()
             .filter_map(|m| low.rfind(m).map(|at| at + m.len()))
             .max();
-        let marker = specific.or(generic)?;
+        // A name fact can carry its object's class verb too ("plays in a band called Bruno"); the
+        // name marker chooses the value, not the first specific marker.
+        let name_marker = [" called ", " named "]
+            .iter()
+            .filter_map(|m| low.find(m).map(|at| at + m.len()))
+            .min();
+        let marker = if attribute == NAME_ATTRIBUTE {
+            name_marker.or(generic)
+        } else {
+            specific.or(generic)
+        }?;
         let entity = statement_entity(statement.get(..marker)?)?;
         let value = statement.get(marker..)?.trim_end_matches(['.', '!', '?']).trim();
         if value.is_empty() {
@@ -255,7 +307,7 @@ mod tests {
 
     fn tagger() -> SlotTagger {
         SlotTagger::from_json(
-            r#"{"colour":"colour","shade":"colour","city":"city","town":"city","live":"city","move":"city","moved":"city",
+            r#"{"colour":"colour","shade":"colour","city":"city","town":"city","live":"city","move":"city","moved":"city","name":"name","called":"name","named":"name",
                 "job":"job","profession":"job","pet":"pet","companion":"pet",
                 "drink":"drink","beverage":"drink","car":"car","vehicle":"car",
                 "birthday":"birthday","born":"birthday","sport":"sport","hobby":"sport"}"#,
@@ -341,6 +393,51 @@ mod tests {
         assert_eq!(
             m.answer(&t, "Which town did my uncle Bradley move to?"),
             Some(("bradley", "Cincinnati in the winter"))
+        );
+    }
+
+    #[test]
+    fn a_named_object_is_read_from_the_name_attribute() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        assert_eq!(
+            m.write_statement(&t, "My neighbour Kenneth has a kitten called Barbara."),
+            Some(("kenneth".to_owned(), 8))
+        );
+        assert_eq!(
+            m.write_statement(&t, "My brother Shannon plays in a band called Bruno."),
+            Some(("shannon".to_owned(), 8))
+        );
+        // The class words (kitten, band) do not steal the fact from the name.
+        assert_eq!(
+            m.answer(&t, "What is my neighbour Kenneth's kitten called?"),
+            Some(("kenneth", "Barbara"))
+        );
+        assert_eq!(
+            m.answer(&t, "What is my brother Shannon's band called?"),
+            Some(("shannon", "Bruno"))
+        );
+        assert_eq!(ATTRIBUTES[usize::from(NAME_ATTRIBUTE)], "name");
+    }
+
+    #[test]
+    fn one_turn_can_state_two_facts() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        assert_eq!(
+            m.write_statement(
+                &t,
+                "My grandpa's boat is called Karen, and my uncle's boat is called Tyler."
+            ),
+            Some(("uncle".to_owned(), 8))
+        );
+        assert_eq!(
+            m.answer(&t, "What is my grandpa's boat called?"),
+            Some(("grandpa", "Karen"))
+        );
+        assert_eq!(
+            m.answer(&t, "What is my uncle's boat called?"),
+            Some(("uncle", "Tyler"))
         );
     }
 

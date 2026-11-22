@@ -24,7 +24,7 @@ type Result<T> = std::result::Result<T, String>;
 /// The closed attribute set and its surface words. The lists are the *hypothesis* being tested: the
 /// corpus decides which words actually name which attribute, and a word that does not separate them
 /// is dropped by the margin rule.
-const ATTRS: [(&str, &[&str]); 8] = [
+const ATTRS: [(&str, &[&str]); 9] = [
     (
         "colour",
         &["colour", "color", "colours", "colors", "shade", "shades", "hue", "tint", "favourite colour", "favorite color"],
@@ -45,6 +45,7 @@ const ATTRS: [(&str, &[&str]); 8] = [
     ("car", &["car", "cars", "vehicle", "vehicles", "drive", "drives"]),
     ("birthday", &["birthday", "birthdays", "born", "anniversary", "anniversaries"]),
     ("sport", &["sport", "sports", "game", "games", "hobby", "hobbies", "played", "plays"]),
+    ("name", &["name", "names", "called", "call", "calls", "named", "nickname", "nicknames"]),
 ];
 
 fn main() -> ExitCode {
@@ -78,7 +79,7 @@ fn run() -> Result<()> {
     let out = out.ok_or("--out is required")?;
 
     let file = std::fs::File::open(&corpus).map_err(|e| format!("{corpus}: {e}"))?;
-    let mut words: BTreeMap<String, [usize; 8]> = BTreeMap::new();
+    let mut words: BTreeMap<String, [usize; 9]> = BTreeMap::new();
     let mut questions = 0usize;
     let mut labelled = 0usize;
 
@@ -124,7 +125,7 @@ fn run() -> Result<()> {
             labelled += 1;
             let (index, found) = &hits[0];
             for word in found {
-                words.entry((*word).to_string()).or_insert([0; 8])[*index] += 1;
+                words.entry((*word).to_string()).or_insert([0; 9])[*index] += 1;
             }
         }
     }
@@ -134,7 +135,7 @@ fn run() -> Result<()> {
     let mut table: BTreeMap<String, String> = BTreeMap::new();
     let mut dropped = 0usize;
     for (word, counts) in &words {
-        let mut order: Vec<usize> = (0..8).collect();
+        let mut order: Vec<usize> = (0..ATTRS.len()).collect();
         order.sort_by_key(|&i| std::cmp::Reverse(counts[i]));
         let (best, second) = (order[0], order[1]);
         let dominant = counts[best];

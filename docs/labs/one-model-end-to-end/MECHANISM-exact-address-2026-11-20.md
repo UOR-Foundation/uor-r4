@@ -237,8 +237,10 @@ corpus: 237,468 user questions, 28,307 labelled by exactly one attribute; table:
 ```
 
 The v5 gate below then exposed the city verb **move**; adding its six forms to the hypothesis and
-refitting kept all six under the same margin rule: **29,887 labelled, 62 words**. The four-seed gate
-is unchanged at 40/40 mechanism and held-out wording, 0/40 control and permuted.
+refitting kept all six under the same margin rule (**29,887 labelled, 62 words**). The next pass
+added a ninth attribute, **name** (name/names/called/call/calls/named/nickname/nicknames): the
+corpus kept all eight, for **36,799 labelled, 70 words**. The four-seed gate is unchanged at 40/40
+mechanism and held-out wording, 0/40 control and permuted on both tables.
 
 Re-running the gate with that table, four seeds:
 
@@ -253,9 +255,9 @@ Re-running the gate with that table, four seeds:
 (`StackSlotTagger`: the word table, its canonical SHA-256, and the tokenizer's SHA-256);
 `fbs-export --slot-tagger TABLE --slot-tokenizer TOKENIZER` attaches it, and `memory-chat` uses it
 with no `--table` file, refusing a tokenizer whose hash differs. Verified artifacts:
-`L6-ask-s2-slot.uorlut` (56 words, `a8aa8bfc…`) and the 62-word
-`L6-ask-s2-slot62.uorlut` (`cee22d6a…`, 12,675,328 B), both schema `/18` with the Hamming ask heads
-preserved.
+`L6-ask-s2-slot.uorlut` (56 words, `a8aa8bfc…`), `L6-ask-s2-slot62.uorlut` (`cee22d6a…`), and the
+70-word `L6-ask-s2-slot70.uorlut` (`4b05bdc5…`, 12,676,672 B), all schema `/18` with the Hamming ask
+heads preserved.
 
 **Two defects the served run exposed, both fixed in the mechanism, not papered over:**
 
@@ -274,7 +276,9 @@ preserved.
 address formation and the store, not that real corpus facts arrive in that shape. The donor bank
 cannot supply a mined panel at this shape (5 relation facts and 90 possessives in 692,364 prompts,
 mostly templates), so the product gate is the project's frozen `conversational-v5` panel, run through
-the `/18` artifact: **31/64, exact 7/40 (7/7 inside the closed set), abstentions 24/24, paired
-against the best constant 7–0, p = 0.0156**. The 33 exact misses are all attributes outside the
-eight, counted by family; `name` is the largest extension at 16 rows. Full reading and commands:
+the `/18` artifact: **45/64, exact 21/40, abstentions 24/24, paired against the best constant 21–0,
+p = 9.5 × 10⁻⁷**. Within the nine attributes it is 21/23; the two misses need discourse inference
+("we picked that one", "we were going to call it Kevin"), not a surface read. The other 17 exact
+misses are attributes outside the nine, counted by family (bus, room, locker number, garage code,
+holiday, tent number, teacher's destination). Full reading and commands:
 `GATE-v5-mechanism-2026-11-21.md`.

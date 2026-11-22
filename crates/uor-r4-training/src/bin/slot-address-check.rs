@@ -188,6 +188,9 @@ fn run(seed: u64, verbose: bool, table_path: Option<&str>) -> Result<()> {
             let index = ATTRIBUTES
                 .iter()
                 .position(|&a| a == name)
+                // The product tagger now has a ninth attribute; this panel does not test it, but a
+                // table carrying it must still load.
+                .or_else(|| (name == "name").then_some(ATTRIBUTES.len()))
                 .ok_or_else(|| format!("{path}: unknown attribute {name}"))?;
             attribute_table.insert(word, index);
         }
