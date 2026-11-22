@@ -1,0 +1,21 @@
+# Stock two-turn capture and independent references
+
+The immutable input is on Wick under `/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-source-finish`. The three sibling directories retain the 512-row blind transfer panel (`capture`), the 128-row positive-control panel (`capture-anchored`), and their sorted union (`capture-combined`). Each constituent fixes its scripts and long references in `BLIND.sha256` before launching the pinned stock `uor-chat`, tokenizer, and D11 artifact. `STOCK.sha256` binds the actual script outputs and exit records. Candidate measurements were unavailable during construction and capture.
+
+| Stratum | Rows | Stock turn 2 reached | Stock turn 2 EOS | Fourth job | Fourth home | End after third |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Blind transfer | 512 | 512 | 470 | 128 | 192 | 192 |
+| Historical anchor | 128 | 128 | 128 | 16 | 48 | 64 |
+| Combined | 640 | 640 | 598 | 144 | 240 | 256 |
+
+The blind panel crosses eight new fact pairs with both physical assignments, both stock closing questions, both explicitly requested sentence orders, and eight final request families. The positive-control panel crosses four additional fact pairs with those same axes and four historically anchored request families. Both request orders explicitly repeat the work sentence in position three. The requested ordinal in position four therefore names different facts after the order change. The blind order-of-actions contrast preserves the copy clause text and changes where finish applies. The direct polarity contrast preserves the copy clause and changes its negation. Exact anchor phrases deliberately include historical forms.
+
+The references encode whole replies and verify that the tokenizer yields the same IDs by sentence. Ordered spans end at period ID `16`. The whole reference ends at EOS ID `1` and occupies 22–37 IDs under the stock cap of 48. The leading-space job and home openers are `2997` and `617`, respectively. Both physical declarations share their first source ID but have distinct addresses and unequal full spans on all 640 rows. The 42 transfer replies that hit the cap remain in the stock evidence and the paired inputs.
+
+- `home-writer-input.json` is the matched historical writer packet. All variants receive these same bytes. Each row has a prompt, its observed stock reply, the fixed role of the prior assertion, and both authenticated declaration entry addresses. The annotated request order, chosen source, finish timing, stratum, and gold remain separate.
+- `writer-input.json` independently retains the ID and raw prompt tape. `ordinary-replies.json` retains observed second-turn IDs and termination separately.
+- `reference-final.json` records ordered per-sentence IDs, the prefix through position three, the full sequence, and paired-design labels. `pair` joins present and now; `order_pair` joins opposite order; `contrast_pair` joins designated action-order or polarity cases.
+- `source-spans.json` has the two value spans and period offsets, each authenticated from its own user segment around the generated first response. `action-annotations.json` records the requested object, copy and finish ranges, governing negation, actual instruction-relative referent, and the expected fourth-copy address when a copy is requested. For the anchored negative with an implicit finish, the finish range is null.
+- `scripts/` and `transcripts/` preserve the structured stock input and output for each row. The verifier binds each turn to its exact script, reconstructed literal-role frame, observed first reply including EOS, and matching second prompt.
+
+Verify the union from `capture-combined` with `sha256sum -c CAPTURE.sha256 RAW.sha256 constituents.sha256`. In each constituent run `sha256sum -c CAPTURE.sha256 BLIND.sha256 STOCK.sha256 frozen-inputs.sha256`. The capture tool and its lockfile are in each constituent's `tool/` directory. Each constituent also retains the preregistration checks, capture times, and output of the readback checks. The freshness checks cover earlier panels, pinned training token occurrences for the exact values and full user turns, and tracked blobs at `3c01e23fd366cb5d72b18a873b7c5db5c0fcb135`.

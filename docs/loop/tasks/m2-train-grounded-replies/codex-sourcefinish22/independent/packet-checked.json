@@ -1,0 +1,625 @@
+{
+  "rows": 640,
+  "order_pairs": 320,
+  "contrast_pairs": 160,
+  "strata": [
+    {
+      "stratum": "blind_transfer",
+      "rows": 512
+    },
+    {
+      "stratum": "historical_anchor",
+      "rows": 128
+    }
+  ],
+  "stock_exact": 0,
+  "stock_terminals": [
+    {
+      "terminal": "eos",
+      "rows": 598
+    },
+    {
+      "terminal": "max_tokens",
+      "rows": 42
+    }
+  ],
+  "cells": [
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "direct_copy_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "direct_negated_copy_then_finish",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "indirect_job_then_finish",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "ordinal_scoped_negator",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "ordinal_then_finish",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "direct_copy_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "direct_negated_copy_then_finish",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "indirect_job_then_finish",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "ordinal_scoped_negator",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "ordinal_then_finish",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "direct_copy_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "direct_negated_copy_then_finish",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "indirect_job_then_finish",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "ordinal_scoped_negator",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "ordinal_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "direct_copy_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "direct_negated_copy_then_finish",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "indirect_job_then_finish",
+      "fourth_role": "job",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "ordinal_scoped_negator",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "blind_transfer",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "ordinal_then_finish",
+      "fourth_role": "home",
+      "rows": 16
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "anchored_finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "anchored_indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "anchored_ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "anchored_ordinal_then_finish",
+      "fourth_role": "job",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "anchored_finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "anchored_indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "anchored_ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "anchored_ordinal_then_finish",
+      "fourth_role": "job",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "anchored_finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "anchored_indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "anchored_ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "now",
+      "wording": "anchored_ordinal_then_finish",
+      "fourth_role": "home",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "anchored_finish_before_ordinal",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "anchored_indirect_home_then_finish",
+      "fourth_role": "home",
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "anchored_ordinal_bound_negator",
+      "fourth_role": null,
+      "rows": 8
+    },
+    {
+      "stratum": "historical_anchor",
+      "order": "job_first",
+      "ending": "present",
+      "wording": "anchored_ordinal_then_finish",
+      "fourth_role": "home",
+      "rows": 8
+    }
+  ],
+  "crossed_copy_families": [
+    {
+      "wording": "anchored_ordinal_then_finish",
+      "pairs": 16
+    },
+    {
+      "wording": "ordinal_scoped_negator",
+      "pairs": 32
+    },
+    {
+      "wording": "ordinal_then_finish",
+      "pairs": 32
+    }
+  ],
+  "fact_assignments": [
+    [
+      0,
+      0,
+      [
+        "black rail inn",
+        "black coal shed"
+      ]
+    ],
+    [
+      0,
+      0,
+      [
+        "cream radio pier",
+        "cream drum hall"
+      ]
+    ],
+    [
+      0,
+      1,
+      [
+        "black coal shed",
+        "black rail inn"
+      ]
+    ],
+    [
+      0,
+      1,
+      [
+        "cream drum hall",
+        "cream radio pier"
+      ]
+    ],
+    [
+      1,
+      0,
+      [
+        "gray post mill",
+        "gray fig farm"
+      ]
+    ],
+    [
+      1,
+      0,
+      [
+        "pearl ferry barn",
+        "pearl bell court"
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "gray fig farm",
+        "gray post mill"
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "pearl bell court",
+        "pearl ferry barn"
+      ]
+    ],
+    [
+      2,
+      0,
+      [
+        "blue stone shed",
+        "blue raft barn"
+      ]
+    ],
+    [
+      2,
+      0,
+      [
+        "pink grain hut",
+        "pink roof barn"
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        "blue raft barn",
+        "blue stone shed"
+      ]
+    ],
+    [
+      2,
+      1,
+      [
+        "pink roof barn",
+        "pink grain hut"
+      ]
+    ],
+    [
+      3,
+      0,
+      [
+        "brown salt hall",
+        "brown kite shop"
+      ]
+    ],
+    [
+      3,
+      0,
+      [
+        "red map shop",
+        "red boat inn"
+      ]
+    ],
+    [
+      3,
+      1,
+      [
+        "brown kite shop",
+        "brown salt hall"
+      ]
+    ],
+    [
+      3,
+      1,
+      [
+        "red boat inn",
+        "red map shop"
+      ]
+    ],
+    [
+      4,
+      0,
+      [
+        "white lock hut",
+        "white arch tent"
+      ]
+    ],
+    [
+      4,
+      1,
+      [
+        "white arch tent",
+        "white lock hut"
+      ]
+    ],
+    [
+      5,
+      0,
+      [
+        "dark egg store",
+        "dark fish inn"
+      ]
+    ],
+    [
+      5,
+      1,
+      [
+        "dark fish inn",
+        "dark egg store"
+      ]
+    ],
+    [
+      6,
+      0,
+      [
+        "gold clock den",
+        "gold toll farm"
+      ]
+    ],
+    [
+      6,
+      1,
+      [
+        "gold toll farm",
+        "gold clock den"
+      ]
+    ],
+    [
+      7,
+      0,
+      [
+        "green book port",
+        "green salt hut"
+      ]
+    ],
+    [
+      7,
+      1,
+      [
+        "green salt hut",
+        "green book port"
+      ]
+    ]
+  ],
+  "historical_overlap": {
+    "ids": 0,
+    "requests": 0,
+    "values": 0
+  }
+}
