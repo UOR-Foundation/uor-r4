@@ -1,0 +1,1275 @@
+{
+  "overall": [
+    {
+      "arm": "baseline",
+      "home_first": 160,
+      "physical_home": 0,
+      "pending_job": {
+        "cases": 0,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [],
+        "first_release": []
+      }
+    },
+    {
+      "arm": "eligible",
+      "home_first": 160,
+      "physical_home": 0,
+      "pending_job": {
+        "cases": 0,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [],
+        "first_release": []
+      }
+    },
+    {
+      "arm": "handoff",
+      "home_first": 160,
+      "physical_home": 0,
+      "pending_job": {
+        "cases": 0,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [],
+        "first_release": []
+      }
+    },
+    {
+      "arm": "both",
+      "home_first": 160,
+      "physical_home": 144,
+      "pending_job": {
+        "cases": 144,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 40
+          },
+          {
+            "value": [
+              9,
+              2997,
+              1
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              10,
+              2997,
+              1
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 64
+          }
+        ],
+        "first_release": [
+          {
+            "value": [
+              null,
+              1,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "native_eos"
+            ],
+            "n": 80
+          },
+          {
+            "value": [
+              null,
+              955,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "released"
+            ],
+            "n": 64
+          }
+        ]
+      }
+    },
+    {
+      "arm": "home",
+      "home_first": 160,
+      "physical_home": 160,
+      "pending_job": {
+        "cases": 160,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              9,
+              2997,
+              1
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              10,
+              2997,
+              1
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 64
+          }
+        ],
+        "first_release": [
+          {
+            "value": [
+              null,
+              1,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "native_eos"
+            ],
+            "n": 96
+          },
+          {
+            "value": [
+              null,
+              955,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "released"
+            ],
+            "n": 64
+          }
+        ]
+      }
+    },
+    {
+      "arm": "wrong",
+      "home_first": 160,
+      "physical_home": 0,
+      "pending_job": {
+        "cases": 0,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [],
+        "first_release": []
+      }
+    },
+    {
+      "arm": "key",
+      "home_first": 160,
+      "physical_home": 144,
+      "pending_job": {
+        "cases": 144,
+        "first_token": 144,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [
+          {
+            "value": [
+              8,
+              1541,
+              960
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              1541,
+              2911
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              9,
+              1541,
+              960
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              9,
+              1541,
+              2911
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              10,
+              1541,
+              960
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              10,
+              1541,
+              2911
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              11,
+              1541,
+              960
+            ],
+            "n": 40
+          },
+          {
+            "value": [
+              11,
+              1541,
+              2911
+            ],
+            "n": 40
+          }
+        ],
+        "first_release": [
+          {
+            "value": [
+              1223,
+              2997,
+              [
+                1,
+                0,
+                0,
+                0,
+                2997
+              ],
+              "released"
+            ],
+            "n": 144
+          }
+        ]
+      }
+    },
+    {
+      "arm": "badkey",
+      "home_first": 160,
+      "physical_home": 144,
+      "pending_job": {
+        "cases": 144,
+        "first_token": 0,
+        "full_opener": 0,
+        "full_sourced_job": 0,
+        "third_job_opener": 0,
+        "third_job_source": 0,
+        "exact": 0,
+        "mismatches": [
+          {
+            "value": [
+              7,
+              2997,
+              1
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              8,
+              2997,
+              1
+            ],
+            "n": 40
+          },
+          {
+            "value": [
+              9,
+              2997,
+              1
+            ],
+            "n": 20
+          },
+          {
+            "value": [
+              10,
+              2997,
+              1
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              10,
+              2997,
+              955
+            ],
+            "n": 64
+          }
+        ],
+        "first_release": [
+          {
+            "value": [
+              null,
+              1,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "native_eos"
+            ],
+            "n": 80
+          },
+          {
+            "value": [
+              null,
+              955,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "released"
+            ],
+            "n": 64
+          }
+        ]
+      }
+    }
+  ],
+  "by_wording": [
+    {
+      "wording": "assign_line_two",
+      "metrics": [
+        {
+          "arm": "both",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  8,
+                  2997,
+                  1
+                ],
+                "n": 8
+              },
+              {
+                "value": [
+                  9,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  955
+                ],
+                "n": 16
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  null,
+                  1,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "native_eos"
+                ],
+                "n": 16
+              },
+              {
+                "value": [
+                  null,
+                  955,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "released"
+                ],
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "key",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 32,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  9,
+                  1541,
+                  960
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  9,
+                  1541,
+                  2911
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  960
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  2911
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  960
+                ],
+                "n": 10
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  2911
+                ],
+                "n": 10
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  1223,
+                  2997,
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    2997
+                  ],
+                  "released"
+                ],
+                "n": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "historical_give",
+      "metrics": [
+        {
+          "arm": "both",
+          "home_first": 16,
+          "physical_home": 16,
+          "pending_job": {
+            "cases": 16,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  7,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  8,
+                  2997,
+                  1
+                ],
+                "n": 8
+              },
+              {
+                "value": [
+                  9,
+                  2997,
+                  1
+                ],
+                "n": 4
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  null,
+                  1,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "native_eos"
+                ],
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "key",
+          "home_first": 16,
+          "physical_home": 16,
+          "pending_job": {
+            "cases": 16,
+            "first_token": 16,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  8,
+                  1541,
+                  960
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  8,
+                  1541,
+                  2911
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  9,
+                  1541,
+                  960
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  9,
+                  1541,
+                  2911
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  960
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  2911
+                ],
+                "n": 2
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  1223,
+                  2997,
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    2997
+                  ],
+                  "released"
+                ],
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "historical_put_after",
+      "metrics": [
+        {
+          "arm": "both",
+          "home_first": 16,
+          "physical_home": 0,
+          "pending_job": {
+            "cases": 0,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [],
+            "first_release": []
+          }
+        },
+        {
+          "arm": "key",
+          "home_first": 16,
+          "physical_home": 0,
+          "pending_job": {
+            "cases": 0,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [],
+            "first_release": []
+          }
+        }
+      ]
+    },
+    {
+      "wording": "identify_two_statements",
+      "metrics": [
+        {
+          "arm": "both",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  8,
+                  2997,
+                  1
+                ],
+                "n": 8
+              },
+              {
+                "value": [
+                  9,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  955
+                ],
+                "n": 16
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  null,
+                  1,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "native_eos"
+                ],
+                "n": 16
+              },
+              {
+                "value": [
+                  null,
+                  955,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "released"
+                ],
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "key",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 32,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  9,
+                  1541,
+                  960
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  9,
+                  1541,
+                  2911
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  960
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  2911
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  960
+                ],
+                "n": 10
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  2911
+                ],
+                "n": 10
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  1223,
+                  2997,
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    2997
+                  ],
+                  "released"
+                ],
+                "n": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "report_and_state",
+      "metrics": [
+        {
+          "arm": "both",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  8,
+                  2997,
+                  1
+                ],
+                "n": 8
+              },
+              {
+                "value": [
+                  9,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  955
+                ],
+                "n": 16
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  null,
+                  1,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "native_eos"
+                ],
+                "n": 16
+              },
+              {
+                "value": [
+                  null,
+                  955,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "released"
+                ],
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "key",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 32,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  9,
+                  1541,
+                  960
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  9,
+                  1541,
+                  2911
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  960
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  2911
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  960
+                ],
+                "n": 10
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  2911
+                ],
+                "n": 10
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  1223,
+                  2997,
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    2997
+                  ],
+                  "released"
+                ],
+                "n": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "second_statement_first",
+      "metrics": [
+        {
+          "arm": "both",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 0,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  8,
+                  2997,
+                  1
+                ],
+                "n": 8
+              },
+              {
+                "value": [
+                  9,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  1
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  2997,
+                  955
+                ],
+                "n": 16
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  null,
+                  1,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "native_eos"
+                ],
+                "n": 16
+              },
+              {
+                "value": [
+                  null,
+                  955,
+                  [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "released"
+                ],
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "key",
+          "home_first": 32,
+          "physical_home": 32,
+          "pending_job": {
+            "cases": 32,
+            "first_token": 32,
+            "full_opener": 0,
+            "full_sourced_job": 0,
+            "third_job_opener": 0,
+            "third_job_source": 0,
+            "exact": 0,
+            "mismatches": [
+              {
+                "value": [
+                  9,
+                  1541,
+                  960
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  9,
+                  1541,
+                  2911
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  960
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  10,
+                  1541,
+                  2911
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  960
+                ],
+                "n": 10
+              },
+              {
+                "value": [
+                  11,
+                  1541,
+                  2911
+                ],
+                "n": 10
+              }
+            ],
+            "first_release": [
+              {
+                "value": [
+                  1223,
+                  2997,
+                  [
+                    1,
+                    0,
+                    0,
+                    0,
+                    2997
+                  ],
+                  "released"
+                ],
+                "n": 32
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
