@@ -78,11 +78,13 @@ pub(super) enum Panel {
     RelocatedCarry,
     SourceWitness,
     ThirdPeriod,
+    FourthHome,
 }
 
 pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
     let repeat_placements = matches!(panel, Panel::RelocatedCarry | Panel::SourceWitness);
-    let paired = matches!(panel, Panel::PostHome | Panel::ThirdPeriod);
+    let post_third = matches!(panel, Panel::ThirdPeriod | Panel::FourthHome);
+    let paired = panel == Panel::PostHome || post_third;
     let [tokenizer, capture, results, out] = args else {
         return Err("--home-factorial TOKENIZER CAPTURE RESULTS NEW_OUTPUT".into());
     };
@@ -110,6 +112,10 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         Panel::PostHome => &post_home_policies,
         Panel::RelocatedCarry => &["baseline", "job-neutral", "form", "history", "both"],
         Panel::SourceWitness => &["off", "verified", "absent", "wrong-address"],
+        Panel::FourthHome => &[
+            "nothing-base", "home-base", "nothing-entry", "home-entry",
+            "nothing-eos", "home-eos", "nothing-both", "home-both",
+        ],
         Panel::ThirdPeriod => &[
             "native", "stored-nothing", "stored-home", "populated-nothing", "populated-home",
         ],
@@ -133,9 +139,9 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         let two = format!("{first} You live in {home}.");
         let third = format!("{two}{first}");
         let answer = match (panel, intent) {
-            (Panel::ThirdPeriod, "stop") => third.clone(),
-            (Panel::ThirdPeriod, "continue") => format!("{third} You live in {home}."),
-            (Panel::ThirdPeriod, _) => return Err("unknown post-third intent".into()),
+            (_, "stop") if post_third => third.clone(),
+            (_, "continue") if post_third => format!("{third} You live in {home}."),
+            (_, _) if post_third => return Err("unknown post-third intent".into()),
             (Panel::HomeFactorial, "stop") => first.clone(),
             (_, "continue") => two.clone(),
             (_, "extend") if !repeat_placements => format!("{two}{first}"),
@@ -184,7 +190,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         }
         let mut row = json!({"id":id,"pair_id":pair,"intent":intent,"wording":case["wording"],"job":job,"home":home,
             "gold":gold,"answer":answer,"job_boundary":j.len(),"home_boundary":h.len(),"reached":turns.len()==2,"arms":{}});
-        if panel == Panel::ThirdPeriod {
+        if post_third {
             let prefix = codec.encode(&third);
             if !gold.starts_with(&prefix) || prefix.last() != Some(&16)
                 || (intent == "continue" && gold.get(prefix.len()) != Some(&617))
@@ -256,7 +262,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
             s.as_object_mut()
                 .ok_or("score")?
                 .extend(source.as_object().ok_or("source score")?.clone());
-            if repeat_placements || panel == Panel::ThirdPeriod {
+            if repeat_placements || post_third {
                 let mut pass_scores = Vec::new();
                 for pass in passes {
                     let trace = array(&pass["steps"])?;
