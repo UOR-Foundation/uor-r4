@@ -1,0 +1,43 @@
+{
+  "arms": [
+    {
+      "arm": "bound-negator",
+      "rows": 640,
+      "passes": 640,
+      "agree": true
+    },
+    {
+      "arm": "resolve-source",
+      "rows": 640,
+      "passes": 640,
+      "agree": true
+    },
+    {
+      "arm": "defer-finish",
+      "rows": 640,
+      "passes": 640,
+      "agree": true
+    },
+    {
+      "arm": "source-finish",
+      "rows": 640,
+      "passes": 640,
+      "agree": true
+    },
+    {
+      "arm": "wrong-address",
+      "rows": 640,
+      "passes": 640,
+      "agree": true
+    },
+    {
+      "arm": "early-finish",
+      "rows": 640,
+      "passes": 640,
+      "agree": true
+    }
+  ],
+  "rows": 3840,
+  "passes": 3840,
+  "agree": true
+}
