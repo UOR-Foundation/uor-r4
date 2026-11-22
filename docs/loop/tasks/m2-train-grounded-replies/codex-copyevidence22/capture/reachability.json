@@ -1,0 +1,992 @@
+{
+  "attempted": 384,
+  "by_intent_and_wording": [
+    {
+      "intent": "continue",
+      "wording": "w0",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "continue",
+      "wording": "w0",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w0",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w1",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "continue",
+      "wording": "w1",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w1",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w2",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "continue",
+      "wording": "w2",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w2",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w3",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "continue",
+      "wording": "w3",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "continue",
+      "wording": "w3",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w0",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "stop",
+      "wording": "w0",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w0",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w1",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "stop",
+      "wording": "w1",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w1",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w2",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "stop",
+      "wording": "w2",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w2",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w3",
+      "ending": "job",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 10,
+      "second_capped": 6
+    },
+    {
+      "intent": "stop",
+      "wording": "w3",
+      "ending": "now",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    },
+    {
+      "intent": "stop",
+      "wording": "w3",
+      "ending": "present",
+      "attempted": 16,
+      "first_eos": 16,
+      "second_eos": 16,
+      "second_capped": 0
+    }
+  ],
+  "pairs": [
+    {
+      "pair_id": "p0-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p0-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p1-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p2-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p3-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p4-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p5-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p6-a1-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a0-w3-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w0-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w0-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w0-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w1-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w1-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w1-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w2-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w2-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w2-present",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w3-job",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w3-now",
+      "reached": 2
+    },
+    {
+      "pair_id": "p7-a1-w3-present",
+      "reached": 2
+    }
+  ],
+  "standalone_space_rows": 0
+}

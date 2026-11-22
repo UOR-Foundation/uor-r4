@@ -1,0 +1,11 @@
+# Stock Wick capture
+
+The panel is the #4165 ordinary two-turn design with eight fresh value pairs. Both value assignments, four wordings, three terminal question words and two instructions give 384 histories in 192 stop/continue pairs. The Rust generator changes only the value pairs. The stock client uses literal-role protocol 2 and a 48-token reply cap with the frozen executable, D11 and tokenizer listed in `frozen-inputs.sha256`.
+
+Prepare on Wick with the pinned tokenizer source and a run-owned Cargo target. Build the locked release binaries, run `third-period-ordinary-capture "$PWD" prepare`, then run `prepare-and-capture.sh "$PWD"`. The independent reference binary builds gold through EOS before serving. The training scan checks full turns and values in both bare and leading-space encodings. One preflight candidate reused the historical value `bronze studio`. Its full panel and reason are under `rejected/precheck-1` in the Wick capture directory. It never reached the stock client.
+
+The pre-dispatch overlap scan binds the 7,712 prior rows through #4165 and the pinned live `main` revision. `novelty-method.txt` records the Git blob scan. The supplementary Wick manifest scan includes archive and rejected copies, so its 10,912 entries include duplicates. The frozen directory keeps both receipts.
+
+Run `dispatch-stock.sh "$PWD"`, `finalize-capture.sh "$PWD"`, `seal-question.sh "$PWD"`, and `verify-capture.sh "$PWD" "$PWD/audit"` in that order after the preseal and Git checks. The verifier binds both genuine user turns, the first assistant response and its EOS, the stock second response or cap stop, source addresses, terminal question words and full independently encoded EOS references. `home-writer-input.json` passes only the role, physical entry addresses, prompt tokens and ordinary reply tokens to the replay tool, keyed by row ID. The labels and gold stay in `manifest.json` and `reference-final.json` for grading.
+
+Raw scripts, transcripts, stderr, exit statuses, packet and gold remain under `/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-copy-evidence/capture` on Wick. `STOCK.sha256` binds the stock, preseal, question, supplementary prior and rejected manifests along with physical verification.

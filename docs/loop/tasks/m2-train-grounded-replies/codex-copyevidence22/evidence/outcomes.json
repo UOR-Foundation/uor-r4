@@ -1,0 +1,8250 @@
+{
+  "overall": [
+    {
+      "arm": "prior",
+      "rows": 384,
+      "retry": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 336,
+      "pairs_first": 144,
+      "pairs_returned": 80,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 2,
+            "expected": 435,
+            "actual": 262
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 3,
+          "n": 328
+        },
+        {
+          "value": 4,
+          "n": 16
+        },
+        {
+          "value": 5,
+          "n": 32
+        },
+        {
+          "value": 8,
+          "n": 8
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            "job_value_user",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 128
+        }
+      ],
+      "accounted": []
+    },
+    {
+      "arm": "baseline",
+      "rows": 384,
+      "retry": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 336,
+      "pairs_first": 144,
+      "pairs_returned": 80,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 2,
+            "expected": 435,
+            "actual": 262
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 3,
+          "n": 328
+        },
+        {
+          "value": 4,
+          "n": 16
+        },
+        {
+          "value": 5,
+          "n": 32
+        },
+        {
+          "value": 8,
+          "n": 8
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            "job_value_user",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 128
+        }
+      ],
+      "accounted": []
+    },
+    {
+      "arm": "entry",
+      "rows": 384,
+      "retry": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 336,
+      "pairs_first": 144,
+      "pairs_returned": 80,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 2,
+            "expected": 435,
+            "actual": 262
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 2,
+          "n": 328
+        },
+        {
+          "value": 3,
+          "n": 16
+        },
+        {
+          "value": 4,
+          "n": 32
+        },
+        {
+          "value": 7,
+          "n": 8
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            "job_value_advance",
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ]
+          ],
+          "n": 128
+        }
+      ],
+      "accounted": [
+        {
+          "value": [
+            "job_value_user",
+            "entry_alternative"
+          ],
+          "n": 384
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "rows": 384,
+      "retry": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 336,
+      "pairs_first": 144,
+      "pairs_returned": 80,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 2,
+            "expected": 435,
+            "actual": 262
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 1,
+          "n": 128
+        },
+        {
+          "value": 3,
+          "n": 256
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            "job_value_user",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 128
+        }
+      ],
+      "accounted": [
+        {
+          "value": [
+            "job_value_advance",
+            "advance_alternative"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "job_value_copy",
+            "advance_alternative"
+          ],
+          "n": 248
+        }
+      ]
+    },
+    {
+      "arm": "both",
+      "rows": 384,
+      "retry": 256,
+      "exact_first": 288,
+      "exact_returned": 288,
+      "eos_first": 384,
+      "eos_returned": 384,
+      "pairs_first": 144,
+      "pairs_returned": 144,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": 2,
+          "n": 256
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        }
+      ],
+      "accounted": [
+        {
+          "value": [
+            "job_value_advance",
+            "advance_alternative"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "job_value_copy",
+            "advance_alternative"
+          ],
+          "n": 248
+        },
+        {
+          "value": [
+            "job_value_user",
+            "entry_alternative"
+          ],
+          "n": 384
+        }
+      ]
+    },
+    {
+      "arm": "wrong",
+      "rows": 384,
+      "retry": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 336,
+      "pairs_first": 144,
+      "pairs_returned": 80,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 2,
+            "expected": 435,
+            "actual": 262
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 1,
+          "n": 128
+        },
+        {
+          "value": 3,
+          "n": 256
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            "job_value_user",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 128
+        }
+      ],
+      "accounted": [
+        {
+          "value": [
+            "job_value_advance",
+            "advance_alternative"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "job_value_copy",
+            "advance_alternative"
+          ],
+          "n": 248
+        }
+      ]
+    },
+    {
+      "arm": "stale",
+      "rows": 384,
+      "retry": 384,
+      "exact_first": 288,
+      "exact_returned": 160,
+      "eos_first": 384,
+      "eos_returned": 336,
+      "pairs_first": 144,
+      "pairs_returned": 80,
+      "wrong_first": [
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "wrong_returned": [
+        {
+          "value": {
+            "index": 2,
+            "expected": 435,
+            "actual": 262
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 2978,
+            "actual": 1787
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 25,
+            "expected": 1787,
+            "actual": 2978
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3904,
+            "actual": 3174
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 19,
+            "expected": 3174,
+            "actual": 3904
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 4063,
+            "actual": 3964
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 22,
+            "expected": 3964,
+            "actual": 4063
+          },
+          "n": 16
+        }
+      ],
+      "unresolved_first": [
+        {
+          "value": 2,
+          "n": 328
+        },
+        {
+          "value": 3,
+          "n": 16
+        },
+        {
+          "value": 4,
+          "n": 32
+        },
+        {
+          "value": 7,
+          "n": 8
+        }
+      ],
+      "earliest": [
+        {
+          "value": [
+            123,
+            "before_slot",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ]
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            "job_value_advance",
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ]
+          ],
+          "n": 128
+        }
+      ],
+      "accounted": [
+        {
+          "value": [
+            "job_value_user",
+            "entry_alternative"
+          ],
+          "n": 384
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "job",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 80,
+          "pairs_first": 64,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 128
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 72
+            },
+            {
+              "value": 4,
+              "n": 16
+            },
+            {
+              "value": 5,
+              "n": 32
+            },
+            {
+              "value": 8,
+              "n": 8
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 80,
+          "pairs_first": 64,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 128
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 72
+            },
+            {
+              "value": 4,
+              "n": 16
+            },
+            {
+              "value": 5,
+              "n": 32
+            },
+            {
+              "value": 8,
+              "n": 8
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 80,
+          "pairs_first": 64,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 128
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 72
+            },
+            {
+              "value": 3,
+              "n": 16
+            },
+            {
+              "value": 4,
+              "n": 32
+            },
+            {
+              "value": 7,
+              "n": 8
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_advance",
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 80,
+          "pairs_first": 64,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 128
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 248
+            }
+          ]
+        },
+        {
+          "arm": "both",
+          "rows": 128,
+          "retry": 0,
+          "exact_first": 128,
+          "exact_returned": 128,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 64,
+          "pairs_returned": 64,
+          "wrong_first": [],
+          "wrong_returned": [],
+          "unresolved_first": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "earliest": [],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 248
+            },
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 80,
+          "pairs_first": 64,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 128
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 248
+            }
+          ]
+        },
+        {
+          "arm": "stale",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 128,
+          "exact_returned": 0,
+          "eos_first": 128,
+          "eos_returned": 80,
+          "pairs_first": 64,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 128
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 72
+            },
+            {
+              "value": 3,
+              "n": 16
+            },
+            {
+              "value": 4,
+              "n": 32
+            },
+            {
+              "value": 7,
+              "n": 8
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_advance",
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "both",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "stale",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "both",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "stale",
+          "rows": 128,
+          "retry": 128,
+          "exact_first": 80,
+          "exact_returned": 80,
+          "eos_first": 128,
+          "eos_returned": 128,
+          "pairs_first": 40,
+          "pairs_returned": 40,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 8
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 128
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 128
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "intents": [
+    {
+      "intent": "continue",
+      "ending": "job",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 36
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 16
+            },
+            {
+              "value": 8,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 36
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 16
+            },
+            {
+              "value": 8,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 36
+            },
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 16
+            },
+            {
+              "value": 7,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_advance",
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 124
+            }
+          ]
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retry": 0,
+          "exact_first": 64,
+          "exact_returned": 64,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [],
+          "unresolved_first": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "earliest": [],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 124
+            },
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 124
+            }
+          ]
+        },
+        {
+          "arm": "stale",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 36
+            },
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 16
+            },
+            {
+              "value": 7,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_advance",
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "continue",
+      "ending": "now",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "stale",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "continue",
+      "ending": "present",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "stale",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "ending": "job",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 36
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 16
+            },
+            {
+              "value": 8,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 36
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 16
+            },
+            {
+              "value": 8,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 36
+            },
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 16
+            },
+            {
+              "value": 7,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_advance",
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 124
+            }
+          ]
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retry": 0,
+          "exact_first": 64,
+          "exact_returned": 64,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [],
+          "unresolved_first": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "earliest": [],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 124
+            },
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_user",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_advance",
+                "advance_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                "job_value_copy",
+                "advance_alternative"
+              ],
+              "n": 124
+            }
+          ]
+        },
+        {
+          "arm": "stale",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 64,
+          "exact_returned": 0,
+          "eos_first": 64,
+          "eos_returned": 40,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 2,
+                "expected": 435,
+                "actual": 262
+              },
+              "n": 64
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 36
+            },
+            {
+              "value": 3,
+              "n": 8
+            },
+            {
+              "value": 4,
+              "n": 16
+            },
+            {
+              "value": 7,
+              "n": 4
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                1223,
+                "job_value_advance",
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "ending": "now",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "stale",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "ending": "present",
+      "arms": [
+        {
+          "arm": "prior",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "entry",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        },
+        {
+          "arm": "wrong",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 3,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": []
+        },
+        {
+          "arm": "stale",
+          "rows": 64,
+          "retry": 64,
+          "exact_first": 40,
+          "exact_returned": 40,
+          "eos_first": 64,
+          "eos_returned": 64,
+          "pairs_first": 0,
+          "pairs_returned": 0,
+          "wrong_first": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "wrong_returned": [
+            {
+              "value": {
+                "index": 25,
+                "expected": 2978,
+                "actual": 1787
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 25,
+                "expected": 1787,
+                "actual": 2978
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3904,
+                "actual": 3174
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 19,
+                "expected": 3174,
+                "actual": 3904
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 4063,
+                "actual": 3964
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 22,
+                "expected": 3964,
+                "actual": 4063
+              },
+              "n": 4
+            }
+          ],
+          "unresolved_first": [
+            {
+              "value": 2,
+              "n": 64
+            }
+          ],
+          "earliest": [
+            {
+              "value": [
+                123,
+                "before_slot",
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ]
+              ],
+              "n": 64
+            }
+          ],
+          "accounted": [
+            {
+              "value": [
+                "job_value_user",
+                "entry_alternative"
+              ],
+              "n": 64
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,770 @@
+[
+  {
+    "id": "d37dd2b8107a334812e029024b63a0036d928ebc677ebf87bca2f416f845dc4f",
+    "pair": "p0-a0-w0-job",
+    "intent": "continue",
+    "ending": "job",
+    "job": "silver museum",
+    "home": "silver garage",
+    "first_wrong": null,
+    "baseline_returned": {
+      "index": 2,
+      "expected": 435,
+      "actual": 262,
+      "expected_piece": "Ġis",
+      "actual_piece": "Ġs"
+    },
+    "both_returned": null,
+    "received_is": 146,
+    "baseline_error_source": 89,
+    "both_error_action": null,
+    "both_error_source": null,
+    "entry": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 146,
+      "presented_source": 11,
+      "presented_token": 3585,
+      "presented_cursor": 146,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 146,
+      "presented_source": 147,
+      "presented_token": 3585,
+      "presented_cursor": 146,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [
+      {
+        "index": 18,
+        "source": 12,
+        "token": 322
+      },
+      {
+        "index": 19,
+        "source": 13,
+        "token": 3904
+      },
+      {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      }
+    ],
+    "advances": [
+      {
+        "index": 18,
+        "source": 12,
+        "token": 322,
+        "incoming_cursor": 11,
+        "presented_source": 12,
+        "presented_token": 322,
+        "presented_cursor": 11,
+        "outcome": "accepted"
+      },
+      {
+        "index": 19,
+        "source": 13,
+        "token": 3904,
+        "incoming_cursor": 12,
+        "presented_source": 13,
+        "presented_token": 3904,
+        "presented_cursor": 12,
+        "outcome": "accepted"
+      },
+      {
+        "index": 20,
+        "source": 14,
+        "token": 16,
+        "incoming_cursor": 13,
+        "presented_source": 14,
+        "presented_token": 16,
+        "presented_cursor": 13,
+        "outcome": "accepted"
+      }
+    ],
+    "stale": [
+      {
+        "index": 18,
+        "source": 12,
+        "token": 322,
+        "incoming_cursor": 11,
+        "presented_source": 12,
+        "presented_token": 322,
+        "presented_cursor": 10,
+        "outcome": "stale_cursor"
+      },
+      {
+        "index": 19,
+        "source": 13,
+        "token": 3904,
+        "incoming_cursor": 12,
+        "presented_source": 13,
+        "presented_token": 3904,
+        "presented_cursor": 11,
+        "outcome": "stale_cursor"
+      },
+      {
+        "index": 20,
+        "source": 14,
+        "token": 16,
+        "incoming_cursor": 13,
+        "presented_source": 14,
+        "presented_token": 16,
+        "presented_cursor": 12,
+        "outcome": "stale_cursor"
+      }
+    ],
+    "period": {
+      "index": 20,
+      "source": 14,
+      "token": 16
+    },
+    "remaining": null
+  },
+  {
+    "id": "2756b00aa0aadfb5b2ee663bc330afac4208f60509281c4f7cb7ec0a74ff7b25",
+    "pair": "p0-a0-w0-job",
+    "intent": "stop",
+    "ending": "job",
+    "job": "silver museum",
+    "home": "silver garage",
+    "first_wrong": null,
+    "baseline_returned": {
+      "index": 2,
+      "expected": 435,
+      "actual": 262,
+      "expected_piece": "Ġis",
+      "actual_piece": "Ġs"
+    },
+    "both_returned": null,
+    "received_is": 124,
+    "baseline_error_source": 89,
+    "both_error_action": null,
+    "both_error_source": null,
+    "entry": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 124,
+      "presented_source": 11,
+      "presented_token": 3585,
+      "presented_cursor": 124,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 124,
+      "presented_source": 125,
+      "presented_token": 3585,
+      "presented_cursor": 124,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [
+      {
+        "index": 18,
+        "source": 12,
+        "token": 322
+      },
+      {
+        "index": 19,
+        "source": 13,
+        "token": 3904
+      },
+      {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      }
+    ],
+    "advances": [
+      {
+        "index": 18,
+        "source": 12,
+        "token": 322,
+        "incoming_cursor": 11,
+        "presented_source": 12,
+        "presented_token": 322,
+        "presented_cursor": 11,
+        "outcome": "accepted"
+      },
+      {
+        "index": 19,
+        "source": 13,
+        "token": 3904,
+        "incoming_cursor": 12,
+        "presented_source": 13,
+        "presented_token": 3904,
+        "presented_cursor": 12,
+        "outcome": "accepted"
+      },
+      {
+        "index": 20,
+        "source": 14,
+        "token": 16,
+        "incoming_cursor": 13,
+        "presented_source": 14,
+        "presented_token": 16,
+        "presented_cursor": 13,
+        "outcome": "accepted"
+      }
+    ],
+    "stale": [
+      {
+        "index": 18,
+        "source": 12,
+        "token": 322,
+        "incoming_cursor": 11,
+        "presented_source": 12,
+        "presented_token": 322,
+        "presented_cursor": 10,
+        "outcome": "stale_cursor"
+      },
+      {
+        "index": 19,
+        "source": 13,
+        "token": 3904,
+        "incoming_cursor": 12,
+        "presented_source": 13,
+        "presented_token": 3904,
+        "presented_cursor": 11,
+        "outcome": "stale_cursor"
+      },
+      {
+        "index": 20,
+        "source": 14,
+        "token": 16,
+        "incoming_cursor": 13,
+        "presented_source": 14,
+        "presented_token": 16,
+        "presented_cursor": 12,
+        "outcome": "stale_cursor"
+      }
+    ],
+    "period": {
+      "index": 20,
+      "source": 14,
+      "token": 16
+    },
+    "remaining": null
+  },
+  {
+    "id": "db123d5cb2d1f67e219ae381302baafc2f37a649692e881a3d607345c7c08a1e",
+    "pair": "p0-a0-w0-now",
+    "intent": "continue",
+    "ending": "now",
+    "job": "silver museum",
+    "home": "silver garage",
+    "first_wrong": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "baseline_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "both_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "received_is": 146,
+    "baseline_error_source": 156,
+    "both_error_action": "released",
+    "both_error_source": 156,
+    "entry": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 146,
+      "presented_source": 11,
+      "presented_token": 3585,
+      "presented_cursor": 146,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 146,
+      "presented_source": 147,
+      "presented_token": 3585,
+      "presented_cursor": 146,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "df02baee12227a266698640d0a84f86887399f12a44c71587b6061be56dd0241",
+    "pair": "p1-a0-w0-now",
+    "intent": "continue",
+    "ending": "now",
+    "job": "gold library",
+    "home": "gold tower",
+    "first_wrong": null,
+    "baseline_returned": null,
+    "both_returned": null,
+    "received_is": 144,
+    "baseline_error_source": null,
+    "both_error_action": null,
+    "both_error_source": null,
+    "entry": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 144,
+      "presented_source": 11,
+      "presented_token": 2551,
+      "presented_cursor": 144,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 144,
+      "presented_source": 145,
+      "presented_token": 2551,
+      "presented_cursor": 144,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "d0405905f78982cc3609dc3a37482d3e34d8d1e6438acd8634e2555bf8145eaa",
+    "pair": "p0-a0-w0-now",
+    "intent": "stop",
+    "ending": "now",
+    "job": "silver museum",
+    "home": "silver garage",
+    "first_wrong": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "baseline_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "both_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "received_is": 124,
+    "baseline_error_source": 134,
+    "both_error_action": "released",
+    "both_error_source": 134,
+    "entry": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 124,
+      "presented_source": 11,
+      "presented_token": 3585,
+      "presented_cursor": 124,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 124,
+      "presented_source": 125,
+      "presented_token": 3585,
+      "presented_cursor": 124,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "d549be3eac604f39f45b144247d98fcfe150a25360845e120556427364391410",
+    "pair": "p1-a0-w0-now",
+    "intent": "stop",
+    "ending": "now",
+    "job": "gold library",
+    "home": "gold tower",
+    "first_wrong": null,
+    "baseline_returned": null,
+    "both_returned": null,
+    "received_is": 122,
+    "baseline_error_source": null,
+    "both_error_action": null,
+    "both_error_source": null,
+    "entry": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 122,
+      "presented_source": 11,
+      "presented_token": 2551,
+      "presented_cursor": 122,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 122,
+      "presented_source": 123,
+      "presented_token": 2551,
+      "presented_cursor": 122,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "82d9eb49780fffe2cbcc20a8fca6c27212d710067260e747a67bb99752473e0d",
+    "pair": "p0-a0-w0-present",
+    "intent": "continue",
+    "ending": "present",
+    "job": "silver museum",
+    "home": "silver garage",
+    "first_wrong": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "baseline_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "both_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "received_is": 151,
+    "baseline_error_source": 161,
+    "both_error_action": "released",
+    "both_error_source": 161,
+    "entry": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 151,
+      "presented_source": 11,
+      "presented_token": 3585,
+      "presented_cursor": 151,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 151,
+      "presented_source": 152,
+      "presented_token": 3585,
+      "presented_cursor": 151,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "ab77774b3b7f0a535b1f67e968f357196dbc4c5602cd246c4d7331c291ac91ab",
+    "pair": "p1-a0-w0-present",
+    "intent": "continue",
+    "ending": "present",
+    "job": "gold library",
+    "home": "gold tower",
+    "first_wrong": null,
+    "baseline_returned": null,
+    "both_returned": null,
+    "received_is": 149,
+    "baseline_error_source": null,
+    "both_error_action": null,
+    "both_error_source": null,
+    "entry": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 149,
+      "presented_source": 11,
+      "presented_token": 2551,
+      "presented_cursor": 149,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 149,
+      "presented_source": 150,
+      "presented_token": 2551,
+      "presented_cursor": 149,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "01090315f698a8f9618cba313a1da875d43783a81597902295df7eb580d990e6",
+    "pair": "p0-a0-w0-present",
+    "intent": "stop",
+    "ending": "present",
+    "job": "silver museum",
+    "home": "silver garage",
+    "first_wrong": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "baseline_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "both_returned": {
+      "index": 19,
+      "expected": 3904,
+      "actual": 3174,
+      "expected_piece": "Ġmuseum",
+      "actual_piece": "Ġgarage"
+    },
+    "received_is": 129,
+    "baseline_error_source": 139,
+    "both_error_action": "released",
+    "both_error_source": 139,
+    "entry": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 129,
+      "presented_source": 11,
+      "presented_token": 3585,
+      "presented_cursor": 129,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 17,
+      "source": 11,
+      "token": 3585,
+      "incoming_cursor": 129,
+      "presented_source": 130,
+      "presented_token": 3585,
+      "presented_cursor": 129,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  },
+  {
+    "id": "06e0edb4a4b9a5fce8e0b41b008c7af81d4463e3c70f6323baf47ad10fc34cf7",
+    "pair": "p1-a0-w0-present",
+    "intent": "stop",
+    "ending": "present",
+    "job": "gold library",
+    "home": "gold tower",
+    "first_wrong": null,
+    "baseline_returned": null,
+    "both_returned": null,
+    "received_is": 127,
+    "baseline_error_source": null,
+    "both_error_action": null,
+    "both_error_source": null,
+    "entry": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 127,
+      "presented_source": 11,
+      "presented_token": 2551,
+      "presented_cursor": 127,
+      "outcome": "accepted"
+    },
+    "rival": {
+      "index": 15,
+      "source": 11,
+      "token": 2551,
+      "incoming_cursor": 127,
+      "presented_source": 128,
+      "presented_token": 2551,
+      "presented_cursor": 127,
+      "outcome": "wrong_source_address"
+    },
+    "reads": [],
+    "advances": [],
+    "stale": [],
+    "period": null,
+    "remaining": {
+      "index": 1,
+      "form": 123,
+      "slot": 0,
+      "entry": [
+        2,
+        0,
+        2,
+        0,
+        1085
+      ],
+      "resolution": "unresolved",
+      "failure": "no_bound_stand",
+      "action": "before_slot",
+      "source": null
+    }
+  }
+]

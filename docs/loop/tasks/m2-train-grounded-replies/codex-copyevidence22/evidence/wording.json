@@ -1,0 +1,1682 @@
+[
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "both",
+    "rows": 16,
+    "retried": 0,
+    "exact_first": 16,
+    "exact_returned": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "job",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 16,
+    "exact_returned": 0
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "now",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "advance",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "baseline",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "both",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "entry",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "prior",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "stale",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "ending": "present",
+    "arm": "wrong",
+    "rows": 16,
+    "retried": 16,
+    "exact_first": 10,
+    "exact_returned": 10
+  }
+]
