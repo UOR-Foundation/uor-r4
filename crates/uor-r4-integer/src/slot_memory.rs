@@ -239,6 +239,23 @@ impl SlotMemory {
             .then_some((entity, attribute))
     }
 
+    /// Every fact the store holds, ordered by entity and then attribute. The memory chat's
+    /// machine interface uses it to give a language model the facts it may speak about.
+    pub fn facts(&self) -> Vec<(String, u8, String)> {
+        let mut facts = BTreeMap::new();
+        for entity in &self.mentioned {
+            for attribute in 0..ATTRIBUTES.len() as u8 {
+                if let Some(value) = self.read(entity, attribute) {
+                    facts.insert((entity.clone(), attribute), value.to_owned());
+                }
+            }
+        }
+        facts
+            .into_iter()
+            .map(|((entity, attribute), value)| (entity, attribute, value))
+            .collect()
+    }
+
     /// Write the facts a statement carries, when it names a known entity and attribute. The value is
     /// the tail of the sentence, which is what the store returns verbatim.
     ///
@@ -463,6 +480,18 @@ mod tests {
         );
         // A sentence starter is not a name.
         assert_eq!(m.write_statement(&t, "Today we moved to Lisbon."), None);
+    }
+
+    #[test]
+    fn facts_lists_only_written_slots() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        m.write_statement(&t, "My pen pal Michael lives in Bart.");
+        m.write_statement(&t, "My neighbour Kenneth has a kitten called Barbara.");
+        let facts = m.facts();
+        assert_eq!(facts.len(), 2);
+        assert!(facts.iter().any(|(e, a, v)| e == "michael" && *a == 1 && v == "Bart"));
+        assert!(facts.iter().any(|(e, a, v)| e == "kenneth" && *a == 8 && v == "Barbara"));
     }
 
     #[test]

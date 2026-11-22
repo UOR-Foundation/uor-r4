@@ -11,6 +11,7 @@
 
 use std::io::{BufRead, Write};
 
+use serde_json::json;
 use sha2::{Digest, Sha256};
 use uor_r4_integer::slot_memory::{SlotMemory, SlotTagger, ATTRIBUTES};
 use uor_r4_integer::stack::{IntegerStackModel, StackChat};
@@ -24,6 +25,7 @@ fn main() -> std::process::ExitCode {
     // The trunk is a diagnostic fallback and is off by default: a memory chat that cannot answer
     // abstains rather than letting a generated model invent (22 Nov).
     let mut trunk = false;
+    let mut json_mode = false;
     let mut batch: Option<(String, String)> = None;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
@@ -31,6 +33,7 @@ fn main() -> std::process::ExitCode {
             "--table" => table_path = args.next(),
             "--artifact" => artifact = args.next(),
             "--tokenizer" => tokenizer = args.next(),
+            "--json" => json_mode = true,
             "--trunk" => trunk = true,
             "--protocol" => protocol = args.next().and_then(|v| v.parse().ok()).unwrap_or(2),
             "--reply-tokens" => reply_tokens = args.next().and_then(|v| v.parse().ok()).unwrap_or(24),
@@ -203,6 +206,46 @@ fn main() -> std::process::ExitCode {
         let Ok(line) = line else { break };
         let line = line.trim();
         if line.is_empty() {
+            continue;
+        }
+        if json_mode {
+            let payload = if line.ends_with('?') {
+                match memory.answer(&tagger, line) {
+                    Some((entity, value)) => json!({
+                        "user": line, "action": "answer", "entity": entity,
+                        "attribute": attribute_name(&tagger, line), "value": value,
+                    }),
+                    None => match memory.typed_miss(&tagger, line) {
+                        Some((entity, attribute)) => json!({
+                            "user": line, "action": "abstain", "entity": entity,
+                            "attribute": ATTRIBUTES[usize::from(attribute)],
+                        }),
+                        None => json!({"user": line, "action": "miss"}),
+                    },
+                }
+            } else {
+                match memory.write_statement(&tagger, line) {
+                    Some((entity, attribute)) => json!({
+                        "user": line, "action": "noted", "entity": entity,
+                        "attribute": ATTRIBUTES[usize::from(attribute)],
+                    }),
+                    None => json!({"user": line, "action": "unread"}),
+                }
+            };
+            let facts: Vec<_> = memory
+                .facts()
+                .into_iter()
+                .map(|(entity, attribute, value)| {
+                    json!({
+                        "entity": entity,
+                        "attribute": ATTRIBUTES[usize::from(attribute)],
+                        "value": value,
+                    })
+                })
+                .collect();
+            let mut payload = payload;
+            payload["facts"] = json!(facts);
+            let _ = writeln!(out, "{payload}");
             continue;
         }
         let _ = writeln!(out, "user: {line}");
