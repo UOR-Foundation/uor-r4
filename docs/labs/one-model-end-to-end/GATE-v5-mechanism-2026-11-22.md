@@ -93,6 +93,12 @@ does not have, and 2 need discourse inference. The product can ship the nine-att
 with the abstention contract, or extend the taxonomy; the corpus, not the panel, must decide each
 addition.
 
+## Scope
+
+The product scope is frozen in `SCOPE-nine-attributes-2026-11-22.md`: the nine-attribute closed set,
+typed abstention, the artifact carrying its tagger and tokenizer hash, and the LM as a diagnostic
+rather than the memory chat's voice.
+
 ## Reproduce
 
 ```sh

@@ -1,6 +1,13 @@
 # Exact addressed memory
 
-**Status: PARKED.** Every trained form of this idea that was tested missed its bar or broke a project rule. The plain exact store itself worked whenever its address was right. The form that matters most, where the address is the model's read, was never built. See [what would reopen it](#what-would-reopen-it).
+**Status: PARKED for the trained/learned-address forms; a closed-set form now ships.** The 22 Nov 2026
+form uses a corpus-fitted word table to form `(entity, attribute)` with a Clifford address and an
+exact per-conversation store: nine attributes, typed abstention, one `uor-r4.lut-stack/18` artifact,
+**45/64** on the frozen v5 panel and **21–0** against the best constant (p = 9.5 × 10⁻⁷). The
+PARKED status below describes the earlier forms and their bars, not this one. See
+[`SCOPE-nine-attributes-2026-11-22`](../labs/one-model-end-to-end/SCOPE-nine-attributes-2026-11-22.md).
+
+Every *learned-address* form of this idea that was tested missed its bar or broke a project rule. The plain exact store itself worked whenever its address was right. The form that matters most, where the address is the model's read, was never built. See [what would reopen it](#what-would-reopen-it).
 
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
