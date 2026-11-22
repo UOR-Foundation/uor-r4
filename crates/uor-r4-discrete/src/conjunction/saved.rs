@@ -1280,6 +1280,7 @@ mod tests {
             held: &held,
             whole: &[],
             words: &words,
+            values: &[],
         };
         let (kin, _) = Kin::count(&wider, holds, 4, 8, 3, 1, 1).unwrap();
         assert_eq!(kin.word(&[36, 37]), Some(16));

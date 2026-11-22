@@ -378,6 +378,50 @@ impl Asked {
         whole.dedup();
         whole
     }
+    /// For a word, the words of the values told with it
+    /// ([`super::kin::Holds::values`]): every told turn of `train` (each
+    /// closed by an EOS) that stands as a frame a kept turn reads gives the
+    /// words of its run, cut by `marks`, to the lowest word told with that
+    /// frame ([`Asked::told_with`]). In word order, each value word once.
+    pub fn kin_values(
+        &self,
+        train: &[u32],
+        reads: &[bool],
+        marks: &super::kin::Marks,
+    ) -> Vec<(u32, Vec<Vec<u32>>)> {
+        let frames = self.frames();
+        let mut word_of: Vec<Option<Option<u32>>> = vec![None; frames.len()];
+        let mut values: Vec<(u32, Vec<Vec<u32>>)> = Vec::new();
+        for turn in told_turns(train, self.eos) {
+            let Some((own, run)) = frames.stands(turn) else {
+                continue;
+            };
+            let word = *word_of[own].get_or_insert_with(|| {
+                let mut told = turn.to_vec();
+                told.push(self.eos);
+                let with = self.told_with(&told, reads);
+                with.each.first().and_then(|words| words.first().copied())
+            });
+            let Some(word) = word else {
+                continue;
+            };
+            let at = match values.iter().position(|(held, _)| *held == word) {
+                Some(at) => at,
+                None => {
+                    values.push((word, Vec::new()));
+                    values.len() - 1
+                }
+            };
+            let (_, told) = &mut values[at];
+            told.extend(marks.words(run).into_iter().map(<[u32]>::to_vec));
+        }
+        for (_, told) in &mut values {
+            told.sort_unstable();
+            told.dedup();
+        }
+        values.sort_unstable();
+        values
+    }
     /// The words a kin table is counted for ([`super::kin::Kin::count`]):
     /// the words ([`Asked::told_with`]) of every frame a kept turn reads,
     /// in token order.

@@ -11,7 +11,7 @@
 //! once a word. No count is scaled: the reader of the report compares
 //! `near * stands(other word)` with `near(other) * stands(word)`.
 //!
-//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS OUT_KIN OUT_JSON`
+//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS VALUES OUT_KIN OUT_JSON`
 //!
 //! counts the kin table of one reader (`conjunction::kin`): the grams are
 //! runs of whole words the reader does not hold, of at most `LONGEST` tokens
@@ -22,7 +22,9 @@
 //! kin only where it stands near the word more than `TIMES` times as often
 //! as chance. With `STEPS` above 1 a gram kin to no word is kin to the word
 //! whose family, the word and the grams kin to it so far, it stands near by
-//! the same comparison. The table
+//! the same comparison. `VALUES` is `-`, or the reader's TRAIN stream: the second
+//! step is then counted by the words of the values TRAIN told with each word
+//! (`Asked::kin_values`) and not by its kin. The table
 //! is written to `OUT_KIN` and what the count saw to `OUT_JSON`.
 //!
 //! `kin-probe join KIN_FILE KIN_FILE all|bare OUT_KIN` writes the first table
@@ -36,6 +38,9 @@
 //! `kin-probe held READER_FILE LIMIT IDS` prints which of the tokens `IDS` the
 //! reader holds (no gram may hold them) and the words its table is counted
 //! for.
+//!
+//! `kin-probe frames READER_FILE LIMIT` prints the head and tail of each of the
+//! reader's frames and the kept turns that read it.
 //!
 //! A host count over a stream, not a model read and not a milestone count.
 
@@ -70,13 +75,13 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         kin::{Holds, Kin, Marks},
         saved::Reader,
     };
-    if args.len() != 13 {
+    if args.len() != 14 {
         return Err(
-            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS OUT_KIN OUT_JSON"
+            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS VALUES OUT_KIN OUT_JSON"
                 .into(),
         );
     }
-    for out in [&args[11], &args[12]] {
+    for out in [&args[12], &args[13]] {
         if std::path::Path::new(out).exists() {
             return Err(format!("{out} exists").into());
         }
@@ -97,12 +102,20 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         }
     };
     let whole = reader.asked.kin_whole(&marks);
+    let values = match args[11].as_str() {
+        "-" => Vec::new(),
+        path => {
+            let train: Vec<u32> = tokens_of(path)?.into_iter().map(u32::from).collect();
+            reader.asked.kin_values(&train, &reads, &marks)
+        }
+    };
     let tokens = tokens_of(&args[3])?;
     let holds = Holds {
         marks: &marks,
         held: &held,
         whole: &whole,
         words: &words,
+        values: &values,
     };
     let (kin, counted) = Kin::count(
         &tokens,
@@ -117,7 +130,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     if Kin::from_bytes(&bytes)? != kin {
         return Err("the table does not read back".into());
     }
-    std::fs::write(&args[11], &bytes)?;
+    std::fs::write(&args[12], &bytes)?;
     let report = json!({
         "schema": "uor-r4.kin-table/1",
         "reader_sha256": hex(&file),
@@ -128,6 +141,8 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         "longest": kin.longest,
         "times_chance": kin.times,
         "steps": kin.steps,
+        "value_words": kin.values,
+        "value_words_by_word": values.iter().map(|(word, told)| (*word, told.len())).collect::<Vec<_>>(),
         "kin_grams_by_step_by_word": counted.kin_by_step,
         "family_stands_by_step_by_word": counted.family_stands,
         "held_tokens": held.len(),
@@ -143,7 +158,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         "kin_bytes": bytes.len(),
         "count_ms_on_the_host_cpu": started.elapsed().as_millis() as u64,
     });
-    std::fs::write(&args[12], serde_json::to_string(&report)?)?;
+    std::fs::write(&args[13], serde_json::to_string(&report)?)?;
     println!("{report}");
     Ok(())
 }
@@ -168,6 +183,25 @@ fn main() -> Result<(), Box<dyn Error>> {
             "{}",
             json!({ "held": of, "words": reader.asked.kin_words(&reads) })
         );
+        return Ok(());
+    }
+    if args.get(1).map(String::as_str) == Some("frames") && args.len() == 4 {
+        use uor_r4_discrete::conjunction::saved::Reader;
+        let reader = Reader::from_bytes(&std::fs::read(&args[2])?).map_err(|e| e.to_string())?;
+        let reads = reader.asked.binding_reads(&reader.ladder, args[3].parse()?);
+        let frames = reader.asked.frames();
+        let kept = reader.asked.routes().len();
+        let each: Vec<_> = frames
+            .each()
+            .enumerate()
+            .map(|(frame, (head, tail))| {
+                let read: Vec<usize> = (0..kept)
+                    .filter(|&turn| reads.get(frame * kept + turn).copied().unwrap_or(false))
+                    .collect();
+                json!({ "head": head, "tail": tail, "read_by_kept_turns": read })
+            })
+            .collect();
+        println!("{}", json!({ "frames": each, "kept_turns": kept }));
         return Ok(());
     }
     if args.get(1).map(String::as_str) == Some("join") && args.len() == 6 {
