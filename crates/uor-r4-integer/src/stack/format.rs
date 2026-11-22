@@ -477,6 +477,12 @@ pub struct StackShape {
     pub rotation: bool,
     /// Positions a session serves: the length of each read's age table.
     pub context: usize,
+    /// The writer's cell address: absent is the two-port key every historical artifact uses;
+    /// `"centroids"` ranks the 256 cells by the distance from the query to each cell's mean row over
+    /// the full width. The centroids are derived from `writer.table` at load, so nothing extra is
+    /// stored. Without this the served writer ranks cells the way training did not (22 Nov).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub writer_address: Option<String>,
     /// The pointer-copy head after the final norm; absent on a model without
     /// one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1967,6 +1973,9 @@ pub fn export_float_trunk_uorlut01(snap: &FloatTrunkSnapshot) -> Result<Vec<u8>,
         read: snap.read.clone(),
         rotation: true,
         context: snap.context,
+        writer_address: EXPORT_WRITER_CENTROIDS
+            .with(|cell| cell.get())
+            .then(|| "centroids".to_owned()),
         pointer: None,
         read_select: Some(snap.read_select),
         read_weights: Some("rank".to_owned()),
@@ -2264,6 +2273,19 @@ pub struct StackContractProvenance {
 /// Mandatory provenance written beside the serving source object for `/10`.
 /// The interaction runtime enforces the tokenizer identity before generation;
 /// serving arithmetic does not read either field.
+thread_local! {
+    /// Whether this export should record the centroid writer address. The trainer chooses the
+    /// address; the artifact must record it or the served writer ranks cells the way training did
+    /// not (22 Nov). `ports` is the default and writes nothing.
+    static EXPORT_WRITER_CENTROIDS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Record the centroid writer address on the next export in this thread.
+pub fn set_export_writer_centroids(on: bool) {
+    EXPORT_WRITER_CENTROIDS.with(|cell| cell.set(on));
+}
+
+
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct FbsExportProvenance {
     /// The exact stack contract that produced the export.
@@ -2426,6 +2448,9 @@ fn export_fbs_trunk(
         read: "dot".to_owned(),
         rotation: true,
         context: carry.unwrap_or(snap.context),
+        writer_address: EXPORT_WRITER_CENTROIDS
+            .with(|cell| cell.get())
+            .then(|| "centroids".to_owned()),
         pointer: None,
         read_select: None,
         read_weights: None,

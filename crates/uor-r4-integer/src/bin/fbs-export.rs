@@ -325,6 +325,20 @@ fn run() -> Result<(), String> {
                         .ok_or_else(|| format!("--context needs a positive integer: {value}"))?,
                 );
             }
+            "--writer-address" => {
+                let value = args
+                    .next()
+                    .ok_or_else(|| format!("--writer-address needs ports or centroids: {USAGE}"))?;
+                match value.as_str() {
+                    "centroids" => uor_r4_integer::stack::set_export_writer_centroids(true),
+                    "ports" => uor_r4_integer::stack::set_export_writer_centroids(false),
+                    other => {
+                        return Err(format!(
+                            "--writer-address wants ports or centroids, not {other}"
+                        ))
+                    }
+                }
+            }
             "--stack-contract" if stack_contract.is_some() => {
                 return Err("--stack-contract given twice".to_owned())
             }

@@ -357,6 +357,10 @@ struct FbsModel {
     /// The 16 orbit roots at Q12.
     roots_q12: [[i32; 8]; 16],
     kept_cells: usize,
+    /// The writer's cell address as learned state: each cell's mean row over the full width, when
+    /// the artifact names the centroid address. `None` is the two-port key. Derived from
+    /// `writer_table` at load, so the artifact stores only the mode.
+    writer_centroids: Option<Vec<i16>>,
     /// claude-146's Hamming reads (`lut-stack/6`), their copy heads served (claude-194).
     hamming: Option<ServedHamming>,
     /// The address table's rows (`lut-stack/11`, claude-366), read after each layer's Hamilton
@@ -761,6 +765,10 @@ fn fbs_model(artifact: &Container, shape: &StackShape) -> Result<FbsModel, Stack
         relation: artifact.relation.clone(),
         layers,
         final_gain: codes("final_norm_gain", d)?,
+        writer_centroids: match shape.writer_address.as_deref() {
+            Some("centroids") => Some(cell_centroids(&writer_table, shape.vocab, d, 256)),
+            _ => None,
+        },
         writer_table,
         roots_q12: std::array::from_fn(|r| {
             crate::discrete_d11::orbit_root_coords(r).map(|v| v << 12)
@@ -4226,6 +4234,30 @@ fn stack_norm_gain(values: &mut [i64], codes: &[i16]) {
 /// L1-nearest token among those cells' rows of the Q12 writer table wins
 /// (ties to the smaller token). Only the kept cells' rows are read.
 #[inline(never)]
+/// The mean row of each cell over the full width, in the writer table's own scale. Cell `c` holds the
+/// tokens whose id is `c` modulo the cell count, the partition the trainer uses; a cell with no rows
+/// (impossible at vocab >= cells) is all zeros.
+fn cell_centroids(table: &[i16], vocab: usize, width: usize, cells: usize) -> Vec<i16> {
+    let mut sums = vec![0i32; cells * width];
+    let mut counts = vec![0u32; cells];
+    for token in 0..vocab {
+        let cell = token % cells;
+        let row = &table[token * width..(token + 1) * width];
+        for (lane, &value) in row.iter().enumerate() {
+            sums[cell * width + lane] += i32::from(value);
+        }
+        counts[cell] += 1;
+    }
+    let mut out = vec![0i16; cells * width];
+    for cell in 0..cells {
+        let count = i32::try_from(counts[cell]).unwrap_or(1).max(1);
+        for lane in 0..width {
+            out[cell * width + lane] = (sums[cell * width + lane] / count) as i16;
+        }
+    }
+    out
+}
+
 fn stack_native_writer(
     fbs: &FbsModel,
     vocab: usize,
@@ -4241,15 +4273,29 @@ fn stack_native_writer(
         }
         sum.wrapping_neg()
     };
-    let (first, last) = (&q[..8], &q[d - 8..]);
-    let mut port_a = [0i64; 16];
-    let mut port_b = [0i64; 16];
-    for (r, root) in fbs.roots_q12.iter().enumerate() {
-        port_a[r] = neg_l1(first, root);
-        port_b[r] = neg_l1(last, root);
-    }
-    for (c, slot) in cells.iter_mut().enumerate() {
-        *slot = port_a[c >> 4].wrapping_add(port_b[c & 15]);
+    if let Some(centroids) = &fbs.writer_centroids {
+        // The centroid address the run trained: each cell is scored by the distance from the query
+        // to its mean row over the full width, not by two 8-lane ports. Serving the ports instead is
+        // what collapsed the served pick to one cell (22 Nov).
+        for (c, slot) in cells.iter_mut().enumerate() {
+            let row = &centroids[c * d..(c + 1) * d];
+            let mut sum = 0i64;
+            for (&x, &t) in q.iter().zip(row) {
+                sum = sum.wrapping_add(i64::from(core::hint::black_box(x).abs_diff(i32::from(t))));
+            }
+            *slot = sum.wrapping_neg();
+        }
+    } else {
+        let (first, last) = (&q[..8], &q[d - 8..]);
+        let mut port_a = [0i64; 16];
+        let mut port_b = [0i64; 16];
+        for (r, root) in fbs.roots_q12.iter().enumerate() {
+            port_a[r] = neg_l1(first, root);
+            port_b[r] = neg_l1(last, root);
+        }
+        for (c, slot) in cells.iter_mut().enumerate() {
+            *slot = port_a[c >> 4].wrapping_add(port_b[c & 15]);
+        }
     }
     for slot in kept.iter_mut() {
         let mut best = 0usize;

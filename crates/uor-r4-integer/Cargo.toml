@@ -86,6 +86,11 @@ path = "src/bin/fbs-export.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
+name = "fbs-pick"
+path = "src/bin/fbs-pick.rs"
+required-features = ["serving-wasm"]
+
+[[bin]]
 name = "fbs-compare"
 path = "src/bin/fbs-compare.rs"
 required-features = ["serving-wasm"]

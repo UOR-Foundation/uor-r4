@@ -98,7 +98,7 @@ pub use flock::{
     FlockScan, FlockScratch, FlockSelect, FlockSlot, FLOCK_INTEGER_SELECTOR_VERSION,
     MAX_FLOCK_CONTEXT, RAW_RANK_WEIGHTS_Q16, RECIPROCAL_Q32,
 };
-pub use format::{add_address_uorlut01, STACK_FBS_ADDRESS_SCHEMA};
+pub use format::{add_address_uorlut01, set_export_writer_centroids, STACK_FBS_ADDRESS_SCHEMA};
 pub use format::{
     add_q31_read_uorlut01, add_relation_uorlut01, read_relation_uorlut01, StackRelation,
     STACK_FBS_BOUND_READ_SCHEMA, STACK_FBS_Q31_READ_SCHEMA, STACK_FBS_RELATION_SCHEMA,
