@@ -89,6 +89,8 @@ Rules:
   empty. The calendar works the date out.
 - If the message gives a date without a weekday ("30 November", "4 December"), put it in date as
   YYYY-MM-DD and leave weekday empty.
+- If the message says it repeats ("every Monday", "every day"), put "weekly" or "daily" in repeat;
+  otherwise leave repeat empty. The date is the first occurrence.
 - Do not extract questions, requests or general knowledge. A message with nothing to store gives
   {"facts":[],"events":[]}.
 - Never invent a value, an entity, a date or a time."""
@@ -121,6 +123,7 @@ ACTION_SCHEMA = {
         "date": {"type": "string"},
         "weekday": {"type": "string"},
         "time": {"type": "string"},
+        "repeat": {"type": "string"},
         "from": {"type": "string"},
         "to": {"type": "string"},
         "after": {"type": "string"},
@@ -157,8 +160,9 @@ EXTRACT_SCHEMA = {
                     "date": {"type": "string"},
                     "weekday": {"type": "string"},
                     "time": {"type": "string"},
+                    "repeat": {"type": "string"},
                 },
-                "required": ["title", "date", "weekday", "time"],
+                "required": ["title", "date", "weekday", "time", "repeat"],
             },
         },
     },
@@ -243,17 +247,40 @@ def extract(args, model, line, today):
     return value.get("facts", []), value.get("events", [])
 
 
-def calendar_notes(calendar, today, limit=8):
-    events = calendar.call({"action": "events"}).get("events", [])
-    upcoming = [event for event in events if event["date"] >= today][:limit]
+def calendar_notes(calendar, today, limit=8, days=30):
+    """The next occurrences, so a repeating event shows every date it falls on.
+
+    Listing defined events would show a weekly standup once, on its first date; a question about a
+    later Monday then looked empty. The window is bounded at thirty days.
+    """
+    start = datetime.date.fromisoformat(today)
+    end = start + datetime.timedelta(days=days)
+    events = calendar.call(
+        {"action": "list_events", "from": today, "to": end.isoformat()}
+    ).get("events", [])
     if not events:
         return ""
     lines = [
-        f"- {event['date']} {event['weekday']} {event['time'] or 'all day'} | {event['title']} (id {event['id']})"
-        for event in upcoming
+        f"- {event['date']} {event['weekday']} {event['time'] or 'all day'} | {event['title']}"
+        + (f" (repeats {event['repeat']})" if event.get("repeat") not in (None, "", "once") else "")
+        for event in events[:limit]
     ]
-    body = "\n".join(lines) if lines else "- nothing upcoming"
-    return f"\n\nToday is {today}.\nCalendar:\n{body}\nAnswer scheduling questions from these events."
+    return f"\n\nToday is {today}.\nCalendar:\n" + "\n".join(lines) + "\nAnswer scheduling questions from these events."
+
+
+WEEKDAYS = (
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+)
+
+
+def weekday_in(text):
+    """The one weekday named in a message, if exactly one is.
+
+    The weekday is a fixed vocabulary, so it is read from the user's words rather than taken from
+    the model's arithmetic: asked for "every Monday", the extractor answered 24 November, a Tuesday.
+    """
+    found = [day for day in WEEKDAYS if day in text.lower()]
+    return found[0] if len(found) == 1 else ""
 
 
 def store_facts_and_events(args, model, memory, calendar, history, line, today):
@@ -287,13 +314,15 @@ def store_facts_and_events(args, model, memory, calendar, history, line, today):
         if not words(title) <= words(said):
             calls.append(("event-refused", title, event.get("date"), event.get("time")))
             continue
+        said_weekday = weekday_in(line)
         result = calendar.call(
             {
                 "action": "add_event",
                 "title": title,
-                "date": str(event.get("date", "")),
-                "weekday": str(event.get("weekday", "")),
+                "date": "" if said_weekday else str(event.get("date", "")),
+                "weekday": said_weekday or str(event.get("weekday", "")),
                 "time": str(event.get("time", "")),
+                "repeat": str(event.get("repeat", "")),
             }
         )
         calls.append(
@@ -343,6 +372,7 @@ def dispatch(action, fields, memory, calendar, line):
             "date": str(fields.get("date", "")),
             "weekday": str(fields.get("weekday", "")),
             "time": str(fields.get("time", "")),
+            "repeat": str(fields.get("repeat", "")),
         }
         result = calendar.call(request)
         return result, {"tool": "add_event", "ok": bool(result.get("ok")), "event": result.get("event")}

@@ -110,3 +110,36 @@ looked like model failures:
   returned the raw JSON action as the answer.
 - The per-turn instruction ("call span before answering") is needed because the general rule is
   followed about half the time; with it, three runs of three are exact.
+
+## Recurrence
+
+A weekly or daily rule is stored as a rule, not as a series of dated copies. `Repeat` is `Once`,
+`Daily` or `Weekly`; the event keeps its first date and an occurrence is `(date - first) % period == 0`.
+Every query expands inside the window it was asked about, so a daily rule that began in 2020 answers a
+one-week question with seven entries and nothing more.
+
+| question | answer |
+|---|---|
+| when is my next standup? ("every Monday at 9am", today Sunday 22 November) | Monday 23 November |
+| what is on 30 November? | the standup (a Monday) |
+| what is on 1 December? | no events (a Tuesday) |
+| how many standups before 15 December? | 4 |
+
+**4/4, three runs of three; the model alone 2/4** (its two passes are the "no events" answers).
+
+Three defects were found and fixed on the way, and all three would have looked like model failures:
+
+- **The extractor did the date arithmetic.** Told "every Monday", it answered **24 November**, a
+  Tuesday. A weekday is a fixed vocabulary, so the agent now reads the weekday from the user's own
+  words and ignores the model's computed date. The store resolves it against today.
+- **The notes listed a repeating event once.** A weekly standup appeared only on its first date, so
+  "what is on 30 November?" answered that nothing was scheduled. The notes now expand a thirty-day
+  window.
+- **Two store bugs the tests caught before any model saw them**: a one-off event repeated every day
+  inside `range`, and a one-off whose time had passed today moved to tomorrow instead of dropping out
+  of `next`.
+
+Not supported: monthly and yearly rules, and exceptions ("not this week"). A monthly rule needs
+month-length arithmetic, which is a different piece of code from a fixed day count.
+
+216 library tests pass, twelve of them for the calendar.

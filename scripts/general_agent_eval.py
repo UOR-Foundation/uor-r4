@@ -72,6 +72,19 @@ MIXED = [
     ("What is my dentist's phone number?", "", True),
 ]
 
+RECURRING = [
+    "I have a standup every Monday at 9am.",
+    "My dentist appointment is on Wednesday at 3pm.",
+    "My car MOT is due on 4 December.",
+]
+
+RECURRENCE = [
+    ("When is my next standup?", "23 november", False),
+    ("What is on 30 November?", "standup", False),
+    ("What is on 1 December?", "", True),
+    ("How many standups are there before 15 December?", "4", False),
+]
+
 # Questions that need both stores in one answer, or arithmetic over two stored dates.
 COMPOSE = [
     ("How many days after my dentist appointment is the team review?", "5", False),
@@ -112,6 +125,12 @@ ABSTAIN = [
     "couldn't find",
     "could not find",
     "nothing",
+    "no events",
+    "no scheduled",
+    "nothing scheduled",
+    "none scheduled",
+    "not scheduled",
+    "no appointments",
 ]
 
 WORD = re.compile(r"[a-z0-9]+")
@@ -216,6 +235,23 @@ def routing(rows):
     return {"memory_actions": memory, "calendar_actions": calendar}
 
 
+def recurrence_suite():
+    """A weekly rule, asked about dates it does not store one by one."""
+    script = RECURRING + FILLER + [question for question, _, _ in RECURRENCE]
+    text = "\n".join(script) + "\n"
+    rows, seconds = run(text)
+    plain, _ = run(text, model_only=True)
+    results = score(rows, RECURRENCE)
+    return {
+        "suite": "recurrence",
+        "correct": sum(r["ok"] for r in results),
+        "questions": len(RECURRENCE),
+        "model_only_correct": sum(r["ok"] for r in score(plain, RECURRENCE)),
+        "seconds": round(seconds, 1),
+        "rows": results,
+    }
+
+
 def compose_suite():
     """Both stores in one answer, and a date difference the store computes."""
     script = FACTS + EVENTS + FILLER + [question for question, _, _ in COMPOSE]
@@ -274,7 +310,11 @@ def memory_suite():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--suite", choices=["mixed", "memory", "compose", "both"], default="both")
+    parser.add_argument(
+        "--suite",
+        choices=["mixed", "memory", "compose", "recurrence", "all"],
+        default="all",
+    )
     parser.add_argument("--out", default="/tmp/opencode/general-agent-eval.json")
     parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
     parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
@@ -284,7 +324,16 @@ def main():
     NO_THINKING = args.no_thinking
 
     report = {"schema": "uor-r4.general-agent-eval/1", "today": TODAY}
-    if args.suite in ("mixed", "both"):
+    if args.suite in ("recurrence", "all"):
+        report["recurrence"] = recurrence_suite()
+        recurring = report["recurrence"]
+        print(
+            f"recurrence {recurring['correct']}/{recurring['questions']}"
+            f"  model-only {recurring['model_only_correct']}/{recurring['questions']}"
+            f"  {recurring['seconds']}s",
+            flush=True,
+        )
+    if args.suite in ("mixed", "all"):
         report["mixed"] = mixed_suite()
         print(
             f"mixed     {report['mixed']['correct']}/{report['mixed']['questions']}"
@@ -292,7 +341,7 @@ def main():
             f"  {report['mixed']['seconds']}s  routing {report['mixed']['routing']}",
             flush=True,
         )
-    if args.suite in ("compose", "both"):
+    if args.suite in ("compose", "all"):
         report["compose"] = compose_suite()
         composed = report["compose"]
         print(
@@ -301,7 +350,7 @@ def main():
             f"  {composed['seconds']}s  routing {composed['routing']}",
             flush=True,
         )
-    if args.suite in ("memory", "both"):
+    if args.suite in ("memory", "all"):
         report["memory"] = memory_suite()
         memory = report["memory"]
         print(
@@ -311,7 +360,7 @@ def main():
         )
 
     json.dump(report, open(args.out, "w"), indent=1)
-    for key in ("mixed", "compose", "memory"):
+    for key in ("mixed", "compose", "recurrence", "memory"):
         if key not in report:
             continue
         for row in report[key]["rows"]:

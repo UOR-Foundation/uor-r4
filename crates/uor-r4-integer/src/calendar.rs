@@ -170,6 +170,43 @@ impl Time {
     }
 }
 
+/// How often an event comes back. A repeating event keeps its first date; occurrences follow.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Repeat {
+    #[default]
+    None,
+    Daily,
+    Weekly,
+}
+
+impl Repeat {
+    /// The gap in days between occurrences, or `None` for a one-off event.
+    pub fn period(self) -> Option<i64> {
+        match self {
+            Repeat::None => None,
+            Repeat::Daily => Some(1),
+            Repeat::Weekly => Some(7),
+        }
+    }
+
+    pub fn parse(text: &str) -> Option<Self> {
+        match text.trim().to_lowercase().as_str() {
+            "" | "none" | "once" => Some(Repeat::None),
+            "daily" | "every day" | "everyday" => Some(Repeat::Daily),
+            "weekly" | "every week" => Some(Repeat::Weekly),
+            _ => None,
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Repeat::None => "once",
+            Repeat::Daily => "daily",
+            Repeat::Weekly => "weekly",
+        }
+    }
+}
+
 /// One dated event. The title is the user's words; the id is the store's.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Event {
@@ -177,6 +214,7 @@ pub struct Event {
     pub title: String,
     pub date: Date,
     pub time: Option<Time>,
+    pub repeat: Repeat,
 }
 
 impl Event {
@@ -187,6 +225,34 @@ impl Event {
             self.time.map(|time| time.minutes()).unwrap_or(0),
             self.id,
         )
+    }
+
+    /// Whether this event happens on a date, allowing for its repeat rule.
+    pub fn occurs_on(&self, date: Date) -> bool {
+        match self.repeat.period() {
+            None => self.date == date,
+            Some(period) => date >= self.date && (date.days() - self.date.days()) % period == 0,
+        }
+    }
+
+    /// The first date on or after `from` that this event happens on.
+    pub fn first_on_or_after(&self, from: Date) -> Option<Date> {
+        match self.repeat.period() {
+            None => (self.date >= from).then_some(self.date),
+            Some(period) => {
+                if self.date >= from {
+                    return Some(self.date);
+                }
+                let gap = from.days() - self.date.days();
+                let remainder = gap % period;
+                let delta = if remainder == 0 {
+                    0
+                } else {
+                    period - remainder
+                };
+                Some(Date::from_days(from.days() + delta))
+            }
+        }
     }
 }
 
@@ -200,6 +266,17 @@ pub struct Calendar {
 impl Calendar {
     /// Add an event. An empty title or an impossible date is refused.
     pub fn add(&mut self, title: &str, date: Date, time: Option<Time>) -> Option<u64> {
+        self.add_repeating(title, date, time, Repeat::None)
+    }
+
+    /// Add an event that comes back on a rule. The date is the first occurrence.
+    pub fn add_repeating(
+        &mut self,
+        title: &str,
+        date: Date,
+        time: Option<Time>,
+        repeat: Repeat,
+    ) -> Option<u64> {
         let title = title.split_whitespace().collect::<Vec<_>>().join(" ");
         if title.is_empty() {
             return None;
@@ -211,38 +288,84 @@ impl Calendar {
             title,
             date,
             time,
+            repeat,
         });
         self.events.sort_by_key(Event::key);
         Some(id)
     }
 
-    /// Every event on one day, in time order.
+    /// Every event that happens on one day, in time order.
     pub fn day(&self, date: Date) -> Vec<&Event> {
         self.events
             .iter()
-            .filter(|event| event.date == date)
+            .filter(|event| event.occurs_on(date))
             .collect()
     }
 
-    /// Every event in an inclusive range of days.
-    pub fn range(&self, from: Date, to: Date) -> Vec<&Event> {
-        self.events
-            .iter()
-            .filter(|event| event.date >= from && event.date <= to)
-            .collect()
+    /// Every occurrence in an inclusive range of days, with the date it falls on.
+    ///
+    /// A repeating event yields one entry per occurrence inside the range and never more than the
+    /// range can hold, so an old daily rule cannot be expanded without bound.
+    pub fn range(&self, from: Date, to: Date) -> Vec<(Date, &Event)> {
+        if to < from {
+            return Vec::new();
+        }
+        let mut found: Vec<(Date, &Event)> = Vec::new();
+        for event in &self.events {
+            match event.repeat.period() {
+                None => {
+                    if event.date >= from && event.date <= to {
+                        found.push((event.date, event));
+                    }
+                }
+                Some(period) => {
+                    let Some(mut date) = event.first_on_or_after(from) else {
+                        continue;
+                    };
+                    while date <= to {
+                        found.push((date, event));
+                        date = Date::from_days(date.days() + period);
+                    }
+                }
+            }
+        }
+        found.sort_by_key(|(date, event)| {
+            (
+                date.days(),
+                event.time.map(|time| time.minutes()).unwrap_or(0),
+                event.id,
+            )
+        });
+        found
     }
 
     /// The first event on or after a date, and after a time on that date when one is given.
-    pub fn next(&self, from: Date, after: Option<Time>) -> Option<&Event> {
-        self.events.iter().find(|event| {
-            event.date > from
-                || (event.date == from
-                    && match (after, event.time) {
-                        (None, _) => true,
-                        (Some(_), None) => true,
-                        (Some(after), Some(time)) => time >= after,
-                    })
-        })
+    pub fn next(&self, from: Date, after: Option<Time>) -> Option<(Date, &Event)> {
+        self.events
+            .iter()
+            .filter_map(|event| {
+                let date = event.first_on_or_after(from)?;
+                if date == from {
+                    if let (Some(after), Some(time)) = (after, event.time) {
+                        if time < after {
+                            // Today's occurrence has passed. A one-off is simply gone; a repeating
+                            // event comes back one period later.
+                            return event
+                                .repeat
+                                .period()
+                                .map(|period| (Date::from_days(date.days() + period), event));
+                        }
+                    }
+                }
+                Some((date, event))
+            })
+            .min_by_key(|(date, event)| {
+                (
+                    date.days(),
+                    event.time.map(|time| time.minutes()).unwrap_or(0),
+                    event.id,
+                )
+            })
     }
 
     /// Remove one event by id. Returns whether it existed.
@@ -352,7 +475,7 @@ mod tests {
         calendar.add("dentist", date("2026-11-25"), Time::parse("15:00"));
         calendar.add("review", date("2026-11-27"), None);
         assert_eq!(
-            calendar.next(date("2026-11-22"), None).unwrap().title,
+            calendar.next(date("2026-11-22"), None).unwrap().1.title,
             "dentist"
         );
         // On the day, after the time, it is the next day's event.
@@ -360,10 +483,74 @@ mod tests {
             calendar
                 .next(date("2026-11-25"), Time::parse("16:00"))
                 .unwrap()
+                .1
                 .title,
             "review"
         );
-        assert_eq!(calendar.next(date("2026-11-28"), None).map(|e| e.id), None);
+        assert_eq!(
+            calendar.next(date("2026-11-28"), None).map(|(_, e)| e.id),
+            None
+        );
+    }
+
+    #[test]
+    fn a_weekly_event_comes_back_on_the_same_weekday() {
+        let mut calendar = Calendar::default();
+        calendar.add_repeating(
+            "standup",
+            date("2026-11-25"), // Wednesday
+            Time::parse("09:00"),
+            Repeat::Weekly,
+        );
+        assert_eq!(calendar.day(date("2026-11-25")).len(), 1);
+        assert_eq!(calendar.day(date("2026-12-02")).len(), 1);
+        assert_eq!(calendar.day(date("2026-12-09")).len(), 1);
+        assert_eq!(calendar.day(date("2026-11-26")).len(), 0);
+        // Before the first occurrence there is nothing.
+        assert_eq!(calendar.day(date("2026-11-18")).len(), 0);
+        let week = calendar.range(date("2026-11-25"), date("2026-12-16"));
+        assert_eq!(week.len(), 4);
+    }
+
+    #[test]
+    fn a_daily_event_fills_a_range_and_next_skips_a_passed_time() {
+        let mut calendar = Calendar::default();
+        calendar.add_repeating(
+            "meds",
+            date("2026-11-22"),
+            Time::parse("08:00"),
+            Repeat::Daily,
+        );
+        assert_eq!(calendar.day(date("2026-11-25")).len(), 1);
+        assert_eq!(
+            calendar.range(date("2026-11-22"), date("2026-11-24")).len(),
+            3
+        );
+        // After 08:00 on the day, the next one is tomorrow.
+        let (when, event) = calendar
+            .next(date("2026-11-25"), Time::parse("09:00"))
+            .unwrap();
+        assert_eq!(when.iso(), "2026-11-26");
+        assert_eq!(event.title, "meds");
+        assert_eq!(
+            calendar.next(date("2026-11-25"), None).unwrap().0.iso(),
+            "2026-11-25"
+        );
+    }
+
+    #[test]
+    fn an_expansion_is_bounded_by_the_query() {
+        let mut calendar = Calendar::default();
+        calendar.add_repeating("tick", date("2020-01-01"), None, Repeat::Daily);
+        // Six years is 2192 days; a range of one week must not build them all.
+        assert_eq!(
+            calendar.range(date("2026-11-22"), date("2026-11-28")).len(),
+            7
+        );
+        assert_eq!(
+            calendar.next(date("2026-11-22"), None).unwrap().0.iso(),
+            "2026-11-22"
+        );
     }
 
     #[test]
@@ -385,7 +572,7 @@ mod tests {
         let found: Vec<&str> = calendar
             .range(date("2026-11-25"), date("2026-11-30"))
             .iter()
-            .map(|event| event.title.as_str())
+            .map(|(_, event)| event.title.as_str())
             .collect();
         assert_eq!(found, vec!["a", "b"]);
     }

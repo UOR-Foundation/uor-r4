@@ -15,7 +15,7 @@ use std::io::{BufRead, Write};
 use std::process::ExitCode;
 
 use serde_json::{json, Value};
-use uor_r4_integer::calendar::{Calendar, Date, Event, Time};
+use uor_r4_integer::calendar::{Calendar, Date, Event, Repeat, Time};
 
 fn main() -> ExitCode {
     let stdin = std::io::stdin();
@@ -57,6 +57,19 @@ fn event_json(event: &Event) -> Value {
         "date": event.date.iso(),
         "weekday": event.date.weekday_name(),
         "time": event.time.map(|time| time.hhmm()),
+        "repeat": event.repeat.name(),
+    })
+}
+
+/// One occurrence of an event, on the date it falls on.
+fn occurrence_json(date: Date, event: &Event) -> Value {
+    json!({
+        "id": event.id,
+        "title": event.title,
+        "date": date.iso(),
+        "weekday": date.weekday_name(),
+        "time": event.time.map(|time| time.hhmm()),
+        "repeat": event.repeat.name(),
     })
 }
 
@@ -101,7 +114,15 @@ fn handle(calendar: &mut Calendar, value: &Value, today: Option<Date>) -> Value 
                     None => return json!({"ok": false, "error": "time must be HH:MM"}),
                 },
             };
-            match calendar.add(title, date, time) {
+            let repeat = match Repeat::parse(
+                value.get("repeat").and_then(Value::as_str).unwrap_or(""),
+            ) {
+                Some(repeat) => repeat,
+                None => {
+                    return json!({"ok": false, "error": "repeat must be daily, weekly or empty"})
+                }
+            };
+            match calendar.add_repeating(title, date, time, repeat) {
                 Some(id) => {
                     let event = calendar.events().iter().find(|event| event.id == id);
                     json!({"ok": true, "action": "add_event", "event": event.map(event_json)})
@@ -114,7 +135,11 @@ fn handle(calendar: &mut Calendar, value: &Value, today: Option<Date>) -> Value 
                 let Some(date) = Date::parse(text) else {
                     return json!({"ok": false, "error": "date must be YYYY-MM-DD"});
                 };
-                let events: Vec<Value> = calendar.day(date).into_iter().map(event_json).collect();
+                let events: Vec<Value> = calendar
+                    .day(date)
+                    .into_iter()
+                    .map(|event| occurrence_json(date, event))
+                    .collect();
                 return json!({
                     "ok": true,
                     "action": "list_events",
@@ -140,7 +165,7 @@ fn handle(calendar: &mut Calendar, value: &Value, today: Option<Date>) -> Value 
             let events: Vec<Value> = calendar
                 .range(from, to)
                 .into_iter()
-                .map(event_json)
+                .map(|(date, event)| occurrence_json(date, event))
                 .collect();
             json!({
                 "ok": true,
@@ -166,9 +191,11 @@ fn handle(calendar: &mut Calendar, value: &Value, today: Option<Date>) -> Value 
                 .and_then(Value::as_str)
                 .and_then(Time::parse);
             match calendar.next(from, after) {
-                Some(event) => {
-                    json!({"ok": true, "action": "next_event", "event": event_json(event)})
-                }
+                Some((date, event)) => json!({
+                    "ok": true,
+                    "action": "next_event",
+                    "event": occurrence_json(date, event),
+                }),
                 None => json!({"ok": true, "action": "next_event", "event": null}),
             }
         }
