@@ -28,6 +28,14 @@
 //! Nothing is scaled, squashed or normalised, and no word is listed by
 //! hand.
 //!
+//! A count is made in `steps` steps. At the first a gram is kin to the word
+//! it stands near. At each later step a gram kin to no word yet is kin, by
+//! the same comparison, to the word whose family it stands near: the family
+//! of a word is the word and every gram kin to it so far, and a stand of the
+//! family is a place where the word or one of those grams begins. A family
+//! that begins at more than one place in `times * 2 * window` can be stood
+//! near beyond chance by no gram.
+//!
 //! At once chance a gram that stands everywhere is kin to a word that
 //! stands everywhere: in the D87 slice `Do` stands near `in` about 3 times as
 //! often as chance, where `occupation`,
@@ -42,11 +50,13 @@ use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
 
-const MAGIC: &[u8; 8] = b"UORKIN4\0";
+const MAGIC: &[u8; 8] = b"UORKIN5\0";
 /// Most words a count is made for: one bit a word in a window's mark.
 pub const WORDS_MOST: usize = 32;
 /// Longest gram a table may hold: six tokens of 17 bits in a key.
 pub const LONGEST_MOST: usize = 6;
+/// Most steps a count is made in.
+pub const STEPS_MOST: u32 = 4;
 
 /// A hasher for gram keys: one multiply of the folded key.
 #[derive(Default)]
@@ -167,6 +177,8 @@ pub struct Kin {
     pub least: u32,
     pub longest: u32,
     pub times: u32,
+    /// How many steps the table is counted in (module doc).
+    pub steps: u32,
     /// How a turn is cut into words; kept with the table.
     pub marks: Marks,
     grams: Vec<(Vec<u32>, u32)>,
@@ -184,6 +196,10 @@ pub struct Counted {
     pub frequent: Vec<u64>,
     /// Kin grams by word, in the order of `words`.
     pub kin_by_word: Vec<u64>,
+    /// Kin grams found at each step, by word.
+    pub kin_by_step: Vec<Vec<u64>>,
+    /// Places where a family begins at each step, by word.
+    pub family_stands: Vec<Vec<u64>>,
 }
 
 /// Whether `near` of `stands` is more than `other_near` of `other_stands`.
@@ -201,6 +217,7 @@ impl Kin {
         least: u32,
         longest: usize,
         times: u32,
+        steps: u32,
     ) -> Result<(Self, Counted), String> {
         let Holds {
             marks: cut,
@@ -214,8 +231,15 @@ impl Kin {
                 words.len()
             ));
         }
-        if longest == 0 || longest > LONGEST_MOST || window == 0 || least == 0 || times == 0 {
-            return Err("window, least and times above 0, longest 1 to 6".into());
+        if longest == 0
+            || longest > LONGEST_MOST
+            || window == 0
+            || least == 0
+            || times == 0
+            || steps == 0
+            || steps > STEPS_MOST
+        {
+            return Err("window, least, times and steps above 0, longest 1 to 6".into());
         }
         let many = usize::from(u16::MAX) + 1;
         let mut unheld = vec![true; many];
@@ -316,72 +340,111 @@ impl Kin {
         }
         let frequent: Vec<u64> = often.iter().map(|counts| counts.len() as u64).collect();
         drop(often);
-        // The words that begin within `window` tokens from each place on.
-        let mut marks = vec![0u32; tokens.len() + 1];
-        let mut inside = vec![0u32; words.len()];
-        let mut mark = 0u32;
-        for place in (0..tokens.len()).rev() {
-            let entering = word_of[usize::from(tokens[place])];
-            if entering != usize::MAX {
-                inside[entering] += 1;
-                mark |= 1 << entering;
+        // The families that begin within `window` tokens of each stand of a
+        // gram, before its first token or after its last: `class_at` marks
+        // each place with the families that begin there.
+        let near_of = |class_at: &[u32]| -> Vec<u32> {
+            let mut marks = vec![0u32; tokens.len() + 1];
+            let mut inside = vec![0u32; words.len()];
+            let mut mark = 0u32;
+            for place in (0..tokens.len()).rev() {
+                let mut entering = class_at[place];
+                while entering != 0 {
+                    let family = entering.trailing_zeros() as usize;
+                    inside[family] += 1;
+                    mark |= 1 << family;
+                    entering &= entering - 1;
+                }
+                if place + window < tokens.len() {
+                    let mut leaving = class_at[place + window];
+                    while leaving != 0 {
+                        let family = leaving.trailing_zeros() as usize;
+                        inside[family] -= 1;
+                        if inside[family] == 0 {
+                            mark &= !(1 << family);
+                        }
+                        leaving &= leaving - 1;
+                    }
+                }
+                marks[place] = mark;
             }
-            if place + window < tokens.len() {
-                let leaving = word_of[usize::from(tokens[place + window])];
-                if leaving != usize::MAX {
-                    inside[leaving] -= 1;
-                    if inside[leaving] == 0 {
-                        mark &= !(1 << leaving);
+            let before = |place: usize| -> u32 {
+                if place >= window {
+                    return marks[place - window];
+                }
+                class_at[..place].iter().fold(0, |mark, &at| mark | at)
+            };
+            let mut near = vec![0u32; stands.len() * words.len()];
+            for place in 0..tokens.len() {
+                let mut end = place;
+                for numbers in &number {
+                    let length = run.get(end).copied().map_or(0, usize::from);
+                    if length == 0 || end + length - place > longest {
+                        break;
+                    }
+                    end += length;
+                    let Some(&at) = numbers.get(&key(&tokens[place..end])) else {
+                        break;
+                    };
+                    let mut mark = before(place) | marks[end];
+                    while mark != 0 {
+                        let word = mark.trailing_zeros() as usize;
+                        near[at as usize * words.len() + word] += 1;
+                        mark &= mark - 1;
                     }
                 }
             }
-            marks[place] = mark;
-        }
-        let before = |place: usize| -> u32 {
-            if place >= window {
-                return marks[place - window];
-            }
-            tokens[..place]
-                .iter()
-                .fold(0, |mark, &token| match word_of[usize::from(token)] {
-                    usize::MAX => mark,
-                    index => mark | (1 << index),
-                })
+            near
         };
-        let mut near = vec![0u32; stands.len() * words.len()];
-        for place in 0..tokens.len() {
-            let mut end = place;
-            for numbers in &number {
-                let length = run.get(end).copied().map_or(0, usize::from);
-                if length == 0 || end + length - place > longest {
-                    break;
-                }
-                end += length;
-                let Some(&at) = numbers.get(&key(&tokens[place..end])) else {
-                    break;
-                };
-                let mut mark = before(place) | marks[end];
-                while mark != 0 {
-                    let word = mark.trailing_zeros() as usize;
-                    near[at as usize * words.len() + word] += 1;
-                    mark &= mark - 1;
-                }
-            }
-        }
-        // The word each gram is kin to.
+        // The word each gram is kin to, a step at a time: at the first step
+        // a family is its word, and at each later step the word and every
+        // gram kin to it so far; a gram kin to a word stays kin to it.
         let total = tokens.len() as u128;
         let mut order: Vec<usize> = (0..words.len()).collect();
         order.sort_by_key(|&index| words[index]);
-        let mut grams: Vec<(Vec<u32>, u32)> = Vec::new();
-        let mut kin_by_word = vec![0u64; words.len()];
-        for numbers in &number {
-            for (&gram, &at) in numbers {
-                let gram_stands = u64::from(stands[at as usize]);
+        let mut kin_of = vec![u32::MAX; stands.len()];
+        let mut class_at = vec![0u32; tokens.len()];
+        let mut family_stands: Vec<Vec<u64>> = Vec::with_capacity(steps as usize);
+        let mut kin_by_step: Vec<Vec<u64>> = Vec::with_capacity(steps as usize);
+        for _ in 0..steps {
+            let mut class_stands = vec![0u64; words.len()];
+            for place in 0..tokens.len() {
+                let mut mark = match word_of[usize::from(tokens[place])] {
+                    usize::MAX => 0u32,
+                    index => 1 << index,
+                };
+                let mut end = place;
+                for numbers in &number {
+                    let length = run.get(end).copied().map_or(0, usize::from);
+                    if length == 0 || end + length - place > longest {
+                        break;
+                    }
+                    end += length;
+                    let Some(&at) = numbers.get(&key(&tokens[place..end])) else {
+                        break;
+                    };
+                    if kin_of[at as usize] != u32::MAX {
+                        mark |= 1 << kin_of[at as usize];
+                    }
+                }
+                class_at[place] = mark;
+                while mark != 0 {
+                    class_stands[mark.trailing_zeros() as usize] += 1;
+                    mark &= mark - 1;
+                }
+            }
+            let near = near_of(&class_at);
+            let mut found = vec![0u64; words.len()];
+            for at in 0..stands.len() {
+                if kin_of[at] != u32::MAX {
+                    continue;
+                }
+                let gram_stands = u64::from(stands[at]);
                 let mut best: Option<(usize, u64)> = None;
                 for &index in &order {
-                    let count = u64::from(near[at as usize * words.len() + index]);
+                    let count = u64::from(near[at * words.len() + index]);
                     let chance = u128::from(gram_stands)
-                        * u128::from(word_stands[index])
+                        * u128::from(class_stands[index])
                         * 2
                         * window as u128
                         * u128::from(times);
@@ -389,15 +452,29 @@ impl Kin {
                         continue;
                     }
                     let better = best.is_none_or(|(held, held_count)| {
-                        more(count, word_stands[index], held_count, word_stands[held])
+                        more(count, class_stands[index], held_count, class_stands[held])
                     });
                     if better {
                         best = Some((index, count));
                     }
                 }
-                let Some((index, _)) = best else {
+                if let Some((index, _)) = best {
+                    found[index] += 1;
+                    kin_of[at] = index as u32;
+                }
+            }
+            family_stands.push(class_stands);
+            kin_by_step.push(found);
+        }
+        drop(class_at);
+        let mut grams: Vec<(Vec<u32>, u32)> = Vec::new();
+        let mut kin_by_word = vec![0u64; words.len()];
+        for numbers in &number {
+            for (&gram, &at) in numbers {
+                let index = kin_of[at as usize];
+                if index == u32::MAX {
                     continue;
-                };
+                }
                 let mut read = Vec::new();
                 let mut rest = gram;
                 while rest != 0 {
@@ -405,8 +482,8 @@ impl Kin {
                     rest >>= 17;
                 }
                 read.reverse();
-                grams.push((read, words[index]));
-                kin_by_word[index] += 1;
+                grams.push((read, words[index as usize]));
+                kin_by_word[index as usize] += 1;
             }
         }
         grams.sort_unstable();
@@ -415,6 +492,7 @@ impl Kin {
             least,
             longest: longest as u32,
             times,
+            steps,
             marks: cut.clone(),
             grams,
             whole: Vec::new(),
@@ -425,6 +503,8 @@ impl Kin {
             word_stands,
             frequent,
             kin_by_word,
+            kin_by_step,
+            family_stands,
         };
         Ok((kin, counted))
     }
@@ -437,6 +517,7 @@ impl Kin {
             least: 0,
             longest,
             times: 0,
+            steps: 0,
             marks: Marks::default(),
             grams,
             whole: Vec::new(),
@@ -452,7 +533,7 @@ impl Kin {
     /// `other` is taken only where no run of its tokens is a gram of this
     /// table: a whole word is a gram where its pieces are kin to nothing.
     pub fn joined(mut self, other: &Self, bare: bool) -> Result<Self, String> {
-        let bars = |kin: &Self| [kin.window, kin.least, kin.longest, kin.times];
+        let bars = |kin: &Self| [kin.window, kin.least, kin.longest, kin.times, kin.steps];
         if bars(&self) != bars(other) || !self.whole.is_empty() || !self.marks.is_empty() {
             return Err("the tables are counted under different bars".into());
         }
@@ -556,7 +637,13 @@ impl Kin {
     /// before it.
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut bytes = MAGIC.to_vec();
-        for word in [self.window, self.least, self.longest, self.times] {
+        for word in [
+            self.window,
+            self.least,
+            self.longest,
+            self.times,
+            self.steps,
+        ] {
             bytes.extend(word.to_le_bytes());
         }
         for grams in [&self.grams, &self.whole] {
@@ -582,7 +669,7 @@ impl Kin {
         let body = bytes
             .len()
             .checked_sub(32)
-            .filter(|&body| body >= MAGIC.len() + 28)
+            .filter(|&body| body >= MAGIC.len() + 32)
             .ok_or_else(refused)?;
         if bytes[..MAGIC.len()] != MAGIC[..] || Sha256::digest(&bytes[..body])[..] != bytes[body..]
         {
@@ -594,7 +681,7 @@ impl Kin {
             at += 4;
             Ok(u32::from_le_bytes([word[0], word[1], word[2], word[3]]))
         };
-        let (window, least, longest, times) = (next()?, next()?, next()?, next()?);
+        let (window, least, longest, times, steps) = (next()?, next()?, next()?, next()?, next()?);
         let mut lists = Vec::with_capacity(2);
         for _ in 0..2 {
             let count = next()?;
@@ -636,6 +723,7 @@ impl Kin {
             least,
             longest,
             times,
+            steps,
             marks,
             grams,
             whole,
@@ -655,7 +743,7 @@ mod tests {
             whole: &[],
             words: &[7, 8],
         };
-        let (kin, _) = Kin::count(&stream(), holds, 3, 8, 3, times).unwrap();
+        let (kin, _) = Kin::count(&stream(), holds, 3, 8, 3, times, 1).unwrap();
         kin
     }
 
@@ -681,7 +769,7 @@ mod tests {
             whole: &[],
             words: &[7, 8],
         };
-        let (kin, counted) = Kin::count(&stream(), holds, 3, 8, 3, 1).unwrap();
+        let (kin, counted) = Kin::count(&stream(), holds, 3, 8, 3, 1, 1).unwrap();
         // The run 50 51 stands three tokens before 7 and never near 8.
         assert_eq!(kin.word(&[50, 51]), Some(7));
         assert_eq!(kin.word(&[50]), Some(7));
@@ -735,7 +823,7 @@ mod tests {
                 whole,
                 words: &[7, 8],
             };
-            Kin::count(&stream(), holds, 3, 8, 3, 1).unwrap()
+            Kin::count(&stream(), holds, 3, 8, 3, 1, 1).unwrap()
         };
         // A token at a time, the held 50 cuts the gram to its second token.
         let (pieces, _) = count(&Marks::default(), &[]);
@@ -770,7 +858,7 @@ mod tests {
         // A gram of both keeps the word of the first.
         let grams = vec![(vec![51], 8), (vec![50, 51], 8), (vec![40, 41], 8)];
         let mut other = Kin::of(grams, 3).cut_by(marks.clone());
-        (other.window, other.least, other.times) = (3, 8, 1);
+        (other.window, other.least, other.times, other.steps) = (3, 8, 1, 1);
         let kept = pieces.clone().joined(&other, false).unwrap();
         assert_eq!(kept.word(&[51]), Some(7));
         assert_eq!(kept.whole_word(&[50, 51]), Some(8));
@@ -793,5 +881,49 @@ mod tests {
         let read = Kin::from_bytes(&words.to_bytes()).unwrap();
         assert_eq!(read, words);
         assert_eq!(read.words(&[9, 50, 51, 9, 60, 21]), [7, 8]);
+    }
+
+    /// A gram that never stands near the word is kin to it at the second
+    /// step, where it stands near a gram that is kin to the word.
+    #[test]
+    fn a_gram_is_kin_at_the_second_step_to_the_word_whose_kin_it_stands_near() {
+        // 50 stands three tokens before 7; 70 stands two before 50 and
+        // never within three of 7.
+        let mut tokens: Vec<u16> = Vec::new();
+        for round in 0..40u16 {
+            tokens.extend([70, 1, 50, 2, 3, 7]);
+            tokens.extend([20 + round % 4, 21, 22, 23, 24, 25, 26, 27]);
+            tokens.extend([24 + round % 3, 21, 22, 23, 24, 25, 26, 27]);
+        }
+        let held = [1, 2, 3, 7, 20, 21, 22, 23, 24, 25, 26, 27];
+        let count = |steps: u32| {
+            let holds = Holds {
+                marks: &Marks::default(),
+                held: &held,
+                whole: &[],
+                words: &[7],
+            };
+            Kin::count(&tokens, holds, 3, 8, 3, 1, steps).unwrap()
+        };
+        let (one, _) = count(1);
+        assert_eq!(one.word(&[50]), Some(7));
+        assert_eq!(one.word(&[70]), None);
+        let (two, counted) = count(2);
+        assert_eq!(two.word(&[50]), Some(7));
+        assert_eq!(two.word(&[70]), Some(7));
+        assert_eq!(counted.kin_by_step, [[1], [1]]);
+        // The family of 7 is 7 alone, then 7 and 50.
+        assert_eq!(counted.family_stands, [[40], [80]]);
+        assert_eq!(Kin::from_bytes(&two.to_bytes()).unwrap(), two);
+        // Tables counted in different steps are not joined, and no count
+        // is made in no step.
+        assert!(one.clone().joined(&two, false).is_err());
+        let holds = Holds {
+            marks: &Marks::default(),
+            held: &held,
+            whole: &[],
+            words: &[7],
+        };
+        assert!(Kin::count(&tokens, holds, 3, 8, 3, 1, 0).is_err());
     }
 }

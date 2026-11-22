@@ -11,7 +11,7 @@
 //! once a word. No count is scaled: the reader of the report compares
 //! `near * stands(other word)` with `near(other) * stands(word)`.
 //!
-//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES MARKS OUT_KIN OUT_JSON`
+//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS OUT_KIN OUT_JSON`
 //!
 //! counts the kin table of one reader (`conjunction::kin`): the grams are
 //! runs of whole words the reader does not hold, of at most `LONGEST` tokens
@@ -20,7 +20,9 @@
 //! word of its own. The words are
 //! those of the frames its kept turns read at reply limit `LIMIT`; a gram is
 //! kin only where it stands near the word more than `TIMES` times as often
-//! as chance. The table
+//! as chance. With `STEPS` above 1 a gram kin to no word is kin to the word
+//! whose family, the word and the grams kin to it so far, it stands near by
+//! the same comparison. The table
 //! is written to `OUT_KIN` and what the count saw to `OUT_JSON`.
 //!
 //! `kin-probe join KIN_FILE KIN_FILE all|bare OUT_KIN` writes the first table
@@ -68,13 +70,13 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         kin::{Holds, Kin, Marks},
         saved::Reader,
     };
-    if args.len() != 12 {
+    if args.len() != 13 {
         return Err(
-            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES MARKS OUT_KIN OUT_JSON"
+            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS OUT_KIN OUT_JSON"
                 .into(),
         );
     }
-    for out in [&args[10], &args[11]] {
+    for out in [&args[11], &args[12]] {
         if std::path::Path::new(out).exists() {
             return Err(format!("{out} exists").into());
         }
@@ -86,7 +88,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     let reads = reader.asked.binding_reads(&reader.ladder, limit);
     let words = reader.asked.kin_words(&reads);
     let held = reader.asked.kin_held();
-    let (marks, marks_sha) = match args[9].as_str() {
+    let (marks, marks_sha) = match args[10].as_str() {
         "-" => (Marks::default(), None),
         path => {
             let file = std::fs::read(path)?;
@@ -109,12 +111,13 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         args[6].parse()?,
         args[7].parse()?,
         args[8].parse()?,
+        args[9].parse()?,
     )?;
     let bytes = kin.to_bytes();
     if Kin::from_bytes(&bytes)? != kin {
         return Err("the table does not read back".into());
     }
-    std::fs::write(&args[10], &bytes)?;
+    std::fs::write(&args[11], &bytes)?;
     let report = json!({
         "schema": "uor-r4.kin-table/1",
         "reader_sha256": hex(&file),
@@ -124,6 +127,9 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         "least": kin.least,
         "longest": kin.longest,
         "times_chance": kin.times,
+        "steps": kin.steps,
+        "kin_grams_by_step_by_word": counted.kin_by_step,
+        "family_stands_by_step_by_word": counted.family_stands,
         "held_tokens": held.len(),
         "marks_sha256": marks_sha,
         "marks": marks.len(),
@@ -137,7 +143,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         "kin_bytes": bytes.len(),
         "count_ms_on_the_host_cpu": started.elapsed().as_millis() as u64,
     });
-    std::fs::write(&args[11], serde_json::to_string(&report)?)?;
+    std::fs::write(&args[12], serde_json::to_string(&report)?)?;
     println!("{report}");
     Ok(())
 }

@@ -1281,7 +1281,7 @@ mod tests {
             whole: &[],
             words: &words,
         };
-        let (kin, _) = Kin::count(&wider, holds, 4, 8, 3, 1).unwrap();
+        let (kin, _) = Kin::count(&wider, holds, 4, 8, 3, 1, 1).unwrap();
         assert_eq!(kin.word(&[36, 37]), Some(16));
         assert_eq!(kin.word(&[38]), Some(other));
         reader.asked.read_kin(kin);
