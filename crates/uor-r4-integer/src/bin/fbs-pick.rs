@@ -50,6 +50,11 @@ fn run(path: &str, sequence: usize, show: usize, centroids: bool) -> Result<(), 
     let artifact = export_fbs_trunk_uorlut01(&snap)
         .map_err(|e| format!("export: {e}"))?;
     let model = IntegerStackModel::parse(&artifact).map_err(|e| format!("parse: {e}"))?;
+    // The mode has to survive both the write and the parse for the writer to see it.
+    println!(
+        "artifact writer_address: {:?}",
+        model.shape().writer_address
+    );
 
     // A fixed, deterministic sequence: the snapshot's own vocabulary walked from 1.
     let input: Vec<u32> = (1..=sequence as u32)

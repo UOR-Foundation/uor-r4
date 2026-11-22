@@ -3932,6 +3932,43 @@ fn fbs_native_writer(
     })
 }
 
+/// The whole table's L1-nearest token to the final query, ties to the smaller id: the decode of a
+/// run trained with the `cell` or `nearest` objective (integer-nearest-readout, claude-231). The
+/// trainer's `nearest_scores` takes a mean over the width; a sum over the full width ranks the same
+/// tokens, so the argument does not depend on the constant.
+fn fbs_nearest_writer(
+    q: &[f64],
+    table: &[f64],
+    vocab: usize,
+) -> Result<FbsWriterOutput, StackError> {
+    let d = q.len();
+    let mut best = f64::INFINITY;
+    let mut token = u32::MAX;
+    for candidate in 0..vocab {
+        let mut sum = 0.0f64;
+        for (&x, &y) in q.iter().zip(&table[candidate * d..(candidate + 1) * d]) {
+            sum += (x - y).abs();
+        }
+        // Rows go in id order and only a nearer one replaces the best, so a tie keeps the smaller
+        // token, as `stack_whole_table_nearest` does on the integer side.
+        if sum < best {
+            best = sum;
+            token = candidate as u32;
+        }
+    }
+    let token = (token != u32::MAX)
+        .then_some(token)
+        .ok_or_else(|| StackError::Numerics("the vocabulary holds no row to read".to_owned()))?;
+    Ok(FbsWriterOutput {
+        token,
+        // A nearest decode keeps no cells: `IntegerStackSession` fills its kept cells with zeros
+        // on this path, and the reference must not claim cells the decode never read.
+        kept_cells: Vec::new(),
+        candidates: vec![(token, best)],
+        query: q.to_vec(),
+    })
+}
+
 impl FbsTrunkSnapshot {
     /// Offline float reference of the served SpiralCore/FBS trunk forward,
     /// one [`FbsWriterOutput`] per position. A test oracle for the integer
@@ -4115,7 +4152,15 @@ impl FbsTrunkSnapshot {
                 if quantized {
                     q.iter_mut().for_each(|v| *v = q12(*v));
                 }
-                out.push(fbs_native_writer(&q, &table, self.vocab, self.kept_cells)?);
+                // Decode what the run trained (integer-nearest-readout, claude-231): a `cell` or
+                // `nearest` objective names the whole table's nearest token, and every other
+                // objective the writer's pick. Reading the cell writer on a nearest run made
+                // `fbs-pick` compare two decoders, not two arithmetics (22 Nov).
+                out.push(if self.readout_nearest {
+                    fbs_nearest_writer(&q, &table, self.vocab)?
+                } else {
+                    fbs_native_writer(&q, &table, self.vocab, self.kept_cells)?
+                });
                 if trace {
                     margins.push(TIE_MARGINS.with(|cell| cell.get()).unwrap_or(FbsTieMargins::NONE));
                 }
