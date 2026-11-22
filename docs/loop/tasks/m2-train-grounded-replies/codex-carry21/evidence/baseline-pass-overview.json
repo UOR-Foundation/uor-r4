@@ -1,0 +1,161 @@
+[
+  {
+    "intent": "away",
+    "attempted": 64,
+    "retained_arms": 0,
+    "discarded_arms": 0,
+    "returned": [
+      {
+        "v": [
+          -9,
+          " You",
+          "\n"
+        ],
+        "n": 10
+      },
+      {
+        "v": [
+          -8,
+          " You",
+          "\n"
+        ],
+        "n": 18
+      },
+      {
+        "v": [
+          -7,
+          " You",
+          "\n"
+        ],
+        "n": 4
+      },
+      {
+        "v": [
+          0,
+          " Your",
+          " What"
+        ],
+        "n": 32
+      }
+    ],
+    "first_pass_exact": 0,
+    "retained_exact": 0,
+    "among_armed_first_passes": {
+      "n": 0,
+      "exact": 0,
+      "through_home": 0,
+      "discarded": 0,
+      "first_errors": [],
+      "source_value_run": [],
+      "third_prefix": [],
+      "first_unresolved": [],
+      "next": []
+    }
+  },
+  {
+    "intent": "continue",
+    "attempted": 64,
+    "retained_arms": 0,
+    "discarded_arms": 0,
+    "returned": [
+      {
+        "v": [
+          -9,
+          " You",
+          "\n"
+        ],
+        "n": 10
+      },
+      {
+        "v": [
+          -8,
+          " You",
+          "\n"
+        ],
+        "n": 18
+      },
+      {
+        "v": [
+          -7,
+          " You",
+          "\n"
+        ],
+        "n": 4
+      },
+      {
+        "v": [
+          0,
+          "<EOS>",
+          " What"
+        ],
+        "n": 32
+      }
+    ],
+    "first_pass_exact": 0,
+    "retained_exact": 0,
+    "among_armed_first_passes": {
+      "n": 0,
+      "exact": 0,
+      "through_home": 0,
+      "discarded": 0,
+      "first_errors": [],
+      "source_value_run": [],
+      "third_prefix": [],
+      "first_unresolved": [],
+      "next": []
+    }
+  },
+  {
+    "intent": "near",
+    "attempted": 64,
+    "retained_arms": 0,
+    "discarded_arms": 0,
+    "returned": [
+      {
+        "v": [
+          -9,
+          " You",
+          "\n"
+        ],
+        "n": 10
+      },
+      {
+        "v": [
+          -8,
+          " You",
+          "\n"
+        ],
+        "n": 18
+      },
+      {
+        "v": [
+          -7,
+          " You",
+          "\n"
+        ],
+        "n": 4
+      },
+      {
+        "v": [
+          0,
+          " Your",
+          " R"
+        ],
+        "n": 32
+      }
+    ],
+    "first_pass_exact": 0,
+    "retained_exact": 0,
+    "among_armed_first_passes": {
+      "n": 0,
+      "exact": 0,
+      "through_home": 0,
+      "discarded": 0,
+      "first_errors": [],
+      "source_value_run": [],
+      "third_prefix": [],
+      "first_unresolved": [],
+      "next": []
+    }
+  }
+]

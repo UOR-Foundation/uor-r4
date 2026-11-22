@@ -186,11 +186,15 @@ fn verify_home_entry(prior: &Value, candidate: &Value) -> Result<()> {
 }
 fn main() -> Result<()> {
     let argv: Vec<_> = env::args().skip(1).collect();
-    if argv.first().is_some_and(|flag| flag == "--home-factorial") {
-        return home_factorial::run(&argv[1..], false);
-    }
-    if argv.first().is_some_and(|flag| flag == "--post-home-rows") {
-        return home_factorial::run(&argv[1..], true);
+    use home_factorial::Panel;
+    let panel = match argv.first().map(String::as_str) {
+        Some("--home-factorial") => Some(Panel::HomeFactorial),
+        Some("--post-home-rows") => Some(Panel::PostHome),
+        Some("--relocated-carry") => Some(Panel::RelocatedCarry),
+        _ => None,
+    };
+    if let Some(panel) = panel {
+        return home_factorial::run(&argv[1..], panel);
     }
     let home_entry = argv.first().is_some_and(|flag| flag == "--home-entry");
     let (remaining, tokenizer, capture, stock, reference, pred, out) = match argv.as_slice() {

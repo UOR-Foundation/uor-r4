@@ -1,0 +1,157 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -58,6 +58,10 @@
+ #[path = "post_home.rs"]
+ mod post_home;
+ use post_home::PostHomeProbe;
++#[path = "job_carry.rs"]
++mod job_carry;
++pub use job_carry::CarryPolicy;
++use job_carry::JobCarry;
+ pub use post_home::{
+     PostHomePolicy, EOS_FORM as POST_HOME_EOS_FORM, JOB_FORM as POST_HOME_JOB_FORM,
+ };
+@@ -1820,9 +1824,20 @@
+         let mut cursor = None;
+         let mut history = History::default();
+         while tokens.len() - start < limit {
++            let index = tokens.len() - start;
++            let carry = diagnostic
++                .as_deref()
++                .and_then(|trace| trace.job_carry.as_ref());
++            let carry_query = carry.and_then(JobCarry::query);
++            let restoring = carry.is_some_and(JobCarry::needs_restore);
++            let global_before = carry_query.as_ref().map(|_| job_carry::address(&history));
++            let query_history = carry_query
++                .as_ref()
++                .filter(|query| query.use_local)
++                .map_or(&history, |query| &query.local);
+             let decision = diagnostic
+                 .as_deref_mut()
+-                .map(|diagnostic| diagnostic.begin_decision(tokens.len() - start, cursor));
++                .map(|diagnostic| diagnostic.begin_decision(index, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
+             let home_release = diagnostic
+@@ -1852,6 +1867,8 @@
+                         .and_then(|trace| trace.post_home_policy)
+                         .map_or(FormState::Nothing, PostHomePolicy::state),
+                 )
++            } else if carry_query.is_some() || restoring {
++                Some(FormState::Neutral)
+             } else {
+                 diagnostic
+                     .as_deref()
+@@ -1859,6 +1876,8 @@
+             };
+             let active_forms = if let Some(probe) = post_home.as_ref() {
+                 probe.effective_forms.as_slice()
++            } else if let Some(form) = carry_query.as_ref().and_then(|query| query.form.as_ref()) {
++                std::slice::from_ref(form)
+             } else if form_state == Some(FormState::Home) {
+                 &[HOME_FORM][..]
+             } else {
+@@ -1870,18 +1889,18 @@
+                     state,
+                     forms,
+                     active_forms,
+-                    &history,
++                    query_history,
+                     &at,
+                     empty,
+                     missed,
+                 )
+             });
+             if self.dump {
+-                trace.extend(self.rows_at(active_forms, &history, &at, empty));
++                trace.extend(self.rows_at(active_forms, query_history, &at, empty));
+             }
+             let held = self.answer_with_lookup(
+                 active_forms,
+-                &history,
++                query_history,
+                 &at,
+                 empty,
+                 &mut missed,
+@@ -1914,6 +1933,20 @@
+                             if home_release {
+                                 diagnostic.post_home_probe = post_home;
+                                 diagnostic.home_release_lookup = lookup;
++                            } else if let Some(carry) = diagnostic
++                                .job_carry
++                                .as_mut()
++                                .filter(|_| global_before.is_some() || restoring)
++                            {
++                                if let Some(before) = global_before {
++                                    if let Some(lookup) = lookup.take() {
++                                        carry.finish_lookup(
++                                            index, before, &history, lookup, None, self.eos,
++                                        );
++                                    }
++                                } else if restoring {
++                                    carry.restore_lookup = lookup;
++                                }
+                             } else if lookup.is_some() {
+                                 diagnostic.form_lookup = lookup;
+                             }
+@@ -1933,9 +1966,9 @@
+             };
+             if let (Some(diagnostic), Some(decision)) = (diagnostic.as_deref_mut(), decision) {
+                 if home_release {
+-                    diagnostic.home_release_lookup = lookup;
+-                } else if lookup.is_some() {
+-                    diagnostic.form_lookup = lookup;
++                    diagnostic.home_release_lookup = lookup.take();
++                } else if global_before.is_none() && !restoring && lookup.is_some() {
++                    diagnostic.form_lookup = lookup.take();
+                 }
+                 diagnostic.step(
+                     &mut named,
+@@ -1946,21 +1979,43 @@
+                     active_forms,
+                     held,
+                     empty,
+-                    &history,
++                    query_history,
+                     &at,
+                     decision,
+                 );
+             }
+             if let Some(words) = words.as_deref_mut() {
+-                step_words(words, active_forms, held, empty, &history, &at, named);
++                step_words(words, active_forms, held, empty, query_history, &at, named);
+             }
++            let anchor_form = home_release
++                .then(|| held.and_then(|(_, rank, _)| active_forms.get(rank).copied()))
++                .flatten();
++            cursor = named.source;
++            history.push(named.token, cursor);
+             if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                 if home_release {
+                     diagnostic.post_home_probe = post_home;
++                    if let (Some(policy), Some(form)) = (diagnostic.carry_policy, anchor_form) {
++                        diagnostic.job_carry =
++                            JobCarry::from_winner(policy, index, form, held, named, &history);
++                    }
++                } else if let Some(carry) = diagnostic.job_carry.as_mut() {
++                    if let Some(before) = global_before {
++                        if let Some(lookup) = lookup.take() {
++                            carry.finish_lookup(
++                                index,
++                                before,
++                                &history,
++                                lookup,
++                                Some(named),
++                                self.eos,
++                            );
++                        }
++                    } else if restoring {
++                        carry.restore_lookup = lookup;
++                    }
+                 }
+             }
+-            cursor = named.source;
+-            history.push(named.token, cursor);
+             tokens.push(named.token);
+             if named.token == self.eos {
+                 break;
