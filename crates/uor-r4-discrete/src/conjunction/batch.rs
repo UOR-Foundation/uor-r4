@@ -174,7 +174,7 @@ pub fn routed<T: Clone>(
                 let place = |kept: usize| asked.placed_at(told, seen(&placed[at + kept]).reply);
                 let any = || (0..routes.len()).any(|kept| place(kept).is_some());
                 none_placed = !any();
-                let with = asked.told_with(told, &binding_reads);
+                let with = asked.told_with_kin(told, &binding_reads, turn);
                 let how = asked.routed_by(turn, &asked.told_names(told), &with, &place, &any)?;
                 let mut tokens = told.to_vec();
                 tokens.extend(routes.turn(how.turn));

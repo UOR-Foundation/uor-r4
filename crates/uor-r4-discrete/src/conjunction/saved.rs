@@ -1223,6 +1223,77 @@ mod tests {
     }
 
     #[test]
+    fn a_turn_in_words_train_never_told_is_placed_by_the_kin_of_its_grams() -> Result<()> {
+        use crate::conjunction::kin::Kin;
+        let (tokens, eligible) = two_wordings_stream();
+        let (mut reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
+        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
+        let prompt = [&first[..], &second, &[35, 36, 37, 22]].concat();
+        let both = [&first[..], &second, &[36, 37, 38, 22]].concat();
+        let ask = |reader: &Reader, prompt: &[u32]| {
+            let (reply, _, way) = reader.reply_routed(prompt, 8);
+            (reply, way.unread)
+        };
+        // No token of the turn is held: with no kin table it is unread.
+        assert_eq!(ask(&reader, &prompt), (vec![1], true));
+        // A wider stream where 36 37 stands beside 16, a word of the other
+        // wording of the first statement, and 38 beside a word of the
+        // second.
+        let reads = reader.asked.binding_reads(&reader.ladder, 8);
+        let words = reader.asked.kin_words(&reads);
+        let told = [&first[..], &second].concat();
+        let with = reader.asked.told_with(&told, &reads);
+        let other = with.each[1][0];
+        assert!(words.binary_search(&16).is_ok() && words.binary_search(&other).is_ok());
+        let held = reader.asked.kin_held();
+        assert!([35, 36, 37, 38].iter().all(|token| !held.contains(token)));
+        let mut wider: Vec<u16> = Vec::new();
+        for round in 0..20u16 {
+            wider.extend([90, 36, 37, 91, 16, 92, 93, 94, 95, 96, 97, 98]);
+            wider.extend([100 + round, 101, 102, 103, 104, 105, 106, 107]);
+            wider.extend([93, 38, other as u16, 94, 95, 96, 97, 98]);
+            wider.extend([120 + round, 101, 102, 103, 104, 105, 106, 107]);
+        }
+        let (kin, _) = Kin::count(&wider, &held, &words, 4, 8, 3).unwrap();
+        assert_eq!(kin.word(&[36, 37]), Some(16));
+        assert_eq!(kin.word(&[38]), Some(other));
+        reader.asked.read_kin(kin);
+        // The turn is read as the kept question of the first statement.
+        assert_eq!(ask(&reader, &prompt), (vec![12, 242, 243, 244, 1], false));
+        // Grams kin to a word of each statement are no answer.
+        assert_eq!(ask(&reader, &both), (vec![1], true));
+        // A gram kin to a word of a statement that is not told here leaves
+        // the turn unplaced: `the_kin_of_a_turns_grams_place_it_last_of_all`.
+        // The batch read places alike.
+        let prompts: Vec<&[u32]> = vec![&prompt, &both];
+        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
+        assert_eq!(batch.replies, [vec![12, 242, 243, 244, 1], vec![1]]);
+        assert_eq!(
+            batch.ways.iter().map(|way| way.unread).collect::<Vec<_>>(),
+            [false, true]
+        );
+        Ok(())
+    }
+
+    #[test]
     fn a_turn_is_read_as_a_kept_turn_of_the_told_turn_it_asks_of() -> Result<()> {
         // The second question is the longer, and holds 12, a name of the
         // first told turn.

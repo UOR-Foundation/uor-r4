@@ -1006,9 +1006,15 @@ fn reader(args: &[String]) -> Result<(), String> {
         None => None,
         Some(path) => Some(trunk_key(path)?),
     };
-    if args.len() != 5 && !(args.len() == 6 && (sharper || rows || routed || beside.is_some())) {
+    // `kin:KIN_FILE` after `routed`: the kin table read in beside the reader
+    // (`conjunction::kin`, written by `kin-probe build`).
+    let kin_path = args.get(6).and_then(|text| text.strip_prefix("kin:"));
+    if args.len() != 5
+        && !(args.len() == 6 && (sharper || rows || routed || beside.is_some()))
+        && !(args.len() == 7 && routed && kin_path.is_some())
+    {
         return Err(
-            "usage: conjunction-probe reader-replies READER_FILE PANEL_JSON OUT_JSON LIMIT [sharper|rows|routed|trunk:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-replies READER_FILE PANEL_JSON OUT_JSON LIMIT [sharper|rows|routed [kin:KIN_FILE]|trunk:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -1020,6 +1026,16 @@ fn reader(args: &[String]) -> Result<(), String> {
     let mut reader = Reader::from_bytes_beside(&bytes, beside).map_err(|e| e.to_string())?;
     reader.asked.read_sharper_classes(sharper);
     reader.asked.trace_rows(rows);
+    let kin_read = match kin_path {
+        None => None,
+        Some(path) => {
+            let file = read(&path.to_string())?;
+            let kin = conjunction::kin::Kin::from_bytes(&file)?;
+            let grams = kin.len();
+            reader.asked.read_kin(kin);
+            Some((sha(&file), grams))
+        }
+    };
     let load_ms = started.elapsed().as_millis() as u64;
     let panel: Vec<conjunction::PanelRow> =
         serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
@@ -1207,6 +1223,10 @@ fn reader(args: &[String]) -> Result<(), String> {
         report["routed"] =
             serde_json::json!(routes.iter().filter(|route| !route.is_null()).count());
         report["routes"] = serde_json::json!(routes);
+    }
+    if let Some((sha, grams)) = &kin_read {
+        report["kin_sha256"] = serde_json::json!(sha);
+        report["kin_grams"] = serde_json::json!(grams);
     }
     std::fs::write(
         &args[3],
@@ -1444,9 +1464,10 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
     use uor_r4_discrete::conjunction::{self, flat::Flat, saved::Reader};
     use uor_r4_discrete::reader_read_device as device;
 
-    if args.len() != 5 {
+    let kin_path = args.get(5).and_then(|text| text.strip_prefix("kin:"));
+    if args.len() != 5 && !(args.len() == 6 && kin_path.is_some()) {
         return Err(
-            "usage: conjunction-probe reader-gpu-routed READER_FILE PANEL_JSON LIMIT OUT_JSON"
+            "usage: conjunction-probe reader-gpu-routed READER_FILE PANEL_JSON LIMIT OUT_JSON [kin:KIN_FILE]"
                 .into(),
         );
     }
@@ -1462,7 +1483,17 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
     let file = std::fs::read(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
     let panel_bytes = std::fs::read(&args[2]).map_err(|e| format!("{}: {e}", args[2]))?;
     let limit: usize = args[3].parse().map_err(|e| format!("LIMIT: {e}"))?;
-    let reader = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
+    let mut reader = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
+    let kin_read = match kin_path {
+        None => None,
+        Some(path) => {
+            let kin_file = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+            let kin = conjunction::kin::Kin::from_bytes(&kin_file)?;
+            let grams = kin.len();
+            reader.asked.read_kin(kin);
+            Some((sha(&kin_file), grams))
+        }
+    };
     let flat = Flat::of(&reader).map_err(|e| e.to_string())?;
     let panel: Vec<conjunction::PanelRow> =
         serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
@@ -1561,6 +1592,8 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "schema": "uor-r4.discrete-reader-gpu-routed/1",
         "reader_sha256": sha(&file),
         "panel_sha256": sha(&panel_bytes),
+        "kin_sha256": kin_read.as_ref().map(|(sha, _)| sha.clone()),
+        "kin_grams": kin_read.as_ref().map(|(_, grams)| *grams),
         "kernel_cubin_sha256": device::kernel_hash(),
         "limit": limit,
         "prompts": prompts.len(),

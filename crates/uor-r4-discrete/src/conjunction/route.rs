@@ -78,6 +78,10 @@ pub struct With {
     pub each: Vec<Vec<u32>>,
     /// The words of statements kept turns read that are not told here.
     pub elsewhere: Vec<u32>,
+    /// The words the grams of the asked turn are kin to, one a gram
+    /// ([`super::kin::Kin::words`]); empty where the reader has no kin
+    /// table.
+    pub kin: Vec<u32>,
 }
 
 /// What an asked turn asks of ([`Routes::asks`]).
@@ -542,6 +546,12 @@ impl Routes {
     /// only for a told turn some kept turn is placed at. Where the asked
     /// turn holds a word of a statement that is not told here, nothing
     /// places it.
+    ///
+    /// Last of all the kin are asked (`told_with.kin`): the word each gram
+    /// of the asked turn stands near in a wider stream than TRAIN. A gram
+    /// counts for a told turn its word is told with and some kept turn is
+    /// placed at; a gram whose word is of a statement not told here leaves
+    /// the turn unplaced.
     pub fn asks(
         &self,
         turn: &[u32],
@@ -574,11 +584,11 @@ impl Routes {
         };
         let held = |token: u32| (0..self.turns.len()).any(|kept| holds(kept, token));
         // The told turn most tokens count for, or that two are level.
-        let most = |counts: &dyn Fn(usize, u32) -> bool| {
+        let most_of = |over: &[u32], counts: &dyn Fn(usize, u32) -> bool| {
             let mut best: Option<(usize, usize)> = None;
             let mut level = false;
             for told in 0..names.len() {
-                let count = tokens.iter().filter(|&&token| counts(told, token)).count();
+                let count = over.iter().filter(|&&token| counts(told, token)).count();
                 match best {
                     Some((held, _)) if count < held => {}
                     Some((held, _)) if count == held => level = true,
@@ -591,6 +601,7 @@ impl Routes {
             best.filter(|&(count, _)| count > 0)
                 .map(|(_, told)| (told, level))
         };
+        let most = |counts: &dyn Fn(usize, u32) -> bool| most_of(&tokens, counts);
         let named = |told: usize, token: u32| {
             names[told].binary_search(&token).is_ok() && every(token, &|found| found == Some(told))
         };
@@ -628,6 +639,22 @@ impl Routes {
             return Asks::Nothing;
         }
         match most(&with) {
+            Some((_, true)) => return Asks::Level,
+            Some((told, false)) => return Asks::Of(told),
+            None => {}
+        }
+        // Last of all, the kin of the turn's grams.
+        if told_with.kin.iter().any(elsewhere) {
+            return Asks::Nothing;
+        }
+        let kin = |told: usize, word: u32| {
+            told_with
+                .each
+                .get(told)
+                .is_some_and(|names| names.binary_search(&word).is_ok())
+                && (0..self.turns.len()).any(|kept| at(kept) == Some(told))
+        };
+        match most_of(&told_with.kin, &kin) {
             Some((_, true)) => Asks::Level,
             Some((told, false)) => Asks::Of(told),
             None => Asks::Nothing,
@@ -956,6 +983,7 @@ mod tests {
         let with = With {
             each: vec![vec![31, 60, 61], vec![62]],
             elsewhere: vec![70],
+            kin: vec![],
         };
         let none = With::default();
         // A word told with the first told turn places a turn nothing else
@@ -993,8 +1021,67 @@ mod tests {
         let held = With {
             each: vec![vec![32], vec![]],
             elsewhere: vec![],
+            kin: vec![],
         };
         assert_eq!(routes.asks(&[32, 33], &crossed, &names, &held), Asks::Of(1));
+    }
+
+    #[test]
+    fn the_kin_of_a_turns_grams_place_it_last_of_all() {
+        let turns = vec![
+            vec![30, 31, 9],
+            vec![30, 32, 9],
+            vec![40, 41, 9],
+            vec![40, 42, 9],
+        ];
+        let routes = Routes::of(turns, EOS, 30);
+        let names = [vec![50], vec![51]];
+        let placed = |kept: usize| Some(kept / 2);
+        let with = |kin: &[u32]| With {
+            each: vec![vec![60, 61], vec![62]],
+            elsewhere: vec![70],
+            kin: kin.to_vec(),
+        };
+        // A turn of tokens nothing holds is placed by the word its gram is
+        // kin to, and by nothing without it.
+        let turn = [33, 34];
+        assert_eq!(
+            routes.asks(&turn, &placed, &names, &with(&[])),
+            Asks::Nothing
+        );
+        assert_eq!(
+            routes.asks(&turn, &placed, &names, &with(&[61])),
+            Asks::Of(0)
+        );
+        assert_eq!(
+            routes.asks(&turn, &placed, &names, &with(&[62])),
+            Asks::Of(1)
+        );
+        // A gram of each is no answer; two of one outweigh one.
+        let level = with(&[61, 62]);
+        assert_eq!(routes.asks(&turn, &placed, &names, &level), Asks::Level);
+        let two = with(&[60, 62, 61]);
+        assert_eq!(routes.asks(&turn, &placed, &names, &two), Asks::Of(0));
+        // A gram kin to a word of a statement not told here leaves the
+        // turn unplaced, and a word told with no told turn counts for none.
+        let untold = with(&[61, 70]);
+        assert_eq!(routes.asks(&turn, &placed, &names, &untold), Asks::Nothing);
+        assert_eq!(
+            routes.asks(&turn, &placed, &names, &with(&[77])),
+            Asks::Nothing
+        );
+        // A name, a token of a kept turn or a word told with a told turn
+        // is believed over the kin.
+        let other = with(&[62]);
+        assert_eq!(routes.asks(&[33, 50], &placed, &names, &other), Asks::Of(0));
+        assert_eq!(routes.asks(&[33, 31], &placed, &names, &other), Asks::Of(0));
+        assert_eq!(routes.asks(&[33, 60], &placed, &names, &other), Asks::Of(0));
+        // A gram counts only for a told turn some kept turn is placed at.
+        let second_alone = |kept: usize| (kept >= 2).then_some(1);
+        assert_eq!(
+            routes.asks(&turn, &second_alone, &names, &with(&[61])),
+            Asks::Nothing
+        );
     }
 
     #[test]

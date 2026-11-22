@@ -348,7 +348,51 @@ impl Asked {
             .collect();
         elsewhere.sort_unstable();
         elsewhere.dedup();
-        super::route::With { each, elsewhere }
+        super::route::With {
+            each,
+            elsewhere,
+            kin: Vec::new(),
+        }
+    }
+    /// [`Asked::told_with`] with the kin of the grams of the asked `turn`
+    /// read from the reader's kin table ([`Asked::read_kin`]); none where
+    /// it has no table.
+    pub fn told_with_kin(&self, told: &[u32], reads: &[bool], turn: &[u32]) -> super::route::With {
+        let mut with = self.told_with(told, reads);
+        with.kin = self.kin.words(turn);
+        with
+    }
+    /// The words a kin table is counted for ([`super::kin::Kin::count`]):
+    /// the words ([`Asked::told_with`]) of every frame a kept turn reads,
+    /// in token order.
+    pub fn kin_words(&self, reads: &[bool]) -> Vec<u32> {
+        let frames = self.frames();
+        let kept = self.routes().len();
+        if reads.len() != frames.len() * kept {
+            return Vec::new();
+        }
+        let read = |frame: usize| (0..kept).any(|turn| reads[frame * kept + turn]);
+        let together = |left: usize, right: usize| {
+            left == right
+                || (0..kept).any(|turn| reads[left * kept + turn] && reads[right * kept + turn])
+        };
+        let mut words = Vec::new();
+        for own in (0..frames.len()).filter(|&frame| read(frame)) {
+            let mut apart: Vec<u32> = (0..frames.len())
+                .filter(|&frame| read(frame) && !together(own, frame))
+                .flat_map(|frame| frames.head_sorted(frame).iter().copied())
+                .collect();
+            apart.sort_unstable();
+            words.extend(
+                (0..frames.len())
+                    .filter(|&frame| together(own, frame))
+                    .flat_map(|frame| frames.head_sorted(frame).iter().copied())
+                    .filter(|token| apart.binary_search(token).is_err()),
+            );
+        }
+        words.sort_unstable();
+        words.dedup();
+        words
     }
     /// The bindings ([`Asked::bindings`]) and the reads they are chosen
     /// by ([`Asked::binding_reads`]), read once a limit and kept beside

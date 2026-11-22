@@ -36,6 +36,7 @@ pub mod bind;
 pub mod cotold;
 pub mod flat;
 pub mod free;
+pub mod kin;
 pub mod route;
 pub mod saved;
 pub mod trained;
@@ -1141,6 +1142,10 @@ pub struct Asked {
     placements: Placements,
     /// The frame each told turn is bound to ([`Asked::bound`]). Not saved.
     cotold: cotold::Bound,
+    /// The word each gram of an asked turn is kin to, counted from a wider
+    /// stream than TRAIN ([`kin::Kin`]). Empty unless read in beside the
+    /// reader ([`Asked::read_kin`]). Not saved.
+    kin: kin::Kin,
 }
 
 /// Tokens marked as met, read back once each in order. A token past
@@ -1285,6 +1290,7 @@ impl Asked {
             held: Default::default(),
             placements: Default::default(),
             cotold: Default::default(),
+            kin: Default::default(),
         }
     }
     pub fn forms(&self) -> usize {
@@ -1821,7 +1827,7 @@ impl Asked {
             return (None, false);
         };
         let placing = self.placing(ladder, told, limit);
-        let with = self.told_with(told, &self.binding_reads(ladder, limit));
+        let with = self.told_with_kin(told, &self.binding_reads(ladder, limit), turn);
         let how = self.routed_by(
             turn,
             &placing.names(),
@@ -2031,6 +2037,16 @@ impl Asked {
             .collect();
         key.push(limit as u32);
         key
+    }
+    /// Reads a kin table in beside the reader: an asked turn nothing else
+    /// places is placed by the kin of its grams ([`route::Routes::asks`]).
+    pub fn read_kin(&mut self, kin: kin::Kin) {
+        self.kin = kin;
+    }
+    /// The tokens no gram of a kin table counted for this reader may hold
+    /// ([`kin::Kin::count`]): those of [`Asked::told_key`].
+    pub fn kin_held(&self) -> Vec<u32> {
+        self.held_tokens().to_vec()
     }
     /// Every token a read of a kept turn holds as itself
     /// ([`Asked::told_key`]), in token order.
