@@ -22,6 +22,7 @@ Usage:
 import argparse
 import datetime
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -457,6 +458,63 @@ def names_something_unknown(question, known):
     return False
 
 
+MONTH_NAMES = {
+    name: index
+    for index, name in enumerate(
+        ["january", "february", "march", "april", "may", "june", "july", "august",
+         "september", "october", "november", "december"],
+        start=1,
+    )
+}
+DATE_IN_QUESTION = re.compile(
+    r"\b(\d{1,2})\s+(january|february|march|april|may|june|july|august|september|october|november|december)\b",
+    re.IGNORECASE,
+)
+
+
+def date_named_in(question, today):
+    """The date a question names, resolved to the next year it can mean."""
+    match = DATE_IN_QUESTION.search(question)
+    if not match:
+        return None
+    day = int(match.group(1))
+    month = MONTH_NAMES[match.group(2).lower()]
+    start = datetime.date.fromisoformat(today)
+    for year in (start.year, start.year + 1):
+        try:
+            candidate = datetime.date(year, month, day)
+        except ValueError:
+            return None
+        if candidate >= start:
+            return candidate
+    return None
+
+
+def day_note(calendar, question, today):
+    """The events on a date the question names, stated plainly.
+
+    Asked "what is on 4 December?", the model called list_events, was handed the car MOT on that day,
+    and answered that nothing was scheduled -- twice in three long runs. A named date is exact, so the
+    events for it are put in the notes as a statement rather than left to be read out of a list.
+    """
+    date = date_named_in(question, today)
+    if not date or not calendar:
+        return ""
+    events = calendar.call(
+        {"action": "list_events", "date": date.isoformat()}
+    ).get("events", [])
+    if not events:
+        return f"\nOn {date.isoformat()} the calendar holds nothing."
+    listed = "; ".join(
+        f"{event['title']} at {event['time'] or 'all day'}" for event in events
+    )
+    return f"\nOn {date.isoformat()} the calendar holds: {listed}."
+
+
+FALLBACK_SYSTEM = """Answer the user from the notes below, in one or two sentences.
+If the notes do not hold the answer, say plainly that you do not know. Never invent a fact, an event,
+a time or a person."""
+
 SPAN_PHRASES = ("how many days", "how long between", "how long after", "days between", "days after")
 
 
@@ -477,6 +535,8 @@ def run_turn(args, model, memory, calendar, history, line, today):
     notes = notebook(memory, line, args.retrieve)
     if calendar:
         notes += calendar_notes(calendar, today)
+    if calendar:
+        notes += day_note(calendar, line, today)
     if calendar and is_span_question(line):
         # The model gets two-digit arithmetic wrong often enough to matter: measured once at 10 days
         # for a 9-day gap. The rule in the system prompt is not always followed, so the requirement
@@ -524,9 +584,24 @@ def run_turn(args, model, memory, calendar, history, line, today):
             continue
         transcript.append({"role": "assistant", "content": reply.strip()})
         return reply.strip(), "text", calls, transcript, prompt_chars
-    text = "I couldn't complete that with the stores."
+    # The tool budget is spent, usually because the model kept asking the same question in different
+    # words. Rather than fail the turn, answer once from the notes with no tools available, which is
+    # what the loop was trying to do anyway.
+    fallback = [{"role": "system", "content": FALLBACK_SYSTEM + notes}]
+    fallback.extend(trim_history(history, args.trim_chars))
+    fallback.append({"role": "user", "content": line})
+    text = ask_model(
+        args.endpoint,
+        model,
+        fallback,
+        args.max_tokens,
+        args.temperature,
+        constrain=False,
+    ).strip()
+    if not text:
+        text = "I couldn't complete that with the stores."
     transcript.append({"role": "assistant", "content": text})
-    return text, "limit", calls, transcript, prompt_chars
+    return text, "limit-answer", calls, transcript, prompt_chars
 
 
 def main():

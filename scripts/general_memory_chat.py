@@ -491,9 +491,17 @@ def run_turn(args, model, memory, history, line, writes=True):
             return text, "abstain", calls, transcript, prompt_chars
         transcript.append({"role": "assistant", "content": reply.strip()})
         return reply.strip(), "text", calls, transcript
-    text = "I couldn't complete that with the memory tool."
+    # The tool budget is spent; answer once from the notes instead of failing the turn.
+    fallback = [{"role": "system", "content": ANSWER_SYSTEM + notes}]
+    fallback.extend(trim_history(history, args.trim_chars))
+    fallback.append({"role": "user", "content": line})
+    text = ask_model(
+        args.endpoint, model, fallback, args.max_tokens, args.temperature, constrain=False
+    ).strip()
+    if not text:
+        text = "I couldn't complete that with the memory tool."
     transcript.append({"role": "assistant", "content": text})
-    return text, "limit", calls, transcript, prompt_chars
+    return text, "limit-answer", calls, transcript, prompt_chars
 
 
 def main():

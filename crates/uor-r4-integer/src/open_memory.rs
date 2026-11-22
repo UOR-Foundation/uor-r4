@@ -8,6 +8,17 @@
 
 use std::collections::BTreeMap;
 
+/// The words of a text: lower case, split on anything that is not a letter or a digit.
+///
+/// Splitting on punctuation keeps "landlord's" and "landlord" the same word, which substring
+/// matching against the raw text did not: a question about the landlord's number found nothing.
+fn tokens(text: &str) -> Vec<String> {
+    text.split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .map(str::to_lowercase)
+        .collect()
+}
+
 /// The canonical form of an entity or relation: trimmed, lower case, single spaces.
 fn canonical(text: &str) -> String {
     text.split_whitespace()
@@ -111,19 +122,15 @@ impl OpenMemory {
     /// under. It returns whole facts verbatim for the caller to choose from; it never decides which
     /// one answers the question, so it cannot substitute one fact for another.
     pub fn search(&self, needle: &str) -> Vec<(&str, &str, &str)> {
-        let words: Vec<String> = canonical(needle)
-            .split(' ')
-            .filter(|word| !word.is_empty())
-            .map(str::to_owned)
-            .collect();
+        let words = tokens(needle);
         if words.is_empty() {
             return Vec::new();
         }
         self.facts
             .iter()
             .filter(|((entity, relation), value)| {
-                let haystack = format!("{entity} {relation} {value}").to_lowercase();
-                words.iter().all(|word| haystack.contains(word.as_str()))
+                let haystack = tokens(&format!("{entity} {relation} {value}"));
+                words.iter().all(|word| haystack.contains(word))
             })
             .map(|((entity, relation), value)| (entity.as_str(), relation.as_str(), value.as_str()))
             .collect()
@@ -131,29 +138,25 @@ impl OpenMemory {
 
     /// The facts that best answer a question, best first.
     ///
-    /// Words that appear in few facts weigh more than words that appear in many, so "boiler" can
-    /// outrank "my" when both are in the question. Only facts sharing a word with the question are
-    /// returned, so an unrelated question retrieves nothing and the caller can abstain. The facts
-    /// come back whole and verbatim: retrieval chooses what to show, never what to answer.
+    /// Words are compared whole, so "is" does not match "anaesthetist"; words that appear in most of
+    /// the store carry no weight, so "my" cannot fill the budget; and a word in few facts weighs more,
+    /// so "landlord" outranks "number". Only facts sharing a word with the question are returned, so
+    /// an unrelated question retrieves nothing and the caller can abstain.
     pub fn retrieve(&self, query: &str, limit: usize) -> Vec<(&str, &str, &str)> {
         if limit == 0 || self.facts.is_empty() {
             return Vec::new();
         }
-        let question = canonical(query);
-        let mut words: Vec<String> = question
-            .split(' ')
-            .filter(|word| word.len() > 1 || word.chars().all(|c| c.is_ascii_digit()))
-            .map(str::to_owned)
-            .collect();
+        let mut words = tokens(query);
+        words.retain(|word| word.len() > 1 || word.chars().all(|c| c.is_ascii_digit()));
         words.sort();
         words.dedup();
         if words.is_empty() {
             return Vec::new();
         }
-        let haystacks: Vec<String> = self
+        let haystacks: Vec<Vec<String>> = self
             .facts
             .iter()
-            .map(|((entity, relation), value)| format!("{entity} {relation} {value}"))
+            .map(|((entity, relation), value)| tokens(&format!("{entity} {relation} {value}")))
             .collect();
         let total = haystacks.len() as f64;
         let weights: Vec<f64> = words
@@ -161,13 +164,9 @@ impl OpenMemory {
             .map(|word| {
                 let df = haystacks
                     .iter()
-                    .filter(|hay| hay.contains(word.as_str()))
+                    .filter(|haystack| haystack.contains(word))
                     .count() as f64;
-                if df == 0.0 {
-                    0.0
-                } else if total >= 8.0 && df / total >= 0.6 {
-                    // A word in most of the store ("my", "the", a shared name) names nothing, so it
-                    // is dropped rather than letting it pull unrelated facts into a small budget.
+                if df == 0.0 || (total >= 8.0 && df / total >= 0.6) {
                     0.0
                 } else {
                     (1.0 + total / df).ln()
@@ -178,20 +177,20 @@ impl OpenMemory {
             .facts
             .iter()
             .zip(haystacks.iter())
-            .map(|(((entity, relation), value), hay)| {
+            .map(|(((entity, relation), value), haystack)| {
                 let mut score: f64 = words
                     .iter()
                     .zip(weights.iter())
                     .map(|(word, weight)| {
-                        if hay.contains(word.as_str()) {
+                        if haystack.contains(word) {
                             *weight
                         } else {
                             0.0
                         }
                     })
                     .sum();
-                if score > 0.0 && hay.contains(&question) {
-                    // The whole question as written is stronger evidence than one shared word.
+                if score > 0.0 && words.iter().all(|word| haystack.contains(word)) {
+                    // Every word of the question is present: stronger than one shared word.
                     score += 2.0;
                 }
                 (score, (entity.as_str(), relation.as_str(), value.as_str()))
@@ -385,6 +384,23 @@ mod tests {
         assert_eq!(memory.recent(10).len(), 2);
         memory.reset();
         assert!(memory.recent(10).is_empty());
+    }
+
+    #[test]
+    fn retrieval_matches_whole_words_and_survives_an_apostrophe() {
+        let mut memory = OpenMemory::default();
+        // Forty people with a job, so a common word has forty candidates.
+        for index in 0..40 {
+            memory.remember(&format!("person {index}"), "job", "anaesthetist");
+        }
+        memory.remember("landlord", "phone number", "07700 900312");
+        // "landlord's" must find "landlord"; "is" must not match "anaesthetist", and "number" must
+        // not let the forty jobs outrank the one fact the question names.
+        let found = memory.retrieve("What is my landlord's number?", 3);
+        assert_eq!(found[0], ("landlord", "phone number", "07700 900312"));
+        // A one-word question about a word that appears only inside other words finds nothing.
+        assert!(memory.retrieve("ist", 5).is_empty());
+        assert!(memory.search("ist").is_empty());
     }
 
     #[test]

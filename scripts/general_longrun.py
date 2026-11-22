@@ -76,6 +76,12 @@ FILLER = [
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--filler", type=int, default=100)
+    parser.add_argument(
+        "--seed-facts",
+        type=int,
+        default=0,
+        help="load this many unrelated facts into the store before the conversation",
+    )
     parser.add_argument("--model")
     parser.add_argument("--no-thinking", action="store_true")
     parser.add_argument("--out", default="/tmp/opencode/general-longrun.json")
@@ -91,7 +97,17 @@ def main():
         return "\n".join(FACTS + EVENTS + filler + [q for q, _, _ in QUESTIONS]) + "\n"
 
     text = build()
-    rows, seconds = run(text)
+    seed_path = None
+    if args.seed_facts:
+        from general_memory_retrieval import distractor_calls
+
+        seed_path = "/tmp/opencode/longrun-seed.jsonl"
+        calls = distractor_calls(args.seed_facts // 5)
+        with open(seed_path, "w") as handle:
+            for call in calls:
+                handle.write(json.dumps(call) + "\n")
+        print(f"seeded {len(calls)} unrelated facts", flush=True)
+    rows, seconds = run(text, seed=seed_path)
     plain, plain_seconds = run(text, model_only=True)
 
     results = score(rows, QUESTIONS)
@@ -101,6 +117,7 @@ def main():
     report = {
         "schema": "uor-r4.general-longrun/1",
         "filler": args.filler,
+        "seed_facts": args.seed_facts,
         "model": harness.MODEL_OVERRIDE,
         "correct": sum(r["ok"] for r in results),
         "questions": len(QUESTIONS),

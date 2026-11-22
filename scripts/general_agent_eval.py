@@ -164,7 +164,7 @@ def passes(answer, expected, abstain):
     return False
 
 
-def run(text, model_only=False, no_calendar=False):
+def run(text, model_only=False, no_calendar=False, seed=None, seed_events=None):
     command = [
         sys.executable,
         "scripts/general_agent.py",
@@ -184,6 +184,10 @@ def run(text, model_only=False, no_calendar=False):
         command.append("--no-thinking")
     if no_calendar:
         command.append("--no-calendar")
+    if seed:
+        command += ["--seed", seed]
+    if seed_events:
+        command += ["--seed-events", seed_events]
     if MODEL_OVERRIDE:
         command += ["--model", MODEL_OVERRIDE]
     if NO_THINKING:
