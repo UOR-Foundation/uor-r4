@@ -1588,8 +1588,27 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         None => serde_json::Value::Null,
     };
     let equal = differ == [0; 6] && status[1] == 0 && status[2] == 0;
+    // What each side holds at the first prompt that differs, as it stands.
+    let first_sides = first.map(|index| {
+        let (read, reply, words, empty) = &host[index];
+        let seen = &gpu.reads[index];
+        serde_json::json!({
+            "host_read_prompt": read,
+            "gpu_read_prompt": gpu.prompts[index],
+            "host_reply": reply,
+            "gpu_reply": seen.reply,
+            "host_routed_reply": replied[index].0,
+            "gpu_routed_reply": gpu.replies[index],
+            "host_words": format!("{words:?}"),
+            "gpu_words": format!("{:?}", seen.words),
+            "host_empty": format!("{empty:?}"),
+            "gpu_empty": format!("{:?}", seen.empty),
+            "gpu_status": seen.status as u32,
+        })
+    });
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-routed/1",
+        "first_prompt_that_differs_sides": first_sides,
         "reader_sha256": sha(&file),
         "panel_sha256": sha(&panel_bytes),
         "kin_sha256": kin_read.as_ref().map(|(sha, _)| sha.clone()),
