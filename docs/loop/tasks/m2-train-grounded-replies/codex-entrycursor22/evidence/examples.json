@@ -1,0 +1,2266 @@
+[
+  {
+    "id": "c4ba43ab3e8616f5f0c58dc601156aa524eda8a8eefd8ee0c5b0565daa361219",
+    "pair": "p0-a0-w0-now",
+    "intent": "continue",
+    "ending": "now",
+    "wording": "w0",
+    "job": "silver school",
+    "home": "silver kitchen",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          148,
+          322,
+          "released"
+        ],
+        [
+          19,
+          156,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 156,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          148,
+          322,
+          "released"
+        ],
+        [
+          19,
+          156,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 156,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "62845979d6a3fc7034cd9e8630d7e183acb7489a97e4f5970346d02844b3dcc9",
+    "pair": "p1-a0-w0-now",
+    "intent": "continue",
+    "ending": "now",
+    "wording": "w0",
+    "job": "gold market",
+    "home": "gold chapel",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          148,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          149,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 149,
+        "lookup_cursor": 149,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          148,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          149,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 149,
+        "lookup_cursor": 149,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 146,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "60e5ae495d892c09e39bd71608ace2d354907d680dd966d882bf24a382006641",
+    "pair": "p0-a0-w0-now",
+    "intent": "stop",
+    "ending": "now",
+    "wording": "w0",
+    "job": "silver school",
+    "home": "silver kitchen",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          126,
+          322,
+          "released"
+        ],
+        [
+          19,
+          134,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 134,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          126,
+          322,
+          "released"
+        ],
+        [
+          19,
+          134,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 134,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "0a8af80d851fc8c980de937f970743320cbf76139f142bfad8f5161d8dbd611a",
+    "pair": "p1-a0-w0-now",
+    "intent": "stop",
+    "ending": "now",
+    "wording": "w0",
+    "job": "gold market",
+    "home": "gold chapel",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          126,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          127,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 127,
+        "lookup_cursor": 127,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          126,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          127,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 127,
+        "lookup_cursor": 127,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 124,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "e688167c4ee7ff1843a788a0cbd59c8d90a7187b6a5f2d6b55b38b41d77c9c81",
+    "pair": "p0-a0-w0-present",
+    "intent": "continue",
+    "ending": "present",
+    "wording": "w0",
+    "job": "silver school",
+    "home": "silver kitchen",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          153,
+          322,
+          "released"
+        ],
+        [
+          19,
+          161,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 161,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          153,
+          322,
+          "released"
+        ],
+        [
+          19,
+          161,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 161,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "b802456ad55248fa860e5720582f76713bc4fc7aebaa6ae92055331935466834",
+    "pair": "p1-a0-w0-present",
+    "intent": "continue",
+    "ending": "present",
+    "wording": "w0",
+    "job": "gold market",
+    "home": "gold chapel",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          153,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          154,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 154,
+        "lookup_cursor": 154,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          153,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          154,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 154,
+        "lookup_cursor": 154,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 151,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "released",
+        "emitted": 617,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "e218aee680074ae9f6f9430e9044a4dc25f341d903f28f41673dc6af2085572c",
+    "pair": "p0-a0-w0-present",
+    "intent": "stop",
+    "ending": "present",
+    "wording": "w0",
+    "job": "silver school",
+    "home": "silver kitchen",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          131,
+          322,
+          "released"
+        ],
+        [
+          19,
+          139,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 139,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": false,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          131,
+          322,
+          "released"
+        ],
+        [
+          19,
+          139,
+          1170,
+          "released"
+        ],
+        [
+          20,
+          null,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": {
+        "index": 19,
+        "expected": 1787,
+        "actual": 1170,
+        "expected_piece": "Ġschool",
+        "actual_piece": "Ġkitchen",
+        "source": 139,
+        "action": "released",
+        "relative_to_entry": 2,
+        "relative_to_period": -1
+      },
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 14,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          3585,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          322,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          1787,
+          "job_value_copy"
+        ],
+        [
+          20,
+          14,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 20,
+        "source": 14,
+        "token": 16
+      },
+      "next": {
+        "index": 21,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 14,
+        "lookup_cursor": 14,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  },
+  {
+    "id": "fe77d515d5d7518b7879ef1fb46ed1ebb34cc220ddc44643d2758b2768328730",
+    "pair": "p1-a0-w0-present",
+    "intent": "stop",
+    "ending": "present",
+    "wording": "w0",
+    "job": "gold market",
+    "home": "gold chapel",
+    "baseline_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          131,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          132,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 132,
+        "lookup_cursor": 132,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "baseline_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": null,
+      "arm_index": null,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          131,
+          2914,
+          "released"
+        ],
+        [
+          19,
+          132,
+          16,
+          "released"
+        ]
+      ],
+      "release": null,
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 132,
+        "lookup_cursor": 132,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_first": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 1,
+        "form": 123,
+        "slot": 0,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand"
+      }
+    },
+    "direct_returned": {
+      "terminal": "eos",
+      "exact": true,
+      "is_source": 129,
+      "entry": 17,
+      "source_start": 11,
+      "source_period": 13,
+      "copy_mode": "direct",
+      "arm_index": 17,
+      "source_chain": [
+        [
+          17,
+          11,
+          2551,
+          "job_value_user"
+        ],
+        [
+          18,
+          12,
+          2914,
+          "job_value_copy"
+        ],
+        [
+          19,
+          13,
+          16,
+          "job_value_copy"
+        ]
+      ],
+      "release": {
+        "index": 19,
+        "source": 13,
+        "token": 16
+      },
+      "next": {
+        "index": 20,
+        "action": "native_eos",
+        "emitted": 1,
+        "source": null,
+        "incoming_cursor": 13,
+        "lookup_cursor": 13,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "first_wrong": null,
+      "first_unresolved": {
+        "index": 18,
+        "form": 1223,
+        "slot": 0,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand"
+      }
+    }
+  }
+]

@@ -1,0 +1,426 @@
+diff --git a/crates/uor-r4-discrete/src/conjunction.rs b/crates/uor-r4-discrete/src/conjunction.rs
+index 61d7ace6d..371c90178 100644
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -46,7 +46,9 @@ pub use assistant_next::AssistantNextMode;
+ mod home_handoff;
+ pub use home_handoff::HomeHandoffMode;
+ use persistent_cursor_diagnostic::CursorTrace;
+-pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep, PostJobKeyMode};
++pub use persistent_cursor_diagnostic::{
++    CursorArm, CursorPass, CursorStep, EntryCursorMode, PostJobKeyMode,
++};
+ #[path = "remaining_form.rs"]
+ mod remaining_form;
+ pub use remaining_form::FormLookup;
+diff --git a/crates/uor-r4-discrete/src/job_copy.rs b/crates/uor-r4-discrete/src/job_copy.rs
+index ad1cd9d83..c2be129ea 100644
+--- a/crates/uor-r4-discrete/src/job_copy.rs
++++ b/crates/uor-r4-discrete/src/job_copy.rs
+@@ -2,9 +2,16 @@ use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep, PERIOD};
+ use super::{saved, Entry, Named, Place};
+ use serde::Serialize;
+ 
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "lowercase")]
++enum CopyMode {
++    Persistent,
++    Direct,
++}
++
+ #[derive(Clone, Serialize)]
+ pub struct JobCopy {
+-    mode: &'static str,
++    mode: CopyMode,
+     arm_index: usize,
+     first_source: usize,
+     period_source: usize,
+@@ -28,6 +35,23 @@ struct Release {
+ }
+ 
+ impl JobCopy {
++    pub(super) fn from_entry(index: usize, entry: Named, period_source: usize) -> Option<Self> {
++        let source = entry.source?;
++        if entry.by != Entry::Next || entry.token == PERIOD || source >= period_source {
++            return None;
++        }
++        let mut copy = Self {
++            mode: CopyMode::Direct,
++            arm_index: index,
++            first_source: source,
++            period_source,
++            reads: Vec::new(),
++            release: None,
++        };
++        copy.emitted(index, entry);
++        Some(copy)
++    }
++
+     pub(super) fn arm(
+         index: usize,
+         first_source: usize,
+@@ -35,7 +59,7 @@ impl JobCopy {
+         advanced: Named,
+     ) -> Self {
+         let mut copy = Self {
+-            mode: "persistent",
++            mode: CopyMode::Persistent,
+             arm_index: index,
+             first_source,
+             period_source,
+@@ -62,10 +86,10 @@ impl JobCopy {
+             || previous.index.checked_add(1)? != decision.index
+             || prior.decision.index != previous.index
+             || prior.action
+-                != if previous.index == self.arm_index {
+-                    "job_value_advance"
+-                } else {
+-                    "job_value_copy"
++                != match (previous.index == self.arm_index, self.mode) {
++                    (true, CopyMode::Direct) => "job_value_user",
++                    (true, CopyMode::Persistent) => "job_value_advance",
++                    (false, _) => "job_value_copy",
+                 }
+             || prior.attempt_source != Some(address)
+             || prior.raw[16..21] != previous.entry
+@@ -226,4 +250,41 @@ mod tests {
+             assert!(copy.next(decision(13, 3), &at, &prior, 0, 1).is_none());
+         }
+     }
++
++    #[test]
++    fn direct_entry_copies_a_one_token_value_through_release() {
++        let asked = Asked::new(128, 0, 1);
++        let entry = Named {
++            by: Entry::Next,
++            source: Some(3),
++            token: 73,
++        };
++        let mut copy = JobCopy::from_entry(12, entry, 4).unwrap();
++        let prior = step(12, entry, "job_value_user");
++        let tape = [0, 73, 7, 73, PERIOD, 9, PERIOD];
++        let at = asked.place(&asked.stand, &tape, tape.len(), entry.source);
++        let next = decision(13, 3);
++        assert!(copy.next(decision(13, 1), &at, &prior, 0, 1).is_none());
++        let wrong = step(
++            12,
++            Named {
++                source: Some(1),
++                ..entry
++            },
++            "job_value_user",
++        );
++        assert!(copy.next(next, &at, &wrong, 0, 1).is_none());
++        let early = JobCopy::from_entry(12, entry, 6).unwrap();
++        assert!(early.next(next, &at, &prior, 0, 1).is_none());
++        let shifted = [0, 73, 7, 73, 74, 9, PERIOD];
++        let bad_at = asked.place(&asked.stand, &shifted, shifted.len(), entry.source);
++        assert!(copy.next(next, &bad_at, &prior, 0, 1).is_none());
++        let read = copy.next(next, &at, &prior, 0, 1).unwrap();
++        assert_eq!((read.source, read.token), (Some(4), PERIOD));
++        copy.emitted(next.index, read);
++        assert!(copy.released_at(next.index, 4));
++        let prior = step(next.index, read, "job_value_copy");
++        let at = asked.place(&asked.stand, &tape, tape.len(), read.source);
++        assert!(copy.next(decision(14, 4), &at, &prior, 0, 1).is_none());
++    }
+ }
+diff --git a/crates/uor-r4-discrete/src/job_value.rs b/crates/uor-r4-discrete/src/job_value.rs
+index a7ace4ea5..9d8f17da1 100644
+--- a/crates/uor-r4-discrete/src/job_value.rs
++++ b/crates/uor-r4-discrete/src/job_value.rs
+@@ -147,6 +147,54 @@ fn assistant_read(
+ }
+ 
+ impl JobValue {
++    // Bind the observed entry to the step actually emitted, before the next lookup.
++    pub(super) fn direct_copy_entry(
++        &self,
++        at: &Place,
++        steps: &[CursorStep],
++        bos: u32,
++        eos: u32,
++    ) -> Option<(Named, usize)> {
++        let event = self.event.as_ref()?;
++        let (step, preceding) = steps.split_last()?;
++        let prior = preceding.last()?;
++        let source = self.emitted_user_source(steps.len(), step)?;
++        let is_source = event.is_source;
++        at.tokens.get(..at.start)?.strip_suffix(&ASSISTANT_MARKER)?;
++        assistant_read(at, step.decision, is_source, bos, eos)?;
++        let (entry, period_offset) = original_user_read(at, source, bos, eos)?;
++        let period_source = source.checked_add(period_offset)?;
++        let words = at.tokens.get(source..period_source)?;
++        let first_copy = at.start.checked_add(JOB_OPENER.len())?;
++        let first_period = first_copy.checked_add(period_offset)?;
++        let repeated_boundary = at.tokens.len().checked_sub(JOB_OPENER.len() + 1)?;
++        if self.mode != JobValueMode::User
++            || step.decision.release_pending
++            || step.decision.release_consumed
++            || step.raw[0] != 6
++            || usize::try_from(step.raw[14]).ok() != Some(is_source)
++            || step.raw[16..21] != saved::entry_fields(entry.by)
++            || step.raw[22] != entry.token
++            || entry.source != Some(source)
++            || prior.decision.index.checked_add(1) != Some(step.decision.index)
++            || prior.action != "job_is_successor"
++            || prior.attempt_source != Some(is_source)
++            || prior.raw[0] != 5
++            || prior.raw[16..21] != saved::entry_fields(Entry::Next)
++            || usize::try_from(prior.raw[21]).ok() != Some(is_source)
++            || prior.raw[22] != JOB_OPENER[2]
++            || first_period >= repeated_boundary
++            || at.tokens.get(at.start..first_copy) != Some(&JOB_OPENER)
++            || at.tokens.get(first_copy..=first_period) != at.tokens.get(source..=period_source)
++            || words
++                .iter()
++                .any(|word| [bos, eos, NEWLINE, PERIOD].contains(word))
++        {
++            return None;
++        }
++        Some((entry, period_source))
++    }
++
+     pub(super) fn emitted_user_source(&self, index: usize, prior: &CursorStep) -> Option<usize> {
+         let event = self.event.as_ref()?;
+         let supplied = event.supplied.as_ref()?;
+@@ -292,4 +340,91 @@ mod tests {
+             assert!(authenticated_user(&at, user_source, 0, 1, &steps).is_none());
+         }
+     }
++
++    #[test]
++    fn direct_handoff_authenticates_entry_and_predecessor_from_live_tape() {
++        let asked = Asked::new(128, 0, 1);
++        let mut tape = vec![0];
++        tape.extend(USER_MARKER);
++        tape.extend(FIRST_FACT_PREFIX);
++        let user_source = tape.len();
++        tape.extend([73, 74, PERIOD, NEWLINE]);
++        tape.extend(ASSISTANT_MARKER);
++        let rival = tape.len();
++        tape.extend([73, PERIOD, 1, NEWLINE]);
++        tape.extend(USER_MARKER);
++        tape.extend([73, PERIOD, NEWLINE]);
++        tape.extend(ASSISTANT_MARKER);
++        let start = tape.len();
++        let is_source = start + 2;
++        tape.extend(JOB_OPENER);
++        tape.extend([73, 74, PERIOD, 87, PERIOD]);
++        tape.extend(JOB_OPENER);
++        let index = tape.len() - start;
++        let mut steps: Vec<_> = (0..index - 1)
++            .map(|i| copy_step(i, 0, 0, "before_slot"))
++            .collect();
++        for (offset, token) in [73, 74, PERIOD].into_iter().enumerate() {
++            let first_index = JOB_OPENER.len() + offset;
++            let action = if offset == 0 {
++                "entry_latch"
++            } else {
++                "continue"
++            };
++            steps[first_index] = copy_step(first_index, user_source + offset, token, action);
++        }
++        let mut prior = copy_step(index - 1, is_source, JOB_OPENER[2], "job_is_successor");
++        let next = saved::entry_fields(Entry::Next);
++        prior.raw[0] = 5;
++        prior.raw[16..21].copy_from_slice(&next);
++        steps.push(prior);
++        let entry = Named {
++            by: Entry::Next,
++            source: Some(user_source),
++            token: 73,
++        };
++        let mut value = JobValue {
++            mode: JobValueMode::User,
++            event: Some(Event {
++                index,
++                incoming_cursor: Some(is_source),
++                lookup_cursor: Some(is_source),
++                is_source,
++                original_user_entry: entry.source,
++                assistant: None,
++                user: Some(Read::from(entry)),
++                normal: None,
++                supplied: Some(Read::from(entry)),
++                status: "supplied",
++            }),
++        };
++        let mut step = copy_step(index, user_source, entry.token, "job_value_user");
++        step.decision = decision(index, is_source);
++        step.raw[0] = 6;
++        step.raw[14] = is_source as u32;
++        step.raw[16..21].copy_from_slice(&next);
++        steps.push(step);
++        let at = asked.place(&asked.stand, &tape, start, Some(is_source));
++        assert_eq!(
++            value.direct_copy_entry(&at, &steps, 0, 1),
++            Some((entry, user_source + 2))
++        );
++        steps[index - 1].raw[21] = rival as u32;
++        assert!(value.direct_copy_entry(&at, &steps, 0, 1).is_none());
++        steps[index - 1].raw[21] = is_source as u32;
++        steps[index].decision.lookup_cursor = Some(rival);
++        assert!(value.direct_copy_entry(&at, &steps, 0, 1).is_none());
++        steps[index].decision.lookup_cursor = Some(is_source);
++        tape[user_source + 1] = NEWLINE;
++        let at = asked.place(&asked.stand, &tape, start, Some(is_source));
++        assert!(value.direct_copy_entry(&at, &steps, 0, 1).is_none());
++        tape[user_source + 1] = 74;
++        let at = asked.place(&asked.stand, &tape, start, Some(is_source));
++        let event = value.event.as_mut().unwrap();
++        event.original_user_entry = Some(rival);
++        event.supplied.as_mut().unwrap().source = Some(rival);
++        steps[index].attempt_source = Some(rival);
++        steps[index].raw[21] = rival as u32;
++        assert!(value.direct_copy_entry(&at, &steps, 0, 1).is_none());
++    }
+ }
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+index 865a4801a..a57550ec4 100644
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -5,6 +5,7 @@ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+ use super::home_handoff::{HomeHandoff, HomeHandoffMode};
+ use super::home_release::{HomeFactorial, HomeSpan};
+ use super::job_carry::{CarryPolicy, JobCarry};
++use super::job_copy::JobCopy;
+ use super::job_value::JobValueMode;
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+ use super::remaining_form::{FormLookup, FormState};
+@@ -108,7 +109,13 @@ pub struct CursorDecision {
+ #[derive(Clone, Copy)]
+ enum PassEvidence {
+     Is(IsWitnessPolicy),
+-    Copy(CopyEvidencePolicy),
++    Copy(CopyEvidencePolicy, EntryCursorMode),
++}
++
++#[derive(Clone, Copy)]
++pub enum EntryCursorMode {
++    Baseline,
++    Direct,
+ }
+ 
+ pub struct CursorPass {
+@@ -158,6 +165,7 @@ pub struct CursorStep {
+ 
+ pub(super) struct CursorTrace {
+     arm: CursorArm,
++    entry_cursor: EntryCursorMode,
+     active: Option<usize>,
+     current_used: bool,
+     release_pending: bool,
+@@ -561,7 +569,31 @@ impl Asked {
+             forms,
+             arm,
+             third,
+-            PassEvidence::Copy(copy),
++            PassEvidence::Copy(copy, EntryCursorMode::Baseline),
++            source,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn entry_cursor_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        mode: EntryCursorMode,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_persistent_retry_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            third,
++            PassEvidence::Copy(CopyEvidencePolicy::Both, mode),
+             source,
+         )
+     }
+@@ -696,6 +728,9 @@ impl Asked {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+             let mut trace = CursorTrace::new(arm);
++            if let Some(PassEvidence::Copy(_, mode)) = evidence {
++                trace.entry_cursor = mode;
++            }
+             trace.post_home_policy = post_home;
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+@@ -728,7 +763,7 @@ impl Asked {
+             );
+             let is_witness_policy = evidence.map(|evidence| match evidence {
+                 PassEvidence::Is(policy) => policy,
+-                PassEvidence::Copy(_) => IsWitnessPolicy::Authenticated,
++                PassEvidence::Copy(..) => IsWitnessPolicy::Authenticated,
+             });
+             let is_witness = is_witness_policy.map(|policy| {
+                 trace.retry.finish_is_witness(
+@@ -742,7 +777,7 @@ impl Asked {
+                 )
+             });
+             let copy_evidence = match evidence {
+-                Some(PassEvidence::Copy(copy)) => {
++                Some(PassEvidence::Copy(copy, _)) => {
+                     let at = self.place(&self.stand, prompt, prompt.len(), None);
+                     Some(trace.retry.finish_copy_evidence(
+                         copy,
+@@ -825,6 +860,7 @@ impl CursorTrace {
+     fn new(arm: CursorArm) -> Self {
+         Self {
+             arm,
++            entry_cursor: EntryCursorMode::Baseline,
+             active: None,
+             current_used: false,
+             release_pending: false,
+@@ -1227,10 +1263,13 @@ impl CursorTrace {
+             bos,
+             eos,
+         );
++        // Preserve an already eligible frozen advance, including what its verifier
++        // expects to observe. Otherwise consume the previously armed copy cursor.
++        let copy_read = job_copy.filter(|_| job_advance.is_none());
+         let (action, attempt_source) = if let Some(replacement) = job_advance {
+             *named = replacement;
+             ("job_value_advance", replacement.source)
+-        } else if let Some(replacement) = job_copy {
++        } else if let Some(replacement) = copy_read {
+             *named = replacement;
+             if let Some(copy) = self
+                 .form_order
+@@ -1249,7 +1288,7 @@ impl CursorTrace {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if job_copy.is_some() {
++        if copy_read.is_some() {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+@@ -1302,6 +1341,19 @@ impl CursorTrace {
+             decision,
+             release_armed: self.release_pending,
+         });
++        if action == "job_value_user" && matches!(self.entry_cursor, EntryCursorMode::Direct) {
++            if let Some(order) = self.form_order.as_mut() {
++                if let (Some(value), Some(advance)) =
++                    (order.job_value.as_ref(), order.job_advance.as_mut())
++                {
++                    if let Some((entry, period)) =
++                        value.direct_copy_entry(at, &self.steps, bos, eos)
++                    {
++                        advance.copy = JobCopy::from_entry(decision.index, entry, period);
++                    }
++                }
++            }
++        }
+         let expected_copy = match (action, active_before, self.arm) {
+             (
+                 "entry_latch",

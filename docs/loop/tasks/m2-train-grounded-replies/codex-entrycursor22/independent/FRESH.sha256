@@ -1,0 +1,6 @@
+be61d487c5a8b323d3931d59d19ca89f62de15c5721ef3e84262b4a003a718c8  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-entry-cursor/audit/independent/verify-fresh.sh
+ba1a4e94e18fb0f5eb99d65e0d1eb16f73a15aa6fc848c3e486d3642d36ba05a  ../../FIT.sha256
+64a4385e47d60a0fbe6146094b245138a6da449de8d2f5934a64ab64134221c2  ../../../results/inputs.sha256
+f9a190fe872943957019b6e1a6c1e6c4cd6d565b62bd604f51e5519ef528011a  ../../../results/raw.sha256
+794d777f3591d84735eb58e7bcea69c4c5349770ad022af069b1cd5106844045  AUDIT.sha256
+d3b813ba193054aa8858c4f452ba276aae8369f9cedf0f0a1a1d6d6ff6fe0c7e  counts.json
