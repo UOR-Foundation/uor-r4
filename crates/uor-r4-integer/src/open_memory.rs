@@ -224,6 +224,57 @@ impl OpenMemory {
         self.facts.clear();
         self.order.clear();
     }
+
+    /// The store as one JSON object per fact, oldest first, so a restart keeps the conversation.
+    pub fn to_jsonl(&self) -> String {
+        let mut text = String::new();
+        for address in &self.order {
+            let Some(value) = self.facts.get(address) else {
+                continue;
+            };
+            let line = serde_json::json!({
+                "entity": address.0,
+                "relation": address.1,
+                "value": value,
+            });
+            text.push_str(&line.to_string());
+            text.push('\n');
+        }
+        text
+    }
+
+    /// Load facts from the format [`OpenMemory::to_jsonl`] writes. Returns how many were loaded.
+    ///
+    /// A line that does not name an entity, a relation and a value is skipped, so a truncated or
+    /// half-written file loses the bad line rather than the store.
+    pub fn load_jsonl(&mut self, text: &str) -> usize {
+        let mut loaded = 0;
+        for line in text.lines() {
+            let line = line.trim();
+            if line.is_empty() {
+                continue;
+            }
+            let Ok(value) = serde_json::from_str::<serde_json::Value>(line) else {
+                continue;
+            };
+            let entity = value
+                .get("entity")
+                .and_then(|item| item.as_str())
+                .unwrap_or("");
+            let relation = value
+                .get("relation")
+                .and_then(|item| item.as_str())
+                .unwrap_or("");
+            let stored = value
+                .get("value")
+                .and_then(|item| item.as_str())
+                .unwrap_or("");
+            if self.remember(entity, relation, stored) {
+                loaded += 1;
+            }
+        }
+        loaded
+    }
 }
 
 #[cfg(test)]
@@ -384,6 +435,23 @@ mod tests {
         assert_eq!(memory.recent(10).len(), 2);
         memory.reset();
         assert!(memory.recent(10).is_empty());
+    }
+
+    #[test]
+    fn a_store_survives_a_round_trip_through_a_file() {
+        let mut memory = OpenMemory::default();
+        memory.remember("user", "passport number", "88-4417");
+        memory.remember("landlord", "phone number", "07700 900312");
+        memory.remember("user", "allergy", "shellfish");
+        let text = memory.to_jsonl();
+        let mut restored = OpenMemory::default();
+        assert_eq!(restored.load_jsonl(&text), 3);
+        assert_eq!(restored, memory);
+        assert_eq!(restored.recall("user", "allergy"), Some("shellfish"));
+        // The order is kept, so the recency buffer survives too.
+        assert_eq!(restored.recent(1)[0], ("user", "allergy", "shellfish"));
+        // A damaged line is skipped, not fatal.
+        assert_eq!(restored.load_jsonl("not json\n{\"entity\":\"x\"}\n"), 0);
     }
 
     #[test]

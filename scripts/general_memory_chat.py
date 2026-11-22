@@ -182,9 +182,14 @@ def grounded(value, said):
 
 
 class Memory:
-    def __init__(self, binary):
+    """A store process. With a state file the store loads on start and saves on every write."""
+
+    def __init__(self, binary, state=None):
+        command = [binary]
+        if state:
+            command += ["--state", state]
         self.process = subprocess.Popen(
-            [binary],
+            command,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,

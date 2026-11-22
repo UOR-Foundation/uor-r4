@@ -17,11 +17,36 @@ use std::process::ExitCode;
 use serde_json::{json, Value};
 use uor_r4_integer::calendar::{Calendar, Date, Event, Repeat, Time};
 
+fn state_path() -> Option<std::path::PathBuf> {
+    let mut args = std::env::args().skip(1);
+    while let Some(argument) = args.next() {
+        if argument == "--state" {
+            return args.next().map(std::path::PathBuf::from);
+        }
+    }
+    None
+}
+
+fn save(state: &Option<std::path::PathBuf>, calendar: &Calendar) {
+    if let Some(path) = state {
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(path, calendar.to_jsonl());
+    }
+}
+
 fn main() -> ExitCode {
     let stdin = std::io::stdin();
     let stdout = std::io::stdout();
     let mut out = stdout.lock();
+    let state = state_path();
     let mut calendar = Calendar::default();
+    if let Some(path) = &state {
+        if let Ok(text) = std::fs::read_to_string(path) {
+            calendar.load_jsonl(&text);
+        }
+    }
     let mut today: Option<Date> = None;
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
@@ -38,7 +63,13 @@ fn main() -> ExitCode {
                 {
                     today = Some(parsed);
                 }
-                handle(&mut calendar, &value, today)
+                let action = value.get("action").and_then(Value::as_str).unwrap_or("");
+                let mutating = matches!(action, "add_event" | "cancel_event" | "reset");
+                let result = handle(&mut calendar, &value, today);
+                if mutating {
+                    save(&state, &calendar);
+                }
+                result
             }
             Err(error) => json!({"ok": false, "error": format!("bad json: {error}")}),
         };

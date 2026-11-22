@@ -492,6 +492,66 @@ impl Calendar {
         self.events.clear();
         self.next_id = 0;
     }
+
+    /// The calendar as one JSON object per event, in date order, so a restart keeps it.
+    pub fn to_jsonl(&self) -> String {
+        let mut text = String::new();
+        for event in &self.events {
+            let line = serde_json::json!({
+                "title": event.title,
+                "date": event.date.iso(),
+                "time": event.time.map(|time| time.hhmm()),
+                "repeat": event.repeat.name(),
+            });
+            text.push_str(&line.to_string());
+            text.push('\n');
+        }
+        text
+    }
+
+    /// Load events from the format [`Calendar::to_jsonl`] writes. Returns how many were loaded.
+    pub fn load_jsonl(&mut self, text: &str) -> usize {
+        let mut loaded = 0;
+        for line in text.lines() {
+            let line = line.trim();
+            if line.is_empty() {
+                continue;
+            }
+            let Ok(value) = serde_json::from_str::<serde_json::Value>(line) else {
+                continue;
+            };
+            let title = value
+                .get("title")
+                .and_then(|item| item.as_str())
+                .unwrap_or("");
+            let Some(date) = value
+                .get("date")
+                .and_then(|item| item.as_str())
+                .and_then(Self::parse_date)
+            else {
+                continue;
+            };
+            let time = value
+                .get("time")
+                .and_then(|item| item.as_str())
+                .and_then(Time::parse);
+            let repeat = Repeat::parse(
+                value
+                    .get("repeat")
+                    .and_then(|item| item.as_str())
+                    .unwrap_or(""),
+            )
+            .unwrap_or(Repeat::None);
+            if self.add_repeating(title, date, time, repeat).is_some() {
+                loaded += 1;
+            }
+        }
+        loaded
+    }
+
+    fn parse_date(text: &str) -> Option<Date> {
+        Date::parse(text)
+    }
 }
 
 #[cfg(test)]
@@ -652,6 +712,24 @@ mod tests {
         let spring = end_of_month.range(date("2027-01-01"), date("2027-06-01"));
         let days: Vec<String> = spring.iter().map(|(date, _)| date.iso()).collect();
         assert_eq!(days, vec!["2027-01-31", "2027-03-31", "2027-05-31"]);
+    }
+
+    #[test]
+    fn a_calendar_survives_a_round_trip_through_a_file() {
+        let mut calendar = Calendar::default();
+        calendar.add(
+            "dentist appointment",
+            date("2026-11-25"),
+            Time::parse("15:00"),
+        );
+        calendar.add_repeating("rent", date("2026-12-15"), None, Repeat::Monthly);
+        let text = calendar.to_jsonl();
+        let mut restored = Calendar::default();
+        assert_eq!(restored.load_jsonl(&text), 2);
+        assert_eq!(restored.day(date("2026-11-25")).len(), 1);
+        // The rule survives, not just the first date.
+        assert_eq!(restored.day(date("2027-01-15")).len(), 1);
+        assert_eq!(restored.load_jsonl("garbage\n"), 0);
     }
 
     #[test]

@@ -10,11 +10,37 @@ use std::process::ExitCode;
 use serde_json::{json, Value};
 use uor_r4_integer::open_memory::OpenMemory;
 
+/// The state file, when the process was started with `--state PATH`.
+fn state_path() -> Option<std::path::PathBuf> {
+    let mut args = std::env::args().skip(1);
+    while let Some(argument) = args.next() {
+        if argument == "--state" {
+            return args.next().map(std::path::PathBuf::from);
+        }
+    }
+    None
+}
+
+fn save(state: &Option<std::path::PathBuf>, memory: &OpenMemory) {
+    if let Some(path) = state {
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(path, memory.to_jsonl());
+    }
+}
+
 fn main() -> ExitCode {
     let stdin = std::io::stdin();
     let stdout = std::io::stdout();
     let mut out = stdout.lock();
+    let state = state_path();
     let mut memory = OpenMemory::default();
+    if let Some(path) = &state {
+        if let Ok(text) = std::fs::read_to_string(path) {
+            memory.load_jsonl(&text);
+        }
+    }
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         let line = line.trim();
@@ -22,7 +48,19 @@ fn main() -> ExitCode {
             continue;
         }
         let result = match serde_json::from_str::<Value>(line) {
-            Ok(value) => handle(&mut memory, &value),
+            Ok(value) => {
+                let action = value
+                    .get("action")
+                    .and_then(Value::as_str)
+                    .or_else(|| value.get("tool").and_then(Value::as_str))
+                    .unwrap_or("");
+                let mutating = matches!(action, "remember" | "forget" | "reset");
+                let result = handle(&mut memory, &value);
+                if mutating {
+                    save(&state, &memory);
+                }
+                result
+            }
             Err(error) => json!({"ok": false, "error": format!("bad json: {error}")}),
         };
         if writeln!(out, "{result}").is_err() {

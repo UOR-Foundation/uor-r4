@@ -85,7 +85,9 @@ Rules:
   code, an appointment or a preference. entity "user" when it is about the speaker; otherwise the
   exact name used. relation is lower-case snake_case. value is the whole value as stated.
 - An event is a dated appointment, meeting or deadline. title is the thing in the user's words;
-  time is a 24-hour HH:MM time, or "" when the message gives none.
+  time is a 24-hour HH:MM time, or "" when the message gives none. Write the conversion out: "10am"
+  is "10:00", "3pm" is "15:00", "half past nine" is "09:30". Never leave the event out because the
+  time is written with am or pm.
 - If the message names a weekday ("on Wednesday", "Friday"), put that day in weekday and leave date
   empty. The calendar works the date out.
 - If the message gives a date without a weekday ("30 November", "4 December"), put it in date as
@@ -579,6 +581,39 @@ def date_named_in(question, today):
     return None
 
 
+def event_note(calendar, question, today):
+    """State the event a question names, and when it next falls.
+
+    Asked "when is the MOT due?", the model sometimes read a list of upcoming events and answered
+    that it had no date for the car MOT. An event whose title shares a word with the question is put
+    in the notes as a sentence.
+    """
+    asked = {stem(word) for word in words(question)} - {stem(word) for word in FILLER_WORDS}
+    if not asked:
+        return ""
+    start = datetime.date.fromisoformat(today)
+    events = calendar.call(
+        {
+            "action": "list_events",
+            "from": today,
+            "to": (start + datetime.timedelta(days=366)).isoformat(),
+        }
+    ).get("events", [])
+    matched = [
+        event
+        for event in events
+        if {stem(word) for word in words(event["title"])} & asked
+    ]
+    if not matched:
+        return ""
+    lines = [
+        f"- {event['title']} is next on {event['date']} ({event['weekday']}), "
+        f"{event['time'] or 'all day'}."
+        for event in matched[:3]
+    ]
+    return "\nEvents named in the question:\n" + "\n".join(lines)
+
+
 def day_note(calendar, question, today):
     """The events on a date the question names, stated plainly.
 
@@ -625,6 +660,7 @@ def run_turn(args, model, memory, calendar, history, line, today):
     if calendar:
         notes += calendar_notes(calendar, today)
     if calendar:
+        notes += event_note(calendar, line, today)
         notes += day_note(calendar, line, today)
     if calendar and is_span_question(line):
         # The model gets two-digit arithmetic wrong often enough to matter: measured once at 10 days
@@ -707,6 +743,10 @@ def main():
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--trim-chars", type=int, default=3000)
     parser.add_argument("--retrieve", type=int, default=8)
+    parser.add_argument(
+        "--state-dir",
+        help="keep the stores in this directory, so a restart continues the same conversation",
+    )
     parser.add_argument("--seed", help="a JSONL file of remember calls loaded before the conversation")
     parser.add_argument("--seed-events", help="a JSONL file of add_event calls loaded before the conversation")
     parser.add_argument("--json", action="store_true")
@@ -715,14 +755,23 @@ def main():
 
     if args.no_thinking:
         REQUEST_EXTRA.update({"chat_template_kwargs": {"enable_thinking": False}})
+    args.memory_state = None
+    args.calendar_state = None
+    if args.state_dir:
+        import pathlib
+
+        directory = pathlib.Path(args.state_dir).expanduser()
+        directory.mkdir(parents=True, exist_ok=True)
+        args.memory_state = str(directory / "memory.jsonl")
+        args.calendar_state = str(directory / "calendar.jsonl")
     try:
         model = args.model or list_models(args.endpoint)[0]
     except (urllib.error.URLError, OSError) as error:
         parser.error(f"no model endpoint at {args.endpoint} ({error})")
-    memory = None if args.model_only else Memory(args.memory_tool)
+    memory = None if args.model_only else Memory(args.memory_tool, args.memory_state)
     calendar = None
     if memory and not args.no_calendar:
-        calendar = Memory(args.calendar_tool)
+        calendar = Memory(args.calendar_tool, args.calendar_state)
         calendar.call({"today": args.today})
     for tool, path in ((memory, args.seed), (calendar, args.seed_events)):
         if tool and path:
