@@ -70,4 +70,4 @@ Every gate below is evaluated on the exact **unchanged held-out `val.jsonl` spli
 
 ## Fitness review
 
-TEST FITNESS: PENDING — awaiting non-author review of Run 2 addendum PREP.md
+TEST FITNESS: FIT — reviewed at f139cc2c4478c14255a9a6e8ff26bbaaa6cc013a by fresh-context research subagent f0919869-68ac-4962-b626-8e4cd6d65e90

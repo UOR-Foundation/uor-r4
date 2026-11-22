@@ -20,11 +20,12 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Checks run at the head
 
+- Non-author Charter §4.5 / D22 pre-registration fitness review (`f0919869-68ac-4962-b626-8e4cd6d65e90` at `f139cc2c4478c14255a9a6e8ff26bbaaa6cc013a`): `FIT_VERDICT: FIT`, `VERDICT: APPROVE`.
 - `uor-harness check --staged`: `0 rules, 0 failed (0 error, 0 warn)`.
 - `cargo run -q --locked -p xtask -- links`: `0` broken links in `antigravity-5/{ORDER.md,PREP.md,REPORT.md}`.
 - `cargo run -q --locked -p uor-r4-claim-wording -- .`: passed.
-- `uor-harness ratchet d23` / `d25` / `d32`: passed (`0` added against baseline).
-- `uor-harness loop pr-check --base origin/main --head HEAD --local`: run at committed head alongside non-author `FIT` review.
+- `uor-harness ratchet d23` / `d25` / `d32`: passed (`4451` / `93` / `31`, `0` added against baseline).
+- `uor-harness loop pr-check --base origin/main --head HEAD --local`: `verdict: PASS` (`PASS order`, `PASS scope`, `PASS commit-order`, `PASS report`, `PASS owner-paths`, `PASS rule-sources`).
 
 ## Skills used
 
@@ -32,7 +33,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Complete non-author `FIT` + exact-head review, merge addendum PR, then execute Run 2 (`d90-foundry-lora-v2`) on a single-GPU Vast.ai pod under `PREP.md`.
+- Confirm final exact-head approval, post `[antigravity] uor-review v1`, merge PR #4178 via `uor-harness loop queue`, then execute Run 2 (`d90-foundry-lora-v2`) on a single-GPU Vast.ai pod under `PREP.md`.
 
 ## Plain summary
 
