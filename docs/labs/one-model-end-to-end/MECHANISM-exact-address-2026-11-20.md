@@ -281,4 +281,4 @@ p = 9.5 × 10⁻⁷**. Within the nine attributes it is 21/23; the two misses ne
 ("we picked that one", "we were going to call it Kevin"), not a surface read. The other 17 exact
 misses are attributes outside the nine, counted by family (bus, room, locker number, garage code,
 holiday, tent number, teacher's destination). Full reading and commands:
-`GATE-v5-mechanism-2026-11-21.md`.
+`GATE-v5-mechanism-2026-11-22.md`.
