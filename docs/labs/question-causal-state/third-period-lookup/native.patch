@@ -1,0 +1,675 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -58,6 +58,10 @@
+ #[path = "post_home.rs"]
+ mod post_home;
+ use post_home::PostHomeProbe;
++#[path = "third_period.rs"]
++mod third_period;
++pub use third_period::ThirdPeriodPolicy;
++use third_period::{RowOverlay, ThirdPeriodRows, ThirdPeriodTrace};
+ #[path = "job_carry.rs"]
+ mod job_carry;
+ pub use job_carry::CarryPolicy;
+@@ -1392,7 +1396,7 @@
+         missed: &mut bool,
+         mut lookup: Option<&mut FormLookup>,
+         mut retry_trace: Option<&mut RetryTrace>,
+-        overlay: Option<&PostHomeProbe>,
++        overlay: Option<&dyn RowOverlay>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = history.address();
+@@ -1860,6 +1864,10 @@
+                     ))
+                 })
+                 .flatten();
++            let third_policy = restoring
++                .then(|| diagnostic.as_deref()?.third_period_policy)
++                .flatten();
++            let third_state = third_policy.and_then(ThirdPeriodPolicy::state);
+             let form_state = if home_release {
+                 Some(
+                     diagnostic
+@@ -1867,7 +1875,9 @@
+                         .and_then(|trace| trace.post_home_policy)
+                         .map_or(FormState::Nothing, PostHomePolicy::state),
+                 )
+-            } else if carry_query.is_some() || restoring {
++            } else if restoring {
++                Some(third_state.unwrap_or(FormState::Neutral))
++            } else if carry_query.is_some() {
+                 Some(FormState::Neutral)
+             } else {
+                 diagnostic
+@@ -1895,6 +1905,55 @@
+                     missed,
+                 )
+             });
++            let fallback = || {
++                let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
++                ladder.next(seen, true).map(|token| Named {
++                    token,
++                    source: None,
++                    by: Entry::Empty,
++                })
++            };
++            // Replay the unmodified query for observation only. Its misses cannot
++            // affect the active pass and it never advances any carried state.
++            let original = third_state.zip(decision).map(|(_, decision)| {
++                let mut original_missed = missed;
++                let mut original_lookup = FormLookup::new(
++                    decision,
++                    FormState::Neutral,
++                    forms,
++                    forms,
++                    &history,
++                    &at,
++                    empty,
++                    missed,
++                );
++                let original = self
++                    .answer_with_lookup(
++                        forms,
++                        &history,
++                        &at,
++                        empty,
++                        &mut original_missed,
++                        Some(&mut original_lookup),
++                        None,
++                        None,
++                    )
++                    .map(|(named, _, _)| named)
++                    .or_else(|| {
++                        let named = fallback()?;
++                        original_lookup.ladder();
++                        Some(named)
++                    });
++                original_lookup.finish_forms(original_missed);
++                (original_lookup, original)
++            });
++            let third_rows = third_policy
++                .filter(|policy| policy.populate())
++                .map(|_| ThirdPeriodRows::new(self, forms, &history, &at, empty));
++            let overlay: Option<&dyn RowOverlay> = post_home
++                .as_ref()
++                .map(|probe| probe as &dyn RowOverlay)
++                .or_else(|| third_rows.as_ref().map(|rows| rows as &dyn RowOverlay));
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty));
+             }
+@@ -1906,10 +1965,30 @@
+                 &mut missed,
+                 lookup.as_mut(),
+                 diagnostic.as_deref_mut().map(|trace| &mut trace.retry),
+-                post_home.as_ref(),
++                overlay,
+             );
++            let ladder_read = if held.is_none() { fallback() } else { None };
+             if let Some(lookup) = lookup.as_mut() {
+                 lookup.finish_forms(missed);
++                if ladder_read.is_some() {
++                    lookup.ladder();
++                }
++            }
++            if let (Some(policy), Some(diagnostic), Some(lookup)) =
++                (third_policy, diagnostic.as_deref_mut(), lookup.as_ref())
++            {
++                let proposal = held.map(|(named, _, _)| named).or(ladder_read);
++                let (original_lookup, original_read) =
++                    original.unwrap_or_else(|| (lookup.clone(), proposal));
++                diagnostic.third_period = Some(ThirdPeriodTrace::new(
++                    policy,
++                    original_lookup,
++                    original_read,
++                    third_state.map(|_| lookup.clone()),
++                    third_rows,
++                    forms,
++                    proposal,
++                ));
+             }
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+@@ -1922,8 +2001,7 @@
+                     named
+                 }
+                 None => {
+-                    let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+-                    let Some(token) = ladder.next(seen, true) else {
++                    let Some(named) = ladder_read else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.exhaustion = decision;
+                             if let (Some(home), Some(decision)) = (&mut diagnostic.home, decision) {
+@@ -1956,15 +2034,8 @@
+                         }
+                         break;
+                     };
+-                    if let Some(lookup) = lookup.as_mut() {
+-                        lookup.ladder();
+-                    }
+                     trace.push("ladder".into());
+-                    Named {
+-                        token,
+-                        source: None,
+-                        by: Entry::Empty,
+-                    }
++                    named
+                 }
+             };
+             if let (Some(diagnostic), Some(decision)) = (diagnostic.as_deref_mut(), decision) {
+@@ -1986,6 +2057,11 @@
+                     &at,
+                     decision,
+                 );
++                if restoring {
++                    if let Some(trace) = diagnostic.third_period.as_mut() {
++                        trace.emitted(named);
++                    }
++                }
+             }
+             if let Some(words) = words.as_deref_mut() {
+                 step_words(words, active_forms, held, empty, query_history, &at, named);
+--- a/crates/uor-r4-discrete/src/remaining_form.rs
++++ b/crates/uor-r4-discrete/src/remaining_form.rs
+@@ -19,7 +19,7 @@
+     Shared,
+ }
+ 
+-#[derive(serde::Serialize)]
++#[derive(Clone, serde::Serialize)]
+ pub struct FormLookup {
+     index: usize,
+     state: FormState,
+@@ -39,7 +39,7 @@
+     outcome: &'static str,
+ }
+ 
+-#[derive(serde::Serialize)]
++#[derive(Clone, serde::Serialize)]
+ struct RowAttempt {
+     tier: RowTier,
+     form: u32,
+@@ -52,7 +52,7 @@
+     entries: Vec<Slot>,
+ }
+ 
+-#[derive(serde::Serialize)]
++#[derive(Clone, serde::Serialize)]
+ struct Slot {
+     slot: usize,
+     entry: [u32; 5],
+@@ -63,7 +63,7 @@
+     status: &'static str,
+ }
+ 
+-#[derive(serde::Serialize)]
++#[derive(Clone, serde::Serialize)]
+ struct Winner {
+     tier: RowTier,
+     form: u32,
+--- a/crates/uor-r4-discrete/src/post_home.rs
++++ b/crates/uor-r4-discrete/src/post_home.rs
+@@ -1,5 +1,6 @@
+ use super::persistent_cursor_diagnostic::{CursorStep, JOB_OPENER};
+ use super::remaining_form::FormState;
++use super::third_period::RowOverlay;
+ use super::{saved, Asked, Entry, HeldKey, HeldRow, History, Place, NO_WORD, ROW_RIGHT};
+ 
+ pub const JOB_FORM: u32 = 1223;
+@@ -167,8 +168,10 @@
+         }
+         probe
+     }
++}
+ 
+-    pub(super) fn row(&self, key: &HeldKey) -> Option<&HeldRow> {
++impl RowOverlay for PostHomeProbe {
++    fn row(&self, key: &HeldKey) -> Option<&HeldRow> {
+         self.overlay
+             .iter()
+             .find(|(placed, _)| placed == key)
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -4,6 +4,7 @@
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+ use super::remaining_form::{FormLookup, FormState};
+ use super::retry::{MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy, SourceWitnessScope};
++use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+ pub const JOB_OPENER: [u32; 3] = [2997, 1541, 435];
+@@ -53,6 +54,7 @@
+     pub home_release_lookup: Option<FormLookup>,
+     pub post_home_probe: Option<PostHomeProbe>,
+     pub job_carry: Option<JobCarry>,
++    pub third_period: Option<ThirdPeriodTrace>,
+ }
+ 
+ #[derive(serde::Serialize)]
+@@ -85,6 +87,8 @@
+     pub(super) post_home_probe: Option<PostHomeProbe>,
+     pub(super) carry_policy: Option<CarryPolicy>,
+     pub(super) job_carry: Option<JobCarry>,
++    pub(super) third_period: Option<ThirdPeriodTrace>,
++    pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+ 
+@@ -110,7 +114,7 @@
+         policy: RetryPolicy,
+     ) -> Vec<CursorPass> {
+         self.run_cursor_diagnostic(
+-            ladder, prompt, limit, forms, arm, policy, None, None, None, None, None,
++            ladder, prompt, limit, forms, arm, policy, None, None, None, None, None, None,
+         )
+     }
+ 
+@@ -137,6 +141,7 @@
+             None,
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -163,6 +168,7 @@
+             None,
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -189,6 +195,7 @@
+             Some(policy),
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -215,6 +222,7 @@
+             Some(policy.release()),
+             Some(policy),
+             None,
++            None,
+         )
+     }
+ 
+@@ -241,6 +249,34 @@
+             Some(CarryPolicy::Both.release()),
+             Some(CarryPolicy::Both),
+             Some(policy),
++            None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn third_period_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        policy: ThirdPeriodPolicy,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(policy),
+         )
+     }
+ 
+@@ -258,6 +294,7 @@
+         post_home: Option<PostHomePolicy>,
+         carry_policy: Option<CarryPolicy>,
+         source_witness_policy: Option<SourceWitnessPolicy>,
++        third_period_policy: Option<ThirdPeriodPolicy>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+@@ -265,6 +302,7 @@
+             trace.post_home_policy = post_home;
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
++            trace.third_period_policy = third_period_policy;
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -324,6 +362,7 @@
+                 home_release_lookup: trace.home_release_lookup,
+                 post_home_probe: trace.post_home_probe,
+                 job_carry: trace.job_carry,
++                third_period: trace.third_period,
+             });
+             if !discarded {
+                 break;
+@@ -351,6 +390,8 @@
+             post_home_probe: None,
+             carry_policy: None,
+             job_carry: None,
++            third_period: None,
++            third_period_policy: None,
+             source_witness_policy: None,
+         }
+     }
+@@ -1575,6 +1616,156 @@
+             );
+         }
+         Ok(())
++    }
++
++    #[test]
++    fn third_period_controls_select_rows_only_at_actual_restore() -> crate::Result<()> {
++        use super::super::home_entry::HOME_OPENER;
++        use serde_json::{json, to_value};
++
++        let mut ladder = Ladder::new(4096, 1, &[])?;
++        ladder.write(&[315, 911], 777);
++        ladder.write(&[400, PERIOD], 777);
++        let (mut asked, prompt, mut global, mut local) = carry_fixture();
++        let direct = direct_anchor((prompt.len() - 2) as u8);
++        for token in &JOB_OPENER[1..] {
++            put_row(&mut asked, &local, AT_START, false, &[Entry::Token(*token)]);
++            local.push(*token, None);
++            global.push(*token, None);
++        }
++        put_row(&mut asked, &local, AT_START, false, &[direct]);
++        local.push(400, Some(1));
++        put_row(&mut asked, &local, PERIOD, false, &[Entry::Next]);
++        global.push(400, Some(1));
++        global.push(PERIOD, Some(2));
++        put_form_row(&mut asked, 9, &global, 617, false, &[Entry::Token(1100)]);
++        let mut successor = global.clone();
++        successor.push(HOME_OPENER[0], None);
++        put_form_row(
++            &mut asked,
++            9,
++            &successor,
++            AT_START,
++            false,
++            &[Entry::Token(HOME_OPENER[1])],
++        );
++        let forms = &[FORM, 9];
++        let run = |asked: &Asked, policy, limit| {
++            asked.third_period_diagnostic(
++                &ladder,
++                &prompt,
++                limit,
++                forms,
++                CursorArm::Combined(1),
++                policy,
++                Some(9),
++            )
++        };
++        let native = run(&asked, ThirdPeriodPolicy::Native, 17);
++        let raw_words = |pass: &CursorPass| {
++            pass.steps[..15]
++                .iter()
++                .map(|step| (step.raw, step.proposal_raw))
++                .collect::<Vec<_>>()
++        };
++        assert!(run(&asked, ThirdPeriodPolicy::PopulatedHome, 15)[0]
++            .third_period
++            .is_none());
++        let row_count = asked.rows.len();
++        let mut placements = None;
++        for (policy, token, outcome) in [
++            (ThirdPeriodPolicy::Native, 1100, "form"),
++            (ThirdPeriodPolicy::StoredNothing, 777, "ladder"),
++            (ThirdPeriodPolicy::StoredHome, 777, "ladder"),
++            (ThirdPeriodPolicy::PopulatedNothing, 1, "form"),
++            (ThirdPeriodPolicy::PopulatedHome, HOME_OPENER[0], "form"),
++        ] {
++            let passes = run(&asked, policy, 17);
++            let pass = &passes[0];
++            let trace = to_value(&pass.third_period).expect("restore trace");
++            let carry = to_value(&pass.job_carry).expect("carry trace");
++            let selected = &carry["restore_lookup"];
++            assert_eq!(raw_words(pass), raw_words(&native[0]));
++            assert_eq!(carry["end"], json!({"reason":"period","index":14}));
++            assert_eq!(selected["index"], 15);
++            assert_eq!(selected["lookup_cursor"], 2);
++            assert_eq!(
++                selected["history"],
++                carry["decisions"][3]["global_history_after"]
++            );
++            assert_eq!(trace["original_token"], 1100);
++            assert_eq!(trace["actual_token"], token);
++            assert_eq!(pass.steps[15].raw[22], token);
++            assert_eq!(selected["outcome"], outcome);
++            assert_eq!(trace["home_form_present"], false);
++            if policy == ThirdPeriodPolicy::Native {
++                assert_eq!(trace["state_lookup"], serde_json::Value::Null);
++                assert_eq!(trace["original_lookup"], *selected);
++            } else {
++                assert_eq!(trace["state_lookup"], *selected);
++            }
++            if policy == ThirdPeriodPolicy::StoredNothing {
++                assert!(selected["rows"]
++                    .as_array()
++                    .expect("rows")
++                    .iter()
++                    .any(|row| row["entries"][0]["status"] == "rejected_non_eos"));
++            }
++            if policy.populate() {
++                assert_eq!(trace["placements"][0]["status"], "installed");
++                assert_eq!(trace["placements"][1]["status"], "installed");
++                if let Some(other) = &placements {
++                    assert_eq!(other, &trace["placements"]);
++                }
++                placements = Some(trace["placements"].clone());
++                assert_eq!(selected["winner"]["token"], token);
++            }
++            if policy == ThirdPeriodPolicy::PopulatedHome {
++                assert_eq!(pass.steps[16].raw[2], 9);
++                assert_eq!(pass.steps[16].raw[21..23], [NO_WORD, HOME_OPENER[1]]);
++                assert_eq!(pass.steps[16].raw, pass.steps[16].proposal_raw);
++            }
++            println!(
++                "{}",
++                json!({
++                    "fixture":"third_period_one_lookup",
++                    "third_period":trace,
++                    "restore_raw":pass.steps[15].raw,
++                    "next_raw":pass.steps.get(16).map(|step| step.raw),
++                    "terminal":pass.terminal
++                })
++            );
++        }
++        assert_eq!(asked.rows.len(), row_count);
++        put_form_row(
++            &mut asked,
++            HOME_FORM,
++            &global,
++            617,
++            false,
++            &[Entry::Token(HOME_OPENER[0])],
++        );
++        put_form_row(&mut asked, FORM, &global, 617, false, &[Entry::Token(1)]);
++        for (policy, token) in [
++            (ThirdPeriodPolicy::StoredNothing, 1),
++            (ThirdPeriodPolicy::StoredHome, HOME_OPENER[0]),
++            (ThirdPeriodPolicy::PopulatedNothing, 1),
++            (ThirdPeriodPolicy::PopulatedHome, HOME_OPENER[0]),
++        ] {
++            let passes = run(&asked, policy, 17);
++            let trace = to_value(&passes[0].third_period).expect("restore trace");
++            assert_eq!(trace["actual_token"], token);
++            assert_eq!(trace["state_lookup"]["winner"]["token"], token);
++            if policy.populate() {
++                assert_eq!(trace["placements"][0]["status"], "collision");
++                assert_eq!(trace["placements"][1]["status"], "collision");
++            }
++            println!(
++                "{}",
++                json!({"fixture":"third_period_stored_and_collision","third_period":trace})
++            );
++        }
++        Ok(())
+     }
+ 
+     #[test]
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -0,0 +1,149 @@
++use super::home_entry::HOME_OPENER;
++use super::job_carry::address;
++use super::remaining_form::{FormState, HOME_FORM};
++use super::{saved, Asked, Entry, FormLookup, HeldKey, HeldRow, History, Named, Place, ROW_RIGHT};
++
++#[derive(Clone, Copy, PartialEq, Eq, serde::Serialize)]
++#[serde(rename_all = "kebab-case")]
++pub enum ThirdPeriodPolicy {
++    Native,
++    StoredNothing,
++    StoredHome,
++    PopulatedNothing,
++    PopulatedHome,
++}
++
++impl ThirdPeriodPolicy {
++    pub(super) fn state(self) -> Option<FormState> {
++        match self {
++            Self::Native => None,
++            Self::StoredNothing | Self::PopulatedNothing => Some(FormState::Nothing),
++            Self::StoredHome | Self::PopulatedHome => Some(FormState::Home),
++        }
++    }
++
++    pub(super) fn populate(self) -> bool {
++        matches!(self, Self::PopulatedNothing | Self::PopulatedHome)
++    }
++}
++
++pub(super) trait RowOverlay {
++    fn row(&self, key: &HeldKey) -> Option<&HeldRow>;
++}
++
++pub(super) struct ThirdPeriodRows {
++    placements: Vec<Placement>,
++    overlay: Vec<(HeldKey, HeldRow)>,
++}
++
++#[derive(serde::Serialize)]
++struct Placement {
++    form: Option<u32>,
++    history: [u32; 8],
++    tail: u32,
++    empty: bool,
++    entry: [u32; 5],
++    right: u32,
++    wrong: u32,
++    status: &'static str,
++}
++
++impl ThirdPeriodRows {
++    pub(super) fn new(
++        asked: &Asked,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++    ) -> Self {
++        let mut rows = Self {
++            placements: Vec::with_capacity(2),
++            overlay: Vec::with_capacity(2),
++        };
++        let history_words = history.address();
++        let history_address = address(history);
++        let (tail, _) = history.tails(at.ahead());
++        let eos_form = forms.iter().copied().find(|&form| form != HOME_FORM);
++        for (form, token) in [(eos_form, asked.eos), (Some(HOME_FORM), HOME_OPENER[0])] {
++            let entry = Entry::Token(token);
++            let status = match form.map(|form| HeldKey {
++                form,
++                history: history_words,
++                tail,
++                empty,
++            }) {
++                None => "form_absent",
++                Some(key) if asked.rows.contains_key(&key) => "collision",
++                Some(key) => {
++                    let mut row = HeldRow::default();
++                    row.entry[0] = entry;
++                    row.count[0] = ROW_RIGHT;
++                    rows.overlay.push((key, row));
++                    "installed"
++                }
++            };
++            rows.placements.push(Placement {
++                form,
++                history: history_address,
++                tail,
++                empty,
++                entry: saved::entry_fields(entry),
++                right: ROW_RIGHT,
++                wrong: 0,
++                status,
++            });
++        }
++        rows
++    }
++}
++
++impl RowOverlay for ThirdPeriodRows {
++    fn row(&self, key: &HeldKey) -> Option<&HeldRow> {
++        self.overlay
++            .iter()
++            .find(|(placed, _)| placed == key)
++            .map(|(_, row)| row)
++    }
++}
++
++#[derive(serde::Serialize)]
++pub struct ThirdPeriodTrace {
++    policy: ThirdPeriodPolicy,
++    original_lookup: FormLookup,
++    state_lookup: Option<FormLookup>,
++    placements: Vec<Placement>,
++    home_form_present: bool,
++    original_token: Option<u32>,
++    original_source: Option<usize>,
++    actual_token: Option<u32>,
++    actual_source: Option<usize>,
++}
++
++impl ThirdPeriodTrace {
++    pub(super) fn new(
++        policy: ThirdPeriodPolicy,
++        original_lookup: FormLookup,
++        original: Option<Named>,
++        state_lookup: Option<FormLookup>,
++        rows: Option<ThirdPeriodRows>,
++        forms: &[u32],
++        actual: Option<Named>,
++    ) -> Self {
++        Self {
++            policy,
++            original_lookup,
++            state_lookup,
++            placements: rows.map_or_else(Vec::new, |rows| rows.placements),
++            home_form_present: forms.contains(&HOME_FORM),
++            original_token: original.map(|named| named.token),
++            original_source: original.and_then(|named| named.source),
++            actual_token: actual.map(|named| named.token),
++            actual_source: actual.and_then(|named| named.source),
++        }
++    }
++
++    pub(super) fn emitted(&mut self, named: Named) {
++        self.actual_token = Some(named.token);
++        self.actual_source = named.source;
++    }
++}

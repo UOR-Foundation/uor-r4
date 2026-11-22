@@ -57,3 +57,4 @@ docs/labs/cpu-training-pilot-phase-termination-2026-11-04/evidence-attempt-1/con
 
 # The archived native diff includes single-space context lines for blank Rust source lines.
 docs/labs/question-causal-state/source-witness-retry/native.patch whitespace=-blank-at-eol
+docs/labs/question-causal-state/third-period-lookup/native.patch whitespace=-blank-at-eol
