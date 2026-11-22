@@ -1,21 +1,24 @@
 --- a/mvm.rs
 +++ b/mvm.rs
-@@ -15,3 +15,3 @@
+@@ -15 +15 @@
+-use crate::lexlean_generated::r4_connected_studio::{
++use crate::lexlean_admission::r4_connected_studio::{
+@@ -19,5 +19,4 @@
+-use crate::lexlean_generated::r4_secops_audit::{admit_sandbox_write, SandboxAdmissionOutcome};
 -use crate::lexlean_generated::r4_spiralcore_vsock::{
 -    admit_guest_socket, admit_host_egress, admit_rv64_elf, admit_spiralcore_frame,
 -    EgressPolicyCheck, EgressVerdict, Elf64HeaderSummary, ElfAdmission, FrameVerdict,
-+use crate::spiralcore_vsock::r4_spiralcore_vsock::{
-+    admit_guest_socket, admit_host_egress, admit_spiralcore_frame,
-+    EgressPolicyCheck, EgressVerdict, ElfAdmission, FrameVerdict,
-@@ -38 +38 @@
+-    SocketAdmission, SpiralCoreFrame,
++use crate::lexlean_admission::r4_secops_audit::{admit_sandbox_write, SandboxAdmissionOutcome};
++use crate::lexlean_admission::r4_spiralcore_vsock::{
++    admit_guest_socket, admit_host_egress, admit_spiralcore_frame, EgressPolicyCheck,
++    EgressVerdict, ElfAdmission, FrameVerdict, SocketAdmission, SpiralCoreFrame,
+@@ -51 +50 @@
 -static INITRAMFS_IMAGE: &[u8] = include_bytes!("mvm_initramfs.bin");
 +static INITRAMFS_IMAGE: &[u8] = crate::mvm_initramfs::MVM_INITRAMFS;
-@@ -104 +104 @@
--    pub fn to_bytes(&self) -> [u8; 16] {
-+    pub fn to_bytes(self) -> [u8; 16] {
-@@ -161,0 +162 @@
+@@ -399,0 +399 @@
 +    next_sector: u32,
-@@ -206,43 +207,4 @@
+@@ -495,43 +495,4 @@
 -    if bytes.len() < 64 {
 -        return ElfAdmission::RefusedBadMagic;
 -    }
@@ -63,26 +66,407 @@
 +        Ok(_) => ElfAdmission::ElfAdmitted,
 +        Err(refusal) => refusal,
 +    }
-@@ -510,0 +473 @@
+@@ -738,0 +700,45 @@
++    /// List normalized guest file paths matching `prefix`.
++    pub fn list_guest_paths(&self, prefix: &str) -> Vec<String> {
++        let norm_prefix = if prefix.is_empty() || prefix == "/" {
++            "/".to_string()
++        } else {
++            Self::normalize_guest_path("/", prefix)
++        };
++        self.inodes
++            .keys()
++            .filter(|k| {
++                norm_prefix == "/"
++                    || k.as_str() == norm_prefix.as_str()
++                    || k.starts_with(&format!("{}/", norm_prefix.trim_end_matches('/')))
++            })
++            .cloned()
++            .collect()
++    }
++
++    /// Remove a regular guest file or symlink, refusing protected canonical and system paths.
++    pub fn remove_guest_file(&mut self, path: &str) -> Result<(), MvmError> {
++        let norm = Self::normalize_guest_path("/", path);
++        if norm == "/"
++            || norm == "/bin"
++            || norm.starts_with("/bin/")
++            || norm == "/sbin"
++            || norm.starts_with("/sbin/")
++            || norm == "/usr"
++            || norm == "/usr/bin"
++            || norm.starts_with("/usr/bin/")
++            || norm.starts_with("/usr/include/")
++            || norm == "/workspace"
++            || Self::is_protected_canonical_guest_path(&norm)
++        {
++            return Err(MvmError::CanonicalPathProtected(norm));
++        }
++        if let Some(rel) = norm.strip_prefix("/workspace/") {
++            self.synced_workspace_paths.remove(rel);
++            self.workspace_diff_baseline.remove(rel);
++        }
++        if self.inodes.remove(&norm).is_none() {
++            return Err(MvmError::NotFound(norm));
++        }
++        Ok(())
++    }
++
+@@ -1010,0 +1017 @@
 +            next_sector: self.next_sector,
-@@ -519,0 +483 @@
+@@ -1020,0 +1028,127 @@
 +        self.next_sector = snap.next_sector;
-@@ -801,0 +766,3 @@
++    }
++
++    /// Encode a complete, self-verifying Copy-on-Write snapshot for OPFS persistence.
++    pub fn export_cow_snapshot_bytes(&self) -> Result<Vec<u8>, String> {
++        #[derive(serde::Serialize)]
++        struct CowWireMeta<'a> {
++            state_sha256: &'a str,
++            dirs: &'a BTreeSet<String>,
++            inodes: &'a BTreeMap<String, GuestInode>,
++            installed_packages: &'a BTreeMap<String, InstalledPackageMeta>,
++            current_cwd: &'a str,
++            synced_workspace_paths: &'a BTreeSet<String>,
++            dirty_sectors: &'a BTreeSet<u32>,
++            next_sector: u32,
++        }
++
++        let state_sha256 = self.cow_state_sha256();
++        let meta = CowWireMeta {
++            state_sha256: &state_sha256,
++            dirs: &self.dirs,
++            inodes: &self.inodes,
++            installed_packages: &self.installed_packages,
++            current_cwd: &self.current_cwd,
++            synced_workspace_paths: &self.synced_workspace_paths,
++            dirty_sectors: &self.dirty_sectors,
++            next_sector: self.next_sector,
++        };
++        let meta_json = serde_json::to_vec(&meta).map_err(|e| format!("cow serialize: {e}"))?;
++        let mut out = Vec::with_capacity(16 + meta_json.len() + self.cow_sectors.len() * 1024);
++        out.extend_from_slice(b"UORCOW01");
++        out.extend_from_slice(&(meta_json.len() as u32).to_le_bytes());
++        out.extend_from_slice(&meta_json);
++        out.extend_from_slice(&(self.cow_sectors.len() as u32).to_le_bytes());
++        for (&sector_id, sector) in &self.cow_sectors {
++            let trimmed_len = sector
++                .iter()
++                .rposition(|&b| b != 0)
++                .map_or(0, |idx| idx + 1);
++            out.extend_from_slice(&sector_id.to_le_bytes());
++            out.extend_from_slice(&(trimmed_len as u32).to_le_bytes());
++            out.extend_from_slice(&sector[..trimmed_len]);
++        }
++        Ok(out)
++    }
++
++    /// Restore a binary Copy-on-Write snapshot, validating header bounds and SHA-256 state digest.
++    pub fn import_cow_snapshot_bytes(&mut self, bytes: &[u8]) -> Result<(), String> {
++        #[derive(serde::Deserialize)]
++        struct CowWireMetaOwned {
++            state_sha256: String,
++            dirs: BTreeSet<String>,
++            inodes: BTreeMap<String, GuestInode>,
++            installed_packages: BTreeMap<String, InstalledPackageMeta>,
++            current_cwd: String,
++            synced_workspace_paths: BTreeSet<String>,
++            dirty_sectors: BTreeSet<u32>,
++            next_sector: u32,
++        }
++
++        if bytes.len() < 16 || &bytes[..8] != b"UORCOW01" {
++            return Err("invalid UORCOW01 snapshot header".to_string());
++        }
++        let meta_len = u32::from_le_bytes([bytes[8], bytes[9], bytes[10], bytes[11]]) as usize;
++        let mut cur = 12usize;
++        let meta_end = cur
++            .checked_add(meta_len)
++            .ok_or_else(|| "snapshot metadata length overflow".to_string())?;
++        let meta_slice = bytes
++            .get(cur..meta_end)
++            .ok_or_else(|| "truncated snapshot metadata".to_string())?;
++        let meta: CowWireMetaOwned =
++            serde_json::from_slice(meta_slice).map_err(|e| format!("bad snapshot metadata: {e}"))?;
++        cur = meta_end;
++
++        let count_bytes = bytes
++            .get(cur..cur + 4)
++            .ok_or_else(|| "missing snapshot sector count".to_string())?;
++        let sector_count =
++            u32::from_le_bytes([count_bytes[0], count_bytes[1], count_bytes[2], count_bytes[3]])
++                as usize;
++        cur += 4;
++
++        let mut cow_sectors = BTreeMap::new();
++        for _ in 0..sector_count {
++            let hdr = bytes
++                .get(cur..cur + 8)
++                .ok_or_else(|| "truncated snapshot sector header".to_string())?;
++            cur += 8;
++            let sector_id = u32::from_le_bytes([hdr[0], hdr[1], hdr[2], hdr[3]]);
++            let trimmed_len = u32::from_le_bytes([hdr[4], hdr[5], hdr[6], hdr[7]]) as usize;
++            if trimmed_len > MVM_COW_SECTOR_BYTES {
++                return Err(format!("snapshot sector {sector_id} exceeds 64 KB"));
++            }
++            let payload_end = cur
++                .checked_add(trimmed_len)
++                .ok_or_else(|| "snapshot sector length overflow".to_string())?;
++            let payload = bytes
++                .get(cur..payload_end)
++                .ok_or_else(|| "truncated snapshot sector payload".to_string())?;
++            cur = payload_end;
++            let mut full = vec![0u8; MVM_COW_SECTOR_BYTES];
++            full[..trimmed_len].copy_from_slice(payload);
++            cow_sectors.insert(sector_id, full);
++        }
++        if cur != bytes.len() {
++            return Err("trailing bytes in UORCOW01 snapshot".to_string());
++        }
++
++        let backup = self.clone();
++        self.dirs = meta.dirs;
++        self.inodes = meta.inodes;
++        self.installed_packages = meta.installed_packages;
++        if !meta.current_cwd.is_empty() {
++            self.current_cwd = meta.current_cwd.clone();
++            self.env_vars.insert("PWD".to_string(), meta.current_cwd);
++        }
++        self.synced_workspace_paths = meta.synced_workspace_paths;
++        self.dirty_sectors = meta.dirty_sectors;
++        self.next_sector = meta.next_sector;
++        self.cow_sectors = cow_sectors;
++
++        if self.cow_state_sha256() != meta.state_sha256 {
++            *self = backup;
++            return Err("UORCOW01 snapshot state SHA-256 verification failed".to_string());
++        }
++        Ok(())
+@@ -1941,0 +2076,3 @@
 +        if payload.len() > SPIRALCORE_MAX_PAYLOAD {
 +            return Err(MvmError::FrameRejected(FrameVerdict::RefusedPayloadTooLarge));
 +        }
-@@ -834 +801 @@
+@@ -1975 +2112 @@
 -        if wire.len() < end {
 +        if wire.len() != end {
-@@ -1046,5 +1013 @@
+@@ -4545 +4682 @@
+-    /// Formal R4.MvmPolyglotToolchain execute in-guest `cargo` / `rustc` against `/workspace` Rust sources (`R4-67`).
++    /// Refuse in-guest `cargo` / `rustc` honestly (no fake AST evaluator or guest Rust toolchain).
+@@ -4549,2 +4686,2 @@
+-        args: &[String],
+-        working_cwd: &str,
++        _args: &[String],
++        _working_cwd: &str,
+@@ -4552,2 +4689,4 @@
+-        use crate::lexlean_generated::r4_mvm_polyglot_toolchain::{
+-            admit_cargo_terminal_subcommand, PolyglotToolchainVerdict,
++        let tool = if prog == "rustc" || prog.ends_with("/rustc") {
++            "rustc"
++        } else {
++            "cargo"
+@@ -4555,189 +4694,6 @@
+-
+-        let is_rustc = prog == "rustc" || prog.ends_with("/rustc");
+-        if args.is_empty()
+-            || args
+-                .iter()
+-                .any(|a| a == "--version" || a == "-V" || a == "version")
+-        {
+-            let banner = if is_rustc {
+-                "rustc 1.97.1-mvm-uor (riscv64gc-unknown-linux-gnu)\n"
+-            } else if args.is_empty() {
+-                "Rust's package manager (in-MVM AST engine: check, test, clippy, build, run, --version)\n"
+-            } else {
+-                "cargo 1.97.1-mvm-uor (wasm-ast-eval)\n"
+-            };
+-            return Ok(StageExecBytesOutcome::ok_text(banner.to_string()));
+-        }
+-
+-        let touches_protected = args.iter().any(|arg| {
+-            if arg.starts_with('-') {
+-                return false;
+-            }
+-            let norm = Self::normalize_guest_path(working_cwd, arg);
+-            Self::is_protected_canonical_guest_path(&norm)
+-        });
+-
+-        if is_rustc {
+-            let verdict = admit_cargo_terminal_subcommand(true, touches_protected);
+-            if verdict == PolyglotToolchainVerdict::RefusedProtectedPathToolchainMutation {
+-                return Ok(StageExecBytesOutcome::err(
+-                    1,
+-                    "rustc: RefusedProtectedPathToolchainMutation\n".to_string(),
+-                ));
+-            }
+-            let mut target_rs: Option<String> = None;
+-            let mut idx = 0usize;
+-            while idx < args.len() {
+-                let a = args[idx].as_str();
+-                if matches!(a, "-o" | "--crate-type" | "--edition" | "-C" | "-L") {
+-                    idx += 2;
+-                    continue;
+-                }
+-                if !a.starts_with('-') && a.ends_with(".rs") {
+-                    target_rs = Some(Self::normalize_guest_path(working_cwd, a));
+-                    break;
+-                }
+-                idx += 1;
+-            }
+-            let Some(rs_norm) = target_rs else {
+-                return Ok(StageExecBytesOutcome::err(
+-                    1,
+-                    "rustc: expected a `.rs` input file\n".to_string(),
+-                ));
+-            };
+-            let Some(bytes) = self.read_guest_file(&rs_norm) else {
+-                return Ok(StageExecBytesOutcome::err(
+-                    1,
+-                    format!("rustc: couldn't read `{rs_norm}`: No such file\n"),
+-                ));
+-            };
+-            let rel = rs_norm
+-                .strip_prefix("/workspace/")
+-                .unwrap_or(rs_norm.as_str())
+-                .to_string();
+-            let rep = crate::wasm_ast_eval::execute_workspace_cargo(
+-                "check",
+-                "",
+-                &[(rel, String::from_utf8_lossy(&bytes).into_owned())],
+-            );
+-            let mut out = rep.terminal_output;
+-            if !out.ends_with('\n') {
+-                out.push('\n');
+-            }
+-            return if rep.status == "ok" {
+-                Ok(StageExecBytesOutcome::ok_text(out))
+-            } else {
+-                Ok(StageExecBytesOutcome::err(1, out))
+-            };
+-        }
+-
+-        let raw_sub = args[0].as_str();
+-        let mapped_sub = match raw_sub {
+-            "check" | "c" => Some("check"),
+-            "test" | "t" => Some("test"),
+-            "clippy" => Some("clippy"),
+-            "build" | "b" => Some("check"),
+-            "run" | "r" => Some("run"),
+-            _ => None,
+-        };
+-        let verdict = admit_cargo_terminal_subcommand(mapped_sub.is_some(), touches_protected);
+-        match verdict {
+-            PolyglotToolchainVerdict::RefusedProtectedPathToolchainMutation => {
+-                return Ok(StageExecBytesOutcome::err(
+-                    1,
+-                    "cargo: RefusedProtectedPathToolchainMutation\n".to_string(),
+-                ));
+-            }
+-            PolyglotToolchainVerdict::RefusedUnsupportedToolchainSubcommand => {
+-                return Ok(StageExecBytesOutcome::err(
+-                    101,
+-                    format!(
+-                        "cargo: RefusedUnsupportedToolchainSubcommand: `{raw_sub}` (supported: check, test, clippy, build, run, --version)\n"
+-                    ),
+-                ));
+-            }
+-            _ => {}
+-        }
+-
+-        let eval_sub = mapped_sub.unwrap_or("check");
+-        let mut filter = String::new();
+-        let mut idx = 1usize;
+-        while idx < args.len() {
+-            let a = args[idx].as_str();
+-            if a == "--" {
+-                idx += 1;
+-                continue;
+-            }
+-            if matches!(
+-                a,
+-                "-p" | "--package" | "--bin" | "--test" | "--manifest-path" | "-j" | "--jobs"
+-            ) {
+-                idx += 2;
+-                continue;
+-            }
+-            if !a.starts_with('-') && filter.is_empty() {
+-                filter = a.to_string();
+-            }
+-            idx += 1;
+-        }
+-
+-        let mut rs_paths: Vec<String> = self
+-            .inodes
+-            .keys()
+-            .filter(|k| {
+-                k.starts_with("/workspace/")
+-                    && k.ends_with(".rs")
+-                    && !Self::is_protected_canonical_guest_path(k)
+-            })
+-            .cloned()
+-            .collect();
+-        rs_paths.sort();
+-
+-        let mut rs_files: Vec<(String, String)> = Vec::with_capacity(rs_paths.len());
+-        for p in rs_paths {
+-            if let Some(bytes) = self.read_guest_file(&p) {
+-                let rel = p
+-                    .strip_prefix("/workspace/")
+-                    .unwrap_or(p.as_str())
+-                    .to_string();
+-                rs_files.push((rel, String::from_utf8_lossy(&bytes).into_owned()));
+-            }
+-        }
+-        if rs_files.is_empty() {
+-            return Ok(StageExecBytesOutcome::err(
+-                101,
+-                "cargo: no `.rs` source files found under `/workspace`\n".to_string(),
+-            ));
+-        }
+-
+-        let rep = crate::wasm_ast_eval::execute_workspace_cargo(eval_sub, &filter, &rs_files);
+-        let mut term = rep.terminal_output;
+-        if !term.is_empty() && !term.ends_with('\n') {
+-            term.push('\n');
+-        }
+-        if rep.status == "ok" {
+-            let mut combined = term;
+-            if !rep.stdout.is_empty() && !combined.contains(&rep.stdout) {
+-                combined.push_str(&rep.stdout);
+-                if !combined.ends_with('\n') {
+-                    combined.push('\n');
+-                }
+-            }
+-            Ok(StageExecBytesOutcome {
+-                exit_code: 0,
+-                stdout: combined.into_bytes(),
+-                stderr: String::new(),
+-                instructions_retired: rep.total_fuel_consumed,
+-                vsock_frames: Vec::new(),
+-                compiled_elf_machine: None,
+-            })
+-        } else {
+-            Ok(StageExecBytesOutcome {
+-                exit_code: 101,
+-                stdout: rep.stdout.into_bytes(),
+-                stderr: term,
+-                instructions_retired: rep.total_fuel_consumed,
+-                vsock_frames: Vec::new(),
+-                compiled_elf_machine: None,
+-            })
+-        }
++        Ok(StageExecBytesOutcome::err(
++            127,
++            format!(
++                "{tool}: unavailable inside RV64IMAC MVM sandbox (no AST evaluator or guest Rust toolchain installed; use cc for in-sandbox RV64 C compilation)\n"
++            ),
++        ))
+@@ -4775,4 +4731 @@
 -        let adm = admit_elf64_riscv(&elf);
 -        if adm != ElfAdmission::ElfAdmitted {
 -            return Err(MvmError::ElfRejected(adm));
 -        }
--
 +        let image = crate::elf::parse(&elf, proc_state.ram.len()).map_err(MvmError::ElfRejected)?;
-@@ -1054,10 +1017 @@
--
+@@ -4784,8 +4737 @@
 -        let entry = u64::from_le_bytes([
 -            elf[24], elf[25], elf[26], elf[27], elf[28], elf[29], elf[30], elf[31],
 -        ]);
@@ -91,9 +475,8 @@
 -        ]) as usize;
 -        let phentsize = u16::from_le_bytes([elf[54], elf[55]]) as usize;
 -        let phnum = u16::from_le_bytes([elf[56], elf[57]]) as usize;
--
 +        let entry = image.entry;
-@@ -1065,55 +1019,3 @@
+@@ -4794,57 +4740,4 @@
 -        for i in 0..phnum {
 -            let off = phoff + i * phentsize;
 -            let p_type = u32::from_le_bytes([elf[off], elf[off + 1], elf[off + 2], elf[off + 3]]);
@@ -149,6 +532,20 @@
 -            if seg_end > max_end {
 -                max_end = seg_end;
 -            }
+-        }
+-
 +        for segment in image.segments {
 +            proc_state.write_bytes(segment.address, segment.data)?;
 +            max_end = max_end.max(segment.end);
++        }
+@@ -5859 +5752 @@
+-                use crate::lexlean_generated::r4_mvm_linux_container::MvmSocketVerdict;
++                use crate::lexlean_admission::r4_mvm_linux_container::MvmSocketVerdict;
+@@ -5900 +5793 @@
+-                use crate::lexlean_generated::r4_mvm_linux_container::MvmSocketVerdict;
++                use crate::lexlean_admission::r4_mvm_linux_container::MvmSocketVerdict;
+@@ -6208,2 +6101,2 @@
+-    ) -> crate::lexlean_generated::r4_mvm_linux_container::MvmSocketVerdict {
+-        use crate::lexlean_generated::r4_mvm_linux_container::{admit_mvm_socket, MvmNetworkMode};
++    ) -> crate::lexlean_admission::r4_mvm_linux_container::MvmSocketVerdict {
++        use crate::lexlean_admission::r4_mvm_linux_container::{admit_mvm_socket, MvmNetworkMode};
