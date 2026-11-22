@@ -882,6 +882,13 @@ impl HeldRow {
             .filter(|&slot| self.count[slot] > 0)
             .map(|slot| (self.entry[slot], self.count[slot]))
     }
+    /// Live slots with their counts, in no order: for what a row holds
+    /// whatever its ranking.
+    fn live(&self) -> impl Iterator<Item = (Entry, u32)> + '_ {
+        (0..MAX_SLOTS)
+            .filter(|&slot| self.count[slot] > 0)
+            .map(|slot| (self.entry[slot], self.count[slot]))
+    }
     /// The first ranked slot, right at least `least` times, that names
     /// anything here. Its place is the one any such slot read that token
     /// from, so a token slot a copy agrees with still carries the copy on.
@@ -1110,13 +1117,55 @@ pub struct Asked {
     routes: std::sync::OnceLock<route::Routes>,
     /// The frames of the told turns among the kept forms, read out on the
     /// first routed read. Not saved: the forms and rows hold them.
-    frames: std::sync::OnceLock<route::Frames>,
+    frames: std::sync::OnceLock<Scanned>,
     /// Every token a read of a kept turn holds as itself
     /// ([`Asked::told_key`]). Read out on the first routed read, not saved.
     held: std::sync::OnceLock<Vec<u32>>,
     /// Where the kept turns are placed after told turns already read
     /// ([`Asked::placed`]). Not saved.
     placements: Placements,
+}
+
+/// Tokens marked as met, read back once each in order. A token past
+/// [`TOLD_UNHELD`] is no id of the vocabulary and is kept apart.
+#[derive(Debug, Default)]
+struct Marks {
+    bits: Vec<u64>,
+    past: Vec<u32>,
+}
+
+impl Marks {
+    fn mark(&mut self, token: u32) {
+        if token >= TOLD_UNHELD {
+            self.past.push(token);
+            return;
+        }
+        let word = (token / 64) as usize;
+        if word >= self.bits.len() {
+            self.bits.resize(word + 1, 0);
+        }
+        self.bits[word] |= 1 << (token % 64);
+    }
+    fn sorted(mut self) -> Vec<u32> {
+        self.past.sort_unstable();
+        self.past.dedup();
+        let mut tokens: Vec<u32> = (0..self.bits.len() as u32 * 64)
+            .filter(|token| self.bits[(token / 64) as usize] >> (token % 64) & 1 == 1)
+            .collect();
+        tokens.extend(self.past);
+        tokens
+    }
+}
+
+/// What one pass over the rows reads out for the routed read
+/// ([`Asked::scanned`]).
+#[derive(Debug, Clone)]
+struct Scanned {
+    frames: route::Frames,
+    /// Of the rows under the kept turns' forms: the tokens they give, the
+    /// words their pointers name and the tokens ahead they are keyed by,
+    /// in order.
+    under: Vec<u32>,
 }
 
 /// The placements kept beside a reader, by [`Asked::told_key`]: for each
@@ -1886,28 +1935,12 @@ impl Asked {
     pub fn told_key(&self, told: &[u32], limit: usize) -> Vec<u32> {
         let held = self.held.get_or_init(|| {
             let routes = self.routes();
-            let mut held = self.frames().tokens();
-            let mut forms: Vec<u32> = Vec::new();
+            let scanned = self.scanned();
+            let mut held = scanned.frames.tokens();
             for kept in 0..routes.len() {
-                let turn = routes.turn(kept);
-                held.extend(turn);
-                forms.extend(self.read_under(turn, turn.len()));
+                held.extend(routes.turn(kept));
             }
-            forms.sort_unstable();
-            forms.dedup();
-            for (key, row) in &self.rows {
-                if forms.binary_search(&key.form).is_err() {
-                    continue;
-                }
-                held.push(key.tail);
-                held.extend(row.ranked(self.stand.reads.precise).filter_map(
-                    |(entry, _)| match entry {
-                        Entry::Token(token) => Some(token),
-                        Entry::Pointer { before, .. } => Some(u32::from(before)),
-                        _ => None,
-                    },
-                ));
-            }
+            held.extend(&scanned.under);
             held.extend([self.eos, self.bos]);
             held.sort_unstable();
             held.dedup();
@@ -1942,6 +1975,12 @@ impl Asked {
     /// written under the most specific kept forms of its turn alone, so
     /// these are the frames that leave least out. Empty beside a trunk key.
     pub fn frames(&self) -> &route::Frames {
+        &self.scanned().frames
+    }
+    /// The frames ([`Asked::frames`]) and what the rows under the kept
+    /// turns' forms hold as itself ([`Asked::told_key`]), read out in one
+    /// pass over the rows.
+    fn scanned(&self) -> &Scanned {
         self.frames.get_or_init(|| {
             let start = History::default().address();
             let told = |form: u32| {
@@ -1972,26 +2011,55 @@ impl Asked {
                     (head, tail)
                 });
             let frames = route::Frames::of(frames, self.eos);
+            // The forms a kept turn is read under.
+            let routes = self.routes();
+            let mut forms: Vec<u32> = (0..routes.len())
+                .flat_map(|kept| {
+                    let turn = routes.turn(kept);
+                    self.read_under(turn, turn.len())
+                })
+                .collect();
+            forms.sort_unstable();
+            forms.dedup();
             // The wording alone: tokens the frames keep that no held row
             // gives as a token. A value is copied into the reply, so a
             // token TRAIN told and never gave was never seen in a value.
-            let mut given: Vec<u32> = self
-                .rows
-                .values()
-                .flat_map(|row| row.ranked(self.stand.reads.precise))
-                .filter_map(|(entry, count)| match entry {
-                    Entry::Token(token) if count >= ROW_RIGHT => Some(token),
-                    _ => None,
-                })
-                .collect();
-            given.sort_unstable();
-            given.dedup();
+            // The same pass takes, of the rows under the kept turns' forms,
+            // the tokens they give, the words their pointers name and the
+            // tokens ahead they are keyed by.
+            let mut given = Marks::default();
+            let mut under = Marks::default();
+            for (key, row) in &self.rows {
+                let kept = forms.binary_search(&key.form).is_ok();
+                if kept {
+                    under.mark(key.tail);
+                }
+                for (entry, count) in row.live() {
+                    match entry {
+                        Entry::Token(token) => {
+                            if count >= ROW_RIGHT {
+                                given.mark(token);
+                            }
+                            if kept {
+                                under.mark(token);
+                            }
+                        }
+                        Entry::Pointer { before, .. } if kept => under.mark(u32::from(before)),
+                        _ => {}
+                    }
+                }
+            }
+            let given = given.sorted();
+            let under = under.sorted();
             let wording = frames
                 .tokens()
                 .into_iter()
                 .filter(|token| given.binary_search(token).is_err())
                 .collect();
-            frames.telling(wording)
+            Scanned {
+                frames: frames.telling(wording),
+                under,
+            }
         })
     }
     /// As [`Asked::reply_traced`] with the routes taken first, and the
@@ -2993,6 +3061,20 @@ mod tests {
             .filter(|&slot| row.count[slot] > 0)
             .map(|slot| [row.pointer[slot], row.count[slot]])
             .collect()
+    }
+
+    #[test]
+    fn marked_tokens_are_read_back_once_each_in_order() {
+        let met = [70u32, 3, AT_START, 64, 3, 0, AT_START, 4_000, 63];
+        let mut marks = Marks::default();
+        for token in met {
+            marks.mark(token);
+        }
+        let mut sorted = met.to_vec();
+        sorted.sort_unstable();
+        sorted.dedup();
+        assert_eq!(marks.sorted(), sorted);
+        assert_eq!(Marks::default().sorted(), Vec::<u32>::new());
     }
 
     #[test]
