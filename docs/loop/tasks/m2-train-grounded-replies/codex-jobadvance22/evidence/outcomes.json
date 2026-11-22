@@ -1,0 +1,1986 @@
+{
+  "all": [
+    {
+      "arm": "native",
+      "pass": "first",
+      "rows": 384,
+      "exact": 256,
+      "stop": 128,
+      "continue": 128,
+      "pairs": 128,
+      "eos": 384,
+      "retried": 384,
+      "complete_value": 256,
+      "target": [
+        {
+          "value": "assistant_successor",
+          "n": 256
+        },
+        {
+          "value": "original_user_entry",
+          "n": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": [
+            16,
+            1,
+            1608,
+            1730
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1,
+            1787,
+            1730
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1,
+            2701,
+            1605
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1,
+            2914,
+            677
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1,
+            3861,
+            677
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            16,
+            1,
+            3964,
+            1605
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            17,
+            1,
+            438,
+            1588
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            17,
+            1,
+            914,
+            1588
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            267,
+            1074
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            499,
+            1765
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            1955,
+            1344
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            2583,
+            924
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            2612,
+            1344
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            3561,
+            924
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            3663,
+            1765
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            1,
+            3904,
+            1074
+          ],
+          "n": 8
+        }
+      ],
+      "movements": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": "both_exact",
+          "n": 256
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "pass": "returned",
+      "rows": 384,
+      "exact": 256,
+      "stop": 128,
+      "continue": 128,
+      "pairs": 128,
+      "eos": 384,
+      "retried": 384,
+      "complete_value": 256,
+      "target": [
+        {
+          "value": "assistant_successor",
+          "n": 256
+        },
+        {
+          "value": "boundary_absent",
+          "n": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": [
+            2,
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        }
+      ],
+      "movements": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": "both_exact",
+          "n": 256
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "pass": "first",
+      "rows": 384,
+      "exact": 256,
+      "stop": 128,
+      "continue": 128,
+      "pairs": 128,
+      "eos": 384,
+      "retried": 384,
+      "complete_value": 256,
+      "target": [
+        {
+          "value": "assistant_successor",
+          "n": 256
+        },
+        {
+          "value": "original_user_successor",
+          "n": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": [
+            17,
+            2,
+            16,
+            677
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            17,
+            2,
+            16,
+            1605
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            17,
+            2,
+            16,
+            1730
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            18,
+            2,
+            16,
+            1588
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            18,
+            2,
+            2236,
+            1588
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            16,
+            924
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            16,
+            1074
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            16,
+            1344
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            16,
+            1765
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            70,
+            924
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            272,
+            1765
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            878,
+            1074
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            19,
+            2,
+            1010,
+            1344
+          ],
+          "n": 8
+        }
+      ],
+      "movements": [
+        {
+          "value": 1,
+          "n": 128
+        },
+        {
+          "value": "both_exact",
+          "n": 256
+        }
+      ]
+    },
+    {
+      "arm": "advance",
+      "pass": "returned",
+      "rows": 384,
+      "exact": 256,
+      "stop": 128,
+      "continue": 128,
+      "pairs": 128,
+      "eos": 384,
+      "retried": 384,
+      "complete_value": 256,
+      "target": [
+        {
+          "value": "assistant_successor",
+          "n": 256
+        },
+        {
+          "value": "boundary_absent",
+          "n": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": [
+            2,
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        }
+      ],
+      "movements": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": "both_exact",
+          "n": 256
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "exact": 0,
+          "stop": 0,
+          "continue": 0,
+          "pairs": 0,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 0,
+          "target": [
+            {
+              "value": "original_user_entry",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                16,
+                1,
+                1608,
+                1730
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1,
+                1787,
+                1730
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1,
+                2701,
+                1605
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1,
+                2914,
+                677
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1,
+                3861,
+                677
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                16,
+                1,
+                3964,
+                1605
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                17,
+                1,
+                438,
+                1588
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                17,
+                1,
+                914,
+                1588
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                267,
+                1074
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                499,
+                1765
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                1955,
+                1344
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                2583,
+                924
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                2612,
+                1344
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                3561,
+                924
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                3663,
+                1765
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                1,
+                3904,
+                1074
+              ],
+              "n": 8
+            }
+          ],
+          "movements": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 0,
+          "stop": 0,
+          "continue": 0,
+          "pairs": 0,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 0,
+          "target": [
+            {
+              "value": "boundary_absent",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                2,
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ],
+          "movements": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "pass": "first",
+          "rows": 128,
+          "exact": 0,
+          "stop": 0,
+          "continue": 0,
+          "pairs": 0,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 0,
+          "target": [
+            {
+              "value": "original_user_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                17,
+                2,
+                16,
+                677
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                17,
+                2,
+                16,
+                1605
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                17,
+                2,
+                16,
+                1730
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                18,
+                2,
+                16,
+                1588
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                18,
+                2,
+                2236,
+                1588
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                16,
+                924
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                16,
+                1074
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                16,
+                1344
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                16,
+                1765
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                70,
+                924
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                272,
+                1765
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                878,
+                1074
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                19,
+                2,
+                1010,
+                1344
+              ],
+              "n": 8
+            }
+          ],
+          "movements": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 0,
+          "stop": 0,
+          "continue": 0,
+          "pairs": 0,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 0,
+          "target": [
+            {
+              "value": "boundary_absent",
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": [
+                2,
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ],
+          "movements": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "pass": "first",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "pass": "first",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "advance",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 128,
+          "stop": 64,
+          "continue": 64,
+          "pairs": 64,
+          "eos": 128,
+          "retried": 128,
+          "complete_value": 128,
+          "target": [
+            {
+              "value": "assistant_successor",
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "movements": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "6cd9da8c988a4624179468ac5160471ab4015ca77d289597b5b136e348b1fcd3",
+      "pair": "p0-a0-w0-job",
+      "intent": "continue",
+      "ending": "job",
+      "prompt_length": 144,
+      "native": [
+        {
+          "exact": false,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 1074,
+            "source": 11,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 267,
+              "source": 12,
+              "incoming_cursor": 11,
+              "lookup_cursor": 11,
+              "action": "released",
+              "kind": 1,
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": false,
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 12,
+              "tail": 4294967294,
+              "tier": "shared",
+              "token": 267
+            }
+          },
+          "first_wrong": {
+            "index": 18,
+            "relative": 1,
+            "expected": 267,
+            "actual": 1074,
+            "step": {
+              "index": 18,
+              "action": "released",
+              "entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "kind": 1,
+              "form": 1223,
+              "emitted": 1074,
+              "source": 11,
+              "incoming_cursor": 11,
+              "lookup_cursor": 11,
+              "readback": 1074
+            }
+          },
+          "before_retry": {
+            "index": 16,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "eos",
+          "decision_index": null,
+          "target": null,
+          "next_lookup": null,
+          "first_wrong": {
+            "index": 2,
+            "relative": null,
+            "expected": 435,
+            "actual": 262,
+            "step": {
+              "index": 2,
+              "action": "before_slot",
+              "entry": [
+                2,
+                7,
+                1,
+                0,
+                1541
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 262,
+              "source": 89,
+              "incoming_cursor": 136,
+              "lookup_cursor": 136,
+              "readback": 262
+            }
+          },
+          "before_retry": {
+            "index": 2,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "advance": [
+        {
+          "exact": false,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 12,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "job_value_advance",
+            "kind": 7,
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 1074,
+              "source": 11,
+              "incoming_cursor": 12,
+              "lookup_cursor": 12,
+              "action": "released",
+              "kind": 1,
+              "entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": false,
+              "entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                174,
+                3590328320,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 11,
+              "tail": 4294967294,
+              "tier": "shared",
+              "token": 1074
+            }
+          },
+          "first_wrong": {
+            "index": 19,
+            "relative": 2,
+            "expected": 878,
+            "actual": 1074,
+            "step": {
+              "index": 19,
+              "action": "released",
+              "entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "kind": 1,
+              "form": 1223,
+              "emitted": 1074,
+              "source": 11,
+              "incoming_cursor": 12,
+              "lookup_cursor": 12,
+              "readback": 1074
+            }
+          },
+          "before_retry": {
+            "index": 16,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": false,
+          "terminal": "eos",
+          "decision_index": null,
+          "target": null,
+          "next_lookup": null,
+          "first_wrong": {
+            "index": 2,
+            "relative": null,
+            "expected": 435,
+            "actual": 262,
+            "step": {
+              "index": 2,
+              "action": "before_slot",
+              "entry": [
+                2,
+                7,
+                1,
+                0,
+                1541
+              ],
+              "kind": 0,
+              "form": 1223,
+              "emitted": 262,
+              "source": 89,
+              "incoming_cursor": 136,
+              "lookup_cursor": 136,
+              "readback": 262
+            }
+          },
+          "before_retry": {
+            "index": 2,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ac6305057bafc739302cee8649f154313c1d7ec821f4b4af04a47d126de4558d",
+      "pair": "p0-a0-w0-now",
+      "intent": "continue",
+      "ending": "now",
+      "prompt_length": 144,
+      "native": [
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 148,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 149,
+              "incoming_cursor": 148,
+              "lookup_cursor": 148,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": false,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 149,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 1,
+            "form": 123,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 148,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 149,
+              "incoming_cursor": 148,
+              "lookup_cursor": 148,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": true,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 149,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 16,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "advance": [
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 148,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 149,
+              "incoming_cursor": 148,
+              "lookup_cursor": 148,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": false,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 149,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 1,
+            "form": 123,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 148,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 149,
+              "incoming_cursor": 148,
+              "lookup_cursor": 148,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": true,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 149,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 16,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ]
+    },
+    {
+      "id": "a6f6fb313ec1fccc0d4074608eac5882b22d477acef2f158b2dbd8f54ee026a0",
+      "pair": "p0-a0-w0-present",
+      "intent": "continue",
+      "ending": "present",
+      "prompt_length": 149,
+      "native": [
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 153,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 154,
+              "incoming_cursor": 153,
+              "lookup_cursor": 153,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": false,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 154,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 1,
+            "form": 123,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 153,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 154,
+              "incoming_cursor": 153,
+              "lookup_cursor": 153,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": true,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 154,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 16,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ],
+      "advance": [
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 153,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 154,
+              "incoming_cursor": 153,
+              "lookup_cursor": 153,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": false,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 154,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 1,
+            "form": 123,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        },
+        {
+          "exact": true,
+          "terminal": "eos",
+          "decision_index": 18,
+          "target": {
+            "index": 18,
+            "emitted": 267,
+            "source": 153,
+            "incoming_cursor": 11,
+            "lookup_cursor": 11,
+            "action": "released",
+            "kind": 1,
+            "entry": [
+              4,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "next_lookup": {
+            "step": {
+              "index": 19,
+              "emitted": 878,
+              "source": 154,
+              "incoming_cursor": 153,
+              "lookup_cursor": 153,
+              "action": "released",
+              "kind": 0,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223
+            },
+            "winner": {
+              "empty": true,
+              "entry": [
+                4,
+                0,
+                0,
+                0,
+                0
+              ],
+              "form": 1223,
+              "form_index": 0,
+              "history": [
+                0,
+                0,
+                1432256,
+                33558528,
+                0,
+                0,
+                0,
+                1
+              ],
+              "source": 154,
+              "tail": 4294967294,
+              "tier": "own",
+              "token": 878
+            }
+          },
+          "first_wrong": null,
+          "before_retry": {
+            "index": 16,
+            "form": 1223,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          }
+        }
+      ]
+    }
+  ]
+}

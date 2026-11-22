@@ -1,0 +1,7 @@
+# Independent raw reply and address scoring
+
+The scorer verifies the capture and raw result seals before reading the answer references. The #4162 original-user arm must match the new native arm for each full result after removal of the added observation. Both fixed third-period states are checked on all 384 histories, then scored by matched and crossed intent, with exactness requiring EOS.
+
+Eligibility is reconstructed from a readback of the first user fact and the selected native output. The first copy must establish the same physical fact through its delimiter. The repeated entry must come from that fact's first value address. Only the immediately following native decision can advance, and only when its inherited cursor, lookup cursor, proposal source and emitted source all repeat address 11. Address 12 must lie in the original value span. The advance's raw emitted token is read back against the actual prompt tape. The scorer compares preceding raw transitions, the target's unchanged native proposal, and the next inherited cursor. The reference is used separately to score the emitted stream and identify its first error, including an omitted token with or without an exhaustion decision.
+
+Unmodified passes are compared in full, including terminal status, misses, reply and retry metadata. The earliest unresolved miss is compared for modified passes, and the retry decision is independently read back from unresolved miss events. First and retained replies are scored separately, including same-scenario stop and continue pairs.
