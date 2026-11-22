@@ -65,35 +65,20 @@ It does not show the model can plan, or that the stores compose. There is no que
 answer needs both stores together ("how long after the dentist is my review?"), and the calendar has
 no recurrence: "every Monday" is one event, not a rule.
 
-## A residual, measured
+## A residual, and the guard that closed it
 
-Asked on its own, "when is my car service?" with only a car MOT in the calendar abstains, three runs
-of three. Asked after several scheduling questions, the same conversation answers **"Your car MOT is
-on December 4"** — a different event substituted for the one asked about. The identity rule in the
-prompt reduces it but does not remove it, and the effect is context: the model stays in the mode the
-last few turns set.
+Asked on its own, "when is my car service?" with only a car MOT in the calendar abstained, three runs
+of three. Asked after several scheduling questions, the same conversation answered **"Your car MOT is
+on December 4"** -- a different event substituted for the one asked about. The prompt rule against
+substitution reduced it but did not remove it; the effect is context, and a prompt cannot be relied on
+against it.
 
-That is recorded rather than smoothed over: the suite does not contain such a run, so its 10/10 does
-not cover this case. The durable fix is the same shape as the date fix — let the store decide whether
-a question names an event, and abstain when no event title carries the words the question used —
-rather than asking the prompt to be careful.
+The fix is in code. A question that contains a scheduling word ("when", "day", "coming", a weekday, a
+month, "due") is checked against the vocabulary the stores actually hold -- every word of every
+entity, relation, value and event title. If it names a thing no store has, the turn abstains before
+the model is asked. Questions without a scheduling word are left alone, because an advisory question
+("who do I call when the boiler breaks?") may legitimately reason across notes, and that case still
+passes.
 
-## Reproduce
-
-```bash
-cd .worktrees/codex-read-binding
-CARGO_TARGET_DIR=local/probe-target cargo build --release --locked \
-  -p uor-r4-integer --bin calendar --bin open-memory
-CARGO_TARGET_DIR=local/probe-target cargo test --release --locked -p uor-r4-integer --lib calendar
-
-# the two suites; each needs the 14B on 127.0.0.1:8088 and a fixed today
-python3 scripts/general_agent_eval.py --suite mixed  --out /tmp/opencode/agent-mixed.json
-python3 scripts/general_agent_eval.py --suite memory --out /tmp/opencode/agent-memory.json
-
-# one conversation, both tools, printed plainly
-python3 scripts/general_agent.py --today 2026-11-22 --json < example-agent.txt
-```
-
-Eight `calendar` tests cover impossible dates and times, weekday resolution and the round trip
-through the day count, ordering within a day, the next event after a time, inclusive ranges, and
-stable ids under cancelling. 212 library tests pass.
+The exact failing conversation now abstains, and the suites are unchanged: mixed 10/10, memory 6/6
+with and without the calendar.

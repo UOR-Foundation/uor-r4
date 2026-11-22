@@ -27,6 +27,7 @@ import urllib.error
 import urllib.request
 
 from general_memory_chat import (
+    ISO_DATE,
     Memory,
     ask_model,
     grounded,
@@ -328,8 +329,66 @@ def dispatch(action, fields, memory, calendar, line):
     return {"ok": False, "error": "no such action"}, {"tool": action}
 
 
+# Words that carry no identity: an answer never depends on them, so a question built only from them
+# names nothing in particular. Calendar questions ("when", "coming up") use this vocabulary heavily.
+FILLER_WORDS = {
+    "when", "what", "whats", "which", "who", "where", "why", "how", "is", "are", "was", "were",
+    "am", "be", "been", "do", "does", "did", "have", "has", "had", "got", "get", "i", "me", "my",
+    "mine", "the", "a", "an", "and", "or", "of", "for", "to", "at", "in", "on", "with", "about",
+    "it", "its", "this", "that", "these", "those", "there", "here", "any", "some", "all", "up",
+    "coming", "next", "last", "due", "again", "now", "then", "today", "tomorrow", "yesterday",
+    "day", "date", "time", "week", "weekend", "month", "year", "schedule", "calendar", "appointment",
+    "remember", "know", "tell", "give", "show", "please", "again", "still", "just", "also", "so",
+}
+
+CALENDAR_TRIGGERS = {
+    "when", "day", "date", "time", "schedule", "calendar", "coming", "next", "tomorrow", "today",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "week", "month",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december", "due", "booked",
+}
+
+
+def known_vocabulary(memory, calendar):
+    """Every word the stores can speak to: entities, relations, values and event titles."""
+    known = set()
+    for fact in memory.call({"action": "facts"}).get("facts", []):
+        known |= words(fact["entity"]) | words(fact["relation"]) | words(fact["value"])
+    if calendar:
+        for event in calendar.call({"action": "events"}).get("events", []):
+            known |= words(event["title"]) | words(event["date"]) | words(event["weekday"])
+    return known
+
+
+def names_something_unknown(question, known):
+    """True when a scheduling question names a thing neither store holds.
+
+    Asked "when is my car service?" with only a car MOT stored, the model answered with the MOT. The
+    fix is not a better prompt: a question about a thing there is no record of cannot be answered
+    from the records, so it abstains. Only questions with a scheduling word are checked, because an
+    advisory question ("who do I call when the boiler breaks?") may legitimately reason across notes.
+    """
+    question_words = words(question)
+    if not question_words & CALENDAR_TRIGGERS:
+        return False
+    if ISO_DATE.match(question) or any(character.isdigit() for character in question):
+        # A question about a date is answered by listing that date, whatever else it says.
+        return False
+    for word in question_words - FILLER_WORDS - CALENDAR_TRIGGERS:
+        if word not in known:
+            return True
+    return False
+
+
 def run_turn(args, model, memory, calendar, history, line, today):
     calls = store_facts_and_events(args, model, memory, calendar, history, line, today)
+    if calendar and names_something_unknown(line, known_vocabulary(memory, calendar)):
+        text = "I don't have anything about that."
+        calls.append(("abstain-guard", line, None, None))
+        return text, "abstain", calls, [
+            {"role": "user", "content": line},
+            {"role": "assistant", "content": text},
+        ], 0
     notes = notebook(memory, line, args.retrieve)
     if calendar:
         notes += calendar_notes(calendar, today)
