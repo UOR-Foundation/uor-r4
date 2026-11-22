@@ -1123,11 +1123,14 @@ fn reader(args: &[String]) -> Result<(), String> {
         // The told turns are read as their nearest frames first, as the
         // routed read takes them; `told` counts them a row.
         let mut told = Vec::with_capacity(panel.len());
+        let mut bound = Vec::with_capacity(panel.len());
         let routes: Vec<serde_json::Value> = panel
             .iter()
             .map(|row| {
-                let (prompt, frames) = reader.asked.frames().route(&row.prompt);
+                let (prompt, frames, turns) =
+                    reader.asked.told_read(&reader.ladder, &row.prompt, limit);
                 told.push(frames);
+                bound.push(turns);
                 match reader.asked.routed(&reader.ladder, &prompt, limit) {
                     Some((_, how)) => {
                         serde_json::json!([how.turn, how.distance, how.tied, how.next])
@@ -1141,6 +1144,9 @@ fn reader(args: &[String]) -> Result<(), String> {
         report["wording_alone"] = serde_json::json!(reader.asked.frames().wording());
         report["told_rows"] = serde_json::json!(told.iter().filter(|&&count| count > 0).count());
         report["told"] = serde_json::json!(told);
+        report["bound"] = serde_json::json!(bound);
+        report["bindings"] =
+            serde_json::json!(reader.asked.bindings(&reader.ladder, limit).as_ref());
         report["kept_turns"] = serde_json::json!(reader.asked.routes().len());
         // The kept turns in table order, and each row's asked turn's
         // distance to every one of them.
@@ -1151,7 +1157,7 @@ fn reader(args: &[String]) -> Result<(), String> {
         report["placed"] = serde_json::json!(panel
             .iter()
             .map(|row| {
-                let (prompt, _) = reader.asked.frames().route(&row.prompt);
+                let (prompt, _, _) = reader.asked.told_read(&reader.ladder, &row.prompt, limit);
                 let first = kept.turn_start(&prompt, prompt.len());
                 reader.asked.placed(&reader.ladder, &prompt[..first], limit)
             })
@@ -1161,7 +1167,7 @@ fn reader(args: &[String]) -> Result<(), String> {
         report["placed_differs"] = serde_json::json!(panel
             .iter()
             .filter(|row| {
-                let (prompt, _) = reader.asked.frames().route(&row.prompt);
+                let (prompt, _, _) = reader.asked.told_read(&reader.ladder, &row.prompt, limit);
                 let told = &prompt[..kept.turn_start(&prompt, prompt.len())];
                 let (_, placed) = reader.asked.placed(&reader.ladder, told, limit);
                 placed != reader.asked.placed_read(&reader.ladder, told, limit)
@@ -1188,7 +1194,7 @@ fn reader(args: &[String]) -> Result<(), String> {
         report["apart"] = serde_json::json!(panel
             .iter()
             .map(|row| {
-                let (prompt, _) = reader.asked.frames().route(&row.prompt);
+                let (prompt, _, _) = reader.asked.told_read(&reader.ladder, &row.prompt, limit);
                 let first = kept.turn_start(&prompt, prompt.len());
                 kept.apart(&prompt[first..])
             })
@@ -1469,7 +1475,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
     let host: Vec<_> = prompts
         .iter()
         .map(|prompt| {
-            let (framed, _) = reader.asked.frames().route(prompt);
+            let (framed, _, _) = reader.asked.told_read(&reader.ladder, prompt, limit);
             let read = reader
                 .asked
                 .routed(&reader.ladder, &framed, limit)
@@ -1557,6 +1563,8 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "kept_frames": reader.asked.frames().len(),
         "gpu_prompts_read_to_place_the_kept_turns": gpu.placing,
         "gpu_prompts_read_again_routed": gpu.routed,
+        "gpu_prompts_read_to_bind_the_told_turns": gpu.binding,
+        "bound": gpu.ways.iter().map(|way| way.bound).collect::<Vec<_>>(),
         "first_places_looked_up_on_the_host": gpu.looked_up,
         "replies": gpu.reads.iter().map(|read| read.reply.clone()).collect::<Vec<_>>(),
         "routes": gpu.ways.iter().map(route).collect::<Vec<_>>(),

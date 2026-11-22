@@ -85,6 +85,8 @@ pub enum Asks {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Way {
     pub told: u32,
+    /// Told turns read as a frame told with them ([`super::Asked::bound`]).
+    pub bound: u32,
     pub asked: Option<Routed>,
 }
 
@@ -265,16 +267,8 @@ impl Frames {
     /// token order: told and also given in replies, as "job is" and "live
     /// in" are. `None` where no frame reads the turn.
     pub fn tells<'a>(&self, turn: &'a [u32]) -> Option<(Vec<u32>, &'a [u32])> {
-        let reads = |frame: &&Frame| {
-            turn.len() > frame.head.len() + frame.tail.len()
-                && turn.starts_with(&frame.head)
-                && turn.ends_with(&frame.tail)
-        };
-        let frame = self
-            .frames
-            .iter()
-            .filter(reads)
-            .max_by_key(|frame| (frame.head.len(), frame.tail.len()))?;
+        let (index, run) = self.stands(turn)?;
+        let frame = &self.frames[index];
         let mut names: Vec<u32> = frame
             .head
             .iter()
@@ -283,8 +277,41 @@ impl Frames {
             .collect();
         names.sort_unstable();
         names.dedup();
-        let run = &turn[frame.head.len()..turn.len() - frame.tail.len()];
         Some((names, run))
+    }
+    /// The frame a told turn stands as, and the run it holds: the frame of
+    /// the longest head the turn begins with, the turn ending in its tail
+    /// with a run between (the longest tail of those).
+    pub fn stands<'a>(&self, turn: &'a [u32]) -> Option<(usize, &'a [u32])> {
+        let reads = |frame: &Frame| {
+            turn.len() > frame.head.len() + frame.tail.len()
+                && turn.starts_with(&frame.head)
+                && turn.ends_with(&frame.tail)
+        };
+        let (index, frame) = self
+            .frames
+            .iter()
+            .enumerate()
+            .filter(|(_, frame)| reads(frame))
+            .max_by_key(|(_, frame)| (frame.head.len(), frame.tail.len()))?;
+        let run = &turn[frame.head.len()..turn.len() - frame.tail.len()];
+        Some((index, run))
+    }
+    /// A run told in frame `frame`: its head, the run and its tail.
+    pub fn read_as(&self, frame: usize, run: &[u32]) -> Vec<u32> {
+        let frame = &self.frames[frame];
+        let mut read = frame.head.clone();
+        read.extend(run);
+        read.extend(&frame.tail);
+        read
+    }
+    /// Tokens the heads of two frames share.
+    pub fn heads_shared(&self, left: usize, right: usize) -> u32 {
+        shared(&self.sorted[left], &self.sorted[right])
+    }
+    /// Whether two frames end in the same tail.
+    pub fn tails_alike(&self, left: usize, right: usize) -> bool {
+        self.frames[left].tail == self.frames[right].tail
     }
     /// What the turns of `told` (each closed by an EOS) tell, as
     /// [`Frames::tells`] reads them: each set of names once, with the runs

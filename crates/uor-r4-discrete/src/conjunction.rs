@@ -33,6 +33,7 @@ use std::collections::HashMap;
 
 pub mod batch;
 pub mod bind;
+pub mod cotold;
 pub mod flat;
 pub mod free;
 pub mod route;
@@ -1125,6 +1126,8 @@ pub struct Asked {
     /// Where the kept turns are placed after told turns already read
     /// ([`Asked::placed`]). Not saved.
     placements: Placements,
+    /// The frame each told turn is bound to ([`Asked::bound`]). Not saved.
+    cotold: cotold::Bound,
 }
 
 /// Tokens marked as met, read back once each in order. A token past
@@ -1268,6 +1271,7 @@ impl Asked {
             frames: Default::default(),
             held: Default::default(),
             placements: Default::default(),
+            cotold: Default::default(),
         }
     }
     pub fn forms(&self) -> usize {
@@ -1970,19 +1974,7 @@ impl Asked {
     /// token, the copied tokens apart, as long as no place falls to the
     /// ladder, which reads the tokens themselves.
     pub fn told_key(&self, told: &[u32], limit: usize) -> Vec<u32> {
-        let held = self.held.get_or_init(|| {
-            let routes = self.routes();
-            let scanned = self.scanned();
-            let mut held = scanned.frames.tokens();
-            for kept in 0..routes.len() {
-                held.extend(routes.turn(kept));
-            }
-            held.extend(&scanned.under);
-            held.extend([self.eos, self.bos]);
-            held.sort_unstable();
-            held.dedup();
-            held
-        });
+        let held = self.held_tokens();
         let mut unheld: Vec<u32> = Vec::new();
         let mut key: Vec<u32> = told
             .iter()
@@ -2002,6 +1994,23 @@ impl Asked {
             .collect();
         key.push(limit as u32);
         key
+    }
+    /// Every token a read of a kept turn holds as itself
+    /// ([`Asked::told_key`]), in token order.
+    fn held_tokens(&self) -> &[u32] {
+        self.held.get_or_init(|| {
+            let routes = self.routes();
+            let scanned = self.scanned();
+            let mut held = scanned.frames.tokens();
+            for kept in 0..routes.len() {
+                held.extend(routes.turn(kept));
+            }
+            held.extend(&scanned.under);
+            held.extend([self.eos, self.bos]);
+            held.sort_unstable();
+            held.dedup();
+            held
+        })
     }
     /// The frames of the turns TRAIN told: the kept forms with a run left
     /// out whose reply TRAIN gave as nothing (the row at the reply's first
@@ -2109,12 +2118,13 @@ impl Asked {
         prompt: &[u32],
         limit: usize,
     ) -> (Vec<u32>, Vec<String>, route::Way) {
-        let (prompt, told) = self.frames().route(prompt);
+        let (prompt, told, bound) = self.told_read(ladder, prompt, limit);
         let routed = self.routed(ladder, &prompt, limit);
         let read = routed.as_ref().map_or(&prompt, |(tokens, _)| tokens);
         let (reply, _, trace) = self.reply_traced(ladder, read, limit);
         let way = route::Way {
             told,
+            bound,
             asked: routed.map(|(_, how)| how),
         };
         (reply, trace, way)

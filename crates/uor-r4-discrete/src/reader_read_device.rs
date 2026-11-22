@@ -197,6 +197,7 @@ impl Read {
             reply: &self.reply,
             first,
             whole: self.status == STATUS_READ,
+            rows: self.words.chunks(STEP_WORDS).all(|step| step[0] < 2),
         }
     }
 }

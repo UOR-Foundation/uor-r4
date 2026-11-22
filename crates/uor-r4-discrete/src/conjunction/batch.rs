@@ -33,6 +33,8 @@ pub struct Seen<'a> {
     /// The reader read every place: it did not stop where only the host
     /// reads on.
     pub whole: bool,
+    /// Held rows alone named every token of the reply.
+    pub rows: bool,
 }
 
 /// A batch of prompts read by routes.
@@ -45,6 +47,8 @@ pub struct Batch<T> {
     pub ways: Vec<route::Way>,
     /// Prompts read to place the kept turns.
     pub placing: usize,
+    /// Prompts read to bind the told turns.
+    pub binding: usize,
     /// Prompts read again after their asked turn was routed.
     pub routed: usize,
     /// Prompts whose first place the host looked up, the batch read not
@@ -65,10 +69,50 @@ pub fn routed<T: Clone>(
         .iter()
         .map(|prompt| asked.frames().route(prompt))
         .collect();
+    // The frames bound ([`Asked::bindings`]), where a told turn of some
+    // prompt stands as a frame: one batch reads every kept turn after the
+    // binding run told in every frame.
+    let stands = |prompt: &[u32]| {
+        super::cotold::told_turns(prompt, asked.eos())
+            .into_iter()
+            .any(|turn| asked.frames().stands(turn).is_some())
+    };
+    let binding = if framed.iter().any(|(prompt, _)| stands(prompt)) {
+        asked.binding_asks()
+    } else {
+        Vec::new()
+    };
+    let mut bindings: Vec<Option<usize>> = Vec::new();
+    if !binding.is_empty() {
+        let asks: Vec<&[u32]> = binding.iter().map(Vec::as_slice).collect();
+        let reads = read(&asks)?;
+        if reads.len() != asks.len() {
+            return Err(crate::Error::Invalid(
+                "a batch read gave another count of reads".into(),
+            ));
+        }
+        if reads.iter().any(|read| !seen(read).whole) {
+            return Err(crate::Error::Invalid(
+                "a kept turn was not read whole by the batch reader".into(),
+            ));
+        }
+        let run = asked.binding_run();
+        bindings = asked.bindings_by(&|frame, kept| {
+            let read = seen(&reads[frame * routes.len() + kept]);
+            read.rows && super::cotold::holds(read.reply, &run)
+        });
+    }
+    let framed: Vec<(Vec<u32>, u32, u32)> = framed
+        .iter()
+        .map(|(prompt, told)| {
+            let (prompt, bound) = asked.bound_with(prompt, &bindings);
+            (prompt, *told, bound)
+        })
+        .collect();
     // The told turns to place the kept turns after, each once.
     let mut tolds: Vec<&[u32]> = framed
         .iter()
-        .filter_map(|(prompt, _)| asked.routable(prompt))
+        .filter_map(|(prompt, _, _)| asked.routable(prompt))
         .map(|(told, _)| told)
         .collect();
     tolds.sort_unstable();
@@ -85,7 +129,7 @@ pub fn routed<T: Clone>(
         .collect();
     let first: Vec<&[u32]> = framed
         .iter()
-        .map(|(prompt, _)| prompt.as_slice())
+        .map(|(prompt, _, _)| prompt.as_slice())
         .chain(placing.iter().map(Vec::as_slice))
         .collect();
     let mut reads = read(&first)?;
@@ -105,7 +149,7 @@ pub fn routed<T: Clone>(
     let mut finals: Vec<Vec<u32>> = Vec::with_capacity(framed.len());
     let mut ways = Vec::with_capacity(framed.len());
     let mut again = Vec::new();
-    for (index, (prompt, told_frames)) in framed.iter().enumerate() {
+    for (index, (prompt, told_frames, told_bound)) in framed.iter().enumerate() {
         let answered = match seen(&reads[index]).first {
             First::Row => true,
             First::Other => false,
@@ -128,6 +172,7 @@ pub fn routed<T: Clone>(
             });
         ways.push(route::Way {
             told: *told_frames,
+            bound: *told_bound,
             asked: how.as_ref().map(|(_, how)| *how),
         });
         match how {
@@ -158,6 +203,7 @@ pub fn routed<T: Clone>(
         reads,
         ways,
         placing: placing.len(),
+        binding: binding.len(),
         routed: again.len(),
         looked_up,
     })
@@ -185,6 +231,7 @@ impl HostRead {
             reply: &self.reply,
             first,
             whole: true,
+            rows: self.words.chunks(super::STEP_WORDS).all(|step| step[0] < 2),
         }
     }
 }
