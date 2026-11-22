@@ -4,8 +4,10 @@
 //! abstained. Nothing is generated: a returned value was stated earlier and is copied out verbatim,
 //! which is the mechanism measured in `slot-address-check` and `slot-table-build`.
 //!
-//! Usage: `memory-chat --table TABLE.json` then one utterance per line on stdin.
-//! A line ending in `?` is a question; anything else is a statement.
+//! Usage: `memory-chat [--artifact ARTIFACT --tokenizer TOKENIZER] [--table TABLE.json]` then one
+//! utterance per line on stdin. A line ending in `?` is a question; anything else is a statement.
+//! The artifact's `/18` tagger is used when no table file is given. The trunk fallback is off
+//! unless `--trunk` is passed: a memory chat that cannot answer abstains rather than generating.
 
 use std::io::{BufRead, Write};
 
@@ -19,6 +21,9 @@ fn main() -> std::process::ExitCode {
     let mut tokenizer: Option<String> = None;
     let mut protocol: u8 = 2;
     let mut reply_tokens: usize = 24;
+    // The trunk is a diagnostic fallback and is off by default: a memory chat that cannot answer
+    // abstains rather than letting a generated model invent (22 Nov).
+    let mut trunk = false;
     let mut batch: Option<(String, String)> = None;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
@@ -26,6 +31,7 @@ fn main() -> std::process::ExitCode {
             "--table" => table_path = args.next(),
             "--artifact" => artifact = args.next(),
             "--tokenizer" => tokenizer = args.next(),
+            "--trunk" => trunk = true,
             "--protocol" => protocol = args.next().and_then(|v| v.parse().ok()).unwrap_or(2),
             "--reply-tokens" => reply_tokens = args.next().and_then(|v| v.parse().ok()).unwrap_or(24),
             "--batch" => {
@@ -127,8 +133,8 @@ fn main() -> std::process::ExitCode {
             return std::process::ExitCode::FAILURE;
         }
     };
-    let mut chat = match (&model, &tokenizer) {
-        (Some(model), Some(tokenizer)) => match StackChat::from_tokenizer_path(
+    let mut chat = match (&model, &tokenizer, trunk) {
+        (Some(model), Some(tokenizer), true) => match StackChat::from_tokenizer_path(
             model,
             std::path::Path::new(tokenizer),
             protocol,
@@ -141,6 +147,10 @@ fn main() -> std::process::ExitCode {
         },
         _ => None,
     };
+    if batch.is_some() && chat.is_none() {
+        eprintln!("--batch generates trunk replies and needs --trunk with --artifact and --tokenizer");
+        return std::process::ExitCode::FAILURE;
+    }
 
     // Batch mode: generate one reply per prompt into JSONL, with the reference beside it, so the
     // chat gate can be graded offline. The memory is not consulted here — this measures the trunk.

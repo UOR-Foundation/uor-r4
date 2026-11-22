@@ -236,6 +236,10 @@ slot-table-build --corpus donor-bank.jsonl --out tagger-table.json --min-count 3
 corpus: 237,468 user questions, 28,307 labelled by exactly one attribute; table: 56 words
 ```
 
+The v5 gate below then exposed the city verb **move**; adding its six forms to the hypothesis and
+refitting kept all six under the same margin rule: **29,887 labelled, 62 words**. The four-seed gate
+is unchanged at 40/40 mechanism and held-out wording, 0/40 control and permuted.
+
 Re-running the gate with that table, four seeds:
 
 | measure | result |
@@ -248,8 +252,10 @@ Re-running the gate with that table, four seeds:
 **One state.** The tagger now rides the artifact under `uor-r4.lut-stack/18`
 (`StackSlotTagger`: the word table, its canonical SHA-256, and the tokenizer's SHA-256);
 `fbs-export --slot-tagger TABLE --slot-tokenizer TOKENIZER` attaches it, and `memory-chat` uses it
-with no `--table` file, refusing a tokenizer whose hash differs. Verified artifact:
-`L6-ask-s2-slot.uorlut`, 12,675,328 B, schema `/18`, 56 words, the Hamming ask heads preserved.
+with no `--table` file, refusing a tokenizer whose hash differs. Verified artifacts:
+`L6-ask-s2-slot.uorlut` (56 words, `a8aa8bfc…`) and the 62-word
+`L6-ask-s2-slot62.uorlut` (`cee22d6a…`, 12,675,328 B), both schema `/18` with the Hamming ask heads
+preserved.
 
 **Two defects the served run exposed, both fixed in the mechanism, not papered over:**
 
@@ -263,8 +269,12 @@ with no `--table` file, refusing a tokenizer whose hash differs. Verified artifa
   `I don't know that. [michael / colour]`; a question outside the closed attribute set still goes
   to the trunk.
 
-**What is still a unit test.** The 40/40 panel is generated (8 entities × 6 attributes, half held
-out by pair), and the store is written per row. It establishes address formation and the store, not
-that real corpus facts arrive in that shape. The product gate is the next item: mine real facts and
-questions from a conversation-level HELD-OUT half of the donor bank, fit the tagger on the TRAIN
-half, and grade the same way with the count-table control.
+**What is still a unit test, and the product gate that replaced it.** The 40/40 panel is generated
+(8 entities × 6 attributes, half held out by pair), and the store is written per row. It establishes
+address formation and the store, not that real corpus facts arrive in that shape. The donor bank
+cannot supply a mined panel at this shape (5 relation facts and 90 possessives in 692,364 prompts,
+mostly templates), so the product gate is the project's frozen `conversational-v5` panel, run through
+the `/18` artifact: **31/64, exact 7/40 (7/7 inside the closed set), abstentions 24/24, paired
+against the best constant 7–0, p = 0.0156**. The 33 exact misses are all attributes outside the
+eight, counted by family; `name` is the largest extension at 16 rows. Full reading and commands:
+`GATE-v5-mechanism-2026-11-21.md`.

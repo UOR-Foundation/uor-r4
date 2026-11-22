@@ -29,7 +29,13 @@ const ATTRS: [(&str, &[&str]); 8] = [
         "colour",
         &["colour", "color", "colours", "colors", "shade", "shades", "hue", "tint", "favourite colour", "favorite color"],
     ),
-    ("city", &["city", "town", "cities", "towns", "live", "lives", "reside", "resides", "located"]),
+    (
+        "city",
+        &[
+            "city", "town", "cities", "towns", "live", "lives", "reside", "resides", "located",
+            "move", "moves", "moved", "moving", "relocate", "relocated",
+        ],
+    ),
     (
         "job",
         &["job", "jobs", "profession", "professions", "occupation", "employed", "career", "work"],

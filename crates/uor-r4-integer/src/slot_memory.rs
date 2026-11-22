@@ -221,10 +221,24 @@ impl SlotMemory {
         let attribute = tagger.attribute_of(statement)?;
         // The value is what follows the last " is " / " in " / " as " marker. Everything before it
         // is where the entity is named.
-        let marker = [" is ", " in ", " as ", " drinks ", " drives ", " plays "]
+        // A verb+preposition marker ("moved to", "lives in") names the value directly; a
+        // generic one ("is", "in") can also introduce a trailing time phrase. The first specific
+        // marker wins, and only a statement without one falls back to the last generic marker.
+        let low = statement.to_lowercase();
+        const SPECIFIC: [&str; 12] = [
+            " moved to ", " went to ", " lives in ", " resides in ", " works as ", " works at ",
+            " was born in ", " drinks ", " drives ", " plays ", " has a pet ", " is called ",
+        ];
+        const GENERIC: [&str; 5] = [" is ", " was ", " in ", " at ", " as "];
+        let specific = SPECIFIC
             .iter()
-            .filter_map(|m| statement.to_lowercase().rfind(m).map(|at| at + m.len()))
-            .max()?;
+            .filter_map(|m| low.find(m).map(|at| at + m.len()))
+            .min();
+        let generic = GENERIC
+            .iter()
+            .filter_map(|m| low.rfind(m).map(|at| at + m.len()))
+            .max();
+        let marker = specific.or(generic)?;
         let entity = statement_entity(statement.get(..marker)?)?;
         let value = statement.get(marker..)?.trim_end_matches(['.', '!', '?']).trim();
         if value.is_empty() {
@@ -241,7 +255,7 @@ mod tests {
 
     fn tagger() -> SlotTagger {
         SlotTagger::from_json(
-            r#"{"colour":"colour","shade":"colour","city":"city","town":"city","live":"city",
+            r#"{"colour":"colour","shade":"colour","city":"city","town":"city","live":"city","move":"city","moved":"city",
                 "job":"job","profession":"job","pet":"pet","companion":"pet",
                 "drink":"drink","beverage":"drink","car":"car","vehicle":"car",
                 "birthday":"birthday","born":"birthday","sport":"sport","hobby":"sport"}"#,
@@ -309,6 +323,25 @@ mod tests {
         assert_eq!(m.typed_miss(&t, "Where does Michael live?"), None);
         // A question outside the closed attribute set is not a memory question.
         assert_eq!(m.typed_miss(&t, "What is the capital of France?"), None);
+    }
+
+    #[test]
+    fn a_specific_marker_beats_a_trailing_time_phrase() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        assert_eq!(
+            m.write_statement(&t, "My aunt Eddie moved to Charlotte in the spring."),
+            Some(("eddie".to_owned(), 1))
+        );
+        assert_eq!(
+            m.write_statement(&t, "My uncle Bradley moved to Cincinnati in the winter."),
+            Some(("bradley".to_owned(), 1))
+        );
+        // The entity is the uncle, not the town; the value is the town, not the season.
+        assert_eq!(
+            m.answer(&t, "Which town did my uncle Bradley move to?"),
+            Some(("bradley", "Cincinnati in the winter"))
+        );
     }
 
     #[test]
