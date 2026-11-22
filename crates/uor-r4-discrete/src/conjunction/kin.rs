@@ -13,12 +13,19 @@
 //! near a word where a stand of the word begins within `window` tokens
 //! before the gram's first token or after its last; each stand of the gram
 //! is counted once a word. The gram is kin to the one word that, of the
-//! words it stands near at least `least` times and more often than chance
-//! (`near * tokens > stands(gram) * stands(word) * 2 * window`), it stands
+//! words it stands near at least `least` times and more than `times` times
+//! as often as chance
+//! (`near * tokens > times * stands(gram) * stands(word) * 2 * window`), it stands
 //! near most for that word's count: the greatest `near / stands(word)`,
 //! compared by cross-multiplying whole numbers, the lower token on a tie.
 //! Nothing is scaled, squashed or normalised, and no word is listed by
 //! hand.
+//!
+//! At once chance a gram that stands everywhere is kin to a word that
+//! stands everywhere: in the D87 slice `Do` stands near `in` about 3 times as
+//! often as chance and ` a` near `has` under twice, where `occupation`,
+//! `profession` and `earn` stand near `job` about 21, 10 and 11 times as
+//! often. `times` is the bar between the two.
 //!
 //! The table holds each kin gram with its word, in gram order, and is kept
 //! in a file of its own beside the reader: it is counted from another
@@ -28,7 +35,7 @@ use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
 
-const MAGIC: &[u8; 8] = b"UORKIN1\0";
+const MAGIC: &[u8; 8] = b"UORKIN2\0";
 /// Most words a count is made for: one bit a word in a window's mark.
 pub const WORDS_MOST: usize = 32;
 /// Longest gram a table may hold: six tokens of 17 bits in a key.
@@ -70,6 +77,7 @@ pub struct Kin {
     pub window: u32,
     pub least: u32,
     pub longest: u32,
+    pub times: u32,
     grams: Vec<(Vec<u32>, u32)>,
 }
 
@@ -100,6 +108,7 @@ impl Kin {
         window: usize,
         least: u32,
         longest: usize,
+        times: u32,
     ) -> Result<(Self, Counted), String> {
         if words.is_empty() || words.len() > WORDS_MOST {
             return Err(format!(
@@ -107,8 +116,8 @@ impl Kin {
                 words.len()
             ));
         }
-        if longest == 0 || longest > LONGEST_MOST || window == 0 || least == 0 {
-            return Err("window and least above 0, longest 1 to 6".into());
+        if longest == 0 || longest > LONGEST_MOST || window == 0 || least == 0 || times == 0 {
+            return Err("window, least and times above 0, longest 1 to 6".into());
         }
         let many = usize::from(u16::MAX) + 1;
         let mut unheld = vec![true; many];
@@ -238,7 +247,8 @@ impl Kin {
                     let chance = u128::from(gram_stands)
                         * u128::from(word_stands[index])
                         * 2
-                        * window as u128;
+                        * window as u128
+                        * u128::from(times);
                     if count < u64::from(least) || u128::from(count) * total <= chance {
                         continue;
                     }
@@ -267,6 +277,7 @@ impl Kin {
             window: window as u32,
             least,
             longest: longest as u32,
+            times,
             grams,
         };
         let counted = Counted {
@@ -279,13 +290,14 @@ impl Kin {
         Ok((kin, counted))
     }
     /// A table of these grams and words, whatever order they are given in.
-    pub fn of(mut grams: Vec<(Vec<u32>, u32)>, window: u32, least: u32, longest: u32) -> Self {
+    pub fn of(mut grams: Vec<(Vec<u32>, u32)>, longest: u32) -> Self {
         grams.sort_unstable();
         grams.dedup_by(|(later, _), (earlier, _)| later == earlier);
         Self {
-            window,
-            least,
+            window: 0,
+            least: 0,
             longest,
+            times: 0,
             grams,
         }
     }
@@ -333,6 +345,7 @@ impl Kin {
             self.window,
             self.least,
             self.longest,
+            self.times,
             self.grams.len() as u32,
         ] {
             bytes.extend(word.to_le_bytes());
@@ -355,7 +368,7 @@ impl Kin {
         let body = bytes
             .len()
             .checked_sub(32)
-            .filter(|&body| body >= MAGIC.len() + 16)
+            .filter(|&body| body >= MAGIC.len() + 20)
             .ok_or_else(refused)?;
         if bytes[..MAGIC.len()] != MAGIC[..] || Sha256::digest(&bytes[..body])[..] != bytes[body..]
         {
@@ -367,7 +380,8 @@ impl Kin {
             at += 4;
             Ok(u32::from_le_bytes([word[0], word[1], word[2], word[3]]))
         };
-        let (window, least, longest, count) = (next()?, next()?, next()?, next()?);
+        let (window, least, longest) = (next()?, next()?, next()?);
+        let (times, count) = (next()?, next()?);
         let mut grams = Vec::with_capacity(count as usize);
         for _ in 0..count {
             let length = next()?;
@@ -393,6 +407,7 @@ impl Kin {
             window,
             least,
             longest,
+            times,
             grams,
         })
     }
@@ -418,7 +433,7 @@ mod tests {
     #[test]
     fn a_gram_is_kin_to_the_word_it_stands_near_beyond_chance() {
         let held = [1, 2, 3, 4, 7, 8];
-        let (kin, counted) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3).unwrap();
+        let (kin, counted) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 1).unwrap();
         // The run 50 51 stands three tokens before 7 and never near 8.
         assert_eq!(kin.word(&[50, 51]), Some(7));
         assert_eq!(kin.word(&[50]), Some(7));
@@ -430,12 +445,19 @@ mod tests {
         // The longest kin gram is taken from each place, one word a gram.
         assert_eq!(kin.words(&[9, 50, 51, 9, 60, 21]), [7, 8]);
         assert_eq!(kin.words(&[51, 50]), [7, 7]);
+        // 50 51 stands near 7 five and two thirds times as often as chance:
+        // kin at four times, no kin at eight.
+        let (four, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 4).unwrap();
+        assert_eq!(four.word(&[50, 51]), Some(7));
+        let (eight, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 8).unwrap();
+        assert_eq!(eight.word(&[50, 51]), None);
+        assert!(eight.is_empty());
     }
 
     #[test]
     fn a_table_is_read_back_and_a_changed_one_refused() {
         let held = [1, 2, 3, 4, 7, 8];
-        let (kin, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3).unwrap();
+        let (kin, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 1).unwrap();
         assert!(!kin.is_empty());
         let bytes = kin.to_bytes();
         assert_eq!(Kin::from_bytes(&bytes).unwrap(), kin);
@@ -444,7 +466,7 @@ mod tests {
         assert!(Kin::from_bytes(&changed).is_err());
         assert!(Kin::from_bytes(&bytes[..bytes.len() - 1]).is_err());
         // Counted twice, the same bytes.
-        let (again, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3).unwrap();
+        let (again, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 1).unwrap();
         assert_eq!(again.to_bytes(), bytes);
     }
 }

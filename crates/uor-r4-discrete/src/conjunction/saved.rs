@@ -1272,7 +1272,7 @@ mod tests {
             wider.extend([93, 38, other as u16, 94, 95, 96, 97, 98]);
             wider.extend([120 + round, 101, 102, 103, 104, 105, 106, 107]);
         }
-        let (kin, _) = Kin::count(&wider, &held, &words, 4, 8, 3).unwrap();
+        let (kin, _) = Kin::count(&wider, &held, &words, 4, 8, 3, 1).unwrap();
         assert_eq!(kin.word(&[36, 37]), Some(16));
         assert_eq!(kin.word(&[38]), Some(other));
         reader.asked.read_kin(kin);
