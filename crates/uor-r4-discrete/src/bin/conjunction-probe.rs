@@ -1545,16 +1545,23 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
     let mut differ = [0u64; 6];
     let mut status = [0u64; 3];
     let mut marked = 0u64;
+    let mut formless = 0u64;
     let mut first: Option<usize> = None;
     for (index, ((read, reply, words, empty), (routed_reply, _, way))) in
         host.iter().zip(&replied).enumerate()
     {
         let seen = &gpu.reads[index];
+        // No kept form meets the prompt on either side: the kernel stops,
+        // the host's replay reads on from the ladder alone, and the routed
+        // read leaves the reply unread on both. The steps are not compared.
+        let no_form = seen.status == device::STATUS_NO_FORM
+            && !reader.asked.reply(&reader.ladder, read, limit).1;
+        formless += u64::from(no_form);
         let differs = [
             *way != gpu.ways[index],
             *read != gpu.prompts[index],
-            *reply != seen.reply || *routed_reply != gpu.replies[index],
-            *words != seen.words,
+            (!no_form && *reply != seen.reply) || *routed_reply != gpu.replies[index],
+            !no_form && *words != seen.words,
             *empty != seen.empty,
             // The kernel's mark against the host's look at the same place.
             reader.asked.first_answered(read) != seen.first_row,
@@ -1587,7 +1594,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         Some(how) => serde_json::json!([how.turn, how.distance, how.tied, how.next]),
         None => serde_json::Value::Null,
     };
-    let equal = differ == [0; 6] && status[1] == 0 && status[2] == 0;
+    let equal = differ == [0; 6] && status[1] == 0 && status[2] == formless;
     // What each side holds at the first prompt that differs, as it stands.
     let first_sides = first.map(|index| {
         let (read, reply, words, empty) = &host[index];
@@ -1606,7 +1613,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
             "gpu_status": seen.status as u32,
         })
     });
-    let report = serde_json::json!({
+    let mut report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-routed/1",
         "first_prompt_that_differs_sides": first_sides,
         "reader_sha256": sha(&file),
@@ -1649,6 +1656,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "gpu_ms_with_context_and_table_loads": gpu_ms,
         "gpu_kernel_micros": kernel_micros,
     });
+    report["prompts_with_no_form_on_host_and_gpu"] = formless.into();
     std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
     println!("{report}");
     if !equal {

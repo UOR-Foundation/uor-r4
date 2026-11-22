@@ -36,6 +36,10 @@ pub struct Seen<'a> {
     pub whole: bool,
     /// Held rows alone named every token of the reply.
     pub rows: bool,
+    /// A kept form met the prompt. Where none does the reply is left
+    /// unread ([`route::Way::unread`]): the batch reader stops there and
+    /// the host would read on from the ladder alone.
+    pub formed: bool,
 }
 
 /// A batch of prompts read by routes.
@@ -211,14 +215,16 @@ pub fn routed<T: Clone>(
             reads[index] = read;
         }
     }
-    // A reply to a turn whose told turn is not told is left unread.
+    // A reply to a turn whose told turn is not told is left unread, and a
+    // reply to a prompt no kept form meets.
     let mut replies = Vec::with_capacity(reads.len());
     for (index, read) in reads.iter().enumerate() {
         let reply = seen(read).reply;
-        let unread = (!binding_reads.is_empty()
-            && asked.untold(&finals[index], reply, &|frame, kept| {
-                binding_reads[frame * routes.len() + kept]
-            }))
+        let unread = !seen(read).formed
+            || (!binding_reads.is_empty()
+                && asked.untold(&finals[index], reply, &|frame, kept| {
+                    binding_reads[frame * routes.len() + kept]
+                }))
             || (unplaced[index] && asked.unplaced_untold(&finals[index], reply));
         ways[index].unread = unread;
         replies.push(if unread {
@@ -245,9 +251,28 @@ pub fn routed<T: Clone>(
 pub struct HostRead {
     pub reply: Vec<u32>,
     pub words: Vec<u32>,
+    /// A kept form met the prompt.
+    pub formed: bool,
 }
 
 impl HostRead {
+    /// `prompt` read by `reader`. Where the reply is empty its words do
+    /// not tell whether a form met the prompt, and the reader is asked.
+    pub fn of(reader: &super::saved::Reader, prompt: &[u32], limit: usize) -> Self {
+        let (reply, words, _) = reader.asked.reply_words(&reader.ladder, prompt, limit);
+        let formed = match words.first() {
+            Some(&kind) => kind != 3,
+            None => {
+                let (_, formed) = reader.asked.reply(&reader.ladder, prompt, limit);
+                formed
+            }
+        };
+        Self {
+            reply,
+            words,
+            formed,
+        }
+    }
     /// What the read tells, from the words of its first step: the kind
     /// (2 the ladder, 3 no form) and whether the row was one kept for an
     /// empty read.
@@ -262,6 +287,7 @@ impl HostRead {
             first,
             whole: true,
             rows: self.words.chunks(super::STEP_WORDS).all(|step| step[0] < 2),
+            formed: self.formed,
         }
     }
 }
@@ -275,10 +301,7 @@ pub fn host(
     let mut read = |batch: &[&[u32]]| {
         Ok(batch
             .iter()
-            .map(|prompt| {
-                let (reply, words, _) = reader.asked.reply_words(&reader.ladder, prompt, limit);
-                HostRead { reply, words }
-            })
+            .map(|prompt| HostRead::of(reader, prompt, limit))
             .collect())
     };
     routed(&reader.asked, prompts, &mut read, &HostRead::seen)

@@ -2166,7 +2166,9 @@ impl Asked {
     /// ([`route::Frames::route`]), then the asked turn as [`Asked::routed`]
     /// reads it. A reply to a turn whose told turn is not told
     /// ([`Asked::untold`]) is left unread: it is the EOS alone, and its
-    /// trace opens with `unread`.
+    /// trace opens with `unread`. So is a reply to a prompt no kept form
+    /// meets (`unread`, `no form`): the ladder alone would name every
+    /// token of it, and the batch readers stop there.
     pub fn reply_routed(
         &self,
         ladder: &Ladder,
@@ -2176,13 +2178,17 @@ impl Asked {
         let (prompt, told, bound) = self.told_read(ladder, prompt, limit);
         let (routed, unplaced) = self.routed_or(ladder, &prompt, limit);
         let read = routed.as_ref().map_or(&prompt, |(tokens, _)| tokens);
-        let (mut reply, _, mut trace) = self.reply_traced(ladder, read, limit);
+        let (mut reply, formed, mut trace) = self.reply_traced(ladder, read, limit);
         let reads = self.binding_reads(ladder, limit);
         let kept = self.routes().len();
-        let unread = self.untold(read, &reply, &|frame, turn| reads[frame * kept + turn])
+        let unread = !formed
+            || self.untold(read, &reply, &|frame, turn| reads[frame * kept + turn])
             || (unplaced && self.unplaced_untold(read, &reply));
         if unread {
             reply = vec![self.eos];
+            if !formed {
+                trace.insert(0, "no form".into());
+            }
             trace.insert(0, "unread".into());
         }
         let way = route::Way {

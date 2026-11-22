@@ -1093,10 +1093,13 @@ mod tests {
         // left unread.
         assert_eq!(ask(&[&first, &first], &[35, 36, 37, 22]), (vec![1], true));
         assert_eq!(ask(&[&first, &second], &[35, 36, 37, 22]), (vec![1], true));
-        // With nothing told no kept question is placed, and the turn is
-        // read as it is.
+        // With nothing told no kept question is placed and the turn is
+        // given no route. No kept form meets it either, so its reply is
+        // left unread
+        // ([`a_reply_is_left_unread_where_no_form_meets_the_prompt`]); it
+        // was read from the ladder alone before that rule.
         let (_, unread) = ask(&[], &[0, 35, 36, 37, 22]);
-        assert!(!unread);
+        assert!(unread);
         // The batch read leaves the same replies unread.
         let prompts = [
             [&first[..], &second, &[31, 40, 22]].concat(),
@@ -1117,6 +1120,51 @@ mod tests {
         // What the batch read itself is not changed: the reply the reader
         // gave stands beside the one left unread.
         assert_ne!(batch.reads[1].reply, [1]);
+        Ok(())
+    }
+
+    /// A prompt no kept form meets is left unread by the routed read, a
+    /// prompt at a time and in a batch: the ladder alone would name every
+    /// token of its reply, and the kernel stops there.
+    #[test]
+    fn a_reply_is_left_unread_where_no_form_meets_the_prompt() -> Result<()> {
+        let (tokens, eligible) = long_value_stream();
+        let (reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        // Nothing told, and a turn TRAIN never asked.
+        let prompt = [0u32, 35, 36, 37, 22];
+        let (alone, formed) = reader.asked.reply(&reader.ladder, &prompt, 8);
+        assert!(!formed, "a form meets the prompt");
+        // The unrouted read is not changed: it reads on from the ladder.
+        let (words_reply, words, _) = reader.asked.reply_words(&reader.ladder, &prompt, 8);
+        assert_eq!(words_reply, alone);
+        assert!(words
+            .chunks(crate::conjunction::STEP_WORDS)
+            .all(|step| step[0] == 3));
+        let (reply, trace, way) = reader.reply_routed(&prompt, 8);
+        assert_eq!(reply, [1]);
+        assert!(way.unread);
+        assert_eq!(trace[..2], ["unread", "no form"]);
+        let batch = crate::conjunction::batch::host(&reader, &[&prompt[..]], 8)?;
+        assert_eq!(batch.replies, [vec![1]]);
+        assert!(batch.ways[0].unread);
+        assert_eq!(batch.reads[0].reply, alone);
         Ok(())
     }
 
@@ -1418,10 +1466,7 @@ mod tests {
         let mut read = |batch: &[&[u32]]| {
             Ok(batch
                 .iter()
-                .map(|prompt| {
-                    let (reply, words, _) = reader.asked.reply_words(&reader.ladder, prompt, 8);
-                    crate::conjunction::batch::HostRead { reply, words }
-                })
+                .map(|prompt| crate::conjunction::batch::HostRead::of(&reader, prompt, 8))
                 .collect())
         };
         let unsure =
