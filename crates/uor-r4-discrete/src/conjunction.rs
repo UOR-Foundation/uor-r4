@@ -1821,9 +1821,14 @@ impl Asked {
             return (None, false);
         };
         let placing = self.placing(ladder, told, limit);
-        let how = self.routed_by(turn, &placing.names(), &|kept| placing.at(kept), &|| {
-            placing.any()
-        });
+        let with = self.told_with(told, &self.binding_reads(ladder, limit));
+        let how = self.routed_by(
+            turn,
+            &placing.names(),
+            &with,
+            &|kept| placing.at(kept),
+            &|| placing.any(),
+        );
         let unplaced = how.is_none() && placing.any();
         placing.keep();
         let routed = how.map(|how| {
@@ -1863,17 +1868,19 @@ impl Asked {
     }
     /// The kept turn an asked turn is read as, of told turns named `names`
     /// with kept turn `k` placed at `placed(k)`; `any` is whether any kept
-    /// turn is placed. The choice of [`Asked::routed`], whoever made the
+    /// turn is placed. `told_with` are the names told with each told turn
+    /// ([`Asked::told_with`]). The choice of [`Asked::routed`], whoever made the
     /// reads that place the kept turns.
     pub fn routed_by(
         &self,
         turn: &[u32],
         names: &[Vec<u32>],
+        told_with: &route::With,
         placed: &dyn Fn(usize) -> Option<usize>,
         any: &dyn Fn() -> bool,
     ) -> Option<route::Routed> {
         let routes = self.routes();
-        match routes.asks(turn, placed, names) {
+        match routes.asks(turn, placed, names, told_with) {
             route::Asks::Of(asked) => routes.nearest_of(turn, placed, asked),
             route::Asks::Level => None,
             // Nothing places the turn. Where a kept turn is placed there

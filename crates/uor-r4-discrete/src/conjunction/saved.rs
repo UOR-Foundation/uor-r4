@@ -1120,6 +1120,108 @@ mod tests {
         Ok(())
     }
 
+    /// The stream of [`long_value_stream`] with the first statement told
+    /// in two wordings, `10 11 12` and `15 16 12`, by turns.
+    fn two_wordings_stream() -> (Vec<u32>, Vec<usize>) {
+        let mut tokens = Vec::new();
+        let mut eligible = Vec::new();
+        for index in 0..64u32 {
+            let v = [50 + index % 32, 82 + index % 32, 114 + index % 32];
+            let w = [146 + index % 32, 178 + index % 32, 210 + index % 32];
+            let head = if index % 4 < 2 { [10, 11] } else { [15, 16] };
+            tokens.extend([0, head[0], head[1], 12, v[0], v[1], v[2], 20, 21, 1]);
+            tokens.extend([13, 14, 40, w[0], w[1], w[2], 20, 21, 1]);
+            let at = tokens.len() + 3;
+            if index % 2 == 0 {
+                tokens.extend([30, 12, 22, 12, v[0], v[1], v[2], 1]);
+            } else {
+                tokens.extend([31, 40, 22, 40, w[0], w[1], w[2], 1]);
+            }
+            eligible.extend(at..at + 5);
+        }
+        (tokens, eligible)
+    }
+
+    #[test]
+    fn a_word_of_another_wording_names_the_statement_told() -> Result<()> {
+        let (tokens, eligible) = two_wordings_stream();
+        let (reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
+        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
+        let ask = |told: &[&[u32]], turn: &[u32]| {
+            let mut prompt = told.concat();
+            prompt.extend(turn);
+            let (reply, _, way) = reader.reply_routed(&prompt, 8);
+            (reply, way.unread)
+        };
+        // The two wordings of the first statement are told together: the
+        // words of the one are told with a turn told in the other, and the
+        // second statement's words are its own.
+        let reads = reader.asked.binding_reads(&reader.ladder, 8);
+        let told = [&first[..], &second].concat();
+        let with = reader.asked.told_with(&told, &reads);
+        assert_eq!(with.each.len(), 2);
+        for word in [10, 11, 15, 16] {
+            assert!(with.each[0].binary_search(&word).is_ok());
+            assert!(with.each[1].binary_search(&word).is_err());
+        }
+        assert!(with.elsewhere.is_empty());
+        // A turn TRAIN never asked that holds a word of the other wording
+        // is read as the kept question of the first statement.
+        assert_eq!(
+            ask(&[&first, &second], &[16, 36, 37, 22]),
+            (vec![12, 242, 243, 244, 1], false)
+        );
+        // With no such word it is left unread, as before.
+        assert_eq!(ask(&[&first, &second], &[35, 36, 37, 22]), (vec![1], true));
+        // Where the first statement is not told the word speaks for a
+        // statement that is not here, as
+        // `a_word_told_with_a_told_turn_places_the_turn_last` holds.
+        let told = [&second[..], &second].concat();
+        let with = reader.asked.told_with(&told, &reads);
+        assert!(with.elsewhere.binary_search(&16).is_ok());
+        let route = |told: &[&[u32]], turn: &[u32]| {
+            let mut prompt = told.concat();
+            prompt.extend(turn);
+            let (_, _, way) = reader.reply_routed(&prompt, 8);
+            way.asked.map(|how| how.turn)
+        };
+        assert_eq!(route(&[&first, &second], &[16, 36, 37, 22]), Some(0));
+        assert_eq!(route(&[&first, &second], &[35, 36, 37, 22]), None);
+        // The batch read routes alike.
+        let prompts = [
+            [&first[..], &second, &[16, 36, 37, 22]].concat(),
+            [&first[..], &second, &[35, 36, 37, 22]].concat(),
+        ];
+        let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
+        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
+        assert_eq!(batch.replies, [vec![12, 242, 243, 244, 1], vec![1]]);
+        let routes: Vec<_> = batch
+            .ways
+            .iter()
+            .map(|way| way.asked.map(|how| how.turn))
+            .collect();
+        assert_eq!(routes, [Some(0), None]);
+        Ok(())
+    }
+
     #[test]
     fn a_turn_is_read_as_a_kept_turn_of_the_told_turn_it_asks_of() -> Result<()> {
         // The second question is the longer, and holds 12, a name of the

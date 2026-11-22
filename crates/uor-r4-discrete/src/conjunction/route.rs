@@ -69,6 +69,17 @@ pub struct Framed {
     pub cut: usize,
 }
 
+/// The words told with the told turns of a prompt
+/// ([`super::Asked::told_with`]), each list in token order.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct With {
+    /// For each told turn, in the order of [`Frames::told_of`], the words
+    /// of the frames told together with the frame it stands as.
+    pub each: Vec<Vec<u32>>,
+    /// The words of statements kept turns read that are not told here.
+    pub elsewhere: Vec<u32>,
+}
+
 /// What an asked turn asks of ([`Routes::asks`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Asks {
@@ -271,8 +282,12 @@ impl Frames {
     /// in" are. `None` where no frame reads the turn.
     pub fn tells<'a>(&self, turn: &'a [u32]) -> Option<(Vec<u32>, &'a [u32])> {
         let (index, run) = self.stands(turn)?;
-        let frame = &self.frames[index];
-        let mut names: Vec<u32> = frame
+        Some((self.names_of(index), run))
+    }
+    /// The names of frame `index`: its head's tokens that are not of the
+    /// wording alone, in token order.
+    pub fn names_of(&self, index: usize) -> Vec<u32> {
+        let mut names: Vec<u32> = self.frames[index]
             .head
             .iter()
             .copied()
@@ -280,7 +295,11 @@ impl Frames {
             .collect();
         names.sort_unstable();
         names.dedup();
-        Some((names, run))
+        names
+    }
+    /// The tokens of the head of frame `index`, sorted.
+    pub fn head_sorted(&self, index: usize) -> &[u32] {
+        &self.sorted[index]
     }
     /// The frame a told turn stands as, and the run it holds: the frame of
     /// the longest head the turn begins with, the turn ending in its tail
@@ -514,11 +533,21 @@ impl Routes {
     /// where the asked turn holds a token that only kept turns placed
     /// nowhere hold, nothing places it: that token speaks for a told turn
     /// that is not here. A token is counted once.
+    ///
+    /// Where no token of a kept turn counts either, the names in
+    /// `told_with` are asked as the names are: for each told turn the words
+    /// of the frames told together with the frame it stands as
+    /// ([`super::Asked::told_with`]), so a word of one wording of a
+    /// statement names the statement told in another. Such a word counts
+    /// only for a told turn some kept turn is placed at. Where the asked
+    /// turn holds a word of a statement that is not told here, nothing
+    /// places it.
     pub fn asks(
         &self,
         turn: &[u32],
         placed: &dyn Fn(usize) -> Option<usize>,
         names: &[Vec<u32>],
+        told_with: &With,
     ) -> Asks {
         let mut tokens = turn.to_vec();
         tokens.sort_unstable();
@@ -576,7 +605,29 @@ impl Routes {
         }
         let parts =
             |told: usize, token: u32| held(token) && every(token, &|found| found == Some(told));
-        match most(&parts) {
+        // Last, the words told with the told turn: those of the frames told
+        // together with the frame it stands as.
+        let with = |told: usize, token: u32| {
+            told_with
+                .each
+                .get(told)
+                .is_some_and(|names| names.binary_search(&token).is_ok())
+                && every(token, &|found| found == Some(told))
+                && (0..self.turns.len()).any(|kept| at(kept) == Some(told))
+        };
+        if let Some(found) = most(&parts) {
+            return match found {
+                (_, true) => Asks::Level,
+                (told, false) => Asks::Of(told),
+            };
+        }
+        // A word of a statement that is not told here speaks for it as a
+        // token of a kept turn placed nowhere does.
+        let elsewhere = |token: &u32| told_with.elsewhere.binary_search(token).is_ok();
+        if tokens.iter().any(elsewhere) {
+            return Asks::Nothing;
+        }
+        match most(&with) {
             Some((_, true)) => Asks::Level,
             Some((told, false)) => Asks::Of(told),
             None => Asks::Nothing,
@@ -891,6 +942,62 @@ mod tests {
     }
 
     #[test]
+    fn a_word_told_with_a_told_turn_places_the_turn_last() {
+        // Two kept turns of each of two told turns; 9 closes all four.
+        let turns = vec![
+            vec![30, 31, 9],
+            vec![30, 32, 9],
+            vec![40, 41, 9],
+            vec![40, 42, 9],
+        ];
+        let routes = Routes::of(turns, EOS, 30);
+        let names = [vec![50], vec![51]];
+        let placed = |kept: usize| Some(kept / 2);
+        let with = With {
+            each: vec![vec![31, 60, 61], vec![62]],
+            elsewhere: vec![70],
+        };
+        let none = With::default();
+        // A word told with the first told turn places a turn nothing else
+        // does; without the words nothing places it.
+        assert_eq!(
+            routes.asks(&[60, 33], &placed, &names, &none),
+            Asks::Nothing
+        );
+        assert_eq!(routes.asks(&[60, 33], &placed, &names, &with), Asks::Of(0));
+        assert_eq!(routes.asks(&[62, 33], &placed, &names, &with), Asks::Of(1));
+        // A word of each is no answer, and two of one outweigh one.
+        assert_eq!(routes.asks(&[60, 62], &placed, &names, &with), Asks::Level);
+        assert_eq!(
+            routes.asks(&[60, 61, 62], &placed, &names, &with),
+            Asks::Of(0)
+        );
+        // A name or a token of the kept turns is asked first.
+        assert_eq!(routes.asks(&[60, 51], &placed, &names, &with), Asks::Of(1));
+        assert_eq!(routes.asks(&[60, 40], &placed, &names, &with), Asks::Of(1));
+        // A word of a statement that is not told here leaves the turn
+        // unplaced, whatever other word it holds.
+        assert_eq!(
+            routes.asks(&[60, 70], &placed, &names, &with),
+            Asks::Nothing
+        );
+        // A word counts only for a told turn some kept turn is placed at.
+        let second_alone = |kept: usize| (kept >= 2).then_some(1);
+        assert_eq!(
+            routes.asks(&[60, 33], &second_alone, &names, &with),
+            Asks::Nothing
+        );
+        // A kept turn that holds the word and is placed at the other told
+        // turn is believed over the word.
+        let crossed = |kept: usize| Some(usize::from(kept >= 1));
+        let held = With {
+            each: vec![vec![32], vec![]],
+            elsewhere: vec![],
+        };
+        assert_eq!(routes.asks(&[32, 33], &crossed, &names, &held), Asks::Of(1));
+    }
+
+    #[test]
     fn a_placement_is_asked_only_where_it_settles_the_turn() {
         // Two kept turns of each of two told turns; 9 closes all four.
         let turns = vec![
@@ -913,15 +1020,24 @@ mod tests {
             seen
         };
         // A name no kept turn holds places the turn with no placement asked.
-        assert_eq!(routes.asks(&[50, 33], &placed, &names), Asks::Of(0));
+        assert_eq!(
+            routes.asks(&[50, 33], &placed, &names, &With::default()),
+            Asks::Of(0)
+        );
         assert_eq!(seen(), Vec::<usize>::new());
         // 30 parts the turn: the last kept turn of the other told turn is
         // never asked, for the third already leaves 9 uncounted.
-        assert_eq!(routes.asks(&[30, 33, 9], &placed, &names), Asks::Of(0));
+        assert_eq!(
+            routes.asks(&[30, 33, 9], &placed, &names, &With::default()),
+            Asks::Of(0)
+        );
         assert_eq!(seen(), [0, 1, 2]);
         // A kept turn already known to be placed elsewhere leaves a token
         // uncounted with no more read: the second kept turn is never asked.
-        assert_eq!(routes.asks(&[40, 9], &placed, &names), Asks::Of(1));
+        assert_eq!(
+            routes.asks(&[40, 9], &placed, &names, &With::default()),
+            Asks::Of(1)
+        );
         assert_eq!(seen(), [0, 2, 3]);
         // Nearest first, and no further than the next distance.
         let nearest = Routed {

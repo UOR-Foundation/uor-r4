@@ -274,6 +274,82 @@ impl Asked {
         let turn = self.turn(prompt, prompt.len());
         !self.gives_told(&prompt[..prompt.len() - turn.len()], reply)
     }
+    /// The words told with the told turns of `told`
+    /// ([`super::route::With`]). Two frames are told together where a kept
+    /// turn reads both, and apart where kept turns read each and none
+    /// reads both; `reads` is [`Asked::binding_reads`]. The words of a
+    /// frame are the tokens of the heads of the frames told together with
+    /// it, itself among them, that stand in the head of no frame told
+    /// apart from it: a token every statement opens with names nothing. A
+    /// word of one wording of a statement so names the statement told in
+    /// another wording, by the reader's own reads and no list of words.
+    ///
+    /// Each told turn that stands as a frame is given the words of its
+    /// frame, in the order of [`super::route::Frames::told_of`]. The words
+    /// of a frame kept turns read that is told together with no told turn
+    /// here are words of a statement that is not told (`elsewhere`), but
+    /// for those a told turn here is given.
+    pub fn told_with(&self, told: &[u32], reads: &[bool]) -> super::route::With {
+        let frames = self.frames();
+        let kept = self.routes().len();
+        if reads.len() != frames.len() * kept {
+            return super::route::With::default();
+        }
+        let read = |frame: usize| (0..kept).any(|turn| reads[frame * kept + turn]);
+        let together = |left: usize, right: usize| {
+            left == right
+                || (0..kept).any(|turn| reads[left * kept + turn] && reads[right * kept + turn])
+        };
+        let words = |own: usize| {
+            let mut apart: Vec<u32> = (0..frames.len())
+                .filter(|&frame| read(frame) && !together(own, frame))
+                .flat_map(|frame| frames.head_sorted(frame).iter().copied())
+                .collect();
+            apart.sort_unstable();
+            let mut words: Vec<u32> = (0..frames.len())
+                .filter(|&frame| together(own, frame))
+                .flat_map(|frame| frames.head_sorted(frame).iter().copied())
+                .filter(|token| apart.binary_search(token).is_err())
+                .collect();
+            words.sort_unstable();
+            words.dedup();
+            words
+        };
+        let mut each: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
+        let mut here: Vec<usize> = Vec::new();
+        for turn in told_turns(told, self.eos) {
+            let Some((own, _)) = frames.stands(turn) else {
+                continue;
+            };
+            here.push(own);
+            let names = frames.names_of(own);
+            let at = match each.iter().position(|(held, _)| *held == names) {
+                Some(at) => at,
+                None => {
+                    each.push((names, Vec::new()));
+                    each.len() - 1
+                }
+            };
+            let (_, with) = &mut each[at];
+            with.extend(words(own));
+        }
+        let each: Vec<Vec<u32>> = each
+            .into_iter()
+            .map(|(_, mut with)| {
+                with.sort_unstable();
+                with.dedup();
+                with
+            })
+            .collect();
+        let mut elsewhere: Vec<u32> = (0..frames.len())
+            .filter(|&frame| read(frame) && !here.iter().any(|&own| together(own, frame)))
+            .flat_map(words)
+            .filter(|token| !each.iter().any(|with| with.binary_search(token).is_ok()))
+            .collect();
+        elsewhere.sort_unstable();
+        elsewhere.dedup();
+        super::route::With { each, elsewhere }
+    }
     /// The bindings ([`Asked::bindings`]) and the reads they are chosen
     /// by ([`Asked::binding_reads`]), read once a limit and kept beside
     /// the reader.
