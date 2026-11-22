@@ -25,7 +25,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 - `cargo run --locked -q -p uor-r4-mvm --bin uor-mvm -- status`: `architecture=riscv64-rv64imac guest_cid=3`.
 - `cargo run --locked -q -p uor-r4-mvm --bin uor-mvm -- collatz 27`: `limit=27 start=27 steps=111`.
 - Provenance reversal recovers exact `288e2677` bytes and SHA-256 digests for `mvm.rs` (`331,436` B), `mvm_cc.rs` (`127,667` B), and `mvm_shell.rs` (`392,781` B).
-- Diff size breakdown: verified via `uor-harness loop pr-check` (overrun above initial native-only estimate explained by porting the full `288e2677` POSIX/`jq`/heredoc shell, C compiler prerequisite fixes, and provenance patch files).
+- Diff size breakdown (`uor-harness loop pr-check --local`): `tests 3 file(s) +398/-51, code 10 file(s) +19408/-1974, docs 3 file(s) +92/-21, generated 1 file(s) +4/-0, other 3 file(s) +1326/-18` (overrun above initial native-only estimate explained by porting the full `288e2677` POSIX/`jq`/heredoc shell, C compiler prerequisite fixes, and provenance patch files).
 
 ## Checks run at the head
 
@@ -33,7 +33,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 - `cargo test --locked -p uor-r4-mvm` and `--all-features`: 17 unit tests passed, 7 `api` integration tests passed (including all 512 Collatz oracle cases and new prerequisite/security regression tests), 3 `cli` tests passed.
 - `cargo test --doc --locked -p uor-r4-mvm`: 3 doc-tests passed.
 - `wasm-pack build crates/uor-r4-mvm --target web --no-opt --out-dir /tmp/mvm-wasm-check -- --locked --features wasm` + live Node ESM `WasmMvmSandbox` execution test: passed.
-- `cargo xtask links`, `uor-harness ratchet d23` (`4451`), `d25` (`93`), `d32` (`31`), `cargo run -q --locked -p uor-r4-claim-wording -- .`, and `uor-harness loop pr-check --base origin/main --head HEAD`: all passed.
+- `cargo run -q --locked -p xtask -- links` (0 broken links across changed files; 8320 sources, 29516 checked repo-wide), `uor-harness ratchet d23` (`4451`), `d25` (`93`), `d32` (`31`), `cargo run -q --locked -p uor-r4-claim-wording -- .`, and `uor-harness loop pr-check --base origin/main --head HEAD --local`: all passed (`verdict: PASS`).
 
 ## Skills used
 
