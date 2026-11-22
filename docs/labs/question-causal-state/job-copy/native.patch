@@ -1,0 +1,182 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -87,6 +87,8 @@
+ pub use job_advance::JobAdvanceMode;
+ #[path = "job_carry.rs"]
+ mod job_carry;
++#[path = "job_copy.rs"]
++mod job_copy;
+ pub use job_carry::CarryPolicy;
+ use job_carry::JobCarry;
+ pub use post_home::{
+@@ -2409,6 +2411,12 @@
+                     .and_then(|(trace, decision)| {
+                         trace.observe_job_value(decision, &at, native, self.bos, self.eos)
+                     });
++            let job_copy = diagnostic
++                .as_deref()
++                .zip(decision)
++                .and_then(|(trace, decision)| {
++                    trace.next_job_copy(decision, &at, self.bos, self.eos)
++                });
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -2424,6 +2432,7 @@
+                         .or(assistant_next)
+                         .or(job_is)
+                         .or(job_value.map(|(named, _)| named))
++                        .or(job_copy)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.finish_assistant_next(index, None);
+@@ -2507,6 +2516,7 @@
+                     fallback_read.map(|(_, source, winner)| (source, winner)),
+                     job_is,
+                     job_value,
++                    job_copy,
+                 );
+                 diagnostic.finish_assistant_next(index, Some(named));
+                 if let Some(mut release) = fourth_eos.take() {
+--- a/crates/uor-r4-discrete/src/form_order.rs
++++ b/crates/uor-r4-discrete/src/form_order.rs
+@@ -1,4 +1,5 @@
+ use super::job_advance::{JobAdvance, JobAdvanceMode};
++use super::job_copy::JobCopy;
+ use super::job_is::{JobIs, JobIsMode};
+ use super::job_value::{JobValue, JobValueMode};
+ use super::persistent_cursor_diagnostic::{
+@@ -151,7 +152,11 @@
+ impl FormOrder {
+     pub(super) fn new(mode: FormOrderMode) -> Self {
+         let job_advance = match mode {
+-            FormOrderMode::AssistantAdvance(mode) => Some(JobAdvance { mode, event: None }),
++            FormOrderMode::AssistantAdvance(mode) => Some(JobAdvance {
++                mode,
++                event: None,
++                copy: None,
++            }),
+             _ => None,
+         };
+         let job_value = match mode {
+@@ -182,6 +187,10 @@
+         }
+     }
+ 
++    pub fn job_copy(&self) -> Option<&JobCopy> {
++        self.job_advance.as_ref()?.copy.as_ref()
++    }
++
+     pub fn job_advance(&self) -> Option<&JobAdvance> {
+         self.job_advance.as_ref()
+     }
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -772,6 +772,19 @@
+         Some((replacement, value.mode))
+     }
+ 
++    pub(super) fn next_job_copy(
++        &self,
++        decision: CursorDecision,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++    ) -> Option<Named> {
++        self.form_order
++            .as_ref()?
++            .job_copy()?
++            .next(decision, at, self.steps.last()?, bos, eos)
++    }
++
+     pub(super) fn observe_job_advance(
+         &mut self,
+         decision: CursorDecision,
+@@ -916,7 +929,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None,
++            false, None, None, None, None,
+         );
+     }
+ 
+@@ -940,6 +953,7 @@
+         fallback_read: Option<(Option<usize>, &'static str)>,
+         job_is: Option<Named>,
+         job_value: Option<(Named, JobValueMode)>,
++        job_copy: Option<Named>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -1044,6 +1058,17 @@
+         let (action, attempt_source) = if let Some(replacement) = job_advance {
+             *named = replacement;
+             ("job_value_advance", replacement.source)
++        } else if let Some(replacement) = job_copy {
++            *named = replacement;
++            if let Some(copy) = self
++                .form_order
++                .as_mut()
++                .and_then(|order| order.job_advance.as_mut())
++                .and_then(|advance| advance.copy.as_mut())
++            {
++                copy.emitted(decision.index, replacement);
++            }
++            ("job_value_copy", replacement.source)
+         } else {
+             (action, attempt_source)
+         };
+@@ -1052,7 +1077,12 @@
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if let Some(replacement) = job_is {
++        if job_copy.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
++            raw[0] = 8;
++        } else if let Some(replacement) = job_is {
+             let from_row = replacement.by != super::Entry::Next;
+             words.clear();
+             step_words(
+--- a/crates/uor-r4-discrete/src/job_advance.rs
++++ b/crates/uor-r4-discrete/src/job_advance.rs
+@@ -1,3 +1,4 @@
++use super::job_copy::JobCopy;
+ use super::job_value::{authenticated_user, original_user_read, JobValue, JobValueMode};
+ use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep};
+ use super::{saved, Entry, Named, Place};
+@@ -8,12 +9,16 @@
+ pub enum JobAdvanceMode {
+     Native,
+     Advance,
++    #[serde(rename = "advance")]
++    Persistent,
+ }
+ 
+ #[derive(Clone, Serialize)]
+ pub struct JobAdvance {
+     pub(super) mode: JobAdvanceMode,
+     pub(super) event: Option<Event>,
++    #[serde(skip)]
++    pub(super) copy: Option<JobCopy>,
+ }
+ 
+ #[derive(Clone, Serialize)]
+@@ -105,8 +110,13 @@
+             (None, _, _) => ("not_reread", None),
+             (_, None, _) => ("unavailable", None),
+             (_, Some(_), JobAdvanceMode::Native) => ("native", None),
+-            (_, Some(read), JobAdvanceMode::Advance) => ("advanced", Some(read)),
++            (_, Some(read), JobAdvanceMode::Advance | JobAdvanceMode::Persistent) => {
++                ("advanced", Some(read))
++            }
+         };
++        if let (JobAdvanceMode::Persistent, Some(read)) = (self.mode, supplied) {
++            self.copy = Some(JobCopy::arm(decision.index, source, span_end, read));
++        }
+         self.event = Some(Event {
+             index: decision.index,
+             status,
