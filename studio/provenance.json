@@ -1,0 +1,11 @@
+{
+  "schema": "hologram-forge/provenance/1",
+  "source_repo": "UOR-Foundation/uor-r4",
+  "foundry_upstream_commit": "ea917b8d92974c3d78ebd213eaa1c21fd47666bf",
+  "kernel_ir_sha256": "1d053087538306a3b9c1e3ce030f2e4eb14332dca23f85a140ca3f74ac8c1284",
+  "coverage_sha256": "0afc90aaf55be2aaa7a4ac7c14e8196b1878751c9d56acaa26f59e43a7476a49",
+  "roots_sha256": "9fdd7d9447dea9e2a0646263c9b82c480bd3f67037a4c6552979699e1384eae4",
+  "generated_core_sha256": "3f8d38b5a070806950a2754e29078367d220d058deaa33d47d776b424b831619",
+  "core_wasm_sha256": "1300f50e9c7e75b05567fe4dd8630a06d07848c4a34e6c573603ec23f39deb51",
+  "browser_projection_sha256": "6077e35f4c4880e8f297a81a88a931b487e0c06446808e0f1a21f1c43876dcf9"
+}
