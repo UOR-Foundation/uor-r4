@@ -71,4 +71,4 @@ Every gate below is evaluated on the held-out `val.jsonl` split (`N = 400`, SHA-
 
 ## Fitness review
 
-TEST FITNESS: PENDING — awaiting non-author review of revised PREP.md and pinned local scripts
+TEST FITNESS: FIT — reviewed at 4e1f9e118c0e1fdcedd2ff75edddf76a576fb908 by fresh-context research subagent bf39fabc-e1e5-4ce8-b071-e40c1c6e0ea9

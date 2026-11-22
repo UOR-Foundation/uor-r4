@@ -24,6 +24,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Checks run at the head
 
+- Non-author Charter §4.5 / D22 pre-registration fitness review (`bf39fabc-e1e5-4ce8-b071-e40c1c6e0ea9` at `4e1f9e118c0e1fdcedd2ff75edddf76a576fb908`): `FIT_VERDICT: FIT`, `VERDICT: APPROVE`.
 - `uor-harness check --staged`: `0 rules, 0 failed (0 error, 0 warn)`.
 - `cargo run -q --locked -p xtask -- links`: `0` broken links across PR #4175 changed files (`PLAN.md`, `DECISIONS.md`, `changes.md`, `ORDER.md`, `PREP.md`, `REPORT.md`).
 - `cargo run -q --locked -p uor-r4-claim-wording -- .`: passed.
@@ -36,7 +37,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Run fresh-context non-author `FIT` + exact-head review on updated PR #4175 (`PREP.md`), record `TEST FITNESS: FIT`, complete final exact-head approval + CI green check, merge via `uor-harness loop queue`, then execute Phase 2 GPU LoRA + `UORR4V13` pack publishing on Vast.ai.
+- Post `[antigravity] uor-review v1`, confirm exact-head review + CI green on final HEAD, merge PR #4175 via `uor-harness loop queue`, then execute Phase 2 GPU LoRA + `UORR4V13` pack publishing on Vast.ai under the `FIT`-cleared `PREP.md`.
 
 ## Plain summary
 
