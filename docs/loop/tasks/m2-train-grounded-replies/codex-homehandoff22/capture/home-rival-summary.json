@@ -1,0 +1,44 @@
+{
+  "rows": 128,
+  "pairs": 64,
+  "job_home_shared_first_token_rows": 128,
+  "distinct_nonoverlapping_selected_rivals": 128,
+  "selected_rivals_by_segment": [
+    {
+      "segment": "current_user_suffix",
+      "rows": 16
+    },
+    {
+      "segment": "historical_user_prefix",
+      "rows": 112
+    }
+  ],
+  "candidate_rivals_by_count": [
+    {
+      "count": 1,
+      "rows": 112
+    },
+    {
+      "count": 3,
+      "rows": 8
+    },
+    {
+      "count": 4,
+      "rows": 8
+    }
+  ],
+  "first_disagreement_offsets": [
+    {
+      "offset": 1,
+      "rows": 16
+    },
+    {
+      "offset": 2,
+      "rows": 32
+    },
+    {
+      "offset": 3,
+      "rows": 80
+    }
+  ]
+}

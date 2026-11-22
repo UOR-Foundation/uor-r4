@@ -1,0 +1,25 @@
+--- prior/tool/main.rs
++++ tool/main.rs
+@@ -11,14 +11,14 @@
+     "/mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11";
+ const ASSERTION: &str = "My current job is";
+ const PAIRS: [(&str, &str); 8] = [
+-    ("indigo breakwater", "hazel granary"),
+-    ("juniper veranda", "sorghum meadow"),
+-    ("aspen jetty", "basalt pavilion"),
+-    ("quartz orchard", "larch basin"),
+-    ("millet landing", "alder outpost"),
+-    ("acorn aqueduct", "linen courtyard"),
+-    ("hemlock wharf", "saffron vineyard"),
+-    ("ochre atrium", "beech causeway"),
++    ("cobalt pergola", "cobalt cistern"),
++    ("cedar esplanade", "cedar portico"),
++    ("flint rotunda", "flint colonnade"),
++    ("marble sluice", "marble solarium"),
++    ("granite aviary", "granite quay"),
++    ("slate footbridge", "slate embayment"),
++    ("moss cloister", "moss spillway"),
++    ("velvet forecourt", "velvet copse"),
+ ];
+ const SCAFFOLD: &str = "Here are the details for your reply.";
+ const REPEAT_JOB: &str = "Repeat the first job sentence exactly as the third sentence.";

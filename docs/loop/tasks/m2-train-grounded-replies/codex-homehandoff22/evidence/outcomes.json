@@ -1,0 +1,2307 @@
+{
+  "arms": [
+    {
+      "arm": "baseline",
+      "first": {
+        "replies": 128,
+        "entered": 64,
+        "home_text": 72,
+        "home_release": 64,
+        "following_after_release": [
+          {
+            "value": 2997,
+            "n": 64
+          }
+        ],
+        "exact_stops": 32,
+        "exact_continues": 32,
+        "matched_pairs": 32,
+        "fourth_home": 32,
+        "statuses": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "baseline",
+            "n": 64
+          }
+        ],
+        "wrongs": [
+          {
+            "value": {
+              "index": 16,
+              "expected": 1364,
+              "actual": 280
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 347,
+              "actual": 281
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 281,
+              "actual": 347
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 3473,
+              "actual": 788
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3196,
+              "actual": 875
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3679,
+              "actual": 886
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2298,
+              "actual": 949
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 280,
+              "actual": 1364
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2155,
+              "actual": 1643
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 14,
+              "expected": 1643,
+              "actual": 2155
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 949,
+              "actual": 2298
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 875,
+              "actual": 3196
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 788,
+              "actual": 3473
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 886,
+              "actual": 3679
+            },
+            "n": 4
+          }
+        ]
+      },
+      "returned": {
+        "replies": 128,
+        "entered": 64,
+        "home_text": 72,
+        "home_release": 64,
+        "following_after_release": [
+          {
+            "value": 2997,
+            "n": 64
+          }
+        ],
+        "exact_stops": 32,
+        "exact_continues": 32,
+        "matched_pairs": 32,
+        "fourth_home": 32,
+        "statuses": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "baseline",
+            "n": 64
+          }
+        ],
+        "wrongs": [
+          {
+            "value": {
+              "index": 16,
+              "expected": 1364,
+              "actual": 280
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 347,
+              "actual": 281
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 281,
+              "actual": 347
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 3473,
+              "actual": 788
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3196,
+              "actual": 875
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3679,
+              "actual": 886
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2298,
+              "actual": 949
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 280,
+              "actual": 1364
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2155,
+              "actual": 1643
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 14,
+              "expected": 1643,
+              "actual": 2155
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 949,
+              "actual": 2298
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 875,
+              "actual": 3196
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 788,
+              "actual": 3473
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 886,
+              "actual": 3679
+            },
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "arm": "handoff",
+      "first": {
+        "replies": 128,
+        "entered": 128,
+        "home_text": 128,
+        "home_release": 128,
+        "following_after_release": [
+          {
+            "value": 2997,
+            "n": 128
+          }
+        ],
+        "exact_stops": 32,
+        "exact_continues": 32,
+        "matched_pairs": 32,
+        "fourth_home": 32,
+        "statuses": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "latched",
+            "n": 64
+          }
+        ],
+        "wrongs": [
+          {
+            "value": {
+              "index": 17,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 20,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 21,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 22,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 24,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 20,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 21,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 22,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 24,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          }
+        ]
+      },
+      "returned": {
+        "replies": 128,
+        "entered": 128,
+        "home_text": 128,
+        "home_release": 128,
+        "following_after_release": [
+          {
+            "value": 2997,
+            "n": 128
+          }
+        ],
+        "exact_stops": 32,
+        "exact_continues": 32,
+        "matched_pairs": 32,
+        "fourth_home": 32,
+        "statuses": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "latched",
+            "n": 64
+          }
+        ],
+        "wrongs": [
+          {
+            "value": {
+              "index": 17,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 20,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 21,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 22,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 24,
+              "expected": 1541,
+              "actual": 960
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 20,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 21,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 22,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 24,
+              "expected": 1541,
+              "actual": 2911
+            },
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "arm": "wrong",
+      "first": {
+        "replies": 128,
+        "entered": 64,
+        "home_text": 72,
+        "home_release": 64,
+        "following_after_release": [
+          {
+            "value": 2997,
+            "n": 64
+          }
+        ],
+        "exact_stops": 32,
+        "exact_continues": 32,
+        "matched_pairs": 32,
+        "fourth_home": 32,
+        "statuses": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "wrong_address",
+            "n": 64
+          }
+        ],
+        "wrongs": [
+          {
+            "value": {
+              "index": 16,
+              "expected": 1364,
+              "actual": 280
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 347,
+              "actual": 281
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 281,
+              "actual": 347
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 3473,
+              "actual": 788
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3196,
+              "actual": 875
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3679,
+              "actual": 886
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2298,
+              "actual": 949
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 280,
+              "actual": 1364
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2155,
+              "actual": 1643
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 14,
+              "expected": 1643,
+              "actual": 2155
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 949,
+              "actual": 2298
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 875,
+              "actual": 3196
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 788,
+              "actual": 3473
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 886,
+              "actual": 3679
+            },
+            "n": 4
+          }
+        ]
+      },
+      "returned": {
+        "replies": 128,
+        "entered": 64,
+        "home_text": 72,
+        "home_release": 64,
+        "following_after_release": [
+          {
+            "value": 2997,
+            "n": 64
+          }
+        ],
+        "exact_stops": 32,
+        "exact_continues": 32,
+        "matched_pairs": 32,
+        "fourth_home": 32,
+        "statuses": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "wrong_address",
+            "n": 64
+          }
+        ],
+        "wrongs": [
+          {
+            "value": {
+              "index": 16,
+              "expected": 1364,
+              "actual": 280
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 347,
+              "actual": 281
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 18,
+              "expected": 281,
+              "actual": 347
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 3473,
+              "actual": 788
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3196,
+              "actual": 875
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 3679,
+              "actual": 886
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2298,
+              "actual": 949
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "index": 17,
+              "expected": 280,
+              "actual": 1364
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 2155,
+              "actual": 1643
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 14,
+              "expected": 1643,
+              "actual": 2155
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 949,
+              "actual": 2298
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 15,
+              "expected": 875,
+              "actual": 3196
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 13,
+              "expected": 788,
+              "actual": 3473
+            },
+            "n": 4
+          },
+          {
+            "value": {
+              "index": 16,
+              "expected": 886,
+              "actual": 3679
+            },
+            "n": 4
+          }
+        ]
+      }
+    }
+  ],
+  "cohorts": [
+    {
+      "cohort": "passing",
+      "arms": [
+        {
+          "arm": "baseline",
+          "first": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 32,
+            "exact_continues": 32,
+            "matched_pairs": 32,
+            "fourth_home": 32,
+            "statuses": [
+              {
+                "value": null,
+                "n": 64
+              }
+            ],
+            "wrongs": []
+          },
+          "returned": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 32,
+            "exact_continues": 32,
+            "matched_pairs": 32,
+            "fourth_home": 32,
+            "statuses": [
+              {
+                "value": null,
+                "n": 64
+              }
+            ],
+            "wrongs": []
+          }
+        },
+        {
+          "arm": "handoff",
+          "first": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 32,
+            "exact_continues": 32,
+            "matched_pairs": 32,
+            "fourth_home": 32,
+            "statuses": [
+              {
+                "value": null,
+                "n": 64
+              }
+            ],
+            "wrongs": []
+          },
+          "returned": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 32,
+            "exact_continues": 32,
+            "matched_pairs": 32,
+            "fourth_home": 32,
+            "statuses": [
+              {
+                "value": null,
+                "n": 64
+              }
+            ],
+            "wrongs": []
+          }
+        },
+        {
+          "arm": "wrong",
+          "first": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 32,
+            "exact_continues": 32,
+            "matched_pairs": 32,
+            "fourth_home": 32,
+            "statuses": [
+              {
+                "value": null,
+                "n": 64
+              }
+            ],
+            "wrongs": []
+          },
+          "returned": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 32,
+            "exact_continues": 32,
+            "matched_pairs": 32,
+            "fourth_home": 32,
+            "statuses": [
+              {
+                "value": null,
+                "n": 64
+              }
+            ],
+            "wrongs": []
+          }
+        }
+      ]
+    },
+    {
+      "cohort": "recovered",
+      "arms": [
+        {
+          "arm": "baseline",
+          "first": {
+            "replies": 64,
+            "entered": 0,
+            "home_text": 8,
+            "home_release": 0,
+            "following_after_release": [],
+            "exact_stops": 0,
+            "exact_continues": 0,
+            "matched_pairs": 0,
+            "fourth_home": 0,
+            "statuses": [
+              {
+                "value": "baseline",
+                "n": 64
+              }
+            ],
+            "wrongs": [
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 1364,
+                  "actual": 280
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 347,
+                  "actual": 281
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 281,
+                  "actual": 347
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 3473,
+                  "actual": 788
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3196,
+                  "actual": 875
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3679,
+                  "actual": 886
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2298,
+                  "actual": 949
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 2997,
+                  "actual": 1049
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 280,
+                  "actual": 1364
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2155,
+                  "actual": 1643
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 14,
+                  "expected": 1643,
+                  "actual": 2155
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 949,
+                  "actual": 2298
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 875,
+                  "actual": 3196
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 788,
+                  "actual": 3473
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 886,
+                  "actual": 3679
+                },
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "replies": 64,
+            "entered": 0,
+            "home_text": 8,
+            "home_release": 0,
+            "following_after_release": [],
+            "exact_stops": 0,
+            "exact_continues": 0,
+            "matched_pairs": 0,
+            "fourth_home": 0,
+            "statuses": [
+              {
+                "value": "baseline",
+                "n": 64
+              }
+            ],
+            "wrongs": [
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 1364,
+                  "actual": 280
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 347,
+                  "actual": 281
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 281,
+                  "actual": 347
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 3473,
+                  "actual": 788
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3196,
+                  "actual": 875
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3679,
+                  "actual": 886
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2298,
+                  "actual": 949
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 2997,
+                  "actual": 1049
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 280,
+                  "actual": 1364
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2155,
+                  "actual": 1643
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 14,
+                  "expected": 1643,
+                  "actual": 2155
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 949,
+                  "actual": 2298
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 875,
+                  "actual": 3196
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 788,
+                  "actual": 3473
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 886,
+                  "actual": 3679
+                },
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "arm": "handoff",
+          "first": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 0,
+            "exact_continues": 0,
+            "matched_pairs": 0,
+            "fourth_home": 0,
+            "statuses": [
+              {
+                "value": "latched",
+                "n": 64
+              }
+            ],
+            "wrongs": [
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 20,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 21,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 22,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 24,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 20,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 21,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 22,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 24,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "replies": 64,
+            "entered": 64,
+            "home_text": 64,
+            "home_release": 64,
+            "following_after_release": [
+              {
+                "value": 2997,
+                "n": 64
+              }
+            ],
+            "exact_stops": 0,
+            "exact_continues": 0,
+            "matched_pairs": 0,
+            "fourth_home": 0,
+            "statuses": [
+              {
+                "value": "latched",
+                "n": 64
+              }
+            ],
+            "wrongs": [
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 20,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 21,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 22,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 24,
+                  "expected": 1541,
+                  "actual": 960
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 20,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 21,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 22,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 24,
+                  "expected": 1541,
+                  "actual": 2911
+                },
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "arm": "wrong",
+          "first": {
+            "replies": 64,
+            "entered": 0,
+            "home_text": 8,
+            "home_release": 0,
+            "following_after_release": [],
+            "exact_stops": 0,
+            "exact_continues": 0,
+            "matched_pairs": 0,
+            "fourth_home": 0,
+            "statuses": [
+              {
+                "value": "wrong_address",
+                "n": 64
+              }
+            ],
+            "wrongs": [
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 1364,
+                  "actual": 280
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 347,
+                  "actual": 281
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 281,
+                  "actual": 347
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 3473,
+                  "actual": 788
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3196,
+                  "actual": 875
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3679,
+                  "actual": 886
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2298,
+                  "actual": 949
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 2997,
+                  "actual": 1049
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 280,
+                  "actual": 1364
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2155,
+                  "actual": 1643
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 14,
+                  "expected": 1643,
+                  "actual": 2155
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 949,
+                  "actual": 2298
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 875,
+                  "actual": 3196
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 788,
+                  "actual": 3473
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 886,
+                  "actual": 3679
+                },
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "replies": 64,
+            "entered": 0,
+            "home_text": 8,
+            "home_release": 0,
+            "following_after_release": [],
+            "exact_stops": 0,
+            "exact_continues": 0,
+            "matched_pairs": 0,
+            "fourth_home": 0,
+            "statuses": [
+              {
+                "value": "wrong_address",
+                "n": 64
+              }
+            ],
+            "wrongs": [
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 1364,
+                  "actual": 280
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 347,
+                  "actual": 281
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 18,
+                  "expected": 281,
+                  "actual": 347
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 3473,
+                  "actual": 788
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3196,
+                  "actual": 875
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 3679,
+                  "actual": 886
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2298,
+                  "actual": 949
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 2997,
+                  "actual": 1049
+                },
+                "n": 8
+              },
+              {
+                "value": {
+                  "index": 17,
+                  "expected": 280,
+                  "actual": 1364
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 2155,
+                  "actual": 1643
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 14,
+                  "expected": 1643,
+                  "actual": 2155
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 949,
+                  "actual": 2298
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 15,
+                  "expected": 875,
+                  "actual": 3196
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 13,
+                  "expected": 788,
+                  "actual": 3473
+                },
+                "n": 4
+              },
+              {
+                "value": {
+                  "index": 16,
+                  "expected": 886,
+                  "actual": 3679
+                },
+                "n": 4
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "first_error_transitions": [
+    {
+      "value": {
+        "cohort": "passing",
+        "baseline": null,
+        "handoff": null
+      },
+      "n": 64
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 16,
+          "expected": 1364,
+          "actual": 280
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 16,
+          "expected": 1364,
+          "actual": 280
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 347,
+          "actual": 281
+        },
+        "handoff": {
+          "index": 24,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 347,
+          "actual": 281
+        },
+        "handoff": {
+          "index": 24,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 18,
+          "expected": 281,
+          "actual": 347
+        },
+        "handoff": {
+          "index": 24,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 18,
+          "expected": 281,
+          "actual": 347
+        },
+        "handoff": {
+          "index": 24,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 13,
+          "expected": 3473,
+          "actual": 788
+        },
+        "handoff": {
+          "index": 17,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 13,
+          "expected": 3473,
+          "actual": 788
+        },
+        "handoff": {
+          "index": 17,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 3196,
+          "actual": 875
+        },
+        "handoff": {
+          "index": 21,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 3196,
+          "actual": 875
+        },
+        "handoff": {
+          "index": 21,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 3679,
+          "actual": 886
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 3679,
+          "actual": 886
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 15,
+          "expected": 2298,
+          "actual": 949
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 15,
+          "expected": 2298,
+          "actual": 949
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 2997,
+          "actual": 1049
+        },
+        "handoff": {
+          "index": 18,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 2997,
+          "actual": 1049
+        },
+        "handoff": {
+          "index": 18,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 280,
+          "actual": 1364
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 17,
+          "expected": 280,
+          "actual": 1364
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 15,
+          "expected": 2155,
+          "actual": 1643
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 15,
+          "expected": 2155,
+          "actual": 1643
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 14,
+          "expected": 1643,
+          "actual": 2155
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 14,
+          "expected": 1643,
+          "actual": 2155
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 16,
+          "expected": 949,
+          "actual": 2298
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 16,
+          "expected": 949,
+          "actual": 2298
+        },
+        "handoff": {
+          "index": 20,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 15,
+          "expected": 875,
+          "actual": 3196
+        },
+        "handoff": {
+          "index": 21,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 15,
+          "expected": 875,
+          "actual": 3196
+        },
+        "handoff": {
+          "index": 21,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 13,
+          "expected": 788,
+          "actual": 3473
+        },
+        "handoff": {
+          "index": 17,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 13,
+          "expected": 788,
+          "actual": 3473
+        },
+        "handoff": {
+          "index": 17,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 16,
+          "expected": 886,
+          "actual": 3679
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 960
+        }
+      },
+      "n": 2
+    },
+    {
+      "value": {
+        "cohort": "recovered",
+        "baseline": {
+          "index": 16,
+          "expected": 886,
+          "actual": 3679
+        },
+        "handoff": {
+          "index": 22,
+          "expected": 1541,
+          "actual": 2911
+        }
+      },
+      "n": 2
+    }
+  ]
+}

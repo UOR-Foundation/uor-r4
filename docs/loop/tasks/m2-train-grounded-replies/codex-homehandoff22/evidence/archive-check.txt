@@ -1,0 +1,9 @@
+prior-nothing.json: OK
+prior-home.json: OK
+baseline-nothing.json: OK
+baseline-home.json: OK
+handoff-nothing.json: OK
+handoff-home.json: OK
+wrong-nothing.json: OK
+wrong-home.json: OK
+1246 /mnt/plexpool/uor-r4-corpus/archives/codex-home-handoff-20261122/members
