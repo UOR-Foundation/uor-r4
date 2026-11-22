@@ -13,6 +13,8 @@ recipes=docs/loop/tasks/m2-train-grounded-replies/codex-assistnext21/evidence
 jq --slurpfile native "$out/native.json" -f "$recipes/paired.jq" "$out/next.json"
 ```
 
+The published paired ledger adds the complete first and returned token sequences to the archived projection. Both projections use the same sealed grades. The published dispatch recipe also checks the supplied file hashes against the recorded identities before launching the binaries.
+
 The compressed raw evidence lives in `/mnt/plexpool/uor-r4-corpus/archives/codex-assistant-next-20261121/` on Wick ZFS. The verified laptop mirror is `~/uor-r4/local/codex/assistant-next-20261121/`. [Archive SHA-256](evidence/archive.sha256) · [Archive readback](evidence/archive-check.txt) · [Independent audit](AUDIT.md)
 
 The archive contains 1,010 files. Extraction on Wick compared each file to the original and rechecked the nested seals. The mirror passed the same archive SHA-256. The private Hugging Face dataset rejected this upload because the account reached its private storage limit.

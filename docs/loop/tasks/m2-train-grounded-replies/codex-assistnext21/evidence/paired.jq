@@ -1,5 +1,5 @@
 def readout($p):
- {index_you:$p.opener_index,opener_source:$p.opener.source,live:$p.live,in_token:$p.in_token,
+ {reply:$p.reply,index_you:$p.opener_index,opener_source:$p.opener.source,live:$p.live,in_token:$p.in_token,
   live_in:$p.emits_live_in,live_in_from_assistant:$p.addressed_live_in,home:$p.second,
   fourth_home:$p.fourth,first_wrong:$p.first_wrong,terminal:$p.terminal,exhaustion:$p.exhaustion,
   exact:$p.exact,trace:$p.intervention};
