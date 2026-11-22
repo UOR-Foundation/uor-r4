@@ -163,16 +163,19 @@ fn statement_entity(prefix: &str) -> Option<String> {
             }
         }
     }
-    const NOT_NAMES: [&str; 14] = [
+    // A sentence may open with its subject ("Michael moved to Lisbon"), so the first word is a
+    // candidate too; only sentence starters and function words are refused. A one-letter word
+    // cannot be a name here ("I", "A"), and a proper noun has a lower-case letter after its first.
+    const NOT_NAMES: &[&str] = &[
         "my", "i", "the", "a", "an", "his", "her", "their", "our", "your", "its", "this", "that",
-        "these",
+        "these", "those", "we", "they", "he", "she", "it", "there", "here", "then", "so", "and",
+        "but", "if", "when", "after", "before", "now", "today", "yesterday", "tomorrow", "also",
+        "however", "please",
     ];
-    // A capitalised word after the first is the proper noun. The last one wins, so the subject
-    // beats a capitalised adjective earlier in the sentence.
     words
         .iter()
-        .skip(1)
         .filter(|w| w.chars().next().is_some_and(char::is_uppercase))
+        .filter(|w| w.chars().skip(1).any(char::is_lowercase))
         .filter(|w| !NOT_NAMES.contains(&w.to_lowercase().as_str()))
         .last()
         .map(|w| w.to_lowercase())
@@ -439,6 +442,27 @@ mod tests {
             m.answer(&t, "What is my uncle's boat called?"),
             Some(("uncle", "Tyler"))
         );
+    }
+
+    #[test]
+    fn a_sentence_initial_name_is_an_entity_and_an_overwrite_applies() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        assert_eq!(
+            m.write_statement(&t, "Michael lives in Bart."),
+            Some(("michael".to_owned(), 1))
+        );
+        assert_eq!(
+            m.write_statement(&t, "Michael moved to Lisbon."),
+            Some(("michael".to_owned(), 1))
+        );
+        // The second statement replaced the first; the old city must not survive.
+        assert_eq!(
+            m.answer(&t, "Where does Michael live?"),
+            Some(("michael", "Lisbon"))
+        );
+        // A sentence starter is not a name.
+        assert_eq!(m.write_statement(&t, "Today we moved to Lisbon."), None);
     }
 
     #[test]
