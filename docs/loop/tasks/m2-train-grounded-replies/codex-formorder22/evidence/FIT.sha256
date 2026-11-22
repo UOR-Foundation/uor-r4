@@ -1,0 +1,17 @@
+9825a38829ec17949ef50a96093842472f3d03137e1580c266f34e4bb6eae9db  FIT.md
+efb9bf8c5fa2259f5cf55236968f057ea46795f7006ea19623a01ed0738a124b  ORDER.md
+37c12f13a6874c4b1f09e9348365f3a57f19b73a006a1e4723482fdee04dc316  review-calibration.jq
+23ee76d7ec71f9c42b81777a82ddd7d0a26bb78d417add42d6846882d3d33cdb  fit-calibration-home.json
+23ee76d7ec71f9c42b81777a82ddd7d0a26bb78d417add42d6846882d3d33cdb  fit-calibration-nothing.json
+b32ed53b49317c29f32b920cecd2f663b30fa08c14585929da05e3fd0d056958  dispatch-inputs.sha256
+ab72c8bef286eaa58deff20fb6759aa088f98169c7ba1f1b145024d3fa5f58a2  fit-review.utc
+813232f05e73fc91efbfb703cd3c9a6a9aad36606d288c21f69a6351a130b193  fit-capture.check
+8ccc1647679beece1aece74de7864c787d864f1ff54f629862c845198ee17058  fit-writer.check
+1c67e0f4b5ec29bcde2bcedc28c38c62671bb86d7301602acd01926ce2b3ae4d  fit-calibration.check
+1d83fccc0596044c4facac8fc4364e18892e5286e20a6f086535dd7046d05626  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/capture/PRESEAL.sha256
+7899f4496aff0361522d98608bb1552ba65d97b0ae8583494be7a9f067b9b155  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/capture/CAPTURE.sha256
+cceac1b6a6364bfa6bd89f61f22534c6709bf45883e0a293d1ae64037214b2a7  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/capture/reference-final.json
+bc753e6169cfc9104edab3bd17d87e1cfc40d64596df4410f2ee768e503523b8  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/capture/terminal-role-spans.json
+0aa216f6317153a48cc6a5c71dc2aaeb3c93f9800c5fa7b6c59a6fd44370b102  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/capture/expected-first-assistant-openers.json
+c2b45db4ed0c373e517fef1d860647ddf4efb9d36e30bb65da722125e5c53dd9  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/writer/source-and-binary.sha256
+376f5c9a3ec9da4e2b80fadef0ddc24f0f19c45158b539ef04bf342ddbe657e4  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-form-order/writer/calibration/calibration.sha256

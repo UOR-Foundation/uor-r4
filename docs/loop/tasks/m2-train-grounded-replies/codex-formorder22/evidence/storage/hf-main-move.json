@@ -1,0 +1,35 @@
+{
+  "repo": "caseyallard/uor-r4-store",
+  "pre": {
+    "sha": "7e60f9da0bf63317956418e53492433fe598f556",
+    "mainSize": 109442033282,
+    "usedStorage": 91893896827
+  },
+  "commit": {
+    "oid": "c6ca355a828e5fe652935e60f1bf5461cd76bc3a",
+    "url": "https://huggingface.co/datasets/caseyallard/uor-r4-store/commit/c6ca355a828e5fe652935e60f1bf5461cd76bc3a"
+  },
+  "removed": [
+    {
+      "path": "local-archive/2026-10-20/harness-state.tar",
+      "size": 2854848512,
+      "sha256": "21b10f21e0e830c12def9e2bfd3f0e9bcc7370f78c6b75e61951863e29a9a1b0"
+    },
+    {
+      "path": "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+      "size": 1859174400,
+      "sha256": "ae6fdcd42fccee333af306762a728f8d9504f4677b4c860c750557c0abaa1bf0"
+    },
+    {
+      "path": "local-archive/2026-10-20/uor-r4-local.tar",
+      "size": 6431587840,
+      "sha256": "46b571813e629aea7835758d0da76d95023206aa3284dd5f16a4f5117931f97d"
+    }
+  ],
+  "added": {
+    "path": "local-archive/2026-10-20/WICK-RESTORE.md",
+    "size": 1343,
+    "sha256": "c4ddce37b8c99f50c010eb75bc4e995f60412a6fad0283d6baad3dec63430edd"
+  },
+  "permanent_purge": false
+}

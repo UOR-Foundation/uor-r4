@@ -1,0 +1,21 @@
+{
+  "sha": "c6ca355a828e5fe652935e60f1bf5461cd76bc3a",
+  "mainSize": 98296423873,
+  "usedStorage": 91893896827,
+  "pre_files": 26088,
+  "post_files": 26086,
+  "unchanged_files": 26085,
+  "removed": [
+    "local-archive/2026-10-20/harness-state.tar",
+    "local-archive/2026-10-20/spiralcore-fbs-review.tar",
+    "local-archive/2026-10-20/uor-r4-local.tar"
+  ],
+  "added": [
+    "local-archive/2026-10-20/WICK-RESTORE.md"
+  ],
+  "index_readback": "verified size and SHA-256",
+  "unique_lfs": 3731,
+  "unique_lfs_bytes": 91893896827,
+  "reachable_commits": 266,
+  "unchanged_lfs_set": true
+}
