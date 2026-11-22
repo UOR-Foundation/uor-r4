@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "literal",
+    "passes": 640,
+    "armed": 640,
+    "supplied": 640,
+    "same_token_as_native": 384,
+    "native_sourced_same_token": 128,
+    "statuses": [
+      {
+        "status": "supplied",
+        "count": 640
+      }
+    ]
+  },
+  {
+    "mode": "successor",
+    "passes": 640,
+    "armed": 640,
+    "supplied": 640,
+    "same_token_as_native": 384,
+    "native_sourced_same_token": 128,
+    "statuses": [
+      {
+        "status": "supplied",
+        "count": 640
+      }
+    ]
+  }
+]
