@@ -1,0 +1,1305 @@
+{
+  "reached_pairs": {
+    "n": 32,
+    "prefix_same": 32,
+    "query_same": 32,
+    "next": [
+      [
+        [
+          1,
+          1
+        ],
+        6
+      ],
+      [
+        [
+          617,
+          617
+        ],
+        26
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "pair": "p0-a0-w0",
+      "wording": "w0",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p0-a0-w1",
+      "wording": "w1",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p0-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p0-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p0-a1-w0",
+      "wording": "w0",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p0-a1-w1",
+      "wording": "w1",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p0-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p0-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p1-a0-w0",
+      "wording": "w0",
+      "reached": [
+        19,
+        19
+      ],
+      "tokens": [
+        1,
+        1
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p1-a0-w1",
+      "wording": "w1",
+      "reached": [
+        19,
+        19
+      ],
+      "tokens": [
+        1,
+        1
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p1-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p1-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p1-a1-w0",
+      "wording": "w0",
+      "reached": [
+        20,
+        20
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p1-a1-w1",
+      "wording": "w1",
+      "reached": [
+        20,
+        20
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p1-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p1-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p2-a0-w0",
+      "wording": "w0",
+      "reached": [
+        25,
+        25
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p2-a0-w1",
+      "wording": "w1",
+      "reached": [
+        25,
+        25
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p2-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p2-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p2-a1-w0",
+      "wording": "w0",
+      "reached": [
+        23,
+        23
+      ],
+      "tokens": [
+        1,
+        1
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p2-a1-w1",
+      "wording": "w1",
+      "reached": [
+        23,
+        23
+      ],
+      "tokens": [
+        1,
+        1
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p2-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p2-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p3-a0-w0",
+      "wording": "w0",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p3-a0-w1",
+      "wording": "w1",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p3-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p3-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p3-a1-w0",
+      "wording": "w0",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p3-a1-w1",
+      "wording": "w1",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p3-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p3-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p4-a0-w0",
+      "wording": "w0",
+      "reached": [
+        26,
+        26
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p4-a0-w1",
+      "wording": "w1",
+      "reached": [
+        26,
+        26
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p4-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p4-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p4-a1-w0",
+      "wording": "w0",
+      "reached": [
+        25,
+        25
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p4-a1-w1",
+      "wording": "w1",
+      "reached": [
+        25,
+        25
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p4-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p4-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p5-a0-w0",
+      "wording": "w0",
+      "reached": [
+        26,
+        26
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p5-a0-w1",
+      "wording": "w1",
+      "reached": [
+        26,
+        26
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p5-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p5-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p5-a1-w0",
+      "wording": "w0",
+      "reached": [
+        25,
+        25
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p5-a1-w1",
+      "wording": "w1",
+      "reached": [
+        25,
+        25
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p5-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p5-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p6-a0-w0",
+      "wording": "w0",
+      "reached": [
+        27,
+        27
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p6-a0-w1",
+      "wording": "w1",
+      "reached": [
+        27,
+        27
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p6-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p6-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p6-a1-w0",
+      "wording": "w0",
+      "reached": [
+        27,
+        27
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p6-a1-w1",
+      "wording": "w1",
+      "reached": [
+        27,
+        27
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p6-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p6-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p7-a0-w0",
+      "wording": "w0",
+      "reached": [
+        24,
+        24
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p7-a0-w1",
+      "wording": "w1",
+      "reached": [
+        24,
+        24
+      ],
+      "tokens": [
+        617,
+        617
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p7-a0-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p7-a0-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p7-a1-w0",
+      "wording": "w0",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        1,
+        1
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p7-a1-w1",
+      "wording": "w1",
+      "reached": [
+        21,
+        21
+      ],
+      "tokens": [
+        1,
+        1
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        201,
+        201
+      ]
+    },
+    {
+      "pair": "p7-a1-w2",
+      "wording": "w2",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p7-a1-w3",
+      "wording": "w3",
+      "reached": [
+        null,
+        null
+      ],
+      "tokens": [
+        null,
+        null
+      ],
+      "prefix_same": true,
+      "query_same": true,
+      "forms_same": true,
+      "history_same": true,
+      "ahead": [
+        null,
+        null
+      ]
+    }
+  ]
+}

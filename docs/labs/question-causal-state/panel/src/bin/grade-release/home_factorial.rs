@@ -77,10 +77,12 @@ pub(super) enum Panel {
     PostHome,
     RelocatedCarry,
     SourceWitness,
+    ThirdPeriod,
 }
 
 pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
     let repeat_placements = matches!(panel, Panel::RelocatedCarry | Panel::SourceWitness);
+    let paired = matches!(panel, Panel::PostHome | Panel::ThirdPeriod);
     let [tokenizer, capture, results, out] = args else {
         return Err("--home-factorial TOKENIZER CAPTURE RESULTS NEW_OUTPUT".into());
     };
@@ -108,6 +110,9 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         Panel::PostHome => &post_home_policies,
         Panel::RelocatedCarry => &["baseline", "job-neutral", "form", "history", "both"],
         Panel::SourceWitness => &["off", "verified", "absent", "wrong-address"],
+        Panel::ThirdPeriod => &[
+            "native", "stored-nothing", "stored-home", "populated-nothing", "populated-home",
+        ],
     };
     for &key in policies {
         preds.insert(
@@ -126,11 +131,15 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         let home = field(case, "home_value")?;
         let first = format!(" Your job is {job}.");
         let two = format!("{first} You live in {home}.");
-        let answer = match intent {
-            "stop" if panel == Panel::HomeFactorial => first.clone(),
-            "continue" => two.clone(),
-            "extend" if !repeat_placements => format!("{two}{first}"),
-            "near" | "away" if repeat_placements => format!("{two}{first}"),
+        let third = format!("{two}{first}");
+        let answer = match (panel, intent) {
+            (Panel::ThirdPeriod, "stop") => third.clone(),
+            (Panel::ThirdPeriod, "continue") => format!("{third} You live in {home}."),
+            (Panel::ThirdPeriod, _) => return Err("unknown post-third intent".into()),
+            (Panel::HomeFactorial, "stop") => first.clone(),
+            (_, "continue") => two.clone(),
+            (_, "extend") if !repeat_placements => format!("{two}{first}"),
+            (_, "near" | "away") if repeat_placements => format!("{two}{first}"),
             _ => return Err("unknown intent".into()),
         };
         let j = codec.encode(&first);
@@ -175,6 +184,15 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         }
         let mut row = json!({"id":id,"pair_id":pair,"intent":intent,"wording":case["wording"],"job":job,"home":home,
             "gold":gold,"answer":answer,"job_boundary":j.len(),"home_boundary":h.len(),"reached":turns.len()==2,"arms":{}});
+        if panel == Panel::ThirdPeriod {
+            let prefix = codec.encode(&third);
+            if !gold.starts_with(&prefix) || prefix.last() != Some(&16)
+                || (intent == "continue" && gold.get(prefix.len()) != Some(&617))
+            {
+                return Err("invalid third-period token boundary".into());
+            }
+            row["third_boundary"] = json!(prefix.len());
+        }
         if turns.len() == 1 {
             if turns[0]["stop"] == "eos" {
                 return Err("missing second turn".into());
@@ -238,7 +256,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
             s.as_object_mut()
                 .ok_or("score")?
                 .extend(source.as_object().ok_or("source score")?.clone());
-            if repeat_placements {
+            if repeat_placements || panel == Panel::ThirdPeriod {
                 let mut pass_scores = Vec::new();
                 for pass in passes {
                     let trace = array(&pass["steps"])?;
@@ -265,7 +283,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         }
         grades.push(row);
     }
-    let intents = if panel == Panel::PostHome { 2 } else { 3 };
+    let intents = if paired { 2 } else { 3 };
     if groups.len() != 64
         || grades.len() != 64 * intents
         || groups.values().any(|(_, s)| s.len() != intents)
@@ -279,7 +297,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
             .write(true)
             .create_new(true)
             .open(out)?,
-        &json!({(if panel == Panel::PostHome {"pairs"} else {"triplets"}):groups.len(),"rows":grades}),
+        &json!({(if paired {"pairs"} else {"triplets"}):groups.len(),"rows":grades}),
     )?;
     Ok(())
 }
@@ -308,6 +326,40 @@ mod tests {
         let full = source_grade(&pass, &steps, &reply, &prompt, 1, 3)?;
         assert_eq!(full["full_addressed_span"], true);
         assert_eq!(full["after_home_period"]["emitted"], EOS);
+        Ok(())
+    }
+
+    #[test]
+    fn post_third_pair_counts_the_fourth_sentence_and_final_eos() -> Result<()> {
+        let Some(path) = std::env::var_os("UOR_RELEASE_TEST_TOKENIZER") else {
+            return Ok(());
+        };
+        let tok =
+            ByteBpeTokenizer::from_tokenizer_json_bytes(&fs::read(path)?).ok_or("bad tokenizer")?;
+        let job = " Your job is rose smith.";
+        let home = " You live in pine hill.";
+        let three = tok.encode(&format!("{job}{home}{job}"));
+        let four = tok.encode(&format!("{job}{home}{job}{home}"));
+        let boundary = three.len();
+        assert!(four.starts_with(&three));
+        assert_eq!(four[boundary], 617);
+        let mut stop = three;
+        stop.push(EOS);
+        let mut more = four;
+        more.push(EOS);
+        let job_end = tok.encode(job).len();
+        for reference in [&stop, &more] {
+            assert_eq!(score(&tok, reference, job_end, reference)["exact"], true);
+            let missing = score(&tok, reference, job_end, &reference[..reference.len() - 1]);
+            assert_eq!(missing["first"], reference.len() - 1);
+            assert_eq!(missing["expected"], EOS);
+            assert!(missing["actual"].is_null());
+        }
+        for (reference, swapped, actual) in [(&stop, &more, 617), (&more, &stop, EOS)] {
+            let miss = score(&tok, reference, job_end, swapped);
+            assert_eq!(miss["first"], boundary);
+            assert_eq!(miss["actual"], actual);
+        }
         Ok(())
     }
 

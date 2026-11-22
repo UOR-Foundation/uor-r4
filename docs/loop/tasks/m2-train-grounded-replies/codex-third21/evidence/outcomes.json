@@ -1,0 +1,1980 @@
+{
+  "native": {
+    "intents": {
+      "continue": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 24,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              19,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              23,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              " bl",
+              " branch"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              34,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              36,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 26,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                0,
+                " You",
+                "<EOS>"
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                4,
+                " bl",
+                " branch"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                7,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                8,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                9,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "ladder",
+                1,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                "ladder",
+                617,
+                null
+              ],
+              "n": 26
+            }
+          ],
+          "occupied": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 6
+            },
+            {
+              "value": 0,
+              "n": 26
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": 0,
+              "n": 6
+            },
+            {
+              "value": 4,
+              "n": 2
+            },
+            {
+              "value": 7,
+              "n": 10
+            },
+            {
+              "value": 8,
+              "n": 6
+            },
+            {
+              "value": 9,
+              "n": 8
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 32,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              24,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              "<EOS>",
+              " You"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              26,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              27,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 6,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                0,
+                "<EOS>",
+                " You"
+              ],
+              "n": 26
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "ladder",
+                1,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                "ladder",
+                617,
+                null
+              ],
+              "n": 26
+            }
+          ],
+          "occupied": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ]
+        }
+      }
+    },
+    "matched": {
+      "n": 64,
+      "exact_pairs": 0,
+      "reached_pairs": 32,
+      "boundary_pairs": 0
+    },
+    "movement_vs_native": {
+      "continue": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ]
+    }
+  },
+  "stored-correct": {
+    "intents": {
+      "continue": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 24,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              19,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              23,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              " bl",
+              " branch"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              34,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              36,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 26,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                0,
+                " You",
+                "<EOS>"
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                4,
+                " bl",
+                " branch"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                7,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                8,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                9,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "ladder",
+                1,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                "ladder",
+                617,
+                null
+              ],
+              "n": 26
+            }
+          ],
+          "occupied": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 6
+            },
+            {
+              "value": 0,
+              "n": 26
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": 0,
+              "n": 6
+            },
+            {
+              "value": 4,
+              "n": 2
+            },
+            {
+              "value": 7,
+              "n": 10
+            },
+            {
+              "value": 8,
+              "n": 6
+            },
+            {
+              "value": 9,
+              "n": 8
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 32,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              24,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              "<EOS>",
+              " You"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              26,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              27,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 6,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                0,
+                "<EOS>",
+                " You"
+              ],
+              "n": 26
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "ladder",
+                1,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                "ladder",
+                617,
+                null
+              ],
+              "n": 26
+            }
+          ],
+          "occupied": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ]
+        }
+      }
+    },
+    "matched": {
+      "n": 64,
+      "exact_pairs": 0,
+      "reached_pairs": 32,
+      "boundary_pairs": 0
+    },
+    "movement_vs_native": {
+      "continue": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ]
+    }
+  },
+  "stored-swapped": {
+    "intents": {
+      "continue": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 24,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              19,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              23,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              " bl",
+              " branch"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              34,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              36,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 26,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                0,
+                " You",
+                "<EOS>"
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                4,
+                " bl",
+                " branch"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                7,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                8,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                9,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "ladder",
+                1,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                "ladder",
+                617,
+                null
+              ],
+              "n": 26
+            }
+          ],
+          "occupied": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 6
+            },
+            {
+              "value": 0,
+              "n": 26
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": 0,
+              "n": 6
+            },
+            {
+              "value": 4,
+              "n": 2
+            },
+            {
+              "value": 7,
+              "n": 10
+            },
+            {
+              "value": 8,
+              "n": 6
+            },
+            {
+              "value": 9,
+              "n": 8
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 32,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              "<EOS>",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              24,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              "<EOS>",
+              " You"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              26,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              27,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 6,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                0,
+                "<EOS>",
+                " You"
+              ],
+              "n": 26
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "ladder",
+                1,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                "ladder",
+                617,
+                null
+              ],
+              "n": 26
+            }
+          ],
+          "occupied": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ]
+        }
+      }
+    },
+    "matched": {
+      "n": 64,
+      "exact_pairs": 0,
+      "reached_pairs": 32,
+      "boundary_pairs": 0
+    },
+    "movement_vs_native": {
+      "continue": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ]
+    }
+  },
+  "populated-correct": {
+    "intents": {
+      "continue": {
+        "n": 64,
+        "exact_first": 6,
+        "exact_returned": 6,
+        "text_returned": 30,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              25,
+              " bl",
+              " branch"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              26,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              30,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              32,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              34,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              36,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 32,
+          "exact": 6,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 6
+            },
+            {
+              "value": [
+                4,
+                " bl",
+                " branch"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                7,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                8,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                9,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 12
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "form",
+                617,
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "occupied": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": 4,
+              "n": 2
+            },
+            {
+              "value": 7,
+              "n": 12
+            },
+            {
+              "value": 8,
+              "n": 6
+            },
+            {
+              "value": 9,
+              "n": 12
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 32,
+        "exact_returned": 32,
+        "text_returned": 32,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 32,
+          "exact": 32,
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "form",
+                1,
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "occupied": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ]
+        }
+      }
+    },
+    "matched": {
+      "n": 64,
+      "exact_pairs": 6,
+      "reached_pairs": 32,
+      "boundary_pairs": 32
+    },
+    "movement_vs_native": {
+      "continue": [
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "later",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 52
+        }
+      ],
+      "stop": [
+        {
+          "value": "became_exact",
+          "n": 26
+        },
+        {
+          "value": "exact_both",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 32
+        }
+      ]
+    }
+  },
+  "populated-swapped": {
+    "intents": {
+      "continue": {
+        "n": 64,
+        "exact_first": 0,
+        "exact_returned": 0,
+        "text_returned": 0,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              19,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              20,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " You",
+              "<EOS>"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              23,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              24,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              26,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              27,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 0,
+          "exact": 0,
+          "first_relative": [
+            {
+              "value": [
+                0,
+                " You",
+                "<EOS>"
+              ],
+              "n": 32
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "form",
+                1,
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "occupied": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 0,
+        "exact_returned": 0,
+        "text_returned": 32,
+        "reached_first": 32,
+        "reached_returned": 32,
+        "retry": 32,
+        "returned_first_wrong": [
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              19,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              "<EOS>",
+              " You"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              23,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              24,
+              "<EOS>",
+              " You"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              25,
+              "<EOS>",
+              " You"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              26,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              27,
+              "<EOS>",
+              " You"
+            ],
+            "n": 4
+          }
+        ],
+        "eligible": {
+          "n": 32,
+          "prefix_exact": 32,
+          "correct_boundary": 0,
+          "exact": 0,
+          "first_relative": [
+            {
+              "value": [
+                0,
+                "<EOS>",
+                " You"
+              ],
+              "n": 32
+            }
+          ],
+          "boundary_emissions": [
+            {
+              "value": [
+                "form",
+                617,
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "occupied": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ],
+          "fourth_source_run": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ],
+          "fourth_prefix": [
+            {
+              "value": null,
+              "n": 32
+            }
+          ]
+        }
+      }
+    },
+    "matched": {
+      "n": 64,
+      "exact_pairs": 0,
+      "reached_pairs": 32,
+      "boundary_pairs": 0
+    },
+    "movement_vs_native": {
+      "continue": [
+        {
+          "value": "earlier",
+          "n": 20
+        },
+        {
+          "value": "lost_exact",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 38
+        }
+      ],
+      "stop": [
+        {
+          "value": "lost_exact",
+          "n": 6
+        },
+        {
+          "value": "same_offset",
+          "n": 58
+        }
+      ]
+    }
+  }
+}
