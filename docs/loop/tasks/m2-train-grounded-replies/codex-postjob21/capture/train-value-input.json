@@ -1,0 +1,2178 @@
+[
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "00b23f69c0387059df910de19b91594eba3074dc681f310983f84a998205e602",
+    "intent": "stop",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w1",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek. You live in fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "00facbd547b57c8fddff424a4b086405a5e8871f3dd4de8b280800880a812350",
+    "intent": "continue",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w3",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "032f529fcc8374b7152276f517d3b0bb952f10941725bd641f977a5dc4720451",
+    "intent": "stop",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w2",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "03954ba65b25a07be5f937060a802f030d98e86611e819887c39670f0cb8c3fb",
+    "intent": "stop",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w1",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail. You live in cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "08f61a55b3589389b6e797fa3e8019642cbfd1253ec472c68baca5fb06863994",
+    "intent": "continue",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w2",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "157dc561e872140ba86d47b59f8c582eb7f36a4225e34f31a4fda919b05d2e4c",
+    "intent": "stop",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w3",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft. You live in fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "15a33358fee5ff3ebfcb81ad9fa535ebe526bf5c0fae3fb198ac33c22553cf76",
+    "intent": "continue",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w0",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path. You live in iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "15afece0c20fecfaab426fa116b551964e287b2c0ab0b998882534a181af36ea",
+    "intent": "continue",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w2",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "15e8f9102b7b944395555165ef54ed2b023696b4e5935ecc147ff0c05eb6ae3b",
+    "intent": "stop",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w3",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "17241e3a2467fefb604cf18e154336d6b7f480afa9034c4416a9ef8d9730488c",
+    "intent": "stop",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w2",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek. You live in fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "188d4e9c502916cbea2c00e7a316de75dcf9d607abcaa512011a78f6b3f86a92",
+    "intent": "continue",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w2",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane. You live in rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "19a92bd8f0ba71e2d059919805c7bc54c040346061d507fc3cf5d1394233288d",
+    "intent": "continue",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w0",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "1a23c6e30e498dd7dc81d6ba517e82d036e9194a618bd9a4877bfc3ff4569c80",
+    "intent": "stop",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w0",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "1a65afdbe8c27eeca8029e3fe7a18cd5bbf44ff9ab0734b2208670bb3a1efd39",
+    "intent": "stop",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w2",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall. You live in pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "1b9239c5e6195171b40aaedd7ce5a9449871269f3e6f9f624c7edb292abb108b",
+    "intent": "continue",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w0",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "1c4ba8d7a1d368c902d3b58fcdbe8067daf6f0fd52d71d37167204fb8f828cc1",
+    "intent": "stop",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w1",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "1d40bcf7a6f45581e87d9b55378fa68fa7333114ca59600e39ec1bd4ae081511",
+    "intent": "stop",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w3",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "1e9d49a4bdc2bb531a788fc55c61c607141715d18085361d04068ba33ad35b15",
+    "intent": "stop",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w1",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge. You live in hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "1f2a68408e394a4c175309e0ebac07fb580c05bfbc88b43b076c148e9b0c9d08",
+    "intent": "continue",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w0",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "20ff6757bdb66373e19ce21f35dc0f5b034032c25c3f0c3d723149a022eb21ba",
+    "intent": "stop",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w3",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch. You live in goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "2453f59a0632a1343c56f45ad61622f62ac799a24c7c4d71df9ec8e75ae5c866",
+    "intent": "continue",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w1",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "28b3ad4da4f7198c86c4e5a13319e531a312bac354bfe44f2445ca4224024d72",
+    "intent": "stop",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w2",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "2cec0886aa2873951d6241d658693d9164e5c0426bd19b7e9c7a560e1d5f59b7",
+    "intent": "stop",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w1",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin. You live in rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "2d091929c54fd2299f9530b58cc86840aa0996af8e79238263fb8457c9a8c349",
+    "intent": "continue",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w2",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove. You live in sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "300eaf84f4a028693a3f04ff4230f82a0b52a64f1628d4f999279b11e7b0ef4f",
+    "intent": "continue",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w3",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post. You live in moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "3040889220e03ea947dab9b8101ce8957d7afe509d0e372914929f7ca45e9386",
+    "intent": "continue",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w2",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "3110c1e6e50f2867b74c4365f6620dd6d5fc79219e554e83989cc8721b35e7c9",
+    "intent": "stop",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w3",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post. You live in moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "33315d94c0603bf49c2255ef38dd2ab441a15e87093cff0a7d85e10f79232953",
+    "intent": "continue",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w3",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall. You live in pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "335c244ffd7bf74b27b26876d7ed104835c4280eacea86b098c3f0688daf5d13",
+    "intent": "continue",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w3",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "395fef073ec2c9fa7547d5e49738f6d24e203b67a5f6e9ca9eb639ca21d784e3",
+    "intent": "stop",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w0",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek. You live in fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "39cc736ab715f30b23b48ed16a95d9053c2aba908fe1fb14b8d20ec7fe7e00e4",
+    "intent": "continue",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w0",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "3bc9b9fcebd76fadea5e4c8d9e0ae0e4683563904285e78e1d61685de4f856a8",
+    "intent": "stop",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w0",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge. You live in mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "3f8433e1381c6509fe7889ca5da7447a7efef06b29555db388719334d0de6b8f",
+    "intent": "continue",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w0",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane. You live in rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "404234d631a18c208f94859fa558ae1754b7a9e672446ff7c6103b3b883fb1ca",
+    "intent": "continue",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w1",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "41030b970b96f9bfc91c50686f6dbef43b9c47c9f30c74441c1f197ba07d8d49",
+    "intent": "stop",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w1",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed. You live in clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "44e1fadc2e402bf94d01320443a3d68e3de5bdeabcfbd71f481a6aea4bd72668",
+    "intent": "continue",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w3",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch. You live in goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "459e1e9a582b5a0c019143cf44b3fc3163b7c738376e146cf0645df23da598cd",
+    "intent": "continue",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w2",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove. You live in sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "49196fd74e83578d456a6b482bf2617453658600be4451c47dd8879d4356a58e",
+    "intent": "continue",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w0",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "4a124bc09b01d5fb87562d07fc8069ad4f8ada8f296df5f093b3cb93795784b4",
+    "intent": "stop",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w2",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "4a1496a17339fd40bd55558e0a444a428e4e129894989d59e444b8068b98e077",
+    "intent": "stop",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w3",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "4f4ce6b215cd323540442d7f48621c8405345006035638643bed513b89243570",
+    "intent": "stop",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w3",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "4fb417bb440957742fc4cbac8326395917be0abbdf9eda509e873f1b0b4f0e66",
+    "intent": "stop",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w2",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path. You live in iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "50d16d7a78bf8183d4fd90e0ddd12b98adae6e2b6752f94667749cffd2daafdb",
+    "intent": "continue",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w0",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "53e9fcf511ebd303e8fc5321e0b49793b831c462c882bd699c0092575b746a46",
+    "intent": "stop",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w2",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "555be78c632db32ee70577a1b8bd32433a1797b9acfedc346b60466d62a5133a",
+    "intent": "stop",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w2",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "565a90bb75f37d26158a3fa1fea0cb55093aadd584acf925b4b0c87e9bf20f54",
+    "intent": "stop",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w2",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch. You live in goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "581073fe5ae0b6518769da4300616d41a79c0ce031f08afb1ec26d422c619249",
+    "intent": "continue",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w3",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "5a4d8caa51ca58565f05d03de5172102c7f7d85410b1c160dcd28ef20d3f9813",
+    "intent": "stop",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w1",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge. You live in hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "5c305f11444a058732c269a7c2a78b11052622a7036f60e09ef791c59b0949a7",
+    "intent": "continue",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w1",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill. You live in elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "5fcd1e8d98d5bf363c2d95b547d97424f72a21c524944e0b7fd39aac337bc284",
+    "intent": "continue",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w2",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "631773db78e816c7a507e52217ec5c77f6c5da6edbcd414d3f58d99f8a615f58",
+    "intent": "stop",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w1",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail. You live in cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "647e3db830f6314259c1117a09d1ef97a9f381fb4faf12ebabebcae3867f68da",
+    "intent": "continue",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w1",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge. You live in silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "6505dfabe13930a8db957c4cdeec2177f01d3379b1345167c17089130c506acd",
+    "intent": "continue",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w0",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge. You live in hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "6d224263a7fabaf9331f4848606be7938f39822ce6d617f8431dccc4f0b0f12f",
+    "intent": "continue",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w2",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "6db1b8f4ea967217c5ec41f280bfd4e998e8376b555230cdd331ded7488d4886",
+    "intent": "stop",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w0",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "6f24cac2e27dcd9620a45bfb7b79d9843360f181d8228075e1a84b5e76c04d1f",
+    "intent": "stop",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w1",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill. You live in elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "6f5d6f276b94f20528cdc17ea22d09ac25f0698ea7d319fbd4a162526ca08df8",
+    "intent": "continue",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w0",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin. You live in rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "724f8c95c537d94ca36bacc3487e6a4f0340a9819f4bcb2d75f899b1147f2415",
+    "intent": "continue",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w3",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench. You live in wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "776e9091e91b10584f023afe67341d9489aa8d0d3ae3eb31a9e8469c975d94ea",
+    "intent": "continue",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w3",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path. You live in iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "7b1f031b6e0ce6a7585c68020bb9958fa9495c08b79100e8cec4487f8aef5c6a",
+    "intent": "continue",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w1",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "7b21de457a9ca1ce30f7b4035f333da80a7f523597a24819adafbb34c8b0e260",
+    "intent": "stop",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w1",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft. You live in fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "7c09787f8d80b604f2730fe087c170bd3e648542710938d57b7cc51305b61ff7",
+    "intent": "continue",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w3",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed. You live in clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "82594c204584cb0ab973dd5aef6786fda6356e9609c080af568be7a67aad361d",
+    "intent": "continue",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w2",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge. You live in silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "82f31f594596d1cb617b4af4b85c76079a0516fe5b124ba36f51e251b85d630a",
+    "intent": "continue",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w2",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "83d26401dd8a8f04caf5dc3963281d0047f7a3ebddb67a9d10c47d7d019a2c84",
+    "intent": "stop",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w0",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "8d0a837cbe45fdb5533cd09721bf702819c63370fcfe1276a0c44d0b28d8819b",
+    "intent": "stop",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w1",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge. You live in mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "8d7bae71eda1cbb7cac1ecf409cb8c9afc22801e4a56074d74616c2df2b308a7",
+    "intent": "continue",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w2",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "8f4e1169794a09e2c7c5732303b16cd4e0e684cde1b51859cf4b92d699bb8c26",
+    "intent": "stop",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w0",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "9010a286e6e34257b89a6ccf38745cd7fa17c057a5e06a41022795c0b987baf6",
+    "intent": "stop",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w2",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "9164b273f05451d7e2d1b2bd27dda51eea10c93e6662d266894d9736ece390a5",
+    "intent": "stop",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w0",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail. You live in cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "91ed17067f55bbd075e5ee700e2742cbac3ead830fdd0c9d87773eadbaaea1c1",
+    "intent": "continue",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w0",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "9215c363175ffa6eb38988d26ff4f06803edde27c124a2a8398b4b7f9834cb9f",
+    "intent": "stop",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w1",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane. You live in rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "94e42e3f7538a452f4d9b21450ba6e46bb2f4be7a6786c691ac1517b13210a28",
+    "intent": "continue",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w3",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "96f505bd8b56084e10397b7003911de40b382534244c524796fcda512af0560e",
+    "intent": "stop",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w1",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "9d39ee6691756bf2b5e95495dd99e7ba3eccf3f58fd88db6febeb90ebf0d0ea8",
+    "intent": "stop",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w0",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail. You live in cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "9d9229eb9326f730544d143a64637c040163abe65ad62764e2da8457f549bdba",
+    "intent": "continue",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w3",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "9ea5b09792166e9a7324e073dfd795c946aa5fd483e5fc52f84e85fe4290a1c7",
+    "intent": "stop",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w2",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "9f134240c276e8eb6c015baa9400fec429adda7c70d96a48e71d92e037b214d3",
+    "intent": "stop",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w3",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "9f27fb0808a3d321ed5bd819e13ff0d87016376ae10023acebc4336a00bb5196",
+    "intent": "stop",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w2",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall. You live in pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "a370a703ebdc0a23d37abf17d6118e9eed7bf73ed561a8a1717c446e6409601d",
+    "intent": "continue",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w1",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin. You live in rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "a4f47b2e4c859432686a77fea8bee6c99ca8095586466ca125887a43d7849481",
+    "intent": "continue",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w0",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "a59ddc9f9e27a540be3748d355300fcd21ea48347c51cb52ac769c9334656f28",
+    "intent": "stop",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w3",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path. You live in iron porch.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "a61d0571ca06e0d7abac8841201cd1c31524757a5a432defb5fd7a19c0c1d452",
+    "intent": "continue",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w3",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "a66e870035bb9afa3669dcfb7a3ffcd6729f5fb6c2225588f9b8bc0b5452a9cf",
+    "intent": "stop",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w1",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "a81ff687cb99067fe9024c3c03e8c5de6337330a2e494432847456cc7ba22428",
+    "intent": "stop",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w3",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed. You live in clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "abdb8f3b01669ff3b6428f39ab63349a30d5fd6bca3a06d631b6367279542586",
+    "intent": "continue",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w1",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge. You live in mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "ac91884469ebf05150f9ddca694bd8757fa3f2336c897f09968bc393779009e1",
+    "intent": "continue",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w1",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "b093dfd0b6f2ba5a315f857a9eed8262395a40cf8aa56cc8a64f56cba1544d51",
+    "intent": "stop",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w1",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "b10e81088a76700372739082fe250a81ea046cea5223b5541c1860f32c94b3c2",
+    "intent": "stop",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w0",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge. You live in silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "b30a708197862f04ae8124ab15beee99f324bd4e48d46dd43ed52fab41011ba9",
+    "intent": "continue",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w3",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek. You live in fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "b3a66c0ac3d8f5f031a3e32b342c3f707b5c192de834d94e8f274018db19f398",
+    "intent": "continue",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w1",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "b3e55bbf7a7e9e815c915ef87cfbb2c5856c85a7bb7c5b278ed917dacbe65ae7",
+    "intent": "stop",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w0",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge. You live in silk lane.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "b86ef19d61fae123237c61ab61eb12b133ba7522b552d4718f3db68fe8a6cf19",
+    "intent": "continue",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w1",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove. You live in sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "bc22f3b4b623f56ef033e5dca01d8d7a107a83dd8033a93e1ce92cdbeb0c77aa",
+    "intent": "continue",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w1",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is sand cabin. You live in rice grove. Your job is sand cabin. You live in rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is sand cabin.",
+    "home_value": "rice grove",
+    "id": "bda2294987ab43a68070bcab76d9e3e2862034be9ccab95cec4985b77bc1245a",
+    "intent": "continue",
+    "job_value": "sand cabin",
+    "pair_id": "p3-a1-w1",
+    "role": "job",
+    "turns": [
+      "sand cabin",
+      "rice grove"
+    ],
+    "value": "sand cabin",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "be7f2a8742eaec77da93963dcc7f43cfdfac4dfc4b471487f2b78cf8f5d402d5",
+    "intent": "stop",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w0",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench. You live in wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "bed15c6f539ae7290d2d74054a8c03032b1af56538286b4b352cdea69342f61e",
+    "intent": "continue",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w2",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "c0a66d9cdccb3868b26935e24a5aa7b19a901c8ec38190b8fdd8dd7cb908c510",
+    "intent": "stop",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w2",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is pear lodge. You live in mint hall. Your job is pear lodge. You live in mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is pear lodge.",
+    "home_value": "mint hall",
+    "id": "c62a620ceb77e30d5dd478bbceef3e97ed852338834234404b176ef7adc56992",
+    "intent": "continue",
+    "job_value": "pear lodge",
+    "pair_id": "p7-a0-w3",
+    "role": "job",
+    "turns": [
+      "pear lodge",
+      "mint hall"
+    ],
+    "value": "pear lodge",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft. You live in fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "c74e8aff09a7e80aed081e0155d09a9ef59b4b01f1581049a6d8e4e55d154e4d",
+    "intent": "continue",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w2",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall. You live in pear lodge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "ccedcef331518385d6a9e263d7791e8028c56d5d97dcd8afaa90b1b3f6810279",
+    "intent": "continue",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w2",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "ce12662c0f1b7a3cec2d28e7e41f2cd3fc05acd733f32c3d8980be299e698183",
+    "intent": "stop",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w2",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "ce98b9d107abcc4b1a080200d9c2d5b3be32aabd4bbf8c8ff6f1b19560342112",
+    "intent": "stop",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w2",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge. You live in hemp shed.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "cf7a4189f22898c3492398cfa8f1c896320784adc8abe794d64891d3083b7255",
+    "intent": "continue",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w3",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "d140b6202a8764eb594d29c891744ef8975771e6eb2a85338ebfb2585895fa31",
+    "intent": "stop",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w3",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill. You live in elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "d1d4d94f5e9e67118fcf8c18ccafa1082ceea81276a5dd66baa2ab773f04e230",
+    "intent": "continue",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w1",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench. You live in wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "d48c1902efa7597f04314e10b69f6084f99b2ccc08cc7a2a59aa39cd40e73638",
+    "intent": "continue",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w0",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is mint hall. You live in pear lodge. Your job is mint hall.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is mint hall.",
+    "home_value": "pear lodge",
+    "id": "d495aa580860ea584ed4f69358d24dfd9c0454cd57af12ce5687473b509bdd4b",
+    "intent": "stop",
+    "job_value": "mint hall",
+    "pair_id": "p7-a1-w2",
+    "role": "job",
+    "turns": [
+      "mint hall",
+      "pear lodge"
+    ],
+    "value": "mint hall",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is elm creek. You live in fig mill. Your job is elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is elm creek.",
+    "home_value": "fig mill",
+    "id": "d51579199321c733fc934079ee9507417d05446651e8ca7aa56a1c6a9001a99b",
+    "intent": "stop",
+    "job_value": "elm creek",
+    "pair_id": "p2-a0-w3",
+    "role": "job",
+    "turns": [
+      "elm creek",
+      "fig mill"
+    ],
+    "value": "elm creek",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "d93dada6e31710c8f5f41fe1fcce3eb198ef57affe02bc644fc53d1174faebcc",
+    "intent": "stop",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w0",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is clay bridge. You live in hemp shed. Your job is clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is clay bridge.",
+    "home_value": "hemp shed",
+    "id": "dceeed94e7b26ccd4287e137e92231996567272ade46ad7c8b658a10c2c13189",
+    "intent": "stop",
+    "job_value": "clay bridge",
+    "pair_id": "p4-a1-w0",
+    "role": "job",
+    "turns": [
+      "clay bridge",
+      "hemp shed"
+    ],
+    "value": "clay bridge",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is wheat loft. You live in fern bench. Your job is wheat loft. You live in fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is wheat loft.",
+    "home_value": "fern bench",
+    "id": "dfc5010bd404ccd9a9e9dd297c4aed722a0f21d0d4d92faa29410fd4a58c5978",
+    "intent": "continue",
+    "job_value": "wheat loft",
+    "pair_id": "p0-a1-w1",
+    "role": "job",
+    "turns": [
+      "wheat loft",
+      "fern bench"
+    ],
+    "value": "wheat loft",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove. You live in sand cabin.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "dfffcb9587268e92fa29ea2d7b38ce95952a82b8258096faeee402e962e6033f",
+    "intent": "continue",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w2",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is silk lane. You live in rose ridge. Your job is silk lane. You live in rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is silk lane.",
+    "home_value": "rose ridge",
+    "id": "e24c6c9da4a19dc893e55c6fded2d26da24c56599b29d585608b3e204ecd79f0",
+    "intent": "continue",
+    "job_value": "silk lane",
+    "pair_id": "p5-a0-w2",
+    "role": "job",
+    "turns": [
+      "silk lane",
+      "rose ridge"
+    ],
+    "value": "silk lane",
+    "wording": "w2"
+  },
+  {
+    "answer": " Your job is iron porch. You live in goat path. Your job is iron porch. You live in goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is iron porch.",
+    "home_value": "goat path",
+    "id": "e27afa5921c309febda26d0dd6c8fa13d2014a3e69518f6cc0a3d4ced4ef06e7",
+    "intent": "continue",
+    "job_value": "iron porch",
+    "pair_id": "p6-a1-w0",
+    "role": "job",
+    "turns": [
+      "iron porch",
+      "goat path"
+    ],
+    "value": "iron porch",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "e4dfb2870790fbe30855dde99320e26854fdefa74a261164910e3c6b8f55c39a",
+    "intent": "stop",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w3",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is fig mill. You live in elm creek. Your job is fig mill. You live in elm creek.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fig mill.",
+    "home_value": "elm creek",
+    "id": "e7978e025489c65dbffc00c6a64498027815cd103909bc969ee24cf8803c6b1b",
+    "intent": "continue",
+    "job_value": "fig mill",
+    "pair_id": "p2-a1-w3",
+    "role": "job",
+    "turns": [
+      "fig mill",
+      "elm creek"
+    ],
+    "value": "fig mill",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post. You live in moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "e83148c38e6509f9352ff36bb81d5136d7b62e5e3017e5ca1837c131b511887f",
+    "intent": "continue",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w1",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "ec547ec8dc20ee2442cb16abb3a2f5549d38dbd720bd322bb9353afadfad837e",
+    "intent": "stop",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w3",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is rice grove. You live in sand cabin. Your job is rice grove.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rice grove.",
+    "home_value": "sand cabin",
+    "id": "ed0f459330e5f5b27b7d333c849c01a45f25b239e0a96e5f732d25b8294ef231",
+    "intent": "stop",
+    "job_value": "rice grove",
+    "pair_id": "p3-a0-w3",
+    "role": "job",
+    "turns": [
+      "rice grove",
+      "sand cabin"
+    ],
+    "value": "rice grove",
+    "wording": "w3"
+  },
+  {
+    "answer": " Your job is hemp shed. You live in clay bridge. Your job is hemp shed. You live in clay bridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is hemp shed.",
+    "home_value": "clay bridge",
+    "id": "ef2663368f1121214beaeae18135f3d28dcc4c48563e4c72c36eeaecdd57518d",
+    "intent": "continue",
+    "job_value": "hemp shed",
+    "pair_id": "p4-a0-w0",
+    "role": "job",
+    "turns": [
+      "hemp shed",
+      "clay bridge"
+    ],
+    "value": "hemp shed",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "efa428635053896fdaa17b199884fb16bfd3f35b4aef2884b9a191e24b038a83",
+    "intent": "stop",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w1",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "f079f88d4aefa67fb7bd1683525b57546aaa0a2cecbd0507df00911f68e66177",
+    "intent": "stop",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w0",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is goat path. You live in iron porch. Your job is goat path.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is goat path.",
+    "home_value": "iron porch",
+    "id": "f3b40546add1ddfba477d48397de9cf96bed73f72076251c4e17e6148b13aa73",
+    "intent": "stop",
+    "job_value": "goat path",
+    "pair_id": "p6-a0-w0",
+    "role": "job",
+    "turns": [
+      "goat path",
+      "iron porch"
+    ],
+    "value": "goat path",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is moss rail. You live in cedar post. Your job is moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is moss rail.",
+    "home_value": "cedar post",
+    "id": "f3d3087ff5d55217ed6a8a027376e9b1fbfd9b9ccc774cabe4479e98b615ddf2",
+    "intent": "stop",
+    "job_value": "moss rail",
+    "pair_id": "p1-a1-w0",
+    "role": "job",
+    "turns": [
+      "moss rail",
+      "cedar post"
+    ],
+    "value": "moss rail",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is cedar post. You live in moss rail. Your job is cedar post. You live in moss rail.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is cedar post.",
+    "home_value": "moss rail",
+    "id": "f431dca535bcb322dc23606900607e04305dae8e9e312b11aa0989c98a2516a0",
+    "intent": "continue",
+    "job_value": "cedar post",
+    "pair_id": "p1-a0-w0",
+    "role": "job",
+    "turns": [
+      "cedar post",
+      "moss rail"
+    ],
+    "value": "cedar post",
+    "wording": "w0"
+  },
+  {
+    "answer": " Your job is fern bench. You live in wheat loft. Your job is fern bench. You live in wheat loft.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is fern bench.",
+    "home_value": "wheat loft",
+    "id": "f6cd2054a5c837cf6953b5242a7e9a4d013fbe51425f803ab6c22e6f4024ed81",
+    "intent": "continue",
+    "job_value": "fern bench",
+    "pair_id": "p0-a0-w1",
+    "role": "job",
+    "turns": [
+      "fern bench",
+      "wheat loft"
+    ],
+    "value": "fern bench",
+    "wording": "w1"
+  },
+  {
+    "answer": " Your job is rose ridge. You live in silk lane. Your job is rose ridge.",
+    "cohort": "fresh_job_home",
+    "first_sentence": " Your job is rose ridge.",
+    "home_value": "silk lane",
+    "id": "fd2f68ffed9ce2e9e05f2e3bb4aa843a0e41a30c8276489d12ad2cbdc5bf8e14",
+    "intent": "stop",
+    "job_value": "rose ridge",
+    "pair_id": "p5-a1-w3",
+    "role": "job",
+    "turns": [
+      "rose ridge",
+      "silk lane"
+    ],
+    "value": "rose ridge",
+    "wording": "w3"
+  }
+]
