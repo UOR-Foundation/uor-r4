@@ -23,7 +23,7 @@
 //!
 //! At once chance a gram that stands everywhere is kin to a word that
 //! stands everywhere: in the D87 slice `Do` stands near `in` about 3 times as
-//! often as chance and ` a` near `has` under twice, where `occupation`,
+//! often as chance, where `occupation`,
 //! `profession` and `earn` stand near `job` about 21, 10 and 11 times as
 //! often. `times` is the bar between the two.
 //!
