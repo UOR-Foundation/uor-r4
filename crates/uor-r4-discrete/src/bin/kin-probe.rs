@@ -23,6 +23,10 @@
 //! `kin-probe read KIN_FILE IDS` prints the words the grams of the turn `IDS`
 //! (a comma list) are kin to, one a gram (`Kin::words`).
 //!
+//! `kin-probe held READER_FILE LIMIT IDS` prints which of the tokens `IDS` the
+//! reader holds (no gram may hold them) and the words its table is counted
+//! for.
+//!
 //! A host count over a stream, not a model read and not a milestone count.
 
 use serde_json::json;
@@ -114,6 +118,23 @@ fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().collect();
     if args.get(1).map(String::as_str) == Some("build") {
         return build(&args);
+    }
+    if args.get(1).map(String::as_str) == Some("held") && args.len() == 5 {
+        use uor_r4_discrete::conjunction::saved::Reader;
+        let reader = Reader::from_bytes(&std::fs::read(&args[2])?).map_err(|e| e.to_string())?;
+        let reads = reader.asked.binding_reads(&reader.ladder, args[3].parse()?);
+        let held = reader.asked.kin_held();
+        let asked: Vec<u32> = ids(&args[4])?.into_iter().map(u32::from).collect();
+        let of: Vec<u32> = asked
+            .iter()
+            .copied()
+            .filter(|id| held.contains(id))
+            .collect();
+        println!(
+            "{}",
+            json!({ "held": of, "words": reader.asked.kin_words(&reads) })
+        );
+        return Ok(());
     }
     if args.get(1).map(String::as_str) == Some("read") && args.len() == 4 {
         let kin = uor_r4_discrete::conjunction::kin::Kin::from_bytes(&std::fs::read(&args[2])?)?;
