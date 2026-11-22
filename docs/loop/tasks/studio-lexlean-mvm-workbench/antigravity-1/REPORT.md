@@ -26,7 +26,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 - `cargo run --locked -q -p uor-r4-mvm --bin uor-mvm -- status`: `architecture=riscv64-rv64imac guest_cid=3`.
 - `cargo run --locked -q -p uor-r4-mvm --bin uor-mvm -- collatz 27`: `limit=27 start=27 steps=111`.
 - Provenance reversal recovers exact `288e2677` bytes and SHA-256 digests for `mvm.rs` (`331,436` B), `mvm_cc.rs` (`127,667` B), and `mvm_shell.rs` (`392,781` B).
-- Diff size breakdown (`uor-harness loop pr-check --local`): PENDING_SIZE (overrun above initial native-only estimate explained by porting the full `288e2677` POSIX/`jq`/heredoc shell, C compiler prerequisite fixes, hardening guards, and provenance patch files).
+- Diff size breakdown (`uor-harness loop pr-check --local`): `tests 3 file(s) +430/-51, code 10 file(s) +19555/-1996, docs 3 file(s) +93/-21, generated 1 file(s) +4/-0, other 3 file(s) +1638/-22` (overrun above initial native-only estimate explained by porting the full `288e2677` POSIX/`jq`/heredoc shell, C compiler prerequisite fixes, hardening guards, and provenance patch files).
 
 ## Checks run at the head
 
