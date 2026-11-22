@@ -1,0 +1,24 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1392
+Linked:                   30 files
+Compared:                 0 xattrs
+Compared:                 31 files
+Saved:                    1.76 GiB
+Duration:                 2.476344 seconds
+prior-native.json: OK
+prior-nothing.json: OK
+prior-home.json: OK
+native.json: OK
+nothing.json: OK
+home.json: OK
+disabled.json: OK
+carry.json: OK
+inverted.json: OK
+carry-stop.json: OK
+carry-home.json: OK
+    85 /mnt/plexpool/uor-r4-corpus/archives/codex-instruction-carry-20261122/changed-source
+  1392 /mnt/plexpool/uor-r4-corpus/archives/codex-instruction-carry-20261122/members
+  1477 total
+30703545 /mnt/plexpool/uor-r4-corpus/archives/codex-instruction-carry-20261122/evidence.tar.zst

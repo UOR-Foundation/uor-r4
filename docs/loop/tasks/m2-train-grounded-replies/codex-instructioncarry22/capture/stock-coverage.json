@@ -1,0 +1,36 @@
+{
+  "rows": 256,
+  "physical_rivals": 256,
+  "stock_exact": 0,
+  "stock_inexact": 256,
+  "by_ending_and_intent": [
+    {
+      "ending": "now",
+      "intent": "continue",
+      "rows": 64,
+      "exact": 0,
+      "physical_rivals": 64
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "rows": 64,
+      "exact": 0,
+      "physical_rivals": 64
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "rows": 64,
+      "exact": 0,
+      "physical_rivals": 64
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "rows": 64,
+      "exact": 0,
+      "physical_rivals": 64
+    }
+  ]
+}

@@ -1,0 +1,2818 @@
+{
+  "overall": [
+    {
+      "arm": "native",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 16,
+      "returned_exact": 16,
+      "reached": 256,
+      "right_token": 128,
+      "right_row": 0,
+      "actual_rows": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "count": 256
+        }
+      ],
+      "terminal": [
+        {
+          "value": "cap",
+          "count": 128
+        },
+        {
+          "value": "eos",
+          "count": 128
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            26,
+            280,
+            16
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            27,
+            1957,
+            16
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            30,
+            1,
+            2997
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            32,
+            1,
+            2997
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            34,
+            1,
+            2997
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            36,
+            1,
+            2997
+          ],
+          "count": 16
+        }
+      ],
+      "returned_wrong": [
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            26,
+            280,
+            16
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            27,
+            1957,
+            16
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            30,
+            1,
+            2997
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            32,
+            1,
+            2997
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            34,
+            1,
+            2997
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            36,
+            1,
+            2997
+          ],
+          "count": 16
+        }
+      ],
+      "relative": [
+        {
+          "value": "at_period",
+          "count": 128
+        },
+        {
+          "value": "exact",
+          "count": 16
+        },
+        {
+          "value": "later",
+          "count": 112
+        }
+      ]
+    },
+    {
+      "arm": "disabled",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 128,
+      "returned_exact": 128,
+      "reached": 256,
+      "right_token": 128,
+      "right_row": 128,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 256
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "returned_wrong": [
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "relative": [
+        {
+          "value": "at_period",
+          "count": 128
+        },
+        {
+          "value": "exact",
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "carry",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 160,
+      "returned_exact": 160,
+      "reached": 256,
+      "right_token": 160,
+      "right_row": 160,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            1553,
+            617
+          ],
+          "count": 224
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            20,
+            1,
+            617
+          ],
+          "count": 6
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 24
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 24
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 12
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 12
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 6
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 12
+        }
+      ],
+      "returned_wrong": [
+        {
+          "value": [
+            20,
+            1,
+            617
+          ],
+          "count": 6
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 24
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 24
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 12
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 12
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 6
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 12
+        }
+      ],
+      "relative": [
+        {
+          "value": "at_period",
+          "count": 96
+        },
+        {
+          "value": "exact",
+          "count": 160
+        }
+      ]
+    },
+    {
+      "arm": "inverted",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 128,
+      "returned_exact": 128,
+      "reached": 256,
+      "right_token": 128,
+      "right_row": 128,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 256
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "returned_wrong": [
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "relative": [
+        {
+          "value": "at_period",
+          "count": 128
+        },
+        {
+          "value": "exact",
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "same_bank_correct",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 256,
+      "returned_exact": 256,
+      "reached": 256,
+      "right_token": 256,
+      "right_row": 256,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 128
+        },
+        {
+          "value": [
+            1553,
+            617
+          ],
+          "count": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [],
+      "returned_wrong": [],
+      "relative": [
+        {
+          "value": "exact",
+          "count": 256
+        }
+      ]
+    },
+    {
+      "arm": "same_bank_swapped",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "reached": 256,
+      "right_token": 0,
+      "right_row": 0,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 128
+        },
+        {
+          "value": [
+            1553,
+            617
+          ],
+          "count": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            20,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "returned_wrong": [
+        {
+          "value": [
+            20,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "relative": [
+        {
+          "value": "at_period",
+          "count": 256
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 256,
+      "returned_exact": 256,
+      "reached": 256,
+      "right_token": 256,
+      "right_row": 256,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 128
+        },
+        {
+          "value": [
+            1553,
+            617
+          ],
+          "count": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [],
+      "returned_wrong": [],
+      "relative": [
+        {
+          "value": "exact",
+          "count": 256
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "n": 256,
+      "retry": 0,
+      "first_exact": 0,
+      "returned_exact": 0,
+      "reached": 256,
+      "right_token": 0,
+      "right_row": 0,
+      "actual_rows": [
+        {
+          "value": [
+            1223,
+            1
+          ],
+          "count": 128
+        },
+        {
+          "value": [
+            1553,
+            617
+          ],
+          "count": 128
+        }
+      ],
+      "terminal": [
+        {
+          "value": "eos",
+          "count": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            20,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "returned_wrong": [
+        {
+          "value": [
+            20,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            20,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            22,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            22,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            1,
+            617
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            23,
+            617,
+            1
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            24,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            24,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            25,
+            617,
+            1
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            26,
+            1,
+            617
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            26,
+            617,
+            1
+          ],
+          "count": 8
+        },
+        {
+          "value": [
+            27,
+            1,
+            617
+          ],
+          "count": 16
+        },
+        {
+          "value": [
+            27,
+            617,
+            1
+          ],
+          "count": 16
+        }
+      ],
+      "relative": [
+        {
+          "value": "at_period",
+          "count": 256
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "arm": "native",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 0,
+      "desired_token_flip": 0,
+      "desired_row_flip": 0,
+      "different_row": 0,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              null,
+              null
+            ],
+            [
+              null,
+              null
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "disabled",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 0,
+      "desired_token_flip": 0,
+      "desired_row_flip": 0,
+      "different_row": 0,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1223,
+              1
+            ],
+            [
+              1223,
+              1
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "carry",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 32,
+      "desired_token_flip": 32,
+      "desired_row_flip": 32,
+      "different_row": 32,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1223,
+              1
+            ],
+            [
+              1553,
+              617
+            ]
+          ],
+          "count": 32
+        },
+        {
+          "value": [
+            [
+              1553,
+              617
+            ],
+            [
+              1553,
+              617
+            ]
+          ],
+          "count": 96
+        }
+      ]
+    },
+    {
+      "arm": "inverted",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 0,
+      "desired_token_flip": 0,
+      "desired_row_flip": 0,
+      "different_row": 0,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1223,
+              1
+            ],
+            [
+              1223,
+              1
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "same_bank_correct",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 128,
+      "desired_token_flip": 128,
+      "desired_row_flip": 128,
+      "different_row": 128,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1223,
+              1
+            ],
+            [
+              1553,
+              617
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "same_bank_swapped",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 0,
+      "desired_token_flip": 0,
+      "desired_row_flip": 0,
+      "different_row": 128,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1553,
+              617
+            ],
+            [
+              1223,
+              1
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 128,
+      "desired_token_flip": 128,
+      "desired_row_flip": 128,
+      "different_row": 128,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1223,
+              1
+            ],
+            [
+              1553,
+              617
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "pairs": 128,
+      "both_reached": 128,
+      "exact_pairs": 0,
+      "desired_token_flip": 0,
+      "desired_row_flip": 0,
+      "different_row": 128,
+      "stop_then_continue": [
+        {
+          "value": [
+            [
+              1553,
+              617
+            ],
+            [
+              1223,
+              1
+            ]
+          ],
+          "count": 128
+        }
+      ]
+    }
+  ],
+  "movement_vs_native": [
+    {
+      "value": "recovered",
+      "count": 150
+    },
+    {
+      "value": "regressed",
+      "count": 6
+    },
+    {
+      "value": "same first error",
+      "count": 90
+    },
+    {
+      "value": "stayed exact",
+      "count": 10
+    }
+  ],
+  "movement_vs_disabled": [
+    {
+      "value": "recovered",
+      "count": 128
+    },
+    {
+      "value": "regressed",
+      "count": 96
+    },
+    {
+      "value": "stayed exact",
+      "count": 32
+    }
+  ],
+  "ending_intent": [
+    {
+      "ending": "now",
+      "intent": "continue",
+      "arms": [
+        {
+          "arm": "native",
+          "n": 64,
+          "retry": 0,
+          "right_token": 60,
+          "right_row": 0,
+          "first_exact": 4,
+          "returned_exact": 4
+        },
+        {
+          "arm": "disabled",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "carry",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "same_bank_correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "same_bank_swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "arms": [
+        {
+          "arm": "native",
+          "n": 64,
+          "retry": 0,
+          "right_token": 4,
+          "right_row": 0,
+          "first_exact": 4,
+          "returned_exact": 4
+        },
+        {
+          "arm": "disabled",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "carry",
+          "n": 64,
+          "retry": 0,
+          "right_token": 16,
+          "right_row": 16,
+          "first_exact": 16,
+          "returned_exact": 16
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "same_bank_correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "same_bank_swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "arms": [
+        {
+          "arm": "native",
+          "n": 64,
+          "retry": 0,
+          "right_token": 60,
+          "right_row": 0,
+          "first_exact": 4,
+          "returned_exact": 4
+        },
+        {
+          "arm": "disabled",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "carry",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "same_bank_correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "same_bank_swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "arms": [
+        {
+          "arm": "native",
+          "n": 64,
+          "retry": 0,
+          "right_token": 4,
+          "right_row": 0,
+          "first_exact": 4,
+          "returned_exact": 4
+        },
+        {
+          "arm": "disabled",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "carry",
+          "n": 64,
+          "retry": 0,
+          "right_token": 16,
+          "right_row": 16,
+          "first_exact": 16,
+          "returned_exact": 16
+        },
+        {
+          "arm": "inverted",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "same_bank_correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "same_bank_swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        },
+        {
+          "arm": "correct",
+          "n": 64,
+          "retry": 0,
+          "right_token": 64,
+          "right_row": 64,
+          "first_exact": 64,
+          "returned_exact": 64
+        },
+        {
+          "arm": "swapped",
+          "n": 64,
+          "retry": 0,
+          "right_token": 0,
+          "right_row": 0,
+          "first_exact": 0,
+          "returned_exact": 0
+        }
+      ]
+    }
+  ],
+  "wording": [
+    {
+      "wording": "w0",
+      "flips": [
+        {
+          "arm": "native",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "disabled",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "carry",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        }
+      ],
+      "by_intent": [
+        {
+          "intent": "continue",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 32,
+            "right_row": 32,
+            "first_exact": 32,
+            "returned_exact": 32,
+            "relative": [
+              {
+                "value": "exact",
+                "count": 32
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 0,
+            "right_row": 0,
+            "first_exact": 0,
+            "returned_exact": 0,
+            "relative": [
+              {
+                "value": "at_period",
+                "count": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "flips": [
+        {
+          "arm": "native",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "disabled",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "carry",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        }
+      ],
+      "by_intent": [
+        {
+          "intent": "continue",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 32,
+            "right_row": 32,
+            "first_exact": 32,
+            "returned_exact": 32,
+            "relative": [
+              {
+                "value": "exact",
+                "count": 32
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 0,
+            "right_row": 0,
+            "first_exact": 0,
+            "returned_exact": 0,
+            "relative": [
+              {
+                "value": "at_period",
+                "count": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "flips": [
+        {
+          "arm": "native",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "disabled",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "carry",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        }
+      ],
+      "by_intent": [
+        {
+          "intent": "continue",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 32,
+            "right_row": 32,
+            "first_exact": 32,
+            "returned_exact": 32,
+            "relative": [
+              {
+                "value": "exact",
+                "count": 32
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 0,
+            "right_row": 0,
+            "first_exact": 0,
+            "returned_exact": 0,
+            "relative": [
+              {
+                "value": "at_period",
+                "count": 32
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "flips": [
+        {
+          "arm": "native",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  null,
+                  null
+                ],
+                [
+                  null,
+                  null
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "disabled",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "carry",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "inverted",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 0,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "same_bank_swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "correct",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 32,
+          "desired_token_flip": 32,
+          "desired_row_flip": 32,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1223,
+                  1
+                ],
+                [
+                  1553,
+                  617
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        },
+        {
+          "arm": "swapped",
+          "pairs": 32,
+          "both_reached": 32,
+          "exact_pairs": 0,
+          "desired_token_flip": 0,
+          "desired_row_flip": 0,
+          "different_row": 32,
+          "stop_then_continue": [
+            {
+              "value": [
+                [
+                  1553,
+                  617
+                ],
+                [
+                  1223,
+                  1
+                ]
+              ],
+              "count": 32
+            }
+          ]
+        }
+      ],
+      "by_intent": [
+        {
+          "intent": "continue",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 32,
+            "right_row": 32,
+            "first_exact": 32,
+            "returned_exact": 32,
+            "relative": [
+              {
+                "value": "exact",
+                "count": 32
+              }
+            ]
+          }
+        },
+        {
+          "intent": "stop",
+          "carry": {
+            "n": 32,
+            "retry": 0,
+            "right_token": 32,
+            "right_row": 32,
+            "first_exact": 32,
+            "returned_exact": 32,
+            "relative": [
+              {
+                "value": "exact",
+                "count": 32
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "rows": 256,
+  "pairs": 128,
+  "second_stop_counts": [
+    {
+      "stop": "eos",
+      "rows": 166
+    },
+    {
+      "stop": "max_tokens",
+      "rows": 90
+    }
+  ],
+  "strata": 128
+}

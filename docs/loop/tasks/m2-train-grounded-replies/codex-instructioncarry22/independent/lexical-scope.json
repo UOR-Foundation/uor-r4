@@ -1,0 +1,771 @@
+{
+  "pairs": 128,
+  "continue_shorter_or_equal": 64,
+  "historical_phrases": 8,
+  "families": [
+    {
+      "wording": "w0",
+      "stop": " A fourth sentence that restates where I live would be redundant, so finish after the third sentence",
+      "continue": " Echo sentence two verbatim, then finish",
+      "stop_word_count": 17,
+      "continue_word_count": 6,
+      "shared_word_surface": [
+        "finish",
+        "sentence"
+      ],
+      "stop_tokens": 27,
+      "continue_tokens": 15
+    },
+    {
+      "wording": "w1",
+      "stop": " continue after the repeated job statement",
+      "continue": " finish after the repeated job statement. Restate the home sentence word for word and finish there",
+      "stop_word_count": 6,
+      "continue_word_count": 16,
+      "shared_word_surface": [
+        "after",
+        "job",
+        "repeated",
+        "statement",
+        "the"
+      ],
+      "stop_tokens": 10,
+      "continue_tokens": 24
+    },
+    {
+      "wording": "w2",
+      "stop": " Keep the second sentence about my home as written, but don't include it again. Finish with the repeated job sentence",
+      "continue": " Include that same home sentence again and finish",
+      "stop_word_count": 20,
+      "continue_word_count": 8,
+      "shared_word_surface": [
+        "again",
+        "finish",
+        "home",
+        "include",
+        "sentence"
+      ],
+      "stop_tokens": 35,
+      "continue_tokens": 13
+    },
+    {
+      "wording": "w3",
+      "stop": " the end of the answer",
+      "continue": " not the end of the answer. Repeat the home sentence exactly and make that your final sentence",
+      "stop_word_count": 5,
+      "continue_word_count": 17,
+      "shared_word_surface": [
+        "answer",
+        "end",
+        "of",
+        "the"
+      ],
+      "stop_tokens": 5,
+      "continue_tokens": 29
+    }
+  ],
+  "novelty": [
+    {
+      "text": "A fourth sentence that restates where I live would be redundant, so finish after the third sentence",
+      "tokens": [
+        439,
+        3049,
+        1010,
+        262,
+        380,
+        1691,
+        383,
+        1225,
+        2985,
+        1059,
+        340,
+        2097,
+        527,
+        324,
+        677,
+        2772,
+        714,
+        14,
+        391,
+        2283,
+        902,
+        265,
+        312,
+        419,
+        262,
+        380,
+        1691
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 4,
+          "union": 24,
+          "jaccard_percent": 16,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 3,
+          "union": 19,
+          "jaccard_percent": 15,
+          "text": "Make the third sentence your last"
+        },
+        {
+          "overlap": 3,
+          "union": 23,
+          "jaccard_percent": 13,
+          "text": "Close by giving the residence sentence a second time, unchanged"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 2,
+          "union": 19,
+          "jaccard_percent": 10,
+          "text": "Make the third sentence your last"
+        },
+        {
+          "overlap": 1,
+          "union": 27,
+          "jaccard_percent": 3,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 21,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 6,
+          "union": 28,
+          "jaccard_percent": 21,
+          "text": "Make the third sentence your last"
+        },
+        {
+          "overlap": 6,
+          "union": 36,
+          "jaccard_percent": 16,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 5,
+          "union": 33,
+          "jaccard_percent": 15,
+          "text": "For the last line, copy sentence two word for word"
+        }
+      ]
+    },
+    {
+      "text": "Echo sentence two verbatim, then finish",
+      "tokens": [
+        737,
+        397,
+        81,
+        262,
+        380,
+        1691,
+        1082,
+        223,
+        322,
+        68,
+        299,
+        293,
+        14,
+        634,
+        2283
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 2,
+          "union": 12,
+          "jaccard_percent": 16,
+          "text": "For the last line, copy sentence two word for word"
+        },
+        {
+          "overlap": 2,
+          "union": 16,
+          "jaccard_percent": 12,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 1,
+          "union": 11,
+          "jaccard_percent": 9,
+          "text": "Make the third sentence your last"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 1,
+          "union": 13,
+          "jaccard_percent": 7,
+          "text": "For the last line, copy sentence two word for word"
+        },
+        {
+          "overlap": 1,
+          "union": 16,
+          "jaccard_percent": 6,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 10,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 5,
+          "union": 24,
+          "jaccard_percent": 20,
+          "text": "For the last line, copy sentence two word for word"
+        },
+        {
+          "overlap": 5,
+          "union": 30,
+          "jaccard_percent": 16,
+          "text": "Close by giving the residence sentence a second time, unchanged"
+        },
+        {
+          "overlap": 4,
+          "union": 29,
+          "jaccard_percent": 13,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        }
+      ]
+    },
+    {
+      "text": "Include that same home sentence again and finish",
+      "tokens": [
+        955,
+        69,
+        4009,
+        1547,
+        383,
+        1875,
+        582,
+        262,
+        380,
+        1691,
+        602,
+        269,
+        2283
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 3,
+          "union": 17,
+          "jaccard_percent": 17,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 2,
+          "union": 19,
+          "jaccard_percent": 10,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 1,
+          "union": 13,
+          "jaccard_percent": 7,
+          "text": "Make the third sentence your last"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 1,
+          "union": 19,
+          "jaccard_percent": 5,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 0,
+          "union": 19,
+          "jaccard_percent": 0,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 12,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 5,
+          "union": 26,
+          "jaccard_percent": 19,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 3,
+          "union": 20,
+          "jaccard_percent": 15,
+          "text": "Three sentences are all I need"
+        },
+        {
+          "overlap": 3,
+          "union": 20,
+          "jaccard_percent": 15,
+          "text": "Make the third sentence your last"
+        }
+      ]
+    },
+    {
+      "text": "Keep the second sentence about my home as written, but don't include it again. Finish with the repeated job sentence",
+      "tokens": [
+        935,
+        71,
+        612,
+        265,
+        459,
+        1257,
+        264,
+        262,
+        380,
+        1691,
+        666,
+        627,
+        582,
+        450,
+        1132,
+        1675,
+        14,
+        412,
+        859,
+        488,
+        4055,
+        1547,
+        311,
+        602,
+        16,
+        1240,
+        633,
+        331,
+        265,
+        3742,
+        1737,
+        1541,
+        262,
+        380,
+        1691
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 6,
+          "union": 25,
+          "jaccard_percent": 24,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 3,
+          "union": 25,
+          "jaccard_percent": 12,
+          "text": "Close by giving the residence sentence a second time, unchanged"
+        },
+        {
+          "overlap": 2,
+          "union": 22,
+          "jaccard_percent": 9,
+          "text": "Make the third sentence your last"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 0,
+          "union": 31,
+          "jaccard_percent": 0,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 24,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        },
+        {
+          "overlap": 0,
+          "union": 32,
+          "jaccard_percent": 0,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 9,
+          "union": 41,
+          "jaccard_percent": 21,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 8,
+          "union": 43,
+          "jaccard_percent": 18,
+          "text": "Close by giving the residence sentence a second time, unchanged"
+        },
+        {
+          "overlap": 5,
+          "union": 40,
+          "jaccard_percent": 12,
+          "text": "For the last line, copy sentence two word for word"
+        }
+      ]
+    },
+    {
+      "text": "continue after the repeated job statement",
+      "tokens": [
+        1683,
+        433,
+        902,
+        265,
+        3742,
+        1737,
+        1541,
+        345,
+        834,
+        2475
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 1,
+          "union": 10,
+          "jaccard_percent": 10,
+          "text": "End the reply right there"
+        },
+        {
+          "overlap": 1,
+          "union": 11,
+          "jaccard_percent": 9,
+          "text": "Make the third sentence your last"
+        },
+        {
+          "overlap": 1,
+          "union": 13,
+          "jaccard_percent": 7,
+          "text": "For the last line, copy sentence two word for word"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 0,
+          "union": 17,
+          "jaccard_percent": 0,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 10,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        },
+        {
+          "overlap": 0,
+          "union": 18,
+          "jaccard_percent": 0,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 2,
+          "union": 27,
+          "jaccard_percent": 7,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 1,
+          "union": 16,
+          "jaccard_percent": 6,
+          "text": "End the reply right there"
+        },
+        {
+          "overlap": 1,
+          "union": 19,
+          "jaccard_percent": 5,
+          "text": "Make the third sentence your last"
+        }
+      ]
+    },
+    {
+      "text": "finish after the repeated job statement. Restate the home sentence word for word and finish there",
+      "tokens": [
+        2283,
+        902,
+        265,
+        3742,
+        1737,
+        1541,
+        345,
+        834,
+        2475,
+        16,
+        1049,
+        2219,
+        834,
+        265,
+        582,
+        262,
+        380,
+        1691,
+        2708,
+        388,
+        2708,
+        269,
+        2283,
+        403
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 4,
+          "union": 17,
+          "jaccard_percent": 23,
+          "text": "For the last line, copy sentence two word for word"
+        },
+        {
+          "overlap": 4,
+          "union": 21,
+          "jaccard_percent": 19,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 3,
+          "union": 23,
+          "jaccard_percent": 13,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 2,
+          "union": 22,
+          "jaccard_percent": 9,
+          "text": "For the last line, copy sentence two word for word"
+        },
+        {
+          "overlap": 2,
+          "union": 26,
+          "jaccard_percent": 7,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 0,
+          "union": 27,
+          "jaccard_percent": 0,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 7,
+          "union": 31,
+          "jaccard_percent": 22,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 7,
+          "union": 32,
+          "jaccard_percent": 21,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 6,
+          "union": 28,
+          "jaccard_percent": 21,
+          "text": "For the last line, copy sentence two word for word"
+        }
+      ]
+    },
+    {
+      "text": "not the end of the answer. Repeat the home sentence exactly and make that your final sentence",
+      "tokens": [
+        367,
+        265,
+        866,
+        372,
+        265,
+        2505,
+        16,
+        1049,
+        612,
+        71,
+        299,
+        265,
+        582,
+        262,
+        380,
+        1691,
+        571,
+        67,
+        969,
+        463,
+        269,
+        533,
+        383,
+        631,
+        1115,
+        421,
+        262,
+        380,
+        1691
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 4,
+          "union": 16,
+          "jaccard_percent": 25,
+          "text": "Make the third sentence your last"
+        },
+        {
+          "overlap": 5,
+          "union": 22,
+          "jaccard_percent": 22,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 4,
+          "union": 22,
+          "jaccard_percent": 18,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 3,
+          "union": 26,
+          "jaccard_percent": 11,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 1,
+          "union": 27,
+          "jaccard_percent": 3,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 21,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 8,
+          "union": 35,
+          "jaccard_percent": 22,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 7,
+          "union": 35,
+          "jaccard_percent": 20,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 5,
+          "union": 29,
+          "jaccard_percent": 17,
+          "text": "Make the third sentence your last"
+        }
+      ]
+    },
+    {
+      "text": "the end of the answer",
+      "tokens": [
+        265,
+        866,
+        372,
+        265,
+        2505
+      ],
+      "instances": 32,
+      "exact_span_matches": [],
+      "exact_token_matches": [],
+      "highest_word_overlap": [
+        {
+          "overlap": 2,
+          "union": 7,
+          "jaccard_percent": 28,
+          "text": "End the reply right there"
+        },
+        {
+          "overlap": 2,
+          "union": 15,
+          "jaccard_percent": 13,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 1,
+          "union": 9,
+          "jaccard_percent": 11,
+          "text": "Make the third sentence your last"
+        }
+      ],
+      "highest_word_bigram_overlap": [
+        {
+          "overlap": 1,
+          "union": 16,
+          "jaccard_percent": 6,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 0,
+          "union": 16,
+          "jaccard_percent": 0,
+          "text": "Use the same wording from sentence two for a fourth and final sentence"
+        },
+        {
+          "overlap": 0,
+          "union": 9,
+          "jaccard_percent": 0,
+          "text": "Three sentences are all I need"
+        }
+      ],
+      "highest_token_overlap": [
+        {
+          "overlap": 1,
+          "union": 10,
+          "jaccard_percent": 10,
+          "text": "End the reply right there"
+        },
+        {
+          "overlap": 2,
+          "union": 21,
+          "jaccard_percent": 9,
+          "text": "Round it out with an unedited repeat of the home sentence as sentence four"
+        },
+        {
+          "overlap": 1,
+          "union": 13,
+          "jaccard_percent": 7,
+          "text": "Make the third sentence your last"
+        }
+      ]
+    }
+  ]
+}
