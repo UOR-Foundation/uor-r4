@@ -1,4 +1,4 @@
-<!-- freshness: sources=.github/workflows/deploy.yml,.github/workflows/docs-site.yml,crates/uor-r4-integer,crates/uor-r4-integer/src/wasm_bindgen_exports.rs,crates/uor-r4-mvm,scripts/stage-studio-site.sh,scripts/studio/build-and-publish.sh,scripts/studio/catalog.mjs,web/studio,web/studio/foundry/studio/core/src/bin/project_shell.rs checked=ea917b8d92974c3d78ebd213eaa1c21fd47666bf -->
+<!-- freshness: sources=.github/workflows/deploy.yml,.github/workflows/docs-site.yml,crates/uor-r4-integer,crates/uor-r4-integer/src/wasm_bindgen_exports.rs,crates/uor-r4-mvm,scripts/stage-studio-site.sh,scripts/studio/build-and-publish.sh,scripts/studio/catalog.mjs,web/studio,web/studio/foundry/studio/core/src/bin/project_shell.rs checked=a33cd2850383be7ed63a4f5f614a2e77581f3b9a -->
 # The web client
 
 **Foundry Studio workbench with UOR-R4 WASM and RV64IMAC MVM Micro-Linux terminal (November 22, 2026).** The deployed Studio at [`/studio/`](https://uor-foundation.github.io/uor-r4/studio/) now runs the [`UOR-Foundation/foundry`](https://github.com/UOR-Foundation/foundry) browser workbench (`web/studio/foundry/`), replacing the retired Preact frontend (archived byte-identical in [`archive/web-studio-preact-2026-11/`](../../archive/web-studio-preact-2026-11/README.md); desktop `src-tauri/` work stays paused). It wires both:
@@ -85,13 +85,12 @@ Labels: **proof**, **measurement**, **hypothesis**. See [`docs/formal_vocabulary
 
 ![A browser window with three layers: the Studio interface, a Web Worker holding the integer engine, and browser storage split between verified synthetic session snapshots and a dashed, planned model cache. Local WASM mode keeps prompts on the device; an optional user-configured API sends prompts to the chosen endpoint.](../figures/products/web-client-architecture.svg)
 
-*Current model downloads require an explicit load; the download-once persistent cache is planned. Session save/restore is verified on the synthetic stand-in.*
+*Current model downloads require an explicit user load and are SHA-256-verified before caching in OPFS/IndexedDB. Session save/restore is verified on the synthetic stand-in.*
 
 ## How it is meant to work
 
 1. **Load the static Studio.** The charter places it at `/studio` on the documentation site.
-2. **Download one `UORLUT01` file and verify its SHA-256.** A release pin identifies the model. A
-   download-once browser-storage cache is planned, not claimed as delivered.
+2. **Download one `UORLUT01` file, verify its SHA-256, and cache it in browser storage.** A release pin identifies the model; explicit loads verify both artifact and tokenizer digests and store them in OPFS/IndexedDB for offline reuse.
 3. **Start the integer engine in a Web Worker.** The worker loads `pkg/uor_r4_integer.js` and calls
    `init` and `loadStack` on the model bytes.
 4. **Generate.** Each token calls `step`. The D11 engine uses integer arithmetic; integer multiply
@@ -131,11 +130,11 @@ but they are not a browser qualification of that model.
   browser parity or M7 distribution.
 - **The accepted M4 model and its browser export.** Full quality, session and audit bars come before
   M7's accepted-model parity check.
-- **A download-once cache and release loader.**
 - **Bit-identical tokens and sessions on the real model across library, CLI and browser.** The
   synthetic harness passing is an instrument result, not M7 completion.
-- **Automatic build/publish remains owner-only.** DeepSeek's manual production publish is already
-  live; this documentation refresh performs no deployment.
+- **Automatic CI Pages deploys remain paused by owner policy.** `.github/workflows/deploy.yml`
+  stays disabled (`if: ${{ false }}`); live publication runs manually from clean `main` through
+  `scripts/studio/build-and-publish.sh`.
 
 ## Privacy and integrity
 

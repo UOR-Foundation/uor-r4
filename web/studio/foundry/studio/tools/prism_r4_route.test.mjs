@@ -28,7 +28,7 @@ test("the R4 spec is afflom/me's, byte for byte, and judges each of its examples
   }
 });
 
-test("Foundry grants no route, so every model outside it is refused before the request", async () => {
+test("Foundry grants no external route, so every model outside UOR-R4/local is refused before the request", async () => {
   assert.deepEqual(GRANT, []);
   for (const provider of ["featherless", "openrouter", "anything"]) {
     const request = r4Request({ provider });
@@ -36,30 +36,41 @@ test("Foundry grants no route, so every model outside it is refused before the r
     assert.equal(request.route, "ungranted");
     const decision = await r4Decide(request);
     assert.equal(decision.outcome, "refuse");
-    assert.match(r4Refusal(decision, request), /own language and reasoning/);
+    assert.match(r4Refusal(decision, request), /External model routing is not granted/);
   }
 });
 
-test("Foundry's reader answers as a compiled model: no weights, no route", async () => {
-  const request = r4Request({ provider: "local" });
-  assert.deepEqual(request, { mode: "compiled", engine: "match", weights: "none", route: "none", boundary: "allow" });
-  assert.equal((await r4Decide(request)).outcome, "answer");
-  for (const weights of ["match", "missing"]) assert.equal((await r4Decide({ ...request, weights })).rule, "REQ-003", "a compiled model carries no blob");
-  const engine = await r4Decide({ ...request, engine: "missing" });
+test("Foundry answers via compiled IdeaReader ('local') or SHA-verified UOR-R4 WASM ('uor-r4')", async () => {
+  const localReq = r4Request({ provider: "local" });
+  assert.deepEqual(localReq, { mode: "compiled", engine: "match", weights: "none", route: "none", boundary: "allow" });
+  assert.equal((await r4Decide(localReq)).outcome, "answer");
+  for (const weights of ["match", "missing"]) assert.equal((await r4Decide({ ...localReq, weights })).rule, "REQ-003", "a compiled model carries no blob");
+  const engine = await r4Decide({ ...localReq, engine: "missing" });
   assert.equal(engine.rule, "REQ-001");
-  assert.match(r4Refusal(engine, request), /pin/);
+  assert.match(r4Refusal(engine, localReq), /fingerprint did not match its lock/);
+
+  const uorOk = r4Request({ provider: "uor-r4", engine: "match", weights: "match" });
+  assert.deepEqual(uorOk, { mode: "inprism", engine: "match", weights: "match", route: "none", boundary: "allow" });
+  assert.equal((await r4Decide(uorOk)).outcome, "answer");
+
+  const uorBad = r4Request({ provider: "uor-r4", engine: "match", weights: "mismatch" });
+  const badDecision = await r4Decide(uorBad);
+  assert.notEqual(badDecision.outcome, "answer");
+  assert.match(r4Refusal(badDecision, uorBad), /SHA-256 verification failed/);
 });
 
-test("a chat turn is read by the kernel guest's IdeaReader and judged by R4 before it is shown", () => {
+test("a chat turn gates both UOR-R4 WASM and IdeaReader through R4 before showing output", () => {
   const read = chatTurn.indexOf('.ask("read "');
-  const made = chatTurn.indexOf("await r4Decide(made)");
-  assert.ok(chatTurn.indexOf("await r4Decide(before)") > 0 && read > chatTurn.indexOf("await r4Decide(before)"), "R4 decides the route before the idea is read");
-  assert.ok(made > read && made < chatTurn.indexOf("await enqueueText((notationLines"), "R4 judges the reading before it is shown");
+  const uorCall = chatTurn.indexOf("await runUorR4AgentTurn(");
+  const madeCount = chatTurn.split("await r4Decide(made)").length - 1;
+  assert.ok(chatTurn.indexOf("await r4Decide(before)") > 0 && read > chatTurn.indexOf("await r4Decide(before)"), "R4 decides the route before IdeaReader runs");
+  assert.ok(uorCall > chatTurn.indexOf("await r4Decide(before)") && uorCall < read, "R4 decides the route before UOR-R4 runs");
+  assert.equal(madeCount, 2, "R4 judges both UOR-R4 and IdeaReader outputs before committing/showing");
   for (const remote of ["paidGenerate", "sealPaid", "openrouter/", 'op: "warmup"', "inst.generate(", "rulesModel("]) assert.ok(!chatTurn.includes(remote), `a chat turn never reaches ${remote}`);
 });
 
-test("the studio offers and defaults to Foundry's reader only", () => {
-  assert.ok(host.includes('selectedModel: { name: LOCAL_MODEL, provider: "local" }'));
-  assert.ok(host.includes('handlers.set("get-language-model-providers", () => [LOCAL]);'));
-  assert.ok(host.includes('handlers.set("get-language-models-by-providers", () => ({ local: LOCAL_MODELS }));'));
+test("the studio offers UOR-R4 Integer WASM (default) alongside Foundry's reader", () => {
+  assert.ok(host.includes("selectedModel: { name: UOR_R4_DEFAULT_MODEL, provider: UOR_R4_PROVIDER }"));
+  assert.ok(host.includes('handlers.set("get-language-model-providers", () => [UOR_R4, LOCAL]);'));
+  assert.ok(host.includes('handlers.set("get-language-models-by-providers", async () => ({ [UOR_R4_PROVIDER]: await getUorR4Models(), local: LOCAL_MODELS }));'));
 });

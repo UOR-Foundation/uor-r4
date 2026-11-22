@@ -2127,9 +2127,7 @@ window.electron = {
   const intentId="first-"+crypto.randomUUID();
   const intent=await bindQueuePayload({schemaVersion:1,intentId,appId:created.app.id,chatId:created.chatId,invocationRef:{kind:"chat-stream",entityKey:created.chatId,operationId:intentId},prompt:first.prompt,redo:false,selectedComponents:[],requestedChatMode:"build"},serializeImmutableChatTurnPayload);
   await chatDispatch({encodedKey:{chatId:created.chatId},messageId:intentId,encodedEvent:{type:"SUBMIT",intent,observedStopPolicyVersion:0}});
-  const base = new URL(document.baseURI).pathname;
-  history.replaceState(null, "", base + "chat?id=" + created.chatId + "&appId=" + created.app.id);
-  dispatchEvent(new PopStateEvent("popstate"));
+  location.hash = "#/chat?id=" + created.chatId + "&appId=" + created.app.id;
 })();
 const mvmHost = createMvmHost({
   emit,

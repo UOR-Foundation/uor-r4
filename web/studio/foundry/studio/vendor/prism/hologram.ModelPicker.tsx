@@ -135,7 +135,7 @@ export function ModelPicker() {
       }
       await ipcRenderer.invoke("uor-r4:load-local-file", {
         fileName: file.name,
-        bytes: Array.from(buf),
+        bytes: buf,
       });
       await queryClient.invalidateQueries();
       await choose("uor-r4", {

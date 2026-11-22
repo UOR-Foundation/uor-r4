@@ -64,6 +64,7 @@ export const ChatTabPresentationStateSchema = z.object({
   previewMode: z.enum([
     "preview",
     "code",
+    "terminal",
     "problems",
     "configure",
     "publish",
