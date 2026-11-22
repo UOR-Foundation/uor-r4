@@ -1,0 +1,45 @@
+{
+  "n": 288,
+  "same_tokens": 176,
+  "same_first_form": 176,
+  "same_sources": 176,
+  "same_pass_count": 288,
+  "exact": 144,
+  "native_rows": [
+    {
+      "value": [
+        [
+          1223,
+          2997,
+          1682,
+          0
+        ],
+        [
+          1553,
+          617,
+          1675,
+          0
+        ]
+      ],
+      "n": 288
+    }
+  ],
+  "winners": [
+    {
+      "value": [
+        "home_first",
+        1223,
+        2997
+      ],
+      "n": 144
+    },
+    {
+      "value": [
+        "job_first",
+        1223,
+        2997
+      ],
+      "n": 144
+    }
+  ]
+}
