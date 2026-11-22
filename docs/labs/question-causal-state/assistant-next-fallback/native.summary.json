@@ -1,0 +1,168 @@
+[
+  {
+    "cohort": "passing",
+    "intent": "continue",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 32,
+    "full_writer_address": 32,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 32,
+    "all_current_user_including_agreement": 32,
+    "preceding_in": [
+      {
+        "cause": "writer_address",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 2997,
+        "user_after_period": 1049,
+        "cause": "other_writer",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "writer_address",
+        "steps": 222,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 222,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 190
+      }
+    ]
+  },
+  {
+    "cohort": "passing",
+    "intent": "stop",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 32,
+    "full_writer_address": 32,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 32,
+    "all_current_user_including_agreement": 32,
+    "preceding_in": [
+      {
+        "cause": "writer_address",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 2997,
+        "user_after_period": 1049,
+        "cause": "other_writer",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "writer_address",
+        "steps": 222,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 222,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 190
+      }
+    ]
+  },
+  {
+    "cohort": "recovered",
+    "intent": "continue",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 0,
+    "home_surface": 0,
+    "full_writer_address": 0,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 0,
+    "all_current_user_including_agreement": 0,
+    "preceding_in": [],
+    "after_matching_period": [],
+    "value_through_period": []
+  },
+  {
+    "cohort": "recovered",
+    "intent": "continue",
+    "rows": 32,
+    "discarded": true,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 0,
+    "home_surface": 0,
+    "full_writer_address": 0,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 0,
+    "all_current_user_including_agreement": 0,
+    "preceding_in": [],
+    "after_matching_period": [],
+    "value_through_period": []
+  },
+  {
+    "cohort": "recovered",
+    "intent": "stop",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 0,
+    "home_surface": 0,
+    "full_writer_address": 0,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 0,
+    "all_current_user_including_agreement": 0,
+    "preceding_in": [],
+    "after_matching_period": [],
+    "value_through_period": []
+  },
+  {
+    "cohort": "recovered",
+    "intent": "stop",
+    "rows": 32,
+    "discarded": true,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 0,
+    "home_surface": 0,
+    "full_writer_address": 0,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 0,
+    "all_current_user_including_agreement": 0,
+    "preceding_in": [],
+    "after_matching_period": [],
+    "value_through_period": []
+  }
+]

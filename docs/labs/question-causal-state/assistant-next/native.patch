@@ -1,0 +1,339 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -37,8 +37,11 @@
+ pub mod saved;
+ pub mod trained;
+ 
++#[path = "assistant_next.rs"]
++mod assistant_next;
+ #[path = "persistent_cursor_diagnostic.rs"]
+ mod persistent_cursor_diagnostic;
++pub use assistant_next::AssistantNextMode;
+ use persistent_cursor_diagnostic::CursorTrace;
+ pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep, PostJobKeyMode};
+ #[path = "remaining_form.rs"]
+@@ -2282,6 +2285,14 @@
+                     proposal,
+                 ));
+             }
++            let native = held.map(|(named, _, _)| named).or(ladder_read);
++            let assistant_next =
++                diagnostic
++                    .as_deref_mut()
++                    .zip(decision)
++                    .and_then(|(trace, decision)| {
++                        trace.observe_assistant_next(decision, &at, native, self.bos, self.eos)
++                    });
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -2293,8 +2304,9 @@
+                     named
+                 }
+                 None => {
+-                    let Some(named) = ladder_read else {
++                    let Some(named) = ladder_read.or(assistant_next) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            diagnostic.finish_assistant_next(index, None);
+                             diagnostic.exhaustion = decision;
+                             if let (Some(home), Some(decision)) = (&mut diagnostic.home, decision) {
+                                 home.exhausted(decision);
+@@ -2336,7 +2348,9 @@
+                         }
+                         break;
+                     };
+-                    trace.push("ladder".into());
++                    if ladder_read.is_some() {
++                        trace.push("ladder".into());
++                    }
+                     named
+                 }
+             };
+@@ -2363,7 +2377,10 @@
+                     &at,
+                     decision,
+                     fourth_restore,
++                    assistant_next,
++                    native.is_none(),
+                 );
++                diagnostic.finish_assistant_next(index, Some(named));
+                 if let Some(mut release) = fourth_eos.take() {
+                     release.finish(active_forms, held, Some(named), lookup.take());
+                     if let Some(fourth) = &mut diagnostic.fourth_home {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1,3 +1,4 @@
++use super::assistant_next::{AssistantNextDecision, AssistantNextMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+ use super::home_release::{HomeFactorial, HomeSpan};
+@@ -21,6 +22,7 @@
+     Native,
+     Same,
+     Swap,
++    Passing,
+ }
+ 
+ const FIRST_JOB_KEY: [u32; 8] = [0, 0, 1432216, 339111936, 0, 0, 0, 1];
+@@ -49,6 +51,7 @@
+         };
+         let effective_key = match (mode, copied, reciprocal) {
+             (PostJobKeyMode::Swap, true, Some(key)) => key,
++            (PostJobKeyMode::Passing, true, Some(_)) => SECOND_JOB_KEY,
+             _ => native_key,
+         };
+         let applied = effective_key != native_key;
+@@ -118,6 +121,7 @@
+     pub third_period: Option<ThirdPeriodTrace>,
+     pub fourth_home: Option<FourthHome>,
+     pub post_job: Option<serde_json::Value>,
++    pub assistant_next: Vec<AssistantNextDecision>,
+     pub opening_reads: Vec<serde_json::Value>,
+ }
+ 
+@@ -127,6 +131,7 @@
+     pub proposal_raw: [u32; STEP_WORDS],
+     pub stock_source: Option<usize>,
+     pub stock_token: u32,
++    pub native_exhausted: bool,
+     pub active_before: Option<usize>,
+     pub active_after: Option<usize>,
+     pub attempt_source: Option<usize>,
+@@ -156,6 +161,8 @@
+     pub(super) fourth_home: Option<FourthHome>,
+     pub(super) post_job: Option<serde_json::Value>,
+     post_job_key_mode: Option<PostJobKeyMode>,
++    assistant_next_mode: Option<AssistantNextMode>,
++    assistant_next: Vec<AssistantNextDecision>,
+     pub(super) opening_reads: Vec<serde_json::Value>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+@@ -379,7 +386,7 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some((policy, None)),
++            Some((policy, None, None)),
+         )
+     }
+ 
+@@ -408,7 +415,40 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some((FourthHomePolicy::Both, Some(mode))),
++            Some((FourthHomePolicy::Both, Some(mode), None)),
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn assistant_next_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        mode: AssistantNextMode,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(third),
++            Some((
++                FourthHomePolicy::Both,
++                Some(PostJobKeyMode::Passing),
++                Some(mode),
++            )),
+         )
+     }
+ 
+@@ -427,7 +467,11 @@
+         carry_policy: Option<CarryPolicy>,
+         source_witness_policy: Option<SourceWitnessPolicy>,
+         third_period_policy: Option<ThirdPeriodPolicy>,
+-        fourth_home_policy: Option<(FourthHomePolicy, Option<PostJobKeyMode>)>,
++        fourth_home_policy: Option<(
++            FourthHomePolicy,
++            Option<PostJobKeyMode>,
++            Option<AssistantNextMode>,
++        )>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+@@ -436,8 +480,9 @@
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+             trace.third_period_policy = third_period_policy;
+-            trace.fourth_home = fourth_home_policy.map(|(policy, _)| FourthHome::new(policy));
+-            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode)| mode);
++            trace.fourth_home = fourth_home_policy.map(|(policy, _, _)| FourthHome::new(policy));
++            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode, _)| mode);
++            trace.assistant_next_mode = fourth_home_policy.and_then(|(_, _, mode)| mode);
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -504,6 +549,7 @@
+                 fourth_home: trace.fourth_home,
+                 post_job: trace.post_job,
+                 opening_reads: trace.opening_reads,
++                assistant_next: trace.assistant_next,
+             });
+             if !discarded {
+                 break;
+@@ -536,6 +582,8 @@
+             fourth_home: None,
+             post_job: None,
+             post_job_key_mode: None,
++            assistant_next_mode: None,
++            assistant_next: Vec::new(),
+             opening_reads: Vec::new(),
+             source_witness_policy: None,
+         }
+@@ -576,6 +624,45 @@
+         Some(PostJobKey::new(mode, native_key, copied))
+     }
+ 
++    pub(super) fn observe_assistant_next(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        native: Option<Named>,
++        bos: u32,
++        eos: u32,
++    ) -> Option<Named> {
++        let mode = self.assistant_next_mode?;
++        let CursorArm::Combined(job) = self.arm else {
++            return None;
++        };
++        let post_job = self.post_job.as_ref()?;
++        let opener_index = usize::try_from(post_job["index"].as_u64()?).ok()?;
++        let (event, replacement) = AssistantNextDecision::observe(
++            mode,
++            decision,
++            at,
++            native,
++            post_job,
++            self.steps.get(opener_index),
++            job,
++            bos,
++            eos,
++        )?;
++        self.assistant_next.push(event);
++        replacement
++    }
++
++    pub(super) fn finish_assistant_next(&mut self, index: usize, actual: Option<Named>) {
++        if let Some(event) = self
++            .assistant_next
++            .last_mut()
++            .filter(|event| event.index == index)
++        {
++            event.finish(actual);
++        }
++    }
++
+     pub(super) fn source_witness_scope(&self) -> Option<SourceWitnessScope> {
+         let policy = self.source_witness_policy?;
+         let anchor_index = self.job_carry.as_ref()?.source_witness_anchor()?;
+@@ -662,7 +749,8 @@
+         decision: CursorDecision,
+     ) {
+         self.step_with_fourth(
+-            named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None,
++            named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
++            false,
+         );
+     }
+ 
+@@ -681,6 +769,8 @@
+         at: &Place,
+         decision: CursorDecision,
+         fourth_restore: Option<bool>,
++        assistant_next: Option<Named>,
++        native_exhausted: bool,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -694,12 +784,15 @@
+         } else {
+             self.select(named, tokens, start, at.cursor, bos, eos)
+         };
++        if let Some(replacement) = assistant_next {
++            *named = replacement;
++        }
+         if let Some(home) = self.home.as_mut() {
+             home.step(
+                 decision,
+                 self.release_pending,
+                 held.is_some(),
+-                proposal,
++                assistant_next.unwrap_or(proposal),
+                 named,
+                 at,
+                 eos,
+@@ -731,14 +824,27 @@
+                 fourth.step(decision, named, at, eos);
+             }
+         }
++        let (action, attempt_source) = if let Some(replacement) = assistant_next {
++            *named = replacement;
++            ("assistant_next", replacement.source)
++        } else {
++            (action, attempt_source)
++        };
+         let mut words = Vec::with_capacity(STEP_WORDS);
+-        step_words(&mut words, forms, held, empty, history, at, proposal);
++        if !native_exhausted {
++            step_words(&mut words, forms, held, empty, history, at, proposal);
++        }
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if *named != before_fourth && named.by == super::Entry::Next {
++        if assistant_next.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
++            raw[0] = 4;
++        } else if *named != before_fourth && named.by == super::Entry::Next {
+             raw[16..21].copy_from_slice(&super::saved::entry_fields(named.by));
+         }
+         raw[21] = named.source.map_or(NO_WORD, |source| source as u32);
+@@ -746,8 +852,13 @@
+         self.steps.push(CursorStep {
+             raw,
+             proposal_raw,
+-            stock_source: proposal.source,
+-            stock_token: proposal.token,
++            stock_source: (!native_exhausted).then_some(proposal.source).flatten(),
++            stock_token: if native_exhausted {
++                NO_WORD
++            } else {
++                proposal.token
++            },
++            native_exhausted,
+             active_before,
+             active_after: self.active,
+             attempt_source,
+@@ -3076,6 +3187,7 @@
+                 proposal_raw: raw,
+                 stock_source: source,
+                 stock_token: token,
++                native_exhausted: false,
+                 active_before: None,
+                 active_after: None,
+                 attempt_source: source,

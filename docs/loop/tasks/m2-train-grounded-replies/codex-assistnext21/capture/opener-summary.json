@@ -1,0 +1,13 @@
+[
+  {
+    "expected_token_id": 617,
+    "expected_is_you": true,
+    "expected_successor_token_id": 2097,
+    "expected_successor_is_live": true,
+    "rows": 128,
+    "distinct_original_replies": 1,
+    "openers": [
+      "You"
+    ]
+  }
+]
