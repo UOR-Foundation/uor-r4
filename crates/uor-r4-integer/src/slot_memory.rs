@@ -196,6 +196,17 @@ impl SlotMemory {
         self.read(entity, attribute).map(|value| (entity, value))
     }
 
+    /// A question whose address is formed (a known attribute and a known entity) but whose slot
+    /// was never written: the typed-abstention case. `None` means the question is not about a slot
+    /// the conversation opened, so a trunk may answer it as ordinary chat.
+    pub fn typed_miss(&self, tagger: &SlotTagger, question: &str) -> Option<(&str, u8)> {
+        let attribute = tagger.attribute_of(question)?;
+        let entity = tagger.entity_of(question, self.entities())?;
+        self.read(entity, attribute)
+            .is_none()
+            .then_some((entity, attribute))
+    }
+
     /// Write the facts a statement carries, when it names a known entity and attribute. The value is
     /// the tail of the sentence, which is what the store returns verbatim.
     ///
@@ -279,6 +290,25 @@ mod tests {
         let mut m = SlotMemory::default();
         assert_eq!(m.write_statement(&t, "My pen pal lives in Bart."), None);
         assert_eq!(m.write_statement(&t, "I live in Bart."), None);
+    }
+
+    #[test]
+    fn a_formed_address_with_no_value_is_a_typed_miss() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        m.write_statement(&t, "My pen pal Michael lives in Bart.");
+        assert_eq!(
+            m.typed_miss(&t, "What is Michael's favourite colour?"),
+            Some(("michael", 0))
+        );
+        assert_eq!(
+            m.typed_miss(&t, "What is Michael's profession?"),
+            Some(("michael", 2))
+        );
+        // A slot that was written is not a miss.
+        assert_eq!(m.typed_miss(&t, "Where does Michael live?"), None);
+        // A question outside the closed attribute set is not a memory question.
+        assert_eq!(m.typed_miss(&t, "What is the capital of France?"), None);
     }
 
     #[test]

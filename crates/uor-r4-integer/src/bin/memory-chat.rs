@@ -202,19 +202,31 @@ fn main() -> std::process::ExitCode {
                     let _ = writeln!(out, "assistant: {value}");
                     let _ = writeln!(out, "  [{entity} / {}]", attribute_name(&tagger, line));
                 }
-                None => match chat.as_mut() {
-                    Some(chat) => match chat.reply(line, reply_tokens) {
-                        Ok(reply) => {
-                            let _ = writeln!(out, "assistant: {}", reply.text.trim());
+                None => {
+                    // A formed address with no value abstains; it never falls through to the
+                    // trunk, which would invent an answer for a slot the conversation opened.
+                    if let Some((entity, attribute)) = memory.typed_miss(&tagger, line) {
+                        let _ = writeln!(
+                            out,
+                            "assistant: I don't know that. [{entity} / {}]",
+                            ATTRIBUTES[usize::from(attribute)]
+                        );
+                    } else {
+                        match chat.as_mut() {
+                            Some(chat) => match chat.reply(line, reply_tokens) {
+                                Ok(reply) => {
+                                    let _ = writeln!(out, "assistant: {}", reply.text.trim());
+                                }
+                                Err(e) => {
+                                    let _ = writeln!(out, "assistant: (trunk error: {e})");
+                                }
+                            },
+                            None => {
+                                let _ = writeln!(out, "assistant: I don't know that.");
+                            }
                         }
-                        Err(e) => {
-                            let _ = writeln!(out, "assistant: (trunk error: {e})");
-                        }
-                    },
-                    None => {
-                        let _ = writeln!(out, "assistant: I don't know that.");
                     }
-                },
+                }
             }
         } else {
             match memory.write_statement(&tagger, line) {
