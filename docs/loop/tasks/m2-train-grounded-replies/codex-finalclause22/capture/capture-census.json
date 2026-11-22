@@ -1,0 +1,81 @@
+{
+  "valid_pairs": 256,
+  "valid_rows": 512,
+  "negated_home_pairs": 128,
+  "by_subgroup": [
+    {
+      "subgroup": "affirmative",
+      "pairs": 64,
+      "second_stop_counts": [
+        {
+          "stop": "eos",
+          "rows": 32
+        },
+        {
+          "stop": "max_tokens",
+          "rows": 96
+        }
+      ]
+    },
+    {
+      "subgroup": "negated_continue_in_clause",
+      "pairs": 32,
+      "second_stop_counts": [
+        {
+          "stop": "eos",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "subgroup": "negated_continue_preceding",
+      "pairs": 32,
+      "second_stop_counts": [
+        {
+          "stop": "eos",
+          "rows": 20
+        },
+        {
+          "stop": "max_tokens",
+          "rows": 44
+        }
+      ]
+    },
+    {
+      "subgroup": "negated_home_stop",
+      "pairs": 128,
+      "second_stop_counts": [
+        {
+          "stop": "eos",
+          "rows": 190
+        },
+        {
+          "stop": "max_tokens",
+          "rows": 66
+        }
+      ]
+    }
+  ],
+  "job_home_first_difference_offsets": [
+    {
+      "offset": 1,
+      "rows": 128
+    },
+    {
+      "offset": 2,
+      "rows": 320
+    },
+    {
+      "offset": 3,
+      "rows": 64
+    }
+  ],
+  "reference_token_range": [
+    21,
+    41
+  ],
+  "reference_common_token_range": [
+    20,
+    31
+  ]
+}

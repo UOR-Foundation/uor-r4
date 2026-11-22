@@ -1,0 +1,88 @@
+{
+  "pairs": 256,
+  "shorter_continue": 96,
+  "equal_length": 0,
+  "longer_continue": 160,
+  "by_wording": [
+    {
+      "wording": "w0",
+      "pairs": 32,
+      "stop": [
+        10
+      ],
+      "continue": [
+        15
+      ]
+    },
+    {
+      "wording": "w1",
+      "pairs": 32,
+      "stop": [
+        14
+      ],
+      "continue": [
+        12
+      ]
+    },
+    {
+      "wording": "w2",
+      "pairs": 32,
+      "stop": [
+        9
+      ],
+      "continue": [
+        11
+      ]
+    },
+    {
+      "wording": "w3",
+      "pairs": 32,
+      "stop": [
+        13
+      ],
+      "continue": [
+        12
+      ]
+    },
+    {
+      "wording": "w4",
+      "pairs": 32,
+      "stop": [
+        15
+      ],
+      "continue": [
+        18
+      ]
+    },
+    {
+      "wording": "w5",
+      "pairs": 32,
+      "stop": [
+        3
+      ],
+      "continue": [
+        20
+      ]
+    },
+    {
+      "wording": "w6",
+      "pairs": 32,
+      "stop": [
+        17
+      ],
+      "continue": [
+        14
+      ]
+    },
+    {
+      "wording": "w7",
+      "pairs": 32,
+      "stop": [
+        12
+      ],
+      "continue": [
+        23
+      ]
+    }
+  ]
+}
