@@ -1,0 +1,910 @@
+{
+  "base": {
+    "by_intent": {
+      "continue": {
+        "n": 64,
+        "exact_first": 10,
+        "exact": 10,
+        "text": 30,
+        "third": 32,
+        "opened": 32,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              27,
+              " ber",
+              " frown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              30,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              32,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          }
+        ],
+        "among_fourth": {
+          "n": 32,
+          "exact": 10,
+          "text": 30,
+          "matches_surface": 30,
+          "matches_addresses": 0,
+          "source_tokens": 0,
+          "attempted_source_tokens": 136,
+          "after_expected_period": [
+            {
+              "value": [
+                1,
+                null
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                2811,
+                null
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                2997,
+                null
+              ],
+              "n": 20
+            }
+          ],
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                4,
+                " ber",
+                " frown"
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                7,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                8,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 2
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 32,
+        "exact": 32,
+        "text": 32,
+        "third": 32,
+        "opened": 0,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          }
+        ],
+        "among_fourth": {
+          "n": 0,
+          "exact": 0,
+          "text": 0,
+          "matches_surface": 0,
+          "matches_addresses": 0,
+          "source_tokens": 0,
+          "attempted_source_tokens": 0,
+          "after_expected_period": [],
+          "first_relative": []
+        }
+      }
+    },
+    "both_exact": 10,
+    "pair_reached": 32,
+    "movement": {
+      "continue": [
+        {
+          "value": "exact_both",
+          "n": 10
+        },
+        {
+          "value": "same_offset",
+          "n": 54
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 32
+        },
+        {
+          "value": "same_offset",
+          "n": 32
+        }
+      ]
+    }
+  },
+  "both": {
+    "by_intent": {
+      "continue": {
+        "n": 64,
+        "exact_first": 32,
+        "exact": 32,
+        "text": 32,
+        "third": 32,
+        "opened": 32,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          }
+        ],
+        "among_fourth": {
+          "n": 32,
+          "exact": 32,
+          "text": 32,
+          "matches_surface": 32,
+          "matches_addresses": 32,
+          "source_tokens": 136,
+          "attempted_source_tokens": 136,
+          "after_expected_period": [
+            {
+              "value": [
+                1,
+                null
+              ],
+              "n": 32
+            }
+          ],
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 32
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 32,
+        "exact": 32,
+        "text": 32,
+        "third": 32,
+        "opened": 0,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          }
+        ],
+        "among_fourth": {
+          "n": 0,
+          "exact": 0,
+          "text": 0,
+          "matches_surface": 0,
+          "matches_addresses": 0,
+          "source_tokens": 0,
+          "attempted_source_tokens": 0,
+          "after_expected_period": [],
+          "first_relative": []
+        }
+      }
+    },
+    "both_exact": 32,
+    "pair_reached": 32,
+    "movement": {
+      "continue": [
+        {
+          "value": "became_exact",
+          "n": 22
+        },
+        {
+          "value": "exact_both",
+          "n": 10
+        },
+        {
+          "value": "same_offset",
+          "n": 32
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 32
+        },
+        {
+          "value": "same_offset",
+          "n": 32
+        }
+      ]
+    }
+  },
+  "entry": {
+    "by_intent": {
+      "continue": {
+        "n": 64,
+        "exact_first": 10,
+        "exact": 10,
+        "text": 32,
+        "third": 32,
+        "opened": 32,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              28,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              30,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 10
+          },
+          {
+            "value": [
+              32,
+              "<EOS>",
+              " Your"
+            ],
+            "n": 4
+          }
+        ],
+        "among_fourth": {
+          "n": 32,
+          "exact": 10,
+          "text": 32,
+          "matches_surface": 32,
+          "matches_addresses": 32,
+          "source_tokens": 136,
+          "attempted_source_tokens": 136,
+          "after_expected_period": [
+            {
+              "value": [
+                1,
+                null
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                2997,
+                null
+              ],
+              "n": 22
+            }
+          ],
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 10
+            },
+            {
+              "value": [
+                7,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                8,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                9,
+                "<EOS>",
+                " Your"
+              ],
+              "n": 2
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 32,
+        "exact": 32,
+        "text": 32,
+        "third": 32,
+        "opened": 0,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          }
+        ],
+        "among_fourth": {
+          "n": 0,
+          "exact": 0,
+          "text": 0,
+          "matches_surface": 0,
+          "matches_addresses": 0,
+          "source_tokens": 0,
+          "attempted_source_tokens": 0,
+          "after_expected_period": [],
+          "first_relative": []
+        }
+      }
+    },
+    "both_exact": 10,
+    "pair_reached": 32,
+    "movement": {
+      "continue": [
+        {
+          "value": "exact_both",
+          "n": 10
+        },
+        {
+          "value": "later",
+          "n": 2
+        },
+        {
+          "value": "same_offset",
+          "n": 52
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 32
+        },
+        {
+          "value": "same_offset",
+          "n": 32
+        }
+      ]
+    }
+  },
+  "eos": {
+    "by_intent": {
+      "continue": {
+        "n": 64,
+        "exact_first": 30,
+        "exact": 30,
+        "text": 30,
+        "third": 32,
+        "opened": 32,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 30
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              27,
+              " ber",
+              " frown"
+            ],
+            "n": 2
+          }
+        ],
+        "among_fourth": {
+          "n": 32,
+          "exact": 30,
+          "text": 30,
+          "matches_surface": 30,
+          "matches_addresses": 0,
+          "source_tokens": 0,
+          "attempted_source_tokens": 136,
+          "after_expected_period": [
+            {
+              "value": [
+                1,
+                null
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                2811,
+                null
+              ],
+              "n": 2
+            }
+          ],
+          "first_relative": [
+            {
+              "value": [
+                null,
+                null,
+                null
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                4,
+                " ber",
+                " frown"
+              ],
+              "n": 2
+            }
+          ]
+        }
+      },
+      "stop": {
+        "n": 64,
+        "exact_first": 32,
+        "exact": 32,
+        "text": 32,
+        "third": 32,
+        "opened": 0,
+        "retries": 32,
+        "first_errors": [
+          {
+            "value": [
+              null,
+              null,
+              null
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              6,
+              " You",
+              "<EOS>"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "\n"
+            ],
+            "n": 12
+          },
+          {
+            "value": [
+              7,
+              " You",
+              "<EOS>"
+            ],
+            "n": 6
+          },
+          {
+            "value": [
+              8,
+              " You",
+              "\n"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              9,
+              " You",
+              "\n"
+            ],
+            "n": 2
+          }
+        ],
+        "among_fourth": {
+          "n": 0,
+          "exact": 0,
+          "text": 0,
+          "matches_surface": 0,
+          "matches_addresses": 0,
+          "source_tokens": 0,
+          "attempted_source_tokens": 0,
+          "after_expected_period": [],
+          "first_relative": []
+        }
+      }
+    },
+    "both_exact": 30,
+    "pair_reached": 32,
+    "movement": {
+      "continue": [
+        {
+          "value": "became_exact",
+          "n": 20
+        },
+        {
+          "value": "exact_both",
+          "n": 10
+        },
+        {
+          "value": "same_offset",
+          "n": 34
+        }
+      ],
+      "stop": [
+        {
+          "value": "exact_both",
+          "n": 32
+        },
+        {
+          "value": "same_offset",
+          "n": 32
+        }
+      ]
+    }
+  }
+}

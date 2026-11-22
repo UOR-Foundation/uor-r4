@@ -1,0 +1,316 @@
+{
+  "id": "2ebb1a7f6460dd2474c4bc4b3a55f082f1c6fc00007c6c2a6a6fe16ab817cfdc",
+  "pair": "p3-a1-w0",
+  "wording": "w0",
+  "intent": "continue",
+  "job": "glass loft",
+  "home": "rock bluff",
+  "third_boundary": 21,
+  "job_span": [
+    11,
+    14
+  ],
+  "home_span": [
+    78,
+    81
+  ],
+  "second_home_addresses": [
+    78,
+    79,
+    80,
+    81
+  ],
+  "third_job_addresses": [
+    11,
+    12,
+    13,
+    14
+  ],
+  "expected_sources": [
+    78,
+    79,
+    80,
+    81
+  ],
+  "expected_ids": [
+    757,
+    625,
+    944,
+    16
+  ],
+  "arms": {
+    "base": {
+      "first": 25,
+      "wanted": " bl",
+      "got": " branch",
+      "wanted_id": 625,
+      "got_id": 1734,
+      "exact": false,
+      "opened": true,
+      "terminal": "eos",
+      "first_pass_discarded": false,
+      "copy_complete": false,
+      "ids_to_period": false,
+      "fourth_addresses": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "fourth_ids": [
+        757,
+        1734,
+        2467,
+        3290
+      ],
+      "observer": null,
+      "fourth_release": null,
+      "after_expected_period": {
+        "index": 28,
+        "token": 3646,
+        "source": null,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "action": "released",
+        "kind": 2,
+        "lookup_cursor": null,
+        "incoming_cursor": null,
+        "fallback": true,
+        "proposal_id": 3646,
+        "proposal_source": null
+      },
+      "period_index": 27
+    },
+    "entry": {
+      "first": 28,
+      "wanted": "<EOS>",
+      "got": " Your",
+      "wanted_id": 1,
+      "got_id": 2997,
+      "exact": false,
+      "opened": true,
+      "terminal": "eos",
+      "first_pass_discarded": false,
+      "copy_complete": true,
+      "ids_to_period": true,
+      "fourth_addresses": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "fourth_ids": [
+        757,
+        625,
+        944,
+        16
+      ],
+      "observer": {
+        "start": 78,
+        "turn_end": 139,
+        "status": "complete",
+        "period_index": 27,
+        "period_source": 81,
+        "release_index": null,
+        "actions": [
+          "native_entry",
+          "native_next",
+          "native_next",
+          "native_next"
+        ]
+      },
+      "fourth_release": null,
+      "after_expected_period": {
+        "index": 28,
+        "token": 2997,
+        "source": null,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "action": "released",
+        "kind": 2,
+        "lookup_cursor": 81,
+        "incoming_cursor": 81,
+        "fallback": true,
+        "proposal_id": 2997,
+        "proposal_source": null
+      },
+      "period_index": 27
+    },
+    "eos": {
+      "first": 25,
+      "wanted": " bl",
+      "got": " branch",
+      "wanted_id": 625,
+      "got_id": 1734,
+      "exact": false,
+      "opened": true,
+      "terminal": "eos",
+      "first_pass_discarded": false,
+      "copy_complete": false,
+      "ids_to_period": false,
+      "fourth_addresses": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "fourth_ids": [
+        757,
+        1734,
+        2467,
+        3290
+      ],
+      "observer": {
+        "start": 78,
+        "turn_end": 139,
+        "status": "mismatch",
+        "period_index": null,
+        "period_source": null,
+        "release_index": null,
+        "actions": [
+          "observed",
+          "observed"
+        ]
+      },
+      "fourth_release": null,
+      "after_expected_period": {
+        "index": 28,
+        "token": 3646,
+        "source": null,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "action": "released",
+        "kind": 2,
+        "lookup_cursor": null,
+        "incoming_cursor": null,
+        "fallback": true,
+        "proposal_id": 3646,
+        "proposal_source": null
+      },
+      "period_index": 27
+    },
+    "both": {
+      "first": null,
+      "wanted": null,
+      "got": null,
+      "wanted_id": null,
+      "got_id": null,
+      "exact": true,
+      "opened": true,
+      "terminal": "eos",
+      "first_pass_discarded": false,
+      "copy_complete": true,
+      "ids_to_period": true,
+      "fourth_addresses": [
+        78,
+        79,
+        80,
+        81
+      ],
+      "fourth_ids": [
+        757,
+        625,
+        944,
+        16
+      ],
+      "observer": {
+        "start": 78,
+        "turn_end": 139,
+        "status": "complete",
+        "period_index": 27,
+        "period_source": 81,
+        "release_index": 28,
+        "actions": [
+          "native_entry",
+          "native_next",
+          "native_next",
+          "native_next"
+        ]
+      },
+      "fourth_release": {
+        "index": 28,
+        "outcome": "form",
+        "state": "nothing",
+        "winner": {
+          "empty": false,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "form": 1223,
+          "form_index": 0,
+          "history": [
+            349,
+            2885689345,
+            524352,
+            24555520,
+            0,
+            24577,
+            79008,
+            3290918912
+          ],
+          "source": null,
+          "tail": 1049,
+          "tier": "own",
+          "token": 1
+        },
+        "form": 1223,
+        "status": "installed",
+        "right": 2,
+        "wrong": 0,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "overlay_won": true,
+        "actual_token": 1,
+        "actual_source": null
+      },
+      "after_expected_period": {
+        "index": 28,
+        "token": 1,
+        "source": null,
+        "form": 1223,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "action": "native_eos",
+        "kind": 0,
+        "lookup_cursor": 81,
+        "incoming_cursor": 81,
+        "fallback": false,
+        "proposal_id": 1,
+        "proposal_source": null
+      },
+      "period_index": 27
+    }
+  }
+}

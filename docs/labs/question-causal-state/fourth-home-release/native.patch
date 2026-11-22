@@ -1,0 +1,1008 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -62,6 +62,10 @@
+ mod third_period;
+ pub use third_period::ThirdPeriodPolicy;
+ use third_period::{RowOverlay, ThirdPeriodRows, ThirdPeriodTrace};
++#[path = "fourth_home.rs"]
++mod fourth_home;
++use fourth_home::FourthEos;
++pub use fourth_home::FourthHomePolicy;
+ #[path = "job_carry.rs"]
+ mod job_carry;
+ pub use job_carry::CarryPolicy;
+@@ -1868,6 +1872,13 @@
+                 .then(|| diagnostic.as_deref()?.third_period_policy)
+                 .flatten();
+             let third_state = third_policy.and_then(ThirdPeriodPolicy::state);
++            let fourth_release = diagnostic
++                .as_deref_mut()
++                .and_then(|trace| trace.fourth_home.as_mut())
++                .filter(|_| !home_release && !restoring && carry_query.is_none())
++                .is_some_and(|fourth| fourth.begin_release(index));
++            let mut fourth_eos =
++                fourth_release.then(|| FourthEos::new(self, index, forms, &history, &at, empty));
+             let form_state = if home_release {
+                 Some(
+                     diagnostic
+@@ -1879,6 +1890,8 @@
+                 Some(third_state.unwrap_or(FormState::Neutral))
+             } else if carry_query.is_some() {
+                 Some(FormState::Neutral)
++            } else if fourth_eos.is_some() {
++                Some(FormState::Nothing)
+             } else {
+                 diagnostic
+                     .as_deref()
+@@ -1953,7 +1966,8 @@
+             let overlay: Option<&dyn RowOverlay> = post_home
+                 .as_ref()
+                 .map(|probe| probe as &dyn RowOverlay)
+-                .or_else(|| third_rows.as_ref().map(|rows| rows as &dyn RowOverlay));
++                .or_else(|| third_rows.as_ref().map(|rows| rows as &dyn RowOverlay))
++                .or_else(|| fourth_eos.as_ref().map(|rows| rows as &dyn RowOverlay));
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty));
+             }
+@@ -1974,6 +1988,13 @@
+                     lookup.ladder();
+                 }
+             }
++            let fourth_restore = restoring.then(|| {
++                held.is_some_and(|(named, rank, hit)| {
++                    third_rows
++                        .as_ref()
++                        .is_some_and(|rows| rows.home_won(active_forms.get(rank), named, hit))
++                })
++            });
+             if let (Some(policy), Some(diagnostic), Some(lookup)) =
+                 (third_policy, diagnostic.as_deref_mut(), lookup.as_ref())
+             {
+@@ -2014,6 +2035,11 @@
+                             if home_release {
+                                 diagnostic.post_home_probe = post_home;
+                                 diagnostic.home_release_lookup = lookup;
++                            } else if let Some(mut release) = fourth_eos.take() {
++                                release.finish(active_forms, held, None, lookup);
++                                if let Some(fourth) = &mut diagnostic.fourth_home {
++                                    fourth.eos_release = Some(release);
++                                }
+                             } else if let Some(carry) = diagnostic
+                                 .job_carry
+                                 .as_mut()
+@@ -2031,6 +2057,11 @@
+                             } else if lookup.is_some() {
+                                 diagnostic.form_lookup = lookup;
+                             }
++                            if restoring {
++                                if let Some(fourth) = &mut diagnostic.fourth_home {
++                                    fourth.exhausted_restore(index);
++                                }
++                            }
+                         }
+                         break;
+                     };
+@@ -2041,10 +2072,14 @@
+             if let (Some(diagnostic), Some(decision)) = (diagnostic.as_deref_mut(), decision) {
+                 if home_release {
+                     diagnostic.home_release_lookup = lookup.take();
+-                } else if global_before.is_none() && !restoring && lookup.is_some() {
++                } else if fourth_eos.is_none()
++                    && global_before.is_none()
++                    && !restoring
++                    && lookup.is_some()
++                {
+                     diagnostic.form_lookup = lookup.take();
+                 }
+-                diagnostic.step(
++                diagnostic.step_with_fourth(
+                     &mut named,
+                     &tokens,
+                     start,
+@@ -2056,7 +2091,14 @@
+                     query_history,
+                     &at,
+                     decision,
++                    fourth_restore,
+                 );
++                if let Some(mut release) = fourth_eos.take() {
++                    release.finish(active_forms, held, Some(named), lookup.take());
++                    if let Some(fourth) = &mut diagnostic.fourth_home {
++                        fourth.eos_release = Some(release);
++                    }
++                }
+                 if restoring {
+                     if let Some(trace) = diagnostic.third_period.as_mut() {
+                         trace.emitted(named);
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1,3 +1,4 @@
++use super::fourth_home::{FourthHome, FourthHomePolicy};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+ use super::home_release::{HomeFactorial, HomeSpan};
+ use super::job_carry::{CarryPolicy, JobCarry};
+@@ -55,6 +56,7 @@
+     pub post_home_probe: Option<PostHomeProbe>,
+     pub job_carry: Option<JobCarry>,
+     pub third_period: Option<ThirdPeriodTrace>,
++    pub fourth_home: Option<FourthHome>,
+ }
+ 
+ #[derive(serde::Serialize)]
+@@ -89,6 +91,7 @@
+     pub(super) job_carry: Option<JobCarry>,
+     pub(super) third_period: Option<ThirdPeriodTrace>,
+     pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
++    pub(super) fourth_home: Option<FourthHome>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+ 
+@@ -114,7 +117,7 @@
+         policy: RetryPolicy,
+     ) -> Vec<CursorPass> {
+         self.run_cursor_diagnostic(
+-            ladder, prompt, limit, forms, arm, policy, None, None, None, None, None, None,
++            ladder, prompt, limit, forms, arm, policy, None, None, None, None, None, None, None,
+         )
+     }
+ 
+@@ -137,6 +140,7 @@
+             arm,
+             RetryPolicy::Selective,
+             source.map(|source| (policy, source)),
++            None,
+             None,
+             None,
+             None,
+@@ -169,6 +173,7 @@
+             None,
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -196,6 +201,7 @@
+             None,
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -223,6 +229,7 @@
+             Some(policy),
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -250,6 +257,7 @@
+             Some(CarryPolicy::Both),
+             Some(policy),
+             None,
++            None,
+         )
+     }
+ 
+@@ -262,6 +270,35 @@
+         forms: &[u32],
+         arm: CursorArm,
+         policy: ThirdPeriodPolicy,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(policy),
++            None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn fourth_home_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        policy: FourthHomePolicy,
+         source: Option<usize>,
+     ) -> Vec<CursorPass> {
+         self.run_cursor_diagnostic(
+@@ -276,6 +313,7 @@
+             Some(CarryPolicy::Both.release()),
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
++            Some(third),
+             Some(policy),
+         )
+     }
+@@ -295,6 +333,7 @@
+         carry_policy: Option<CarryPolicy>,
+         source_witness_policy: Option<SourceWitnessPolicy>,
+         third_period_policy: Option<ThirdPeriodPolicy>,
++        fourth_home_policy: Option<FourthHomePolicy>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+@@ -303,6 +342,7 @@
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+             trace.third_period_policy = third_period_policy;
++            trace.fourth_home = fourth_home_policy.map(FourthHome::new);
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -337,6 +377,9 @@
+             if let Some(span) = trace.home_span.as_mut() {
+                 span.finish(terminal);
+             }
++            if let Some(fourth) = &mut trace.fourth_home {
++                fourth.finish(terminal);
++            }
+             let (home_gate, home_entry) = if let Some(trace) = trace.home {
+                 let (gate, event) = trace.finish();
+                 (Some(gate), event)
+@@ -363,6 +406,7 @@
+                 post_home_probe: trace.post_home_probe,
+                 job_carry: trace.job_carry,
+                 third_period: trace.third_period,
++                fourth_home: trace.fourth_home,
+             });
+             if !discarded {
+                 break;
+@@ -392,6 +436,7 @@
+             job_carry: None,
+             third_period: None,
+             third_period_policy: None,
++            fourth_home: None,
+             source_witness_policy: None,
+         }
+     }
+@@ -466,6 +511,7 @@
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
++    #[cfg(test)]
+     pub(super) fn step(
+         &mut self,
+         named: &mut Named,
+@@ -480,6 +526,27 @@
+         at: &Place,
+         decision: CursorDecision,
+     ) {
++        self.step_with_fourth(
++            named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None,
++        );
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn step_with_fourth(
++        &mut self,
++        named: &mut Named,
++        tokens: &[u32],
++        start: usize,
++        bos: u32,
++        eos: u32,
++        forms: &[u32],
++        held: Option<(Named, usize, Hit)>,
++        empty: bool,
++        history: &History,
++        at: &Place,
++        decision: CursorDecision,
++        fourth_restore: Option<bool>,
++    ) {
+         let proposal = *named;
+         let active_before = self.active;
+         let (action, attempt_source) = if decision.release_consumed
+@@ -509,6 +576,25 @@
+                 .as_ref()
+                 .is_some_and(|home| home.rebased_here(decision.index));
+             span.step(decision, rebased_here, named, at, eos);
++        }
++        let before_fourth = *named;
++        if let Some(fourth) = &mut self.fourth_home {
++            if let Some(won) = fourth_restore {
++                let turn_end = tokens[..start]
++                    .strip_suffix(&ASSISTANT_MARKER)
++                    .map_or(0, |turn| turn.len());
++                let authenticated_start = self
++                    .home_span
++                    .as_ref()
++                    .and_then(HomeSpan::authenticated_start)
++                    .filter(|&source| {
++                        matches!(self.arm, CursorArm::Combined(job)
++                        if super::valid_home_entry(&tokens[..start], eos, job, source))
++                    });
++                fourth.restore(decision.index, won, *named, authenticated_start, turn_end);
++            } else {
++                fourth.step(decision, named, at, eos);
++            }
+         }
+         let mut words = Vec::with_capacity(STEP_WORDS);
+         step_words(&mut words, forms, held, empty, history, at, proposal);
+@@ -517,6 +603,9 @@
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
++        if *named != before_fourth && named.by == super::Entry::Next {
++            raw[16..21].copy_from_slice(&super::saved::entry_fields(named.by));
++        }
+         raw[21] = named.source.map_or(NO_WORD, |source| source as u32);
+         raw[22] = named.token;
+         self.steps.push(CursorStep {
+@@ -1769,6 +1858,322 @@
+     }
+ 
+     #[test]
++    fn fourth_home_controls_use_original_reads_and_one_native_release() -> crate::Result<()> {
++        use super::super::home_entry::HOME_OPENER;
++        use serde_json::{json, to_value};
++
++        let mut ladder = Ladder::new(4096, 1, &[])?;
++        ladder.write(&[315, 911], 777);
++        ladder.write(&[911, PERIOD], 888);
++        ladder.write(&[400, PERIOD], 777);
++        let (mut asked, mut prompt, mut global, mut local) = carry_fixture();
++        prompt.truncate(prompt.len() - ASSISTANT_MARKER.len());
++        prompt.extend([1, NEWLINE]);
++        prompt.extend(USER_MARKER);
++        prompt.extend(HOME_OPENER[1..].iter().copied());
++        let source = prompt.len();
++        prompt.extend([911, PERIOD, 913]);
++        prompt.extend(ASSISTANT_MARKER);
++        assert!(super::super::valid_home_entry(&prompt, 1, 1, source));
++        let record = |fixture: &str, pass: &CursorPass| {
++            println!(
++                "{}",
++                json!({
++                    "fixture": fixture, "prompt":prompt, "reply":pass.reply, "discarded":pass.discarded,
++                    "terminal":pass.terminal, "steps":pass.steps, "fourth":pass.fourth_home,
++                    "third":pass.third_period, "second":pass.home_span, "miss_events":pass.miss_events
++                })
++            );
++        };
++        for &token in &JOB_OPENER[1..] {
++            put_row(&mut asked, &local, AT_START, false, &[Entry::Token(token)]);
++            local.push(token, None);
++            global.push(token, None);
++        }
++        let direct = direct_anchor((prompt.len() - 2) as u8);
++        put_row(&mut asked, &local, AT_START, false, &[direct]);
++        local.push(400, Some(1));
++        put_row(&mut asked, &local, PERIOD, false, &[Entry::Next]);
++        global.push(400, Some(1));
++        global.push(PERIOD, Some(2));
++        let restore = global.clone();
++        global.push(HOME_OPENER[0], None);
++        for token in &HOME_OPENER[1..] {
++            put_row(
++                &mut asked,
++                &global,
++                AT_START,
++                false,
++                &[Entry::Token(*token)],
++            );
++            global.push(*token, None);
++        }
++        let entry = global.clone();
++        put_row(&mut asked, &global, AT_START, false, &[Entry::Token(911)]);
++        global.push(911, None);
++        put_row(
++            &mut asked,
++            &global,
++            AT_START,
++            false,
++            &[Entry::Token(PERIOD)],
++        );
++        global.push(PERIOD, None);
++        let shadow_release = global;
++        let mut physical_release = entry.clone();
++        physical_release.push(911, Some(source));
++        physical_release.push(PERIOD, Some(source + 1));
++
++        let run = |asked: &Asked, third, policy, limit| {
++            asked.fourth_home_diagnostic(
++                &ladder,
++                &prompt,
++                limit,
++                &[FORM, 9],
++                CursorArm::Combined(1),
++                third,
++                policy,
++                Some(source),
++            )
++        };
++        let home = ThirdPeriodPolicy::PopulatedHome;
++        for (policy, copies, releases) in [
++            (FourthHomePolicy::Entry, true, false),
++            (FourthHomePolicy::Eos, false, true),
++            (FourthHomePolicy::Both, true, true),
++        ] {
++            let passes = run(&asked, home, policy, 21);
++            assert_eq!(passes.len(), 1);
++            let pass = &passes[0];
++            let fourth = to_value(&pass.fourth_home).expect("trace");
++            assert_eq!(fourth["gate"]["status"], "entered");
++            assert_eq!(fourth["gate"]["control_row_won"], true);
++            assert_eq!(fourth["gate"]["authenticated_start"], source);
++            assert_eq!(fourth["span"]["period_index"], 19);
++            assert_eq!(fourth["span"]["period_source"], source + 1);
++            assert_eq!(
++                pass.steps[18].raw[21..23],
++                [if copies { source as u32 } else { NO_WORD }, 911]
++            );
++            assert_eq!(
++                pass.steps[19].raw[21..23],
++                [if copies { source as u32 + 1 } else { NO_WORD }, PERIOD]
++            );
++            assert_eq!(fourth["span"]["events"][1]["source_matches"], copies);
++            assert_eq!(
++                fourth["span"]["events"][1]["copy_action"],
++                if copies { "native_next" } else { "observed" }
++            );
++            if releases {
++                assert_eq!(pass.steps[20].raw[21..23], [NO_WORD, 1]);
++                assert_eq!(fourth["eos_release"]["lookup"]["state"], "nothing");
++                assert_eq!(fourth["eos_release"]["status"], "installed");
++                assert_eq!(fourth["eos_release"]["overlay_won"], true);
++                assert_eq!(fourth["eos_release"]["lookup"]["winner"]["token"], 1);
++            } else {
++                assert!(fourth["eos_release"].is_null());
++                assert_eq!(pass.steps[20].raw[22], 888);
++            }
++            record("factorial", pass);
++        }
++
++        let wrong_third = ThirdPeriodPolicy::PopulatedNothing;
++        let nothing = run(&asked, wrong_third, FourthHomePolicy::Both, 21);
++        let fourth = to_value(&nothing[0].fourth_home).expect("trace");
++        assert_eq!(nothing[0].reply.last(), Some(&1));
++        assert_eq!(fourth["gate"]["status"], "control_row_did_not_win");
++        assert!(fourth["span"].is_null());
++
++        record("nothing", &nothing[0]);
++
++        let cap = run(&asked, home, FourthHomePolicy::Both, 20);
++        let fourth = to_value(&cap[0].fourth_home).expect("trace");
++        assert_eq!(cap[0].terminal, "cap");
++        assert_eq!(fourth["span"]["release_pending_at_end"], true);
++        assert!(fourth["span"]["release_index"].is_null());
++        assert!(fourth["eos_release"].is_null());
++        record("period_cap", &cap[0]);
++        let opener_cap = run(&asked, home, FourthHomePolicy::Both, 17);
++        let fourth = to_value(&opener_cap[0].fourth_home).expect("trace");
++        assert_eq!(fourth["gate"]["status"], "opening");
++        assert_eq!(fourth["gate"]["opener_matched"], 2);
++        assert_eq!(fourth["span"]["events"], json!([]));
++
++        record("opener_cap", &opener_cap[0]);
++
++        let mut wrong_opening = asked.clone();
++        let mut opener = restore.clone();
++        opener.push(HOME_OPENER[0], None);
++        put_row(
++            &mut wrong_opening,
++            &opener,
++            AT_START,
++            false,
++            &[Entry::Token(2222)],
++        );
++        let passes = run(&wrong_opening, home, FourthHomePolicy::Both, 21);
++        let fourth = to_value(&passes[0].fourth_home).expect("trace");
++        assert_eq!(fourth["gate"]["status"], "opener_mismatch");
++        assert_eq!(fourth["span"]["events"], json!([]));
++        assert!(fourth["eos_release"].is_null());
++
++        record("wrong_opener", &passes[0]);
++
++        let mut wrong_span = asked.clone();
++        put_row(
++            &mut wrong_span,
++            &entry,
++            AT_START,
++            false,
++            &[Entry::Token(900)],
++        );
++        let passes = run(&wrong_span, home, FourthHomePolicy::Eos, 21);
++        let fourth = to_value(&passes[0].fourth_home).expect("trace");
++        assert_eq!(fourth["span"]["stop"], "mismatch");
++        assert_eq!(
++            fourth["span"]["events"].as_array().expect("events").len(),
++            1
++        );
++        assert_eq!(fourth["span"]["events"][0]["actual_token"], 900);
++        assert!(fourth["eos_release"].is_null());
++
++        record("mismatched_span", &passes[0]);
++
++        let mut after_incidental = entry.clone();
++        after_incidental.push(900, None);
++        put_row(
++            &mut wrong_span,
++            &after_incidental,
++            AT_START,
++            false,
++            &[Entry::Token(PERIOD)],
++        );
++        let passes = run(&wrong_span, home, FourthHomePolicy::Eos, 21);
++        assert_eq!(passes[0].reply[19], PERIOD);
++        let fourth = to_value(&passes[0].fourth_home).expect("trace");
++        assert_eq!(fourth["span"]["stop"], "mismatch");
++        assert!(fourth["eos_release"].is_null());
++        record("incidental_period", &passes[0]);
++
++        let mut after_entry = entry.clone();
++        after_entry.push(911, Some(source));
++        for (label, history, tail, index) in [
++            ("native_eos_at_entry", &entry, AT_START, 18),
++            ("native_eos_inside_span", &after_entry, PERIOD, 19),
++        ] {
++            let mut early_eos = asked.clone();
++            put_row(&mut early_eos, history, tail, false, &[Entry::Token(1)]);
++            let passes = run(&early_eos, home, FourthHomePolicy::Both, 21);
++            assert_eq!(passes[0].steps[index].raw[21..23], [NO_WORD, 1]);
++            let fourth = to_value(&passes[0].fourth_home).expect("trace");
++            assert_eq!(fourth["span"]["stop"], "native_eos");
++            assert!(fourth["eos_release"].is_null());
++            record(label, &passes[0]);
++        }
++
++        let mut occupied_third = asked.clone();
++        put_form_row(
++            &mut occupied_third,
++            HOME_FORM,
++            &restore,
++            617,
++            false,
++            &[Entry::Token(HOME_OPENER[0])],
++        );
++        let passes = run(&occupied_third, home, FourthHomePolicy::Both, 21);
++        let fourth = to_value(&passes[0].fourth_home).expect("trace");
++        assert_eq!(fourth["gate"]["status"], "control_row_did_not_win");
++        assert!(fourth["span"].is_null());
++        assert_eq!(passes[0].reply[15], HOME_OPENER[0]);
++
++        record("occupied_third", &passes[0]);
++
++        let stale = asked.fourth_home_diagnostic(
++            &ladder,
++            &prompt,
++            21,
++            &[FORM, 9],
++            CursorArm::Combined(1),
++            home,
++            FourthHomePolicy::Both,
++            Some(9),
++        );
++        let fourth = to_value(&stale[0].fourth_home).expect("trace");
++        assert_eq!(fourth["gate"]["status"], "second_source_unverified");
++        assert!(fourth["span"].is_null());
++        record("stale_second_source", &stale[0]);
++
++        let mut occupied_eos = asked.clone();
++        put_row(
++            &mut occupied_eos,
++            &shadow_release,
++            AT_START,
++            false,
++            &[Entry::Token(2222)],
++        );
++        put_row(
++            &mut occupied_eos,
++            &physical_release,
++            913,
++            false,
++            &[Entry::Token(2222)],
++        );
++        for policy in [FourthHomePolicy::Both, FourthHomePolicy::Eos] {
++            let passes = run(&occupied_eos, home, policy, 22);
++            let pass = &passes[0];
++            let fourth = to_value(&pass.fourth_home).expect("trace");
++            assert_eq!(fourth["eos_release"]["status"], "collision");
++            assert_eq!(fourth["eos_release"]["overlay_won"], false);
++            assert_eq!(
++                fourth["eos_release"]["lookup"]["rows"][0]["entries"][0]["status"],
++                "rejected_non_eos"
++            );
++            assert_eq!(fourth["eos_release"]["lookup"]["outcome"], "ladder");
++            assert_eq!(pass.reply[20], 888);
++            record("occupied_eos", pass);
++        }
++
++        let mut stored_eos = occupied_eos.clone();
++        put_row(
++            &mut stored_eos,
++            &shadow_release,
++            AT_START,
++            false,
++            &[Entry::Token(1)],
++        );
++        let stored = run(&stored_eos, home, FourthHomePolicy::Eos, 21);
++        let fourth = to_value(&stored[0].fourth_home).expect("trace");
++        assert_eq!(fourth["eos_release"]["status"], "collision");
++        assert_eq!(fourth["eos_release"]["overlay_won"], false);
++        assert_eq!(fourth["eos_release"]["lookup"]["winner"]["token"], 1);
++        assert_eq!(stored[0].reply[20], 1);
++        record("occupied_stored_eos", &stored[0]);
++
++        let mut collision_retry = occupied_eos;
++        put_row(
++            &mut collision_retry,
++            &physical_release,
++            913,
++            false,
++            &[dependency_miss(), Entry::Token(2222)],
++        );
++        let passes = run(&collision_retry, home, FourthHomePolicy::Both, 21);
++        assert_eq!(passes.len(), 2);
++        for (i, pass) in passes.iter().enumerate() {
++            let fourth = to_value(&pass.fourth_home).expect("trace");
++            assert_eq!(pass.empty_read, i == 1);
++            assert_eq!(pass.discarded, i == 0);
++            assert_eq!(fourth["gate"]["authenticated_start"], source);
++            assert_eq!(fourth["gate"]["restore_index"], 15);
++            assert_eq!(fourth["eos_release"]["empty"], i == 1);
++            assert_eq!(fourth["eos_release"]["overlay_won"], i == 1);
++            assert_eq!(pass.reply[20], if i == 0 { 888 } else { 1 });
++            record("retry", pass);
++        }
++        Ok(())
++    }
++
++    #[test]
+     fn source_witness_controls_require_actual_origin_and_preserve_later_misses() -> crate::Result<()>
+     {
+         use crate::conjunction::{bind, StandBy};
+--- a/crates/uor-r4-discrete/src/home_release.rs
++++ b/crates/uor-r4-discrete/src/home_release.rs
+@@ -94,7 +94,39 @@
+         at: &Place,
+         eos: u32,
+     ) {
+-        let source = if rebased_here && self.stop == "not_entered" {
++        self.read_step(decision, rebased_here, rebased_here, false, named, at, eos);
++    }
++
++    pub(super) fn authenticated_start(&self) -> Option<usize> {
++        self.events
++            .first()
++            .filter(|event| event.copy_action == "entry" && event.matched && event.source_matches)
++            .map(|event| event.expected_source)
++    }
++
++    pub(super) fn fourth_step(
++        &mut self,
++        decision: CursorDecision,
++        entry: bool,
++        named: &mut Named,
++        at: &Place,
++        eos: u32,
++    ) {
++        self.read_step(decision, entry, false, true, named, at, eos);
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    fn read_step(
++        &mut self,
++        decision: CursorDecision,
++        enter: bool,
++        already_rebased: bool,
++        fourth: bool,
++        named: &mut Named,
++        at: &Place,
++        eos: u32,
++    ) {
++        let source = if enter && self.stop == "not_entered" {
+             self.copy_active = self.copy_enabled;
+             self.stop = "matching";
+             self.start
+@@ -124,18 +156,25 @@
+             return;
+         }
+ 
+-        let copy_action = if rebased_here {
++        let copy_action = if already_rebased {
+             "entry"
+         } else if named.token == eos {
+             "native_eos"
++        } else if enter && self.copy_active {
++            *named = expected;
++            "native_entry"
+         } else if !self.copy_active {
+             "observed"
+         } else if decision.incoming_cursor != Some(previous) || at.cursor != Some(previous) {
+             self.copy_active = false;
+             "cursor_mismatch"
+         } else if let Some(copied) = Entry::Next.name(at) {
+-            named.source = copied.source;
+-            named.token = copied.token;
++            if fourth {
++                *named = copied;
++            } else {
++                named.source = copied.source;
++                named.token = copied.token;
++            }
+             "native_next"
+         } else {
+             self.copy_active = false;
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -1,7 +1,9 @@
+ use super::home_entry::HOME_OPENER;
+ use super::job_carry::address;
+ use super::remaining_form::{FormState, HOME_FORM};
+-use super::{saved, Asked, Entry, FormLookup, HeldKey, HeldRow, History, Named, Place, ROW_RIGHT};
++use super::{
++    saved, Asked, Entry, FormLookup, HeldKey, HeldRow, History, Hit, Named, Place, ROW_RIGHT,
++};
+ 
+ #[derive(Clone, Copy, PartialEq, Eq, serde::Serialize)]
+ #[serde(rename_all = "kebab-case")]
+@@ -49,6 +51,20 @@
+ }
+ 
+ impl ThirdPeriodRows {
++    pub(super) fn home_won(&self, form: Option<&u32>, named: Named, hit: Hit) -> bool {
++        form == Some(&HOME_FORM)
++            && hit.own
++            && named.by == Entry::Token(HOME_OPENER[0])
++            && self
++                .row(&HeldKey {
++                    form: HOME_FORM,
++                    history: hit.history,
++                    tail: hit.tail,
++                    empty: hit.empty,
++                })
++                .is_some()
++    }
++
+     pub(super) fn new(
+         asked: &Asked,
+         forms: &[u32],
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/fourth_home.rs
+@@ -0,0 +1,230 @@
++use super::home_entry::HOME_OPENER;
++use super::home_release::{HomeFactorial, HomeSpan};
++use super::job_carry::address;
++use super::persistent_cursor_diagnostic::CursorDecision;
++use super::remaining_form::HOME_FORM;
++use super::third_period::RowOverlay;
++use super::{
++    saved, Asked, Entry, FormLookup, HeldKey, HeldRow, History, Hit, Named, Place, ROW_RIGHT,
++};
++
++#[derive(Clone, Copy, PartialEq, Eq, serde::Serialize)]
++#[serde(rename_all = "kebab-case")]
++pub enum FourthHomePolicy {
++    Entry,
++    Eos,
++    Both,
++}
++
++impl FourthHomePolicy {
++    fn span(self) -> HomeFactorial {
++        match self {
++            Self::Entry => HomeFactorial::Copy,
++            Self::Eos => HomeFactorial::Release,
++            Self::Both => HomeFactorial::Both,
++        }
++    }
++}
++
++#[derive(serde::Serialize)]
++pub struct FourthHome {
++    policy: FourthHomePolicy,
++    gate: Gate,
++    span: Option<HomeSpan>,
++    pub(super) eos_release: Option<FourthEos>,
++}
++
++#[derive(serde::Serialize)]
++struct Gate {
++    restore_index: Option<usize>,
++    control_row_won: bool,
++    authenticated_start: Option<usize>,
++    opener_matched: usize,
++    status: &'static str,
++}
++
++impl FourthHome {
++    pub(super) fn new(policy: FourthHomePolicy) -> Self {
++        Self {
++            policy,
++            gate: Gate {
++                restore_index: None,
++                control_row_won: false,
++                authenticated_start: None,
++                opener_matched: 0,
++                status: "no_third_restore",
++            },
++            span: None,
++            eos_release: None,
++        }
++    }
++
++    pub(super) fn restore(
++        &mut self,
++        index: usize,
++        control_row_won: bool,
++        named: Named,
++        authenticated_start: Option<usize>,
++        turn_end: usize,
++    ) {
++        self.gate.restore_index = Some(index);
++        self.gate.control_row_won = control_row_won;
++        self.gate.authenticated_start = authenticated_start;
++        self.gate.status = "control_row_did_not_win";
++        if control_row_won {
++            self.gate.status = "restore_emission_mismatch";
++            if named.token == HOME_OPENER[0] && named.source.is_none() {
++                self.gate.status = "second_source_unverified";
++                if let Some(start) = self.gate.authenticated_start {
++                    self.span = Some(HomeSpan::new(self.policy.span(), start, turn_end));
++                    self.gate.opener_matched = 1;
++                    self.gate.status = "opening";
++                }
++            }
++        }
++    }
++
++    pub(super) fn exhausted_restore(&mut self, index: usize) {
++        self.gate.restore_index = Some(index);
++        self.gate.status = "restore_exhausted";
++    }
++
++    pub(super) fn step(
++        &mut self,
++        decision: CursorDecision,
++        named: &mut Named,
++        at: &Place,
++        eos: u32,
++    ) {
++        match self.gate.status {
++            "opening" => {
++                if named.token != HOME_OPENER[self.gate.opener_matched] {
++                    self.gate.status = "opener_mismatch";
++                } else {
++                    self.gate.opener_matched += 1;
++                    if self.gate.opener_matched == HOME_OPENER.len() {
++                        self.gate.status = "ready";
++                    }
++                }
++            }
++            "ready" | "entered" => {
++                let entry = self.gate.status == "ready";
++                if let Some(span) = &mut self.span {
++                    span.fourth_step(decision, entry, named, at, eos);
++                }
++                self.gate.status = "entered";
++            }
++            _ => {}
++        }
++    }
++
++    pub(super) fn begin_release(&mut self, index: usize) -> bool {
++        self.span
++            .as_mut()
++            .is_some_and(|span| span.begin_release(index))
++    }
++
++    pub(super) fn finish(&mut self, terminal: &'static str) {
++        if let Some(span) = &mut self.span {
++            span.finish(terminal);
++        }
++    }
++}
++
++#[derive(serde::Serialize)]
++pub struct FourthEos {
++    pub(super) index: usize,
++    form: Option<u32>,
++    history: [u32; 8],
++    tail: u32,
++    empty: bool,
++    entry: [u32; 5],
++    right: u32,
++    wrong: u32,
++    status: &'static str,
++    overlay_won: bool,
++    lookup: Option<FormLookup>,
++    actual_token: Option<u32>,
++    actual_source: Option<usize>,
++    #[serde(skip)]
++    overlay: Option<(HeldKey, HeldRow)>,
++}
++
++impl FourthEos {
++    pub(super) fn new(
++        asked: &Asked,
++        index: usize,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++    ) -> Self {
++        let form = forms.iter().copied().find(|&form| form != HOME_FORM);
++        let (tail, _) = history.tails(at.ahead());
++        let entry = Entry::Token(asked.eos);
++        let mut event = Self {
++            index,
++            form,
++            history: address(history),
++            tail,
++            empty,
++            entry: saved::entry_fields(entry),
++            right: ROW_RIGHT,
++            wrong: 0,
++            status: "form_absent",
++            overlay_won: false,
++            lookup: None,
++            actual_token: None,
++            actual_source: None,
++            overlay: None,
++        };
++        if let Some(form) = form {
++            let key = HeldKey {
++                form,
++                history: history.address(),
++                tail,
++                empty,
++            };
++            if asked.rows.contains_key(&key) {
++                event.status = "collision";
++            } else {
++                let mut row = HeldRow::default();
++                row.entry[0] = entry;
++                row.count[0] = ROW_RIGHT;
++                event.overlay = Some((key, row));
++                event.status = "installed";
++            }
++        }
++        event
++    }
++
++    pub(super) fn finish(
++        &mut self,
++        forms: &[u32],
++        held: Option<(Named, usize, Hit)>,
++        emitted: Option<Named>,
++        lookup: Option<FormLookup>,
++    ) {
++        self.overlay_won = held.is_some_and(|(named, rank, hit)| {
++            self.overlay.as_ref().is_some_and(|(key, row)| {
++                forms.get(rank) == Some(&key.form)
++                    && hit.own
++                    && (hit.history, hit.tail, hit.empty) == (key.history, key.tail, key.empty)
++                    && named.by == row.entry[0]
++            })
++        });
++        self.lookup = lookup;
++        self.actual_token = emitted.map(|named| named.token);
++        self.actual_source = emitted.and_then(|named| named.source);
++        self.overlay = None;
++    }
++}
++
++impl RowOverlay for FourthEos {
++    fn row(&self, key: &HeldKey) -> Option<&HeldRow> {
++        self.overlay
++            .as_ref()
++            .filter(|(placed, _)| placed == key)
++            .map(|(_, row)| row)
++    }
++}

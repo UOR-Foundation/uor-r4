@@ -190,6 +190,7 @@ fn main() -> Result<()> {
     let panel = match argv.first().map(String::as_str) {
         Some("--home-factorial") => Some(Panel::HomeFactorial),
         Some("--post-home-rows") => Some(Panel::PostHome),
+        Some("--fourth-home") => Some(Panel::FourthHome),
         Some("--third-period") => Some(Panel::ThirdPeriod),
         Some("--source-witness") => Some(Panel::SourceWitness),
         Some("--relocated-carry") => Some(Panel::RelocatedCarry),
