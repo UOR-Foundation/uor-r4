@@ -86,7 +86,8 @@ use uor_r4_integer::fbs_snapshot::{
 };
 use uor_r4_integer::stack::{
     add_address_uorlut01, add_hamming_ask_uorlut01, add_hamming_place_uorlut01,
-    add_point_key_uorlut01, add_q31_read_uorlut01, add_relation_uorlut01, build_point_key,
+    add_point_key_uorlut01, add_q31_read_uorlut01, add_relation_uorlut01, add_slot_tagger_uorlut01,
+    build_point_key,
     check_point_key_read_back,
     export_fbs_trunk_uorlut01_with_provenance, point_key_windows, set_hamming_copy_latest_uorlut01,
     set_hamming_copy_longest_uorlut01,
@@ -95,7 +96,7 @@ use uor_r4_integer::stack::{
 };
 use uor_r4_native_vector::Q31FirstPickRead;
 
-const USAGE: &str = "usage: fbs-export [--raw-gates] [--raw-transition] [--run-config CONFIG_JSON] --stack-contract TOML --stack-contract-semantic-blake3 HEX --tokenizer TOKENIZER_JSON [--context C] [--q31-read SIDE | --relation] SNAPSHOT_JSON OUT_PATH\n       fbs-export --legacy-artifact [--raw-gates] [--raw-transition] [--run-config CONFIG_JSON] [--context C] [--address-rows ROWS] SNAPSHOT_JSON OUT_PATH\n       fbs-export --point-key [--legacy-artifact] [--point-vote-k N] ARTIFACT TOKENS_U16 RESPONSE_MASK_U8 OUT_PATH";
+const USAGE: &str = "usage: fbs-export [--raw-gates] [--raw-transition] [--run-config CONFIG_JSON] --stack-contract TOML --stack-contract-semantic-blake3 HEX --tokenizer TOKENIZER_JSON [--context C] [--q31-read SIDE | --relation] SNAPSHOT_JSON OUT_PATH\n       fbs-export --legacy-artifact [--raw-gates] [--raw-transition] [--run-config CONFIG_JSON] [--context C] [--slot-tagger TABLE --slot-tokenizer TOKENIZER] [--address-rows ROWS] SNAPSHOT_JSON OUT_PATH\n       fbs-export --point-key [--legacy-artifact] [--point-vote-k N] ARTIFACT TOKENS_U16 RESPONSE_MASK_U8 OUT_PATH";
 
 fn check_run_export_contract(config: &str, snaps: FbsExportSnaps) -> Result<(), String> {
     let value: serde_json::Value =
@@ -266,6 +267,9 @@ fn run() -> Result<(), String> {
     let mut stack_contract_semantic = None::<String>;
     let mut provenance_tokenizer = None::<String>;
     let mut legacy_artifact = false;
+    // The exact-address memory's tagger and the tokenizer its words are written in (21 Nov).
+    let mut slot_tagger = None::<String>;
+    let mut slot_tokenizer = None::<String>;
     // The rows file of a run trained with an address table (claude-366).
     let mut address_rows = None::<String>;
     let mut q31_read = None::<String>;
@@ -273,6 +277,24 @@ fn run() -> Result<(), String> {
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
+            "--slot-tagger" if slot_tagger.is_some() => {
+                return Err("--slot-tagger given twice".to_owned())
+            }
+            "--slot-tagger" => {
+                slot_tagger = Some(
+                    args.next()
+                        .ok_or_else(|| format!("--slot-tagger needs a path: {USAGE}"))?,
+                )
+            }
+            "--slot-tokenizer" if slot_tokenizer.is_some() => {
+                return Err("--slot-tokenizer given twice".to_owned())
+            }
+            "--slot-tokenizer" => {
+                slot_tokenizer = Some(
+                    args.next()
+                        .ok_or_else(|| format!("--slot-tokenizer needs a path: {USAGE}"))?,
+                )
+            }
             "--address-rows" if address_rows.is_some() => {
                 return Err("--address-rows given twice".to_owned())
             }
@@ -580,6 +602,27 @@ fn run() -> Result<(), String> {
         Some(marker) => set_hamming_copy_longest_uorlut01(&artifact, marker)
             .map_err(|e| format!("the longest rule: {e}"))?,
         None => artifact,
+    };
+    // The exact-address tagger rides the artifact with the Hamming reads it is served beside:
+    // one state, no file beside the model (21 Nov). It is added before the address/read records,
+    // which it refuses to be combined with.
+    let artifact = match slot_tagger {
+        None => {
+            if slot_tokenizer.is_some() {
+                return Err("--slot-tokenizer needs --slot-tagger".to_owned());
+            }
+            artifact
+        }
+        Some(path) => {
+            let table = std::fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))?;
+            let tokenizer = slot_tokenizer.as_deref().ok_or_else(|| {
+                format!("--slot-tagger needs --slot-tokenizer: {USAGE}")
+            })?;
+            let bytes = std::fs::read(tokenizer).map_err(|e| format!("{tokenizer}: {e}"))?;
+            let sha = hex::encode(Sha256::digest(&bytes));
+            add_slot_tagger_uorlut01(&artifact, &table, &sha)
+                .map_err(|e| format!("the slot tagger: {e}"))?
+        }
     };
     // claude-366: the address table is added last, so every step above works on the stack it
     // has always had; the result is `lut-stack/11`.

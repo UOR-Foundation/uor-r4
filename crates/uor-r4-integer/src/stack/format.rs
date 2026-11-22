@@ -96,6 +96,10 @@ pub const STACK_FBS_BOUND_READ_SCHEMA: &str = "uor-r4.lut-stack/17";
 /// the query shift, the two distance buckets, the header length and the hard copy's scale. It
 /// carries no table; a reader that does not know `/16` refuses the stack by its schema.
 pub const STACK_FBS_RELATION_SCHEMA: &str = "uor-r4.lut-stack/16";
+/// A SpiralCore/FBS stack that carries the exact-address memory's word table: the tagger is
+/// learned state, so it rides the artifact and a reader that does not know it refuses the stack by
+/// its schema instead of serving an untagged memory. `/18`: `/17` is the bound native read.
+pub const STACK_FBS_SLOT_SCHEMA: &str = "uor-r4.lut-stack/18";
 /// The table holding the native Q31 state: twelve little-endian `u32` words, the exact 48 bytes.
 pub const Q31_STATE_TABLE: &str = "q31.state";
 /// The exact native Q31 model state length.
@@ -459,6 +463,75 @@ pub const MAX_LAYERS: usize = 256;
 /// values of every position of the context over all read layers, and their
 /// Lorentz lifts. The dimension limits alone would allow 8 GiB per read layer.
 pub const MAX_READ_CACHE_BYTES: u64 = 1 << 32;
+
+/// The exact-address memory's tagger: the `slot-table-build` output (`{"word": "attribute"}`),
+/// bound by the artifact, with the tokenizer whose words it was fitted on. Integer-only: serving
+/// splits, lowercases and looks words up; no arithmetic and no learned weights.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StackSlotTagger {
+    /// The word -> attribute map, exactly the fitted table.
+    pub table: std::collections::BTreeMap<String, String>,
+    /// SHA-256 of the canonical table bytes (`serde_json::to_vec` of `table`), so a file loaded
+    /// beside the artifact can be checked against the table the artifact carries.
+    pub table_sha256: String,
+    /// SHA-256 of the tokenizer whose words the table is written in. The chat path refuses a
+    /// tokenizer that does not hash to it.
+    pub tokenizer_sha256: String,
+}
+
+impl StackSlotTagger {
+    /// Refuse a record the served tagger cannot use.
+    pub fn check(&self) -> Result<(), StackError> {
+        if self.table.is_empty() {
+            return Err(StackError::Shape("a slot tagger table is empty"));
+        }
+        if self
+            .table
+            .keys()
+            .any(|w| w.trim().is_empty() || w != &w.to_lowercase())
+        {
+            return Err(StackError::Shape(
+                "a slot tagger's words are nonblank and lower case",
+            ));
+        }
+        for attribute in self.table.values() {
+            if !crate::slot_memory::ATTRIBUTES.contains(&attribute.as_str()) {
+                return Err(StackError::Shape("a slot tagger names an unknown attribute"));
+            }
+        }
+        for value in [&self.table_sha256, &self.tokenizer_sha256] {
+            if value.len() != 64 || !value.bytes().all(|b| b.is_ascii_hexdigit()) {
+                return Err(StackError::Shape(
+                    "a slot tagger's hashes are SHA-256 hex values",
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    /// The canonical bytes whose SHA-256 `table_sha256` names.
+    pub fn table_bytes(&self) -> Result<Vec<u8>, StackError> {
+        serde_json::to_vec(&self.table).map_err(StackError::Header)
+    }
+
+    /// Build the record from a parsed table and a tokenizer hash, hashing the table here.
+    pub fn new(
+        table: std::collections::BTreeMap<String, String>,
+        tokenizer_sha256: String,
+    ) -> Result<Self, StackError> {
+        let bytes = serde_json::to_vec(&table).map_err(StackError::Header)?;
+        let digest = Sha256::digest(&bytes);
+        let mut table_sha256 = String::with_capacity(64);
+        for byte in digest {
+            table_sha256.push_str(&format!("{byte:02x}"));
+        }
+        Ok(Self {
+            table,
+            table_sha256,
+            tokenizer_sha256,
+        })
+    }
+}
 
 /// Dimensions of a geometric stack.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
@@ -1101,6 +1174,9 @@ struct Header {
     /// The config-only relation read, under [`STACK_FBS_RELATION_SCHEMA`]; absent otherwise.
     #[serde(default)]
     relation: Option<StackRelation>,
+    /// The exact-address memory's tagger, under [`STACK_FBS_SLOT_SCHEMA`]; absent otherwise.
+    #[serde(default)]
+    slot_tagger: Option<StackSlotTagger>,
 }
 
 /// One 4-bit matrix of a parsed container, borrowed from its bytes.
@@ -1140,6 +1216,8 @@ pub(crate) struct Container<'a> {
     pub q31_read: Option<super::StackQ31Read>,
     /// The validated relation read record, if the header carries one.
     pub relation: Option<StackRelation>,
+    /// The validated exact-address tagger, if the header carries one.
+    pub slot_tagger: Option<StackSlotTagger>,
     data: &'a [u8],
     /// Sections by name (unique within each kind).
     matrices: HashMap<String, MatrixEntry>,
@@ -1177,6 +1255,9 @@ pub struct StackArtifactMetadata {
     /// stack without one inspects as it did before the table existed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub address: Option<super::StackAddress>,
+    /// Validated exact-address tagger. Left out when the stack has none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slot_tagger: Option<StackSlotTagger>,
     /// Validated native Q31 state record. Left out when the stack has none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub q31: Option<StackQ31State>,
@@ -1200,6 +1281,7 @@ pub fn inspect_uorlut01(bytes: &[u8]) -> Result<StackArtifactMetadata, StackErro
         shape: artifact.shape,
         source: artifact.source,
         sections: artifact.sections,
+        slot_tagger: artifact.slot_tagger,
         transport_snap: artifact.transport_snap,
         hamming: artifact.hamming,
         memory: artifact.memory,
@@ -1288,7 +1370,14 @@ impl<'a> Container<'a> {
             .get("stack_contract")
             .and_then(serde_json::Value::as_object)
             .is_some();
-        let expected = if header.q31_read.is_some() {
+        if header.slot_tagger.is_some() && bound {
+            return Err(StackError::Shape(
+                "a slot tagger is not carried on a bound stack",
+            ));
+        }
+        let expected = if header.slot_tagger.is_some() {
+            STACK_FBS_SLOT_SCHEMA
+        } else if header.q31_read.is_some() {
             if bound {
                 check_artifact_binding(&header.source)?;
                 STACK_FBS_BOUND_READ_SCHEMA
@@ -1354,6 +1443,9 @@ impl<'a> Container<'a> {
         }
         if let Some(address) = &header.address {
             address.check(&header.shape)?;
+        }
+        if let Some(tagger) = &header.slot_tagger {
+            tagger.check()?;
         }
         if let Some(snap) = &header.transport_snap {
             let known = snap.name == "icosian"
@@ -1564,6 +1656,7 @@ impl<'a> Container<'a> {
             q31_lanes: header.q31_lanes,
             q31_read: header.q31_read,
             relation: header.relation,
+            slot_tagger: header.slot_tagger,
             data,
             matrices,
             tables,
@@ -3097,6 +3190,75 @@ pub fn add_relation_uorlut01(
 /// The relation read of the `UORLUT01` artifact `bytes`, or none when it serves none.
 pub fn read_relation_uorlut01(bytes: &[u8]) -> Result<Option<StackRelation>, StackError> {
     Ok(Container::parse(bytes)?.relation)
+}
+
+/// The same artifact with the exact-address memory's tagger added (codex, 21 Nov 2026): the
+/// header gains the `slot_tagger` record and takes [`STACK_FBS_SLOT_SCHEMA`]; every matrix and
+/// table keeps its bytes and offset. The tagger is the `slot-table-build` output as text and the
+/// SHA-256 of the tokenizer it was fitted on. Only a stack with no other optional record but
+/// Hamming reads is accepted, so a tagger cannot be hidden inside a `/10` binding or a native
+/// read that would not know it. The result is read back before it is returned.
+pub fn add_slot_tagger_uorlut01(
+    artifact: &[u8],
+    table: &str,
+    tokenizer_sha256: &str,
+) -> Result<Vec<u8>, StackError> {
+    let container = Container::parse(artifact)?;
+    if container.slot_tagger.is_some() {
+        return Err(StackError::Shape(
+            "a slot tagger is added to a stack without one",
+        ));
+    }
+    if container.source.get("stack_contract").is_some() {
+        return Err(StackError::Shape(
+            "a slot tagger is not added to a bound stack",
+        ));
+    }
+    if container.q31.is_some()
+        || container.q31_lanes.is_some()
+        || container.q31_read.is_some()
+        || container.address.is_some()
+        || container.relation.is_some()
+        || container.point.is_some()
+        || container.memory.is_some()
+        || container.memory_chain.is_some()
+    {
+        return Err(StackError::Shape(
+            "a slot tagger is added to a stack whose only optional record is Hamming reads",
+        ));
+    }
+    let table: std::collections::BTreeMap<String, String> =
+        serde_json::from_str(table).map_err(StackError::Header)?;
+    let record = StackSlotTagger::new(table, tokenizer_sha256.to_owned())?;
+    record.check()?;
+    let declared = u64::from_le_bytes(
+        artifact[8..16]
+            .try_into()
+            .map_err(|_| StackError::MissingData)?,
+    );
+    let header_end = 16 + usize::try_from(declared).map_err(|_| StackError::MissingData)?;
+    let data_start = header_end.div_ceil(ALIGN) * ALIGN;
+    let mut header: serde_json::Value =
+        serde_json::from_slice(&artifact[16..header_end]).map_err(StackError::Header)?;
+    header["slot_tagger"] = json!(record);
+    header["schema"] = json!(STACK_FBS_SLOT_SCHEMA);
+    let header_bytes = serde_json::to_vec(&header).map_err(StackError::Header)?;
+    let mut out = Vec::with_capacity(16 + header_bytes.len() + ALIGN + artifact.len() - data_start);
+    out.extend_from_slice(MAGIC);
+    out.extend_from_slice(&(header_bytes.len() as u64).to_le_bytes());
+    out.extend_from_slice(&header_bytes);
+    out.resize(out.len().div_ceil(ALIGN) * ALIGN, 0);
+    out.extend_from_slice(&artifact[data_start..]);
+    let read = read_slot_tagger_uorlut01(&out)?;
+    if read.as_ref() != Some(&record) {
+        return Err(StackError::Shape("the slot tagger did not round-trip"));
+    }
+    Ok(out)
+}
+
+/// The exact-address memory's tagger carried by an artifact, if it has one.
+pub fn read_slot_tagger_uorlut01(bytes: &[u8]) -> Result<Option<StackSlotTagger>, StackError> {
+    Ok(Container::parse(bytes)?.slot_tagger)
 }
 
 /// The same artifact with its Hamming record's copy rule set to the latest exact match

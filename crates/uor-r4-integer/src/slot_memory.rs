@@ -61,15 +61,28 @@ impl SlotTagger {
     pub fn from_json(text: &str) -> Result<Self, String> {
         let parsed: BTreeMap<String, String> =
             serde_json::from_str(text).map_err(|e| format!("slot tagger table: {e}"))?;
+        Self::from_table(&parsed)
+    }
+
+    /// Load the table an artifact carries, without a text round trip.
+    pub fn from_table(table: &BTreeMap<String, String>) -> Result<Self, String> {
         let mut words = BTreeMap::new();
-        for (word, attribute) in parsed {
+        for (word, attribute) in table {
             let index = ATTRIBUTES
                 .iter()
                 .position(|&a| a == attribute)
                 .ok_or_else(|| format!("slot tagger table: unknown attribute {attribute}"))?;
-            words.insert(word, index as u8);
+            words.insert(word.clone(), index as u8);
         }
         Ok(Self { words })
+    }
+
+    /// The fitted table, as the artifact records it.
+    pub fn table(&self) -> BTreeMap<String, String> {
+        self.words
+            .iter()
+            .map(|(word, &index)| (word.clone(), ATTRIBUTES[usize::from(index)].to_owned()))
+            .collect()
     }
 
     /// The attribute whose surface words the question carries. Whole words only: "carla" must not
@@ -102,6 +115,38 @@ impl SlotTagger {
             .collect();
         entities.into_iter().find(|e| tokens.contains(e.to_ascii_lowercase().as_str()))
     }
+}
+
+/// The entity a statement names, in the part before its value: the word before a possessive
+/// ("Alice's colour is green") or the last capitalised word before the value ("My pen pal Michael
+/// lives in Bart"). Pronouns and determiners are never entities, and a statement that names no
+/// proper noun abstains rather than binding the fact to "my". Deterministic; lower case.
+fn statement_entity(prefix: &str) -> Option<String> {
+    let words: Vec<&str> = prefix
+        .split(|c: char| !(c.is_alphanumeric() || c == '\'' || c == '\u{2019}'))
+        .filter(|w| !w.is_empty())
+        .collect();
+    // A possessive names its owner outright, wherever it sits in the sentence.
+    for word in &words {
+        if let Some(stem) = word.strip_suffix("'s").or_else(|| word.strip_suffix("\u{2019}s")) {
+            if !stem.is_empty() {
+                return Some(stem.to_lowercase());
+            }
+        }
+    }
+    const NOT_NAMES: [&str; 14] = [
+        "my", "i", "the", "a", "an", "his", "her", "their", "our", "your", "its", "this", "that",
+        "these",
+    ];
+    // A capitalised word after the first is the proper noun. The last one wins, so the subject
+    // beats a capitalised adjective earlier in the sentence.
+    words
+        .iter()
+        .skip(1)
+        .filter(|w| w.chars().next().is_some_and(char::is_uppercase))
+        .filter(|w| !NOT_NAMES.contains(&w.to_lowercase().as_str()))
+        .last()
+        .map(|w| w.to_lowercase())
 }
 
 /// A conversation's exact memory: address -> value, latest write wins, and typed abstention.
@@ -162,19 +207,14 @@ impl SlotMemory {
         tagger: &SlotTagger,
         statement: &str,
     ) -> Option<(String, u8)> {
-        let lower = statement.to_lowercase();
         let attribute = tagger.attribute_of(statement)?;
-        // The entity is the word before "'s" or the first capitalised token.
-        let entity: String = lower
-            .split(|c: char| !c.is_alphabetic())
-            .next()
-            .filter(|w| !w.is_empty())?
-            .to_owned();
-        // The value is what follows the last " is " / " in " / " as " marker.
+        // The value is what follows the last " is " / " in " / " as " marker. Everything before it
+        // is where the entity is named.
         let marker = [" is ", " in ", " as ", " drinks ", " drives ", " plays "]
             .iter()
             .filter_map(|m| statement.to_lowercase().rfind(m).map(|at| at + m.len()))
             .max()?;
+        let entity = statement_entity(statement.get(..marker)?)?;
         let value = statement.get(marker..)?.trim_end_matches(['.', '!', '?']).trim();
         if value.is_empty() {
             return None;
@@ -208,6 +248,37 @@ mod tests {
         assert_eq!(m.answer(&t, "What is Alice's favourite colour?"), Some(("alice", "green")));
         assert_eq!(m.answer(&t, "Which colour does Alice like?"), Some(("alice", "green")));
         assert_eq!(m.answer(&t, "Where does Bruno live?"), Some(("bruno", "denver")));
+    }
+
+    #[test]
+    fn a_statement_binds_the_named_entity_not_the_pronoun() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        assert_eq!(
+            m.write_statement(&t, "My pen pal Michael lives in Bart."),
+            Some(("michael".to_owned(), 1))
+        );
+        assert_eq!(
+            m.write_statement(&t, "My cousin Maurice lives in Britain."),
+            Some(("maurice".to_owned(), 1))
+        );
+        // Both facts survive: the second statement did not overwrite the first.
+        assert_eq!(
+            m.answer(&t, "Which town does my pen pal Michael live in?"),
+            Some(("michael", "Bart"))
+        );
+        assert_eq!(
+            m.answer(&t, "Which town does my cousin Maurice live in?"),
+            Some(("maurice", "Britain"))
+        );
+    }
+
+    #[test]
+    fn a_statement_without_a_name_abstains() {
+        let t = tagger();
+        let mut m = SlotMemory::default();
+        assert_eq!(m.write_statement(&t, "My pen pal lives in Bart."), None);
+        assert_eq!(m.write_statement(&t, "I live in Bart."), None);
     }
 
     #[test]

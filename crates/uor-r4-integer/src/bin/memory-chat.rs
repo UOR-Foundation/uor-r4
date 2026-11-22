@@ -9,6 +9,7 @@
 
 use std::io::{BufRead, Write};
 
+use sha2::{Digest, Sha256};
 use uor_r4_integer::slot_memory::{SlotMemory, SlotTagger, ATTRIBUTES};
 use uor_r4_integer::stack::{IntegerStackModel, StackChat};
 
@@ -44,28 +45,10 @@ fn main() -> std::process::ExitCode {
             }
         }
     }
-    let Some(path) = table_path else {
-        eprintln!("--table PATH is required (the slot-table-build output)");
-        return std::process::ExitCode::FAILURE;
-    };
-    let text = match std::fs::read_to_string(&path) {
-        Ok(text) => text,
-        Err(e) => {
-            eprintln!("{path}: {e}");
-            return std::process::ExitCode::FAILURE;
-        }
-    };
-    let tagger = match SlotTagger::from_json(&text) {
-        Ok(tagger) => tagger,
-        Err(e) => {
-            eprintln!("{e}");
-            return std::process::ExitCode::FAILURE;
-        }
-    };
-
-    // The trunk half, when an artifact is given: memory answers first, the trunk answers the rest.
+    // The artifact first: a `/18` stack carries the tagger and the tokenizer it was fitted on, so
+    // the file beside it is optional. A file given as well is an explicit override.
     let model = match (&artifact, &tokenizer) {
-        (Some(artifact), Some(_)) => match IntegerStackModel::load(std::path::Path::new(artifact)) {
+        (Some(artifact), _) => match IntegerStackModel::load(std::path::Path::new(artifact)) {
             Ok(model) => Some(model),
             Err(e) => {
                 eprintln!("{artifact}: {e}");
@@ -73,6 +56,76 @@ fn main() -> std::process::ExitCode {
             }
         },
         _ => None,
+    };
+    if let (Some(model), Some(tokenizer)) = (&model, &tokenizer) {
+        // A tagger is written in one tokenizer's words; a different tokenizer would split them
+        // differently. The artifact records the SHA-256 it was fitted on.
+        if let Some(expected) = model.slot_tagger_tokenizer_sha256() {
+            let bytes = match std::fs::read(tokenizer) {
+                Ok(bytes) => bytes,
+                Err(e) => {
+                    eprintln!("{tokenizer}: {e}");
+                    return std::process::ExitCode::FAILURE;
+                }
+            };
+            let digest = Sha256::digest(&bytes);
+            let actual: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+            if actual != expected {
+                eprintln!(
+                    "tokenizer {tokenizer} hashes to {actual}, but the artifact's tagger was fitted on {expected}"
+                );
+                return std::process::ExitCode::FAILURE;
+            }
+        }
+    }
+    let tagger = match (table_path.as_deref(), model.as_ref().and_then(|m| m.slot_tagger())) {
+        (Some(path), _) => {
+            let text = match std::fs::read_to_string(path) {
+                Ok(text) => text,
+                Err(e) => {
+                    eprintln!("{path}: {e}");
+                    return std::process::ExitCode::FAILURE;
+                }
+            };
+            match SlotTagger::from_json(&text) {
+                Ok(tagger) => {
+                    if let Some(carried) = model.as_ref().and_then(|m| m.slot_tagger()) {
+                        if carried.table() != tagger.table() {
+                            eprintln!(
+                                "table {path}: overrides the artifact's tagger ({} words differ)",
+                                carried
+                                    .table()
+                                    .iter()
+                                    .filter(|(w, a)| tagger.table().get(*w) != Some(a))
+                                    .count()
+                            );
+                        }
+                    }
+                    tagger
+                }
+                Err(e) => {
+                    eprintln!("{e}");
+                    return std::process::ExitCode::FAILURE;
+                }
+            }
+        }
+        (None, Some(carried)) => {
+            eprintln!(
+                "tagger: artifact ({} words, fitted on tokenizer {})",
+                carried.table().len(),
+                model
+                    .as_ref()
+                    .and_then(|m| m.slot_tagger_tokenizer_sha256())
+                    .unwrap_or("(unrecorded)")
+            );
+            carried.clone()
+        }
+        (None, None) => {
+            eprintln!(
+                "--table PATH is required when the artifact carries no tagger (the slot-table-build output)"
+            );
+            return std::process::ExitCode::FAILURE;
+        }
     };
     let mut chat = match (&model, &tokenizer) {
         (Some(model), Some(tokenizer)) => match StackChat::from_tokenizer_path(

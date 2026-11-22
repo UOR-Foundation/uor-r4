@@ -597,6 +597,10 @@ pub struct IntegerStackModel {
     session_model_sha256: String,
     /// Tokenizer identity carried by a bound `/10` artifact.
     tokenizer_sha256: Option<String>,
+    /// The exact-address memory's word table, when the artifact carries one (a `/18` stack).
+    slot_tagger: Option<crate::slot_memory::SlotTagger>,
+    /// The tokenizer the tagger was fitted on, recorded with it.
+    slot_tagger_tokenizer_sha256: Option<String>,
     embed: PackedMatrix,
     head: PackedMatrix,
     pointer: Option<Box<Pointer>>,
@@ -1083,6 +1087,18 @@ impl IntegerStackModel {
             .map(str::to_owned);
         let q31_state = artifact.q31_state_bytes()?;
         let q31_lane_state = artifact.q31_lane_state_bytes()?;
+        let slot_tagger = artifact
+            .slot_tagger
+            .as_ref()
+            .map(|record| crate::slot_memory::SlotTagger::from_table(&record.table))
+            .transpose()
+            .map_err(|_| {
+                StackError::Shape("the artifact's slot tagger names an unknown attribute")
+            })?;
+        let slot_tagger_tokenizer_sha256 = artifact
+            .slot_tagger
+            .as_ref()
+            .map(|record| record.tokenizer_sha256.clone());
         let mut model = Self {
             head_dim: shape.head_dim(),
             lorentz: shape.lorentz(),
@@ -1094,6 +1110,8 @@ impl IntegerStackModel {
             session_model_sha256: artifact.sha256.clone(),
             sha256: artifact.sha256,
             tokenizer_sha256,
+            slot_tagger,
+            slot_tagger_tokenizer_sha256,
             embed,
             head,
             pointer,
@@ -1245,6 +1263,16 @@ impl IntegerStackModel {
     /// The tokenizer identity embedded by a bound `/10` or `/17` artifact.
     pub fn tokenizer_sha256(&self) -> Option<&str> {
         self.tokenizer_sha256.as_deref()
+    }
+
+    /// The exact-address memory's tagger, when the artifact carries one.
+    pub fn slot_tagger(&self) -> Option<&crate::slot_memory::SlotTagger> {
+        self.slot_tagger.as_ref()
+    }
+
+    /// The tokenizer the artifact's tagger was fitted on, when it carries one.
+    pub fn slot_tagger_tokenizer_sha256(&self) -> Option<&str> {
+        self.slot_tagger_tokenizer_sha256.as_deref()
     }
 
     /// Refuse a tokenizer whose SHA-256 differs from the artifact's binding.
@@ -6531,6 +6559,7 @@ mod fbs_stage_tests {
             writer_table: vec![1, 1, 3, 3, -1, -1],
             roots_q12: [[0; 8]; 16],
             kept_cells: 1,
+            writer_centroids: None,
             hamming: None,
             address: None,
             q31_read: None,

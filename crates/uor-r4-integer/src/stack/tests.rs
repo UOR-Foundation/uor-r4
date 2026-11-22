@@ -278,6 +278,7 @@ fn shapes_whose_read_caches_exceed_the_bound_are_rejected_before_allocation() {
         read: read.to_owned(),
         rotation: false,
         context: 1 << 16,
+        writer_address: None,
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -380,6 +381,7 @@ fn the_l2_read_serves_its_scale_and_offset_without_lifts_or_arcosh() {
         read: read.to_owned(),
         rotation: false,
         context: 1 << 16,
+        writer_address: None,
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -3238,6 +3240,7 @@ fn fbs_shape() -> StackShape {
         read: "dot".to_owned(),
         rotation: true,
         context: 8,
+        writer_address: None,
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -4680,11 +4683,14 @@ fn a_bound_point_key_stays_on_uor_r4_lut_stack_10() {
     let legacy_with_note = with_header(&bytes, |header| {
         header["source"]["tokenizer_sha256"] = json!("b".repeat(64));
     });
+    // The tokenizer identity is read from `source` on any schema (the 20 Nov drift): a legacy
+    // note is exposed rather than ignored, so a serving path cannot pick the wrong tokenizer
+    // silently. The point key itself stays on `/10`, which the rest of this test checks.
     assert_eq!(
         IntegerStackModel::parse(&legacy_with_note)
             .expect("legacy provenance remains readable")
             .tokenizer_sha256(),
-        None
+        Some("b".repeat(64).as_str())
     );
     let bound = with_header(&bytes, |header| {
         header["schema"] = json!(super::STACK_FBS_BOUND_SCHEMA);
@@ -9443,6 +9449,50 @@ fn one_layer_address(arm: super::AddressArm, width: usize, layers: usize, reach:
 fn data_bytes(bytes: &[u8]) -> Vec<u8> {
     let declared = u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
     bytes[(16 + declared).div_ceil(64) * 64..].to_vec()
+}
+
+/// The exact-address tagger rides the artifact: it round-trips under its own schema, adds no
+/// data section, is added once, and the parsed model exposes its words and the tokenizer hash.
+#[test]
+fn a_slot_tagger_round_trips_and_rides_the_artifact() {
+    let (_, plain, with_read) = served_read_trunk(&[1, 3], 1.0, 1.0);
+    let table = r#"{"colour":"colour","shade":"colour","town":"city","live":"city"}"#;
+    let tokenizer = "a".repeat(64);
+    for (name, bytes) in [("no reads", &plain), ("reads", &with_read)] {
+        assert_eq!(
+            super::read_slot_tagger_uorlut01(bytes).expect("parse"),
+            None,
+            "{name}"
+        );
+        let out = super::add_slot_tagger_uorlut01(bytes, table, &tokenizer)
+            .expect("the tagger is added");
+        let read = super::read_slot_tagger_uorlut01(&out)
+            .expect("parse")
+            .expect("a tagger");
+        assert_eq!(read.table.len(), 4, "{name}");
+        assert_eq!(read.table["town"], "city", "{name}");
+        assert_eq!(read.tokenizer_sha256, tokenizer, "{name}");
+        assert_eq!(read.table_sha256.len(), 64, "{name}");
+        let meta = super::inspect_uorlut01(&out).expect("inspect");
+        assert_eq!(meta.schema, super::STACK_FBS_SLOT_SCHEMA, "{name}");
+        assert_eq!(meta.slot_tagger.as_ref(), Some(&read), "{name}");
+        assert_eq!(data_bytes(&out), data_bytes(bytes), "{name}: no data section is added");
+        assert!(
+            super::add_slot_tagger_uorlut01(&out, table, &tokenizer).is_err(),
+            "{name}: a tagger is added once"
+        );
+        let model = super::IntegerStackModel::parse(&out).expect("the model parses");
+        assert_eq!(model.slot_tagger().expect("the model carries it").table().len(), 4, "{name}");
+        assert_eq!(
+            model.slot_tagger_tokenizer_sha256(),
+            Some(tokenizer.as_str()),
+            "{name}"
+        );
+        assert!(
+            super::add_slot_tagger_uorlut01(bytes, r#"{"town":"planet"}"#, &tokenizer).is_err(),
+            "{name}: an unknown attribute is refused"
+        );
+    }
 }
 
 /// claude-366: the address table round-trips. A stack without one has no record, inspects with no
