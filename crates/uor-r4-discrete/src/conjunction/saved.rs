@@ -1087,20 +1087,32 @@ mod tests {
             ask(&[&second, &second], &[30, 12, 22]),
             (vec![12, 245, 246, 247, 1], false)
         );
-        // A turn TRAIN never asked is not a kept turn, and is read as it is.
-        let (_, unread) = ask(&[&first, &first], &[35, 36, 22]);
+        // A turn TRAIN never asked, which no held row answers and no token
+        // places: a kept question is placed at a told turn, the turn is
+        // given no route, and its reply, which gives no told value, is
+        // left unread.
+        assert_eq!(ask(&[&first, &first], &[35, 36, 37, 22]), (vec![1], true));
+        assert_eq!(ask(&[&first, &second], &[35, 36, 37, 22]), (vec![1], true));
+        // With nothing told no kept question is placed, and the turn is
+        // read as it is.
+        let (_, unread) = ask(&[], &[0, 35, 36, 37, 22]);
         assert!(!unread);
         // The batch read leaves the same replies unread.
         let prompts = [
             [&first[..], &second, &[31, 40, 22]].concat(),
             [&first[..], &first, &[31, 40, 22]].concat(),
+            [&first[..], &first, &[35, 36, 37, 22]].concat(),
+            [&first[..], &second, &[35, 36, 37, 22]].concat(),
         ];
         let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
         let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
-        assert_eq!(batch.replies, [vec![40, 245, 246, 247, 1], vec![1]]);
+        assert_eq!(
+            batch.replies,
+            [vec![40, 245, 246, 247, 1], vec![1], vec![1], vec![1]]
+        );
         assert_eq!(
             batch.ways.iter().map(|way| way.unread).collect::<Vec<_>>(),
-            [false, true]
+            [false, true, true, true]
         );
         // What the batch read itself is not changed: the reply the reader
         // gave stands beside the one left unread.

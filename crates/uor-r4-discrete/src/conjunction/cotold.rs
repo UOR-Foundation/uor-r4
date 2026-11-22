@@ -213,8 +213,9 @@ impl Asked {
     /// as it is. One that reads a frame is told of where a told turn of
     /// the prompt stands as a frame it reads. Where none does the reply
     /// can hold no told value but by another reading, and it is kept only
-    /// where it holds whole a run some told turn tells: a value read from
-    /// what was told is never left unread, whatever the frames say.
+    /// where it ends and holds whole a run some told turn tells
+    /// ([`Asked::gives_told`]): a value read from what was told is never
+    /// left unread, whatever the frames say.
     pub fn untold(
         &self,
         prompt: &[u32],
@@ -241,13 +242,37 @@ impl Asked {
         if stands.iter().any(|&(frame, _)| reads(frame, kept)) {
             return false;
         }
+        !self.gives_told(told, reply)
+    }
+    /// Whether `reply` gives what a turn of `told` tells: it ends in the
+    /// EOS and holds a told run whole ([`Asked::holds_told`]). A reply
+    /// that runs to the limit gives nothing, whatever it holds.
+    pub fn gives_told(&self, told: &[u32], reply: &[u32]) -> bool {
+        reply.last() == Some(&self.eos) && self.holds_told(told, reply)
+    }
+    /// Whether `reply` holds whole a run some turn of `told` tells: the
+    /// run of a told turn that stands as a frame, or one a frame reads
+    /// ([`super::route::Frames::told_of`]).
+    pub fn holds_told(&self, told: &[u32], reply: &[u32]) -> bool {
+        let frames = self.frames();
         let tells = frames.told_of(told);
-        let held = stands
-            .iter()
-            .map(|&(_, run)| run)
+        told_turns(told, self.eos)
+            .into_iter()
+            .filter_map(|turn| frames.stands(turn))
+            .map(|(_, run)| run)
             .chain(tells.iter().flat_map(|(_, runs)| runs.iter().copied()))
-            .any(|run| holds(reply, run));
-        !held
+            .any(|run| holds(reply, run))
+    }
+    /// Whether the reply to `prompt` is left unread, its asked turn being
+    /// one that is no kept turn and was given no route though a kept turn
+    /// is placed at a told turn of the prompt ([`Asked::routed_or`]): the
+    /// told turns are asked of by kept turns, and nothing the reader holds
+    /// tells which of them this turn asks of, or that it asks of any. Its
+    /// reply is kept only where it ends and holds whole a run some told turn
+    /// tells ([`Asked::gives_told`]).
+    pub fn unplaced_untold(&self, prompt: &[u32], reply: &[u32]) -> bool {
+        let turn = self.turn(prompt, prompt.len());
+        !self.gives_told(&prompt[..prompt.len() - turn.len()], reply)
     }
     /// The bindings ([`Asked::bindings`]) and the reads they are chosen
     /// by ([`Asked::binding_reads`]), read once a limit and kept beside

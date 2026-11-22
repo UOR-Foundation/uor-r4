@@ -1802,19 +1802,36 @@ impl Asked {
         prompt: &[u32],
         limit: usize,
     ) -> Option<(Vec<u32>, route::Routed)> {
+        let (routed, _) = self.routed_or(ladder, prompt, limit);
+        routed
+    }
+    /// As [`Asked::routed`], and whether the turn was given no route
+    /// though a kept turn is placed at a told turn of the prompt: a turn
+    /// that is no kept turn, whose first place no held row answers.
+    pub fn routed_or(
+        &self,
+        ladder: &Ladder,
+        prompt: &[u32],
+        limit: usize,
+    ) -> (Option<(Vec<u32>, route::Routed)>, bool) {
         if self.first_answered(prompt) {
-            return None;
+            return (None, false);
         }
-        let (told, turn) = self.routable(prompt)?;
+        let Some((told, turn)) = self.routable(prompt) else {
+            return (None, false);
+        };
         let placing = self.placing(ladder, told, limit);
         let how = self.routed_by(turn, &placing.names(), &|kept| placing.at(kept), &|| {
             placing.any()
         });
+        let unplaced = how.is_none() && placing.any();
         placing.keep();
-        let how = how?;
-        let mut tokens = told.to_vec();
-        tokens.extend(self.routes().turn(how.turn));
-        Some((tokens, how))
+        let routed = how.map(|how| {
+            let mut tokens = told.to_vec();
+            tokens.extend(self.routes().turn(how.turn));
+            (tokens, how)
+        });
+        (routed, unplaced)
     }
     /// Whether a held row answers the first place of the reply to `prompt`,
     /// read as the first pass reads it: no row kept for an empty read.
@@ -2134,12 +2151,13 @@ impl Asked {
         limit: usize,
     ) -> (Vec<u32>, Vec<String>, route::Way) {
         let (prompt, told, bound) = self.told_read(ladder, prompt, limit);
-        let routed = self.routed(ladder, &prompt, limit);
+        let (routed, unplaced) = self.routed_or(ladder, &prompt, limit);
         let read = routed.as_ref().map_or(&prompt, |(tokens, _)| tokens);
         let (mut reply, _, mut trace) = self.reply_traced(ladder, read, limit);
         let reads = self.binding_reads(ladder, limit);
         let kept = self.routes().len();
-        let unread = self.untold(read, &reply, &|frame, turn| reads[frame * kept + turn]);
+        let unread = self.untold(read, &reply, &|frame, turn| reads[frame * kept + turn])
+            || (unplaced && self.unplaced_untold(read, &reply));
         if unread {
             reply = vec![self.eos];
             trace.insert(0, "unread".into());

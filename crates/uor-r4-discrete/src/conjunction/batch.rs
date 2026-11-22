@@ -155,6 +155,7 @@ pub fn routed<T: Clone>(
     let mut finals: Vec<Vec<u32>> = Vec::with_capacity(framed.len());
     let mut ways = Vec::with_capacity(framed.len());
     let mut again = Vec::new();
+    let mut unplaced = vec![false; framed.len()];
     for (index, (prompt, told_frames, told_bound)) in framed.iter().enumerate() {
         let answered = match seen(&reads[index]).first {
             First::Row => true,
@@ -164,6 +165,7 @@ pub fn routed<T: Clone>(
                 asked.first_answered(prompt)
             }
         };
+        let mut none_placed = true;
         let how = (!answered)
             .then(|| asked.routable(prompt))
             .flatten()
@@ -171,11 +173,14 @@ pub fn routed<T: Clone>(
                 let at = tolds.binary_search(&told).ok()? * routes.len();
                 let place = |kept: usize| asked.placed_at(told, seen(&placed[at + kept]).reply);
                 let any = || (0..routes.len()).any(|kept| place(kept).is_some());
+                none_placed = !any();
                 let how = asked.routed_by(turn, &asked.told_names(told), &place, &any)?;
                 let mut tokens = told.to_vec();
                 tokens.extend(routes.turn(how.turn));
                 Some((tokens, how))
             });
+        // No route though a kept turn is placed ([`Asked::routed_or`]).
+        unplaced[index] = how.is_none() && !none_placed;
         ways.push(route::Way {
             told: *told_frames,
             bound: *told_bound,
@@ -209,10 +214,11 @@ pub fn routed<T: Clone>(
     let mut replies = Vec::with_capacity(reads.len());
     for (index, read) in reads.iter().enumerate() {
         let reply = seen(read).reply;
-        let unread = !binding_reads.is_empty()
+        let unread = (!binding_reads.is_empty()
             && asked.untold(&finals[index], reply, &|frame, kept| {
                 binding_reads[frame * routes.len() + kept]
-            });
+            }))
+            || (unplaced[index] && asked.unplaced_untold(&finals[index], reply));
         ways[index].unread = unread;
         replies.push(if unread {
             vec![asked.eos()]
