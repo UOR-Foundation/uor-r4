@@ -312,23 +312,71 @@ impl Frames {
     /// many were. A told turn is one answered with nothing: it runs from one
     /// EOS (or the prompt's start) to the next. The asked turn, after the
     /// last EOS, is left as it is.
+    ///
+    /// A set of names is told by the nearest turn alone. Where two told
+    /// turns are read as telling names one of which holds the other's, a
+    /// turn read as a frame is left as it was written if the other is a
+    /// frame as it stands, or shares more tokens with its frame, or as many
+    /// at a shorter distance; two as near as each other are both left. A
+    /// turn that only holds a frame's last word in what it tells is so not
+    /// read over the turn that tells those names.
     pub fn route(&self, prompt: &[u32]) -> (Vec<u32>, u32) {
-        let mut tokens = Vec::with_capacity(prompt.len());
-        let mut told = 0;
+        // Each told turn: where it stands, how a frame reads it, and the
+        // names it then tells.
+        let mut turns: Vec<(usize, usize, Option<(Vec<u32>, Framed)>, Vec<u32>)> = Vec::new();
         let mut first = 0;
         for (place, &token) in prompt.iter().enumerate() {
             if token != self.eos {
                 continue;
             }
-            match self.told(&prompt[first..place]) {
-                Some((read, _)) => {
+            let turn = &prompt[first..place];
+            let read = self.told(turn);
+            let names = match &read {
+                Some((read, _)) => self.tells(read),
+                None => self.tells(turn),
+            }
+            .map_or(Vec::new(), |(names, _)| names);
+            turns.push((first, place, read, names));
+            first = place + 1;
+        }
+        let within = |left: &[u32], right: &[u32]| {
+            !left.is_empty() && left.iter().all(|name| right.binary_search(name).is_ok())
+        };
+        let left_out: Vec<bool> = (0..turns.len())
+            .map(|index| {
+                let (_, _, Some((read, how)), names) = &turns[index] else {
+                    return false;
+                };
+                turns.iter().enumerate().any(|(other, held)| {
+                    let (_, _, other_read, other_names) = held;
+                    if other == index || !(within(names, other_names) || within(other_names, names))
+                    {
+                        return false;
+                    }
+                    match other_read {
+                        None => true,
+                        Some((other_read, other_how)) => {
+                            other_how.shared > how.shared
+                                || (other_how.shared == how.shared
+                                    && (other_how.distance < how.distance
+                                        || (other_how.distance == how.distance
+                                            && other_read != read)))
+                        }
+                    }
+                })
+            })
+            .collect();
+        let mut tokens = Vec::with_capacity(prompt.len());
+        let mut told = 0;
+        for ((from, to, read, _), left) in turns.iter().zip(left_out) {
+            match read {
+                Some((read, _)) if !left => {
                     tokens.extend(read);
                     told += 1;
                 }
-                None => tokens.extend(&prompt[first..place]),
+                _ => tokens.extend(&prompt[*from..*to]),
             }
-            tokens.push(token);
-            first = place + 1;
+            tokens.push(self.eos);
         }
         tokens.extend(&prompt[first..]);
         (tokens, told)
@@ -710,6 +758,57 @@ mod tests {
         assert_eq!(read, wanted);
         assert_eq!(told, 1);
         assert_eq!(Frames::default().route(&prompt), (prompt.to_vec(), 0));
+    }
+
+    #[test]
+    fn names_are_told_by_the_nearest_turn_alone() {
+        let frames = frames();
+        // A reworded turn of the first frame, and a turn of other wording
+        // that only holds the frame's last word in what it tells.
+        let near = [10, 77, 11, 12, 60, 61, 20, 21];
+        let far = [10, 80, 81, 82, 12, 62, 20, 21];
+        let asked = [10, 90];
+        let prompt = |turns: &[&[u32]]| {
+            let mut tokens = Vec::new();
+            for turn in turns {
+                tokens.extend(*turn);
+                tokens.push(EOS);
+            }
+            tokens.extend(asked);
+            tokens
+        };
+        // Alone, each is read as the frame.
+        let read_near = [10, 11, 12, 60, 61, 20, 21];
+        let read_far = [10, 11, 12, 62, 20, 21];
+        assert_eq!(frames.route(&prompt(&[&far])), (prompt(&[&read_far]), 1));
+        // Together, in either order, only the nearer one is.
+        assert_eq!(
+            frames.route(&prompt(&[&near, &far])),
+            (prompt(&[&read_near, &far]), 1)
+        );
+        assert_eq!(
+            frames.route(&prompt(&[&far, &near])),
+            (prompt(&[&far, &read_near]), 1)
+        );
+        // Beside a turn that is the frame as it stands, it is left too.
+        let exact = [10, 11, 12, 64, 65, 20, 21];
+        assert_eq!(
+            frames.route(&prompt(&[&exact, &far])),
+            (prompt(&[&exact, &far]), 0)
+        );
+        // Two as near as each other that tell two things are both left.
+        let other = [10, 80, 81, 82, 12, 63, 20, 21];
+        assert_eq!(
+            frames.route(&prompt(&[&far, &other])),
+            (prompt(&[&far, &other]), 0)
+        );
+        // A turn of the other frame's names is no rival.
+        let second = [10, 78, 13, 14, 66, 67, 20, 21];
+        let read_second = [10, 13, 14, 66, 67, 20, 21];
+        assert_eq!(
+            frames.route(&prompt(&[&far, &second])),
+            (prompt(&[&read_far, &read_second]), 2)
+        );
     }
 
     #[test]
