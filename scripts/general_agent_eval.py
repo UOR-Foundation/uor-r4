@@ -72,6 +72,16 @@ MIXED = [
     ("What is my dentist's phone number?", "", True),
 ]
 
+# Questions that need both stores in one answer, or arithmetic over two stored dates.
+COMPOSE = [
+    ("How many days after my dentist appointment is the team review?", "5", False),
+    ("How many days between the dentist appointment and the MOT?", "9", False),
+    ("What is my daughter's school, and when is the dentist appointment?", "northfield", False),
+    # Across a month boundary: 4 December to 15 January is 42 days, which is where mental
+    # arithmetic starts to fail; the store computes it exactly.
+    ("How many days from the MOT to 15 January?", "42", False),
+]
+
 MEMORY = [
     ("What is my passport number?", "88-4417", False),
     ("What is my bike lock code?", "19-42-07", False),
@@ -206,6 +216,24 @@ def routing(rows):
     return {"memory_actions": memory, "calendar_actions": calendar}
 
 
+def compose_suite():
+    """Both stores in one answer, and a date difference the store computes."""
+    script = FACTS + EVENTS + FILLER + [question for question, _, _ in COMPOSE]
+    text = "\n".join(script) + "\n"
+    rows, seconds = run(text)
+    plain, _ = run(text, model_only=True)
+    results = score(rows, COMPOSE)
+    return {
+        "suite": "compose",
+        "correct": sum(r["ok"] for r in results),
+        "questions": len(COMPOSE),
+        "model_only_correct": sum(r["ok"] for r in score(plain, COMPOSE)),
+        "seconds": round(seconds, 1),
+        "routing": routing(rows),
+        "rows": results,
+    }
+
+
 def mixed_suite():
     script = FACTS + EVENTS + FILLER + [question for question, _, _ in MIXED]
     text = "\n".join(script) + "\n"
@@ -246,7 +274,7 @@ def memory_suite():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--suite", choices=["mixed", "memory", "both"], default="both")
+    parser.add_argument("--suite", choices=["mixed", "memory", "compose", "both"], default="both")
     parser.add_argument("--out", default="/tmp/opencode/general-agent-eval.json")
     parser.add_argument("--model", help="model alias or id; default: the endpoint's first model")
     parser.add_argument("--no-thinking", action="store_true", help="disable reasoning tokens")
@@ -264,6 +292,15 @@ def main():
             f"  {report['mixed']['seconds']}s  routing {report['mixed']['routing']}",
             flush=True,
         )
+    if args.suite in ("compose", "both"):
+        report["compose"] = compose_suite()
+        composed = report["compose"]
+        print(
+            f"compose   {composed['correct']}/{composed['questions']}"
+            f"  model-only {composed['model_only_correct']}/{composed['questions']}"
+            f"  {composed['seconds']}s  routing {composed['routing']}",
+            flush=True,
+        )
     if args.suite in ("memory", "both"):
         report["memory"] = memory_suite()
         memory = report["memory"]
@@ -274,7 +311,7 @@ def main():
         )
 
     json.dump(report, open(args.out, "w"), indent=1)
-    for key in ("mixed", "memory"):
+    for key in ("mixed", "compose", "memory"):
         if key not in report:
             continue
         for row in report[key]["rows"]:

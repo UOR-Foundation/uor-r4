@@ -76,3 +76,19 @@ python3 scripts/general_agent_eval.py --model big --no-thinking --suite mixed
 
 `--model` and `--no-thinking` are on every suite; without them a suite uses the endpoint's first
 model and leaves the template alone.
+
+## Knowledge, on twelve objective questions
+
+The accuracy suites score a protocol, so they cannot show what the extra parameters buy. A short quiz
+with one verifiable answer each (two anchors, four hard facts, six exact values and arithmetic) was
+asked with no tools, thinking disabled, temperature 0:
+
+| model | score | time |
+|---|---|---|
+| 14B | **12/12** | 0.7 s |
+| 35B-A3B | **12/12** | 2.1 s |
+
+The 14B is saturated on this quiz, so it does not rank the models — but it does answer the question
+that mattered: on objective knowledge at this level the 35B shows no advantage, and it is three times
+slower. A harder quiz would need multi-step reasoning rather than recall, which is a different
+measurement from the one the product needs.

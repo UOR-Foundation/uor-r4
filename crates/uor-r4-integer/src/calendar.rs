@@ -252,6 +252,14 @@ impl Calendar {
         self.events.len() != before
     }
 
+    /// How many days separate two dates, signed: positive when `to` is later.
+    ///
+    /// A question that needs both stores ("how long after the dentist is the review?") asks for
+    /// arithmetic over two stored dates, which the model does badly and the store does exactly.
+    pub fn span(from: Date, to: Date) -> i64 {
+        to.days() - from.days()
+    }
+
     /// Every event, in date then time order.
     pub fn events(&self) -> &[Event] {
         &self.events
@@ -356,6 +364,16 @@ mod tests {
             "review"
         );
         assert_eq!(calendar.next(date("2026-11-28"), None).map(|e| e.id), None);
+    }
+
+    #[test]
+    fn a_span_counts_days_between_dates() {
+        assert_eq!(Calendar::span(date("2026-11-25"), date("2026-11-30")), 5);
+        assert_eq!(Calendar::span(date("2026-11-30"), date("2026-11-25")), -5);
+        assert_eq!(Calendar::span(date("2026-11-25"), date("2026-12-04")), 9);
+        assert_eq!(Calendar::span(date("2026-11-25"), date("2026-11-25")), 0);
+        // Across a leap day, 2028 is a leap year.
+        assert_eq!(Calendar::span(date("2028-02-28"), date("2028-03-01")), 2);
     }
 
     #[test]

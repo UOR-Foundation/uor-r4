@@ -40,7 +40,7 @@ from general_memory_chat import (
 )
 
 MEMORY_ACTIONS = {"remember", "recall", "search", "entities", "forget"}
-CALENDAR_ACTIONS = {"add_event", "list_events", "next_event", "cancel_event", "events"}
+CALENDAR_ACTIONS = {"add_event", "list_events", "next_event", "span", "cancel_event", "events"}
 
 SYSTEM = """You answer with exactly one JSON object and nothing else.
 
@@ -62,6 +62,8 @@ Rules:
    from the note or event for that thing. A different appointment, even a similar one, is not an
    answer: abstain instead. Reasoning from the notes to the need behind an advisory question ("who do
    I call", "what should I bring") is allowed.
+3a. For "how many days between" or "how long after", call span with from and to as YYYY-MM-DD. Never
+   subtract dates yourself. A date without a year that has already passed this year means next year.
 3. If the notes do not hold the answer, use the store that owns the question: recall for a fact,
    list_events for a day, next_event for "what is coming up". Never search memory for an event or
    the calendar for a fact. If both stores are empty on the point, abstain. Never invent a fact, an
@@ -105,6 +107,7 @@ ACTION_SCHEMA = {
                 "add_event",
                 "list_events",
                 "next_event",
+                "span",
                 "cancel_event",
                 "answer",
                 "abstain",
@@ -177,6 +180,7 @@ ANSWER_SCHEMA = {
                 "entities",
                 "list_events",
                 "next_event",
+                "span",
                 "cancel_event",
                 "answer",
                 "abstain",
@@ -349,6 +353,13 @@ def dispatch(action, fields, memory, calendar, line):
                 request[key] = str(fields[key])
         result = calendar.call(request)
         return result, {"tool": "list_events", "events": result.get("events", [])}
+    if action == "span":
+        request = {"action": "span"}
+        for key in ("from", "to"):
+            if fields.get(key):
+                request[key] = str(fields[key])
+        result = calendar.call(request)
+        return result, {"tool": "span", "days": result.get("days"), "from": fields.get("from"), "to": fields.get("to")}
     if action == "next_event":
         request = {"action": "next_event"}
         for key in ("after", "after_time"):
@@ -372,7 +383,8 @@ FILLER_WORDS = {
     "mine", "the", "a", "an", "and", "or", "of", "for", "to", "at", "in", "on", "with", "about",
     "it", "its", "this", "that", "these", "those", "there", "here", "any", "some", "all", "up",
     "coming", "next", "last", "due", "again", "now", "then", "today", "tomorrow", "yesterday",
-    "day", "date", "time", "week", "weekend", "month", "year", "schedule", "calendar", "appointment",
+    "day", "days", "date", "time", "week", "weekend", "month", "year", "schedule", "calendar",
+    "appointment", "between", "long", "after", "before",
     "remember", "know", "tell", "give", "show", "please", "again", "still", "just", "also", "so",
 }
 
@@ -415,6 +427,14 @@ def names_something_unknown(question, known):
     return False
 
 
+SPAN_PHRASES = ("how many days", "how long between", "how long after", "days between", "days after")
+
+
+def is_span_question(line):
+    lowered = line.lower()
+    return any(phrase in lowered for phrase in SPAN_PHRASES)
+
+
 def run_turn(args, model, memory, calendar, history, line, today):
     calls = store_facts_and_events(args, model, memory, calendar, history, line, today)
     if calendar and names_something_unknown(line, known_vocabulary(memory, calendar)):
@@ -427,6 +447,11 @@ def run_turn(args, model, memory, calendar, history, line, today):
     notes = notebook(memory, line, args.retrieve)
     if calendar:
         notes += calendar_notes(calendar, today)
+    if calendar and is_span_question(line):
+        # The model gets two-digit arithmetic wrong often enough to matter: measured once at 10 days
+        # for a 9-day gap. The rule in the system prompt is not always followed, so the requirement
+        # is put in front of this turn specifically.
+        notes += "\nThis question asks for a difference between two dates. Call span with from and to before answering."
     system = SYSTEM + notes
     messages = [{"role": "system", "content": system}]
     messages.extend(trim_history(history, args.trim_chars))

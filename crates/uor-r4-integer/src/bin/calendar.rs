@@ -179,6 +179,26 @@ fn handle(calendar: &mut Calendar, value: &Value, today: Option<Date>) -> Value 
             let removed = calendar.cancel(id);
             json!({"ok": removed, "action": "cancel_event", "id": id})
         }
+        "span" => {
+            let from = value
+                .get("from")
+                .and_then(Value::as_str)
+                .and_then(Date::parse);
+            let to = value
+                .get("to")
+                .and_then(Value::as_str)
+                .and_then(Date::parse);
+            match (from, to) {
+                (Some(from), Some(to)) => json!({
+                    "ok": true,
+                    "action": "span",
+                    "from": from.iso(),
+                    "to": to.iso(),
+                    "days": Calendar::span(from, to),
+                }),
+                _ => json!({"ok": false, "error": "from and to must be YYYY-MM-DD"}),
+            }
+        }
         "events" => {
             let events: Vec<Value> = calendar.events().iter().map(event_json).collect();
             json!({"ok": true, "action": "events", "events": events})

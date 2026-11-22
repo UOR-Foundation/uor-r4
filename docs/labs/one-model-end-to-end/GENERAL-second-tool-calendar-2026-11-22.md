@@ -82,3 +82,31 @@ passes.
 
 The exact failing conversation now abstains, and the suites are unchanged: mixed 10/10, memory 6/6
 with and without the calendar.
+
+## Composition: one answer that needs both stores
+
+A question can need a fact and a date together, or arithmetic over two stored dates. The calendar now
+computes a **span** exactly (`Calendar::span`, a signed day count between two dates), because the
+model's own arithmetic is not reliable: asked the gap from the dentist to the MOT it said ten days,
+and the true answer is nine.
+
+| question | answer | needs |
+|---|---|---|
+| how many days after my dentist appointment is the team review? | 5 | both events, difference |
+| how many days between the dentist appointment and the MOT? | 9 | both events, difference |
+| what is my daughter's school, and when is the dentist appointment? | Northfield, 25 November | both stores |
+| how many days from the MOT to 15 January? | 42 | a stored date, a stated date, difference |
+
+**4/4, three runs of three; the model alone 0/4.** The cross-month question is the one that matters:
+the model read "15 January" as 2026-12-15 until the year rule was stated, and once it called `span`
+the answer was exact. Without the store it answered 41, then "the number of days..." — arithmetic in
+prose is where this model fails.
+
+Two schema defects of my own were behind the first bad readings, both worth recording because they
+looked like model failures:
+
+- `span` was added to the *write* schema and to the dispatch list only after the answer schema and
+  the action set had been fixed separately — so for two runs the model could not emit it, and one run
+  returned the raw JSON action as the answer.
+- The per-turn instruction ("call span before answering") is needed because the general rule is
+  followed about half the time; with it, three runs of three are exact.
