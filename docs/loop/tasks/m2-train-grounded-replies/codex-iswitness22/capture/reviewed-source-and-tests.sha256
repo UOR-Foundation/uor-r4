@@ -1,0 +1,9 @@
+06f7da1e53d9d331a2ffa561637cabd856e1465551e48d1ce179d64336c03545  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/final-runtime-tests.log
+4c46e3a1ebf996dc15c07707be0c50263585b59e86fd246c3358a942c67645bc  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/crates/uor-r4-discrete/src/conjunction.rs
+28f339b4e1e187dacb844d1a379574465acd28f741c864fedec3ca89bee5e8b0  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/crates/uor-r4-discrete/src/is_witness.rs
+8de8b0c8898bc034bfee102f8c0d2ae9d1a6253a24ec3ad7a0e94ab80b0ca8ce  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/crates/uor-r4-discrete/src/job_is.rs
+b346be6cef06d2b9f091cbe4b0110b202826088fa21290e950e5d330f336addb  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+8a967e1da187f1c99d8fb77751a73bf5fae4587fa5ffc697d3753cf66ede6f18  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/crates/uor-r4-discrete/src/retry.rs
+580856bb657d2b677c20b013bee69fa515b2871e091f85c938fc87fd2d64dd2e  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/docs/labs/question-causal-state/is-witness/main.rs
+bc3b1507d20f7085e622032ed964baf06f00f4a930c6883a984f3b857b97ad30  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/docs/labs/question-causal-state/is-witness/Cargo.lock
+09fff4d486828c01f8c75f43f8eaeb8394e8673bba07411201b85e43853cc86f  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/source/docs/labs/question-causal-state/is-witness/Cargo.toml

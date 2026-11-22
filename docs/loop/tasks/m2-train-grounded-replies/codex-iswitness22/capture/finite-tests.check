@@ -1,0 +1,7 @@
+test conjunction::retry::is_witness::tests::original_user_read_must_be_consecutive_and_before_first_eos ... ok
+test conjunction::retry::is_witness::tests::authenticates_source_and_token_independently ... ok
+test conjunction::retry::is_witness::tests::actual_successor_read_rejects_corrupt_source_cursor_and_token ... ok
+test conjunction::retry::is_witness::tests::accepted_sole_event_clears_retry_but_wrong_address_and_other_events_keep_it ... ok
+test conjunction::retry::is_witness::tests::prior_read_requires_original_assistant_span_and_repeated_boundary ... ok
+test result: ok. 83 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

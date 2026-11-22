@@ -1,0 +1,3 @@
+novelty-patterns.txt: OK
+origin-main-novelty-revision.txt: OK
+origin-main-novelty-hits.txt: OK
