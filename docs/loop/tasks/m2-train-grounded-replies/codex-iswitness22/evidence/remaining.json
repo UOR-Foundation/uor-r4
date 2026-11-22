@@ -1,0 +1,184 @@
+[
+  {
+    "ending": "job",
+    "rows": 128,
+    "remaining_per_row": [
+      {
+        "count": 3,
+        "rows": 24
+      },
+      {
+        "count": 4,
+        "rows": 8
+      },
+      {
+        "count": 5,
+        "rows": 40
+      },
+      {
+        "count": 6,
+        "rows": 16
+      },
+      {
+        "count": 7,
+        "rows": 32
+      },
+      {
+        "count": 8,
+        "rows": 8
+      }
+    ],
+    "by_action": [
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "action": "job_value_user",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      },
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          7,
+          4,
+          0,
+          268
+        ],
+        "action": "job_value_advance",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      },
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          7,
+          4,
+          0,
+          268
+        ],
+        "action": "job_value_copy",
+        "reason": "no_bound_stand",
+        "events": 432,
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "ending": "now",
+    "rows": 128,
+    "remaining_per_row": [
+      {
+        "count": 3,
+        "rows": 128
+      }
+    ],
+    "by_action": [
+      {
+        "form": 123,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "action": "before_slot",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      },
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "action": "job_value_user",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      },
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          7,
+          4,
+          0,
+          268
+        ],
+        "action": "released",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "ending": "present",
+    "rows": 128,
+    "remaining_per_row": [
+      {
+        "count": 3,
+        "rows": 128
+      }
+    ],
+    "by_action": [
+      {
+        "form": 123,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "action": "before_slot",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      },
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "action": "job_value_user",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      },
+      {
+        "form": 1223,
+        "entry": [
+          2,
+          7,
+          4,
+          0,
+          268
+        ],
+        "action": "released",
+        "reason": "no_bound_stand",
+        "events": 128,
+        "rows": 128
+      }
+    ]
+  }
+]

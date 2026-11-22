@@ -1,0 +1,20 @@
+evidence.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1995
+Linked:                   90 files
+Compared:                 0 xattrs
+Compared:                 94 files
+Saved:                    5.91 GiB
+Duration:                 5.060278 seconds
+prior-nothing.json: OK
+prior-home.json: OK
+baseline-nothing.json: OK
+baseline-home.json: OK
+authenticated-nothing.json: OK
+authenticated-home.json: OK
+wrong-nothing.json: OK
+wrong-home.json: OK
+261063859 /mnt/plexpool/uor-r4-corpus/archives/codex-is-witness-20261122/evidence.tar.zst
+ 53946995 /mnt/plexpool/uor-r4-corpus/archives/codex-is-witness-20261122/hub/evidence.tar.zst
+315010854 total

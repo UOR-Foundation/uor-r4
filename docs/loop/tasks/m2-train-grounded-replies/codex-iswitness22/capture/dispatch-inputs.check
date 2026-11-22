@@ -1,0 +1,4 @@
+/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-job-copy/writer/target/release/job-copy-writer: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/writer/target/release/is-witness-writer: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-is-witness/capture/home-writer-input.json: OK
