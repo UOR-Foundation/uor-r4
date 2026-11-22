@@ -69,6 +69,17 @@ pub struct Framed {
     pub cut: usize,
 }
 
+/// What an asked turn asks of ([`Routes::asks`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Asks {
+    /// This told turn.
+    Of(usize),
+    /// Two told turns as much as each other.
+    Level,
+    /// No token of it counts for any told turn.
+    Nothing,
+}
+
 /// The routes one read took: told turns read as their nearest frame, and the
 /// asked turn's route.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -247,25 +258,23 @@ impl Frames {
         }
         best.filter(|(read, _)| !tied && read[..] != *turn)
     }
-    /// The tokens that name what a told turn tells, in token order: those
-    /// of the longest frame head the turn begins with (the turn ending in
-    /// that frame's tail, with a run between) that are not of the wording
-    /// alone. They are told and also given in replies: "job is", "live in".
-    /// Empty where no frame reads the turn.
-    pub fn names(&self, turn: &[u32]) -> Vec<u32> {
+    /// What a told turn tells: its names and the run it holds. The frame
+    /// is the one of the longest head the turn begins with, the turn ending
+    /// in its tail with a run between (the longest tail of those). The
+    /// names are the head's tokens that are not of the wording alone, in
+    /// token order: told and also given in replies, as "job is" and "live
+    /// in" are. `None` where no frame reads the turn.
+    pub fn tells<'a>(&self, turn: &'a [u32]) -> Option<(Vec<u32>, &'a [u32])> {
         let reads = |frame: &&Frame| {
             turn.len() > frame.head.len() + frame.tail.len()
                 && turn.starts_with(&frame.head)
                 && turn.ends_with(&frame.tail)
         };
-        let Some(frame) = self
+        let frame = self
             .frames
             .iter()
             .filter(reads)
-            .max_by_key(|frame| frame.head.len())
-        else {
-            return Vec::new();
-        };
+            .max_by_key(|frame| (frame.head.len(), frame.tail.len()))?;
         let mut names: Vec<u32> = frame
             .head
             .iter()
@@ -273,37 +282,31 @@ impl Frames {
             .filter(|token| self.wording.binary_search(token).is_err())
             .collect();
         names.sort_unstable();
-        names
+        names.dedup();
+        let run = &turn[frame.head.len()..turn.len() - frame.tail.len()];
+        Some((names, run))
     }
-    /// What `turn` asks of among the turns of `told` (each closed by an
-    /// EOS): the names ([`Frames::names`]) of the told turn that share most
-    /// tokens with it. Two told turns of the same names are one. `None`
-    /// where the turn shares a token with no told turn's names and where
-    /// told turns of other names share as many.
-    pub fn link(&self, told: &[u32], turn: &[u32]) -> Option<Vec<u32>> {
-        let mut sorted = turn.to_vec();
-        sorted.sort_unstable();
-        let mut best: Option<(u32, Vec<u32>)> = None;
-        let mut level = false;
+    /// What the turns of `told` (each closed by an EOS) tell, as
+    /// [`Frames::tells`] reads them: each set of names once, with the runs
+    /// told under it. Two told turns of the same names are one told of
+    /// twice, whatever their runs.
+    pub fn told_of<'a>(&self, told: &'a [u32]) -> Vec<(Vec<u32>, Vec<&'a [u32]>)> {
+        let mut each: Vec<(Vec<u32>, Vec<&[u32]>)> = Vec::new();
         let mut first = 0;
         for (place, &token) in told.iter().enumerate() {
             if token != self.eos {
                 continue;
             }
-            let names = self.names(&told[first..place]);
-            let count = shared(&sorted, &names);
-            first = place + 1;
-            match &best {
-                Some((held, _)) if count < *held => {}
-                Some((held, kept)) if count == *held => level |= *kept != names,
-                _ => {
-                    best = Some((count, names));
-                    level = false;
+            if let Some((names, run)) = self.tells(&told[first..place]) {
+                match each.iter_mut().find(|(held, _)| *held == names) {
+                    Some((_, runs)) if runs.contains(&run) => {}
+                    Some((_, runs)) => runs.push(run),
+                    None => each.push((names, vec![run])),
                 }
             }
+            first = place + 1;
         }
-        best.filter(|&(count, _)| count > 0 && !level)
-            .map(|(_, names)| names)
+        each
     }
     /// The prompt with every told turn read as its nearest frame, and how
     /// many were. A told turn is one answered with nothing: it runs from one
@@ -415,6 +418,106 @@ impl Routes {
             .map(|kept| apart(&sorted, kept))
             .collect()
     }
+    /// Which told turn an asked turn asks of, of told turns whose names
+    /// are `names` (each in token order) with kept turn `k` placed at told
+    /// turn `placed[k]`: the one a read of that kept turn gives the run of,
+    /// or `None`.
+    ///
+    /// The names are asked first. A name counts for its told turn where no
+    /// kept turn placed elsewhere, or nowhere, holds it: "is" stands in
+    /// kept turns of both and names neither. The told turn with most of the
+    /// asked turn's tokens so counted is the one; two as many is no answer.
+    /// With no name counted, and every kept turn placed, the kept turns
+    /// are asked: a token counts for a told turn where every kept turn
+    /// that holds it is placed there, as the first word of the questions
+    /// of one told turn may be. A token is counted once.
+    pub fn asks(&self, turn: &[u32], placed: &[Option<usize>], names: &[Vec<u32>]) -> Asks {
+        let mut tokens = turn.to_vec();
+        tokens.sort_unstable();
+        tokens.dedup();
+        let holds = |kept: usize, token: u32| self.sorted[kept].binary_search(&token).is_ok();
+        // The told turn most tokens count for, or that two are level.
+        let most = |counts: &dyn Fn(usize, u32) -> bool| {
+            let mut best: Option<(usize, usize)> = None;
+            let mut level = false;
+            for told in 0..names.len() {
+                let count = tokens.iter().filter(|&&token| counts(told, token)).count();
+                match best {
+                    Some((held, _)) if count < held => {}
+                    Some((held, _)) if count == held => level = true,
+                    _ => {
+                        best = Some((count, told));
+                        level = false;
+                    }
+                }
+            }
+            best.filter(|&(count, _)| count > 0)
+                .map(|(_, told)| (told, level))
+        };
+        let named = |told: usize, token: u32| {
+            names[told].binary_search(&token).is_ok()
+                && (0..self.turns.len())
+                    .all(|kept| placed[kept] == Some(told) || !holds(kept, token))
+        };
+        if let Some((told, level)) = most(&named) {
+            return if level { Asks::Level } else { Asks::Of(told) };
+        }
+        if placed.iter().any(Option::is_none) {
+            return Asks::Nothing;
+        }
+        let parts = |told: usize, token: u32| {
+            let mut held = (0..self.turns.len()).filter(|&kept| holds(kept, token));
+            let mut any = false;
+            held.all(|kept| {
+                any = true;
+                placed[kept] == Some(told)
+            }) && any
+        };
+        match most(&parts) {
+            Some((_, true)) => Asks::Level,
+            Some((told, false)) => Asks::Of(told),
+            None => Asks::Nothing,
+        }
+    }
+    /// The nearest kept turn of those placed at `told`, the earliest in the
+    /// table on a tie; `tied` and `next` are counted among them.
+    pub fn nearest_of(
+        &self,
+        turn: &[u32],
+        placed: &[Option<usize>],
+        told: usize,
+    ) -> Option<Routed> {
+        let apart = self.apart(turn);
+        let mut found: Option<Routed> = None;
+        for (index, &distance) in apart.iter().enumerate() {
+            if placed[index] != Some(told) {
+                continue;
+            }
+            found = Some(match found {
+                None => Routed {
+                    turn: index,
+                    distance,
+                    tied: 1,
+                    next: u32::MAX,
+                },
+                Some(held) if distance < held.distance => Routed {
+                    turn: index,
+                    distance,
+                    tied: 1,
+                    next: held.distance,
+                },
+                Some(held) if distance == held.distance => Routed {
+                    tied: held.tied + 1,
+                    ..held
+                },
+                Some(held) => Routed {
+                    next: held.next.min(distance),
+                    ..held
+                },
+            });
+        }
+        found
+    }
     /// Where the turn asked before `start` begins.
     pub fn turn_start(&self, tokens: &[u32], start: usize) -> usize {
         let low = start.saturating_sub(self.longest);
@@ -422,6 +525,18 @@ impl Routes {
             .rev()
             .find(|&place| tokens[place] == self.eos)
             .map_or(low, |place| place + 1)
+    }
+    /// The nearest kept turn where it stands alone: no other kept turn is
+    /// as near, and none shares more tokens with `turn`. The distance
+    /// counts what a longer kept turn holds besides; the shared count does
+    /// not, and where the two name different kept turns neither is read.
+    pub fn nearest_alone(&self, turn: &[u32]) -> Option<Routed> {
+        let how = self.nearest(turn).filter(|how| how.tied == 1)?;
+        let apart = self.apart(turn);
+        // Twice the shared count: the two lengths less the distance.
+        let twice = |kept: usize| (turn.len() + self.turns[kept].len()) as u32 - apart[kept];
+        let most = (0..self.turns.len()).map(twice).max()?;
+        (twice(how.turn) == most).then_some(how)
     }
     /// The nearest kept turn, the earliest in the table on a tie. `None`
     /// with no kept turn or when `turn` is itself a kept turn.

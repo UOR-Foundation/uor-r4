@@ -1125,7 +1125,7 @@ fn reader(args: &[String]) -> Result<(), String> {
             .map(|row| {
                 let (prompt, frames) = reader.asked.frames().route(&row.prompt);
                 told.push(frames);
-                match reader.asked.routed(&prompt) {
+                match reader.asked.routed(&reader.ladder, &prompt, limit) {
                     Some((_, how)) => {
                         serde_json::json!([how.turn, how.distance, how.tied, how.next])
                     }
@@ -1144,6 +1144,15 @@ fn reader(args: &[String]) -> Result<(), String> {
         let kept = reader.asked.routes();
         report["turns"] =
             serde_json::json!((0..kept.len()).map(|at| kept.turn(at)).collect::<Vec<_>>());
+        // Each row's told turns' names and where every kept turn is placed.
+        report["placed"] = serde_json::json!(panel
+            .iter()
+            .map(|row| {
+                let (prompt, _) = reader.asked.frames().route(&row.prompt);
+                let first = kept.turn_start(&prompt, prompt.len());
+                reader.asked.placed(&reader.ladder, &prompt[..first], limit)
+            })
+            .collect::<Vec<_>>());
         report["apart"] = serde_json::json!(panel
             .iter()
             .map(|row| {

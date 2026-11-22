@@ -1616,13 +1616,28 @@ impl Asked {
         })
     }
     /// The prompt to read in place of `prompt` when no held row answers its
-    /// reply's first place: its asked turn replaced by the nearest turn
-    /// TRAIN asked often ([`route`]). `None` where a row answers, where the
-    /// turn is itself a kept one, and where two kept turns are as near as
-    /// each other and the told turns do not part them: of level kept turns
-    /// the one that asks of the same told turn of this prompt as the asked
-    /// turn does ([`route::Frames::link`]) is read, where there is one.
-    pub fn routed(&self, prompt: &[u32]) -> Option<(Vec<u32>, route::Routed)> {
+    /// reply's first place: its asked turn replaced by a turn TRAIN asked
+    /// often ([`route`]). `None` where a row answers and where the turn is
+    /// itself a kept one.
+    ///
+    /// The told turn the asked turn asks of is found first, and the kept
+    /// turn is the nearest of those that ask of it. A kept turn asks of the
+    /// told turn whose run its own read of this prompt gives: each kept
+    /// turn is read in the asked turn's place, `limit` tokens at most, and
+    /// placed at the told turn whose run the reply holds whole. The asked
+    /// turn is then placed by the names of the told turns and, failing
+    /// them, by the tokens that part the kept turns
+    /// ([`route::Routes::asks`]). `None` where two told turns are asked of
+    /// as much as each other. Where no token places the turn, the nearest
+    /// kept turn is read only where it stands alone
+    /// ([`route::Routes::nearest_alone`]): none as near, and none sharing
+    /// more tokens with the turn.
+    pub fn routed(
+        &self,
+        ladder: &Ladder,
+        prompt: &[u32],
+        limit: usize,
+    ) -> Option<(Vec<u32>, route::Routed)> {
         let start = prompt.len();
         let forms = self.read_under(prompt, start);
         if !forms.is_empty() {
@@ -1636,26 +1651,53 @@ impl Asked {
             }
         }
         let turn = self.turn(prompt, start);
-        let mut how = self.routes().nearest(turn)?;
-        if how.tied > 1 {
-            // Kept turns as near as each other: the one that asks of the
-            // told turn this turn asks of is taken, where there is one.
-            let told = &prompt[..start - turn.len()];
-            let frames = self.frames();
-            let asked = frames.link(told, turn)?;
-            let apart = self.routes().apart(turn);
-            let mut level = (0..apart.len()).filter(|&kept| {
-                apart[kept] == how.distance
-                    && frames.link(told, self.routes().turn(kept)).as_ref() == Some(&asked)
-            });
-            how.turn = match (level.next(), level.next()) {
-                (Some(kept), None) => kept,
-                _ => return None,
-            };
+        let routes = self.routes();
+        if routes.is_empty() || (0..routes.len()).any(|kept| routes.turn(kept) == turn) {
+            return None;
         }
-        let mut tokens = prompt[..start - turn.len()].to_vec();
-        tokens.extend(self.routes().turn(how.turn));
+        let told = &prompt[..start - turn.len()];
+        let (names, placed) = self.placed(ladder, told, limit);
+        let how = match routes.asks(turn, &placed, &names) {
+            route::Asks::Of(asked) => routes.nearest_of(turn, &placed, asked)?,
+            route::Asks::Level => return None,
+            // Nothing places the turn: the nearest kept turn is read
+            // where it stands alone.
+            route::Asks::Nothing => routes.nearest_alone(turn)?,
+        };
+        let mut tokens = told.to_vec();
+        tokens.extend(routes.turn(how.turn));
         Some((tokens, how))
+    }
+    /// The names of the told turns of `told` that a frame reads
+    /// ([`route::Frames::told_of`]), and for every kept turn the told turn
+    /// it asks of in this prompt: the kept turn is read after `told`,
+    /// `limit` tokens at most, and placed at the one told turn whose run
+    /// the reply holds whole; `None` where it holds none or two.
+    pub fn placed(
+        &self,
+        ladder: &Ladder,
+        told: &[u32],
+        limit: usize,
+    ) -> (Vec<Vec<u32>>, Vec<Option<usize>>) {
+        let routes = self.routes();
+        let tells = self.frames().told_of(told);
+        let placed = (0..routes.len())
+            .map(|kept| {
+                let mut read = told.to_vec();
+                read.extend(routes.turn(kept));
+                let (reply, _, _) = self.reply_traced(ladder, &read, limit);
+                let mut holds = tells.iter().enumerate().filter(|(_, (_, runs))| {
+                    runs.iter()
+                        .any(|run| reply.windows(run.len()).any(|slice| slice == *run))
+                });
+                match (holds.next(), holds.next()) {
+                    (Some((at, _)), None) => Some(at),
+                    _ => None,
+                }
+            })
+            .collect();
+        let names = tells.into_iter().map(|(names, _)| names).collect();
+        (names, placed)
     }
     /// The frames of the turns TRAIN told: the kept forms with a run left
     /// out whose reply TRAIN gave as nothing (the row at the reply's first
@@ -1729,7 +1771,7 @@ impl Asked {
         limit: usize,
     ) -> (Vec<u32>, Vec<String>, route::Way) {
         let (prompt, told) = self.frames().route(prompt);
-        let routed = self.routed(&prompt);
+        let routed = self.routed(ladder, &prompt, limit);
         let read = routed.as_ref().map_or(&prompt, |(tokens, _)| tokens);
         let (reply, _, trace) = self.reply_traced(ladder, read, limit);
         let way = route::Way {
@@ -2698,10 +2740,15 @@ mod tests {
         }
         assert_eq!(asked.routes().len(), 2);
         // A kept turn is read as it stands: a held row answers it.
-        assert_eq!(asked.routed(&[20, EOS, 10, 11, 12, 13]), None);
+        let ladder = Ladder::new(64, 2, &[3]).unwrap();
+        assert_eq!(asked.routed(&ladder, &[20, EOS, 10, 11, 12, 13], 8), None);
         // One token more, and no form meets the turn: the first kept turn is
         // one token away, the second four.
-        let (read, how) = asked.routed(&[20, EOS, 10, 11, 77, 12, 13]).unwrap();
+        // Nothing is told that a frame reads, so the nearest kept turn is
+        // read alone.
+        let (read, how) = asked
+            .routed(&ladder, &[20, EOS, 10, 11, 77, 12, 13], 8)
+            .unwrap();
         assert_eq!(read, [20, EOS, 10, 11, 12, 13]);
         assert_eq!((how.turn, how.distance, how.tied, how.next), (0, 1, 1, 6));
     }

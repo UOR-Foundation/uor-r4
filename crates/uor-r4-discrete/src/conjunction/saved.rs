@@ -921,8 +921,8 @@ mod tests {
     }
 
     /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 40 w 20 21`, then asks
-    /// `30 12 22` and answers `12 v`, or asks `31 40 22` and answers `40 w`.
-    fn two_asked_stream() -> (Vec<u32>, Vec<usize>) {
+    /// `30 12 22` and answers `12 v`, or asks `second` and answers `40 w`.
+    fn two_asked_stream(second: &[u32]) -> (Vec<u32>, Vec<usize>) {
         let mut tokens = Vec::new();
         let mut eligible = Vec::new();
         for index in 0..32u32 {
@@ -932,7 +932,7 @@ mod tests {
             if index % 2 == 0 {
                 tokens.extend([30, 12, 22]);
             } else {
-                tokens.extend([31, 40, 22]);
+                tokens.extend(second);
             }
             let at = tokens.len();
             tokens.extend(if index % 2 == 0 {
@@ -947,7 +947,7 @@ mod tests {
 
     #[test]
     fn level_kept_turns_are_parted_by_the_told_turn_asked_of() -> Result<()> {
-        let (tokens, eligible) = two_asked_stream();
+        let (tokens, eligible) = two_asked_stream(&[31, 40, 22]);
         let (reader, _) = Reader::train_by(
             &tokens,
             &eligible,
@@ -979,8 +979,8 @@ mod tests {
         assert_eq!((way.asked, &reply[..]), (None, &[40, 151, 1][..]));
         // 12 and 40 are told and given: each names its told turn.
         let frames = reader.asked.frames();
-        assert_eq!(frames.names(&first[..7]), [12]);
-        assert_eq!(frames.names(&first[8..14]), [40]);
+        assert_eq!(frames.tells(&first[..7]), Some((vec![12], &[150][..])));
+        assert_eq!(frames.tells(&first[8..14]), Some((vec![40], &[151][..])));
         // A question TRAIN never asked, as near the one kept question as
         // the other: it holds 40, the name of the second told turn, and is
         // read as the kept question that holds it too.
@@ -989,7 +989,8 @@ mod tests {
         ];
         let (reply, _, way) = reader.reply_routed(&level, 8);
         let how = way.asked.expect("the level question is routed");
-        assert_eq!((how.tied, &reply[..]), (2, &[40, 151, 1][..]));
+        assert_eq!(reader.asked.routes().turn(how.turn), [31, 40, 22]);
+        assert_eq!(reply, [40, 151, 1]);
         // With the second turn never told the question asks of no told
         // turn, and is read as no kept question.
         let untold = [
@@ -997,6 +998,59 @@ mod tests {
         ];
         let (_, _, way) = reader.reply_routed(&untold, 8);
         assert_eq!(way.asked, None);
+        Ok(())
+    }
+
+    #[test]
+    fn a_turn_is_read_as_a_kept_turn_of_the_told_turn_it_asks_of() -> Result<()> {
+        // The second question is the longer, and holds 12, a name of the
+        // first told turn.
+        let (tokens, eligible) = two_asked_stream(&[31, 32, 33, 12, 40, 22]);
+        let (reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        let told = [0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1];
+        let ask = |told: &[u32], turn: &[u32]| {
+            let mut prompt = told.to_vec();
+            prompt.extend(turn);
+            let (reply, _, way) = reader.reply_routed(&prompt, 8);
+            (way.asked.map(|how| how.turn), reply)
+        };
+        // Each kept question is placed at the told turn its read gives.
+        let (_, placed) = reader.asked.placed(&reader.ladder, &told, 8);
+        assert_eq!(placed, [Some(0), Some(1)]);
+        // A question TRAIN never asked, nearest the first kept question
+        // (three tokens apart, the second four): 12 names nothing, for a
+        // kept question of the other told turn holds it too, and 31 stands
+        // in kept questions of the second told turn alone.
+        let (turn, reply) = ask(&told, &[31, 12, 36, 22]);
+        assert_eq!((turn, &reply[..]), (Some(1), &[40, 151, 1][..]));
+        // With no token that places it the nearest kept question is read
+        // only where none shares more: 35 and 36 place nothing, and the
+        // first kept question is nearest and shares most.
+        let (turn, reply) = ask(&told, &[30, 35, 36, 22]);
+        assert_eq!((turn, &reply[..]), (Some(0), &[12, 150, 1][..]));
+        // The second told turn never told: the second kept question is
+        // placed nowhere, 31 parts nothing, and the nearest kept question
+        // is not read, for the other shares more.
+        let once = [0, 10, 11, 12, 150, 20, 21, 1];
+        let (turn, _) = ask(&once, &[31, 12, 36, 22]);
+        assert_eq!(turn, None);
         Ok(())
     }
 
