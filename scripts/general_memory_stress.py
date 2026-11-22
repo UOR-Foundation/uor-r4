@@ -15,6 +15,7 @@ Usage: general_memory_stress.py [--out REPORT.json]
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 
@@ -118,11 +119,20 @@ def run(memory_tool, model_only):
     return rows
 
 
+WORD = re.compile(r"[a-z0-9]+")
+
+
 def passes(answer, expected, abstain):
+    """Every content word of the expected answer must appear, in any order.
+
+    Substring matching rejected "September 12, 1988" for "12 September 1988" and "June 14" for
+    "14 June"; both are the right answer. Word order and punctuation are not the thing being tested.
+    """
     lowered = answer.lower()
     if abstain:
         return any(phrase in lowered for phrase in ABSTAIN)
-    return expected.lower() in lowered
+    tokens = [t for t in WORD.findall(expected.lower()) if t not in {"the", "of", "a"}]
+    return bool(tokens) and all(token in lowered for token in tokens)
 
 
 def main():

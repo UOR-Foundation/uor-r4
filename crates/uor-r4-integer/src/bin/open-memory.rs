@@ -90,6 +90,41 @@ fn handle(memory: &mut OpenMemory, value: &Value) -> Value {
                 .collect();
             json!({"ok": true, "action": "search", "facts": matches})
         }
+        "retrieve" => {
+            let query = value
+                .get("query")
+                .or_else(|| value.get("text"))
+                .and_then(Value::as_str)
+                .unwrap_or("");
+            let limit = value
+                .get("limit")
+                .and_then(Value::as_u64)
+                .unwrap_or(8)
+                .min(64) as usize;
+            let facts: Vec<Value> = memory
+                .retrieve(query, limit)
+                .into_iter()
+                .map(|(entity, relation, stored)| {
+                    json!({"entity": entity, "relation": relation, "value": stored})
+                })
+                .collect();
+            json!({"ok": true, "action": "retrieve", "facts": facts})
+        }
+        "recent" => {
+            let limit = value
+                .get("limit")
+                .and_then(Value::as_u64)
+                .unwrap_or(8)
+                .min(64) as usize;
+            let facts: Vec<Value> = memory
+                .recent(limit)
+                .into_iter()
+                .map(|(entity, relation, stored)| {
+                    json!({"entity": entity, "relation": relation, "value": stored})
+                })
+                .collect();
+            json!({"ok": true, "action": "recent", "facts": facts})
+        }
         "forget" => {
             let entity = value.get("entity").and_then(Value::as_str).unwrap_or("");
             let removed = memory.forget_entity(entity);

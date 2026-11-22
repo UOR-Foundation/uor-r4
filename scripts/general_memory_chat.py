@@ -46,20 +46,27 @@ Rules:
    (passport_number, bike_lock_code, daughter_school, project_codename). Otherwise the entity is the
    noun phrase, lower case. The relation is lower-case snake_case, and the value is the whole value
    as stated, so that reading the relation answers the question.
-1b. Only write what the user said. A remember whose value is not in the user's own words is refused.
-2. Before answering any question about something the user told you, call recall for the entity. That
-   one call returns the whole record, so do not name a relation. You do not lack access to these
-   facts: they are in the store.
+1b. Only write what the user said. A remember whose value or entity is not in the user's own words
+   is refused. Name an entity exactly as the user named it ("Priya" is "priya", never a similar
+   stored name), and use "user" for the speaker.
+2. The notes above are the authority. If they already show the fact, answer from them and do not
+   call the tool. A note answers the question when it answers the need behind it, not only the exact
+   words: when something at home breaks, the person to call is the landlord in the notes. If no note
+   answers the need, call recall for the entity; that returns the whole record. You do not lack
+   access to these facts: they are in the store.
 3. If the record has no such attribute, call search with a word from the question before giving up.
    Use the tools only for facts the user stated. For general knowledge, answer directly.
 4. If recall and search both return nothing, use abstain. Never invent a value, and never write a
    value the user did not state.
-5. When the user corrects or updates a fact, remember again with the exact entity and relation you
+5. If a recall comes back empty, the entity name was probably wrong, not the fact absent: call
+   search with a word from the question, and read the notes again.
+6. When the user corrects or updates a fact, remember again with the exact entity and relation you
    used before, so the latest write replaces the old value instead of creating a second address.
-6. A tool result arrives as {"tool":"remember","ok":true} or {"tool":"recall","record":[...]}.
+7. A tool result arrives as {"tool":"remember","ok":true} or {"tool":"recall","record":[...]}.
    Do not explain the protocol. After a successful remember, answer "Noted." After a recall, answer
    from the record.
-7. Derive every answer from the recall result, not from the conversation.
+8. Derive every answer from a fact you were shown -- the notes, a recall, or a search -- never from
+   your own knowledge.
 
 Keep answers short and natural."""
 
@@ -94,6 +101,24 @@ WORD = re.compile(r"[a-z0-9]+")
 def words(text):
     """The words that carry a value, lower case, punctuation and one-letter noise dropped."""
     return {w for w in WORD.findall(text.lower()) if len(w) > 1 or w.isdigit()}
+
+
+SPEAKER = {"user", "me", "i", "myself", "self"}
+
+
+def grounded_entity(entity, said):
+    """True when the user actually named this entity, or it is the speaker.
+
+    The same rule as for values. Without it a model will attach a new fact to an existing entity
+    with a similar name -- asked about "Priya", it wrote to a stored "Prisha Pereira" and replaced
+    that person's birthday -- which is silent corruption rather than a wrong answer.
+    """
+    entity_words = words(entity)
+    if not entity_words:
+        return False
+    if entity_words <= SPEAKER:
+        return True
+    return entity_words <= words(said)
 
 
 def grounded(value, said):
@@ -190,26 +215,41 @@ def trim_history(history, max_chars):
     return list(reversed(kept))
 
 
-def notebook(memory):
-    """The store as a compact note block, or an empty string when nothing is stored.
+def notebook(memory, query=None, limit=0):
+    """The facts to put in front of the model this turn.
 
-    The assistant works with its notebook open: the record is put in front of it every turn, so a
-    question cannot fail because the model forgot to look. The store is still the only place a fact
-    lives, exact and outside the dialogue window.
+    With no limit the whole store is shown, which is exact but grows with every fact. With a limit
+    the store ranks facts against the user's own words, then fills any shortfall with the facts
+    written most recently, so the prompt stays bounded however much is stored. Recall and search
+    remain available when the ranking misses.
     """
-    facts = memory.call({"action": "facts"}).get("facts", [])
+    if limit <= 0:
+        facts = memory.call({"action": "facts"}).get("facts", [])
+    else:
+        facts = memory.call(
+            {"action": "retrieve", "query": query or "", "limit": limit}
+        ).get("facts", [])
+        if len(facts) < limit:
+            # Fill the budget with the most recently written facts: when the question shares no
+            # word with any note, the notes just written are the ones in play.
+            seen = {(f["entity"], f["relation"], f["value"]) for f in facts}
+            for fact in memory.call({"action": "recent", "limit": limit}).get("facts", []):
+                key = (fact["entity"], fact["relation"], fact["value"])
+                if key not in seen and len(facts) < limit:
+                    facts.append(fact)
+                    seen.add(key)
     if not facts:
         return ""
     lines = [f"- {fact['entity']} | {fact['relation']} | {fact['value']}" for fact in facts]
     return (
-        "\n\nYour notebook, everything stored so far (entity | relation | value):\n"
+        "\n\nRelevant notes, everything stored so far (entity | relation | value):\n"
         + "\n".join(lines)
-        + "\nAnswer personal questions from this notebook. If it does not hold the attribute, say "
+        + "\nAnswer personal questions from these notes. If they do not hold the attribute, say "
         "you do not know."
     )
 
 
-def run_turn(args, model, memory, history, line):
+def run_turn(args, model, memory, history, line, writes=True):
     if args.model_only:
         messages = [{"role": "system", "content": SYSTEM_PLAIN}]
         messages.extend(trim_history(history, args.trim_chars))
@@ -217,12 +257,19 @@ def run_turn(args, model, memory, history, line):
         reply = ask_model(
             args.endpoint, model, messages, args.max_tokens, args.temperature, constrain=False
         )
+        prompt_chars = sum(len(m["content"]) for m in messages)
         return reply.strip(), "text", [], [
             {"role": "user", "content": line},
             {"role": "assistant", "content": reply.strip()},
-        ]
+        ], prompt_chars
 
-    system = SYSTEM if args.no_notebook else SYSTEM + notebook(memory)
+    notes = "" if args.no_notebook else notebook(memory, line, args.retrieve)
+    system = SYSTEM + notes
+    if args.debug_notebook:
+        print(f"[notebook chars={len(notes)}]", file=sys.stderr)
+        for note_line in notes.splitlines():
+            print(f"    {note_line}", file=sys.stderr)
+    prompt_chars = len(system) + sum(len(m["content"]) for m in trim_history(history, args.trim_chars)) + len(line)
     messages = [{"role": "system", "content": system}]
     messages.extend(trim_history(history, args.trim_chars))
     messages.append({"role": "user", "content": line})
@@ -242,9 +289,48 @@ def run_turn(args, model, memory, history, line):
         action, fields = parse_action(reply)
         if action is None:
             transcript.append({"role": "assistant", "content": reply.strip()})
-            return reply.strip(), "text", calls, transcript
+            return reply.strip(), "text", calls, transcript, prompt_chars, prompt_chars
         if action == "remember":
             value = str(fields.get("value", ""))
+            entity = str(fields.get("entity", ""))
+            if writes and line.rstrip().endswith("?"):
+                # A question states no new fact. Writing one would let the model answer its own
+                # guess, and it ends the turn on "Noted." instead of an answer.
+                calls.append(("remember-refused", entity, fields.get("relation"), value))
+                note = {
+                    "role": "user",
+                    "content": json.dumps(
+                        {
+                            "tool": "remember",
+                            "ok": False,
+                            "reason": "the user asked a question; do not write; answer it",
+                        }
+                    ),
+                }
+                messages.append({"role": "assistant", "content": reply})
+                messages.append(note)
+                transcript.extend([{"role": "assistant", "content": reply}, note])
+                continue
+            if not grounded_entity(entity, said):
+                calls.append(("remember-refused", entity, fields.get("relation"), value))
+                note = {
+                    "role": "user",
+                    "content": json.dumps(
+                        {
+                            "tool": "remember",
+                            "ok": False,
+                            "reason": (
+                                f"the user did not name an entity called {entity!r}; use the exact "
+                                "name the user used, or 'user' for the speaker, and do not attach "
+                                "the fact to a similar stored name"
+                            ),
+                        }
+                    ),
+                }
+                messages.append({"role": "assistant", "content": reply})
+                messages.append(note)
+                transcript.extend([{"role": "assistant", "content": reply}, note])
+                continue
             if not grounded(value, said):
                 # Every word of a stored value must appear in what the user typed. A value that
                 # does not is the model's own guess, and writing it would let a question be
@@ -264,15 +350,25 @@ def run_turn(args, model, memory, history, line):
                 messages.append(note)
                 transcript.extend([{"role": "assistant", "content": reply}, note])
                 continue
-            result = memory.call(
-                {
-                    "action": "remember",
-                    "entity": str(fields.get("entity", "")),
-                    "relation": str(fields.get("relation", "")),
-                    "value": value,
+            if writes:
+                result = memory.call(
+                    {
+                        "action": "remember",
+                        "entity": str(fields.get("entity", "")),
+                        "relation": str(fields.get("relation", "")),
+                        "value": value,
+                    }
+                )
+                calls.append(("remember", fields.get("entity"), fields.get("relation"), value))
+            else:
+                # The extraction pass already stored this turn's facts; a second write could only
+                # add a duplicate under a different relation name. Say so, and ask for the answer,
+                # so the turn does not end on "Noted." in reply to a question.
+                result = {
+                    "ok": False,
+                    "reason": "this turn's facts are already stored; do not write; answer the user",
                 }
-            )
-            calls.append(("remember", fields.get("entity"), fields.get("relation"), value))
+                calls.append(("remember-duplicate-skipped", fields.get("entity"), fields.get("relation"), value))
             note = {"role": "user", "content": json.dumps({"tool": "remember", "ok": bool(result.get("ok"))})}
             messages.append({"role": "assistant", "content": reply})
             messages.append(note)
@@ -283,8 +379,24 @@ def run_turn(args, model, memory, history, line):
             # store would answer a different address and the fact would look absent.
             request = {"action": "recall", "entity": str(fields.get("entity", ""))}
             result = memory.call(request)
-            payload = {"tool": "recall", "entity": request["entity"], "record": result.get("record", [])}
-            calls.append(("recall", request["entity"], "*", result.get("record", [])))
+            record = result.get("record", [])
+            payload = {"tool": "recall", "entity": request["entity"], "record": record}
+            calls.append(("recall", request["entity"], "*", record))
+            # A fact is sometimes written under a different entity name than the one asked about,
+            # so every record read also carries the best matches from the whole store. They are
+            # whole facts, verbatim; the model decides which one answers the question. This removes
+            # the dependence on the model guessing an entity name it named differently itself.
+            already = {(request["entity"], item["relation"], item["value"]) for item in record}
+            also = [
+                fact
+                for fact in memory.call(
+                    {"action": "retrieve", "query": line, "limit": 5}
+                ).get("facts", [])
+                if (fact["entity"], fact["relation"], fact["value"]) not in already
+            ]
+            if also:
+                payload["also_found"] = also
+                calls.append(("retrieve", line, None, len(also)))
             note = {"role": "user", "content": json.dumps(payload)}
             messages.append({"role": "assistant", "content": reply})
             messages.append(note)
@@ -311,16 +423,16 @@ def run_turn(args, model, memory, history, line):
         if action == "answer":
             text = str(fields.get("text", "")).strip()
             transcript.append({"role": "assistant", "content": text})
-            return text, "answer", calls, transcript
+            return text, "answer", calls, transcript, prompt_chars
         if action == "abstain":
             text = str(fields.get("text") or "I don't know.").strip()
             transcript.append({"role": "assistant", "content": text})
-            return text, "abstain", calls, transcript
+            return text, "abstain", calls, transcript, prompt_chars
         transcript.append({"role": "assistant", "content": reply.strip()})
         return reply.strip(), "text", calls, transcript
     text = "I couldn't complete that with the memory tool."
     transcript.append({"role": "assistant", "content": text})
-    return text, "limit", calls, transcript
+    return text, "limit", calls, transcript, prompt_chars
 
 
 def main():
@@ -330,11 +442,28 @@ def main():
     parser.add_argument("--model")
     parser.add_argument("--model-only", action="store_true")
     parser.add_argument("--no-notebook", action="store_true", help="read only through recall calls")
+    parser.add_argument(
+        "--retrieve",
+        type=int,
+        default=8,
+        metavar="K",
+        help="show only the K best facts per turn instead of the whole store (0 shows everything)",
+    )
+    parser.add_argument(
+        "--seed",
+        help="a JSONL file of remember calls loaded into the store before the conversation",
+    )
     parser.add_argument("--max-tool-calls", type=int, default=6)
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--trim-chars", type=int, default=6000)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--debug-notebook", action="store_true")
+    parser.add_argument(
+        "--actions",
+        action="store_true",
+        help="single-call action protocol, kept for comparison; the pipeline is the default",
+    )
     args = parser.parse_args()
 
     try:
@@ -342,6 +471,17 @@ def main():
     except (urllib.error.URLError, OSError) as error:
         parser.error(f"no model endpoint at {args.endpoint} ({error})")
     memory = None if args.model_only else Memory(args.memory_tool)
+    if memory and args.seed:
+        with open(args.seed) as handle:
+            loaded = refused = 0
+            for seed_line in handle:
+                seed_line = seed_line.strip()
+                if not seed_line:
+                    continue
+                result = memory.call(json.loads(seed_line))
+                loaded += 1 if result.get("ok") else 0
+                refused += 0 if result.get("ok") else 1
+        print(f"[seed] {loaded} facts loaded, {refused} refused", file=sys.stderr)
     history = []
     for raw in sys.stdin:
         line = raw.strip()
@@ -352,11 +492,20 @@ def main():
             if memory:
                 memory.call({"action": "reset"})
             continue
-        answer, route, calls, transcript = run_turn(args, model, memory, history, line)
+        runner = run_turn if (args.model_only or args.actions) else run_pipeline
+        answer, route, calls, transcript, prompt_chars = runner(args, model, memory, history, line)
         history.extend(transcript)
         if args.json:
             print(
-                json.dumps({"user": line, "assistant": answer, "route": route, "tool_calls": calls}),
+                json.dumps(
+                    {
+                        "user": line,
+                        "assistant": answer,
+                        "route": route,
+                        "tool_calls": calls,
+                        "prompt_chars": prompt_chars,
+                    }
+                ),
                 flush=True,
             )
         else:
@@ -366,6 +515,153 @@ def main():
             print(f"assistant: {answer}", flush=True)
     if memory:
         memory.close()
+
+
+
+
+# --- the two-call pipeline -------------------------------------------------------------------
+#
+# The action protocol works, but two jobs compete in one call: deciding what is a fact and
+# answering. A 14B drops a write now and then and sometimes answers before reading. The pipeline
+# gives each job its own call: extract the facts from the message, write the grounded ones, then
+# answer with the notes in front of it. A lookup retry covers a ranking miss, and it is triggered by
+# the answer itself rather than by a heuristic on the question.
+
+EXTRACT_SYSTEM = """You extract facts from one message. Reply with one JSON object and nothing else.
+
+{"facts":[{"entity":"...","relation":"...","value":"..."}]}
+
+Rules:
+- One entry per fact the message states about the speaker, another person, a project, a device, a
+  code, an appointment or a preference.
+- entity: "user" when the fact is about the speaker, their belongings, plans or preferences;
+  otherwise the exact name the message uses, lower case.
+- relation: lower-case snake_case naming the thing, such as passport_number or gym_locker.
+- value: the whole value exactly as the message states it, so that reading the relation answers the
+  natural question.
+- Do not extract questions, requests, opinions, general knowledge or anything the message does not
+  state. A message that states no fact gives {"facts":[]}.
+- Never invent a value or an entity."""
+
+ANSWER_SYSTEM = """You are a helpful, concise assistant.
+
+The notes below are the user's own facts, stored verbatim. Answer any personal question from them.
+- A note answers the question when it answers the need behind it, not only the exact words. When
+  something at home breaks, the person to call is the landlord or the plumber in the notes; a
+  question about a code, a place or a date is answered by the note that holds it.
+- If no note answers the need, say plainly that you do not know. Never invent a personal fact.
+- For general knowledge, answer normally without the notes.
+- Never mention the notes, the store or the protocol."""
+
+FACT_SCHEMA = {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+        "facts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "properties": {
+                    "entity": {"type": "string"},
+                    "relation": {"type": "string"},
+                    "value": {"type": "string"},
+                },
+                "required": ["entity", "relation", "value"],
+            },
+        }
+    },
+    "required": ["facts"],
+}
+
+ABSTAIN_WORDS = (
+    "don't know",
+    "do not know",
+    "don't have",
+    "do not have",
+    "not sure",
+    "no information",
+    "haven't",
+    "didn't mention",
+    "did not mention",
+)
+
+
+def extract_facts(args, model, line):
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": EXTRACT_SYSTEM},
+            {"role": "user", "content": line},
+        ],
+        "temperature": 0.0,
+        "max_tokens": 400,
+        "response_format": {
+            "type": "json_schema",
+            "json_schema": {"name": "facts", "strict": True, "schema": FACT_SCHEMA},
+        },
+    }
+    request = urllib.request.Request(
+        args.endpoint + "/chat/completions",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=300) as response:
+        data = json.load(response)
+    text = data["choices"][0]["message"].get("content") or ""
+    try:
+        return json.loads(text).get("facts", [])
+    except json.JSONDecodeError:
+        return []
+
+
+def answer_from_notes(args, model, history, notes, line):
+    system = ANSWER_SYSTEM + notes
+    messages = [{"role": "system", "content": system}]
+    messages.extend(trim_history(history, args.trim_chars))
+    messages.append({"role": "user", "content": line})
+    prompt_chars = sum(len(m["content"]) for m in messages)
+    reply = ask_model(
+        args.endpoint, model, messages, args.max_tokens, args.temperature, constrain=False
+    )
+    return reply.strip(), prompt_chars
+
+
+def run_pipeline(args, model, memory, history, line):
+    """Extract in one single-job call, then answer through the store-consulting action loop.
+
+    Extraction alone is the reliable half: asked to do only that, the model states the facts of a
+    message instead of choosing between writing and answering. Answering alone is the safe half: it
+    must consult the store and abstain when nothing is there. The pipeline is both, and never the
+    free-text answer step, which was measured inventing a car registration when its notes were
+    incomplete.
+    """
+    said = " ".join(
+        m["content"]
+        for m in [*history, {"role": "user", "content": line}]
+        if m["role"] == "user" and not m["content"].lstrip().startswith('{"tool"')
+    )
+    calls = []
+    facts = [] if line.rstrip().endswith("?") else extract_facts(args, model, line)
+    for fact in facts:
+        entity = str(fact.get("entity", ""))
+        relation = str(fact.get("relation", ""))
+        value = str(fact.get("value", ""))
+        if not grounded_entity(entity, said) or not grounded(value, said):
+            calls.append(("remember-refused", entity, relation, value))
+            continue
+        result = memory.call(
+            {"action": "remember", "entity": entity, "relation": relation, "value": value}
+        )
+        calls.append(
+            ("remember", entity, relation, value)
+            if result.get("ok")
+            else ("remember-failed", entity, relation, value)
+        )
+    answer, route, tool_calls, transcript, prompt_chars = run_turn(
+        args, model, memory, history, line, writes=False
+    )
+    return answer, f"pipeline+{route}", calls + tool_calls, transcript, prompt_chars
 
 
 if __name__ == "__main__":

@@ -106,3 +106,69 @@ python3 scripts/general_memory_paraphrase.py --no-notebook
 
 Tests: nine `open_memory` unit tests, including the record read, the word search, and the case that a
 paraphrased relation is still found by reading the entity whole.
+
+## Scaling: the notes are ranked, not dumped
+
+The open notebook was the first design, and it does not scale. The second increment replaces "show
+everything" with a bounded read: rank the store against the user's words, fill any shortfall with the
+facts written most recently, and never send more than eight facts. Each record read also carries the
+best matches from the whole store, so a fact written under a different entity name than the one
+asked about is still in front of the model. `open_memory.rs` has `retrieve` (rare words weigh more,
+words in most of the store weigh nothing) and `recent` (a rewrite moves a fact to the front).
+
+Two hundred facts, then two thousand, from forty and four hundred fabricated people, each with a
+phone number, an email, a birthday, an address and a job. Questions ask for facts under several
+entities, so a single record read cannot carry the run.
+
+| store | bounded notes | whole store | actions | tool-only | model alone |
+|---|---|---|---|---|---|
+| 200 facts | **9/9**, 5.9 K chars | 9/9, 14.9 K chars | 9/9, 5.5 K | 9/9 | 1/9 |
+| 2 000 facts | **9/9**, 6.0 K chars | **0/9**, 0 chars | 9/9, 6.0 K | 9/9 | 1/9 |
+
+At two thousand facts the whole-store prompt no longer fits the 8 K context: every request fails and
+every answer is empty, in 0.5 s. The bounded modes answer at the same size as they did with two
+hundred facts. The difference at two hundred is cost, not accuracy: 2.5× the prompt and 1.2–2× the
+wall time for the same score.
+
+## The two-call pipeline, and the negative it produced
+
+Writing and answering in one call is where the 14 B is weakest: asked to choose between them, it
+occasionally skips the write (a fact said in conversation never reaches the store) and occasionally
+answers before reading. A pipeline gives each job its own call — extract the facts, then answer.
+
+Extraction alone is reliable: five of five facts written, every run. Answering alone is not safe. With
+the notes incomplete, a free-text answer call **invented facts**: asked what the user was allergic to
+(on record as shellfish) it said peanuts, and asked for a car registration that was never stated it
+answered "AB12 CDE". Neither answer abstained, and neither contained a value in the store.
+
+So the shipped shape is extraction, then the **action loop** for the answer: the answering call must
+consult the store, and a recall that finds nothing is a reason to abstain. That keeps the reliable
+half and the safe half. A skipped write now returns a tool result that asks for the answer instead of
+ending the turn on "Noted.", and a turn ending in "?" may not write at all — a question states no
+fact, and writing one let the model answer its own guess.
+
+## Entity names need the same guard as values
+
+At scale, a new name drifts onto an old one. Asked about "Priya", the model wrote the fact to a
+stored "Prisha Pereira" and **replaced that person's birthday** — silent corruption, not a wrong
+answer. The guard is the value rule applied to the entity: the entity's words must appear in what the
+user typed, or be the speaker ("user", "me"). A refused write says so and names the rule.
+
+`grounded_entity` and `grounded` together mean the store can only hold what the user actually said,
+about something the user actually named.
+
+## Tests
+
+Twelve `open_memory` tests: exact addresses, the record read, the word search, ranked retrieval with
+a rare-word advantage and a stopword cut, the recency buffer including a rewrite, and forgetting.
+201 library tests pass.
+
+## Reproduce the scaling run
+
+```bash
+python3 scripts/general_memory_retrieval.py --facts 200  --out /tmp/opencode/ret200.json
+python3 scripts/general_memory_retrieval.py --facts 2000 --out /tmp/opencode/ret2000.json
+```
+
+Modes: `pipeline` (default), `actions` (single-call protocol), `retrieve` (bounded notes), `notebook`
+(every fact), `tool-only` (no notes), and the model alone.

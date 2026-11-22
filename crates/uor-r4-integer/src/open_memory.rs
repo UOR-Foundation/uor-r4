@@ -20,6 +20,9 @@ fn canonical(text: &str) -> String {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct OpenMemory {
     facts: BTreeMap<(String, String), String>,
+    /// Addresses in the order they were last written, oldest first. Recency is what a conversation
+    /// leans on: the facts just stated are the ones being discussed.
+    order: Vec<(String, String)>,
 }
 
 impl OpenMemory {
@@ -31,7 +34,15 @@ impl OpenMemory {
         if entity.is_empty() || relation.is_empty() || value.is_empty() {
             return false;
         }
-        self.facts.insert((entity, relation), value.to_owned());
+        let address = (entity, relation);
+        if !self.facts.contains_key(&address) {
+            self.order.push(address.clone());
+        } else {
+            // A rewrite is recent again: drop the old position and push it to the end.
+            self.order.retain(|stored| stored != &address);
+            self.order.push(address.clone());
+        }
+        self.facts.insert(address, value.to_owned());
         true
     }
 
@@ -57,6 +68,23 @@ impl OpenMemory {
             .collect()
     }
 
+    /// The most recently written facts, newest first.
+    ///
+    /// This is the bounded recency buffer a conversation shows when nothing in the question matches
+    /// a fact word: the notes most likely to be in play are the ones just written.
+    pub fn recent(&self, limit: usize) -> Vec<(&str, &str, &str)> {
+        self.order
+            .iter()
+            .rev()
+            .take(limit)
+            .filter_map(|address| {
+                self.facts
+                    .get(address)
+                    .map(|value| (address.0.as_str(), address.1.as_str(), value.as_str()))
+            })
+            .collect()
+    }
+
     /// The entities that hold at least one fact, in order.
     pub fn entities(&self) -> Vec<&str> {
         let mut names: Vec<&str> = Vec::new();
@@ -73,6 +101,7 @@ impl OpenMemory {
         let entity = canonical(entity);
         let before = self.facts.len();
         self.facts.retain(|(stored, _), _| *stored != entity);
+        self.order.retain(|(stored, _)| *stored != entity);
         before - self.facts.len()
     }
 
@@ -100,6 +129,89 @@ impl OpenMemory {
             .collect()
     }
 
+    /// The facts that best answer a question, best first.
+    ///
+    /// Words that appear in few facts weigh more than words that appear in many, so "boiler" can
+    /// outrank "my" when both are in the question. Only facts sharing a word with the question are
+    /// returned, so an unrelated question retrieves nothing and the caller can abstain. The facts
+    /// come back whole and verbatim: retrieval chooses what to show, never what to answer.
+    pub fn retrieve(&self, query: &str, limit: usize) -> Vec<(&str, &str, &str)> {
+        if limit == 0 || self.facts.is_empty() {
+            return Vec::new();
+        }
+        let question = canonical(query);
+        let mut words: Vec<String> = question
+            .split(' ')
+            .filter(|word| word.len() > 1 || word.chars().all(|c| c.is_ascii_digit()))
+            .map(str::to_owned)
+            .collect();
+        words.sort();
+        words.dedup();
+        if words.is_empty() {
+            return Vec::new();
+        }
+        let haystacks: Vec<String> = self
+            .facts
+            .iter()
+            .map(|((entity, relation), value)| format!("{entity} {relation} {value}"))
+            .collect();
+        let total = haystacks.len() as f64;
+        let weights: Vec<f64> = words
+            .iter()
+            .map(|word| {
+                let df = haystacks
+                    .iter()
+                    .filter(|hay| hay.contains(word.as_str()))
+                    .count() as f64;
+                if df == 0.0 {
+                    0.0
+                } else if total >= 8.0 && df / total >= 0.6 {
+                    // A word in most of the store ("my", "the", a shared name) names nothing, so it
+                    // is dropped rather than letting it pull unrelated facts into a small budget.
+                    0.0
+                } else {
+                    (1.0 + total / df).ln()
+                }
+            })
+            .collect();
+        let mut scored: Vec<(f64, (&str, &str, &str))> = self
+            .facts
+            .iter()
+            .zip(haystacks.iter())
+            .map(|(((entity, relation), value), hay)| {
+                let mut score: f64 = words
+                    .iter()
+                    .zip(weights.iter())
+                    .map(|(word, weight)| {
+                        if hay.contains(word.as_str()) {
+                            *weight
+                        } else {
+                            0.0
+                        }
+                    })
+                    .sum();
+                if score > 0.0 && hay.contains(&question) {
+                    // The whole question as written is stronger evidence than one shared word.
+                    score += 2.0;
+                }
+                (score, (entity.as_str(), relation.as_str(), value.as_str()))
+            })
+            .filter(|(score, _)| *score > 0.0)
+            .collect();
+        scored.sort_by(|left, right| {
+            right
+                .0
+                .partial_cmp(&left.0)
+                .unwrap_or(std::cmp::Ordering::Equal)
+                .then_with(|| left.1.cmp(&right.1))
+        });
+        scored
+            .into_iter()
+            .take(limit)
+            .map(|(_, fact)| fact)
+            .collect()
+    }
+
     /// Every fact, in entity then relation order.
     pub fn facts(&self) -> Vec<(&str, &str, &str)> {
         self.facts
@@ -111,6 +223,7 @@ impl OpenMemory {
     /// Forget everything.
     pub fn reset(&mut self) {
         self.facts.clear();
+        self.order.clear();
     }
 }
 
@@ -222,5 +335,68 @@ mod tests {
         );
         assert!(memory.search("passport").is_empty());
         assert!(memory.search("   ").is_empty());
+    }
+
+    #[test]
+    fn retrieval_ranks_a_rare_shared_word_above_a_common_one() {
+        let mut memory = OpenMemory::default();
+        // "my" and "the" appear everywhere; "boiler" appears once and names the question's subject.
+        for index in 0..40 {
+            memory.remember(
+                &format!("note {index}"),
+                "text",
+                &format!("my the and a note about item {index}"),
+            );
+        }
+        memory.remember("user", "landlord number", "07700 900312 for the boiler");
+        memory.remember("user", "spare key", "in the blue pot");
+        let top = memory.retrieve("who do I call about my boiler", 3);
+        assert_eq!(
+            top[0],
+            ("user", "landlord number", "07700 900312 for the boiler")
+        );
+        assert!(top.len() <= 3);
+        // A question whose content words appear in no fact retrieves nothing, so the caller can
+        // abstain; only the shared stopwords remain, and those carry no weight.
+        assert!(memory.retrieve("what is my dentist", 5).is_empty());
+        assert!(memory.retrieve("boiler", 0).is_empty());
+    }
+
+    #[test]
+    fn the_most_recent_facts_come_first_and_a_rewrite_moves_forward() {
+        let mut memory = OpenMemory::default();
+        memory.remember("user", "passport number", "88-4417");
+        memory.remember("landlord", "phone number", "07700 900312");
+        memory.remember("user", "allergy", "shellfish");
+        assert_eq!(
+            memory.recent(2),
+            vec![
+                ("user", "allergy", "shellfish"),
+                ("landlord", "phone number", "07700 900312"),
+            ]
+        );
+        memory.remember("user", "passport number", "99-0000");
+        assert_eq!(
+            memory.recent(1),
+            vec![("user", "passport number", "99-0000")]
+        );
+        assert_eq!(memory.recent(10).len(), 3);
+        memory.forget_entity("landlord");
+        assert_eq!(memory.recent(10).len(), 2);
+        memory.reset();
+        assert!(memory.recent(10).is_empty());
+    }
+
+    #[test]
+    fn retrieval_returns_whole_facts_and_respects_the_limit() {
+        let mut memory = OpenMemory::default();
+        memory.remember("user", "allergy", "shellfish");
+        memory.remember("user", "allergy severity", "mild shellfish reaction");
+        memory.remember("daughter", "school", "Northfield");
+        let found = memory.retrieve("shellfish", 1);
+        assert_eq!(found.len(), 1);
+        // Whole facts, never a fragment of a value.
+        assert!(found[0].2.contains("shellfish"));
+        assert!(!memory.retrieve("shellfish", 10).is_empty());
     }
 }
