@@ -71,7 +71,13 @@ fn source_grade(
     )
 }
 
-pub(super) fn run(args: &[String], post_home: bool) -> Result<()> {
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Panel {
+    HomeFactorial,
+    PostHome,
+    RelocatedCarry,
+}
+pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
     let [tokenizer, capture, results, out] = args else {
         return Err("--home-factorial TOKENIZER CAPTURE RESULTS NEW_OUTPUT".into());
     };
@@ -94,10 +100,10 @@ pub(super) fn run(args: &[String], post_home: bool) -> Result<()> {
         "both-neutral",
         "both-neutral-reversed",
     ];
-    let policies = if post_home {
-        post_home_policies.as_slice()
-    } else {
-        POLICIES.as_slice()
+    let policies: &[&str] = match panel {
+        Panel::HomeFactorial => &POLICIES,
+        Panel::PostHome => &post_home_policies,
+        Panel::RelocatedCarry => &["baseline", "job-neutral", "form", "history", "both"],
     };
     for &key in policies {
         preds.insert(
@@ -117,9 +123,10 @@ pub(super) fn run(args: &[String], post_home: bool) -> Result<()> {
         let first = format!(" Your job is {job}.");
         let two = format!("{first} You live in {home}.");
         let answer = match intent {
-            "stop" if !post_home => first.clone(),
+            "stop" if panel == Panel::HomeFactorial => first.clone(),
             "continue" => two.clone(),
-            "extend" => format!("{two}{first}"),
+            "extend" if panel != Panel::RelocatedCarry => format!("{two}{first}"),
+            "near" | "away" if panel == Panel::RelocatedCarry => format!("{two}{first}"),
             _ => return Err("unknown intent".into()),
         };
         let j = codec.encode(&first);
@@ -227,11 +234,34 @@ pub(super) fn run(args: &[String], post_home: bool) -> Result<()> {
             s.as_object_mut()
                 .ok_or("score")?
                 .extend(source.as_object().ok_or("source score")?.clone());
+            if panel == Panel::RelocatedCarry {
+                let mut pass_scores = Vec::new();
+                for pass in passes {
+                    let trace = array(&pass["steps"])?;
+                    let tokens = ids(&pass["reply"])?;
+                    if trace.len() != tokens.len()
+                        || trace.iter().zip(&tokens).any(|(r, t)| r["emitted"] != *t)
+                    {
+                        return Err("pass trace and reply mismatch".into());
+                    }
+                    let mut pass_grade = score(&codec, &gold, j.len(), &tokens);
+                    pass_grade["terminal"] = pass["terminal"].clone();
+                    pass_grade["discarded"] = pass["discarded"].clone();
+                    pass_grade["entry"] = pass["home_entry"]["index"].clone();
+                    pass_grade["anchor"] = pass["job_carry"]["anchor_index"].clone();
+                    pass_grade["through_home"] = json!(tokens.starts_with(&h));
+                    pass_grade["wrong_step"] = pass_grade["first"]
+                        .as_u64()
+                        .map_or(Value::Null, |k| step_at(trace, k as usize));
+                    pass_scores.push(pass_grade);
+                }
+                s["pass_scores"] = json!(pass_scores);
+            }
             row["arms"][key] = s;
         }
         grades.push(row);
     }
-    let intents = if post_home { 2 } else { 3 };
+    let intents = if panel == Panel::PostHome { 2 } else { 3 };
     if groups.len() != 64
         || grades.len() != 64 * intents
         || groups.values().any(|(_, s)| s.len() != intents)
@@ -245,7 +275,7 @@ pub(super) fn run(args: &[String], post_home: bool) -> Result<()> {
             .write(true)
             .create_new(true)
             .open(out)?,
-        &json!({(if post_home {"pairs"} else {"triplets"}):groups.len(),"rows":grades}),
+        &json!({(if panel == Panel::PostHome {"pairs"} else {"triplets"}):groups.len(),"rows":grades}),
     )?;
     Ok(())
 }
