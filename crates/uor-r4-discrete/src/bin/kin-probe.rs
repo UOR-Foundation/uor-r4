@@ -11,14 +11,22 @@
 //! once a word. No count is scaled: the reader of the report compares
 //! `near * stands(other word)` with `near(other) * stands(word)`.
 //!
-//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES OUT_KIN OUT_JSON`
+//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES MARKS OUT_KIN OUT_JSON`
 //!
 //! counts the kin table of one reader (`conjunction::kin`): the grams are
-//! runs of at most `LONGEST` tokens the reader does not hold, the words are
+//! runs of whole words the reader does not hold, of at most `LONGEST` tokens
+//! in all; `MARKS` is a JSON list, one number a token id, of how the token
+//! stands in a word (0 outside, 1 begins, 2 joins), or `-` for every token a
+//! word of its own. The words are
 //! those of the frames its kept turns read at reply limit `LIMIT`; a gram is
 //! kin only where it stands near the word more than `TIMES` times as often
 //! as chance. The table
 //! is written to `OUT_KIN` and what the count saw to `OUT_JSON`.
+//!
+//! `kin-probe join KIN_FILE KIN_FILE all|bare OUT_KIN` writes the first table
+//! with the grams of the second it does not hold (`Kin::joined`), read a token
+//! at a time; `bare` takes a gram only where no run of it is a gram of the
+//! first.
 //!
 //! `kin-probe read KIN_FILE IDS` prints the words the grams of the turn `IDS`
 //! (a comma list) are kin to, one a gram (`Kin::words`).
@@ -56,14 +64,17 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
-    use uor_r4_discrete::conjunction::{kin::Kin, saved::Reader};
-    if args.len() != 11 {
+    use uor_r4_discrete::conjunction::{
+        kin::{Holds, Kin, Marks},
+        saved::Reader,
+    };
+    if args.len() != 12 {
         return Err(
-            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES OUT_KIN OUT_JSON"
+            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES MARKS OUT_KIN OUT_JSON"
                 .into(),
         );
     }
-    for out in [&args[9], &args[10]] {
+    for out in [&args[10], &args[11]] {
         if std::path::Path::new(out).exists() {
             return Err(format!("{out} exists").into());
         }
@@ -75,11 +86,25 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     let reads = reader.asked.binding_reads(&reader.ladder, limit);
     let words = reader.asked.kin_words(&reads);
     let held = reader.asked.kin_held();
+    let (marks, marks_sha) = match args[9].as_str() {
+        "-" => (Marks::default(), None),
+        path => {
+            let file = std::fs::read(path)?;
+            let marks: Vec<u8> = serde_json::from_slice(&file)?;
+            (Marks::of(marks)?, Some(hex(&file)))
+        }
+    };
+    let whole = reader.asked.kin_whole(&marks);
     let tokens = tokens_of(&args[3])?;
+    let holds = Holds {
+        marks: &marks,
+        held: &held,
+        whole: &whole,
+        words: &words,
+    };
     let (kin, counted) = Kin::count(
         &tokens,
-        &held,
-        &words,
+        holds,
         args[5].parse()?,
         args[6].parse()?,
         args[7].parse()?,
@@ -89,7 +114,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     if Kin::from_bytes(&bytes)? != kin {
         return Err("the table does not read back".into());
     }
-    std::fs::write(&args[9], &bytes)?;
+    std::fs::write(&args[10], &bytes)?;
     let report = json!({
         "schema": "uor-r4.kin-table/1",
         "reader_sha256": hex(&file),
@@ -100,16 +125,19 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         "longest": kin.longest,
         "times_chance": kin.times,
         "held_tokens": held.len(),
+        "marks_sha256": marks_sha,
+        "marks": marks.len(),
+        "held_whole_words": whole,
         "words": counted.words,
         "word_stands": counted.word_stands,
-        "grams_standing_at_least_least_times_by_length": counted.frequent,
+        "grams_standing_at_least_least_times_by_words": counted.frequent,
         "kin_grams": kin.len(),
         "kin_grams_by_word": counted.kin_by_word,
         "kin_sha256": hex(&bytes),
         "kin_bytes": bytes.len(),
         "count_ms_on_the_host_cpu": started.elapsed().as_millis() as u64,
     });
-    std::fs::write(&args[10], serde_json::to_string(&report)?)?;
+    std::fs::write(&args[11], serde_json::to_string(&report)?)?;
     println!("{report}");
     Ok(())
 }
@@ -133,6 +161,23 @@ fn main() -> Result<(), Box<dyn Error>> {
         println!(
             "{}",
             json!({ "held": of, "words": reader.asked.kin_words(&reads) })
+        );
+        return Ok(());
+    }
+    if args.get(1).map(String::as_str) == Some("join") && args.len() == 6 {
+        use uor_r4_discrete::conjunction::kin::Kin;
+        if std::path::Path::new(&args[5]).exists() {
+            return Err("the table exists".into());
+        }
+        let first = Kin::from_bytes(&std::fs::read(&args[2])?)?;
+        let second = Kin::from_bytes(&std::fs::read(&args[3])?)?;
+        let (one, two) = (first.len(), second.len());
+        let both = first.joined(&second, args[4] == "bare")?;
+        let bytes = both.to_bytes();
+        std::fs::write(&args[5], &bytes)?;
+        println!(
+            "{}",
+            json!({ "grams": [one, two, both.len()], "kin_sha256": hex(&bytes) })
         );
         return Ok(());
     }

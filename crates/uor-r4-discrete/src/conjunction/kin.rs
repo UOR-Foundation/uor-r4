@@ -7,8 +7,15 @@
 //! can: `occupation` stands near `job` far more often than their counts
 //! alone would give.
 //!
-//! A gram is a run of at most `longest` tokens the reader does not hold,
-//! standing at least `least` times in the stream. A word is a token of the
+//! A gram is a run of whole words the reader does not hold, of at most
+//! `longest` tokens in all, standing at least `least` times in the stream.
+//! A word is cut by the tokenizer's own mark ([`Marks`]): a token that
+//! begins with a space begins a word and the tokens of letters after it
+//! join it. The reader holds a word of one token where it holds the token,
+//! and a word of more where the word stands whole in a kept turn or a frame
+//! ([`Holds::whole`]); a word of several tokens is a gram though the reader
+//! holds a piece of it (` care` of `career`). With no marks every token is
+//! a word of its own and a gram is a run of tokens the reader does not hold. A word is a token of the
 //! reader's own told frames ([`super::Asked::told_with`]). A gram stands
 //! near a word where a stand of the word begins within `window` tokens
 //! before the gram's first token or after its last; each stand of the gram
@@ -35,7 +42,7 @@ use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::hash::{BuildHasherDefault, Hasher};
 
-const MAGIC: &[u8; 8] = b"UORKIN2\0";
+const MAGIC: &[u8; 8] = b"UORKIN4\0";
 /// Most words a count is made for: one bit a word in a window's mark.
 pub const WORDS_MOST: usize = 32;
 /// Longest gram a table may hold: six tokens of 17 bits in a key.
@@ -71,6 +78,88 @@ fn key(gram: &[u16]) -> u128 {
         .fold(0u128, |key, &token| (key << 17) | (u128::from(token) + 1))
 }
 
+/// A token that is in no word: a mark, a number, a line end.
+pub const OUTSIDE: u8 = 0;
+/// A token that begins a word: a space and letters after it.
+pub const BEGINS: u8 = 1;
+/// A token of letters alone: it joins the word before it, or begins one
+/// where no word stands before it.
+pub const JOINS: u8 = 2;
+
+/// How each token stands in a word, by token id, as the tokenizer wrote
+/// it. With no marks every token is a word of its own.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Marks {
+    marks: Vec<u8>,
+}
+
+impl Marks {
+    /// The marks of a tokenizer, one a token id.
+    pub fn of(marks: Vec<u8>) -> Result<Self, String> {
+        if marks.iter().any(|&mark| mark > JOINS) {
+            return Err("a mark is 0 (outside), 1 (begins) or 2 (joins)".into());
+        }
+        Ok(Self { marks })
+    }
+    pub fn len(&self) -> usize {
+        self.marks.len()
+    }
+    pub fn is_empty(&self) -> bool {
+        self.marks.is_empty()
+    }
+    fn at(&self, token: u32) -> u8 {
+        if self.marks.is_empty() {
+            return BEGINS;
+        }
+        self.marks.get(token as usize).copied().unwrap_or(OUTSIDE)
+    }
+    /// For each of `count` places, how many tokens the word that begins
+    /// there holds; 0 where no word begins. `token` gives the token at a
+    /// place.
+    pub fn lengths(&self, count: usize, token: impl Fn(usize) -> u32) -> Vec<u8> {
+        let mut lengths = vec![0u8; count];
+        let mut joined = 0u8;
+        for place in (0..count).rev() {
+            let begins = match self.at(token(place)) {
+                BEGINS => true,
+                JOINS => place == 0 || self.at(token(place - 1)) == OUTSIDE,
+                _ => {
+                    joined = 0;
+                    continue;
+                }
+            };
+            if begins {
+                lengths[place] = joined.saturating_add(1);
+                joined = 0;
+            } else {
+                joined = joined.saturating_add(1);
+            }
+        }
+        lengths
+    }
+    /// The words of `turn` that hold more than one token, as they stand.
+    pub fn whole<'a>(&self, turn: &'a [u32]) -> Vec<&'a [u32]> {
+        let lengths = self.lengths(turn.len(), |place| turn[place]);
+        (0..turn.len())
+            .filter(|&place| lengths[place] > 1)
+            .map(|place| &turn[place..place + usize::from(lengths[place])])
+            .collect()
+    }
+}
+
+/// What a reader holds, for a count: no gram holds a word of it.
+#[derive(Debug, Clone, Copy)]
+pub struct Holds<'a> {
+    /// How the stream is cut into words.
+    pub marks: &'a Marks,
+    /// The tokens the reader holds: a word of one such token is held.
+    pub held: &'a [u32],
+    /// The words of more than one token the reader holds whole.
+    pub whole: &'a [Vec<u32>],
+    /// The words of the reader's told frames, each one token.
+    pub words: &'a [u32],
+}
+
 /// The kin table: every kin gram with its word, in gram order.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Kin {
@@ -78,7 +167,11 @@ pub struct Kin {
     pub least: u32,
     pub longest: u32,
     pub times: u32,
+    /// How a turn is cut into words; kept with the table.
+    pub marks: Marks,
     grams: Vec<(Vec<u32>, u32)>,
+    /// The whole words of a joined table ([`Kin::joined`]), in gram order.
+    whole: Vec<(Vec<u32>, u32)>,
 }
 
 /// What a count saw beside the table it made.
@@ -99,17 +192,22 @@ fn more(near: u64, stands: u64, other_near: u64, other_stands: u64) -> bool {
 }
 
 impl Kin {
-    /// Counts the table from `tokens` for a reader that holds `held` and
-    /// whose told frames have the words `words` (module doc).
+    /// Counts the table from `tokens` for a reader that holds `holds`
+    /// (module doc).
     pub fn count(
         tokens: &[u16],
-        held: &[u32],
-        words: &[u32],
+        holds: Holds<'_>,
         window: usize,
         least: u32,
         longest: usize,
         times: u32,
     ) -> Result<(Self, Counted), String> {
+        let Holds {
+            marks: cut,
+            held,
+            whole,
+            words,
+        } = holds;
         if words.is_empty() || words.len() > WORDS_MOST {
             return Err(format!(
                 "{} words: 1 to {WORDS_MOST} are counted",
@@ -132,40 +230,73 @@ impl Kin {
             word_of[at.ok_or("a word is past the stream's ids")?] = index;
         }
         let mut word_stands = vec![0u64; words.len()];
-        // How many tokens from each place on are unheld, to `longest`.
-        let mut run = vec![0u8; tokens.len()];
-        let mut ahead = 0u8;
-        for place in (0..tokens.len()).rev() {
+        // The words the reader holds whole, by key.
+        let mut kept: Keyed<()> = Keyed::default();
+        for word in whole.iter().filter(|word| word.len() <= longest) {
+            let word: Option<Vec<u16>> = word
+                .iter()
+                .map(|&token| u16::try_from(token).ok())
+                .collect();
+            if let Some(word) = word {
+                kept.insert(key(&word), ());
+            }
+        }
+        // At each place where a word the reader does not hold begins, how
+        // many tokens it holds; 0 elsewhere.
+        let mut run = cut.lengths(tokens.len(), |place| u32::from(tokens[place]));
+        for place in 0..tokens.len() {
             let token = usize::from(tokens[place]);
-            ahead = if unheld[token] {
-                (ahead + 1).min(longest as u8)
-            } else {
-                0
-            };
-            run[place] = ahead;
             if word_of[token] != usize::MAX {
                 word_stands[word_of[token]] += 1;
             }
+            let length = usize::from(run[place]);
+            let free = match length {
+                0 => continue,
+                1 => unheld[token],
+                _ => length <= longest && !kept.contains_key(&key(&tokens[place..place + length])),
+            };
+            if !free {
+                run[place] = 0;
+            }
         }
-        // The grams that stand often, a length at a time: a gram is
+        // Where the gram of `count` whole words from `place` ends, if each
+        // is free and it holds at most `longest` tokens in all.
+        let ends = |place: usize, count: usize| -> Option<usize> {
+            let mut end = place;
+            for _ in 0..count {
+                let length = usize::from(*run.get(end)?);
+                if length == 0 || end + length - place > longest {
+                    return None;
+                }
+                end += length;
+            }
+            Some(end)
+        };
+        // The grams that stand often, a word more at a time: a gram is
         // counted only where the grams it begins and ends with stand often.
         let mut often: Vec<Keyed<u32>> = Vec::with_capacity(longest);
-        for length in 1..=longest {
+        for count in 1..=longest {
             let mut counts: Keyed<u32> = Keyed::default();
             for place in 0..tokens.len() {
-                if usize::from(run[place]) < length {
+                if run[place] == 0 {
                     continue;
                 }
-                let gram = &tokens[place..place + length];
-                if length > 1 {
-                    let shorter = &often[length - 2];
-                    if !shorter.contains_key(&key(&gram[..length - 1]))
-                        || !shorter.contains_key(&key(&gram[1..]))
+                let Some(end) = ends(place, count) else {
+                    continue;
+                };
+                if count > 1 {
+                    let shorter = &often[count - 2];
+                    let second = place + usize::from(run[place]);
+                    let Some(last) = ends(place, count - 1) else {
+                        continue;
+                    };
+                    if !shorter.contains_key(&key(&tokens[place..last]))
+                        || !shorter.contains_key(&key(&tokens[second..end]))
                     {
                         continue;
                     }
                 }
-                *counts.entry(key(gram)).or_insert(0) += 1;
+                *counts.entry(key(&tokens[place..end])).or_insert(0) += 1;
             }
             counts.retain(|_, count| *count >= least);
             counts.shrink_to_fit();
@@ -219,12 +350,17 @@ impl Kin {
         };
         let mut near = vec![0u32; stands.len() * words.len()];
         for place in 0..tokens.len() {
-            for length in 1..=usize::from(run[place]) {
-                let gram = key(&tokens[place..place + length]);
-                let Some(&at) = number[length - 1].get(&gram) else {
+            let mut end = place;
+            for numbers in &number {
+                let length = run.get(end).copied().map_or(0, usize::from);
+                if length == 0 || end + length - place > longest {
+                    break;
+                }
+                end += length;
+                let Some(&at) = numbers.get(&key(&tokens[place..end])) else {
                     break;
                 };
-                let mut mark = before(place) | marks[place + length];
+                let mut mark = before(place) | marks[end];
                 while mark != 0 {
                     let word = mark.trailing_zeros() as usize;
                     near[at as usize * words.len() + word] += 1;
@@ -238,7 +374,7 @@ impl Kin {
         order.sort_by_key(|&index| words[index]);
         let mut grams: Vec<(Vec<u32>, u32)> = Vec::new();
         let mut kin_by_word = vec![0u64; words.len()];
-        for (length, numbers) in number.iter().enumerate() {
+        for numbers in &number {
             for (&gram, &at) in numbers {
                 let gram_stands = u64::from(stands[at as usize]);
                 let mut best: Option<(usize, u64)> = None;
@@ -262,12 +398,13 @@ impl Kin {
                 let Some((index, _)) = best else {
                     continue;
                 };
-                let mut read = vec![0u32; length + 1];
+                let mut read = Vec::new();
                 let mut rest = gram;
-                for slot in read.iter_mut().rev() {
-                    *slot = (rest & 0x1_ffff) as u32 - 1;
+                while rest != 0 {
+                    read.push((rest & 0x1_ffff) as u32 - 1);
                     rest >>= 17;
                 }
+                read.reverse();
                 grams.push((read, words[index]));
                 kin_by_word[index] += 1;
             }
@@ -278,7 +415,9 @@ impl Kin {
             least,
             longest: longest as u32,
             times,
+            marks: cut.clone(),
             grams,
+            whole: Vec::new(),
         };
         let counted = Counted {
             tokens: tokens.len() as u64,
@@ -298,65 +437,140 @@ impl Kin {
             least: 0,
             longest,
             times: 0,
+            marks: Marks::default(),
             grams,
+            whole: Vec::new(),
         }
     }
+    /// This table with the grams of `other` it does not hold, kept as its
+    /// whole words: beside the runs of tokens the reader does not hold
+    /// (this table, a token at a time), the whole words that hold a piece
+    /// the reader holds (`other`, a word at a time, whose marks are kept).
+    /// A gram of both keeps the word of this table: a word at a time it is
+    /// counted only where it stands whole, and may be kin to another word.
+    /// Tables under different bars are refused. With `bare`, a gram of
+    /// `other` is taken only where no run of its tokens is a gram of this
+    /// table: a whole word is a gram where its pieces are kin to nothing.
+    pub fn joined(mut self, other: &Self, bare: bool) -> Result<Self, String> {
+        let bars = |kin: &Self| [kin.window, kin.least, kin.longest, kin.times];
+        if bars(&self) != bars(other) || !self.whole.is_empty() || !self.marks.is_empty() {
+            return Err("the tables are counted under different bars".into());
+        }
+        self.whole = other
+            .grams
+            .iter()
+            .filter(|(gram, _)| {
+                self.word(gram).is_none() && !(bare && !self.words(gram).is_empty())
+            })
+            .cloned()
+            .collect();
+        self.marks = other.marks.clone();
+        Ok(self)
+    }
+    /// This table with turns cut into words by `marks`.
+    pub fn cut_by(mut self, marks: Marks) -> Self {
+        self.marks = marks;
+        self
+    }
     pub fn len(&self) -> usize {
-        self.grams.len()
+        self.grams.len() + self.whole.len()
     }
     pub fn is_empty(&self) -> bool {
-        self.grams.is_empty()
+        self.grams.is_empty() && self.whole.is_empty()
     }
     /// The word `gram` is kin to.
     pub fn word(&self, gram: &[u32]) -> Option<u32> {
-        let at = self
-            .grams
+        Self::word_of(&self.grams, gram)
+    }
+    /// The word the whole words `gram` are kin to ([`Kin::joined`]).
+    pub fn whole_word(&self, gram: &[u32]) -> Option<u32> {
+        Self::word_of(&self.whole, gram)
+    }
+    fn word_of(grams: &[(Vec<u32>, u32)], gram: &[u32]) -> Option<u32> {
+        let at = grams
             .binary_search_by(|(held, _)| held.as_slice().cmp(gram))
             .ok()?;
-        let (_, word) = &self.grams[at];
+        let (_, word) = &grams[at];
         Some(*word)
     }
     /// The words the grams of `turn` are kin to, one a gram, in the order
-    /// the grams stand: from each place the longest kin gram is taken and
-    /// the read goes on after it; a token that begins none is passed over.
+    /// the grams stand: from each place where a word begins the longest
+    /// kin gram of whole words is taken and the read goes on after it; a
+    /// word that begins none is passed over. A joined table
+    /// ([`Kin::joined`]) reads its own grams a token at a time and its
+    /// whole words only where a word begins and ends, the longer of the
+    /// two from each place, its own on a tie.
     pub fn words(&self, turn: &[u32]) -> Vec<u32> {
+        let cut = self.marks.lengths(turn.len(), |place| turn[place]);
+        let longest = self.longest as usize;
+        // The longest run of whole words from `place` in `grams`.
+        let of_words = |grams: &[(Vec<u32>, u32)], place: usize| {
+            let mut found = None;
+            let mut end = place;
+            while end < turn.len() && cut[end] > 0 {
+                end += usize::from(cut[end]);
+                if end - place > longest {
+                    break;
+                }
+                if let Some(word) = Self::word_of(grams, &turn[place..end]) {
+                    found = Some((end, word));
+                }
+            }
+            found
+        };
+        // The longest run of tokens from `place` in `grams`.
+        let of_tokens = |grams: &[(Vec<u32>, u32)], place: usize| {
+            let most = longest.min(turn.len() - place);
+            (1..=most).rev().find_map(|length| {
+                let end = place + length;
+                Some((end, Self::word_of(grams, &turn[place..end])?))
+            })
+        };
         let mut words = Vec::new();
         let mut place = 0;
         while place < turn.len() {
-            let most = (self.longest as usize).min(turn.len() - place);
-            let found = (1..=most)
-                .rev()
-                .find_map(|length| Some((length, self.word(&turn[place..place + length])?)));
+            let (found, pass) = if self.whole.is_empty() {
+                (of_words(&self.grams, place), usize::from(cut[place]).max(1))
+            } else {
+                let own = of_tokens(&self.grams, place);
+                let whole = of_words(&self.whole, place);
+                let longer = match (own, whole) {
+                    (Some((own_end, _)), Some((whole_end, _))) if whole_end > own_end => whole,
+                    (None, whole) => whole,
+                    (own, _) => own,
+                };
+                (longer, 1)
+            };
             match found {
-                Some((length, word)) => {
+                Some((end, word)) => {
                     words.push(word);
-                    place += length;
+                    place = end;
                 }
-                None => place += 1,
+                None => place += pass,
             }
         }
         words
     }
-    /// The table as one file: the header, every gram with its word, and
-    /// the sha256 of all before it.
+    /// The table as one file: the header, every gram with its word, the
+    /// whole words of a joined table, the marks, and the sha256 of all
+    /// before it.
     pub fn to_bytes(&self) -> Vec<u8> {
         let mut bytes = MAGIC.to_vec();
-        for word in [
-            self.window,
-            self.least,
-            self.longest,
-            self.times,
-            self.grams.len() as u32,
-        ] {
+        for word in [self.window, self.least, self.longest, self.times] {
             bytes.extend(word.to_le_bytes());
         }
-        for (gram, word) in &self.grams {
-            bytes.extend((gram.len() as u32).to_le_bytes());
-            for token in gram {
-                bytes.extend(token.to_le_bytes());
+        for grams in [&self.grams, &self.whole] {
+            bytes.extend((grams.len() as u32).to_le_bytes());
+            for (gram, word) in grams {
+                bytes.extend((gram.len() as u32).to_le_bytes());
+                for token in gram {
+                    bytes.extend(token.to_le_bytes());
+                }
+                bytes.extend(word.to_le_bytes());
             }
-            bytes.extend(word.to_le_bytes());
         }
+        bytes.extend((self.marks.marks.len() as u32).to_le_bytes());
+        bytes.extend(&self.marks.marks);
         let digest = Sha256::digest(&bytes);
         bytes.extend(digest);
         bytes
@@ -368,7 +582,7 @@ impl Kin {
         let body = bytes
             .len()
             .checked_sub(32)
-            .filter(|&body| body >= MAGIC.len() + 20)
+            .filter(|&body| body >= MAGIC.len() + 28)
             .ok_or_else(refused)?;
         if bytes[..MAGIC.len()] != MAGIC[..] || Sha256::digest(&bytes[..body])[..] != bytes[body..]
         {
@@ -380,27 +594,41 @@ impl Kin {
             at += 4;
             Ok(u32::from_le_bytes([word[0], word[1], word[2], word[3]]))
         };
-        let (window, least, longest) = (next()?, next()?, next()?);
-        let (times, count) = (next()?, next()?);
-        let mut grams = Vec::with_capacity(count as usize);
-        for _ in 0..count {
-            let length = next()?;
-            if length == 0 || length > longest || longest as usize > LONGEST_MOST {
-                return Err(refused());
+        let (window, least, longest, times) = (next()?, next()?, next()?, next()?);
+        let mut lists = Vec::with_capacity(2);
+        for _ in 0..2 {
+            let count = next()?;
+            let mut grams = Vec::new();
+            for _ in 0..count {
+                let length = next()?;
+                if length == 0 || length > longest || longest as usize > LONGEST_MOST {
+                    return Err(refused());
+                }
+                let gram = (0..length)
+                    .map(|_| next())
+                    .collect::<Result<Vec<u32>, _>>()?;
+                grams.push((gram, next()?));
             }
-            let gram = (0..length)
-                .map(|_| next())
-                .collect::<Result<Vec<u32>, _>>()?;
-            grams.push((gram, next()?));
-        }
-        if at != body
-            || grams.windows(2).any(|pair| {
+            let unordered = grams.windows(2).any(|pair| {
                 let [(earlier, _), (later, _)] = pair else {
                     return true;
                 };
                 earlier >= later
-            })
-        {
+            });
+            if unordered {
+                return Err(refused());
+            }
+            lists.push(grams);
+        }
+        let many = next()? as usize;
+        let marks = bytes[..body]
+            .get(at..at.checked_add(many).ok_or_else(refused)?)
+            .ok_or_else(refused)?;
+        let marks = Marks::of(marks.to_vec()).map_err(|_| refused())?;
+        let (Some(whole), Some(grams)) = (lists.pop(), lists.pop()) else {
+            return Err(refused());
+        };
+        if at + many != body {
             return Err(refused());
         }
         Ok(Self {
@@ -408,14 +636,28 @@ impl Kin {
             least,
             longest,
             times,
+            marks,
             grams,
+            whole,
         })
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::Kin;
+    use super::{Holds, Kin, Marks, BEGINS, JOINS};
+
+    /// A count where every token is a word of its own.
+    fn count(held: &[u32], times: u32) -> Kin {
+        let holds = Holds {
+            marks: &Marks::default(),
+            held,
+            whole: &[],
+            words: &[7, 8],
+        };
+        let (kin, _) = Kin::count(&stream(), holds, 3, 8, 3, times).unwrap();
+        kin
+    }
 
     /// A stream where 50 51 stands beside 7 and 60 beside 8, each among
     /// tokens that stand everywhere.
@@ -433,7 +675,13 @@ mod tests {
     #[test]
     fn a_gram_is_kin_to_the_word_it_stands_near_beyond_chance() {
         let held = [1, 2, 3, 4, 7, 8];
-        let (kin, counted) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 1).unwrap();
+        let holds = Holds {
+            marks: &Marks::default(),
+            held: &held,
+            whole: &[],
+            words: &[7, 8],
+        };
+        let (kin, counted) = Kin::count(&stream(), holds, 3, 8, 3, 1).unwrap();
         // The run 50 51 stands three tokens before 7 and never near 8.
         assert_eq!(kin.word(&[50, 51]), Some(7));
         assert_eq!(kin.word(&[50]), Some(7));
@@ -447,9 +695,9 @@ mod tests {
         assert_eq!(kin.words(&[51, 50]), [7, 7]);
         // 50 51 stands near 7 five and two thirds times as often as chance:
         // kin at four times, no kin at eight.
-        let (four, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 4).unwrap();
+        let four = count(&held, 4);
         assert_eq!(four.word(&[50, 51]), Some(7));
-        let (eight, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 8).unwrap();
+        let eight = count(&held, 8);
         assert_eq!(eight.word(&[50, 51]), None);
         assert!(eight.is_empty());
     }
@@ -457,7 +705,7 @@ mod tests {
     #[test]
     fn a_table_is_read_back_and_a_changed_one_refused() {
         let held = [1, 2, 3, 4, 7, 8];
-        let (kin, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 1).unwrap();
+        let kin = count(&held, 1);
         assert!(!kin.is_empty());
         let bytes = kin.to_bytes();
         assert_eq!(Kin::from_bytes(&bytes).unwrap(), kin);
@@ -466,7 +714,84 @@ mod tests {
         assert!(Kin::from_bytes(&changed).is_err());
         assert!(Kin::from_bytes(&bytes[..bytes.len() - 1]).is_err());
         // Counted twice, the same bytes.
-        let (again, _) = Kin::count(&stream(), &held, &[7, 8], 3, 8, 3, 1).unwrap();
-        assert_eq!(again.to_bytes(), bytes);
+        assert_eq!(count(&held, 1).to_bytes(), bytes);
+    }
+
+    /// Cut into words, a word of two tokens is a gram though the reader
+    /// holds its first token, and no gram where it holds the word whole.
+    #[test]
+    fn a_whole_word_is_a_gram_though_the_reader_holds_a_piece_of_it() {
+        // 51 joins the word 50 begins; every other token begins a word.
+        let mut marks = vec![BEGINS; 64];
+        marks[51] = JOINS;
+        let marks = Marks::of(marks).unwrap();
+        assert!(Marks::of(vec![3]).is_err());
+        assert_eq!(marks.whole(&[9, 50, 51, 60]), [&[50, 51][..]]);
+        let held = [1, 2, 3, 4, 7, 8, 50];
+        let count = |marks: &Marks, whole: &[Vec<u32>]| {
+            let holds = Holds {
+                marks,
+                held: &held,
+                whole,
+                words: &[7, 8],
+            };
+            Kin::count(&stream(), holds, 3, 8, 3, 1).unwrap()
+        };
+        // A token at a time, the held 50 cuts the gram to its second token.
+        let (pieces, _) = count(&Marks::default(), &[]);
+        assert_eq!(pieces.word(&[50, 51]), None);
+        assert_eq!(pieces.word(&[51]), Some(7));
+        // A word at a time, the whole word is the gram and its piece none.
+        let (words, _) = count(&marks, &[]);
+        assert_eq!(words.word(&[50, 51]), Some(7));
+        assert_eq!(words.word(&[51]), None);
+        assert_eq!(words.word(&[50]), None);
+        assert_eq!(words.word(&[60]), Some(8));
+        assert_eq!(words.words(&[9, 50, 51, 9, 60, 21]), [7, 8]);
+        // A piece that begins the turn is a word of its own and no gram.
+        assert_eq!(words.words(&[51, 50, 51]), [7]);
+        // Held whole, the word is in no gram.
+        let (held_whole, _) = count(&marks, &[vec![50, 51]]);
+        assert_eq!(held_whole.word(&[50, 51]), None);
+        assert_eq!(held_whole.word(&[60]), Some(8));
+        // The two as one: the whole word and the piece are both grams, read
+        // a token at a time; tables under different bars are refused.
+        let both = pieces.clone().joined(&words, false).unwrap();
+        assert_eq!(both.whole_word(&[50, 51]), Some(7));
+        assert_eq!(both.word(&[50, 51]), None);
+        assert_eq!(both.word(&[51]), Some(7));
+        assert_eq!(both.len(), pieces.len() + 1);
+        assert_eq!(both.words(&[9, 50, 51, 9, 51, 60]), [7, 7, 8]);
+        assert_eq!(Kin::from_bytes(&both.to_bytes()).unwrap(), both);
+        assert!(pieces
+            .clone()
+            .joined(&Kin::of(Vec::new(), 3), false)
+            .is_err());
+        // A gram of both keeps the word of the first.
+        let grams = vec![(vec![51], 8), (vec![50, 51], 8), (vec![40, 41], 8)];
+        let mut other = Kin::of(grams, 3).cut_by(marks.clone());
+        (other.window, other.least, other.times) = (3, 8, 1);
+        let kept = pieces.clone().joined(&other, false).unwrap();
+        assert_eq!(kept.word(&[51]), Some(7));
+        assert_eq!(kept.whole_word(&[50, 51]), Some(8));
+        // Bare, a word is taken only where its pieces are kin to nothing.
+        let bare = pieces.clone().joined(&other, true).unwrap();
+        assert_eq!(bare.whole_word(&[50, 51]), None);
+        assert_eq!(bare.whole_word(&[40, 41]), Some(8));
+        assert_eq!(bare.words(&[50, 51, 40, 41]), [7, 8]);
+        // A whole word is read only where a word begins and ends: not as
+        // the first tokens of a longer word, nor inside one.
+        let mut longer = vec![BEGINS; 64];
+        (longer[51], longer[52]) = (JOINS, JOINS);
+        let word = Kin::of(vec![(vec![50, 51], 8)], 3).cut_by(Marks::of(longer).unwrap());
+        let only = Kin::of(Vec::new(), 3).joined(&word, false).unwrap();
+        assert_eq!(only.words(&[9, 50, 51, 9]), [8]);
+        assert!(only.words(&[9, 50, 51, 52, 9]).is_empty());
+        assert!(only.words(&[9, 52, 50, 51]).len() == 1);
+        assert_eq!(Kin::from_bytes(&only.to_bytes()).unwrap(), only);
+        // The marks are kept with the table.
+        let read = Kin::from_bytes(&words.to_bytes()).unwrap();
+        assert_eq!(read, words);
+        assert_eq!(read.words(&[9, 50, 51, 9, 60, 21]), [7, 8]);
     }
 }

@@ -301,6 +301,12 @@ impl Frames {
         names.dedup();
         names
     }
+    /// The head and the tail of every frame, as they stand.
+    pub fn runs(&self) -> impl Iterator<Item = &[u32]> {
+        self.frames
+            .iter()
+            .flat_map(|frame| [frame.head.as_slice(), frame.tail.as_slice()])
+    }
     /// The tokens of the head of frame `index`, sorted.
     pub fn head_sorted(&self, index: usize) -> &[u32] {
         &self.sorted[index]

@@ -362,6 +362,22 @@ impl Asked {
         with.kin = self.kin.words(turn);
         with
     }
+    /// The words of more than one token the reader holds whole
+    /// ([`super::kin::Holds::whole`]): those of its kept turns and of the
+    /// heads and tails of its frames, cut by `marks`, in order.
+    pub fn kin_whole(&self, marks: &super::kin::Marks) -> Vec<Vec<u32>> {
+        let routes = self.routes();
+        let frames = self.frames();
+        let mut whole: Vec<Vec<u32>> = (0..routes.len())
+            .map(|kept| routes.turn(kept))
+            .chain(frames.runs())
+            .flat_map(|run| marks.whole(run))
+            .map(<[u32]>::to_vec)
+            .collect();
+        whole.sort_unstable();
+        whole.dedup();
+        whole
+    }
     /// The words a kin table is counted for ([`super::kin::Kin::count`]):
     /// the words ([`Asked::told_with`]) of every frame a kept turn reads,
     /// in token order.
