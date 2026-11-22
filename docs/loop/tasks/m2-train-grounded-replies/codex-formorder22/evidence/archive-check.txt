@@ -1,0 +1,7 @@
+prior-nothing.json: OK
+prior-home.json: OK
+native-nothing.json: OK
+native-home.json: OK
+reversed-nothing.json: OK
+reversed-home.json: OK
+1485 /mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/members

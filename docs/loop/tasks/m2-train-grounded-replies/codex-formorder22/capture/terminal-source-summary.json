@@ -1,0 +1,31 @@
+{
+  "rows": 384,
+  "by_ending": [
+    {
+      "ending": "job",
+      "terminal_ids": [
+        1541
+      ],
+      "rows": 128
+    },
+    {
+      "ending": "now",
+      "terminal_ids": [
+        960
+      ],
+      "rows": 128
+    },
+    {
+      "ending": "present",
+      "terminal_ids": [
+        2911
+      ],
+      "rows": 128
+    }
+  ],
+  "home_rivals": 384,
+  "standalone_job_rows": 48,
+  "standalone_home_rows": 48,
+  "job_rivals": 384,
+  "historical_job_rivals": 384
+}
