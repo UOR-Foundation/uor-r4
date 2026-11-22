@@ -121,6 +121,32 @@ def grounded_entity(entity, said):
     return entity_words <= words(said)
 
 
+MONTHS = {
+    1: "january", 2: "february", 3: "march", 4: "april", 5: "may", 6: "june",
+    7: "july", 8: "august", 9: "september", 10: "october", 11: "november", 12: "december",
+}
+ISO_DATE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+
+
+def date_grounded(value, said):
+    """A date written as YYYY-MM-DD is grounded when the user said that day, month and year.
+
+    Extracting a fact legitimately rewrites "4 March 1991" as 1991-03-04; the words differ but the
+    date does not. Every part must still be in the user's message, so a date the user never said is
+    still refused.
+    """
+    match = ISO_DATE.match(value.strip())
+    if not match:
+        return False
+    year, month, day = (int(part) for part in match.groups())
+    if month not in MONTHS:
+        return False
+    said_words = words(said)
+    said_lower = said.lower()
+    month_named = MONTHS[month] in said_lower or MONTHS[month][:3] in said_words
+    return str(year) in said_words and str(day) in said_words and month_named
+
+
 def grounded(value, said):
     """True when every word of a value appears in what the user actually typed.
 
@@ -128,6 +154,8 @@ def grounded(value, said):
     model from answering a question by writing its own guess into memory and then reading it back as
     if it were a fact.
     """
+    if ISO_DATE.match(value.strip()):
+        return date_grounded(value, said)
     value_words = words(value)
     if not value_words:
         return False

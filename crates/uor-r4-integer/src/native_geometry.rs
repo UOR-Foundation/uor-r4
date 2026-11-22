@@ -23,6 +23,7 @@ pub mod discrete_d11;
 pub mod clifford_address;
 pub mod slot_memory;
 pub mod open_memory;
+pub mod calendar;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod fbs_address;
 #[cfg(not(feature = "serving-wasm"))]
