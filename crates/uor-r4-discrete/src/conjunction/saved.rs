@@ -1040,17 +1040,49 @@ mod tests {
         // in kept questions of the second told turn alone.
         let (turn, reply) = ask(&told, &[31, 12, 36, 22]);
         assert_eq!((turn, &reply[..]), (Some(1), &[40, 151, 1][..]));
-        // With no token that places it the nearest kept question is read
-        // only where none shares more: 35 and 36 place nothing, and the
-        // first kept question is nearest and shares most.
+        // 30 stands in kept questions of the first told turn alone, and
+        // places the question there; 35 and 36 place nothing.
         let (turn, reply) = ask(&told, &[30, 35, 36, 22]);
         assert_eq!((turn, &reply[..]), (Some(0), &[12, 150, 1][..]));
+        // With no token that places it the question is left unread, though
+        // the first kept question is nearest and none shares more: 22
+        // closes kept questions of both told turns.
+        let (turn, _) = ask(&told, &[35, 36, 37, 22]);
+        assert_eq!(turn, None);
+        // The placements are read once for told turns that read alike:
+        // other values the reader never held leave the same key, and one
+        // kept placement.
+        let kept = || reader.asked.placements_kept();
+        assert_eq!(kept(), 1);
+        let other = [0, 10, 11, 12, 152, 20, 21, 1, 13, 14, 40, 153, 20, 21, 1];
+        assert_eq!(
+            reader.asked.told_key(&told, 8),
+            reader.asked.told_key(&other, 8)
+        );
+        let (turn, reply) = ask(&other, &[31, 12, 36, 22]);
+        assert_eq!((turn, &reply[..]), (Some(1), &[40, 153, 1][..]));
+        assert_eq!(kept(), 1);
+        // A told value the reader holds as a token (31, of the second kept
+        // question) is kept in the key, and is read afresh.
+        let held = [0, 10, 11, 12, 152, 20, 21, 1, 13, 14, 40, 31, 20, 21, 1];
+        assert_ne!(
+            reader.asked.told_key(&told, 8),
+            reader.asked.told_key(&held, 8)
+        );
+        let (_, placed) = reader.asked.placed(&reader.ladder, &held, 8);
+        assert_eq!(placed, reader.asked.placed_read(&reader.ladder, &held, 8));
+        assert_eq!(kept(), 2);
         // The second told turn never told: the second kept question is
         // placed nowhere, 31 parts nothing, and the nearest kept question
         // is not read, for the other shares more.
         let once = [0, 10, 11, 12, 150, 20, 21, 1];
         let (turn, _) = ask(&once, &[31, 12, 36, 22]);
         assert_eq!(turn, None);
+        // 30 still places a question at the first told turn: every kept
+        // question that holds it is placed there, and the question holds no
+        // token of the unplaced one alone.
+        let (turn, reply) = ask(&once, &[30, 35, 36, 22]);
+        assert_eq!((turn, &reply[..]), (Some(0), &[12, 150, 1][..]));
         Ok(())
     }
 

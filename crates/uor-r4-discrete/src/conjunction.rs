@@ -456,6 +456,11 @@ const POINTERS_ADDED: usize = 3;
 /// place after a copied token whose own row is missing.
 const AT_START: u32 = u32::MAX;
 const AFTER_COPY: u32 = u32::MAX - 1;
+/// The first of the numbers that stand for tokens the reader does not hold
+/// in [`Asked::told_key`], above every token id.
+const TOLD_UNHELD: u32 = 1 << 24;
+/// The placements kept beside a reader at most; one more starts afresh.
+const PLACEMENTS_KEPT: usize = 4_096;
 /// The history of the row a copy reads by the token ahead alone (no reply
 /// history is all zero: each word carries a leading one).
 const ANY_HISTORY: [u128; 2] = [0; 2];
@@ -1106,6 +1111,25 @@ pub struct Asked {
     /// The frames of the told turns among the kept forms, read out on the
     /// first routed read. Not saved: the forms and rows hold them.
     frames: std::sync::OnceLock<route::Frames>,
+    /// Every token a read of a kept turn holds as itself
+    /// ([`Asked::told_key`]). Read out on the first routed read, not saved.
+    held: std::sync::OnceLock<Vec<u32>>,
+    /// Where the kept turns are placed after told turns already read
+    /// ([`Asked::placed`]). Not saved.
+    placements: Placements,
+}
+
+/// The placements kept beside a reader, by [`Asked::told_key`]. A copy of
+/// the reader starts with none.
+#[derive(Debug, Default)]
+struct Placements {
+    kept: std::sync::Mutex<HashMap<Vec<u32>, Vec<Option<usize>>>>,
+}
+
+impl Clone for Placements {
+    fn clone(&self) -> Self {
+        Self::default()
+    }
 }
 
 impl Asked {
@@ -1124,6 +1148,8 @@ impl Asked {
             rows: HashMap::new(),
             routes: Default::default(),
             frames: Default::default(),
+            held: Default::default(),
+            placements: Default::default(),
         }
     }
     pub fn forms(&self) -> usize {
@@ -1628,8 +1654,11 @@ impl Asked {
     /// turn is then placed by the names of the told turns and, failing
     /// them, by the tokens that part the kept turns
     /// ([`route::Routes::asks`]). `None` where two told turns are asked of
-    /// as much as each other. Where no token places the turn, the nearest
-    /// kept turn is read only where it stands alone
+    /// as much as each other, and where no token places the turn while a
+    /// kept turn is placed: a turn that asks of no told turn by anything
+    /// the reader holds is not read as the one it merely stands nearest.
+    /// Where no kept turn is placed, the nearest kept turn is read only
+    /// where it stands alone
     /// ([`route::Routes::nearest_alone`]): none as near, and none sharing
     /// more tokens with the turn.
     pub fn routed(
@@ -1660,8 +1689,11 @@ impl Asked {
         let how = match routes.asks(turn, &placed, &names) {
             route::Asks::Of(asked) => routes.nearest_of(turn, &placed, asked)?,
             route::Asks::Level => return None,
-            // Nothing places the turn: the nearest kept turn is read
-            // where it stands alone.
+            // Nothing places the turn. Where a kept turn is placed there
+            // are told turns to part and nothing to part them by, and the
+            // turn is left unread; where none is, the nearest kept turn is
+            // read where it stands alone.
+            route::Asks::Nothing if placed.iter().any(Option::is_some) => return None,
             route::Asks::Nothing => routes.nearest_alone(turn)?,
         };
         let mut tokens = told.to_vec();
@@ -1670,22 +1702,66 @@ impl Asked {
     }
     /// The names of the told turns of `told` that a frame reads
     /// ([`route::Frames::told_of`]), and for every kept turn the told turn
-    /// it asks of in this prompt: the kept turn is read after `told`,
-    /// `limit` tokens at most, and placed at the one told turn whose run
-    /// the reply holds whole; `None` where it holds none or two.
+    /// it asks of in this prompt ([`Asked::placed_read`]). The reads are
+    /// made once for told turns that read alike ([`Asked::told_key`]) and
+    /// kept beside the reader, not saved.
     pub fn placed(
         &self,
         ladder: &Ladder,
         told: &[u32],
         limit: usize,
     ) -> (Vec<Vec<u32>>, Vec<Option<usize>>) {
+        let tells = self.frames().told_of(told);
+        let names = tells.into_iter().map(|(names, _)| names).collect();
+        let key = self.told_key(told, limit);
+        if let Ok(kept) = self.placements.kept.lock() {
+            if let Some(placed) = kept.get(&key) {
+                return (names, placed.clone());
+            }
+        }
+        let (placed, held) = self.placed_reads(ladder, told, limit);
+        // A read the ladder had a part in saw the tokens themselves, and
+        // is made again each time.
+        if !held {
+            return (names, placed);
+        }
+        if let Ok(mut kept) = self.placements.kept.lock() {
+            if kept.len() >= PLACEMENTS_KEPT {
+                kept.clear();
+            }
+            kept.insert(key, placed.clone());
+        }
+        (names, placed)
+    }
+    /// How many placements are kept beside the reader.
+    pub fn placements_kept(&self) -> usize {
+        self.placements.kept.lock().map_or(0, |kept| kept.len())
+    }
+    /// For every kept turn the told turn it asks of in this prompt, read
+    /// afresh: the kept turn is read after `told`, `limit` tokens at most,
+    /// and placed at the one told turn whose run the reply holds whole;
+    /// `None` where it holds none or two.
+    pub fn placed_read(&self, ladder: &Ladder, told: &[u32], limit: usize) -> Vec<Option<usize>> {
+        let (placed, _) = self.placed_reads(ladder, told, limit);
+        placed
+    }
+    /// As [`Asked::placed_read`], and whether held rows alone named every
+    /// token of every read: no read fell to the ladder.
+    fn placed_reads(
+        &self,
+        ladder: &Ladder,
+        told: &[u32],
+        limit: usize,
+    ) -> (Vec<Option<usize>>, bool) {
         let routes = self.routes();
         let tells = self.frames().told_of(told);
+        let mut held = true;
         let placed = (0..routes.len())
             .map(|kept| {
                 let mut read = told.to_vec();
                 read.extend(routes.turn(kept));
-                let (reply, _, _) = self.reply_traced(ladder, &read, limit);
+                let (reply, under_form, trace) = self.reply_traced(ladder, &read, limit);
+                held &= under_form && trace.iter().all(|named| named != "ladder");
                 let mut holds = tells.iter().enumerate().filter(|(_, (_, runs))| {
                     runs.iter()
                         .any(|run| reply.windows(run.len()).any(|slice| slice == *run))
@@ -1696,8 +1772,70 @@ impl Asked {
                 }
             })
             .collect();
-        let names = tells.into_iter().map(|(names, _)| names).collect();
-        (names, placed)
+        (placed, held)
+    }
+    /// What of `told` a read of a kept turn can tell apart, and `limit`:
+    /// every token such a read holds as itself, and every other token as
+    /// the count of such tokens before its first place. A reply to a kept
+    /// turn is read from the rows of that turn's forms, each addressed by
+    /// the form, the reply so far and the token a copy would read next; a
+    /// pointer stands on a token of the turn, after the word its slot
+    /// names. So the tokens held are those of the kept turns and of the
+    /// frames, and of the rows under the kept turns' forms the tokens they
+    /// give, the words their pointers name and the tokens ahead they are
+    /// keyed by. Any other token is only stood on, copied or compared with
+    /// its like: two told prefixes of one key are read alike, token for
+    /// token, the copied tokens apart, as long as no place falls to the
+    /// ladder, which reads the tokens themselves.
+    pub fn told_key(&self, told: &[u32], limit: usize) -> Vec<u32> {
+        let held = self.held.get_or_init(|| {
+            let routes = self.routes();
+            let mut held = self.frames().tokens();
+            let mut forms: Vec<u32> = Vec::new();
+            for kept in 0..routes.len() {
+                let turn = routes.turn(kept);
+                held.extend(turn);
+                forms.extend(self.read_under(turn, turn.len()));
+            }
+            forms.sort_unstable();
+            forms.dedup();
+            for (key, row) in &self.rows {
+                if forms.binary_search(&key.form).is_err() {
+                    continue;
+                }
+                held.push(key.tail);
+                held.extend(row.ranked(self.stand.reads.precise).filter_map(
+                    |(entry, _)| match entry {
+                        Entry::Token(token) => Some(token),
+                        Entry::Pointer { before, .. } => Some(u32::from(before)),
+                        _ => None,
+                    },
+                ));
+            }
+            held.extend([self.eos, self.bos]);
+            held.sort_unstable();
+            held.dedup();
+            held
+        });
+        let mut unheld: Vec<u32> = Vec::new();
+        let mut key: Vec<u32> = told
+            .iter()
+            .map(|&token| {
+                if held.binary_search(&token).is_ok() {
+                    return token;
+                }
+                let at = unheld
+                    .iter()
+                    .position(|&seen| seen == token)
+                    .unwrap_or_else(|| {
+                        unheld.push(token);
+                        unheld.len() - 1
+                    });
+                TOLD_UNHELD + at as u32
+            })
+            .collect();
+        key.push(limit as u32);
+        key
     }
     /// The frames of the turns TRAIN told: the kept forms with a run left
     /// out whose reply TRAIN gave as nothing (the row at the reply's first

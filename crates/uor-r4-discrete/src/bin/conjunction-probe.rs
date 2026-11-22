@@ -1153,6 +1153,18 @@ fn reader(args: &[String]) -> Result<(), String> {
                 reader.asked.placed(&reader.ladder, &prompt[..first], limit)
             })
             .collect::<Vec<_>>());
+        // The kept placements against the same reads made afresh: the rows
+        // where the two differ, and how many placements were kept.
+        report["placed_differs"] = serde_json::json!(panel
+            .iter()
+            .filter(|row| {
+                let (prompt, _) = reader.asked.frames().route(&row.prompt);
+                let told = &prompt[..kept.turn_start(&prompt, prompt.len())];
+                let (_, placed) = reader.asked.placed(&reader.ladder, told, limit);
+                placed != reader.asked.placed_read(&reader.ladder, told, limit)
+            })
+            .count());
+        report["placements_kept"] = serde_json::json!(reader.asked.placements_kept());
         report["apart"] = serde_json::json!(panel
             .iter()
             .map(|row| {

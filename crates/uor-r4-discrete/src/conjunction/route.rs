@@ -427,10 +427,13 @@ impl Routes {
     /// kept turn placed elsewhere, or nowhere, holds it: "is" stands in
     /// kept turns of both and names neither. The told turn with most of the
     /// asked turn's tokens so counted is the one; two as many is no answer.
-    /// With no name counted, and every kept turn placed, the kept turns
-    /// are asked: a token counts for a told turn where every kept turn
-    /// that holds it is placed there, as the first word of the questions
-    /// of one told turn may be. A token is counted once.
+    /// With no name counted the kept turns are asked: a token counts for a
+    /// told turn where every kept turn that holds it is placed there, as
+    /// the first word of the questions of one told turn may be. A kept
+    /// turn placed nowhere that holds the token leaves it uncounted, and
+    /// where the asked turn holds a token that only kept turns placed
+    /// nowhere hold, nothing places it: that token speaks for a told turn
+    /// that is not here. A token is counted once.
     pub fn asks(&self, turn: &[u32], placed: &[Option<usize>], names: &[Vec<u32>]) -> Asks {
         let mut tokens = turn.to_vec();
         tokens.sort_unstable();
@@ -462,7 +465,17 @@ impl Routes {
         if let Some((told, level)) = most(&named) {
             return if level { Asks::Level } else { Asks::Of(told) };
         }
-        if placed.iter().any(Option::is_none) {
+        // A token only kept turns placed nowhere hold speaks for a told
+        // turn that is not here: the turn is placed by no other token.
+        let absent = |token: u32| {
+            let mut held = (0..self.turns.len()).filter(|&kept| holds(kept, token));
+            let mut any = false;
+            held.all(|kept| {
+                any = true;
+                placed[kept].is_none()
+            }) && any
+        };
+        if tokens.iter().any(|&token| absent(token)) {
             return Asks::Nothing;
         }
         let parts = |told: usize, token: u32| {
