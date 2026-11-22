@@ -35,6 +35,14 @@ fn days_in_month(year: i32, month: u32) -> u32 {
 }
 
 impl Date {
+    /// A date, or `None` when that day does not exist in that month.
+    pub fn new(year: i32, month: u32, day: u32) -> Option<Self> {
+        if !(1..=12).contains(&month) || day == 0 || day > days_in_month(year, month) {
+            return None;
+        }
+        Some(Self { year, month, day })
+    }
+
     /// Parse `YYYY-MM-DD`, rejecting a month, a day or a shape that does not exist.
     pub fn parse(text: &str) -> Option<Self> {
         let text = text.trim();
@@ -177,15 +185,20 @@ pub enum Repeat {
     None,
     Daily,
     Weekly,
+    Monthly,
+    Yearly,
 }
 
 impl Repeat {
-    /// The gap in days between occurrences, or `None` for a one-off event.
-    pub fn period(self) -> Option<i64> {
+    /// The gap in days between occurrences, for the rules that have one.
+    ///
+    /// Monthly and yearly rules have no fixed day count: a month is 28 to 31 days and a year 365 or
+    /// 366, so those two are walked by month and by year instead.
+    pub fn fixed_period(self) -> Option<i64> {
         match self {
-            Repeat::None => None,
             Repeat::Daily => Some(1),
             Repeat::Weekly => Some(7),
+            Repeat::None | Repeat::Monthly | Repeat::Yearly => None,
         }
     }
 
@@ -194,6 +207,8 @@ impl Repeat {
             "" | "none" | "once" => Some(Repeat::None),
             "daily" | "every day" | "everyday" => Some(Repeat::Daily),
             "weekly" | "every week" => Some(Repeat::Weekly),
+            "monthly" | "every month" | "each month" => Some(Repeat::Monthly),
+            "yearly" | "annually" | "every year" | "each year" => Some(Repeat::Yearly),
             _ => None,
         }
     }
@@ -203,6 +218,8 @@ impl Repeat {
             Repeat::None => "once",
             Repeat::Daily => "daily",
             Repeat::Weekly => "weekly",
+            Repeat::Monthly => "monthly",
+            Repeat::Yearly => "yearly",
         }
     }
 }
@@ -227,32 +244,88 @@ impl Event {
         )
     }
 
+    /// Every date this event happens on, inside an inclusive range.
+    ///
+    /// A monthly rule on the 31st skips a month that has no 31st rather than sliding to the 30th, and a
+    /// yearly rule on 29 February happens only in leap years: a rule keeps the day it was given.
+    pub fn occurrences_between(&self, from: Date, to: Date) -> Vec<Date> {
+        let mut dates = Vec::new();
+        if to < from || to < self.date {
+            return dates;
+        }
+        match self.repeat {
+            Repeat::None => {
+                if self.date >= from && self.date <= to {
+                    dates.push(self.date);
+                }
+            }
+            Repeat::Daily | Repeat::Weekly => {
+                let period = self.repeat.fixed_period().unwrap_or(1);
+                let start = if self.date >= from {
+                    self.date
+                } else {
+                    let gap = from.days() - self.date.days();
+                    let remainder = gap % period;
+                    let delta = if remainder == 0 {
+                        0
+                    } else {
+                        period - remainder
+                    };
+                    Date::from_days(from.days() + delta)
+                };
+                let mut date = start;
+                while date <= to {
+                    dates.push(date);
+                    date = Date::from_days(date.days() + period);
+                }
+            }
+            Repeat::Monthly => {
+                let (mut year, mut month) = (from.year, from.month);
+                // At most forty years of months, and only while the window is open.
+                for _ in 0..480 {
+                    if (year, month) > (to.year, to.month) {
+                        break;
+                    }
+                    if let Some(candidate) = Date::new(year, month, self.date.day) {
+                        if candidate >= self.date && candidate >= from && candidate <= to {
+                            dates.push(candidate);
+                        }
+                    }
+                    if month == 12 {
+                        month = 1;
+                        year += 1;
+                    } else {
+                        month += 1;
+                    }
+                }
+            }
+            Repeat::Yearly => {
+                for offset in 0..40 {
+                    let year = from.year + offset;
+                    if year > to.year {
+                        break;
+                    }
+                    if let Some(candidate) = Date::new(year, self.date.month, self.date.day) {
+                        if candidate >= self.date && candidate >= from && candidate <= to {
+                            dates.push(candidate);
+                        }
+                    }
+                }
+            }
+        }
+        dates
+    }
+
     /// Whether this event happens on a date, allowing for its repeat rule.
     pub fn occurs_on(&self, date: Date) -> bool {
-        match self.repeat.period() {
-            None => self.date == date,
-            Some(period) => date >= self.date && (date.days() - self.date.days()) % period == 0,
-        }
+        !self.occurrences_between(date, date).is_empty()
     }
 
     /// The first date on or after `from` that this event happens on.
     pub fn first_on_or_after(&self, from: Date) -> Option<Date> {
-        match self.repeat.period() {
-            None => (self.date >= from).then_some(self.date),
-            Some(period) => {
-                if self.date >= from {
-                    return Some(self.date);
-                }
-                let gap = from.days() - self.date.days();
-                let remainder = gap % period;
-                let delta = if remainder == 0 {
-                    0
-                } else {
-                    period - remainder
-                };
-                Some(Date::from_days(from.days() + delta))
-            }
-        }
+        // A year and a day is longer than any gap between occurrences of a monthly or yearly rule.
+        let horizon = Date::from_days(from.days() + 366);
+        self.occurrences_between(from, horizon).into_iter().next()
     }
 }
 
@@ -312,21 +385,8 @@ impl Calendar {
         }
         let mut found: Vec<(Date, &Event)> = Vec::new();
         for event in &self.events {
-            match event.repeat.period() {
-                None => {
-                    if event.date >= from && event.date <= to {
-                        found.push((event.date, event));
-                    }
-                }
-                Some(period) => {
-                    let Some(mut date) = event.first_on_or_after(from) else {
-                        continue;
-                    };
-                    while date <= to {
-                        found.push((date, event));
-                        date = Date::from_days(date.days() + period);
-                    }
-                }
+            for date in event.occurrences_between(from, to) {
+                found.push((date, event));
             }
         }
         found.sort_by_key(|(date, event)| {
@@ -350,10 +410,17 @@ impl Calendar {
                         if time < after {
                             // Today's occurrence has passed. A one-off is simply gone; a repeating
                             // event comes back one period later.
-                            return event
-                                .repeat
-                                .period()
-                                .map(|period| (Date::from_days(date.days() + period), event));
+                            // A repeating event comes back later; a monthly or yearly one comes back
+                            // on its next occurrence, which the walk below finds.
+                            return match event.repeat.fixed_period() {
+                                Some(period) => {
+                                    Some((Date::from_days(date.days() + period), event))
+                                }
+                                None => {
+                                    let after = Date::from_days(date.days() + 1);
+                                    event.first_on_or_after(after).map(|next| (next, event))
+                                }
+                            };
                         }
                     }
                 }
@@ -373,6 +440,39 @@ impl Calendar {
         let before = self.events.len();
         self.events.retain(|event| event.id != id);
         self.events.len() != before
+    }
+
+    /// The first day-of-month on or after `today`, for a monthly rule.
+    ///
+    /// The store does this arithmetic, not the model: "the 15th of every month" asked on 22 November
+    /// means 15 December, and a model asked to work that out has already been measured a day out.
+    pub fn next_monthly(today: Date, day: u32) -> Option<Date> {
+        for step in 0..24u32 {
+            let mut year = today.year;
+            let mut month = today.month + step;
+            while month > 12 {
+                month -= 12;
+                year += 1;
+            }
+            if let Some(candidate) = Date::new(year, month, day) {
+                if candidate >= today {
+                    return Some(candidate);
+                }
+            }
+        }
+        None
+    }
+
+    /// The first month-and-day on or after `today`, for a yearly rule.
+    pub fn next_yearly(today: Date, month: u32, day: u32) -> Option<Date> {
+        for offset in 0..8 {
+            if let Some(candidate) = Date::new(today.year + offset, month, day) {
+                if candidate >= today {
+                    return Some(candidate);
+                }
+            }
+        }
+        None
     }
 
     /// How many days separate two dates, signed: positive when `to` is later.
@@ -536,6 +636,80 @@ mod tests {
             calendar.next(date("2026-11-25"), None).unwrap().0.iso(),
             "2026-11-25"
         );
+    }
+
+    #[test]
+    fn a_monthly_rule_keeps_its_day_and_skips_a_month_without_one() {
+        let mut calendar = Calendar::default();
+        calendar.add_repeating("rent", date("2026-11-15"), None, Repeat::Monthly);
+        let quarter = calendar.range(date("2026-11-01"), date("2027-02-01"));
+        let days: Vec<String> = quarter.iter().map(|(date, _)| date.iso()).collect();
+        assert_eq!(days, vec!["2026-11-15", "2026-12-15", "2027-01-15"]);
+
+        // The 31st exists in some months and not others; a rule keeps the day it was given.
+        let mut end_of_month = Calendar::default();
+        end_of_month.add_repeating("invoice", date("2027-01-31"), None, Repeat::Monthly);
+        let spring = end_of_month.range(date("2027-01-01"), date("2027-06-01"));
+        let days: Vec<String> = spring.iter().map(|(date, _)| date.iso()).collect();
+        assert_eq!(days, vec!["2027-01-31", "2027-03-31", "2027-05-31"]);
+    }
+
+    #[test]
+    fn the_store_resolves_a_day_of_month_and_a_month_and_day() {
+        let today = date("2026-11-22");
+        assert_eq!(
+            Calendar::next_monthly(today, 15).unwrap().iso(),
+            "2026-12-15"
+        );
+        assert_eq!(
+            Calendar::next_monthly(today, 22).unwrap().iso(),
+            "2026-11-22"
+        );
+        assert_eq!(
+            Calendar::next_monthly(today, 31).unwrap().iso(),
+            "2026-12-31"
+        );
+        assert_eq!(
+            Calendar::next_monthly(today, 30).unwrap().iso(),
+            "2026-11-30"
+        );
+        // 4 March has already passed this year, so the next one is next year.
+        assert_eq!(
+            Calendar::next_yearly(today, 3, 4).unwrap().iso(),
+            "2027-03-04"
+        );
+        // 30 November is still ahead.
+        assert_eq!(
+            Calendar::next_yearly(today, 11, 30).unwrap().iso(),
+            "2026-11-30"
+        );
+        // 29 February is resolved to the next leap year, not to 28 February.
+        assert_eq!(
+            Calendar::next_yearly(today, 2, 29).unwrap().iso(),
+            "2028-02-29"
+        );
+    }
+
+    #[test]
+    fn a_yearly_rule_keeps_its_date_and_finds_the_next_one() {
+        let mut calendar = Calendar::default();
+        calendar.add_repeating("insurance", date("2026-03-04"), None, Repeat::Yearly);
+        assert_eq!(calendar.day(date("2027-03-04")).len(), 1);
+        assert_eq!(calendar.day(date("2027-03-05")).len(), 0);
+        // After this year's date, the next occurrence is next year.
+        let (when, _) = calendar.next(date("2026-03-05"), None).unwrap();
+        assert_eq!(when.iso(), "2027-03-04");
+        assert_eq!(
+            calendar.next(date("2026-03-04"), None).unwrap().0.iso(),
+            "2026-03-04"
+        );
+
+        // 29 February happens only in a leap year.
+        let mut leap = Calendar::default();
+        leap.add_repeating("review", date("2028-02-29"), None, Repeat::Yearly);
+        assert_eq!(leap.day(date("2028-02-29")).len(), 1);
+        assert_eq!(leap.day(date("2029-02-28")).len(), 0);
+        assert_eq!(leap.day(date("2032-02-29")).len(), 1);
     }
 
     #[test]

@@ -96,6 +96,51 @@ fn handle(calendar: &mut Calendar, value: &Value, today: Option<Date>) -> Value 
             let date = match resolved {
                 Some(Ok(date)) => date,
                 Some(Err(error)) => return json!({"ok": false, "error": error}),
+                // A monthly rule names a day of the month, a yearly one a month and a day; the store
+                // works out the first date from today, as it does for a weekday.
+                None if value
+                    .get("day_of_month")
+                    .and_then(Value::as_str)
+                    .is_some_and(|text| !text.trim().is_empty()) =>
+                {
+                    let day = value
+                        .get("day_of_month")
+                        .and_then(Value::as_str)
+                        .and_then(|text| text.trim().parse::<u32>().ok());
+                    match (day, today) {
+                        (Some(day), Some(today)) => match Calendar::next_monthly(today, day) {
+                            Some(date) => date,
+                            None => {
+                                return json!({"ok": false, "error": "day_of_month must be 1 to 31"})
+                            }
+                        },
+                        _ => return json!({"ok": false, "error": "day_of_month needs today"}),
+                    }
+                }
+                None if value
+                    .get("month_day")
+                    .and_then(Value::as_str)
+                    .is_some_and(|text| !text.trim().is_empty()) =>
+                {
+                    let text = value.get("month_day").and_then(Value::as_str).unwrap_or("");
+                    let parsed = text.split_once('-').and_then(|(month, day)| {
+                        Some((
+                            month.trim().parse::<u32>().ok()?,
+                            day.trim().parse::<u32>().ok()?,
+                        ))
+                    });
+                    match (parsed, today) {
+                        (Some((month, day)), Some(today)) => {
+                            match Calendar::next_yearly(today, month, day) {
+                                Some(date) => date,
+                                None => {
+                                    return json!({"ok": false, "error": "month_day must be MM-DD"})
+                                }
+                            }
+                        }
+                        _ => return json!({"ok": false, "error": "month_day must be MM-DD"}),
+                    }
+                }
                 None => match value
                     .get("date")
                     .and_then(Value::as_str)

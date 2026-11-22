@@ -90,8 +90,10 @@ Rules:
   empty. The calendar works the date out.
 - If the message gives a date without a weekday ("30 November", "4 December"), put it in date as
   YYYY-MM-DD and leave weekday empty.
-- If the message says it repeats ("every Monday", "every day"), put "weekly" or "daily" in repeat;
-  otherwise leave repeat empty. The date is the first occurrence.
+- If the message says it repeats, put the rule in repeat and leave date empty; the calendar works the
+  first date out. "every Monday" is weekly with weekday monday; "every day" is daily; "the 15th of
+  every month" is monthly with day_of_month 15; "every 4 March" is yearly with month_day 03-04.
+  Otherwise leave repeat empty and give the date.
 - Do not extract questions, requests or general knowledge. A message with nothing to store gives
   {"facts":[],"events":[]}.
 - Never invent a value, an entity, a date or a time."""
@@ -125,6 +127,8 @@ ACTION_SCHEMA = {
         "weekday": {"type": "string"},
         "time": {"type": "string"},
         "repeat": {"type": "string"},
+        "day_of_month": {"type": "string"},
+        "month_day": {"type": "string"},
         "from": {"type": "string"},
         "to": {"type": "string"},
         "after": {"type": "string"},
@@ -162,8 +166,18 @@ EXTRACT_SCHEMA = {
                     "weekday": {"type": "string"},
                     "time": {"type": "string"},
                     "repeat": {"type": "string"},
+                    "day_of_month": {"type": "string"},
+                    "month_day": {"type": "string"},
                 },
-                "required": ["title", "date", "weekday", "time", "repeat"],
+                "required": [
+                    "title",
+                    "date",
+                    "weekday",
+                    "time",
+                    "repeat",
+                    "day_of_month",
+                    "month_day",
+                ],
             },
         },
     },
@@ -298,6 +312,23 @@ def existing_relation(memory, entity, relation):
     return candidates[0] if len(candidates) == 1 else None
 
 
+def stem(word):
+    """A crude stem, enough to see "renews" and "renewal" as the same word.
+
+    Title grounding compares words to the user's message; a model writing "insurance renewal" for
+    "insurance renews" is naming the same thing, and refusing it lost the event.
+    """
+    for suffix in ("ation", "ment", "ing", "ed", "es", "s", "al", "ly"):
+        if len(word) > len(suffix) + 3 and word.endswith(suffix):
+            return word[: -len(suffix)]
+    return word
+
+
+def title_grounded(title, said):
+    said_stems = {stem(word) for word in words(said)}
+    return all(stem(word) in said_stems for word in words(title))
+
+
 def weekday_in(text):
     """The one weekday named in a message, if exactly one is.
 
@@ -341,17 +372,33 @@ def store_facts_and_events(args, model, memory, calendar, history, line, today):
         )
     for event in events:
         title = str(event.get("title", ""))
-        if not words(title) <= words(said):
+        if not title_grounded(title, said):
             calls.append(("event-refused", title, event.get("date"), event.get("time")))
             continue
         said_weekday = weekday_in(line)
+        repeat = str(event.get("repeat", "")).strip().lower()
         # A rescheduled event is the same event at a new time, so the latest statement replaces the
         # earlier one. Without this a reschedule leaves two dentist appointments in the calendar.
         canonical_title = " ".join(title.lower().split())
-        for existing in calendar.call({"action": "events"}).get("events", []):
-            if " ".join(str(existing["title"]).lower().split()) == canonical_title:
-                calendar.call({"action": "cancel_event", "id": existing["id"]})
-                calls.append(("event-replaced", title, None, existing["date"]))
+        existing_events = calendar.call({"action": "events"}).get("events", [])
+        same = [
+            event
+            for event in existing_events
+            if " ".join(str(event["title"]).lower().split()) == canonical_title
+        ]
+        if not same and is_correction(line):
+            # A reschedule may be titled a little differently ("dentist" for "dentist appointment");
+            # during a correction, one event sharing a word is the event being moved.
+            new_words = set(words(title))
+            shared = [
+                event
+                for event in existing_events
+                if new_words & set(words(str(event["title"])))
+            ]
+            same = shared if len(shared) == 1 else []
+        for existing in same:
+            calendar.call({"action": "cancel_event", "id": existing["id"]})
+            calls.append(("event-replaced", title, None, existing["date"]))
         result = calendar.call(
             {
                 "action": "add_event",
@@ -359,7 +406,10 @@ def store_facts_and_events(args, model, memory, calendar, history, line, today):
                 "date": "" if said_weekday else str(event.get("date", "")),
                 "weekday": said_weekday or str(event.get("weekday", "")),
                 "time": str(event.get("time", "")),
-                "repeat": str(event.get("repeat", "")),
+                "repeat": repeat,
+                # Only the field the rule uses is passed: the extractor fills both.
+                "day_of_month": str(event.get("day_of_month", "")) if repeat == "monthly" else "",
+                "month_day": str(event.get("month_day", "")) if repeat == "yearly" else "",
             }
         )
         calls.append(
@@ -410,6 +460,8 @@ def dispatch(action, fields, memory, calendar, line):
             "weekday": str(fields.get("weekday", "")),
             "time": str(fields.get("time", "")),
             "repeat": str(fields.get("repeat", "")),
+            "day_of_month": str(fields.get("day_of_month", "")),
+            "month_day": str(fields.get("month_day", "")),
         }
         result = calendar.call(request)
         return result, {"tool": "add_event", "ok": bool(result.get("ok")), "event": result.get("event")}
@@ -471,7 +523,8 @@ def known_vocabulary(memory, calendar):
     if calendar:
         for event in calendar.call({"action": "events"}).get("events", []):
             known |= words(event["title"]) | words(event["date"]) | words(event["weekday"])
-    return known
+    # Compare stems, so "renew" matches the stored "renewal".
+    return {stem(word) for word in known}
 
 
 def names_something_unknown(question, known):
@@ -489,7 +542,7 @@ def names_something_unknown(question, known):
         # A question about a date is answered by listing that date, whatever else it says.
         return False
     for word in question_words - FILLER_WORDS - CALENDAR_TRIGGERS:
-        if word not in known:
+        if stem(word) not in known:
             return True
     return False
 

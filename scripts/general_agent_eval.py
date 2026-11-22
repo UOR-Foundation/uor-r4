@@ -85,6 +85,24 @@ RECURRENCE = [
     ("How many standups are there before 15 December?", "4", False),
 ]
 
+PERIODIC_EVENTS = [
+    "My rent is due on the 15th of every month.",
+    "My car insurance renews every 4 March.",
+    "I have a standup every Monday at 9am.",
+]
+
+PERIODIC = [
+    ("When is my rent due next?", "15 december", False),
+    ("What is on 15 January?", "rent", False),
+    # The year is not needed: "every March 4th" answers when a yearly rule falls.
+    ("When does my insurance renew?", "4 march", False),
+    # A third month out, to show the rule is walked rather than copied.
+    ("What is on 15 February?", "rent", False),
+    # 1 March 2027 is a Monday, so the weekly rule puts a standup there; 2 March is a Tuesday.
+    ("What is on 1 March?", "standup", False),
+    ("What is on 2 March?", "", True),
+]
+
 # Questions that need both stores in one answer, or arithmetic over two stored dates.
 COMPOSE = [
     ("How many days after my dentist appointment is the team review?", "5", False),
@@ -239,6 +257,23 @@ def routing(rows):
     return {"memory_actions": memory, "calendar_actions": calendar}
 
 
+def periodic_suite():
+    """Monthly and yearly rules, asked about dates the store never wrote down individually."""
+    script = PERIODIC_EVENTS + FILLER + [question for question, _, _ in PERIODIC]
+    text = "\n".join(script) + "\n"
+    rows, seconds = run(text)
+    plain, _ = run(text, model_only=True)
+    results = score(rows, PERIODIC)
+    return {
+        "suite": "periodic",
+        "correct": sum(r["ok"] for r in results),
+        "questions": len(PERIODIC),
+        "model_only_correct": sum(r["ok"] for r in score(plain, PERIODIC)),
+        "seconds": round(seconds, 1),
+        "rows": results,
+    }
+
+
 def recurrence_suite():
     """A weekly rule, asked about dates it does not store one by one."""
     script = RECURRING + FILLER + [question for question, _, _ in RECURRENCE]
@@ -316,7 +351,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--suite",
-        choices=["mixed", "memory", "compose", "recurrence", "all"],
+        choices=["mixed", "memory", "compose", "recurrence", "periodic", "all"],
         default="all",
     )
     parser.add_argument("--out", default="/tmp/opencode/general-agent-eval.json")
@@ -328,6 +363,15 @@ def main():
     NO_THINKING = args.no_thinking
 
     report = {"schema": "uor-r4.general-agent-eval/1", "today": TODAY}
+    if args.suite in ("periodic", "all"):
+        report["periodic"] = periodic_suite()
+        periodic = report["periodic"]
+        print(
+            f"periodic  {periodic['correct']}/{periodic['questions']}"
+            f"  model-only {periodic['model_only_correct']}/{periodic['questions']}"
+            f"  {periodic['seconds']}s",
+            flush=True,
+        )
     if args.suite in ("recurrence", "all"):
         report["recurrence"] = recurrence_suite()
         recurring = report["recurrence"]
@@ -364,7 +408,7 @@ def main():
         )
 
     json.dump(report, open(args.out, "w"), indent=1)
-    for key in ("mixed", "compose", "recurrence", "memory"):
+    for key in ("mixed", "compose", "recurrence", "periodic", "memory"):
         if key not in report:
             continue
         for row in report[key]["rows"]:
