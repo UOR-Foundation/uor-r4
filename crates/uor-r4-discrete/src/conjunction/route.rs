@@ -88,6 +88,9 @@ pub struct Way {
     /// Told turns read as a frame told with them ([`super::Asked::bound`]).
     pub bound: u32,
     pub asked: Option<Routed>,
+    /// The reply was left unread: the turn read asks of told turns and the
+    /// one it asks of is not told ([`super::Asked::untold`]).
+    pub unread: bool,
 }
 
 /// Tokens two sorted turns share.

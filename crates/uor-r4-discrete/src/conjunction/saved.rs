@@ -1003,6 +1003,111 @@ mod tests {
         Ok(())
     }
 
+    /// As [`two_asked_stream`] with values of three tokens, so that a copy
+    /// reads on more often than it ends: TRAIN tells `BOS 10 11 12 v 20 21`
+    /// and `13 14 40 w 20 21`, then asks `30 12 22` and answers `12 v`, or
+    /// asks `31 40 22` and answers `40 w`.
+    fn long_value_stream() -> (Vec<u32>, Vec<usize>) {
+        let mut tokens = Vec::new();
+        let mut eligible = Vec::new();
+        for index in 0..32u32 {
+            let v = [50 + index, 82 + index, 114 + index];
+            let w = [146 + index, 178 + index, 210 + index];
+            tokens.extend([0, 10, 11, 12, v[0], v[1], v[2], 20, 21, 1]);
+            tokens.extend([13, 14, 40, w[0], w[1], w[2], 20, 21, 1]);
+            let at = tokens.len() + 3;
+            if index % 2 == 0 {
+                tokens.extend([30, 12, 22, 12, v[0], v[1], v[2], 1]);
+            } else {
+                tokens.extend([31, 40, 22, 40, w[0], w[1], w[2], 1]);
+            }
+            eligible.extend(at..at + 5);
+        }
+        (tokens, eligible)
+    }
+
+    #[test]
+    fn a_reply_is_left_unread_where_the_turn_asked_of_is_not_told() -> Result<()> {
+        let (tokens, eligible) = long_value_stream();
+        let (reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
+        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
+        let ask = |told: &[&[u32]], turn: &[u32]| {
+            let mut prompt = told.concat();
+            prompt.extend(turn);
+            let (reply, _, way) = reader.reply_routed(&prompt, 8);
+            (reply, way.unread)
+        };
+        // Each kept question reads frames of its own told turn alone.
+        let reads = reader.asked.binding_reads(&reader.ladder, 8);
+        let kept = reader.asked.routes().len();
+        assert_eq!(kept, 2);
+        for turn in 0..kept {
+            assert!(reads.chunks(kept).any(|frame| frame[turn]));
+            assert!(reads.chunks(kept).all(|frame| !(frame[0] && frame[1])));
+        }
+        // Told as TRAIN told: each kept question gives its told turn's value.
+        assert_eq!(
+            ask(&[&first, &second], &[30, 12, 22]),
+            (vec![12, 242, 243, 244, 1], false)
+        );
+        assert_eq!(
+            ask(&[&first, &second], &[31, 40, 22]),
+            (vec![40, 245, 246, 247, 1], false)
+        );
+        // The first turn told twice and the second never: the first
+        // question is read as before, and the second is left unread.
+        assert_eq!(
+            ask(&[&first, &first], &[30, 12, 22]),
+            (vec![12, 242, 243, 244, 1], false)
+        );
+        assert_eq!(ask(&[&first, &first], &[31, 40, 22]), (vec![1], true));
+        // Not caught: the first question asked where the second turn alone
+        // is told is read by a row kept for an empty read, which gives the
+        // second turn's value. A reply that holds a told run whole is
+        // never left unread, so a crossed value stands.
+        assert_eq!(
+            ask(&[&second, &second], &[30, 12, 22]),
+            (vec![12, 245, 246, 247, 1], false)
+        );
+        // A turn TRAIN never asked is not a kept turn, and is read as it is.
+        let (_, unread) = ask(&[&first, &first], &[35, 36, 22]);
+        assert!(!unread);
+        // The batch read leaves the same replies unread.
+        let prompts = [
+            [&first[..], &second, &[31, 40, 22]].concat(),
+            [&first[..], &first, &[31, 40, 22]].concat(),
+        ];
+        let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
+        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
+        assert_eq!(batch.replies, [vec![40, 245, 246, 247, 1], vec![1]]);
+        assert_eq!(
+            batch.ways.iter().map(|way| way.unread).collect::<Vec<_>>(),
+            [false, true]
+        );
+        // What the batch read itself is not changed: the reply the reader
+        // gave stands beside the one left unread.
+        assert_ne!(batch.reads[1].reply, [1]);
+        Ok(())
+    }
+
     #[test]
     fn a_turn_is_read_as_a_kept_turn_of_the_told_turn_it_asks_of() -> Result<()> {
         // The second question is the longer, and holds 12, a name of the
@@ -1110,10 +1215,7 @@ mod tests {
         assert!(batch.routed >= 3 && batch.placing == 8);
         for (index, prompt) in prompts.iter().enumerate() {
             let (reply, _, way) = reader.reply_routed(prompt, 8);
-            assert_eq!(
-                (&batch.reads[index].reply, batch.ways[index]),
-                (&reply, way)
-            );
+            assert_eq!((&batch.replies[index], batch.ways[index]), (&reply, way));
         }
         // A batch reader that cannot tell a first place read from a row
         // kept for an empty read: the host looks each one up, and nothing

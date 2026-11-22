@@ -30,8 +30,12 @@ use std::sync::Arc;
 /// reader starts with none.
 #[derive(Debug, Default)]
 pub(super) struct Bound {
-    kept: std::sync::Mutex<HashMap<usize, Arc<Vec<Option<usize>>>>>,
+    kept: std::sync::Mutex<HashMap<usize, Told>>,
 }
+
+/// The frame each frame's told turns are read as, and whether each kept
+/// turn reads each frame (`frame * kept turns + kept turn`).
+type Told = (Arc<Vec<Option<usize>>>, Arc<Vec<bool>>);
 
 impl Clone for Bound {
     fn clone(&self) -> Self {
@@ -187,9 +191,71 @@ impl Asked {
     /// reader's own reads, `limit` tokens a reply. Read once a limit and
     /// kept beside the reader.
     pub fn bindings(&self, ladder: &Ladder, limit: usize) -> Arc<Vec<Option<usize>>> {
+        let (bindings, _) = self.cotold(ladder, limit);
+        bindings
+    }
+    /// Whether each kept turn reads the binding run told in each frame, at
+    /// `frame * kept turns + kept turn`, by this reader's own reads
+    /// ([`Asked::bindings`]). Empty where nothing binds
+    /// ([`Asked::binds`]).
+    pub fn binding_reads(&self, ladder: &Ladder, limit: usize) -> Arc<Vec<bool>> {
+        let (_, reads) = self.cotold(ladder, limit);
+        reads
+    }
+    /// Whether the reply to `prompt` is left unread: the asked turn is a
+    /// kept turn that reads told turns, and the one it asks of is not
+    /// told. `prompt` is the prompt read in the end, its told turns as the
+    /// frames they are read as, and `reads(frame, kept)` tells whether the
+    /// kept turn reads a run told in that frame
+    /// ([`Asked::binding_reads`]).
+    ///
+    /// A kept turn that reads no frame asks of no told turn, and is read
+    /// as it is. One that reads a frame is told of where a told turn of
+    /// the prompt stands as a frame it reads. Where none does the reply
+    /// can hold no told value but by another reading, and it is kept only
+    /// where it holds whole a run some told turn tells: a value read from
+    /// what was told is never left unread, whatever the frames say.
+    pub fn untold(
+        &self,
+        prompt: &[u32],
+        reply: &[u32],
+        reads: &dyn Fn(usize, usize) -> bool,
+    ) -> bool {
+        let routes = self.routes();
+        let frames = self.frames();
+        if !self.binds() {
+            return false;
+        }
+        let turn = self.turn(prompt, prompt.len());
+        let Some(kept) = (0..routes.len()).find(|&kept| routes.turn(kept) == turn) else {
+            return false;
+        };
+        if !(0..frames.len()).any(|frame| reads(frame, kept)) {
+            return false;
+        }
+        let told = &prompt[..prompt.len() - turn.len()];
+        let stands: Vec<(usize, &[u32])> = told_turns(told, self.eos)
+            .into_iter()
+            .filter_map(|turn| frames.stands(turn))
+            .collect();
+        if stands.iter().any(|&(frame, _)| reads(frame, kept)) {
+            return false;
+        }
+        let tells = frames.told_of(told);
+        let held = stands
+            .iter()
+            .map(|&(_, run)| run)
+            .chain(tells.iter().flat_map(|(_, runs)| runs.iter().copied()))
+            .any(|run| holds(reply, run));
+        !held
+    }
+    /// The bindings ([`Asked::bindings`]) and the reads they are chosen
+    /// by ([`Asked::binding_reads`]), read once a limit and kept beside
+    /// the reader.
+    fn cotold(&self, ladder: &Ladder, limit: usize) -> Told {
         let known = self.cotold.kept.lock().ok();
-        if let Some(bindings) = known.and_then(|held| held.get(&limit).cloned()) {
-            return bindings;
+        if let Some(told) = known.and_then(|held| held.get(&limit).cloned()) {
+            return told;
         }
         let kept = self.routes().len();
         let run = self.binding_run();
@@ -207,11 +273,11 @@ impl Asked {
         } else {
             self.bindings_by(&|frame, turn| reads[frame * kept + turn])
         };
-        let bindings = Arc::new(bindings);
+        let told: Told = (Arc::new(bindings), Arc::new(reads));
         if let Ok(mut known) = self.cotold.kept.lock() {
-            known.insert(limit, Arc::clone(&bindings));
+            known.insert(limit, told.clone());
         }
-        bindings
+        told
     }
     /// The prompt with every told turn read as the frame told with it that
     /// more kept turns read ([`Asked::bindings`]), and how many were.

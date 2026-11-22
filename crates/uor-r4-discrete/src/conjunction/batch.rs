@@ -8,7 +8,8 @@
 //! the asked turn's place. From those replies each kept turn is placed and
 //! the asked turn's route chosen, by the choice the host makes
 //! ([`Asked::routed_by`]). A second batch reads the prompts that were
-//! routed.
+//! routed. Last, a reply to a turn whose told turn is not told is left
+//! unread ([`Asked::untold`]), by the reads that bind the frames.
 use super::{route, Asked};
 use crate::Result;
 
@@ -42,6 +43,9 @@ pub struct Seen<'a> {
 pub struct Batch<T> {
     /// The prompt each reply was read after, one a prompt given.
     pub prompts: Vec<Vec<u32>>,
+    /// The reply to each prompt: the EOS alone where it was left unread
+    /// ([`route::Way::unread`]), and what was read where it was not.
+    pub replies: Vec<Vec<u32>>,
     /// The read of each prompt.
     pub reads: Vec<T>,
     pub ways: Vec<route::Way>,
@@ -69,20 +73,18 @@ pub fn routed<T: Clone>(
         .iter()
         .map(|prompt| asked.frames().route(prompt))
         .collect();
-    // The frames bound ([`Asked::bindings`]), where a told turn of some
-    // prompt stands as a frame: one batch reads every kept turn after the
-    // binding run told in every frame.
-    let stands = |prompt: &[u32]| {
-        super::cotold::told_turns(prompt, asked.eos())
-            .into_iter()
-            .any(|turn| asked.frames().stands(turn).is_some())
-    };
-    let binding = if framed.iter().any(|(prompt, _)| stands(prompt)) {
-        asked.binding_asks()
-    } else {
+    // The frames bound ([`Asked::bindings`]) and which kept turn reads
+    // which frame ([`Asked::binding_reads`]): one batch reads every kept
+    // turn after the binding run told in every frame. A told turn that
+    // stands as a frame is bound by them, and a reply to a kept turn is
+    // left unread by them ([`Asked::untold`]).
+    let binding = if framed.is_empty() {
         Vec::new()
+    } else {
+        asked.binding_asks()
     };
     let mut bindings: Vec<Option<usize>> = Vec::new();
+    let mut binding_reads: Vec<bool> = Vec::new();
     if !binding.is_empty() {
         let asks: Vec<&[u32]> = binding.iter().map(Vec::as_slice).collect();
         let reads = read(&asks)?;
@@ -97,10 +99,14 @@ pub fn routed<T: Clone>(
             ));
         }
         let run = asked.binding_run();
-        bindings = asked.bindings_by(&|frame, kept| {
-            let read = seen(&reads[frame * routes.len() + kept]);
-            read.rows && super::cotold::holds(read.reply, &run)
-        });
+        binding_reads = reads
+            .iter()
+            .map(|read| {
+                let read = seen(read);
+                read.rows && super::cotold::holds(read.reply, &run)
+            })
+            .collect();
+        bindings = asked.bindings_by(&|frame, kept| binding_reads[frame * routes.len() + kept]);
     }
     let framed: Vec<(Vec<u32>, u32, u32)> = framed
         .iter()
@@ -174,6 +180,7 @@ pub fn routed<T: Clone>(
             told: *told_frames,
             bound: *told_bound,
             asked: how.as_ref().map(|(_, how)| *how),
+            unread: false,
         });
         match how {
             Some((tokens, _)) => {
@@ -198,8 +205,24 @@ pub fn routed<T: Clone>(
             reads[index] = read;
         }
     }
+    // A reply to a turn whose told turn is not told is left unread.
+    let mut replies = Vec::with_capacity(reads.len());
+    for (index, read) in reads.iter().enumerate() {
+        let reply = seen(read).reply;
+        let unread = !binding_reads.is_empty()
+            && asked.untold(&finals[index], reply, &|frame, kept| {
+                binding_reads[frame * routes.len() + kept]
+            });
+        ways[index].unread = unread;
+        replies.push(if unread {
+            vec![asked.eos()]
+        } else {
+            reply.to_vec()
+        });
+    }
     Ok(Batch {
         prompts: finals,
+        replies,
         reads,
         ways,
         placing: placing.len(),

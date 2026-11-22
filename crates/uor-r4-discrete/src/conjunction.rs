@@ -2124,7 +2124,9 @@ impl Asked {
     /// As [`Asked::reply_traced`] with the routes taken first, and the
     /// routes: every told turn is read as its nearest frame
     /// ([`route::Frames::route`]), then the asked turn as [`Asked::routed`]
-    /// reads it.
+    /// reads it. A reply to a turn whose told turn is not told
+    /// ([`Asked::untold`]) is left unread: it is the EOS alone, and its
+    /// trace opens with `unread`.
     pub fn reply_routed(
         &self,
         ladder: &Ladder,
@@ -2134,11 +2136,19 @@ impl Asked {
         let (prompt, told, bound) = self.told_read(ladder, prompt, limit);
         let routed = self.routed(ladder, &prompt, limit);
         let read = routed.as_ref().map_or(&prompt, |(tokens, _)| tokens);
-        let (reply, _, trace) = self.reply_traced(ladder, read, limit);
+        let (mut reply, _, mut trace) = self.reply_traced(ladder, read, limit);
+        let reads = self.binding_reads(ladder, limit);
+        let kept = self.routes().len();
+        let unread = self.untold(read, &reply, &|frame, turn| reads[frame * kept + turn]);
+        if unread {
+            reply = vec![self.eos];
+            trace.insert(0, "unread".into());
+        }
         let way = route::Way {
             told,
             bound,
             asked: routed.map(|(_, how)| how),
+            unread,
         };
         (reply, trace, way)
     }

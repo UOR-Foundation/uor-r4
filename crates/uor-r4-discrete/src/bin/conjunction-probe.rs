@@ -1117,6 +1117,10 @@ fn reader(args: &[String]) -> Result<(), String> {
             }
         })
         .collect();
+    report["replies_left_unread"] = serde_json::json!(traces
+        .iter()
+        .filter(|trace| trace.first().is_some_and(|named| named == "unread"))
+        .count());
     report["trace"] = serde_json::json!(traces);
     if routed {
         // One line a row: the kept turn, the distance, the tied turns and
@@ -1186,7 +1190,7 @@ fn reader(args: &[String]) -> Result<(), String> {
             .enumerate()
             .filter(|&(index, prompt)| {
                 let (reply, _, way) = reader.reply_routed(prompt, limit);
-                reply != batch.reads[index].reply || way != batch.ways[index]
+                reply != batch.replies[index] || way != batch.ways[index]
             })
             .count());
         report["batch_placing"] = serde_json::json!(batch.placing);
@@ -1518,7 +1522,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         let differs = [
             *way != gpu.ways[index],
             *read != gpu.prompts[index],
-            *reply != seen.reply || *routed_reply != seen.reply,
+            *reply != seen.reply || *routed_reply != gpu.replies[index],
             *words != seen.words,
             *empty != seen.empty,
             // The kernel's mark against the host's look at the same place.
@@ -1542,12 +1546,12 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         });
         count
     };
-    let gpu_count = counted(gpu.reads.iter().map(|read| &read.reply).collect(), &panel);
+    let gpu_count = counted(gpu.replies.iter().collect(), &panel);
     let host_count = counted(replied.iter().map(|(reply, _, _)| reply).collect(), &panel);
     let mut shifted = panel.clone();
     let turn = usize::from(!shifted.is_empty());
     shifted.rotate_left(turn);
-    let shifted_count = counted(gpu.reads.iter().map(|read| &read.reply).collect(), &shifted);
+    let shifted_count = counted(gpu.replies.iter().collect(), &shifted);
     let route = |way: &conjunction::route::Way| match way.asked {
         Some(how) => serde_json::json!([how.turn, how.distance, how.tied, how.next]),
         None => serde_json::Value::Null,
@@ -1567,7 +1571,9 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "gpu_prompts_read_to_bind_the_told_turns": gpu.binding,
         "bound": gpu.ways.iter().map(|way| way.bound).collect::<Vec<_>>(),
         "first_places_looked_up_on_the_host": gpu.looked_up,
-        "replies": gpu.reads.iter().map(|read| read.reply.clone()).collect::<Vec<_>>(),
+        "replies": gpu.replies,
+        "replies_left_unread": gpu.ways.iter().filter(|way| way.unread).count(),
+        "host_replies_left_unread": replied.iter().filter(|(_, _, way)| way.unread).count(),
         "routes": gpu.ways.iter().map(route).collect::<Vec<_>>(),
         "told": gpu.ways.iter().map(|way| way.told).collect::<Vec<_>>(),
         "gpu_prompts_read": status[0],
