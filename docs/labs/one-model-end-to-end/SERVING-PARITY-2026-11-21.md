@@ -66,3 +66,20 @@ such. The serving path no longer hides it.
 The ask-head arithmetic keeps its earlier reading (7,543 / 7,947 of 8,192 against the quantized
 reference); `fbs-pick` exports and compares the trunk only, so it cannot confirm or disturb that
 number.
+
+## The gate this run cannot answer
+
+The run's DEV panel — the 101,175 targets in `S6-*/config.json` and `samples.md` — was passed with
+`--dev` and lived in the pod's `/workspace` only. It was not written into the run directory, so it
+died with the pod. The two `samples.md` prompts are the only held-out prompts that survive.
+
+The next run must therefore:
+
+1. write the DEV split's `tokens.u16`, `response_mask.u8` and their SHA-256 into `OUT/dev/` before
+   step 0, so the teacher replies that the gate compares against outlive the pod; and
+2. record the dev source and hashes in `config.json`.
+
+Until then, teacher agreement, non-echo and novelty on held-out conversations cannot be measured for
+these checkpoints. A panel built now from the corpus would not be held out, because 0.22 epochs of
+uniform 512-token windows covered most of it and the sampler's windows were not recorded.
+
