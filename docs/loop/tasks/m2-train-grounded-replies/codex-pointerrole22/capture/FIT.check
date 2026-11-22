@@ -1,0 +1,17 @@
+FIT.md: OK
+FIT.utc: OK
+dispatch-inputs.sha256: OK
+dispatch-inputs.check: OK
+review-calibration.jq: OK
+independent-calibration-nothing.json: OK
+independent-calibration-home.json: OK
+capture-independent.check: OK
+writer-independent.check: OK
+../capture/QUESTION.sha256: OK
+../capture/CAPTURE.sha256: OK
+../capture/PRESEAL.sha256: OK
+../capture/predecessor-question-check.json: OK
+../writer/source-and-binary.sha256: OK
+../writer/source-tree.sha256: OK
+../writer/calibration/calibration.sha256: OK
+../writer/off-boundary/calibration.sha256: OK

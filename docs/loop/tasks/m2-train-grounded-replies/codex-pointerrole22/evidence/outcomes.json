@@ -1,0 +1,7307 @@
+{
+  "all": [
+    {
+      "arm": "native",
+      "pass": "first",
+      "rows": 384,
+      "exact": 128,
+      "stops": 64,
+      "continues": 64,
+      "exact_pairs": 64,
+      "home_copy": 384,
+      "home_release": 384,
+      "retry": 256,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        },
+        {
+          "value": "exhausted",
+          "n": 256
+        }
+      ],
+      "winners": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "user_question_ending",
+            "token": 960
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "user_question_ending",
+            "token": 1541
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "user_question_ending",
+            "token": 2911
+          },
+          "n": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "index": 13,
+            "expected": 1541,
+            "actual": 960
+          },
+          "n": 80
+        },
+        {
+          "value": {
+            "index": 14,
+            "expected": 1541,
+            "actual": 960
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 15,
+            "expected": 1541,
+            "actual": 960
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "index": 13,
+            "expected": 1541,
+            "actual": 2911
+          },
+          "n": 80
+        },
+        {
+          "value": {
+            "index": 14,
+            "expected": 1541,
+            "actual": 2911
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 15,
+            "expected": 1541,
+            "actual": 2911
+          },
+          "n": 32
+        }
+      ],
+      "delta": [
+        {
+          "value": 0,
+          "n": 256
+        },
+        {
+          "value": "both_exact",
+          "n": 128
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "pass": "returned",
+      "rows": 384,
+      "exact": 128,
+      "stops": 64,
+      "continues": 64,
+      "exact_pairs": 64,
+      "home_copy": 384,
+      "home_release": 384,
+      "retry": 256,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        },
+        {
+          "value": "exhausted",
+          "n": 256
+        }
+      ],
+      "winners": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "user_question_ending",
+            "token": 960
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "user_question_ending",
+            "token": 1541
+          },
+          "n": 128
+        },
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "user_question_ending",
+            "token": 2911
+          },
+          "n": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "index": 13,
+            "expected": 1541,
+            "actual": 960
+          },
+          "n": 80
+        },
+        {
+          "value": {
+            "index": 14,
+            "expected": 1541,
+            "actual": 960
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 15,
+            "expected": 1541,
+            "actual": 960
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "index": 13,
+            "expected": 1541,
+            "actual": 2911
+          },
+          "n": 80
+        },
+        {
+          "value": {
+            "index": 14,
+            "expected": 1541,
+            "actual": 2911
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 15,
+            "expected": 1541,
+            "actual": 2911
+          },
+          "n": 32
+        }
+      ],
+      "delta": [
+        {
+          "value": 0,
+          "n": 256
+        },
+        {
+          "value": "both_exact",
+          "n": 128
+        }
+      ]
+    },
+    {
+      "arm": "block",
+      "pass": "first",
+      "rows": 384,
+      "exact": 240,
+      "stops": 120,
+      "continues": 120,
+      "exact_pairs": 120,
+      "home_copy": 384,
+      "home_release": 384,
+      "retry": 256,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ],
+      "winners": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "source_role": "none",
+            "token": 1541
+          },
+          "n": 384
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "index": 18,
+            "expected": 317,
+            "actual": 16
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 18,
+            "expected": 3599,
+            "actual": 16
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 1581,
+            "actual": 1667
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 3561,
+            "actual": 1667
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 1608,
+            "actual": 2415
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 3904,
+            "actual": 2415
+          },
+          "n": 24
+        }
+      ],
+      "delta": [
+        {
+          "value": 3,
+          "n": 96
+        },
+        {
+          "value": "both_exact",
+          "n": 80
+        },
+        {
+          "value": "regressed",
+          "n": 48
+        },
+        {
+          "value": "resolved",
+          "n": 160
+        }
+      ]
+    },
+    {
+      "arm": "block",
+      "pass": "returned",
+      "rows": 384,
+      "exact": 240,
+      "stops": 120,
+      "continues": 120,
+      "exact_pairs": 120,
+      "home_copy": 384,
+      "home_release": 384,
+      "retry": 256,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ],
+      "winners": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "source_role": "none",
+            "token": 1541
+          },
+          "n": 384
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "index": 18,
+            "expected": 317,
+            "actual": 16
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 18,
+            "expected": 3599,
+            "actual": 16
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 1581,
+            "actual": 1667
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 3561,
+            "actual": 1667
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 1608,
+            "actual": 2415
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 3904,
+            "actual": 2415
+          },
+          "n": 24
+        }
+      ],
+      "delta": [
+        {
+          "value": 3,
+          "n": 96
+        },
+        {
+          "value": "both_exact",
+          "n": 80
+        },
+        {
+          "value": "regressed",
+          "n": 48
+        },
+        {
+          "value": "resolved",
+          "n": 160
+        }
+      ]
+    },
+    {
+      "arm": "assistant",
+      "pass": "first",
+      "rows": 384,
+      "exact": 128,
+      "stops": 64,
+      "continues": 64,
+      "exact_pairs": 64,
+      "home_copy": 384,
+      "home_release": 384,
+      "retry": 256,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        },
+        {
+          "value": "exhausted",
+          "n": 256
+        }
+      ],
+      "winners": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "first_assistant_job_token",
+            "token": 1541
+          },
+          "n": 384
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "index": 14,
+            "expected": 435,
+            "actual": 1146
+          },
+          "n": 80
+        },
+        {
+          "value": {
+            "index": 15,
+            "expected": 435,
+            "actual": 1146
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 435,
+            "actual": 1146
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "index": 14,
+            "expected": 435,
+            "actual": 1643
+          },
+          "n": 80
+        },
+        {
+          "value": {
+            "index": 15,
+            "expected": 435,
+            "actual": 1643
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 435,
+            "actual": 1643
+          },
+          "n": 32
+        }
+      ],
+      "delta": [
+        {
+          "value": 1,
+          "n": 256
+        },
+        {
+          "value": "both_exact",
+          "n": 128
+        }
+      ]
+    },
+    {
+      "arm": "assistant",
+      "pass": "returned",
+      "rows": 384,
+      "exact": 288,
+      "stops": 144,
+      "continues": 144,
+      "exact_pairs": 144,
+      "home_copy": 384,
+      "home_release": 384,
+      "retry": 256,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 384
+        }
+      ],
+      "winners": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "source_role": "first_assistant_job_token",
+            "token": 1541
+          },
+          "n": 384
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "index": 18,
+            "expected": 317,
+            "actual": 16
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 18,
+            "expected": 3599,
+            "actual": 16
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 1581,
+            "actual": 1667
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 3561,
+            "actual": 1667
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 1608,
+            "actual": 2415
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "index": 16,
+            "expected": 3904,
+            "actual": 2415
+          },
+          "n": 16
+        }
+      ],
+      "delta": [
+        {
+          "value": 3,
+          "n": 96
+        },
+        {
+          "value": "both_exact",
+          "n": 128
+        },
+        {
+          "value": "resolved",
+          "n": 160
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "exact": 128,
+          "stops": 64,
+          "continues": 64,
+          "exact_pairs": 64,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 128,
+          "stops": 64,
+          "continues": 64,
+          "exact_pairs": 64,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 80
+            },
+            {
+              "value": "regressed",
+              "n": 48
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 80
+            },
+            {
+              "value": "regressed",
+              "n": 48
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 128,
+          "exact": 128,
+          "stops": 64,
+          "continues": 64,
+          "exact_pairs": 64,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 128,
+          "stops": 64,
+          "continues": 64,
+          "exact_pairs": 64,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 80
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 32
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 80
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 32
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 48
+            },
+            {
+              "value": "resolved",
+              "n": 80
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 48
+            },
+            {
+              "value": "resolved",
+              "n": 80
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 128,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 80
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 32
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 48
+            },
+            {
+              "value": "resolved",
+              "n": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 80
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 32
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 80
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 32
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 48
+            },
+            {
+              "value": "resolved",
+              "n": 80
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 48
+            },
+            {
+              "value": "resolved",
+              "n": 80
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 128,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 80
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 32
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 128,
+          "exact": 80,
+          "stops": 40,
+          "continues": 40,
+          "exact_pairs": 40,
+          "home_copy": 128,
+          "home_release": 128,
+          "retry": 128,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 128
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 128
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 8
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 48
+            },
+            {
+              "value": "resolved",
+              "n": 80
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "wording": "w0",
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w0",
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w0",
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 20
+            },
+            {
+              "value": "regressed",
+              "n": 12
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 32,
+          "stops": 16,
+          "continues": 16,
+          "exact_pairs": 16,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 0,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [],
+          "delta": [
+            {
+              "value": "both_exact",
+              "n": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 960
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 960
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1146
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "user_question_ending",
+                "token": 2911
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 13,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 14,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 1541,
+                "actual": 2911
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 0,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "first",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "block",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1541
+                ],
+                "source_role": "none",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 32,
+          "exact": 0,
+          "stops": 0,
+          "continues": 0,
+          "exact_pairs": 0,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "exhausted",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 14,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 20
+            },
+            {
+              "value": {
+                "index": 15,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 4
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 435,
+                "actual": 1643
+              },
+              "n": 8
+            }
+          ],
+          "delta": [
+            {
+              "value": 1,
+              "n": 32
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "returned",
+          "rows": 32,
+          "exact": 20,
+          "stops": 10,
+          "continues": 10,
+          "exact_pairs": 10,
+          "home_copy": 32,
+          "home_release": 32,
+          "retry": 32,
+          "terminals": [
+            {
+              "value": "eos",
+              "n": 32
+            }
+          ],
+          "winners": [
+            {
+              "value": {
+                "winner": [
+                  2,
+                  7,
+                  0,
+                  0,
+                  0
+                ],
+                "source_role": "first_assistant_job_token",
+                "token": 1541
+              },
+              "n": 32
+            }
+          ],
+          "wrong": [
+            {
+              "value": {
+                "index": 18,
+                "expected": 317,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 18,
+                "expected": 3599,
+                "actual": 16
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1581,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3561,
+                "actual": 1667
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 1608,
+                "actual": 2415
+              },
+              "n": 2
+            },
+            {
+              "value": {
+                "index": 16,
+                "expected": 3904,
+                "actual": 2415
+              },
+              "n": 2
+            }
+          ],
+          "delta": [
+            {
+              "value": 3,
+              "n": 12
+            },
+            {
+              "value": "resolved",
+              "n": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
