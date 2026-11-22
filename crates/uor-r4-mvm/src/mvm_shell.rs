@@ -2135,6 +2135,12 @@ impl MvmSandbox {
                             format!("mkdir: cannot create directory '{raw_t}': File exists\n"),
                         );
                     }
+                    if Self::is_protected_guest_path(&norm) {
+                        return StageExecBytesOutcome::err(
+                            1,
+                            format!("mvm: refused mkdir on protected path '{norm}'\n"),
+                        );
+                    }
                     if !parents {
                         let parent = norm
                             .rsplit_once('/')
@@ -2163,6 +2169,12 @@ impl MvmSandbox {
                 }
                 for raw_t in targets {
                     let norm = Self::normalize_guest_path(cwd, raw_t);
+                    if Self::is_protected_guest_path(&norm) {
+                        return StageExecBytesOutcome::err(
+                            1,
+                            format!("rmdir: refusing to remove protected path '{norm}'\n"),
+                        );
+                    }
                     if !self.dirs.contains(&norm) {
                         return StageExecBytesOutcome::err(
                             1,
@@ -2174,7 +2186,7 @@ impl MvmSandbox {
                     let prefix = format!("{norm}/");
                     let non_empty = self.inodes.keys().any(|k| k.starts_with(&prefix))
                         || self.dirs.iter().any(|d| d.starts_with(&prefix));
-                    if non_empty || norm == "/" || norm == "/workspace" {
+                    if non_empty {
                         return StageExecBytesOutcome::err(
                             1,
                             format!("rmdir: failed to remove '{raw_t}': Directory not empty\n"),
@@ -2232,8 +2244,12 @@ impl MvmSandbox {
                         } else {
                             dst_norm.clone()
                         };
-                        self.ensure_parent_dirs(&target_root);
-                        self.dirs.insert(target_root.clone());
+                        if Self::is_protected_guest_path(&target_root) {
+                            return StageExecBytesOutcome::err(
+                                1,
+                                format!("mvm: refused copy to protected path '{target_root}'\n"),
+                            );
+                        }
                         let prefix = format!("{src_norm}/");
                         let child_dirs: Vec<String> = self
                             .dirs
@@ -2241,9 +2257,17 @@ impl MvmSandbox {
                             .filter(|d| d.starts_with(&prefix))
                             .cloned()
                             .collect();
-                        for cd in child_dirs {
+                        let mut dst_dirs = Vec::with_capacity(child_dirs.len());
+                        for cd in &child_dirs {
                             if let Some(rel) = cd.strip_prefix(&prefix) {
-                                self.dirs.insert(format!("{target_root}/{rel}"));
+                                let dst_cd = format!("{target_root}/{rel}");
+                                if Self::is_protected_guest_path(&dst_cd) {
+                                    return StageExecBytesOutcome::err(
+                                        1,
+                                        format!("mvm: refused copy to protected path '{dst_cd}'\n"),
+                                    );
+                                }
+                                dst_dirs.push(dst_cd);
                             }
                         }
                         let child_files: Vec<(String, u32, Vec<u8>)> = self
@@ -2254,6 +2278,22 @@ impl MvmSandbox {
                                 self.read_guest_file(k).map(|b| (k.clone(), ino.mode, b))
                             })
                             .collect();
+                        for (cf, _, _) in &child_files {
+                            if let Some(rel) = cf.strip_prefix(&prefix) {
+                                let out_p = format!("{target_root}/{rel}");
+                                if Self::is_protected_guest_path(&out_p) {
+                                    return StageExecBytesOutcome::err(
+                                        1,
+                                        format!("mvm: refused write to protected canonical path '{out_p}'\n"),
+                                    );
+                                }
+                            }
+                        }
+                        self.ensure_parent_dirs(&target_root);
+                        self.dirs.insert(target_root.clone());
+                        for dst_cd in dst_dirs {
+                            self.dirs.insert(dst_cd);
+                        }
                         for (cf, mode, bytes) in child_files {
                             if let Some(rel) = cf.strip_prefix(&prefix) {
                                 let out_p = format!("{target_root}/{rel}");
@@ -2447,7 +2487,7 @@ impl MvmSandbox {
                 }
                 for raw_f in files {
                     let norm = Self::normalize_guest_path(cwd, raw_f);
-                    if Self::is_protected_canonical_guest_path(&norm) {
+                    if Self::is_protected_guest_path(&norm) {
                         return StageExecBytesOutcome::err(
                             1,
                             format!("mvm: refused write to protected canonical path '{norm}'\n"),
@@ -2483,7 +2523,7 @@ impl MvmSandbox {
                 let mut updated_paths = Vec::new();
                 for &raw_t in &pos_args[1..] {
                     let norm = Self::normalize_guest_path(cwd, raw_t);
-                    if Self::is_protected_canonical_guest_path(&norm) {
+                    if Self::is_protected_guest_path(&norm) {
                         return StageExecBytesOutcome::err(
                             1,
                             format!("mvm: refused chmod on protected canonical path '{norm}'\n"),
@@ -2496,7 +2536,7 @@ impl MvmSandbox {
                             let prefix = format!("{norm}/");
                             for k in self.inodes.keys() {
                                 if k.starts_with(&prefix) {
-                                    if Self::is_protected_canonical_guest_path(k) {
+                                    if Self::is_protected_guest_path(k) {
                                         return StageExecBytesOutcome::err(
                                             1,
                                             format!(
@@ -2569,7 +2609,7 @@ impl MvmSandbox {
                     let base = target_raw.rsplit('/').next().unwrap_or("link");
                     link_norm = format!("{link_norm}/{base}");
                 }
-                if Self::is_protected_canonical_guest_path(&link_norm) {
+                if Self::is_protected_guest_path(&link_norm) {
                     return StageExecBytesOutcome::err(
                         1,
                         format!("mvm: refused write to protected canonical path '{link_norm}'\n"),
@@ -2582,16 +2622,7 @@ impl MvmSandbox {
                     );
                 }
                 if symlink {
-                    self.ensure_parent_dirs(&link_norm);
-                    self.inodes.insert(
-                        link_norm,
-                        GuestInode {
-                            mode: 0o120777,
-                            kind: InodeKind::Symlink {
-                                target: target_raw.to_string(),
-                            },
-                        },
-                    );
+                    self.write_symlink_inode(&link_norm, target_raw);
                     StageExecBytesOutcome::ok_empty()
                 } else {
                     let src_norm = Self::normalize_guest_path(cwd, target_raw);
@@ -3190,19 +3221,7 @@ impl MvmSandbox {
                                     self.ensure_parent_dirs(&dst);
                                     self.dirs.insert(dst);
                                 } else if ent.typeflag == b'2' {
-                                    if let Some(old) = self.inodes.remove(&dst) {
-                                        self.free_inode_sectors(&old);
-                                    }
-                                    self.ensure_parent_dirs(&dst);
-                                    self.inodes.insert(
-                                        dst,
-                                        GuestInode {
-                                            mode: 0o120777,
-                                            kind: InodeKind::Symlink {
-                                                target: ent.linkname,
-                                            },
-                                        },
-                                    );
+                                    self.write_symlink_inode(&dst, &ent.linkname);
                                 } else {
                                     if let Err(msg) = self.write_redirected_bytes(
                                         "/",
@@ -3277,7 +3296,7 @@ impl MvmSandbox {
                         out.extend_from_slice(&transformed);
                     } else {
                         let norm = Self::normalize_guest_path(cwd, &name);
-                        if !keep && Self::is_protected_canonical_guest_path(&norm) {
+                        if !keep && Self::is_protected_guest_path(&norm) {
                             return StageExecBytesOutcome::err(
                                 1,
                                 format!(
@@ -3297,8 +3316,8 @@ impl MvmSandbox {
                         {
                             return StageExecBytesOutcome::err(1, format!("{msg}\n"));
                         }
-                        if !keep && !Self::is_protected_canonical_guest_path(&norm) {
-                            self.inodes.remove(&norm);
+                        if !keep && !Self::is_protected_guest_path(&norm) {
+                            self.remove_inode_reclaiming(&norm);
                         }
                     }
                 }

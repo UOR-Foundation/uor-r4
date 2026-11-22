@@ -1500,6 +1500,23 @@ impl MvmSandbox {
         Ok(())
     }
 
+    pub(super) fn write_symlink_inode(&mut self, path: &str, target: &str) {
+        let norm = Self::normalize_guest_path("/", path);
+        self.ensure_parent_dirs(&norm);
+        if let Some(old) = self.inodes.remove(&norm) {
+            self.free_inode_sectors(&old);
+        }
+        self.inodes.insert(
+            norm,
+            GuestInode {
+                mode: 0o120777,
+                kind: InodeKind::Symlink {
+                    target: target.to_string(),
+                },
+            },
+        );
+    }
+
     fn resolve_symlink_step(link_path: &str, target: &str) -> String {
         if target.starts_with('/') {
             Self::normalize_guest_path("/", target)
@@ -1968,14 +1985,10 @@ impl MvmSandbox {
         }
         match inode.kind {
             InodeKind::Symlink { target } => {
-                self.ensure_parent_dirs(&to_guest);
-                self.inodes.insert(
-                    to_guest,
-                    GuestInode {
-                        mode: inode.mode,
-                        kind: InodeKind::Symlink { target },
-                    },
-                );
+                self.write_symlink_inode(&to_guest, &target);
+                if let Some(ino) = self.inodes.get_mut(&to_guest) {
+                    ino.mode = inode.mode;
+                }
             }
             InodeKind::Regular { .. } => {
                 let bytes = self.read_guest_file(&from_guest).unwrap_or_default();
@@ -3270,14 +3283,7 @@ impl MvmSandbox {
         for (norm, mut_kind) in staged_writes {
             match mut_kind {
                 StagedPolyglotWrite::Symlink(sym_target) => {
-                    self.ensure_parent_dirs(&norm);
-                    self.inodes.insert(
-                        norm,
-                        GuestInode {
-                            mode: 0o120777,
-                            kind: InodeKind::Symlink { target: sym_target },
-                        },
-                    );
+                    self.write_symlink_inode(&norm, &sym_target);
                 }
                 StagedPolyglotWrite::Regular { bytes, mode } => {
                     self.write_inode_with_mode(&norm, &bytes, mode)?;
@@ -5450,7 +5456,7 @@ impl MvmSandbox {
             17 => {
                 // SYS_getcwd(buf, size)
                 let bytes = p.cwd.as_bytes().to_vec();
-                if (a1 as usize) <= bytes.len() {
+                if (a1 as u128) <= (bytes.len() as u128) {
                     p.regs[10] = (-34i64) as u64; // -ERANGE
                 } else {
                     p.write_bytes(a0, &bytes)?;
@@ -5473,9 +5479,13 @@ impl MvmSandbox {
                 // SYS_mkdirat(dirfd, path, mode)
                 let raw = p.read_cstr(a1)?;
                 let norm = Self::normalize_guest_path(&p.cwd, &raw);
-                self.ensure_parent_dirs(&norm);
-                self.dirs.insert(norm);
-                p.regs[10] = 0;
+                if Self::is_protected_guest_path(&norm) {
+                    p.regs[10] = LINUX_EACCES as u64;
+                } else {
+                    self.ensure_parent_dirs(&norm);
+                    self.dirs.insert(norm);
+                    p.regs[10] = 0;
+                }
             }
             35 => {
                 // SYS_unlinkat(dirfd, path, flags)
@@ -5539,8 +5549,8 @@ impl MvmSandbox {
                         break;
                     }
                     if (o_creat || o_trunc || writable)
-                        && (Self::is_protected_canonical_guest_path(&norm)
-                            || Self::is_protected_canonical_guest_path(&target_norm))
+                        && (Self::is_protected_guest_path(&norm)
+                            || Self::is_protected_guest_path(&target_norm))
                     {
                         p.regs[10] = LINUX_EACCES as u64;
                         return Ok(None);
@@ -5603,7 +5613,7 @@ impl MvmSandbox {
             61 => {
                 // SYS_getdents64(fd, dirp, count)
                 let fd = a0 as i32;
-                let max_bytes = a2 as usize;
+                let max_bytes = usize::try_from(a2).unwrap_or(usize::MAX).min(1024 * 1024);
                 let mut out_buf: Vec<u8> = Vec::new();
                 {
                     let Some(FdKind::Directory { entries, index }) = p.fds.get_mut(&fd) else {
@@ -5658,7 +5668,19 @@ impl MvmSandbox {
                             return Ok(None);
                         }
                     };
-                    let next = (base + off).max(0) as usize;
+                    let Some(signed_next) = base.checked_add(off) else {
+                        p.regs[10] = LINUX_EINVAL as u64;
+                        return Ok(None);
+                    };
+                    let next = if signed_next <= 0 {
+                        0usize
+                    } else {
+                        let Ok(pos) = usize::try_from(signed_next) else {
+                            p.regs[10] = LINUX_EINVAL as u64;
+                            return Ok(None);
+                        };
+                        pos
+                    };
                     *offset = next;
                     p.regs[10] = next as u64;
                 }
@@ -5666,7 +5688,9 @@ impl MvmSandbox {
             63 => {
                 // SYS_read(fd, buf, count)
                 let fd = a0 as i32;
-                let count = a2 as usize;
+                let count = usize::try_from(a2)
+                    .unwrap_or(usize::MAX)
+                    .min(MAX_GUEST_FILE_BYTES);
                 let kind_clone = p.fds.get(&fd).cloned();
                 match kind_clone {
                     Some(FdKind::StdinBuffer(q)) | Some(FdKind::PipeRead(q)) => {
@@ -5998,7 +6022,9 @@ impl MvmSandbox {
             207 => {
                 // SYS_recvfrom(sockfd, buf, len, ...)
                 let fd = a0 as i32;
-                let max_len = a2 as usize;
+                let max_len = usize::try_from(a2)
+                    .unwrap_or(usize::MAX)
+                    .min(MAX_GUEST_FILE_BYTES);
                 let msg_opt = match p.fds.get_mut(&fd) {
                     Some(FdKind::VsockSocket { rx_queue, .. })
                     | Some(FdKind::InetEncapsulatedSocket { rx_queue, .. }) => rx_queue.pop_front(),
@@ -6026,7 +6052,7 @@ impl MvmSandbox {
             }
             214 => {
                 // SYS_brk(addr)
-                if a0 >= p.brk_addr && (a0 as usize) < GUEST_MMAP_BASE as usize {
+                if a0 >= p.brk_addr && a0 < GUEST_MMAP_BASE {
                     p.brk_addr = a0;
                 }
                 p.regs[10] = p.brk_addr;
@@ -6085,9 +6111,15 @@ impl MvmSandbox {
             }
             222 => {
                 // SYS_mmap(addr, length, ...)
-                let aligned = (a1.max(4096) + 4095) & !4095;
+                let Some(aligned) = a1.max(4096).checked_add(4095).map(|v| v & !4095) else {
+                    p.regs[10] = (-12i64) as u64; // -ENOMEM
+                    return Ok(None);
+                };
                 let out = p.mmap_cursor;
-                if (out.saturating_add(aligned)) >= GUEST_STACK_TOP - 65536 {
+                if out
+                    .checked_add(aligned)
+                    .is_none_or(|end| end >= GUEST_STACK_TOP - 65536)
+                {
                     p.regs[10] = (-12i64) as u64; // -ENOMEM
                 } else {
                     p.mmap_cursor += aligned;
@@ -7853,23 +7885,27 @@ impl MvmSandbox {
                     self.write_guest_file(&format!("{target_dir}/.git/FETCH_HEAD"), adv.as_bytes());
                 for line in adv.lines() {
                     let trimmed = line.trim();
-                    let body = if trimmed.len() > 4
-                        && trimmed[..4].chars().all(|c| c.is_ascii_hexdigit())
-                    {
-                        &trimmed[4..]
-                    } else {
-                        trimmed
+                    let body = match trimmed.get(..4) {
+                        Some(head)
+                            if trimmed.len() > 4 && head.bytes().all(|b| b.is_ascii_hexdigit()) =>
+                        {
+                            trimmed.get(4..).unwrap_or(trimmed)
+                        }
+                        _ => trimmed,
                     };
-                    if body.len() >= 41 && body[..40].chars().all(|c| c.is_ascii_hexdigit()) {
-                        let oid_cand = &body[..40];
-                        let rest = body[40..].split('\0').next().unwrap_or("").trim();
-                        if rest == "HEAD" && head_oid.is_none() {
-                            head_oid = Some(oid_cand.to_string());
-                        } else if let Some(bname) = rest.strip_prefix("refs/heads/") {
-                            if head_oid.as_deref() == Some(oid_cand) || head_oid.is_none() {
-                                branch = bname.to_string();
-                                if head_oid.is_none() {
+                    if body.len() >= 41 {
+                        if let (Some(oid_cand), Some(rest_raw)) = (body.get(..40), body.get(40..)) {
+                            if oid_cand.bytes().all(|b| b.is_ascii_hexdigit()) {
+                                let rest = rest_raw.split('\0').next().unwrap_or("").trim();
+                                if rest == "HEAD" && head_oid.is_none() {
                                     head_oid = Some(oid_cand.to_string());
+                                } else if let Some(bname) = rest.strip_prefix("refs/heads/") {
+                                    if head_oid.as_deref() == Some(oid_cand) || head_oid.is_none() {
+                                        branch = bname.to_string();
+                                        if head_oid.is_none() {
+                                            head_oid = Some(oid_cand.to_string());
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -7946,7 +7982,7 @@ impl MvmSandbox {
         }
         self.save_git_state(target_dir, &state)?;
 
-        let short_oid = &resolved_oid[..7.min(resolved_oid.len())];
+        let short_oid: String = resolved_oid.chars().take(7).collect();
         let msg = match git_action {
             "push" => format!("To {repo_url}\n   {short_oid}..{short_oid}  {branch} -> {branch}\n"),
             "pull" => format!("From {repo_url}\n * branch {branch} -> FETCH_HEAD ({short_oid}, {written_files} file(s) updated)\n"),
@@ -8192,3 +8228,73 @@ mod mvm_shell;
 pub use mvm_shell::pack_compressed_initramfs_uormvmz1;
 #[allow(unused_imports)]
 use mvm_shell::*;
+
+#[cfg(test)]
+mod hardening_tests {
+    use super::*;
+
+    #[test]
+    fn syscalls_and_git_bridge_handle_extreme_inputs_safely() {
+        let mut vm = MvmSandbox::boot_default().expect("boot");
+        let mut proc = Rv64Process {
+            pid: 10,
+            regs: [0u64; 32],
+            pc: 0,
+            ram: vec![0u8; 4096],
+            brk_addr: 0x1000,
+            mmap_cursor: GUEST_MMAP_BASE,
+            lr_reservation: None,
+            fds: BTreeMap::new(),
+            next_fd: 3,
+            cwd: "/workspace".to_string(),
+            exited: None,
+        };
+        proc.write_bytes(0x100, b"/bin/evil\0").unwrap();
+        proc.regs[17] = 34; // SYS_mkdirat
+        proc.regs[11] = 0x100;
+        vm.handle_syscall(&mut proc, 0).unwrap();
+        assert_eq!(proc.regs[10] as i64, LINUX_EACCES);
+
+        proc.regs[17] = 214; // SYS_brk >= 4 GiB must never truncate to 0 on wasm32
+        proc.regs[10] = 0x1_0000_0000;
+        vm.handle_syscall(&mut proc, 0).unwrap();
+        assert_eq!(proc.regs[10], 0x1000);
+
+        proc.fds.insert(
+            5,
+            FdKind::RegularFile {
+                path: "/workspace/t.txt".to_string(),
+                offset: 100,
+                writable: false,
+                append: false,
+            },
+        );
+        proc.regs[17] = 62; // SYS_lseek overflow
+        proc.regs[10] = 5;
+        proc.regs[11] = i64::MAX as u64;
+        proc.regs[12] = 1; // SEEK_CUR
+        vm.handle_syscall(&mut proc, 0).unwrap();
+        assert_eq!(proc.regs[10] as i64, LINUX_EINVAL);
+
+        proc.regs[17] = 222; // SYS_mmap overflow
+        proc.regs[11] = u64::MAX;
+        vm.handle_syscall(&mut proc, 0).unwrap();
+        assert_eq!(proc.regs[10] as i64, -12);
+
+        // Multi-byte UTF-8 spanning byte index 4 and 40 must not panic in complete_git_bridge.
+        let mut utf8_adv = Vec::from("éééé".as_bytes()); // 8 bytes, 'é' spans byte 4..5
+        utf8_adv.extend_from_slice(&[0xc3u8, 0xa9].repeat(25));
+        let b64 = encode_base64_bytes(&utf8_adv);
+        let data = serde_json::json!({ "body_b64": b64, "repo_url": "https://example.invalid/r", "target_dir": "/workspace/g" });
+        let bridge_resp = serde_json::json!({});
+        assert!(vm
+            .complete_git_bridge(
+                "clone",
+                "https://example.invalid/r",
+                "/workspace/g",
+                &data,
+                &bridge_resp,
+            )
+            .is_ok());
+    }
+}

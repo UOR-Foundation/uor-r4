@@ -95,8 +95,16 @@ fn sandbox_virtual_files_and_protected_paths_enforced() {
         0
     );
     assert_ne!(vm.exec("echo evil > /bin/mvmbox", "").exit_code, 0);
+    assert_ne!(vm.exec("ln -sf /tmp/x /bin/mvmbox", "").exit_code, 0);
+    assert_ne!(vm.exec("chmod 000 /sbin/mvm-agent", "").exit_code, 0);
+    assert_ne!(vm.exec("touch /etc/evil", "").exit_code, 0);
+    assert_ne!(vm.exec("mkdir /bin/evil", "").exit_code, 0);
+    assert_ne!(vm.exec("rmdir /usr/bin", "").exit_code, 0);
+    vm.write_file("/workspace/sub/f.txt", b"y").unwrap();
+    assert_ne!(vm.exec("cp -r /workspace/sub /bin/sub", "").exit_code, 0);
     assert!(vm.read_file("/sbin/mvm-agent").is_some());
     assert!(vm.read_file("/bin/mvmbox").is_some());
+    assert!(vm.read_file("/etc/evil").is_none());
 }
 
 #[test]
@@ -238,10 +246,15 @@ fn sandbox_utf8_paths_tar_slicing_sector_reclamation_and_malformed_git_are_safe(
     );
     assert_eq!(tar_res.exit_code, 0, "{}", tar_res.stderr);
 
-    // Overwriting a file 50 times must reclaim superseded sectors instead of growing unboundedly.
+    // Overwriting and gzip-cycling a file 50 times must reclaim superseded sectors instead of growing unboundedly.
     for i in 0..50u32 {
         vm.write_file("/workspace/churn.txt", format!("iter-{i}\n").as_bytes())
             .unwrap();
+        let gz = vm.exec(
+            "gzip /workspace/churn.txt && gunzip /workspace/churn.txt.gz",
+            "/workspace",
+        );
+        assert_eq!(gz.exit_code, 0, "{}", gz.stderr);
     }
     vm.remove_file("/workspace/churn.txt").unwrap();
     let snap = vm.export_cow_snapshot().unwrap();
@@ -255,7 +268,26 @@ fn sandbox_utf8_paths_tar_slicing_sector_reclamation_and_malformed_git_are_safe(
     let git_res = vm.exec("mkdir -p /workspace/.git && git status", "/workspace");
     assert_eq!(git_res.exit_code, 128, "{}", git_res.stderr);
 
-    // Guest C program attempting out-of-range pointer read/write or giant lseek+write must fail safely.
+    // Guest C program attempting protected open(O_WRONLY) or open(O_CREAT) must fail with -EACCES (-13).
+    let sys_c = r#"
+#include <stdio.h>
+int main(void) {
+    long fd1 = open("/sbin/mvm-agent", 1, 0);
+    long fd2 = open("/bin/evil_c", 65, 420);
+    printf("FD1=%ld FD2=%ld\n", fd1, fd2);
+    return 0;
+}
+"#;
+    vm.write_file("/workspace/sysguard.c", sys_c.as_bytes())
+        .unwrap();
+    let sys_out = vm.exec(
+        "cc /workspace/sysguard.c -o /workspace/sysguard && /workspace/sysguard",
+        "/workspace",
+    );
+    assert_eq!(sys_out.exit_code, 0, "{}", sys_out.stderr);
+    assert_eq!(sys_out.stdout, "FD1=-13 FD2=-13\n");
+    assert!(vm.read_file("/bin/evil_c").is_none());
+
     let mem_c = r#"
 #include <stdio.h>
 int main(void) {
