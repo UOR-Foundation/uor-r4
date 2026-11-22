@@ -186,7 +186,6 @@ ANSWER_SCHEMA = {
                 "list_events",
                 "next_event",
                 "span",
-                "cancel_event",
                 "answer",
                 "abstain",
             ],
@@ -274,6 +273,31 @@ WEEKDAYS = (
 )
 
 
+CORRECTION_CUES = (" now ", "actually", "moved", "changed", "instead", "no longer", "update", "correct")
+
+
+def is_correction(text):
+    lowered = f" {text.lower()} "
+    return any(cue in lowered for cue in CORRECTION_CUES)
+
+
+def existing_relation(memory, entity, relation):
+    """The stored relation this one is a correction of, when exactly one matches.
+
+    A correction is often worded with a different relation ("daughter_school" becomes
+    "daughter_attends"), which leaves two facts about one thing and lets the stale one resurface. On a
+    correction turn the write is moved onto the existing address when one relation shares a word.
+    """
+    wanted = set(words(relation))
+    candidates = [
+        item["relation"]
+        for item in memory.call({"action": "recall", "entity": entity}).get("record", [])
+        if set(words(item["relation"])) & wanted
+        and item["relation"].strip().lower() != relation.strip().lower()
+    ]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def weekday_in(text):
     """The one weekday named in a message, if exactly one is.
 
@@ -302,6 +326,11 @@ def store_facts_and_events(args, model, memory, calendar, history, line, today):
         if not grounded_entity(entity, said) or not grounded(value, said):
             calls.append(("fact-refused", entity, relation, value))
             continue
+        if is_correction(line):
+            target = existing_relation(memory, entity, relation)
+            if target:
+                calls.append(("relation-corrected", entity, relation, target))
+                relation = target
         result = memory.call(
             {"action": "remember", "entity": entity, "relation": relation, "value": value}
         )
@@ -316,6 +345,13 @@ def store_facts_and_events(args, model, memory, calendar, history, line, today):
             calls.append(("event-refused", title, event.get("date"), event.get("time")))
             continue
         said_weekday = weekday_in(line)
+        # A rescheduled event is the same event at a new time, so the latest statement replaces the
+        # earlier one. Without this a reschedule leaves two dentist appointments in the calendar.
+        canonical_title = " ".join(title.lower().split())
+        for existing in calendar.call({"action": "events"}).get("events", []):
+            if " ".join(str(existing["title"]).lower().split()) == canonical_title:
+                calendar.call({"action": "cancel_event", "id": existing["id"]})
+                calls.append(("event-replaced", title, None, existing["date"]))
         result = calendar.call(
             {
                 "action": "add_event",
