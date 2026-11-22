@@ -1,0 +1,3558 @@
+{
+  "overall": [
+    {
+      "arm": "baseline",
+      "rows": 256,
+      "retries": 256,
+      "first_exact": 256,
+      "retained_exact": 256,
+      "executed_passes": 512,
+      "emitted_steps": 11824,
+      "first_eos": 256,
+      "retained_eos": 256,
+      "pairs": 128,
+      "regressions": 0,
+      "first_wrong": [],
+      "retained_wrong": [],
+      "first_events": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot",
+            "unresolved"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy",
+            "unresolved"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_events": [
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "job_value_copy",
+            "unresolved"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_outstanding_per_row": [
+        {
+          "value": 2,
+          "n": 224
+        },
+        {
+          "value": 4,
+          "n": 16
+        },
+        {
+          "value": 5,
+          "n": 16
+        }
+      ],
+      "outstanding_per_row": [
+        {
+          "value": 3,
+          "n": 224
+        },
+        {
+          "value": 5,
+          "n": 16
+        },
+        {
+          "value": 6,
+          "n": 16
+        }
+      ],
+      "cleared": [],
+      "first_physical_changes": 0,
+      "corresponding_retry_changes": 0
+    },
+    {
+      "arm": "form",
+      "rows": 256,
+      "retries": 256,
+      "first_exact": 256,
+      "retained_exact": 256,
+      "executed_passes": 512,
+      "emitted_steps": 11824,
+      "first_eos": 256,
+      "retained_eos": 256,
+      "pairs": 128,
+      "regressions": 0,
+      "first_wrong": [],
+      "retained_wrong": [],
+      "first_events": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot",
+            "form_alternative"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy",
+            "unresolved"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_events": [
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "job_value_copy",
+            "unresolved"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_outstanding_per_row": [
+        {
+          "value": 2,
+          "n": 224
+        },
+        {
+          "value": 4,
+          "n": 16
+        },
+        {
+          "value": 5,
+          "n": 16
+        }
+      ],
+      "outstanding_per_row": [
+        {
+          "value": 2,
+          "n": 224
+        },
+        {
+          "value": 4,
+          "n": 16
+        },
+        {
+          "value": 5,
+          "n": 16
+        }
+      ],
+      "cleared": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot"
+          ],
+          "n": 256
+        }
+      ],
+      "first_physical_changes": 0,
+      "corresponding_retry_changes": 0
+    },
+    {
+      "arm": "advance",
+      "rows": 256,
+      "retries": 256,
+      "first_exact": 256,
+      "retained_exact": 256,
+      "executed_passes": 512,
+      "emitted_steps": 11824,
+      "first_eos": 256,
+      "retained_eos": 256,
+      "pairs": 128,
+      "regressions": 0,
+      "first_wrong": [],
+      "retained_wrong": [],
+      "first_events": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot",
+            "unresolved"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy",
+            "direct_advance_alternative"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_events": [
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              2,
+              0,
+              435
+            ],
+            "job_value_copy",
+            "direct_advance_alternative"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_outstanding_per_row": [
+        {
+          "value": 0,
+          "n": 256
+        }
+      ],
+      "outstanding_per_row": [
+        {
+          "value": 1,
+          "n": 256
+        }
+      ],
+      "cleared": [
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy"
+          ],
+          "n": 592
+        }
+      ],
+      "first_physical_changes": 0,
+      "corresponding_retry_changes": 0
+    },
+    {
+      "arm": "both",
+      "rows": 256,
+      "retries": 0,
+      "first_exact": 256,
+      "retained_exact": 256,
+      "executed_passes": 256,
+      "emitted_steps": 5912,
+      "first_eos": 256,
+      "retained_eos": 256,
+      "pairs": 128,
+      "regressions": 0,
+      "first_wrong": [],
+      "retained_wrong": [],
+      "first_events": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot",
+            "form_alternative"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy",
+            "direct_advance_alternative"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_events": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot",
+            "form_alternative"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy",
+            "direct_advance_alternative"
+          ],
+          "n": 592
+        }
+      ],
+      "retained_outstanding_per_row": [
+        {
+          "value": 0,
+          "n": 256
+        }
+      ],
+      "outstanding_per_row": [
+        {
+          "value": 0,
+          "n": 256
+        }
+      ],
+      "cleared": [
+        {
+          "value": [
+            123,
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "before_slot"
+          ],
+          "n": 256
+        },
+        {
+          "value": [
+            1223,
+            [
+              2,
+              7,
+              4,
+              0,
+              268
+            ],
+            "job_value_copy"
+          ],
+          "n": 592
+        }
+      ],
+      "first_physical_changes": 0,
+      "corresponding_retry_changes": 0
+    }
+  ],
+  "by_ending": [
+    {
+      "ending": "now",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retries": 128,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 256,
+          "emitted_steps": 5912,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 112
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 8
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 3,
+              "n": 112
+            },
+            {
+              "value": 5,
+              "n": 8
+            },
+            {
+              "value": 6,
+              "n": 8
+            }
+          ],
+          "cleared": [],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "form",
+          "rows": 128,
+          "retries": 128,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 256,
+          "emitted_steps": 5912,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 112
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 8
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 112
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 8
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 128
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "advance",
+          "rows": 128,
+          "retries": 128,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 256,
+          "emitted_steps": 5912,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 296
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "both",
+          "rows": 128,
+          "retries": 0,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 128,
+          "emitted_steps": 2956,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 296
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 128,
+          "retries": 128,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 256,
+          "emitted_steps": 5912,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 112
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 8
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 3,
+              "n": 112
+            },
+            {
+              "value": 5,
+              "n": 8
+            },
+            {
+              "value": 6,
+              "n": 8
+            }
+          ],
+          "cleared": [],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "form",
+          "rows": 128,
+          "retries": 128,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 256,
+          "emitted_steps": 5912,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 112
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 8
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 112
+            },
+            {
+              "value": 4,
+              "n": 8
+            },
+            {
+              "value": 5,
+              "n": 8
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 128
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "advance",
+          "rows": 128,
+          "retries": 128,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 256,
+          "emitted_steps": 5912,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 296
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "both",
+          "rows": 128,
+          "retries": 0,
+          "first_exact": 128,
+          "retained_exact": 128,
+          "executed_passes": 128,
+          "emitted_steps": 2956,
+          "first_eos": 128,
+          "retained_eos": 128,
+          "pairs": 64,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 296
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 128
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 296
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        }
+      ]
+    }
+  ],
+  "by_intent": [
+    {
+      "ending": "now",
+      "intent": "continue",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 3360,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 3,
+              "n": 56
+            },
+            {
+              "value": 5,
+              "n": 4
+            },
+            {
+              "value": 6,
+              "n": 4
+            }
+          ],
+          "cleared": [],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "form",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 3360,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 3360,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retries": 0,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 64,
+          "emitted_steps": 1680,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 2552,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 3,
+              "n": 56
+            },
+            {
+              "value": 5,
+              "n": 4
+            },
+            {
+              "value": 6,
+              "n": 4
+            }
+          ],
+          "cleared": [],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "form",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 2552,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 2552,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retries": 0,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 64,
+          "emitted_steps": 1276,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 3360,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 3,
+              "n": 56
+            },
+            {
+              "value": 5,
+              "n": 4
+            },
+            {
+              "value": 6,
+              "n": 4
+            }
+          ],
+          "cleared": [],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "form",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 3360,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 3360,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retries": 0,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 64,
+          "emitted_steps": 1680,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "counts": [
+        {
+          "arm": "baseline",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 2552,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 3,
+              "n": 56
+            },
+            {
+              "value": 5,
+              "n": 4
+            },
+            {
+              "value": 6,
+              "n": 4
+            }
+          ],
+          "cleared": [],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "form",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 2552,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "unresolved"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 2,
+              "n": 56
+            },
+            {
+              "value": 4,
+              "n": 4
+            },
+            {
+              "value": 5,
+              "n": 4
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "advance",
+          "rows": 64,
+          "retries": 64,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 128,
+          "emitted_steps": 2552,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "unresolved"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  2,
+                  0,
+                  435
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 1,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        },
+        {
+          "arm": "both",
+          "rows": 64,
+          "retries": 0,
+          "first_exact": 64,
+          "retained_exact": 64,
+          "executed_passes": 64,
+          "emitted_steps": 1276,
+          "first_eos": 64,
+          "retained_eos": 64,
+          "pairs": 0,
+          "regressions": 0,
+          "first_wrong": [],
+          "retained_wrong": [],
+          "first_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_events": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot",
+                "form_alternative"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy",
+                "direct_advance_alternative"
+              ],
+              "n": 148
+            }
+          ],
+          "retained_outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "outstanding_per_row": [
+            {
+              "value": 0,
+              "n": 64
+            }
+          ],
+          "cleared": [
+            {
+              "value": [
+                123,
+                [
+                  2,
+                  0,
+                  2,
+                  0,
+                  1085
+                ],
+                "before_slot"
+              ],
+              "n": 64
+            },
+            {
+              "value": [
+                1223,
+                [
+                  2,
+                  7,
+                  4,
+                  0,
+                  268
+                ],
+                "job_value_copy"
+              ],
+              "n": 148
+            }
+          ],
+          "first_physical_changes": 0,
+          "corresponding_retry_changes": 0
+        }
+      ]
+    }
+  ],
+  "by_frame": [
+    {
+      "ending": "now",
+      "intent": "continue",
+      "wording": "w0",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "wording": "w1",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "wording": "w2",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "wording": "w3",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "wording": "w0",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "wording": "w1",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "wording": "w2",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "wording": "w3",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "wording": "w0",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "wording": "w1",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "wording": "w2",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "wording": "w3",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "wording": "w0",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "wording": "w1",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "wording": "w2",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "wording": "w3",
+      "policies": [
+        {
+          "arm": "baseline",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "form",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "advance",
+          "rows": 16,
+          "retry": 16,
+          "first_exact": 16,
+          "retained_exact": 16
+        },
+        {
+          "arm": "both",
+          "rows": 16,
+          "retry": 0,
+          "first_exact": 16,
+          "retained_exact": 16
+        }
+      ]
+    }
+  ]
+}

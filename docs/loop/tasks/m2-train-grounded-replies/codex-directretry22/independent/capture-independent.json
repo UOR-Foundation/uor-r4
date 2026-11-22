@@ -1,0 +1,29 @@
+{
+  "rows": 256,
+  "pairs": 128,
+  "endings": [
+    "now",
+    "present"
+  ],
+  "entry_addresses": [
+    11
+  ],
+  "period_addresses": [
+    13,
+    15,
+    16
+  ],
+  "first_reply_lengths": [
+    13
+  ],
+  "second_stops": [
+    {
+      "kind": "eos",
+      "rows": 256
+    }
+  ],
+  "gold_length_range": [
+    19,
+    31
+  ]
+}
