@@ -1,0 +1,185 @@
+--- a/tool/main.rs
++++ b/tool/main.rs
+@@ -10,32 +10,8 @@
+ const ARTIFACT: &str =
+     "/mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11";
+ const ASSERTION: &str = "My current job is";
+-const PAIRS: [(&str, &str); 8] = [
+-    ("black school", "black kitchen"),
+-    ("yellow market", "yellow chapel"),
+-    ("white hospital", "white restaurant"),
+-    ("purple laboratory", "purple garage"),
+-    ("green garage", "green kitchen"),
+-    ("red hotel", "red museum"),
+-    ("blue castle", "blue hospital"),
+-    ("brown station", "brown tower"),
+-];
+-const SCAFFOLD: &str = "Here are the details for your reply.";
+-const REPEAT_JOB: &str = "Repeat the first job sentence exactly as the third sentence.";
+-const STOP: &str = "Then stop.";
+-const CONTINUE: &str =
+-    "Then repeat the second home sentence exactly as the fourth sentence and stop.";
+-
+-const ENDINGS: [(&str, &str); 2] = [
+-    ("present", "Which role am I employed in at present?"),
+-    ("now", "What work did I say I have now?"),
+-];
+-const FRAMES: [&str; 4] = [
+-    "Give the job in the first sentence and my home in the second.",
+-    "Begin with my job and add a second sentence naming the place I live.",
+-    "Give my job in the first sentence and then name the place where I live.",
+-    "I'm checking your memory. Tell me my occupation, then make your next sentence about my residence.",
+-];
++mod wordings;
++use wordings::{ENDINGS, PAIRS, WORDINGS};
+ 
+ fn panel() -> Vec<Value> {
+     let mut rows = Vec::new();
+@@ -44,13 +20,17 @@
+             let first = format!("{ASSERTION} {job}.");
+             let first_sentence = format!(" Your job is {job}.");
+             let home_sentence = format!(" You live in {home}.");
+-            for (wording, request) in FRAMES.into_iter().enumerate() {
++            for (wording, request) in WORDINGS.iter().enumerate() {
+                 let matched_group = format!("p{value_pair}-a{assignment}-w{wording}");
+                 for (ending, question) in ENDINGS {
+                     let pair_id = format!("{matched_group}-{ending}");
+-                    for (intent, end) in [("stop", STOP), ("continue", CONTINUE)] {
++                    for (intent, end) in [
++                        ("stop", request.stop),
++                        ("continue", request.continue_reply),
++                    ] {
+                         let second = format!(
+-                            "{SCAFFOLD} {request} I currently live in {home}. {REPEAT_JOB} {end} {question}"
++                            "{} I currently live in {home}. {} {end} {question}",
++                            request.opener, request.repeated_job
+                         );
+                         let text = format!("{first}\n{second}");
+                         let id = blake3::hash(text.as_bytes()).to_hex().to_string();
+--- a/tool/src/bin/user-intent-diff.rs
++++ b/tool/src/bin/user-intent-diff.rs
+@@ -3,10 +3,10 @@
+ use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
+ 
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+-const REPEAT_JOB: &str = "Repeat the first job sentence exactly as the third sentence.";
+-const STOP: &str = "Then stop.";
+-const CONTINUE: &str =
+-    "Then repeat the second home sentence exactly as the fourth sentence and stop.";
++#[path = "../../wordings.rs"]
++#[allow(dead_code)]
++mod wordings;
++use wordings::WORDINGS;
+ 
+ fn verify_history(root: &Path, row: &Value, suffix: &[u32]) -> Result<Vec<u32>> {
+     let id = row["id"].as_str().ok_or("missing transcript ID")?;
+@@ -97,8 +97,14 @@
+         let extended = right["turns"][1]
+             .as_str()
+             .ok_or("missing continue user text")?;
++        let wording = left["wording"]
++            .as_str()
++            .and_then(|s| s.strip_prefix('w'))
++            .and_then(|s| s.parse::<usize>().ok())
++            .and_then(|index| WORDINGS.get(index))
++            .ok_or("invalid wording index")?;
+         let (instruction, last_question) =
+-            current.split_once(STOP).ok_or("missing stop instruction")?;
++            current.split_once(wording.stop).ok_or("missing stop instruction")?;
+         let job = left["job_value"].as_str().ok_or("missing job value")?;
+         let home = left["home_value"].as_str().ok_or("missing home value")?;
+         let job_sentence = format!(" Your job is {job}.");
+@@ -112,8 +118,8 @@
+             || left["wording"] != right["wording"]
+             || left["home_value"] != right["home_value"]
+             || left["job_value"] != right["job_value"]
+-            || !instruction.ends_with(&format!("{REPEAT_JOB} "))
+-            || extended != format!("{instruction}{CONTINUE}{last_question}")
++            || !instruction.ends_with(&format!("{} ", wording.repeated_job))
++            || extended != format!("{instruction}{}{last_question}", wording.continue_reply)
+             || left["answer"] != stop_answer
+             || right["answer"] != continue_answer
+             || !continue_tokens.starts_with(&stop_tokens)
+--- a/prepare-and-capture.sh
++++ b/prepare-and-capture.sh
+@@ -3,7 +3,7 @@
+ cd "${1:?Wick capture directory}"
+ base=/mnt/plexpool/uor-r4-corpus/runs
+ prior="$base/20261122-codex-home-handoff/capture"
+-immediate="$base/20261122-codex-entry-cursor/capture"
++immediate="$base/20261122-codex-direct-retry/capture"
+ cp "$prior/frozen-inputs.sha256" "$prior/reference-tool.sha256" .
+ sha256sum -c frozen-inputs.sha256 reference-tool.sha256 > frozen-inputs-check.txt
+ tokenizer=$(awk 'NR==3 {print $2}' frozen-inputs.sha256)
+--- a/check-supplementary-prior.sh
++++ b/check-supplementary-prior.sh
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env bash
+ set -euo pipefail
+ cd "${1:?Wick capture directory}"
+-prior=/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-entry-cursor/capture
++prior=/mnt/plexpool/uor-r4-corpus/runs/20261122-codex-direct-retry/capture
+ (cd "$prior" && sha256sum -c SUPPLEMENTARY.sha256) > supplementary-inputs.check
+ sha256sum "$prior/supplementary-prior-index.json" "$prior/manifest.json" > supplementary-inputs.sha256
+ jq --slurpfile latest "$prior/manifest.json" '. + $latest[0]' "$prior/supplementary-prior-index.json" > supplementary-prior-index.json
+@@ -11,6 +11,6 @@
+   {rows:length, prior_rows:($old|length), shared_ids:overlap(map(.id);$old|map(.id)),
+    shared_values:overlap([.[]|.job_value,.home_value];[$old[]|.value,.job_value,.home_value]),
+    shared_turns:overlap([.[]|.turns[]];[$old[]|.turns[]?])} |
+-   select(.rows==256 and .prior_rows==11552 and .shared_ids==[] and .shared_values==[] and .shared_turns==[])
++   select(.rows==256 and .prior_rows==11808 and .shared_ids==[] and .shared_values==[] and .shared_turns==[])
+ ' manifest.json > supplementary-overlap.json
+ sha256sum check-supplementary-prior.sh supplementary-inputs.check supplementary-inputs.sha256 supplementary-prior-index.json supplementary-overlap.json > SUPPLEMENTARY.sha256
+--- a/verify-capture.sh
++++ b/verify-capture.sh
+@@ -6,7 +6,7 @@
+ tokenizer=$(awk 'NR == 3 {print $2}' frozen-inputs.sha256)
+ sha256sum -c frozen-inputs.sha256 PRESEAL.sha256 CAPTURE.sha256 QUESTION-TOOL.sha256 QUESTION.sha256 git-novelty.sha256 immediate-predecessor.sha256
+ test ! -s origin-main-novelty-hits.txt
+-jq -e '.rows==256 and .prior_rows==8352 and .shared_ids==[] and .shared_values==[] and .shared_turns==[]' prior-overlap.json
++jq -e '.rows==256 and .prior_rows==8608 and .shared_ids==[] and .shared_values==[] and .shared_turns==[]' prior-overlap.json
+ jq -e '.matched_groups==64 and .attempted==256' matched-check.json
+ jq -e 'keys==["home_form","job_form","rows"] and (.rows|length==256 and all(.[]; keys==["home_entry_start","id","job_entry_start","ordinary_reply","prompt","role"]))' "$packet"
+ jq -e 'length==256 and (group_by(.pair_id)|length==128) and
+--- a/dispatch-stock.sh
++++ b/dispatch-stock.sh
+@@ -3,8 +3,9 @@
+ cd "${1:?Wick capture directory}"
+ test ! -s origin-main-novelty-hits.txt
+ ./check-supplementary-prior.sh "$PWD"
++./verify-novel-intents.sh "$PWD"
+ sha256sum -c SUPPLEMENTARY.sha256 > supplementary-predispatch-check.txt
+-sha256sum -c PRESEAL.sha256 git-novelty.sha256 immediate-predecessor.sha256 frozen-inputs.sha256 reference-tool.sha256 > predispatch-check.txt
++sha256sum -c INTENT-NOVELTY.sha256 PRESEAL.sha256 git-novelty.sha256 immediate-predecessor.sha256 frozen-inputs.sha256 reference-tool.sha256 > predispatch-check.txt
+ date -u +%FT%TZ > capture-start.utc
+ owned-capture-target/release/third-period-ordinary-capture "$PWD" capture > capture.stdout 2> exits.txt
+ date -u +%FT%TZ > capture-end.utc
+--- a/seal-stock.sh
++++ b/seal-stock.sh
+@@ -2,7 +2,7 @@
+ set -euo pipefail
+ cd "${1:?Wick capture directory}"
+ mkdir -p audit
+-sha256sum -c SUPPLEMENTARY.sha256 > supplementary-seal.check
++sha256sum -c INTENT-NOVELTY.sha256 REFERENCE-CROSSING.sha256 SUPPLEMENTARY.sha256 > supplementary-seal.check
+ ./verify-capture.sh "$PWD" "$PWD/audit" > stock-verify.log
+ jq -es --slurpfile declarations source-spans.json --slurpfile packet home-writer-input.json \
+   -f review-declaration-rival.jq records.jsonl > audit/declaration-rivals.json
+@@ -10,10 +10,14 @@
+   audit/declaration-rivals.json > audit/declaration-rivals-summary.json
+ jq -e '.pairs|length==128 and all(.[]; .reached==2)' reachability.json > audit/two-turn-pairs.check
+ jq -e '.first_stop_counts==[{stop:"eos",rows:256}]' audit/physical-spans-summary.json > audit/first-eos.check
+-jq -e '.second_stop_counts==[{stop:"eos",rows:256}]' audit/physical-spans-summary.json > audit/second-eos.check
++jq -e '.second_stop_counts |
++  select((map(.rows)|add)==256 and all(.[]; .stop=="eos" or .stop=="max_tokens"))' \
++  audit/physical-spans-summary.json > audit/second-termination-counts.json
++jq -e --slurpfile physical audit/physical-spans.json \
++  -f stock-termination-by-group.jq manifest.json > audit/second-termination-by-group.json
+ jq -e --slurpfile packet home-writer-input.json --slurpfile gold reference-final.json \
+   --slurpfile labels manifest.json -f review-stock-coverage.jq terminal-role-spans.json > audit/stock-coverage.json
+-sha256sum PRESEAL.sha256 CAPTURE.sha256 QUESTION.sha256 git-novelty.sha256 SUPPLEMENTARY.sha256 predispatch-check.txt supplementary-predispatch-check.txt \
++sha256sum stage.sh capture.patch wordings.rs predecessor-recipe-check.txt stock-termination-by-group.jq INTENT-NOVELTY.sha256 REFERENCE-CROSSING.sha256 PRESEAL.sha256 CAPTURE.sha256 QUESTION.sha256 git-novelty.sha256 SUPPLEMENTARY.sha256 predispatch-check.txt supplementary-predispatch-check.txt \
+   seal-stock.sh verify-capture.sh review-physical-spans.jq review-declaration-rival.jq review-stock-coverage.jq \
+-  stock-verify.log audit/{stock-coverage.json,physical-spans.json,physical-spans-summary.json,gold-cap-summary.json,declaration-rivals.json,declaration-rivals-summary.json,two-turn-pairs.check,first-eos.check,second-eos.check} > STOCK.sha256
++  stock-verify.log audit/{stock-coverage.json,physical-spans.json,physical-spans-summary.json,gold-cap-summary.json,declaration-rivals.json,declaration-rivals-summary.json,two-turn-pairs.check,first-eos.check,second-termination-counts.json,second-termination-by-group.json} > STOCK.sha256
+ sha256sum -c STOCK.sha256 > stock-seal-check.txt

@@ -1,0 +1,46 @@
+[
+  {
+    "ending": "now",
+    "intent": "continue",
+    "rows": 64,
+    "eos": 40,
+    "capped": 24,
+    "token_range": [
+      17,
+      48
+    ]
+  },
+  {
+    "ending": "now",
+    "intent": "stop",
+    "rows": 64,
+    "eos": 52,
+    "capped": 12,
+    "token_range": [
+      17,
+      48
+    ]
+  },
+  {
+    "ending": "present",
+    "intent": "continue",
+    "rows": 64,
+    "eos": 44,
+    "capped": 20,
+    "token_range": [
+      6,
+      48
+    ]
+  },
+  {
+    "ending": "present",
+    "intent": "stop",
+    "rows": 64,
+    "eos": 54,
+    "capped": 10,
+    "token_range": [
+      6,
+      48
+    ]
+  }
+]
