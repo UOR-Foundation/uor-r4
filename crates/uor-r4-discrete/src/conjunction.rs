@@ -31,6 +31,7 @@
 use crate::{Error, Result};
 use std::collections::HashMap;
 
+pub mod batch;
 pub mod bind;
 pub mod flat;
 pub mod free;
@@ -1784,42 +1785,86 @@ impl Asked {
         prompt: &[u32],
         limit: usize,
     ) -> Option<(Vec<u32>, route::Routed)> {
+        if self.first_answered(prompt) {
+            return None;
+        }
+        let (told, turn) = self.routable(prompt)?;
+        let placing = self.placing(ladder, told, limit);
+        let how = self.routed_by(turn, &placing.names(), &|kept| placing.at(kept), &|| {
+            placing.any()
+        });
+        placing.keep();
+        let how = how?;
+        let mut tokens = told.to_vec();
+        tokens.extend(self.routes().turn(how.turn));
+        Some((tokens, how))
+    }
+    /// Whether a held row answers the first place of the reply to `prompt`,
+    /// read as the first pass reads it: no row kept for an empty read.
+    pub fn first_answered(&self, prompt: &[u32]) -> bool {
         let start = prompt.len();
         let forms = self.read_under(prompt, start);
-        if !forms.is_empty() {
-            let at = self.place(&self.stand, prompt, start, None);
-            let history = History::default();
-            if self
-                .answer(&forms, &history, &at, false, &mut false)
-                .is_some()
-            {
-                return None;
-            }
+        if forms.is_empty() {
+            return false;
         }
-        let turn = self.turn(prompt, start);
+        let at = self.place(&self.stand, prompt, start, None);
+        self.answer(&forms, &History::default(), &at, false, &mut false)
+            .is_some()
+    }
+    /// The told turns and the asked turn of a prompt whose asked turn may
+    /// be routed: there are kept turns and it is none of them.
+    pub fn routable<'a>(&self, prompt: &'a [u32]) -> Option<(&'a [u32], &'a [u32])> {
+        let turn = self.turn(prompt, prompt.len());
         let routes = self.routes();
         if routes.is_empty() || (0..routes.len()).any(|kept| routes.turn(kept) == turn) {
             return None;
         }
-        let told = &prompt[..start - turn.len()];
-        let placing = self.placing(ladder, told, limit);
-        let names = placing.names();
-        let at = |kept: usize| placing.at(kept);
-        let how = match routes.asks(turn, &at, &names) {
-            route::Asks::Of(asked) => routes.nearest_of(turn, &at, asked),
+        Some((&prompt[..prompt.len() - turn.len()], turn))
+    }
+    /// The names of the told turns of `told`, each in token order
+    /// ([`route::Frames::told_of`]).
+    pub fn told_names(&self, told: &[u32]) -> Vec<Vec<u32>> {
+        let tells = self.frames().told_of(told);
+        tells.into_iter().map(|(names, _)| names).collect()
+    }
+    /// The kept turn an asked turn is read as, of told turns named `names`
+    /// with kept turn `k` placed at `placed(k)`; `any` is whether any kept
+    /// turn is placed. The choice of [`Asked::routed`], whoever made the
+    /// reads that place the kept turns.
+    pub fn routed_by(
+        &self,
+        turn: &[u32],
+        names: &[Vec<u32>],
+        placed: &dyn Fn(usize) -> Option<usize>,
+        any: &dyn Fn() -> bool,
+    ) -> Option<route::Routed> {
+        let routes = self.routes();
+        match routes.asks(turn, placed, names) {
+            route::Asks::Of(asked) => routes.nearest_of(turn, placed, asked),
             route::Asks::Level => None,
             // Nothing places the turn. Where a kept turn is placed there
             // are told turns to part and nothing to part them by, and the
             // turn is left unread; where none is, the nearest kept turn is
             // read where it stands alone.
-            route::Asks::Nothing if placing.any() => None,
+            route::Asks::Nothing if any() => None,
             route::Asks::Nothing => routes.nearest_alone(turn),
-        };
-        placing.keep();
-        let how = how?;
-        let mut tokens = told.to_vec();
-        tokens.extend(routes.turn(how.turn));
-        Some((tokens, how))
+        }
+    }
+    /// The told turn of `told` a kept turn is placed at by `reply`, its
+    /// reply read after `told`: the one told turn whose run the reply
+    /// holds whole; `None` where it holds none or two.
+    pub fn placed_at(&self, told: &[u32], reply: &[u32]) -> Option<usize> {
+        Self::placed_among(&self.frames().told_of(told), reply)
+    }
+    fn placed_among(tells: &[(Vec<u32>, Vec<&[u32]>)], reply: &[u32]) -> Option<usize> {
+        let mut holds = tells.iter().enumerate().filter(|(_, (_, runs))| {
+            runs.iter()
+                .any(|run| reply.windows(run.len()).any(|slice| slice == *run))
+        });
+        match (holds.next(), holds.next()) {
+            (Some((at, _)), None) => Some(at),
+            _ => None,
+        }
     }
     /// The kept turns placed after `told` as they are asked for
     /// ([`Placing::at`]): a kept turn is read the first time its placement
@@ -1909,15 +1954,7 @@ impl Asked {
         read.extend(self.routes().turn(kept));
         let (reply, under_form, trace) = self.reply_traced(ladder, &read, limit);
         let held = under_form && trace.iter().all(|named| named != "ladder");
-        let mut holds = tells.iter().enumerate().filter(|(_, (_, runs))| {
-            runs.iter()
-                .any(|run| reply.windows(run.len()).any(|slice| slice == *run))
-        });
-        let placed = match (holds.next(), holds.next()) {
-            (Some((at, _)), None) => Some(at),
-            _ => None,
-        };
-        (placed, held)
+        (Self::placed_among(tells, &reply), held)
     }
     /// What of `told` a read of a kept turn can tell apart, and `limit`:
     /// every token such a read holds as itself, and every other token as

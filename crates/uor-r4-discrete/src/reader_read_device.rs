@@ -31,6 +31,9 @@ pub struct Read {
     pub status: u32,
     /// The reply was read again from the rows for an empty read.
     pub empty: bool,
+    /// A held row answers the reply's first place in the first pass, which
+    /// reads no row kept for an empty read.
+    pub first_row: bool,
 }
 
 fn invalid(message: impl Into<String>) -> Error {
@@ -161,7 +164,7 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
     let meta = stream.clone_dtoh(&meta_gpu).map_err(cuda)?;
     let mut reads = Vec::with_capacity(count);
     for (index, prompt) in prompts.iter().enumerate() {
-        let [ids, status, empty, _missed] = [0, 1, 2, 3].map(|field| meta[index * 4 + field]);
+        let [ids, status, empty, marks] = [0, 1, 2, 3].map(|field| meta[index * 4 + field]);
         let ids = ids as usize;
         if ids > limit || status > STATUS_NO_FORM {
             return Err(invalid("the kernel returned a reply past its limit"));
@@ -173,7 +176,48 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
             words: words[at..at + ids * STEP_WORDS].to_vec(),
             status,
             empty: empty == 1,
+            first_row: marks & 2 == 2,
         });
     }
     Ok((reads, kernel_micros))
+}
+
+impl Read {
+    /// What the read tells a routed batch
+    /// ([`crate::conjunction::batch::routed`]): the kernel marks whether a
+    /// held row answers the first place in the first pass.
+    pub fn seen(&self) -> crate::conjunction::batch::Seen<'_> {
+        use crate::conjunction::batch::{First, Seen};
+        let first = if self.first_row {
+            First::Row
+        } else {
+            First::Other
+        };
+        Seen {
+            reply: &self.reply,
+            first,
+            whole: self.status == STATUS_READ,
+        }
+    }
+}
+
+/// Every prompt read by routes ([`crate::conjunction::batch::routed`]) with
+/// every reply read by the kernel: one launch for the prompts as given and
+/// the kept turns after their told turns, one for the prompts that were
+/// routed. The route is chosen on the host from the replies the kernel
+/// wrote. With the batch, the microseconds of the launches together.
+pub fn read_routed(
+    asked: &crate::conjunction::Asked,
+    flat: &Flat,
+    prompts: &[&[u32]],
+    limit: usize,
+) -> Result<(crate::conjunction::batch::Batch<Read>, u64)> {
+    let mut micros = 0;
+    let mut launch = |batch: &[&[u32]]| {
+        let (reads, kernel_micros) = read(flat, batch, limit)?;
+        micros += kernel_micros;
+        Ok(reads)
+    };
+    let batch = crate::conjunction::batch::routed(asked, prompts, &mut launch, &Read::seen)?;
+    Ok((batch, micros))
 }

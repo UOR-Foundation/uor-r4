@@ -88,7 +88,9 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // rows, and whether the ladder is the pair row and the copy read alone.
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
-// an empty read, a read came up empty.
+// an empty read, and two bits: a read came up empty (1), and a held row
+// answers the reply's first place in the first pass, which reads no row kept
+// for an empty read (2).
 extern "C" __global__ void reader_read(const u32* params, const u32* forms, const u32* row_keys,
                                        const u32* row_slots, const u32* codes,
                                        const u32* pair_keys, const u32* pair_reads, u32* work,
@@ -172,6 +174,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
     }
 
     u32 symbols[MAX_LIMIT];
+    u32 first_row = 0;
     for (u32 pass = 0; pass < 2u; ++pass) {
         u32 missed = 0;
         u32 len = start;
@@ -229,13 +232,16 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
                     break;
                 }
             }
+            if (pass == 0u && len == start && answer.found) {
+                first_row = 2u;
+            }
             u32* step = words + (u64)(len - start) * STEP_WORDS;
             if (!answer.found) {
                 if (params[12] == 0u) {
                     meta[0] = len - start;
                     meta[1] = STATUS_LADDER;
                     meta[2] = pass;
-                    meta[3] = missed;
+                    meta[3] = missed | first_row;
                     return;
                 }
                 u32 token = ladder_next(tok, at.floor, len, pair_keys, pair_reads, params[11]);
@@ -310,7 +316,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
         meta[0] = len - start;
         meta[1] = STATUS_READ;
         meta[2] = pass;
-        meta[3] = missed;
+        meta[3] = missed | first_row;
         if (!missed) {
             break;
         }

@@ -1168,6 +1168,23 @@ fn reader(args: &[String]) -> Result<(), String> {
             })
             .count());
         report["placements_kept"] = serde_json::json!(reader.asked.placements_kept());
+        // The same reads made a batch at a time (`conjunction::batch`): the
+        // rows whose reply or route is another, and the prompts the batch
+        // read to place the kept turns and read again routed.
+        let prompts: Vec<&[u32]> = panel.iter().map(|row| row.prompt.as_slice()).collect();
+        let batch =
+            conjunction::batch::host(&reader, &prompts, limit).map_err(|e| e.to_string())?;
+        report["batch_differs"] = serde_json::json!(prompts
+            .iter()
+            .enumerate()
+            .filter(|&(index, prompt)| {
+                let (reply, _, way) = reader.reply_routed(prompt, limit);
+                reply != batch.reads[index].reply || way != batch.ways[index]
+            })
+            .count());
+        report["batch_placing"] = serde_json::json!(batch.placing);
+        report["batch_routed"] = serde_json::json!(batch.routed);
+        report["batch_looked_up"] = serde_json::json!(batch.looked_up);
         report["apart"] = serde_json::json!(panel
             .iter()
             .map(|row| {
@@ -1399,6 +1416,181 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
 }
 
 #[cfg(not(feature = "cuda"))]
+fn reader_gpu_routed(_: &[String]) -> Result<(), String> {
+    Err("reader-gpu-routed needs the cuda feature".into())
+}
+
+/// `reader-gpu-routed READER_FILE PANEL_JSON LIMIT OUT_JSON`: answers every
+/// panel prompt by routes twice, by the host reader a prompt at a time
+/// (`reader-replies … routed`) and with every reply read by the CUDA read
+/// kernel (`reader_read_device::read_routed`), and compares the route, the
+/// prompt read in the end, the reply ids and the raw words of every step.
+/// Fails when any prompt differs or a prompt was not read whole on the GPU.
+#[cfg(feature = "cuda")]
+fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
+    use sha2::{Digest, Sha256};
+    use std::time::Instant;
+    use uor_r4_discrete::conjunction::{self, flat::Flat, saved::Reader};
+    use uor_r4_discrete::reader_read_device as device;
+
+    if args.len() != 5 {
+        return Err(
+            "usage: conjunction-probe reader-gpu-routed READER_FILE PANEL_JSON LIMIT OUT_JSON"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[4]).exists() {
+        return Err(format!("{} already exists", args[4]));
+    }
+    let sha = |bytes: &[u8]| {
+        Sha256::digest(bytes)
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>()
+    };
+    let file = std::fs::read(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
+    let panel_bytes = std::fs::read(&args[2]).map_err(|e| format!("{}: {e}", args[2]))?;
+    let limit: usize = args[3].parse().map_err(|e| format!("LIMIT: {e}"))?;
+    let reader = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
+    let flat = Flat::of(&reader).map_err(|e| e.to_string())?;
+    let panel: Vec<conjunction::PanelRow> =
+        serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
+    let prompts: Vec<&[u32]> = panel.iter().map(|row| row.prompt.as_slice()).collect();
+    let forms = reader.asked.forms_by_id();
+
+    // The host a prompt at a time: the reply and route of the routed read,
+    // the prompt it read in the end, and that prompt's replay words.
+    let started = Instant::now();
+    let replied: Vec<_> = prompts
+        .iter()
+        .map(|prompt| reader.reply_routed(prompt, limit))
+        .collect();
+    let host_ms = started.elapsed().as_millis() as u64;
+    let host: Vec<_> = prompts
+        .iter()
+        .map(|prompt| {
+            let (framed, _) = reader.asked.frames().route(prompt);
+            let read = reader
+                .asked
+                .routed(&reader.ladder, &framed, limit)
+                .map_or(framed, |(tokens, _)| tokens);
+            let (reply, words, empty) = reader.replay_words(&forms, &read, limit);
+            (read, reply, words, empty)
+        })
+        .collect();
+    let started = Instant::now();
+    let (gpu, kernel_micros) =
+        device::read_routed(&reader.asked, &flat, &prompts, limit).map_err(|e| e.to_string())?;
+    let gpu_ms = started.elapsed().as_millis() as u64;
+    // A control the comparison must fail on: the same read over tables
+    // whose times-wrong counts are gone, so slots rank by times right alone.
+    let mut unranked = flat.clone();
+    for slot in unranked
+        .row_slots
+        .chunks_exact_mut(conjunction::flat::SLOT_WORDS)
+    {
+        slot[6] = 0;
+    }
+    let control_differs = device::read_routed(&reader.asked, &unranked, &prompts, limit)
+        .ok()
+        .map(|(control, _)| {
+            host.iter()
+                .zip(&control.reads)
+                .filter(|((_, _, words, _), read)| *words != read.words)
+                .count()
+        });
+
+    let mut differ = [0u64; 6];
+    let mut status = [0u64; 3];
+    let mut marked = 0u64;
+    let mut first: Option<usize> = None;
+    for (index, ((read, reply, words, empty), (routed_reply, _, way))) in
+        host.iter().zip(&replied).enumerate()
+    {
+        let seen = &gpu.reads[index];
+        let differs = [
+            *way != gpu.ways[index],
+            *read != gpu.prompts[index],
+            *reply != seen.reply || *routed_reply != seen.reply,
+            *words != seen.words,
+            *empty != seen.empty,
+            // The kernel's mark against the host's look at the same place.
+            reader.asked.first_answered(read) != seen.first_row,
+        ];
+        for (count, differs) in differ.iter_mut().zip(differs) {
+            *count += u64::from(differs);
+        }
+        marked += u64::from(seen.first_row);
+        status[seen.status as usize] += 1;
+        if first.is_none() && differs.contains(&true) {
+            first = Some(index);
+        }
+    }
+    let counted = |replies: Vec<&Vec<u32>>, references: &[conjunction::PanelRow]| {
+        let next = std::cell::Cell::new(0usize);
+        let (count, _) = conjunction::count_replies_by(references, reader.asked.eos(), &|_| {
+            let at = next.get();
+            next.set(at + 1);
+            replies[at].clone()
+        });
+        count
+    };
+    let gpu_count = counted(gpu.reads.iter().map(|read| &read.reply).collect(), &panel);
+    let host_count = counted(replied.iter().map(|(reply, _, _)| reply).collect(), &panel);
+    let mut shifted = panel.clone();
+    let turn = usize::from(!shifted.is_empty());
+    shifted.rotate_left(turn);
+    let shifted_count = counted(gpu.reads.iter().map(|read| &read.reply).collect(), &shifted);
+    let route = |way: &conjunction::route::Way| match way.asked {
+        Some(how) => serde_json::json!([how.turn, how.distance, how.tied, how.next]),
+        None => serde_json::Value::Null,
+    };
+    let equal = differ == [0; 6] && status[1] == 0 && status[2] == 0;
+    let report = serde_json::json!({
+        "schema": "uor-r4.discrete-reader-gpu-routed/1",
+        "reader_sha256": sha(&file),
+        "panel_sha256": sha(&panel_bytes),
+        "kernel_cubin_sha256": device::kernel_hash(),
+        "limit": limit,
+        "prompts": prompts.len(),
+        "kept_turns": reader.asked.routes().len(),
+        "kept_frames": reader.asked.frames().len(),
+        "gpu_prompts_read_to_place_the_kept_turns": gpu.placing,
+        "gpu_prompts_read_again_routed": gpu.routed,
+        "first_places_looked_up_on_the_host": gpu.looked_up,
+        "replies": gpu.reads.iter().map(|read| read.reply.clone()).collect::<Vec<_>>(),
+        "routes": gpu.ways.iter().map(route).collect::<Vec<_>>(),
+        "told": gpu.ways.iter().map(|way| way.told).collect::<Vec<_>>(),
+        "gpu_prompts_read": status[0],
+        "gpu_prompts_stopped_at_the_ladder": status[1],
+        "gpu_prompts_with_no_form": status[2],
+        "prompts_route_differs": differ[0],
+        "prompts_read_prompt_differs": differ[1],
+        "prompts_reply_ids_differ": differ[2],
+        "prompts_words_differ": differ[3],
+        "prompts_empty_mark_differs": differ[4],
+        "prompts_first_place_mark_differs": differ[5],
+        "gpu_prompts_marked_a_held_row_answers_the_first_place": marked,
+        "first_prompt_that_differs": first,
+        "control_prompts_differ_with_wrong_counts_zeroed": control_differs,
+        "ladder_is_the_pair_row_and_copy_read": flat.ladder,
+        "gpu_count": gpu_count,
+        "host_count": host_count,
+        "control_gpu_count_against_the_next_prompts_reference": shifted_count,
+        "equal": equal,
+        "host_ms": host_ms,
+        "gpu_ms_with_context_and_table_loads": gpu_ms,
+        "gpu_kernel_micros": kernel_micros,
+    });
+    std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
+    println!("{report}");
+    if !equal {
+        return Err("the routed GPU read is not the routed host read".into());
+    }
+    Ok(())
+}
+
+#[cfg(not(feature = "cuda"))]
 fn reader_gpu_train(_: &[String]) -> Result<(), String> {
     Err("reader-gpu-train needs the cuda feature".into())
 }
@@ -1592,6 +1784,8 @@ fn main() -> ExitCode {
         reader_told(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu") {
         reader_gpu(&args)
+    } else if args.first().map(String::as_str) == Some("reader-gpu-routed") {
+        reader_gpu_routed(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu-train") {
         reader_gpu_train(&args)
     } else if matches!(

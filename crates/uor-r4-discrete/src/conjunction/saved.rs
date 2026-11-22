@@ -1085,6 +1085,60 @@ mod tests {
         // token of the unplaced one alone.
         let (turn, reply) = ask(&once, &[30, 35, 36, 22]);
         assert_eq!((turn, &reply[..]), (Some(0), &[12, 150, 1][..]));
+        // The same reads made a batch at a time: one batch reads every
+        // prompt as given and every kept question after the told turns,
+        // a second the prompts that were routed. Replies and routes are
+        // those of the read made a prompt at a time.
+        let asks: [(&[u32], &[u32]); 8] = [
+            (&told, &[30, 31, 22]),
+            (&told, &[31, 12, 36, 22]),
+            (&told, &[30, 35, 36, 22]),
+            (&told, &[35, 36, 37, 22]),
+            (&other, &[31, 12, 36, 22]),
+            (&held, &[30, 35, 36, 22]),
+            (&once, &[31, 12, 36, 22]),
+            (&once, &[30, 35, 36, 22]),
+        ];
+        let prompts: Vec<Vec<u32>> = asks
+            .iter()
+            .map(|(told, turn)| [*told, *turn].concat())
+            .collect();
+        let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
+        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
+        assert!(batch.routed >= 3 && batch.placing == 8);
+        for (index, prompt) in prompts.iter().enumerate() {
+            let (reply, _, way) = reader.reply_routed(prompt, 8);
+            assert_eq!(
+                (&batch.reads[index].reply, batch.ways[index]),
+                (&reply, way)
+            );
+        }
+        // A batch reader that cannot tell a first place read from a row
+        // kept for an empty read: the host looks each one up, and nothing
+        // else changes.
+        let mut read = |batch: &[&[u32]]| {
+            Ok(batch
+                .iter()
+                .map(|prompt| {
+                    let (reply, words, _) = reader.asked.reply_words(&reader.ladder, prompt, 8);
+                    crate::conjunction::batch::HostRead { reply, words }
+                })
+                .collect())
+        };
+        let unsure =
+            crate::conjunction::batch::routed(&reader.asked, &prompts, &mut read, &|read| {
+                let seen = read.seen();
+                let first = match seen.first {
+                    crate::conjunction::batch::First::Row => {
+                        crate::conjunction::batch::First::EmptyRow
+                    }
+                    first => first,
+                };
+                crate::conjunction::batch::Seen { first, ..seen }
+            })?;
+        assert_eq!(unsure.ways, batch.ways);
+        assert_eq!(unsure.reads, batch.reads);
+        assert!(unsure.looked_up > 0 && batch.looked_up == 0);
         Ok(())
     }
 

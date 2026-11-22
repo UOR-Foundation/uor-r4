@@ -1,0 +1,208 @@
+//! The routed read ([`Asked::reply_routed`]) made a batch of prompts at a
+//! time, by whatever reads a batch: the CUDA read kernel one thread a
+//! prompt, or the host reader.
+//!
+//! Three steps. The told turns of every prompt are read as their nearest
+//! frames. One batch then reads every prompt as given and, for the told
+//! turns of every prompt whose asked turn may be routed, every kept turn in
+//! the asked turn's place. From those replies each kept turn is placed and
+//! the asked turn's route chosen, by the choice the host makes
+//! ([`Asked::routed_by`]). A second batch reads the prompts that were
+//! routed.
+use super::{route, Asked};
+use crate::Result;
+
+/// What named the first id of a reply.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum First {
+    /// A held row, in a pass that reads no row kept for an empty read, or
+    /// a row that is not one of those.
+    Row,
+    /// A row kept for an empty read: whether another row answers the place
+    /// in the first pass is not told by this read.
+    EmptyRow,
+    /// No held row: the ladder, nothing, or a prompt with no kept form.
+    Other,
+}
+
+/// What a batch read tells of one prompt.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Seen<'a> {
+    pub reply: &'a [u32],
+    pub first: First,
+    /// The reader read every place: it did not stop where only the host
+    /// reads on.
+    pub whole: bool,
+}
+
+/// A batch of prompts read by routes.
+#[derive(Debug, Clone)]
+pub struct Batch<T> {
+    /// The prompt each reply was read after, one a prompt given.
+    pub prompts: Vec<Vec<u32>>,
+    /// The read of each prompt.
+    pub reads: Vec<T>,
+    pub ways: Vec<route::Way>,
+    /// Prompts read to place the kept turns.
+    pub placing: usize,
+    /// Prompts read again after their asked turn was routed.
+    pub routed: usize,
+    /// Prompts whose first place the host looked up, the batch read not
+    /// telling ([`First::EmptyRow`]).
+    pub looked_up: usize,
+}
+
+/// Every prompt read by routes, `read` reading a batch of prompts and
+/// `seen` telling what a read holds.
+pub fn routed<T: Clone>(
+    asked: &Asked,
+    prompts: &[&[u32]],
+    read: &mut dyn FnMut(&[&[u32]]) -> Result<Vec<T>>,
+    seen: &dyn Fn(&T) -> Seen<'_>,
+) -> Result<Batch<T>> {
+    let routes = asked.routes();
+    let framed: Vec<(Vec<u32>, u32)> = prompts
+        .iter()
+        .map(|prompt| asked.frames().route(prompt))
+        .collect();
+    // The told turns to place the kept turns after, each once.
+    let mut tolds: Vec<&[u32]> = framed
+        .iter()
+        .filter_map(|(prompt, _)| asked.routable(prompt))
+        .map(|(told, _)| told)
+        .collect();
+    tolds.sort_unstable();
+    tolds.dedup();
+    let placing: Vec<Vec<u32>> = tolds
+        .iter()
+        .flat_map(|told| {
+            (0..routes.len()).map(|kept| {
+                let mut prompt = told.to_vec();
+                prompt.extend(routes.turn(kept));
+                prompt
+            })
+        })
+        .collect();
+    let first: Vec<&[u32]> = framed
+        .iter()
+        .map(|(prompt, _)| prompt.as_slice())
+        .chain(placing.iter().map(Vec::as_slice))
+        .collect();
+    let mut reads = read(&first)?;
+    if reads.len() != first.len() {
+        return Err(crate::Error::Invalid(
+            "a batch read gave another count of reads".into(),
+        ));
+    }
+    let placed = reads.split_off(framed.len());
+    if placed.iter().any(|read| !seen(read).whole) {
+        return Err(crate::Error::Invalid(
+            "a kept turn was not read whole by the batch reader".into(),
+        ));
+    }
+
+    let mut looked_up = 0;
+    let mut finals: Vec<Vec<u32>> = Vec::with_capacity(framed.len());
+    let mut ways = Vec::with_capacity(framed.len());
+    let mut again = Vec::new();
+    for (index, (prompt, told_frames)) in framed.iter().enumerate() {
+        let answered = match seen(&reads[index]).first {
+            First::Row => true,
+            First::Other => false,
+            First::EmptyRow => {
+                looked_up += 1;
+                asked.first_answered(prompt)
+            }
+        };
+        let how = (!answered)
+            .then(|| asked.routable(prompt))
+            .flatten()
+            .and_then(|(told, turn)| {
+                let at = tolds.binary_search(&told).ok()? * routes.len();
+                let place = |kept: usize| asked.placed_at(told, seen(&placed[at + kept]).reply);
+                let any = || (0..routes.len()).any(|kept| place(kept).is_some());
+                let how = asked.routed_by(turn, &asked.told_names(told), &place, &any)?;
+                let mut tokens = told.to_vec();
+                tokens.extend(routes.turn(how.turn));
+                Some((tokens, how))
+            });
+        ways.push(route::Way {
+            told: *told_frames,
+            asked: how.as_ref().map(|(_, how)| *how),
+        });
+        match how {
+            Some((tokens, _)) => {
+                again.push(index);
+                finals.push(tokens);
+            }
+            None => finals.push(prompt.clone()),
+        }
+    }
+    let second: Vec<&[u32]> = again
+        .iter()
+        .map(|&index| finals[index].as_slice())
+        .collect();
+    if !second.is_empty() {
+        let routed = read(&second)?;
+        if routed.len() != second.len() {
+            return Err(crate::Error::Invalid(
+                "a batch read gave another count of reads".into(),
+            ));
+        }
+        for (&index, read) in again.iter().zip(routed) {
+            reads[index] = read;
+        }
+    }
+    Ok(Batch {
+        prompts: finals,
+        reads,
+        ways,
+        placing: placing.len(),
+        routed: again.len(),
+        looked_up,
+    })
+}
+
+/// A prompt read by the host reader: the reply and its step words
+/// ([`super::STEP_WORDS`] a reply id).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HostRead {
+    pub reply: Vec<u32>,
+    pub words: Vec<u32>,
+}
+
+impl HostRead {
+    /// What the read tells, from the words of its first step: the kind
+    /// (2 the ladder, 3 no form) and whether the row was one kept for an
+    /// empty read.
+    pub fn seen(&self) -> Seen<'_> {
+        let first = match self.words.first() {
+            None | Some(2 | 3) => First::Other,
+            Some(_) if self.words[4] == 1 => First::EmptyRow,
+            Some(_) => First::Row,
+        };
+        Seen {
+            reply: &self.reply,
+            first,
+            whole: true,
+        }
+    }
+}
+
+/// [`routed`] by the host reader, a prompt at a time.
+pub fn host(
+    reader: &super::saved::Reader,
+    prompts: &[&[u32]],
+    limit: usize,
+) -> Result<Batch<HostRead>> {
+    let mut read = |batch: &[&[u32]]| {
+        Ok(batch
+            .iter()
+            .map(|prompt| {
+                let (reply, words, _) = reader.asked.reply_words(&reader.ladder, prompt, limit);
+                HostRead { reply, words }
+            })
+            .collect())
+    };
+    routed(&reader.asked, prompts, &mut read, &HostRead::seen)
+}
