@@ -1,0 +1,674 @@
+[
+  {
+    "ending": "job",
+    "results": [
+      {
+        "arm": "native",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 0,
+              "returned_wrong": null,
+              "returned_boundary": "boundary_absent"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -1,
+              "form": 1223,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "assistant",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 1,
+              "returned_wrong": null,
+              "returned_boundary": "boundary_absent"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -1,
+              "form": 1223,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "user",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 1,
+              "returned_wrong": null,
+              "returned_boundary": "boundary_absent"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -1,
+              "form": 1223,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "now",
+    "results": [
+      {
+        "arm": "native",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 0,
+              "returned_wrong": 0,
+              "returned_boundary": "none"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -21,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -19,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -18,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "relative_to_value": -17,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -15,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          }
+        ]
+      },
+      {
+        "arm": "assistant",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 1,
+              "returned_wrong": 1,
+              "returned_boundary": "first_assistant_value"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -21,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -19,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -18,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "relative_to_value": -17,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -15,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          }
+        ]
+      },
+      {
+        "arm": "user",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": true,
+              "returned_exact": true,
+              "first_wrong": null,
+              "returned_wrong": null,
+              "returned_boundary": "original_user_value"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -21,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -19,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -18,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "relative_to_value": -17,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -15,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "present",
+    "results": [
+      {
+        "arm": "native",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 0,
+              "returned_wrong": 0,
+              "returned_boundary": "none"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -21,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -19,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -18,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "relative_to_value": -17,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -15,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          }
+        ]
+      },
+      {
+        "arm": "assistant",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": false,
+              "returned_exact": false,
+              "first_wrong": 1,
+              "returned_wrong": 1,
+              "returned_boundary": "first_assistant_value"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -21,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -19,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -18,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "relative_to_value": -17,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -15,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          }
+        ]
+      },
+      {
+        "arm": "user",
+        "changes": [
+          {
+            "value": {
+              "retried": true,
+              "first_exact": true,
+              "returned_exact": true,
+              "first_wrong": null,
+              "returned_wrong": null,
+              "returned_boundary": "original_user_value"
+            },
+            "n": 128
+          }
+        ],
+        "first_unresolved": [
+          {
+            "value": {
+              "relative_to_value": -21,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -19,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -18,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "relative_to_value": -17,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 32
+          },
+          {
+            "value": {
+              "relative_to_value": -15,
+              "form": 123,
+              "entry": [
+                2,
+                0,
+                2,
+                0,
+                1085
+              ],
+              "reason": "no_bound_stand"
+            },
+            "n": 16
+          }
+        ]
+      }
+    ]
+  }
+]

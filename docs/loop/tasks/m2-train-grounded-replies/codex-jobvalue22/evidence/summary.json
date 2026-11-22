@@ -1,0 +1,3261 @@
+{
+  "all": [
+    {
+      "arm": "native",
+      "pass": "first",
+      "rows": 384,
+      "stop": 0,
+      "continue": 0,
+      "exact_pairs": 0,
+      "eos": 128,
+      "retries": 384,
+      "sources": [
+        {
+          "value": "question",
+          "n": 384
+        }
+      ],
+      "correct_value": 0,
+      "value_through_period": 0,
+      "streaks": [
+        {
+          "value": 1,
+          "n": 384
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            0,
+            677,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            677,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            677,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            924,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            924,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            924,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1074,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1074,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1074,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1344,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1344,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1344,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1588,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1588,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1588,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1605,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1605,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1605,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1730,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1730,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1730,
+            1643
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1765,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1765,
+            1146
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            0,
+            1765,
+            1643
+          ],
+          "n": 16
+        }
+      ],
+      "first_wrong_index": [
+        {
+          "value": 16,
+          "n": 48
+        },
+        {
+          "value": 18,
+          "n": 96
+        },
+        {
+          "value": 19,
+          "n": 48
+        },
+        {
+          "value": 20,
+          "n": 96
+        },
+        {
+          "value": 22,
+          "n": 96
+        }
+      ],
+      "reached": 384,
+      "native_to_arm": [
+        {
+          "value": 0,
+          "n": 384
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "pass": "retained",
+      "rows": 384,
+      "stop": 0,
+      "continue": 0,
+      "exact_pairs": 0,
+      "eos": 128,
+      "retries": 384,
+      "sources": [
+        {
+          "value": "boundary_absent",
+          "n": 128
+        },
+        {
+          "value": "none",
+          "n": 256
+        }
+      ],
+      "correct_value": 0,
+      "value_through_period": 0,
+      "streaks": [
+        {
+          "value": 0,
+          "n": 384
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            0,
+            677,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            924,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1074,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1344,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1588,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1605,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1730,
+            435
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            0,
+            1765,
+            435
+          ],
+          "n": 32
+        }
+      ],
+      "first_wrong_index": [
+        {
+          "value": 2,
+          "n": 128
+        },
+        {
+          "value": 16,
+          "n": 32
+        },
+        {
+          "value": 18,
+          "n": 64
+        },
+        {
+          "value": 19,
+          "n": 32
+        },
+        {
+          "value": 20,
+          "n": 64
+        },
+        {
+          "value": 22,
+          "n": 64
+        }
+      ],
+      "reached": 256,
+      "native_to_arm": [
+        {
+          "value": 0,
+          "n": 384
+        }
+      ]
+    },
+    {
+      "arm": "assistant",
+      "pass": "first",
+      "rows": 384,
+      "stop": 0,
+      "continue": 0,
+      "exact_pairs": 0,
+      "eos": 128,
+      "retries": 384,
+      "sources": [
+        {
+          "value": "first_assistant_value",
+          "n": 384
+        }
+      ],
+      "correct_value": 384,
+      "value_through_period": 0,
+      "streaks": [
+        {
+          "value": 1,
+          "n": 384
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            1,
+            261,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            261,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            261,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            274,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            274,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            274,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            280,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            280,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            280,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            462,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            462,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            462,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            505,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            505,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            505,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            770,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            770,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            770,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            788,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            788,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            788,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1074,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1074,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1074,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1103,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1103,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1103,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1673,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1673,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1673,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2048,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2048,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2048,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2698,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2698,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2698,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2930,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2930,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2930,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3105,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3105,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3105,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3116,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3116,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3116,
+            1643
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3152,
+            435
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3152,
+            1146
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3152,
+            1643
+          ],
+          "n": 8
+        }
+      ],
+      "first_wrong_index": [
+        {
+          "value": 17,
+          "n": 48
+        },
+        {
+          "value": 19,
+          "n": 96
+        },
+        {
+          "value": 20,
+          "n": 48
+        },
+        {
+          "value": 21,
+          "n": 96
+        },
+        {
+          "value": 23,
+          "n": 96
+        }
+      ],
+      "reached": 384,
+      "native_to_arm": [
+        {
+          "value": 1,
+          "n": 384
+        }
+      ]
+    },
+    {
+      "arm": "assistant",
+      "pass": "retained",
+      "rows": 384,
+      "stop": 0,
+      "continue": 0,
+      "exact_pairs": 0,
+      "eos": 128,
+      "retries": 384,
+      "sources": [
+        {
+          "value": "boundary_absent",
+          "n": 128
+        },
+        {
+          "value": "first_assistant_value",
+          "n": 256
+        }
+      ],
+      "correct_value": 256,
+      "value_through_period": 0,
+      "streaks": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": 1,
+          "n": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            1,
+            261,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            274,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            280,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            462,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            505,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            770,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            788,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1074,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1103,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            1673,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            2048,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            2698,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            2930,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            3105,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            3116,
+            435
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            1,
+            3152,
+            435
+          ],
+          "n": 16
+        }
+      ],
+      "first_wrong_index": [
+        {
+          "value": 2,
+          "n": 128
+        },
+        {
+          "value": 17,
+          "n": 32
+        },
+        {
+          "value": 19,
+          "n": 64
+        },
+        {
+          "value": 20,
+          "n": 32
+        },
+        {
+          "value": 21,
+          "n": 64
+        },
+        {
+          "value": 23,
+          "n": 64
+        }
+      ],
+      "reached": 256,
+      "native_to_arm": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": 1,
+          "n": 256
+        }
+      ]
+    },
+    {
+      "arm": "user",
+      "pass": "first",
+      "rows": 384,
+      "stop": 128,
+      "continue": 128,
+      "exact_pairs": 128,
+      "eos": 384,
+      "retries": 384,
+      "sources": [
+        {
+          "value": "original_user_value",
+          "n": 384
+        }
+      ],
+      "correct_value": 384,
+      "value_through_period": 256,
+      "streaks": [
+        {
+          "value": 1,
+          "n": 384
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            1,
+            261,
+            1765
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            274,
+            1765
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            280,
+            1605
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            462,
+            1588
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            505,
+            677
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            770,
+            924
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            788,
+            1344
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1074,
+            677
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1103,
+            924
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            1673,
+            1588
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2048,
+            1074
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2698,
+            1344
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            2930,
+            1074
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3105,
+            1605
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3116,
+            1730
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            1,
+            3152,
+            1730
+          ],
+          "n": 8
+        }
+      ],
+      "first_wrong_index": [
+        {
+          "value": 17,
+          "n": 16
+        },
+        {
+          "value": 19,
+          "n": 32
+        },
+        {
+          "value": 20,
+          "n": 16
+        },
+        {
+          "value": 21,
+          "n": 32
+        },
+        {
+          "value": 23,
+          "n": 32
+        }
+      ],
+      "reached": 384,
+      "native_to_arm": [
+        {
+          "value": 1,
+          "n": 128
+        },
+        {
+          "value": "recovered",
+          "n": 256
+        }
+      ]
+    },
+    {
+      "arm": "user",
+      "pass": "retained",
+      "rows": 384,
+      "stop": 128,
+      "continue": 128,
+      "exact_pairs": 128,
+      "eos": 384,
+      "retries": 384,
+      "sources": [
+        {
+          "value": "boundary_absent",
+          "n": 128
+        },
+        {
+          "value": "original_user_value",
+          "n": 256
+        }
+      ],
+      "correct_value": 256,
+      "value_through_period": 256,
+      "streaks": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": 1,
+          "n": 256
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": [
+            null,
+            435,
+            262
+          ],
+          "n": 128
+        }
+      ],
+      "first_wrong_index": [
+        {
+          "value": 2,
+          "n": 128
+        }
+      ],
+      "reached": 256,
+      "native_to_arm": [
+        {
+          "value": 0,
+          "n": 128
+        },
+        {
+          "value": "recovered",
+          "n": 256
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "ending": "job",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "question",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                0,
+                677,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                924,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1074,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1344,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1588,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1605,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1730,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1765,
+                435
+              ],
+              "n": 16
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 16,
+              "n": 16
+            },
+            {
+              "value": 18,
+              "n": 32
+            },
+            {
+              "value": 19,
+              "n": 16
+            },
+            {
+              "value": 20,
+              "n": 32
+            },
+            {
+              "value": 22,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "boundary_absent",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "reached": 0,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "first_assistant_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                1,
+                261,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                274,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                280,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                462,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                505,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                770,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                788,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1074,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1103,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1673,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2048,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2698,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2930,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3105,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3116,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3152,
+                435
+              ],
+              "n": 8
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 17,
+              "n": 16
+            },
+            {
+              "value": 19,
+              "n": 32
+            },
+            {
+              "value": 20,
+              "n": 16
+            },
+            {
+              "value": 21,
+              "n": 32
+            },
+            {
+              "value": 23,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "boundary_absent",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "reached": 0,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "original_user_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                1,
+                261,
+                1765
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                274,
+                1765
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                280,
+                1605
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                462,
+                1588
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                505,
+                677
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                770,
+                924
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                788,
+                1344
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1074,
+                677
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1103,
+                924
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1673,
+                1588
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2048,
+                1074
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2698,
+                1344
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2930,
+                1074
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3105,
+                1605
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3116,
+                1730
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3152,
+                1730
+              ],
+              "n": 8
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 17,
+              "n": 16
+            },
+            {
+              "value": 19,
+              "n": 32
+            },
+            {
+              "value": 20,
+              "n": 16
+            },
+            {
+              "value": 21,
+              "n": 32
+            },
+            {
+              "value": 23,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "boundary_absent",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                null,
+                435,
+                262
+              ],
+              "n": 128
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 2,
+              "n": 128
+            }
+          ],
+          "reached": 0,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "question",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                0,
+                677,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                924,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1074,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1344,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1588,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1605,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1730,
+                1146
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1765,
+                1146
+              ],
+              "n": 16
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 16,
+              "n": 16
+            },
+            {
+              "value": 18,
+              "n": 32
+            },
+            {
+              "value": 19,
+              "n": 16
+            },
+            {
+              "value": 20,
+              "n": 32
+            },
+            {
+              "value": 22,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                0,
+                677,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                924,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1074,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1344,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1588,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1605,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1730,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1765,
+                435
+              ],
+              "n": 16
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 16,
+              "n": 16
+            },
+            {
+              "value": 18,
+              "n": 32
+            },
+            {
+              "value": 19,
+              "n": 16
+            },
+            {
+              "value": 20,
+              "n": 32
+            },
+            {
+              "value": 22,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "first_assistant_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                1,
+                261,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                274,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                280,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                462,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                505,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                770,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                788,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1074,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1103,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1673,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2048,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2698,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2930,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3105,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3116,
+                1146
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3152,
+                1146
+              ],
+              "n": 8
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 17,
+              "n": 16
+            },
+            {
+              "value": 19,
+              "n": 32
+            },
+            {
+              "value": 20,
+              "n": 16
+            },
+            {
+              "value": 21,
+              "n": 32
+            },
+            {
+              "value": 23,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "first_assistant_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                1,
+                261,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                274,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                280,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                462,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                505,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                770,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                788,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1074,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1103,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1673,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2048,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2698,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2930,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3105,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3116,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3152,
+                435
+              ],
+              "n": 8
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 17,
+              "n": 16
+            },
+            {
+              "value": 19,
+              "n": 32
+            },
+            {
+              "value": 20,
+              "n": 16
+            },
+            {
+              "value": 21,
+              "n": 32
+            },
+            {
+              "value": 23,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "first",
+          "rows": 128,
+          "stop": 64,
+          "continue": 64,
+          "exact_pairs": 64,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "original_user_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 128,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [],
+          "first_wrong_index": [],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": "recovered",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 64,
+          "continue": 64,
+          "exact_pairs": 64,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "original_user_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 128,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [],
+          "first_wrong_index": [],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": "recovered",
+              "n": 128
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "results": [
+        {
+          "arm": "native",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "question",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                0,
+                677,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                924,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1074,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1344,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1588,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1605,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1730,
+                1643
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1765,
+                1643
+              ],
+              "n": 16
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 16,
+              "n": 16
+            },
+            {
+              "value": 18,
+              "n": 32
+            },
+            {
+              "value": 19,
+              "n": 16
+            },
+            {
+              "value": 20,
+              "n": 32
+            },
+            {
+              "value": 22,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "native",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "none",
+              "n": 128
+            }
+          ],
+          "correct_value": 0,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                0,
+                677,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                924,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1074,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1344,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1588,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1605,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1730,
+                435
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                0,
+                1765,
+                435
+              ],
+              "n": 16
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 16,
+              "n": 16
+            },
+            {
+              "value": 18,
+              "n": 32
+            },
+            {
+              "value": 19,
+              "n": 16
+            },
+            {
+              "value": 20,
+              "n": 32
+            },
+            {
+              "value": 22,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 0,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "first",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "first_assistant_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                1,
+                261,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                274,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                280,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                462,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                505,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                770,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                788,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1074,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1103,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1673,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2048,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2698,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2930,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3105,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3116,
+                1643
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3152,
+                1643
+              ],
+              "n": 8
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 17,
+              "n": 16
+            },
+            {
+              "value": 19,
+              "n": 32
+            },
+            {
+              "value": 20,
+              "n": 16
+            },
+            {
+              "value": 21,
+              "n": 32
+            },
+            {
+              "value": 23,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "assistant",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 0,
+          "continue": 0,
+          "exact_pairs": 0,
+          "eos": 0,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "first_assistant_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 0,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [
+            {
+              "value": [
+                1,
+                261,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                274,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                280,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                462,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                505,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                770,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                788,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1074,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1103,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                1673,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2048,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2698,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                2930,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3105,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3116,
+                435
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                1,
+                3152,
+                435
+              ],
+              "n": 8
+            }
+          ],
+          "first_wrong_index": [
+            {
+              "value": 17,
+              "n": 16
+            },
+            {
+              "value": 19,
+              "n": 32
+            },
+            {
+              "value": 20,
+              "n": 16
+            },
+            {
+              "value": 21,
+              "n": 32
+            },
+            {
+              "value": 23,
+              "n": 32
+            }
+          ],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "first",
+          "rows": 128,
+          "stop": 64,
+          "continue": 64,
+          "exact_pairs": 64,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "original_user_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 128,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [],
+          "first_wrong_index": [],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": "recovered",
+              "n": 128
+            }
+          ]
+        },
+        {
+          "arm": "user",
+          "pass": "retained",
+          "rows": 128,
+          "stop": 64,
+          "continue": 64,
+          "exact_pairs": 64,
+          "eos": 128,
+          "retries": 128,
+          "sources": [
+            {
+              "value": "original_user_value",
+              "n": 128
+            }
+          ],
+          "correct_value": 128,
+          "value_through_period": 128,
+          "streaks": [
+            {
+              "value": 1,
+              "n": 128
+            }
+          ],
+          "first_wrong": [],
+          "first_wrong_index": [],
+          "reached": 128,
+          "native_to_arm": [
+            {
+              "value": "recovered",
+              "n": 128
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
