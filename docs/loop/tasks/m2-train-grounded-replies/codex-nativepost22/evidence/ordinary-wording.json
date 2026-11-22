@@ -1,0 +1,148 @@
+{
+  "rows": 256,
+  "readers": [
+    {
+      "v": {
+        "short_reads_edit": true,
+        "long_reads_edit": true,
+        "token_ids": 0,
+        "class_ids": 0,
+        "open_ids": 6
+      },
+      "n": 256
+    }
+  ],
+  "pairs": [
+    {
+      "v": {
+        "same_short": false,
+        "same_long": false,
+        "same_token_ids": true,
+        "same_class_ids": true,
+        "same_open_ids": true,
+        "same_effective": true,
+        "same_ladder_key": true,
+        "same_choice": true
+      },
+      "n": 128
+    }
+  ],
+  "example": [
+    {
+      "id": "731a76b629bc538113b720c9e41065723c00d22888c68a27a565f86ae2697719",
+      "pair": "p0-a0-w0-now",
+      "intent": "continue",
+      "ending": "now",
+      "source_range": [
+        88,
+        103
+      ],
+      "short_overlap": 14,
+      "long_overlap": 15,
+      "text": " For the last line, copy sentence two word for word",
+      "token_forms": [],
+      "class_forms": [],
+      "open_forms": [
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "ordinary": [
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "promoted": [
+        1223,
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "effective": [
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "key": [
+        [
+          2,
+          1438927859,
+          true,
+          1
+        ]
+      ],
+      "choice": 1,
+      "present": 0
+    },
+    {
+      "id": "c121e3187eae2079320ed68c811e228c64e4899e5ba901145fff533655533336",
+      "pair": "p0-a0-w0-now",
+      "intent": "stop",
+      "ending": "now",
+      "source_range": [
+        88,
+        98
+      ],
+      "short_overlap": 10,
+      "long_overlap": 10,
+      "text": " Three sentences are all I need",
+      "token_forms": [],
+      "class_forms": [],
+      "open_forms": [
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "ordinary": [
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "promoted": [
+        1223,
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "effective": [
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "key": [
+        [
+          2,
+          1438927859,
+          true,
+          1
+        ]
+      ],
+      "choice": 1,
+      "present": 0
+    }
+  ]
+}
