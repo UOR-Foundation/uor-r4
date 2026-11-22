@@ -35,6 +35,7 @@ pub const READS: Reads = Reads {
     tail_row: false,
     across: true,
     agree: false,
+    stay: false,
 };
 
 /// Replies: runs of adjacent TRAIN targets, as `[start, end)`.
@@ -196,7 +197,8 @@ fn wide(words: &[u32]) -> u128 {
 }
 
 impl Tables {
-    /// The reader these tables are, as `Reader::train` would hold it.
+    /// The reader these tables are, as `Reader::train` would hold it, read
+    /// with [`READS`] and, where the tables were trained so, `stay`.
     pub fn reader(
         &self,
         vocabulary: u32,
@@ -206,6 +208,7 @@ impl Tables {
         slots: usize,
         open: bool,
         trunk: Option<super::trunk_key::TrunkKey>,
+        stay: bool,
     ) -> Result<Reader> {
         if self.forms.len() % FORM_WORDS != 0
             || self.row_keys.len() % KEY_WORDS != 0
@@ -235,7 +238,7 @@ impl Tables {
         let mut asked = Asked::new(window, bos, eos)
             .with_stand(StandBy::Pair, BindTable::default())?
             .with_open_forms(open)
-            .with_reads(READS)
+            .with_reads(Reads { stay, ..READS })
             .with_trunk(trunk)?;
         for (id, words) in self.forms.chunks_exact(FORM_WORDS).enumerate() {
             let form = Form {
@@ -449,7 +452,7 @@ mod tests {
     fn tables_make_the_reader_they_were_taken_from() -> Result<()> {
         let host = train()?;
         let mut held = tables(&host);
-        let ours = held.reader(VOCABULARY, 192, 0, 1, 8, true, None)?;
+        let ours = held.reader(VOCABULARY, 192, 0, 1, 8, true, None, false)?;
         assert_eq!(differences(&ours, &host), Differences::default());
         let (ours_bytes, _) = ours.to_bytes(1);
         let (host_bytes, _) = host.to_bytes(1);
@@ -462,7 +465,7 @@ mod tests {
             .position(|slot| slot[5] >= 2)
             .ok_or_else(|| invalid("no read slot"))?;
         held.row_slots[slot * SLOT_WORDS + 5] += 1;
-        let other = held.reader(VOCABULARY, 192, 0, 1, 8, true, None)?;
+        let other = held.reader(VOCABULARY, 192, 0, 1, 8, true, None, false)?;
         let found = differences(&other, &host);
         assert_eq!(found.held_rows_of_other_slots, 1);
         assert_ne!(other.to_bytes(1), host.to_bytes(1));

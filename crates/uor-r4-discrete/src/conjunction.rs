@@ -651,6 +651,9 @@ pub struct Reads {
     /// A token answered with no place it was read from takes the place a
     /// read in another held form's row names the same token from.
     pub agree: bool,
+    /// A copy reads on from the place the token before was read from where
+    /// the last two tokens stand there; off, always from their latest place.
+    pub stay: bool,
 }
 
 /// The stand choice and, for the octonion bind, its table.
@@ -817,9 +820,19 @@ impl Entry {
             }
             Entry::Copy => {
                 let last = tokens.len().checked_sub(1)?;
-                (at.floor + 1..last).rev().find(|&place| {
+                let stands = |place: usize| {
                     tokens[place - 1] == tokens[last - 1] && tokens[place] == tokens[last]
-                })? + 1
+                };
+                // The place the token before was read from, where the pair
+                // stands there ([`Reads::stay`]); else the pair's latest.
+                let held = at
+                    .cursor
+                    .filter(|&place| at.stand.reads.stay && place > at.floor && place < last)
+                    .filter(|&place| stands(place));
+                match held {
+                    Some(place) => place + 1,
+                    None => (at.floor + 1..last).rev().find(|&place| stands(place))? + 1,
+                }
             }
         };
         Some(Named {
@@ -3598,5 +3611,39 @@ mod tests {
         assert_eq!(copy_at(&[5, 6, 7, 5, 6, 8, 5, 6]), Some(8));
         // The pair's own last place is not an earlier place.
         assert_eq!(copy_at(&[6, 5, 5, 6]), None);
+    }
+
+    /// Two told runs open with the same two tokens. A copy slot reads on
+    /// from the run the token before was read from where the choice is on
+    /// and the pair stands at that place; from the pair's latest place where
+    /// it is off, where no place is carried, and where the carried place
+    /// does not hold the pair.
+    #[test]
+    fn a_copy_slot_stays_on_the_place_it_was_reading() {
+        let tokens = [9u32, 5, 6, 7, 1, 5, 6, 8, 2, 5, 6];
+        let read = |stay: bool, cursor: Option<usize>| {
+            let stand = Stand {
+                reads: Reads {
+                    stay,
+                    ..Reads::default()
+                },
+                ..Stand::default()
+            };
+            let at = Place {
+                tokens: &tokens,
+                floor: 0,
+                start: 9,
+                cursor,
+                stand: &stand,
+            };
+            Entry::Copy
+                .name(&at)
+                .map(|named| (named.token, named.source))
+        };
+        assert_eq!(read(true, Some(2)), Some((7, Some(3))));
+        assert_eq!(read(false, Some(2)), Some((8, Some(7))));
+        assert_eq!(read(true, None), Some((8, Some(7))));
+        assert_eq!(read(true, Some(3)), Some((8, Some(7))));
+        assert_eq!(read(true, Some(6)), Some((8, Some(7))));
     }
 }

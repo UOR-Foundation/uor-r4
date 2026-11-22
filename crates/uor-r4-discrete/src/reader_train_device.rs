@@ -69,7 +69,8 @@ fn grid(threads: usize, block: u32) -> LaunchConfig {
 }
 
 /// TRAIN on device 0 with the choices of the saved M2 readers (no class
-/// codes, no suffix orders, the pair stand, `precise,across`). `reversed`
+/// codes, no suffix orders, the pair stand, `precise,across`, and `stay`
+/// where asked). `reversed`
 /// writes the replies last first: a control whose reader must differ where
 /// the order of writing matters, and must not differ under
 /// [`Update::Free`], whose passes count the replies in no order.
@@ -87,6 +88,7 @@ pub fn train(
     reversed: bool,
     update: Update,
     trunk_codes: &[u32],
+    stay: bool,
 ) -> Result<(Tables, Stats)> {
     // One trunk code a token keys the forms by the trunk; none keys them by
     // token ids.
@@ -149,7 +151,7 @@ pub fn train(
             .map_err(cuda)
     };
     let zeros = |words: usize| stream.alloc_zeros::<u32>(words.max(1)).map_err(cuda);
-    let cfg = |row_slots: usize| -> Result<[u32; 12]> {
+    let cfg = |row_slots: usize| -> Result<[u32; 13]> {
         Ok([
             vocabulary,
             small(window)?,
@@ -163,6 +165,7 @@ pub fn train(
             small(KEPT)?,
             u32::from(open),
             u32::from(!trunk_codes.is_empty()),
+            u32::from(stay),
         ])
     };
     let mut stats = Stats {

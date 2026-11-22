@@ -39,6 +39,8 @@ struct Place {
     u32 floor;
     u32 start;
     u32 cursor;
+    // A copy reads on from `cursor` where the last two ids stand there.
+    u32 stay;
 };
 
 struct Named {
@@ -238,7 +240,11 @@ __device__ static Named name(const u32* entry, const Place& at) {
         }
         u32 last = at.len - 1u;
         u32 stand = NONE;
-        for (u32 place = last; place > at.floor + 1u;) {
+        if (at.stay != 0u && at.cursor != NONE && at.cursor > at.floor && at.cursor < last &&
+            tok[at.cursor - 1u] == tok[last - 1u] && tok[at.cursor] == tok[last]) {
+            stand = at.cursor;
+        }
+        for (u32 place = last; stand == NONE && place > at.floor + 1u;) {
             --place;
             if (tok[place - 1u] == tok[last - 1u] && tok[place] == tok[last]) {
                 stand = place;

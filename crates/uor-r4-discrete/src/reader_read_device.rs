@@ -92,6 +92,7 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
         u32::from(flat.trunk),
         small(flat.pair_keys.len())?,
         u32::from(flat.ladder),
+        u32::from(flat.stay),
     ];
     let mut work = vec![0u32; count * stride];
     let mut lengths = Vec::with_capacity(count);

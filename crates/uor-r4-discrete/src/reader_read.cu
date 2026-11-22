@@ -85,7 +85,8 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 
 // params: vocabulary, context, bos, eos, forms, rows, codes, limit, stride, prompts,
 // whether the forms are keyed by the trunk code of each kept token, the pair
-// rows, and whether the ladder is the pair row and the copy read alone.
+// rows, whether the ladder is the pair row and the copy read alone, and
+// whether a copy slot stays on the place the id before was read from.
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -188,6 +189,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
             at.floor = window_floor(tok, len, context, bos);
             at.start = start;
             at.cursor = cursor;
+            at.stay = params[13];
             bool has_ahead = cursor != NONE && cursor + 1u < start;
             u32 ahead = has_ahead ? tok[cursor + 1u] : NONE;
             bool copying = symbol_count > 0u && symbols[symbol_count - 1u] == COPIED;

@@ -47,6 +47,9 @@ pub struct Flat {
     /// above the pair), so a place no held row answers can be read from
     /// `pair_keys`.
     pub ladder: bool,
+    /// A copy slot stays on the place the token before was read from
+    /// ([`Reads::stay`]).
+    pub stay: bool,
 }
 
 /// A pair row as a read needs it: output, copy-read trust, row trust.
@@ -83,14 +86,16 @@ impl Flat {
     /// least [`ROW_RIGHT`] times), as its file holds them.
     pub fn of(reader: &Reader) -> Result<Self> {
         let asked = &reader.asked;
+        let reads = asked.reads();
         let wanted = Reads {
             precise: true,
             across: true,
+            stay: reads.stay,
             ..Reads::default()
         };
-        if asked.reads() != wanted || asked.stand_by() != StandBy::Pair {
+        if reads != wanted || asked.stand_by() != StandBy::Pair {
             return Err(invalid(
-                "flat tables are laid out for the pair stand read precise,across alone",
+                "flat tables are laid out for the pair stand read precise,across, with or without stay",
             ));
         }
         // A form keyed a kept token at a time is found by the kernel with the
@@ -190,6 +195,7 @@ impl Flat {
             pair_keys,
             pair_reads,
             ladder,
+            stay: reads.stay,
         })
     }
     /// The ladder's next id after `window` from the pair table, as the read
@@ -268,6 +274,7 @@ mod tests {
         tail_row: false,
         across: true,
         agree: false,
+        stay: false,
     };
 
     /// Every form and every saved row is found at its own index by the

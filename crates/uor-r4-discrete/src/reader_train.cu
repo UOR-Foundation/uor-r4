@@ -41,6 +41,8 @@
 #define CFG_OPEN 10
 // Forms are keyed by the trunk code of each kept token (`codes`).
 #define CFG_TRUNK 11
+// A copy slot stays on the place the id before was read from.
+#define CFG_STAY 12
 
 // flags: the form table is full, the row table is full, more forms were kept
 // than the buffer holds, a prompt is longer than its work row.
@@ -586,6 +588,7 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
         at.floor = window_floor(tok, position, cfg[CFG_CONTEXT], cfg[CFG_BOS]);
         at.start = start;
         at.cursor = cursor;
+        at.stay = cfg[CFG_STAY];
         u32 own;
         u32 shared;
         bool has_shared;
@@ -790,6 +793,7 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
         at.floor = window_floor(reply, len, context, bos);
         at.start = start;
         at.cursor = cursor;
+        at.stay = cfg[CFG_STAY];
         u32 own;
         u32 shared;
         bool has_shared;
@@ -889,6 +893,7 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
         at.floor = window_floor(tok, position, cfg[CFG_CONTEXT], cfg[CFG_BOS]);
         at.start = start;
         at.cursor = cursor;
+        at.stay = cfg[CFG_STAY];
         u32 own;
         u32 shared;
         bool has_shared;

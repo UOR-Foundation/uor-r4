@@ -802,7 +802,7 @@ fn reader(args: &[String]) -> Result<(), String> {
     if args[0] == "reader-save" || replay {
         if !replay && !(12..=17).contains(&args.len()) {
             return Err(
-                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree; free|free2|free3 for the order-free TRAIN) [TRUNK_KEY_JSON|-]]]]]"
+                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay; free|free2|free3 for the order-free TRAIN) [TRUNK_KEY_JSON|-]]]]]"
                     .into(),
             );
         }
@@ -887,6 +887,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "tail" => reads.tail_row = true,
                 "across" => reads.across = true,
                 "agree" => reads.agree = true,
+                "stay" => reads.stay = true,
                 "free" => update = conjunction::free::Update::Free { passes: 1 },
                 "free2" => update = conjunction::free::Update::Free { passes: 2 },
                 "free3" => update = conjunction::free::Update::Free { passes: 3 },
@@ -1639,7 +1640,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
 
     if !(12..=14).contains(&args.len()) {
         return Err(
-            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|free2|free3] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|free2|free3][,stay] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -1675,12 +1676,19 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     let slots = number(&args[9])? as usize;
     // The order-free count and its passes; the in-order TRAIN with none.
     use uor_r4_discrete::conjunction::free::Update;
-    let update = match args.get(12).map(String::as_str) {
-        None | Some("inorder") => Update::InOrder,
-        Some("free") => Update::Free { passes: 1 },
-        Some("free2") => Update::Free { passes: 2 },
-        Some("free3") => Update::Free { passes: 3 },
-        Some(other) => return Err(format!("unknown update {other}")),
+    // `stay` after a comma: a copy slot stays on the place it was reading.
+    let choice = args.get(12).map(String::as_str).unwrap_or("inorder");
+    let (choice, stay) = match choice.strip_suffix(",stay") {
+        Some(update) => (update, true),
+        None => (choice, false),
+    };
+    let reads = uor_r4_discrete::conjunction::Reads { stay, ..READS };
+    let update = match choice {
+        "inorder" => Update::InOrder,
+        "free" => Update::Free { passes: 1 },
+        "free2" => Update::Free { passes: 2 },
+        "free3" => Update::Free { passes: 3 },
+        other => return Err(format!("unknown update {other}")),
     };
     // The trunk tables the forms are keyed by, a kept token at a time.
     let trunk = args.get(13).map(|path| trunk_key_file(path)).transpose()?;
@@ -1707,7 +1715,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
         StandBy::Pair,
         BindTable::default(),
         true,
-        READS,
+        reads,
         update,
         trunk.clone(),
     )
@@ -1730,11 +1738,21 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
             reversed,
             update,
             &trunk_codes,
+            stay,
         )
         .map_err(|e| e.to_string())?;
         let ms = started.elapsed().as_millis() as u64;
         let reader = tables
-            .reader(vocabulary, window, bos, eos, slots, true, trunk.clone())
+            .reader(
+                vocabulary,
+                window,
+                bos,
+                eos,
+                slots,
+                true,
+                trunk.clone(),
+                stay,
+            )
             .map_err(|e| e.to_string())?;
         let found = differences(&reader, &host);
         let (bytes, saved) = reader.to_bytes(1);
@@ -1750,6 +1768,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     std::fs::write(&args[10], &bytes).map_err(|e| format!("{}: {e}", args[10]))?;
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-train/1",
+        "copy_stays": stay,
         "tokens_sha256": sha(&stream),
         "mask_sha256": sha(&mask),
         "host_reader_file_sha256": sha(&file),
