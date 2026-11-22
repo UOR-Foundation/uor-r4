@@ -224,3 +224,47 @@ else — the address, the store, the read — is arithmetic and data. That disti
 plainly because the owner asked for no schemas: the eight labels are the one piece that cannot be
 learned from question text, and the data-driven route to removing even them is to learn from
 **answer types** (the corpus's assistant replies), not from questions.
+
+## 21 Nov: the table rebuilt, the mechanism in one artifact, and two served defects fixed
+
+The pod's donor JSONL was gone, but the donor bank survives on the pool
+(`m2-donor-corpus-2026-11-16/inputs/bank.jsonl.zst`, 692,364 prompts). Rebuilding the tagger from it
+reproduced the recorded table exactly:
+
+```
+slot-table-build --corpus donor-bank.jsonl --out tagger-table.json --min-count 3 --margin 2
+corpus: 237,468 user questions, 28,307 labelled by exactly one attribute; table: 56 words
+```
+
+Re-running the gate with that table, four seeds:
+
+| measure | result |
+|---|---|
+| mechanism (formed address, store read) | **40/40** every seed |
+| control (question→answer pair table) | **0/40** |
+| falsifier: permuted values | **0/40** |
+| falsifier: held-out wording | **40/40** every seed |
+
+**One state.** The tagger now rides the artifact under `uor-r4.lut-stack/18`
+(`StackSlotTagger`: the word table, its canonical SHA-256, and the tokenizer's SHA-256);
+`fbs-export --slot-tagger TABLE --slot-tokenizer TOKENIZER` attaches it, and `memory-chat` uses it
+with no `--table` file, refusing a tokenizer whose hash differs. Verified artifact:
+`L6-ask-s2-slot.uorlut`, 12,675,328 B, schema `/18`, 56 words, the Hamming ask heads preserved.
+
+**Two defects the served run exposed, both fixed in the mechanism, not papered over:**
+
+- `write_statement` bound the sentence's first word as the entity, so "My pen pal Michael…" and
+  "My cousin Maurice…" both wrote `(my, city)` and the second overwrote the first. The answers
+  looked right only while each question followed its own statement. It now takes the possessive
+  owner or the last capitalised word before the value and abstains when no name is present; the two
+  facts survive together and are answered after both are stated.
+- An unwritten slot fell through to the attached trunk and came back as prompt garbage. `typed_miss`
+  recognises a formed address with no value, and `memory-chat` answers
+  `I don't know that. [michael / colour]`; a question outside the closed attribute set still goes
+  to the trunk.
+
+**What is still a unit test.** The 40/40 panel is generated (8 entities × 6 attributes, half held
+out by pair), and the store is written per row. It establishes address formation and the store, not
+that real corpus facts arrive in that shape. The product gate is the next item: mine real facts and
+questions from a conversation-level HELD-OUT half of the donor bank, fit the tagger on the TRAIN
+half, and grade the same way with the count-table control.
