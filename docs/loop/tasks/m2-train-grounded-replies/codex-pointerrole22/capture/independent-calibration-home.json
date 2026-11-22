@@ -1,0 +1,26 @@
+{
+  "passes": 640,
+  "retry": 256,
+  "native_same_token": 128,
+  "native_terminal_id_counts": [
+    {
+      "id": 960,
+      "passes": 256
+    },
+    {
+      "id": 1541,
+      "passes": 128
+    },
+    {
+      "id": 2911,
+      "passes": 256
+    }
+  ],
+  "assistant_back_distances": [
+    15,
+    16,
+    17,
+    18
+  ],
+  "assistant_native_family": 80
+}
