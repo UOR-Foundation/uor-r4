@@ -76,8 +76,11 @@ pub(super) enum Panel {
     HomeFactorial,
     PostHome,
     RelocatedCarry,
+    SourceWitness,
 }
+
 pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
+    let repeat_placements = matches!(panel, Panel::RelocatedCarry | Panel::SourceWitness);
     let [tokenizer, capture, results, out] = args else {
         return Err("--home-factorial TOKENIZER CAPTURE RESULTS NEW_OUTPUT".into());
     };
@@ -104,6 +107,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         Panel::HomeFactorial => &POLICIES,
         Panel::PostHome => &post_home_policies,
         Panel::RelocatedCarry => &["baseline", "job-neutral", "form", "history", "both"],
+        Panel::SourceWitness => &["off", "verified", "absent", "wrong-address"],
     };
     for &key in policies {
         preds.insert(
@@ -125,8 +129,8 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
         let answer = match intent {
             "stop" if panel == Panel::HomeFactorial => first.clone(),
             "continue" => two.clone(),
-            "extend" if panel != Panel::RelocatedCarry => format!("{two}{first}"),
-            "near" | "away" if panel == Panel::RelocatedCarry => format!("{two}{first}"),
+            "extend" if !repeat_placements => format!("{two}{first}"),
+            "near" | "away" if repeat_placements => format!("{two}{first}"),
             _ => return Err("unknown intent".into()),
         };
         let j = codec.encode(&first);
@@ -234,7 +238,7 @@ pub(super) fn run(args: &[String], panel: Panel) -> Result<()> {
             s.as_object_mut()
                 .ok_or("score")?
                 .extend(source.as_object().ok_or("source score")?.clone());
-            if panel == Panel::RelocatedCarry {
+            if repeat_placements {
                 let mut pass_scores = Vec::new();
                 for pass in passes {
                     let trace = array(&pass["steps"])?;

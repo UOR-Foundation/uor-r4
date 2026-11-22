@@ -1,0 +1,37 @@
+{
+  "rows": 192,
+  "matched_triplets": 64,
+  "values": 16,
+  "by_wording": [
+    {
+      "wording": "w0",
+      "rows": 48
+    },
+    {
+      "wording": "w1",
+      "rows": 48
+    },
+    {
+      "wording": "w2",
+      "rows": 48
+    },
+    {
+      "wording": "w3",
+      "rows": 48
+    }
+  ],
+  "by_intent": [
+    {
+      "intent": "away",
+      "rows": 64
+    },
+    {
+      "intent": "continue",
+      "rows": 64
+    },
+    {
+      "intent": "near",
+      "rows": 64
+    }
+  ]
+}

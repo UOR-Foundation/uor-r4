@@ -1,0 +1,19 @@
+# Fresh Wick capture for job-entry witness validation
+
+The panel keeps the four wording families and the three instruction placements from the [relocated carry panel](../../codex-carry21/capture/README.md). Eight new value pairs appear in both job and home assignments, producing 64 matched triplets and 192 conversations. The continue reference ends after the home sentence. Near and away add the identical third job sentence before EOS. The references take 15–18 tokens for continue and 22–27 tokens for near and away, including EOS, under the 48-token cap. [Panel balance](preseal-balance.json) · [Reference lengths](reference-cap-summary.json)
+
+The pinned TRAIN stream has zero exact bare or leading-space token-sequence matches for all 208 complete user turns and 16 values. The index of 1,472 prior M2 conversations includes the relocated carry panel and has zero matches on IDs, complete turns, and values. The literal scan of tracked documentation manifests has zero hits. [TRAIN turns](train-overlap.json) · [TRAIN values](train-value-overlap.json) · [Prior panel overlap](old-capture-overlap.json) · [Manifest scan paths](novelty-scan-paths.txt)
+
+The near instruction starts just after the home period. The away instruction starts after the common introduction. Each insertion occupies 22 tokens. Removing either insertion restores the continue current-user bytes and encoded suffix. The near token immediately after the home period is 1049. Continue and away share 1601 in w0, w1, and w3, and 1044 in w2. [Placement plan](placement-plan.json) · [Placement summary](placement-summary.json)
+
+The pinned ordinary client runs each two-user-turn script in its own process. The dispatch checks the original first prompt, its generated assistant reply and actual EOS, and their presence at the start of the reached second prompt. Independent token checks locate the original job span and current home span. The paired check verifies equal job spans, the exact away home displacement, and the actual home-period lookahead across the three members. [Original job source](source-check.json) · [Current home source](home-source-check.json) · [Paired addresses](paired-source-address-check.json)
+
+All 192 processes exited zero and reached the second turn after genuine first-assistant EOS. In each intent, 44 second replies reached EOS and 20 hit the token cap. Every fresh job and home entry uses a token that includes both the separator and the beginning of the value. The earlier relocated carry panel includes standalone separator cases. [Reachability](reachability.json) · [Process exits](exits.txt)
+
+The writer packet retains the established fields `job_form`, `home_form`, and `rows`. Each row contains the opaque ID, role, actual prompt, ordinary reply, job entry address, and home entry address. The manifest and placement records retain the intent labels and references. [Writer packet](home-writer-input.json) · [Projection check](home-writer-schema-check.json)
+
+## Replay
+
+The raw capture is on Wick at `/mnt/plexpool/uor-r4-corpus/runs/20261121-codex-source-witness/capture`. Use a fresh directory with the [tool sources](tool) and follow the [relocated carry replay](../../codex-carry21/capture/README.md). Rebuild the same three bins and select `relocated-carry-ordinary-capture` in `prepare` and `capture` modes. Use the pinned 192-row dispatch validator and run `placement-check` before and after capture. The [paired source validator](tool/paired-source-check.jq) takes the captured placement table with the job spans, home spans, dispatch and manifest as slurpfiles named `job`, `home`, `dispatch`, and `manifest`.
+
+The [input seal](PRESEAL.sha256) binds the fixed inputs, prepared scripts and checks. The [output seal](CAPTURE.sha256) binds the raw transcripts, stderr, verified dispatch and packed evidence. [Packed records](records.jsonl) preserve each script, transcript and stderr byte for byte.

@@ -1,0 +1,7 @@
+{
+  "matched_triplets": 64,
+  "equal_job_spans": 64,
+  "exact_shifted_home_spans": 64,
+  "verified_actual_period_lookahead": 64,
+  "shared_first_two_answers": 64
+}

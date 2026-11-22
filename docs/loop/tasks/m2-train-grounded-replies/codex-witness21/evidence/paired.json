@@ -1,0 +1,298 @@
+[
+  {
+    "policy": "off",
+    "by_intent": [
+      {
+        "intent": "away",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      },
+      {
+        "intent": "continue",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      },
+      {
+        "intent": "near",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      }
+    ],
+    "pairs": {
+      "n": 64,
+      "near_and_stop": 0,
+      "away_and_stop": 0,
+      "triples": 0
+    }
+  },
+  {
+    "policy": "verified",
+    "by_intent": [
+      {
+        "intent": "away",
+        "n": 64,
+        "changed": 32,
+        "first_same": 64,
+        "stopped_retry": 32,
+        "delta": [
+          {
+            "value": null,
+            "n": 6
+          },
+          {
+            "value": 0,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 2
+          },
+          {
+            "value": 20,
+            "n": 8
+          },
+          {
+            "value": 21,
+            "n": 8
+          },
+          {
+            "value": 22,
+            "n": 4
+          },
+          {
+            "value": 23,
+            "n": 2
+          },
+          {
+            "value": 24,
+            "n": 2
+          }
+        ],
+        "exact": 6,
+        "text": 32
+      },
+      {
+        "intent": "continue",
+        "n": 64,
+        "changed": 32,
+        "first_same": 64,
+        "stopped_retry": 32,
+        "delta": [
+          {
+            "value": 0,
+            "n": 32
+          },
+          {
+            "value": 12,
+            "n": 8
+          },
+          {
+            "value": 13,
+            "n": 16
+          },
+          {
+            "value": 14,
+            "n": 4
+          },
+          {
+            "value": 15,
+            "n": 4
+          }
+        ],
+        "exact": 0,
+        "text": 32
+      },
+      {
+        "intent": "near",
+        "n": 64,
+        "changed": 32,
+        "first_same": 64,
+        "stopped_retry": 32,
+        "delta": [
+          {
+            "value": null,
+            "n": 6
+          },
+          {
+            "value": 0,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 2
+          },
+          {
+            "value": 20,
+            "n": 8
+          },
+          {
+            "value": 21,
+            "n": 8
+          },
+          {
+            "value": 22,
+            "n": 4
+          },
+          {
+            "value": 23,
+            "n": 2
+          },
+          {
+            "value": 24,
+            "n": 2
+          }
+        ],
+        "exact": 6,
+        "text": 32
+      }
+    ],
+    "pairs": {
+      "n": 64,
+      "near_and_stop": 0,
+      "away_and_stop": 0,
+      "triples": 0
+    }
+  },
+  {
+    "policy": "absent",
+    "by_intent": [
+      {
+        "intent": "away",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      },
+      {
+        "intent": "continue",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      },
+      {
+        "intent": "near",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      }
+    ],
+    "pairs": {
+      "n": 64,
+      "near_and_stop": 0,
+      "away_and_stop": 0,
+      "triples": 0
+    }
+  },
+  {
+    "policy": "wrong-address",
+    "by_intent": [
+      {
+        "intent": "away",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      },
+      {
+        "intent": "continue",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      },
+      {
+        "intent": "near",
+        "n": 64,
+        "changed": 0,
+        "first_same": 64,
+        "stopped_retry": 0,
+        "delta": [
+          {
+            "value": 0,
+            "n": 64
+          }
+        ],
+        "exact": 0,
+        "text": 0
+      }
+    ],
+    "pairs": {
+      "n": 64,
+      "near_and_stop": 0,
+      "away_and_stop": 0,
+      "triples": 0
+    }
+  }
+]
