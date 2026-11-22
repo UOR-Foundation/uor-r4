@@ -1,0 +1,17 @@
+{
+  "rows": 256,
+  "compared": [
+    {
+      "pass": 0,
+      "condition": "direct after equal entry",
+      "armed": true,
+      "count": 256
+    },
+    {
+      "pass": 1,
+      "condition": "direct after equal entry",
+      "armed": true,
+      "count": 256
+    }
+  ]
+}

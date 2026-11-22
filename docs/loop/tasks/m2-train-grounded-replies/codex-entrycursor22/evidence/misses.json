@@ -1,0 +1,152 @@
+[
+  {
+    "arm": "baseline",
+    "pass": "first",
+    "counts": [
+      {
+        "misses": 2,
+        "rows": 256
+      }
+    ],
+    "events": [
+      {
+        "form": 123,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand",
+        "count": 256
+      },
+      {
+        "form": 1223,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          4,
+          0,
+          268
+        ],
+        "reason": "no_bound_stand",
+        "count": 256
+      }
+    ]
+  },
+  {
+    "arm": "baseline",
+    "pass": "returned",
+    "counts": [
+      {
+        "misses": 1,
+        "rows": 256
+      }
+    ],
+    "events": [
+      {
+        "form": 1223,
+        "action": "released",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand",
+        "count": 256
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "pass": "first",
+    "counts": [
+      {
+        "misses": 3,
+        "rows": 128
+      },
+      {
+        "misses": 4,
+        "rows": 32
+      },
+      {
+        "misses": 5,
+        "rows": 80
+      },
+      {
+        "misses": 6,
+        "rows": 16
+      }
+    ],
+    "events": [
+      {
+        "form": 123,
+        "action": "before_slot",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand",
+        "count": 256
+      },
+      {
+        "form": 1223,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          4,
+          0,
+          268
+        ],
+        "reason": "no_bound_stand",
+        "count": 752
+      }
+    ]
+  },
+  {
+    "arm": "direct",
+    "pass": "returned",
+    "counts": [
+      {
+        "misses": 2,
+        "rows": 128
+      },
+      {
+        "misses": 3,
+        "rows": 32
+      },
+      {
+        "misses": 4,
+        "rows": 80
+      },
+      {
+        "misses": 5,
+        "rows": 16
+      }
+    ],
+    "events": [
+      {
+        "form": 1223,
+        "action": "job_value_copy",
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "reason": "no_bound_stand",
+        "count": 752
+      }
+    ]
+  }
+]
