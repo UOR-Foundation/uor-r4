@@ -1,0 +1,38 @@
+[
+  {
+    "ending": "job",
+    "status": "advanced",
+    "pass": 0,
+    "count": 128
+  },
+  {
+    "ending": "job",
+    "status": "unarmed",
+    "pass": 1,
+    "count": 128
+  },
+  {
+    "ending": "now",
+    "status": "not_reread",
+    "pass": 0,
+    "count": 128
+  },
+  {
+    "ending": "now",
+    "status": "not_reread",
+    "pass": 1,
+    "count": 128
+  },
+  {
+    "ending": "present",
+    "status": "not_reread",
+    "pass": 0,
+    "count": 128
+  },
+  {
+    "ending": "present",
+    "status": "not_reread",
+    "pass": 1,
+    "count": 128
+  }
+]
