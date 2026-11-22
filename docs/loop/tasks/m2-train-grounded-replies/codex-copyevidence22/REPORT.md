@@ -13,6 +13,8 @@ On 192 fresh Wick stop/continue pairs, entry evidence alone and advance-through-
 
 Every first attempt reached EOS. On returned replies, the combined arm scored 144/192 exact stops and 144/192 exact continuations. Each of the other five arms scored 80/192 in each intent. In each of those arms, 48 returned job-ending replies hit the 48-token cap. All rows, including capped stock replies, entered every arm. Under the deliberately crossed completion states, zero replies were exact in every arm. [Full counts](evidence/outcomes.json) · [Matched row receipts](evidence/rows.jsonl)
 
+Within each of the four wording frames, for each intent, the combined arm returned **36/48** exact replies (16/16 job, 10/16 present, 10/16 now). All five other arms returned **20/48** exact (0/16 job, 10/16 present, 10/16 now). The first attempt was exact on 36/48 in every arm in each of those eight groups. [Wording × intent × ending readback](evidence/wording.json)
+
 ## Where the job error goes
 
 The 128 job first attempts were already exact. Under the baseline, single-component arms and corrupted controls, every job reply retried and the returned answer first emitted ` s` (262) for ` is` (435) at zero-based offset **2**. With both witnesses valid, no job row retried and no token diverged through EOS. The first pass used the same physical addresses, emitted values and period release in all six arms. The native unsuccessful pointers remain visible in the trace. The new evidence discharges their retry obligations.
