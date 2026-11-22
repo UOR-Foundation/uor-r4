@@ -4,33 +4,36 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## What did not work
 
-- Initial `cargo test --locked -p uor-r4-mvm` failed until `Cargo.lock` updated `uor-r4-mvm` dependency edges offline (`serde`, `serde_json`, `wasm-bindgen`, `js-sys`) using pinned workspace crate versions.
+- Initial `cargo test --locked -p uor-r4-mvm` failed until `Cargo.lock` updated `uor-r4-mvm` dependency edges offline (`serde`, `serde_json`, `wasm-bindgen`, `js-sys`) reusing already workspace-locked versions (zero new external packages added).
 - Upstream `lexlean-r4` `288e2677` `compile_c_to_rv64_elf` dropped hardcoded `stdio.h` lookup outside the guest filesystem, requiring internal tests to invoke `compile_c_units_to_rv64_elf` with `/usr/include` headers from the booted guest.
-- `remove_guest_file` initially checked only `/workspace/prism/*.lex.tex` and `/workspace/app/state`, allowing `/sbin/mvm-agent` deletion until system paths (`/bin`, `/sbin`, `/usr/bin`, `/usr/include`) were explicitly protected.
-- Stripped `cargo`/`rustc` branches initially returned exit code `101` when `/workspace` had no `.rs` files; simplified `exec_cargo_or_rustc_command` to return exit code `127` (`unavailable`) unconditionally.
-- `d23` ratchet initially tripped on a literal forbidden token inside `tests/internal/provenance.rs`; fixed without weakening provenance checks.
+- The first fresh-context adversarial review (`34004e92`) returned `CHANGES` on five prerequisite MVM defects listed in the item sheet (`mvm_cc.rs` global array addressing, nested block variable shadowing, `printf` return count, UTF-8 mojibake/`tar` byte-boundary slicing, and CoW sector leakage on overwrite/delete), plus system-path protection gaps, partial `UORCOW01` checksum coverage, 32-bit `wasm32` address casts, `.unwrap()` panics in malformed `.git` handling, missing `WasmMvmSandbox` runtime execution test, an inline `scope:` edit on the roadmap item, and 4-level relative links in this report.
 
 ## What changed
 
-- Upgraded [Cargo.toml](../../../../crates/uor-r4-mvm/Cargo.toml), [Cargo.lock](../../../../Cargo.lock), and [README.md](../../../../crates/uor-r4-mvm/README.md) (`rlib` + `cdylib`, feature `wasm` with target-gated `wasm-bindgen`/`js-sys`).
-- Extracted 5 self-contained admission modules from `lexlean-r4` `288e2677` into [lexlean_admission.rs](../../../../crates/uor-r4-mvm/src/lexlean_admission.rs) and kept [spiralcore_vsock.rs](../../../../crates/uor-r4-mvm/src/spiralcore_vsock.rs) as a re-export.
-- Ported [mvm.rs](../../../../crates/uor-r4-mvm/src/mvm.rs), [mvm_shell.rs](../../../../crates/uor-r4-mvm/src/mvm_shell.rs), [mvm_cc.rs](../../../../crates/uor-r4-mvm/src/mvm_cc.rs), and [vsock.rs](../../../../crates/uor-r4-mvm/src/vsock.rs), keeping `mvm_initramfs.rs` (`071e9c8d...`), `next_sector` CoW snapshot safety, `crate::elf::parse` header checks, exact vsock wire-length admission, `UORCOW01` CoW binary snapshot serialization, and honest exit-127 `cargo`/`rustc` refusals (zero AST-eval or model shortcut code).
-- Added [sandbox.rs](../../../../crates/uor-r4-mvm/src/sandbox.rs) (`MvmSandbox`, `ExecResult`) and [wasm.rs](../../../../crates/uor-r4-mvm/src/wasm.rs) (`WasmMvmSandbox`), updated [lib.rs](../../../../crates/uor-r4-mvm/src/lib.rs), [mvm-uor.patch](../../../../crates/uor-r4-mvm/provenance/mvm-uor.patch), [provenance.rs](../../../../crates/uor-r4-mvm/tests/internal/provenance.rs), [mvm.rs](../../../../crates/uor-r4-mvm/tests/internal/mvm.rs), and [api.rs](../../../../crates/uor-r4-mvm/tests/api.rs).
-- Extended [studio-lexlean-mvm-workbench.md](../../../../roadmap/items/studio-lexlean-mvm-workbench.md) `scope:` for the companion Foundry Web Studio + R4 + MVM PR.
+- Reverted the inline edit to [studio-lexlean-mvm-workbench.md](../../../../roadmap/items/studio-lexlean-mvm-workbench.md) (`origin/main` restored verbatim).
+- Upgraded [Cargo.toml](../../../../../crates/uor-r4-mvm/Cargo.toml), [Cargo.lock](../../../../../Cargo.lock), and [README.md](../../../../../crates/uor-r4-mvm/README.md) (`rlib` + `cdylib`, `wasm` feature behind target cfg; `serde`/`serde_json` reuse existing locked crates required by `288e2677` `mvm.rs`).
+- Extracted 5 self-contained admission modules from `lexlean-r4` `288e2677` into [lexlean_admission.rs](../../../../../crates/uor-r4-mvm/src/lexlean_admission.rs) and kept [spiralcore_vsock.rs](../../../../../crates/uor-r4-mvm/src/spiralcore_vsock.rs) as a re-export.
+- Ported and hardened [mvm.rs](../../../../../crates/uor-r4-mvm/src/mvm.rs), [mvm_shell.rs](../../../../../crates/uor-r4-mvm/src/mvm_shell.rs), [mvm_cc.rs](../../../../../crates/uor-r4-mvm/src/mvm_cc.rs), and [vsock.rs](../../../../../crates/uor-r4-mvm/src/vsock.rs) with reversible upstream patches [mvm-uor.patch](../../../../../crates/uor-r4-mvm/provenance/mvm-uor.patch), [mvm_cc-uor.patch](../../../../../crates/uor-r4-mvm/provenance/mvm_cc-uor.patch), and [mvm_shell-uor.patch](../../../../../crates/uor-r4-mvm/provenance/mvm_shell-uor.patch):
+  - Fixed global array decay (`GlobalVar.is_array`), `Stmt::Block`/`Stmt::For` lexical scoping, exact `printf`/`puts` byte count returns, UTF-8 shell/comment/tar handling, and CoW sector reclamation on file overwrite/delete.
+  - Added unified `is_protected_guest_path` across host, shell (`rm`, `mv`, `tar -x`, redirections), and Linux syscalls (`SYS_unlinkat`, `SYS_write`); full-payload SHA-256 + `is_cow_vfs_consistent()` + sector verification for `UORCOW01` snapshots; `wasm32`-safe `guest_range` memory indexing + 8 MiB `MAX_GUEST_FILE_BYTES` cap on `SYS_write`; fallible `.git` error returns (zero `.unwrap()` panics); and unconditional exit-127 `cargo`/`rustc` unavailability (zero AST-eval or model shortcut code).
+- Added [sandbox.rs](../../../../../crates/uor-r4-mvm/src/sandbox.rs) (`MvmSandbox`, `ExecResult`) and [wasm.rs](../../../../../crates/uor-r4-mvm/src/wasm.rs) (`WasmMvmSandbox`), updated [lib.rs](../../../../../crates/uor-r4-mvm/src/lib.rs), [provenance.rs](../../../../../crates/uor-r4-mvm/tests/internal/provenance.rs), [mvm.rs](../../../../../crates/uor-r4-mvm/tests/internal/mvm.rs), and [api.rs](../../../../../crates/uor-r4-mvm/tests/api.rs).
 
 ## Measurements
 
-- Native WASM module compiled cleanly to `/tmp/mvm-wasm-check/uor_r4_mvm_bg.wasm` (`1.2M`) + JS glue (`13K`).
+- `wasm-pack build crates/uor-r4-mvm --target web --no-opt --out-dir /tmp/mvm-wasm-check -- --locked --features wasm`: compiled `uor_r4_mvm_bg.wasm` (`1.2M`) + JS glue (`13K`).
+- Live Node ESM `WasmMvmSandbox` execution against `/tmp/mvm-wasm-check/uor_r4_mvm.js`: `architecture=riscv64-rv64imac`, `guest_cid=3`, `echo café` preserved UTF-8, in-WASM `cc` compiled `EM_RISCV=243` printing `WASM=42` with `printf` return `8`, and `UORCOW01` snapshot (`21,348` B) restored identically on a fresh `WasmMvmSandbox` instance.
 - `cargo run --locked -q -p uor-r4-mvm --bin uor-mvm -- status`: `architecture=riscv64-rv64imac guest_cid=3`.
 - `cargo run --locked -q -p uor-r4-mvm --bin uor-mvm -- collatz 27`: `limit=27 start=27 steps=111`.
-- Provenance patch reversal recovers exact upstream `mvm.rs` (`331,436` bytes, SHA-256 `85aa69b4...`).
+- Provenance reversal recovers exact `288e2677` bytes and SHA-256 digests for `mvm.rs` (`331,436` B), `mvm_cc.rs` (`127,667` B), and `mvm_shell.rs` (`392,781` B).
+- Diff size breakdown: verified via `uor-harness loop pr-check` (overrun above initial native-only estimate explained by porting the full `288e2677` POSIX/`jq`/heredoc shell, C compiler prerequisite fixes, and provenance patch files).
 
 ## Checks run at the head
 
-- `cargo test --locked -p uor-r4-mvm`: 18 unit tests passed, 6 `api` integration tests passed (including all 512 Collatz inputs), 3 `cli` tests passed, 3 doc-tests passed.
-- `cargo test --locked -p uor-r4-mvm --all-features` and `cargo test --doc --locked -p uor-r4-mvm`: all passed.
-- `wasm-pack build crates/uor-r4-mvm --target web --no-opt --out-dir /tmp/mvm-wasm-check -- --locked --features wasm`: exited 0.
-- `uor-harness ratchet d23` (`4451`), `d25` (`93`), `d32` (`31`), `cargo fmt --check -p uor-r4-mvm`, and `cargo run -q --locked -p uor-r4-claim-wording -- .`: all passed.
+- `cargo fmt --check -p uor-r4-mvm` and `cargo clippy --locked -p uor-r4-mvm --all-targets -- -D warnings`: passed (0 warnings, 0 errors).
+- `cargo test --locked -p uor-r4-mvm` and `--all-features`: 17 unit tests passed, 7 `api` integration tests passed (including all 512 Collatz oracle cases and new prerequisite/security regression tests), 3 `cli` tests passed.
+- `cargo test --doc --locked -p uor-r4-mvm`: 3 doc-tests passed.
+- `wasm-pack build crates/uor-r4-mvm --target web --no-opt --out-dir /tmp/mvm-wasm-check -- --locked --features wasm` + live Node ESM `WasmMvmSandbox` execution test: passed.
+- `cargo xtask links`, `uor-harness ratchet d23` (`4451`), `d25` (`93`), `d32` (`31`), `cargo run -q --locked -p uor-r4-claim-wording -- .`, and `uor-harness loop pr-check --base origin/main --head HEAD`: all passed.
 
 ## Skills used
 
@@ -38,8 +41,8 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Browser Foundry shell integration, live OPFS CoW persistence, `uor-r4-integer` WASM wiring, Preact Web Studio archival, Playwright E2E, and `gh-pages` publishing remain for PR 2 (`antigravity/foundry-r4-studio`).
+- Companion PR 2 (`antigravity/foundry-r4-studio`) remains for browser Foundry shell integration, live OPFS CoW persistence, `uor-r4-integer` WASM model wiring, Preact Web Studio archival, Playwright E2E, and `gh-pages` publishing.
 
 ## Plain summary
 
-`uor-r4-mvm` now carries the upgraded LexLean `288e2677` RV64IMAC MicroVM, POSIX/`jq`/heredoc shell, C99-to-ELF compiler, and `UORCOW01` snapshot persistence alongside `WasmMvmSandbox` (`wasm` feature), with all AST-eval and model shortcut code excluded and every native, WASM, provenance, ratchet, and claim-wording check passing.
+`uor-r4-mvm` now provides a clean, safe, hardened RV64IMAC MicroVM and C99-to-ELF toolchain (`MvmSandbox` and WASM `WasmMvmSandbox`) upgraded to `lexlean-r4` `288e2677`, with all five item prerequisites and adversarial review defects fixed and verified natively and inside WebAssembly with zero committed binaries or shortcut evaluators.

@@ -35,35 +35,19 @@ fn sha(bytes: &[u8]) -> String {
         .collect()
 }
 
-#[test]
-fn readme_pins_upstream_commit_and_hashes() {
-    let readme = fs::read_to_string(manifest().join("README.md")).expect("crate README");
-    for pinned in [
-        UPSTREAM_COMMIT,
-        MVM_SHA,
-        MVM_SHELL_SHA,
-        MVM_CC_SHA,
-        VSOCK_SHA,
-        INITRAMFS_SHA,
-        SECOPS_AUDIT_SHA,
-        SPIRALCORE_VSOCK_SHA,
-        CONNECTED_STUDIO_SHA,
-        MVM_LINUX_CONTAINER_SHA,
-        MVM_POLYGLOT_SHA,
-    ] {
-        assert!(readme.contains(pinned), "README missing {pinned}");
-    }
-}
-
-#[test]
-fn reversing_declared_mvm_patch_recovers_pinned_upstream_bytes() {
-    let adapted = String::from_utf8(source("mvm.rs")).expect("mvm.rs UTF-8");
+fn reverse_declared_patch(
+    src_name: &str,
+    patch_text: &str,
+    expected_len: usize,
+    expected_sha: &str,
+) {
+    let adapted = String::from_utf8(source(src_name)).expect("source UTF-8");
     let lines: Vec<_> = adapted.split_inclusive('\n').collect();
-    let mut patch = include_str!("../../provenance/mvm-uor.patch")
-        .split_inclusive('\n')
-        .peekable();
-    assert_eq!(patch.next(), Some("--- a/mvm.rs\n"));
-    assert_eq!(patch.next(), Some("+++ b/mvm.rs\n"));
+    let mut patch = patch_text.split_inclusive('\n').peekable();
+    let expected_from = format!("--- a/{src_name}\n");
+    let expected_to = format!("+++ b/{src_name}\n");
+    assert_eq!(patch.next(), Some(expected_from.as_str()));
+    assert_eq!(patch.next(), Some(expected_to.as_str()));
     let mut upstream = String::new();
     let mut cursor = 0;
     while let Some(header) = patch.next() {
@@ -90,14 +74,50 @@ fn reversing_declared_mvm_patch_recovers_pinned_upstream_bytes() {
         assert_eq!(cursor - start, count);
     }
     upstream.extend(lines[cursor..].iter().copied());
-    assert_eq!(upstream.len(), 331_436);
-    assert_eq!(sha(upstream.as_bytes()), MVM_SHA);
+    assert_eq!(upstream.len(), expected_len);
+    assert_eq!(sha(upstream.as_bytes()), expected_sha);
 }
 
 #[test]
-fn mvm_cc_and_mvm_shell_are_byte_identical_to_upstream() {
-    assert_eq!(sha(&source("mvm_cc.rs")), MVM_CC_SHA);
-    assert_eq!(sha(&source("mvm_shell.rs")), MVM_SHELL_SHA);
+fn readme_pins_upstream_commit_and_hashes() {
+    let readme = fs::read_to_string(manifest().join("README.md")).expect("crate README");
+    for pinned in [
+        UPSTREAM_COMMIT,
+        MVM_SHA,
+        MVM_SHELL_SHA,
+        MVM_CC_SHA,
+        VSOCK_SHA,
+        INITRAMFS_SHA,
+        SECOPS_AUDIT_SHA,
+        SPIRALCORE_VSOCK_SHA,
+        CONNECTED_STUDIO_SHA,
+        MVM_LINUX_CONTAINER_SHA,
+        MVM_POLYGLOT_SHA,
+    ] {
+        assert!(readme.contains(pinned), "README missing {pinned}");
+    }
+}
+
+#[test]
+fn reversing_declared_patches_recovers_pinned_upstream_bytes() {
+    reverse_declared_patch(
+        "mvm.rs",
+        include_str!("../../provenance/mvm-uor.patch"),
+        331_436,
+        MVM_SHA,
+    );
+    reverse_declared_patch(
+        "mvm_cc.rs",
+        include_str!("../../provenance/mvm_cc-uor.patch"),
+        127_667,
+        MVM_CC_SHA,
+    );
+    reverse_declared_patch(
+        "mvm_shell.rs",
+        include_str!("../../provenance/mvm_shell-uor.patch"),
+        392_781,
+        MVM_SHELL_SHA,
+    );
 }
 
 #[test]

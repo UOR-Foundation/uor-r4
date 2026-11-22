@@ -119,7 +119,7 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
     let bytes = script.as_bytes();
     let len = bytes.len();
     let mut i = 0usize;
-    let mut cur = String::new();
+    let mut cur: Vec<u8> = Vec::new();
     let mut next_op = ChainOp::First;
     let mut quote = 0u8;
     let mut pending_heredocs: Vec<PendingHeredoc> = Vec::new();
@@ -168,20 +168,20 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
 
     let split_pipes = |seg: &str| -> Vec<String> {
         let mut stages_out = Vec::new();
-        let mut stage_cur = String::new();
+        let mut stage_cur: Vec<u8> = Vec::new();
         let sb = seg.as_bytes();
         let mut sq = 0u8;
         let mut si = 0usize;
         while si < sb.len() {
             if sq == 0 && sb[si] == b'\\' && si + 1 < sb.len() {
-                stage_cur.push('\\');
-                stage_cur.push(sb[si + 1] as char);
+                stage_cur.push(b'\\');
+                stage_cur.push(sb[si + 1]);
                 si += 2;
                 continue;
             }
             if sq == b'"' && sb[si] == b'\\' && si + 1 < sb.len() {
-                stage_cur.push('\\');
-                stage_cur.push(sb[si + 1] as char);
+                stage_cur.push(b'\\');
+                stage_cur.push(sb[si + 1]);
                 si += 2;
                 continue;
             }
@@ -191,7 +191,7 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
                 } else if sq == 0 {
                     sq = sb[si];
                 }
-                stage_cur.push(sb[si] as char);
+                stage_cur.push(sb[si]);
                 si += 1;
                 continue;
             }
@@ -200,16 +200,18 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
                 && (si == 0 || sb[si - 1] != b'|')
                 && (si + 1 >= sb.len() || sb[si + 1] != b'|')
             {
-                stages_out.push(stage_cur.trim().to_string());
+                let trimmed = String::from_utf8_lossy(&stage_cur).trim().to_string();
+                stages_out.push(trimmed);
                 stage_cur.clear();
                 si += 1;
                 continue;
             }
-            stage_cur.push(sb[si] as char);
+            stage_cur.push(sb[si]);
             si += 1;
         }
-        if !stage_cur.trim().is_empty() {
-            stages_out.push(stage_cur.trim().to_string());
+        let tail = String::from_utf8_lossy(&stage_cur).trim().to_string();
+        if !tail.is_empty() {
+            stages_out.push(tail);
         }
         stages_out
     };
@@ -218,15 +220,15 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
         let c = bytes[i];
         if quote != 0 {
             if quote == b'"' && c == b'\\' && i + 1 < len {
-                cur.push('\\');
-                cur.push(bytes[i + 1] as char);
+                cur.push(b'\\');
+                cur.push(bytes[i + 1]);
                 i += 2;
                 continue;
             }
             if c == quote {
                 quote = 0;
             }
-            cur.push(c as char);
+            cur.push(c);
             i += 1;
             continue;
         }
@@ -236,20 +238,24 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
                 i += 2;
                 continue;
             }
-            cur.push('\\');
-            cur.push(bytes[i + 1] as char);
+            cur.push(b'\\');
+            cur.push(bytes[i + 1]);
             i += 2;
             continue;
         }
 
         if c == b'\'' || c == b'"' {
             quote = c;
-            cur.push(c as char);
+            cur.push(c);
             i += 1;
             continue;
         }
 
-        if c == b'#' && (cur.trim().is_empty() || cur.ends_with([' ', '\t'])) {
+        if c == b'#'
+            && (cur.iter().all(|b| b.is_ascii_whitespace())
+                || cur.ends_with(b" ")
+                || cur.ends_with(b"\t"))
+        {
             while i < len && bytes[i] != b'\n' {
                 i += 1;
             }
@@ -271,14 +277,14 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
             while i < len && (bytes[i] == b' ' || bytes[i] == b'\t') {
                 i += 1;
             }
-            let mut delim = String::new();
+            let mut delim: Vec<u8> = Vec::new();
             let mut expand_vars = true;
             if i < len && (bytes[i] == b'\'' || bytes[i] == b'"') {
                 let q = bytes[i];
                 expand_vars = false;
                 i += 1;
                 while i < len && bytes[i] != q && bytes[i] != b'\n' {
-                    delim.push(bytes[i] as char);
+                    delim.push(bytes[i]);
                     i += 1;
                 }
                 if i < len && bytes[i] == q {
@@ -291,27 +297,27 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
                 {
                     if bytes[i] == b'\\' && i + 1 < len {
                         expand_vars = false;
-                        delim.push(bytes[i + 1] as char);
+                        delim.push(bytes[i + 1]);
                         i += 2;
                     } else {
-                        delim.push(bytes[i] as char);
+                        delim.push(bytes[i]);
                         i += 1;
                     }
                 }
             }
             let id = pending_heredocs.len();
             pending_heredocs.push(PendingHeredoc {
-                delim,
+                delim: String::from_utf8_lossy(&delim).into_owned(),
                 strip_tabs,
                 expand_vars,
             });
-            cur.push_str(&format!(" <<__MVM_HEREDOC_{id}__ "));
+            cur.extend_from_slice(format!(" <<__MVM_HEREDOC_{id}__ ").as_bytes());
             continue;
         }
 
         if c == b'&' && i + 1 < len && bytes[i + 1] == b'&' {
-            if !cur.trim().is_empty() {
-                let seg_raw = cur.trim().to_string();
+            let seg_raw = String::from_utf8_lossy(&cur).trim().to_string();
+            if !seg_raw.is_empty() {
                 let stages = split_pipes(&seg_raw);
                 out.push(ShellCommandSegment {
                     op: next_op,
@@ -326,8 +332,8 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
             continue;
         }
         if c == b'|' && i + 1 < len && bytes[i + 1] == b'|' {
-            if !cur.trim().is_empty() {
-                let seg_raw = cur.trim().to_string();
+            let seg_raw = String::from_utf8_lossy(&cur).trim().to_string();
+            if !seg_raw.is_empty() {
                 let stages = split_pipes(&seg_raw);
                 out.push(ShellCommandSegment {
                     op: next_op,
@@ -342,8 +348,8 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
             continue;
         }
         if c == b';' {
-            if !cur.trim().is_empty() {
-                let seg_raw = cur.trim().to_string();
+            let seg_raw = String::from_utf8_lossy(&cur).trim().to_string();
+            if !seg_raw.is_empty() {
                 let stages = split_pipes(&seg_raw);
                 out.push(ShellCommandSegment {
                     op: next_op,
@@ -358,8 +364,8 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
             continue;
         }
         if c == b'\n' {
-            if !cur.trim().is_empty() {
-                let seg_raw = cur.trim().to_string();
+            let seg_raw = String::from_utf8_lossy(&cur).trim().to_string();
+            if !seg_raw.is_empty() {
                 let stages = split_pipes(&seg_raw);
                 out.push(ShellCommandSegment {
                     op: next_op,
@@ -380,12 +386,12 @@ pub(super) fn parse_shell_segments(script: &str) -> Vec<ShellCommandSegment> {
             line_segments_start = out.len();
             continue;
         }
-        cur.push(c as char);
+        cur.push(c);
         i += 1;
     }
 
-    if !cur.trim().is_empty() {
-        let seg_raw = cur.trim().to_string();
+    let seg_raw = String::from_utf8_lossy(&cur).trim().to_string();
+    if !seg_raw.is_empty() {
         let stages = split_pipes(&seg_raw);
         out.push(ShellCommandSegment {
             op: next_op,
@@ -518,14 +524,14 @@ pub(super) fn parse_stage_words_and_redirects(
         let b = bytes[i];
         if q != 0 {
             if q == b'"' && b == b'\\' && i + 1 < len {
-                let nxt = bytes[i + 1];
-                if matches!(nxt, b'"' | b'\\' | b'$' | b'`') {
-                    cur.push(nxt as char);
+                let ch = stage[i + 1..].chars().next().unwrap_or('\0');
+                if matches!(ch, '"' | '\\' | '$' | '`') {
+                    cur.push(ch);
                 } else {
                     cur.push('\\');
-                    cur.push(nxt as char);
+                    cur.push(ch);
                 }
-                i += 2;
+                i += 1 + ch.len_utf8();
                 continue;
             }
             if q == b'"' && b == b'$' {
@@ -2312,12 +2318,7 @@ impl MvmSandbox {
                 }
                 for &src_raw in &paths[..paths.len() - 1] {
                     let src_norm = Self::normalize_guest_path(cwd, src_raw);
-                    if Self::is_protected_canonical_guest_path(&src_norm)
-                        || src_norm == "/"
-                        || src_norm == "/bin"
-                        || src_norm == "/sbin"
-                        || src_norm == "/workspace"
-                    {
+                    if Self::is_protected_guest_path(&src_norm) {
                         return StageExecBytesOutcome::err(
                             1,
                             format!("mvm: refused move of protected canonical path '{src_norm}'\n"),
@@ -2330,6 +2331,12 @@ impl MvmSandbox {
                         } else {
                             dst_norm.clone()
                         };
+                        if Self::is_protected_guest_path(&target_root) {
+                            return StageExecBytesOutcome::err(
+                                1,
+                                format!("mvm: refused write to protected canonical path '{target_root}'\n"),
+                            );
+                        }
                         let prefix = format!("{src_norm}/");
                         let child_files: Vec<(String, GuestInode)> = self
                             .inodes
@@ -2338,7 +2345,7 @@ impl MvmSandbox {
                             .map(|(k, v)| (k.clone(), v.clone()))
                             .collect();
                         for (cf, _) in &child_files {
-                            if Self::is_protected_canonical_guest_path(cf) {
+                            if Self::is_protected_guest_path(cf) {
                                 return StageExecBytesOutcome::err(
                                     1,
                                     format!(
@@ -2348,7 +2355,7 @@ impl MvmSandbox {
                             }
                             if let Some(rel) = cf.strip_prefix(&prefix) {
                                 let np = format!("{target_root}/{rel}");
-                                if Self::is_protected_canonical_guest_path(&np) {
+                                if Self::is_protected_guest_path(&np) {
                                     return StageExecBytesOutcome::err(
                                         1,
                                         format!("mvm: refused write to protected canonical path '{np}'\n"),
@@ -2374,7 +2381,11 @@ impl MvmSandbox {
                         for (cf, ino) in child_files {
                             self.inodes.remove(&cf);
                             if let Some(rel) = cf.strip_prefix(&prefix) {
-                                self.inodes.insert(format!("{target_root}/{rel}"), ino);
+                                let dst_child = format!("{target_root}/{rel}");
+                                if let Some(old) = self.inodes.remove(&dst_child) {
+                                    self.free_inode_sectors(&old);
+                                }
+                                self.inodes.insert(dst_child, ino);
                             }
                         }
                     } else if let Some(ino) = self.inodes.get(&src_norm).cloned() {
@@ -2388,7 +2399,7 @@ impl MvmSandbox {
                         } else {
                             dst_norm.clone()
                         };
-                        if Self::is_protected_canonical_guest_path(&out_p) {
+                        if Self::is_protected_guest_path(&out_p) {
                             return StageExecBytesOutcome::err(
                                 1,
                                 format!(
@@ -2398,6 +2409,9 @@ impl MvmSandbox {
                         }
                         self.ensure_parent_dirs(&out_p);
                         self.inodes.remove(&src_norm);
+                        if let Some(old) = self.inodes.remove(&out_p) {
+                            self.free_inode_sectors(&old);
+                        }
                         self.inodes.insert(out_p, ino);
                     } else {
                         return StageExecBytesOutcome::err(
@@ -2837,22 +2851,22 @@ impl MvmSandbox {
             linkname: &str,
         ) -> [u8; 512] {
             let mut hdr = [0u8; 512];
-            let (prefix_part, name_part) = if name.len() > 100 {
+            let full_bytes = name.as_bytes();
+            let (pb, nb) = if full_bytes.len() > 100 {
                 if let Some(pos) = name.rfind('/') {
-                    let p = &name[..pos];
-                    let n = &name[pos + 1..];
+                    let p = &full_bytes[..pos];
+                    let n = &full_bytes[pos + 1..];
                     if p.len() <= 155 && n.len() <= 100 {
                         (p, n)
                     } else {
-                        ("", &name[..100])
+                        (&[][..], &full_bytes[..100])
                     }
                 } else {
-                    ("", &name[..100])
+                    (&[][..], &full_bytes[..100])
                 }
             } else {
-                ("", name)
+                (&[][..], full_bytes)
             };
-            let nb = name_part.as_bytes();
             hdr[..nb.len().min(100)].copy_from_slice(&nb[..nb.len().min(100)]);
             write_tar_octal(&mut hdr[100..108], (mode & 0o7777) as u64);
             write_tar_octal(&mut hdr[108..116], 1000);
@@ -2869,7 +2883,6 @@ impl MvmSandbox {
             hdr[263..265].copy_from_slice(b"00");
             hdr[265..272].copy_from_slice(b"lexlean");
             hdr[297..304].copy_from_slice(b"lexlean");
-            let pb = prefix_part.as_bytes();
             hdr[345..345 + pb.len().min(155)].copy_from_slice(&pb[..pb.len().min(155)]);
 
             let sum: u32 = hdr.iter().map(|&b| b as u32).sum();
@@ -3167,15 +3180,18 @@ impl MvmSandbox {
                                     );
                                 }
                                 let dst = Self::normalize_guest_path(&base_dir, clean_name);
+                                if Self::is_protected_guest_path(&dst) {
+                                    return StageExecBytesOutcome::err(
+                                        2,
+                                        format!("mvm: refused extract to protected path '{dst}'\n"),
+                                    );
+                                }
                                 if ent.typeflag == b'5' {
                                     self.ensure_parent_dirs(&dst);
                                     self.dirs.insert(dst);
                                 } else if ent.typeflag == b'2' {
-                                    if Self::is_protected_canonical_guest_path(&dst) {
-                                        return StageExecBytesOutcome::err(
-                                    2,
-                                    format!("mvm: refused extract to protected canonical path '{dst}'\n"),
-                                );
+                                    if let Some(old) = self.inodes.remove(&dst) {
+                                        self.free_inode_sectors(&old);
                                     }
                                     self.ensure_parent_dirs(&dst);
                                     self.inodes.insert(

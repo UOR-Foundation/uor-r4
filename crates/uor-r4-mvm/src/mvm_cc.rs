@@ -104,17 +104,17 @@ fn join_and_strip_c_comments(src: &str) -> String {
     }
 
     let bytes = joined.as_bytes();
-    let mut out = String::with_capacity(bytes.len());
+    let mut out = Vec::with_capacity(bytes.len());
     let mut i = 0usize;
     let mut in_str = false;
     let mut in_chr = false;
     while i < bytes.len() {
         let b = bytes[i];
         if in_str {
-            out.push(b as char);
+            out.push(b);
             if b == b'\\' && i + 1 < bytes.len() {
                 i += 1;
-                out.push(bytes[i] as char);
+                out.push(bytes[i]);
             } else if b == b'"' {
                 in_str = false;
             }
@@ -122,10 +122,10 @@ fn join_and_strip_c_comments(src: &str) -> String {
             continue;
         }
         if in_chr {
-            out.push(b as char);
+            out.push(b);
             if b == b'\\' && i + 1 < bytes.len() {
                 i += 1;
-                out.push(bytes[i] as char);
+                out.push(bytes[i]);
             } else if b == b'\'' {
                 in_chr = false;
             }
@@ -134,13 +134,13 @@ fn join_and_strip_c_comments(src: &str) -> String {
         }
         if b == b'"' {
             in_str = true;
-            out.push('"');
+            out.push(b'"');
             i += 1;
             continue;
         }
         if b == b'\'' {
             in_chr = true;
-            out.push('\'');
+            out.push(b'\'');
             i += 1;
             continue;
         }
@@ -154,18 +154,18 @@ fn join_and_strip_c_comments(src: &str) -> String {
             i += 2;
             while i + 1 < bytes.len() && !(bytes[i] == b'*' && bytes[i + 1] == b'/') {
                 if bytes[i] == b'\n' {
-                    out.push('\n');
+                    out.push(b'\n');
                 }
                 i += 1;
             }
             i = (i + 2).min(bytes.len());
-            out.push(' ');
+            out.push(b' ');
             continue;
         }
-        out.push(b as char);
+        out.push(b);
         i += 1;
     }
-    out
+    String::from_utf8_lossy(&out).into_owned()
 }
 
 /// Formal R4.MvmLinuxContainer normalize a VFS path cleanly resolving `.` and `..` segments (`R4-63`).
@@ -795,6 +795,7 @@ struct GlobalVar {
     name: String,
     size_bytes: usize,
     ty: CType,
+    is_array: bool,
     init_i64: i64,
 }
 
@@ -1139,7 +1140,9 @@ impl Parser {
             } else {
                 let (mut size_bytes, _) = ctype_size_align(&decl_ty, &self.structs);
                 size_bytes = size_bytes.max(8);
+                let mut is_array = false;
                 if self.eat(&TokKind::LBracket) {
+                    is_array = true;
                     if let TokKind::IntLit(n) = self.peek().kind {
                         self.next();
                         let (elem, _) = ctype_size_align(&decl_ty, &self.structs);
@@ -1164,6 +1167,7 @@ impl Parser {
                     name,
                     size_bytes,
                     ty: decl_ty,
+                    is_array,
                     init_i64,
                 });
             }
@@ -1815,7 +1819,7 @@ struct Codegen {
     insts: Vec<u32>,
     data: Vec<u8>,
     structs: HashMap<String, StructDef>,
-    global_offsets: HashMap<String, (usize, CType)>,
+    global_offsets: HashMap<String, (usize, CType, bool, usize)>,
     func_inst_idx: HashMap<String, usize>,
     fixups: Vec<Fixup>,
     locals: HashMap<String, LocalSlot>,
@@ -2007,12 +2011,19 @@ impl Codegen {
         self.emit(enc_i(1, X0, 0, A0, 0x13)); // a0 = 1
         self.emit(enc_i(64, X0, 0, A7, 0x13));
         self.emit(0x0000_0073);
+        self.emit(enc_s(0, A0, SP, 3, 0x23)); // save cstr byte len in 0(sp)
         self.emit(enc_i(8, SP, 3, T0, 0x03)); // append_newline?
         let skip_nl = self.emit(0);
         self.emit(enc_i(10, X0, 0, A0, 0x13)); // '\n'
         self.emit_call("__rt_putchar");
+        self.emit(enc_i(0, SP, 3, T0, 0x03));
+        self.emit(enc_i(1, T0, 0, A0, 0x13));
+        let done_all = self.emit(0);
         let after_nl = self.insts.len();
         self.patch_b(skip_nl, after_nl, X0, T0, 0);
+        self.emit(enc_i(0, SP, 3, A0, 0x03));
+        let puts_exit = self.insts.len();
+        self.patch_j(done_all, puts_exit, X0);
         self.emit(enc_i(24, SP, 3, RA, 0x03));
         self.emit(enc_i(32, SP, 0, SP, 0x13));
         self.emit(enc_i(0, RA, 0, X0, 0x67));
@@ -2405,10 +2416,15 @@ impl Codegen {
         match stmt {
             Stmt::Empty => Ok(()),
             Stmt::Block(list) => {
-                for s in list {
-                    self.compile_stmt(s, next_off)?;
-                }
-                Ok(())
+                let saved_locals = self.locals.clone();
+                let res = (|| {
+                    for s in list {
+                        self.compile_stmt(s, next_off)?;
+                    }
+                    Ok(())
+                })();
+                self.locals = saved_locals;
+                res
             }
             Stmt::Decl(decls) => {
                 for d in decls {
@@ -2498,33 +2514,38 @@ impl Codegen {
                 Ok(())
             }
             Stmt::For(init, cond, step, body) => {
-                if let Some(init_s) = init {
-                    self.compile_stmt(init_s, next_off)?;
-                }
-                self.break_jumps.push(Vec::new());
-                let top = self.insts.len();
-                let br_exit = if let Some(c) = cond {
-                    self.compile_expr(c)?;
-                    Some(self.emit(0))
-                } else {
-                    None
-                };
-                self.compile_stmt(body, next_off)?;
-                if let Some(st) = step {
-                    self.compile_expr(st)?;
-                }
-                let j_top = self.emit(0);
-                self.patch_j(j_top, top, X0);
-                let exit_idx = self.insts.len();
-                if let Some(be) = br_exit {
-                    self.patch_b(be, exit_idx, X0, A0, 0);
-                }
-                if let Some(bjs) = self.break_jumps.pop() {
-                    for bj in bjs {
-                        self.patch_j(bj, exit_idx, X0);
+                let saved_locals = self.locals.clone();
+                let res = (|| -> Result<(), CCompileError> {
+                    if let Some(init_s) = init {
+                        self.compile_stmt(init_s, next_off)?;
                     }
-                }
-                Ok(())
+                    self.break_jumps.push(Vec::new());
+                    let top = self.insts.len();
+                    let br_exit = if let Some(c) = cond {
+                        self.compile_expr(c)?;
+                        Some(self.emit(0))
+                    } else {
+                        None
+                    };
+                    self.compile_stmt(body, next_off)?;
+                    if let Some(st) = step {
+                        self.compile_expr(st)?;
+                    }
+                    let j_top = self.emit(0);
+                    self.patch_j(j_top, top, X0);
+                    let exit_idx = self.insts.len();
+                    if let Some(be) = br_exit {
+                        self.patch_b(be, exit_idx, X0, A0, 0);
+                    }
+                    if let Some(bjs) = self.break_jumps.pop() {
+                        for bj in bjs {
+                            self.patch_j(bj, exit_idx, X0);
+                        }
+                    }
+                    Ok(())
+                })();
+                self.locals = saved_locals;
+                res
             }
             Stmt::Break => {
                 let j = self.emit(0);
@@ -2557,9 +2578,13 @@ impl Codegen {
                     } else {
                         (loc.ty.clone(), loc.byte_size)
                     }
-                } else if let Some((_, gty)) = self.global_offsets.get(name) {
-                    let sz = ctype_size_align(gty, &self.structs).0;
-                    (gty.clone(), sz)
+                } else if let Some((_, gty, is_array, size_bytes)) = self.global_offsets.get(name) {
+                    if *is_array {
+                        (CType::Ptr(Box::new(gty.clone())), *size_bytes)
+                    } else {
+                        let sz = ctype_size_align(gty, &self.structs).0;
+                        (gty.clone(), sz)
+                    }
                 } else {
                     (CType::Word64, 8)
                 }
@@ -2628,9 +2653,9 @@ impl Codegen {
                 if let Some(loc) = self.locals.get(name).cloned() {
                     self.emit_fp_addr(A0, loc.offset_from_fp);
                     Ok((loc.ty, loc.is_array))
-                } else if let Some((goff, gty)) = self.global_offsets.get(name).cloned() {
+                } else if let Some((goff, gty, is_array, _)) = self.global_offsets.get(name).cloned() {
                     self.emit_load_data_addr(A0, goff);
-                    Ok((gty, false))
+                    Ok((gty, is_array))
                 } else {
                     Err(CCompileError {
                         line: 1,
@@ -2774,6 +2799,13 @@ impl Codegen {
             self.push_a0();
         }
         let n_vals = val_args.len();
+        self.emit(enc_i(-16, SP, 0, SP, 0x13)); // 0(sp) holds printf total written bytes
+        self.emit(enc_s(0, X0, SP, 3, 0x23));
+        let add_acc = |cg: &mut Self| {
+            cg.emit(enc_i(0, SP, 3, T0, 0x03));
+            cg.emit(enc_r(0, T0, A0, 0, T0, 0x33));
+            cg.emit(enc_s(0, T0, SP, 3, 0x23));
+        };
         let mut cur_val = 0usize;
         let mut lit_start = 0usize;
         let mut i = 0usize;
@@ -2785,11 +2817,13 @@ impl Codegen {
                     self.emit_load_data_addr(A0, off);
                     self.emit_li(A1, slice_len);
                     self.emit_call("__rt_write_slice");
+                    add_acc(self);
                 }
                 i += 1;
                 if fmt_bytes[i] == b'%' {
                     self.emit_li(A0, b'%' as i64);
                     self.emit_call("__rt_putchar");
+                    add_acc(self);
                     i += 1;
                     lit_start = i;
                     continue;
@@ -2801,7 +2835,7 @@ impl Codegen {
                 i += 1;
                 lit_start = i;
                 if cur_val < n_vals {
-                    let stack_off = ((n_vals - 1 - cur_val) * 8) as i32;
+                    let stack_off = ((n_vals - 1 - cur_val) * 8 + 16) as i32;
                     self.emit(enc_i(stack_off, SP, 3, A0, 0x03));
                     cur_val += 1;
                     match spec {
@@ -2828,6 +2862,7 @@ impl Codegen {
                             self.emit_call("__rt_print_i64");
                         }
                     }
+                    add_acc(self);
                 }
             } else {
                 i += 1;
@@ -2839,12 +2874,11 @@ impl Codegen {
             self.emit_load_data_addr(A0, off);
             self.emit_li(A1, slice_len);
             self.emit_call("__rt_write_slice");
+            add_acc(self);
         }
-        if n_vals > 0 {
-            self.emit_li(T0, (n_vals * 8) as i64);
-            self.emit(enc_r(0, T0, SP, 0, SP, 0x33));
-        }
-        self.emit(enc_i(0, X0, 0, A0, 0x13));
+        self.emit(enc_i(0, SP, 3, A0, 0x03));
+        self.emit_li(T0, ((n_vals * 8) + 16) as i64);
+        self.emit(enc_r(0, T0, SP, 0, SP, 0x33));
         Ok(())
     }
 
@@ -2887,7 +2921,7 @@ impl Codegen {
                     self.emit_fp_addr(T0, loc.offset_from_fp);
                     self.emit_store_a0_to_t0_by_type(&loc.ty);
                     Ok(())
-                } else if let Some((goff, gty)) = self.global_offsets.get(name).cloned() {
+                } else if let Some((goff, gty, _, _)) = self.global_offsets.get(name).cloned() {
                     self.emit_load_data_addr(T0, goff);
                     self.emit_store_a0_to_t0_by_type(&gty);
                     Ok(())
@@ -3277,7 +3311,7 @@ where
             cg.data.push(0);
         }
         cg.global_offsets
-            .insert(g.name.clone(), (off, g.ty.clone()));
+            .insert(g.name.clone(), (off, g.ty.clone(), g.is_array, g.size_bytes));
     }
 
     // _start at text[0]: Load argc/argv from initial sp, call main, SYS_exit_group(a0)

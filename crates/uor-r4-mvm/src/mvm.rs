@@ -59,8 +59,12 @@ const LINUX_EBADF: i64 = -9;
 const LINUX_EACCES: i64 = -13;
 /// Linux `EINVAL` (`22`) negated.
 const LINUX_EINVAL: i64 = -22;
+/// Linux `EFBIG` (`27`) negated.
+const LINUX_EFBIG: i64 = -27;
 /// Linux `ENOSYS` (`38`) negated.
 const LINUX_ENOSYS: i64 = -38;
+/// Maximum size of a single virtual file written through Linux syscalls (8 MiB).
+const MAX_GUEST_FILE_BYTES: usize = 8 * 1024 * 1024;
 
 /// Typed `SpiralCore` bridge and package-admission errors (`R4-39`, `R5`).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -338,7 +342,7 @@ pub struct SpiralCoreHeader {
 impl SpiralCoreHeader {
     /// Formal R4.MvmLinuxContainer.
     /// Encode header to its canonical 16-byte little-endian wire representation.
-    pub fn to_bytes(&self) -> [u8; 16] {
+    pub fn to_bytes(self) -> [u8; 16] {
         let mut out = [0u8; 16];
         out[0..4].copy_from_slice(&self.magic);
         out[4..6].copy_from_slice(&self.src_cid.to_le_bytes());
@@ -593,62 +597,63 @@ struct Rv64Process {
 }
 
 impl Rv64Process {
+    fn guest_range(&self, addr: u64, len: usize) -> Result<std::ops::Range<usize>, MvmError> {
+        let start = usize::try_from(addr)
+            .map_err(|_| MvmError::CpuTrap(format!("guest address out of range: 0x{addr:x}")))?;
+        let end = start
+            .checked_add(len)
+            .ok_or_else(|| MvmError::CpuTrap(format!("guest address overflow: 0x{addr:x}")))?;
+        if end > self.ram.len() {
+            return Err(MvmError::CpuTrap(format!(
+                "memory fault at 0x{addr:x} len={len}"
+            )));
+        }
+        Ok(start..end)
+    }
+
     /// Formal R4.MvmLinuxContainer.
     fn read_u8(&self, addr: u64) -> Result<u8, MvmError> {
-        let idx = addr as usize;
-        self.ram
-            .get(idx)
-            .copied()
-            .ok_or_else(|| MvmError::CpuTrap(format!("load u8 fault at 0x{addr:x}")))
+        let range = self.guest_range(addr, 1)?;
+        Ok(self.ram[range.start])
     }
 
     fn read_u16(&self, addr: u64) -> Result<u16, MvmError> {
-        let idx = addr as usize;
-        if idx + 2 > self.ram.len() {
-            return Err(MvmError::CpuTrap(format!("load u16 fault at 0x{addr:x}")));
-        }
-        Ok(u16::from_le_bytes([self.ram[idx], self.ram[idx + 1]]))
+        let range = self.guest_range(addr, 2)?;
+        Ok(u16::from_le_bytes([
+            self.ram[range.start],
+            self.ram[range.start + 1],
+        ]))
     }
 
     fn read_u32(&self, addr: u64) -> Result<u32, MvmError> {
-        let idx = addr as usize;
-        if idx + 4 > self.ram.len() {
-            return Err(MvmError::CpuTrap(format!("load u32 fault at 0x{addr:x}")));
-        }
+        let range = self.guest_range(addr, 4)?;
         Ok(u32::from_le_bytes([
-            self.ram[idx],
-            self.ram[idx + 1],
-            self.ram[idx + 2],
-            self.ram[idx + 3],
+            self.ram[range.start],
+            self.ram[range.start + 1],
+            self.ram[range.start + 2],
+            self.ram[range.start + 3],
         ]))
     }
 
     fn read_u64(&self, addr: u64) -> Result<u64, MvmError> {
-        let idx = addr as usize;
-        if idx + 8 > self.ram.len() {
-            return Err(MvmError::CpuTrap(format!("load u64 fault at 0x{addr:x}")));
-        }
+        let range = self.guest_range(addr, 8)?;
         let mut b = [0u8; 8];
-        b.copy_from_slice(&self.ram[idx..idx + 8]);
+        b.copy_from_slice(&self.ram[range]);
         Ok(u64::from_le_bytes(b))
     }
 
     /// Formal R4.MvmLinuxContainer.
     fn write_bytes(&mut self, addr: u64, data: &[u8]) -> Result<(), MvmError> {
-        let idx = addr as usize;
-        if idx.saturating_add(data.len()) > self.ram.len() {
-            return Err(MvmError::CpuTrap(format!(
-                "store fault at 0x{addr:x} len={}",
-                data.len()
-            )));
-        }
-        self.ram[idx..idx + data.len()].copy_from_slice(data);
+        let range = self.guest_range(addr, data.len())?;
+        self.ram[range].copy_from_slice(data);
         Ok(())
     }
 
     /// Formal R4.MvmLinuxContainer.
     fn read_cstr(&self, addr: u64) -> Result<String, MvmError> {
-        let mut idx = addr as usize;
+        let start = usize::try_from(addr)
+            .map_err(|_| MvmError::CpuTrap(format!("unterminated cstr at 0x{addr:x}")))?;
+        let mut idx = start;
         let mut bytes = Vec::new();
         while idx < self.ram.len() && bytes.len() < 4096 {
             let b = self.ram[idx];
@@ -718,28 +723,57 @@ impl MvmSandbox {
     /// Remove a regular guest file or symlink, refusing protected canonical and system paths.
     pub fn remove_guest_file(&mut self, path: &str) -> Result<(), MvmError> {
         let norm = Self::normalize_guest_path("/", path);
-        if norm == "/"
-            || norm == "/bin"
-            || norm.starts_with("/bin/")
-            || norm == "/sbin"
-            || norm.starts_with("/sbin/")
-            || norm == "/usr"
-            || norm == "/usr/bin"
-            || norm.starts_with("/usr/bin/")
-            || norm.starts_with("/usr/include/")
-            || norm == "/workspace"
-            || Self::is_protected_canonical_guest_path(&norm)
-        {
+        if Self::is_protected_guest_path(&norm) {
             return Err(MvmError::CanonicalPathProtected(norm));
         }
         if let Some(rel) = norm.strip_prefix("/workspace/") {
             self.synced_workspace_paths.remove(rel);
             self.workspace_diff_baseline.remove(rel);
         }
-        if self.inodes.remove(&norm).is_none() {
+        if !self.remove_inode_reclaiming(&norm) {
             return Err(MvmError::NotFound(norm));
         }
         Ok(())
+    }
+
+    /// Reclaim CoW sectors owned solely by `removed_inode`.
+    pub(super) fn free_inode_sectors(&mut self, removed_inode: &GuestInode) {
+        let InodeKind::Regular {
+            sector_start,
+            byte_len,
+        } = &removed_inode.kind
+        else {
+            return;
+        };
+        let count = (*byte_len).div_ceil(MVM_COW_SECTOR_BYTES).max(1) as u32;
+        for sec_id in *sector_start..sector_start.saturating_add(count) {
+            let still_referenced = self.inodes.values().any(|ino| {
+                if let InodeKind::Regular {
+                    sector_start: os,
+                    byte_len: ol,
+                } = &ino.kind
+                {
+                    let oc = (*ol).div_ceil(MVM_COW_SECTOR_BYTES).max(1) as u32;
+                    sec_id >= *os && sec_id < os.saturating_add(oc)
+                } else {
+                    false
+                }
+            });
+            if !still_referenced {
+                self.cow_sectors.remove(&sec_id);
+                self.dirty_sectors.remove(&sec_id);
+            }
+        }
+    }
+
+    /// Remove `norm_path` from `self.inodes` and reclaim unreferenced CoW sectors.
+    pub(super) fn remove_inode_reclaiming(&mut self, norm_path: &str) -> bool {
+        if let Some(old) = self.inodes.remove(norm_path) {
+            self.free_inode_sectors(&old);
+            true
+        } else {
+            false
+        }
     }
 
     /// Boot a fresh `MVM-Wasm` MicroVM with default guest `CID = 3` from `mvm_initramfs.bin`.
@@ -950,11 +984,11 @@ impl MvmSandbox {
             return false;
         }
         let guest = format!("/workspace/{clean}");
-        if Self::is_protected_canonical_guest_path(&guest) {
+        if Self::is_protected_guest_path(&guest) {
             return false;
         }
         self.synced_workspace_paths.remove(clean);
-        self.inodes.remove(&guest).is_some()
+        self.remove_inode_reclaiming(&guest)
     }
 
     /// Formal R4.StudioFrame list persisted `/workspace/` relative paths currently present in guest inodes.
@@ -1054,24 +1088,29 @@ impl MvmSandbox {
             next_sector: self.next_sector,
         };
         let meta_json = serde_json::to_vec(&meta).map_err(|e| format!("cow serialize: {e}"))?;
-        let mut out = Vec::with_capacity(16 + meta_json.len() + self.cow_sectors.len() * 1024);
-        out.extend_from_slice(b"UORCOW01");
-        out.extend_from_slice(&(meta_json.len() as u32).to_le_bytes());
-        out.extend_from_slice(&meta_json);
-        out.extend_from_slice(&(self.cow_sectors.len() as u32).to_le_bytes());
+        let mut body = Vec::with_capacity(8 + meta_json.len() + self.cow_sectors.len() * 1024);
+        body.extend_from_slice(&(meta_json.len() as u32).to_le_bytes());
+        body.extend_from_slice(&meta_json);
+        body.extend_from_slice(&(self.cow_sectors.len() as u32).to_le_bytes());
         for (&sector_id, sector) in &self.cow_sectors {
             let trimmed_len = sector
                 .iter()
                 .rposition(|&b| b != 0)
                 .map_or(0, |idx| idx + 1);
-            out.extend_from_slice(&sector_id.to_le_bytes());
-            out.extend_from_slice(&(trimmed_len as u32).to_le_bytes());
-            out.extend_from_slice(&sector[..trimmed_len]);
+            body.extend_from_slice(&sector_id.to_le_bytes());
+            body.extend_from_slice(&(trimmed_len as u32).to_le_bytes());
+            body.extend_from_slice(&sector[..trimmed_len]);
         }
+        let checksum = Sha256::digest(&body);
+        let mut out = Vec::with_capacity(8 + 32 + body.len());
+        out.extend_from_slice(b"UORCOW01");
+        out.extend_from_slice(&checksum);
+        out.extend_from_slice(&body);
         Ok(out)
     }
 
-    /// Restore a binary Copy-on-Write snapshot, validating header bounds and SHA-256 state digest.
+    /// Restore a binary Copy-on-Write snapshot, validating header bounds, full SHA-256 integrity,
+    /// VFS consistency, and cwd normalization.
     pub fn import_cow_snapshot_bytes(&mut self, bytes: &[u8]) -> Result<(), String> {
         #[derive(serde::Deserialize)]
         struct CowWireMetaOwned {
@@ -1085,22 +1124,28 @@ impl MvmSandbox {
             next_sector: u32,
         }
 
-        if bytes.len() < 16 || &bytes[..8] != b"UORCOW01" {
+        if bytes.len() < 48 || &bytes[..8] != b"UORCOW01" {
             return Err("invalid UORCOW01 snapshot header".to_string());
         }
-        let meta_len = u32::from_le_bytes([bytes[8], bytes[9], bytes[10], bytes[11]]) as usize;
-        let mut cur = 12usize;
+        let body = &bytes[40..];
+        let actual_checksum = Sha256::digest(body);
+        if actual_checksum.as_slice() != &bytes[8..40] {
+            return Err("UORCOW01 wire checksum verification failed".to_string());
+        }
+
+        let meta_len = u32::from_le_bytes([body[0], body[1], body[2], body[3]]) as usize;
+        let mut cur = 4usize;
         let meta_end = cur
             .checked_add(meta_len)
             .ok_or_else(|| "snapshot metadata length overflow".to_string())?;
-        let meta_slice = bytes
+        let meta_slice = body
             .get(cur..meta_end)
             .ok_or_else(|| "truncated snapshot metadata".to_string())?;
         let meta: CowWireMetaOwned =
             serde_json::from_slice(meta_slice).map_err(|e| format!("bad snapshot metadata: {e}"))?;
         cur = meta_end;
 
-        let count_bytes = bytes
+        let count_bytes = body
             .get(cur..cur + 4)
             .ok_or_else(|| "missing snapshot sector count".to_string())?;
         let sector_count =
@@ -1110,7 +1155,7 @@ impl MvmSandbox {
 
         let mut cow_sectors = BTreeMap::new();
         for _ in 0..sector_count {
-            let hdr = bytes
+            let hdr = body
                 .get(cur..cur + 8)
                 .ok_or_else(|| "truncated snapshot sector header".to_string())?;
             cur += 8;
@@ -1122,7 +1167,7 @@ impl MvmSandbox {
             let payload_end = cur
                 .checked_add(trimmed_len)
                 .ok_or_else(|| "snapshot sector length overflow".to_string())?;
-            let payload = bytes
+            let payload = body
                 .get(cur..payload_end)
                 .ok_or_else(|| "truncated snapshot sector payload".to_string())?;
             cur = payload_end;
@@ -1130,26 +1175,56 @@ impl MvmSandbox {
             full[..trimmed_len].copy_from_slice(payload);
             cow_sectors.insert(sector_id, full);
         }
-        if cur != bytes.len() {
+        if cur != body.len() {
             return Err("trailing bytes in UORCOW01 snapshot".to_string());
         }
+
+        for (path, inode) in &meta.inodes {
+            if !path.starts_with('/') {
+                return Err(format!("invalid inode path in snapshot: {path}"));
+            }
+            if let InodeKind::Regular {
+                sector_start,
+                byte_len,
+            } = &inode.kind
+            {
+                let needed = (*byte_len).div_ceil(MVM_COW_SECTOR_BYTES).max(1) as u32;
+                for off in 0..needed {
+                    let sid = sector_start
+                        .checked_add(off)
+                        .ok_or_else(|| "snapshot sector index overflow".to_string())?;
+                    if !cow_sectors.contains_key(&sid) {
+                        return Err(format!("missing sector {sid} for inode {path}"));
+                    }
+                }
+            }
+        }
+
+        let norm_cwd = if meta.current_cwd.trim().is_empty() {
+            "/workspace".to_string()
+        } else {
+            Self::normalize_guest_path("/workspace", &meta.current_cwd)
+        };
+        let target_cwd = if meta.dirs.contains(&norm_cwd) {
+            norm_cwd
+        } else {
+            "/workspace".to_string()
+        };
 
         let backup = self.clone();
         self.dirs = meta.dirs;
         self.inodes = meta.inodes;
         self.installed_packages = meta.installed_packages;
-        if !meta.current_cwd.is_empty() {
-            self.current_cwd = meta.current_cwd.clone();
-            self.env_vars.insert("PWD".to_string(), meta.current_cwd);
-        }
+        self.current_cwd = target_cwd.clone();
+        self.env_vars.insert("PWD".to_string(), target_cwd);
         self.synced_workspace_paths = meta.synced_workspace_paths;
         self.dirty_sectors = meta.dirty_sectors;
         self.next_sector = meta.next_sector;
         self.cow_sectors = cow_sectors;
 
-        if self.cow_state_sha256() != meta.state_sha256 {
+        if !self.is_cow_vfs_consistent() || self.cow_state_sha256() != meta.state_sha256 {
             *self = backup;
-            return Err("UORCOW01 snapshot state SHA-256 verification failed".to_string());
+            return Err("UORCOW01 snapshot VFS/SHA-256 verification failed".to_string());
         }
         Ok(())
     }
@@ -1395,6 +1470,9 @@ impl MvmSandbox {
     ) -> Result<(), MvmError> {
         let norm = Self::normalize_guest_path("/", path);
         self.ensure_parent_dirs(&norm);
+        if let Some(old) = self.inodes.remove(&norm) {
+            self.free_inode_sectors(&old);
+        }
         let needed_sectors = data.len().div_ceil(MVM_COW_SECTOR_BYTES).max(1);
         let start = self.next_sector;
         for i in 0..needed_sectors {
@@ -1436,12 +1514,12 @@ impl MvmSandbox {
 
     /// Formal R4.MvmLinuxContainer.
     /// Write a regular file into the guest CoW filesystem (`0o100644` default permissions),
-    /// refusing protected canonical paths (`prism/*.lex.tex`, `app/state`) and symlinks to them.
+    /// refusing protected canonical/system paths (`prism/*.lex.tex`, `app/state`, `/bin`, `/sbin`, `/usr`, `/etc`) and symlinks to them.
     pub fn write_guest_file(&mut self, path: &str, data: &[u8]) -> Result<(), MvmError> {
         let norm = Self::normalize_guest_path("/", path);
         let mut cur = norm.clone();
         for _ in 0..8 {
-            if Self::is_protected_canonical_guest_path(&cur) {
+            if Self::is_protected_guest_path(&cur) {
                 return Err(MvmError::CanonicalPathProtected(norm));
             }
             match self.inodes.get(&cur) {
@@ -1524,7 +1602,7 @@ impl MvmSandbox {
             .collect();
         for old_rel in removed {
             let guest_path = format!("/workspace/{old_rel}");
-            self.inodes.remove(&guest_path);
+            self.remove_inode_reclaiming(&guest_path);
         }
 
         for (clean, content) in &clean_map {
@@ -1685,7 +1763,7 @@ impl MvmSandbox {
                 continue;
             }
             if deleted {
-                if self.inodes.remove(&guest_path).is_some() {
+                if self.remove_inode_reclaiming(&guest_path) {
                     applied_deletes += 1;
                 }
                 self.workspace_diff_baseline.remove(&rel);
@@ -1840,7 +1918,7 @@ impl MvmSandbox {
                     self.synced_workspace_paths.remove(rel);
                     self.workspace_diff_baseline.remove(rel);
                 }
-                self.inodes.remove(&k);
+                self.remove_inode_reclaiming(&k);
             }
             return true;
         }
@@ -1849,7 +1927,7 @@ impl MvmSandbox {
         }
         self.synced_workspace_paths.remove(target);
         self.workspace_diff_baseline.remove(target);
-        self.inodes.remove(&prefix).is_some()
+        self.remove_inode_reclaiming(&prefix)
     }
 
     /// Formal R4.MvmLinuxContainer rename a guest `/workspace` file or symlink preserving ELF/binary mode (`R4-63`).
@@ -1904,7 +1982,7 @@ impl MvmSandbox {
                 self.write_inode_with_mode(&to_guest, &bytes, inode.mode)?;
             }
         }
-        self.inodes.remove(&from_guest);
+        self.remove_inode_reclaiming(&from_guest);
         self.synced_workspace_paths.remove(from_clean);
         self.synced_workspace_paths.insert(to_clean.to_string());
         Ok(true)
@@ -1922,14 +2000,30 @@ impl MvmSandbox {
             .is_some_and(is_canonical_protected_rel)
     }
 
-    /// Formal R4.MvmLinuxContainer.
-    fn remove_guest_path(&mut self, norm_path: &str, recursive: bool) -> Result<usize, String> {
-        if norm_path == "/"
+    /// Unified check enforcing protected canonical paths and read-only system directories/binaries.
+    pub(super) fn is_protected_guest_path(norm_path: &str) -> bool {
+        norm_path == "/"
             || norm_path == "/bin"
+            || norm_path.starts_with("/bin/")
             || norm_path == "/sbin"
+            || norm_path.starts_with("/sbin/")
+            || norm_path == "/usr"
+            || norm_path == "/usr/bin"
+            || norm_path.starts_with("/usr/bin/")
+            || norm_path == "/usr/include"
+            || norm_path.starts_with("/usr/include/")
+            || norm_path == "/usr/src"
+            || norm_path.starts_with("/usr/src/")
+            || norm_path == "/usr/local"
+            || norm_path == "/etc"
+            || norm_path.starts_with("/etc/")
             || norm_path == "/workspace"
             || Self::is_protected_canonical_guest_path(norm_path)
-        {
+    }
+
+    /// Formal R4.MvmLinuxContainer.
+    fn remove_guest_path(&mut self, norm_path: &str, recursive: bool) -> Result<usize, String> {
+        if Self::is_protected_guest_path(norm_path) {
             return Err(format!("rm: refusing to remove protected path {norm_path}"));
         }
         let prefix = format!("{norm_path}/");
@@ -1937,26 +2031,27 @@ impl MvmSandbox {
             && self
                 .inodes
                 .keys()
-                .any(|k| k.starts_with(&prefix) && Self::is_protected_canonical_guest_path(k))
+                .any(|k| k.starts_with(&prefix) && Self::is_protected_guest_path(k))
         {
             return Err(format!(
-                "rm: refusing to remove '{norm_path}' containing protected canonical files"
+                "rm: refusing to remove '{norm_path}' containing protected files"
             ));
         }
         let mut removed = 0usize;
-        if self.inodes.remove(norm_path).is_some() {
+        if self.remove_inode_reclaiming(norm_path) {
             removed += 1;
         }
         if recursive {
             let child_files: Vec<String> = self
                 .inodes
                 .keys()
-                .filter(|k| k.starts_with(&prefix) && !Self::is_protected_canonical_guest_path(k))
+                .filter(|k| k.starts_with(&prefix) && !Self::is_protected_guest_path(k))
                 .cloned()
                 .collect();
             for k in child_files {
-                self.inodes.remove(&k);
-                removed += 1;
+                if self.remove_inode_reclaiming(&k) {
+                    removed += 1;
+                }
             }
             let child_dirs: Vec<String> = self
                 .dirs
@@ -1966,10 +2061,11 @@ impl MvmSandbox {
                 .collect();
             for d in child_dirs {
                 let d_prefix = format!("{d}/");
-                let has_protected_below = self.inodes.keys().any(|k| {
-                    k.starts_with(&d_prefix) && Self::is_protected_canonical_guest_path(k)
-                });
-                if d != "/workspace" && !has_protected_below {
+                let has_protected_below = self
+                    .inodes
+                    .keys()
+                    .any(|k| k.starts_with(&d_prefix) && Self::is_protected_guest_path(k));
+                if !Self::is_protected_guest_path(&d) && !has_protected_below {
                     self.dirs.remove(&d);
                     removed += 1;
                 }
@@ -2546,7 +2642,7 @@ impl MvmSandbox {
                     },
                 );
                 if let Ok(cat_bytes) = serde_json::to_vec(&self.installed_packages) {
-                    let _ = self.write_guest_file("/etc/pkg/installed.json", &cat_bytes);
+                    let _ = self.write_inode_with_mode("/etc/pkg/installed.json", &cat_bytes, 0o100644);
                 }
                 (
                     0,
@@ -3589,7 +3685,7 @@ impl MvmSandbox {
             return Ok(());
         }
         let target_path = Self::normalize_guest_path(cwd, raw_target);
-        if Self::is_protected_canonical_guest_path(&target_path) {
+        if Self::is_protected_guest_path(&target_path) {
             return Err(format!(
                 "mvm: refused write to protected canonical path '{target_path}'"
             ));
@@ -4178,28 +4274,28 @@ impl MvmSandbox {
         let mut last_exit = 0i32;
 
         for raw_line in &logical_lines {
-            let mut expanded = String::with_capacity(raw_line.len());
+            let mut expanded = Vec::with_capacity(raw_line.len());
             let bytes = raw_line.as_bytes();
             let mut i = 0usize;
             while i < bytes.len() {
                 if bytes[i] == b'$' && i + 1 < bytes.len() {
                     let next = bytes[i + 1];
                     if next == b'#' {
-                        expanded.push_str(&pos_args.len().to_string());
+                        expanded.extend_from_slice(pos_args.len().to_string().as_bytes());
                         i += 2;
                         continue;
                     }
                     if next == b'@' || next == b'*' {
-                        expanded.push_str(&pos_args.join(" "));
+                        expanded.extend_from_slice(pos_args.join(" ").as_bytes());
                         i += 2;
                         continue;
                     }
                     if next.is_ascii_digit() {
                         let d = (next - b'0') as usize;
                         if d == 0 {
-                            expanded.push_str(&script_name);
+                            expanded.extend_from_slice(script_name.as_bytes());
                         } else if let Some(val) = pos_args.get(d - 1) {
-                            expanded.push_str(val);
+                            expanded.extend_from_slice(val.as_bytes());
                         }
                         i += 2;
                         continue;
@@ -4211,18 +4307,19 @@ impl MvmSandbox {
                     {
                         let d = (bytes[i + 2] - b'0') as usize;
                         if d == 0 {
-                            expanded.push_str(&script_name);
+                            expanded.extend_from_slice(script_name.as_bytes());
                         } else if let Some(val) = pos_args.get(d - 1) {
-                            expanded.push_str(val);
+                            expanded.extend_from_slice(val.as_bytes());
                         }
                         i += 4;
                         continue;
                     }
                 }
-                expanded.push(bytes[i] as char);
+                expanded.push(bytes[i]);
                 i += 1;
             }
-            let step = self.exec_command(&expanded, &sub_cwd)?;
+            let expanded_str = String::from_utf8_lossy(&expanded).into_owned();
+            let step = self.exec_command(&expanded_str, &sub_cwd)?;
             sub_cwd = self.current_cwd.clone();
             out_bytes.extend_from_slice(step.stdout.as_bytes());
             err_str.push_str(&step.stderr);
@@ -4507,33 +4604,33 @@ impl MvmSandbox {
         ) -> String {
             let mut cur = input.to_string();
             for _ in 0..8 {
-                let mut next = String::with_capacity(cur.len());
+                let mut next = Vec::with_capacity(cur.len());
                 let b = cur.as_bytes();
                 let mut i = 0usize;
                 let mut changed = false;
                 while i < b.len() {
                     if b[i] == b'$' && i + 1 < b.len() {
                         if b[i + 1] == b'$' {
-                            next.push('$');
+                            next.push(b'$');
                             i += 2;
                             continue;
                         }
                         if b[i + 1] == b'@' {
-                            next.push_str(target);
+                            next.extend_from_slice(target.as_bytes());
                             i += 2;
                             changed = true;
                             continue;
                         }
                         if b[i + 1] == b'<' {
                             if let Some(first_dep) = deps.first() {
-                                next.push_str(first_dep);
+                                next.extend_from_slice(first_dep.as_bytes());
                             }
                             i += 2;
                             changed = true;
                             continue;
                         }
                         if b[i + 1] == b'^' {
-                            next.push_str(&deps.join(" "));
+                            next.extend_from_slice(deps.join(" ").as_bytes());
                             i += 2;
                             changed = true;
                             continue;
@@ -4541,9 +4638,9 @@ impl MvmSandbox {
                         if b[i + 1] == b'(' || b[i + 1] == b'{' {
                             let close = if b[i + 1] == b'(' { b')' } else { b'}' };
                             if let Some(rel_end) = b[i + 2..].iter().position(|&c| c == close) {
-                                let key = &cur[i + 2..i + 2 + rel_end];
-                                if let Some(val) = vars.get(key) {
-                                    next.push_str(val);
+                                let key = String::from_utf8_lossy(&b[i + 2..i + 2 + rel_end]);
+                                if let Some(val) = vars.get(key.as_ref()) {
+                                    next.extend_from_slice(val.as_bytes());
                                 }
                                 i += 3 + rel_end;
                                 changed = true;
@@ -4551,10 +4648,10 @@ impl MvmSandbox {
                             }
                         }
                     }
-                    next.push(b[i] as char);
+                    next.push(b[i]);
                     i += 1;
                 }
-                cur = next;
+                cur = String::from_utf8_lossy(&next).into_owned();
                 if !changed {
                     break;
                 }
@@ -5386,18 +5483,13 @@ impl MvmSandbox {
                 let norm = Self::normalize_guest_path(&p.cwd, &raw);
                 let dir_prefix = format!("{norm}/");
                 let protects_descendant = self.dirs.contains(&norm)
-                    && self.inodes.keys().any(|k| {
-                        k.starts_with(&dir_prefix) && Self::is_protected_canonical_guest_path(k)
-                    });
-                if norm == "/"
-                    || norm == "/bin"
-                    || norm == "/sbin"
-                    || norm == "/workspace"
-                    || Self::is_protected_canonical_guest_path(&norm)
-                    || protects_descendant
-                {
+                    && self
+                        .inodes
+                        .keys()
+                        .any(|k| k.starts_with(&dir_prefix) && Self::is_protected_guest_path(k));
+                if Self::is_protected_guest_path(&norm) || protects_descendant {
                     p.regs[10] = LINUX_EACCES as u64;
-                } else if self.inodes.remove(&norm).is_some() || self.dirs.remove(&norm) {
+                } else if self.remove_inode_reclaiming(&norm) || self.dirs.remove(&norm) {
                     p.regs[10] = 0;
                 } else {
                     p.regs[10] = LINUX_ENOENT as u64;
@@ -5642,12 +5734,12 @@ impl MvmSandbox {
             64 => {
                 // SYS_write(fd, buf, count)
                 let fd = a0 as i32;
-                let count = a2 as usize;
-                let idx = a1 as usize;
-                if idx.saturating_add(count) > p.ram.len() {
-                    return Err(MvmError::CpuTrap("SYS_write buffer fault".to_string()));
-                }
-                let data = p.ram[idx..idx + count].to_vec();
+                let count = usize::try_from(a2)
+                    .map_err(|_| MvmError::CpuTrap("SYS_write count overflow".to_string()))?;
+                let range = p.guest_range(a1, count).map_err(|_| {
+                    MvmError::CpuTrap("SYS_write buffer fault".to_string())
+                })?;
+                let data = p.ram[range].to_vec();
                 let kind_clone = p.fds.get(&fd).cloned();
                 match kind_clone {
                     Some(FdKind::StdoutCapture(out)) => {
@@ -5672,16 +5764,23 @@ impl MvmSandbox {
                             p.regs[10] = LINUX_EBADF as u64;
                             return Ok(None);
                         }
-                        if Self::is_protected_canonical_guest_path(&path) {
+                        if Self::is_protected_guest_path(&path) {
                             p.regs[10] = LINUX_EACCES as u64;
                             return Ok(None);
                         }
                         let mut cur = self.read_guest_file(&path).unwrap_or_default();
                         let pos = if append { cur.len() } else { offset };
-                        if pos + data.len() > cur.len() {
-                            cur.resize(pos + data.len(), 0);
+                        let new_end = match pos.checked_add(data.len()) {
+                            Some(end) if end <= MAX_GUEST_FILE_BYTES => end,
+                            _ => {
+                                p.regs[10] = LINUX_EFBIG as u64;
+                                return Ok(None);
+                            }
+                        };
+                        if new_end > cur.len() {
+                            cur.resize(new_end, 0);
                         }
-                        cur[pos..pos + data.len()].copy_from_slice(&data);
+                        cur[pos..new_end].copy_from_slice(&data);
                         if let Err(MvmError::CanonicalPathProtected(_)) =
                             self.write_guest_file(&path, &cur)
                         {
@@ -5692,7 +5791,7 @@ impl MvmSandbox {
                             offset: off_mut, ..
                         }) = p.fds.get_mut(&fd)
                         {
-                            *off_mut = pos + data.len();
+                            *off_mut = new_end;
                         }
                         p.regs[10] = count as u64;
                     }
@@ -5799,8 +5898,14 @@ impl MvmSandbox {
                 let family = p.read_u16(a1)?;
                 match self.admit_mvm_guest_socket(family as u64) {
                     MvmSocketVerdict::AdmittedDirectVsock => {
-                        let port = p.read_u32(a1 + 4)? as u16;
-                        let cid = p.read_u32(a1 + 8)? as u16;
+                        let port_addr = a1.checked_add(4).ok_or_else(|| {
+                            MvmError::CpuTrap("SYS_connect sockaddr_vm port fault".to_string())
+                        })?;
+                        let cid_addr = a1.checked_add(8).ok_or_else(|| {
+                            MvmError::CpuTrap("SYS_connect sockaddr_vm cid fault".to_string())
+                        })?;
+                        let port = p.read_u32(port_addr)? as u16;
+                        let cid = p.read_u32(cid_addr)? as u16;
                         if let Some(FdKind::VsockSocket {
                             peer_cid,
                             peer_port,
@@ -5815,35 +5920,35 @@ impl MvmSandbox {
                         }
                     }
                     MvmSocketVerdict::AdmittedSpiralCoreInetEncapsulation => {
-                        let off = a1 as usize;
-                        let port = if off + 4 <= p.ram.len() {
-                            u16::from_be_bytes([p.ram[off + 2], p.ram[off + 3]])
-                        } else {
-                            0
-                        };
+                        let range4 = p.guest_range(a1, 4).ok();
+                        let port = range4.map_or(0, |r| {
+                            u16::from_be_bytes([p.ram[r.start + 2], p.ram[r.start + 3]])
+                        });
                         let peer_ip = if family == 2 {
-                            if off + 8 > p.ram.len() {
-                                return Err(MvmError::CpuTrap(
-                                    "SYS_connect sockaddr_in fault".to_string(),
-                                ));
-                            }
+                            let r8 = p.guest_range(a1, 8).map_err(|_| {
+                                MvmError::CpuTrap("SYS_connect sockaddr_in fault".to_string())
+                            })?;
                             format!(
                                 "{}.{}.{}.{}",
-                                p.ram[off + 4],
-                                p.ram[off + 5],
-                                p.ram[off + 6],
-                                p.ram[off + 7]
+                                p.ram[r8.start + 4],
+                                p.ram[r8.start + 5],
+                                p.ram[r8.start + 6],
+                                p.ram[r8.start + 7]
                             )
                         } else {
-                            if a2 < 24 || off + 24 > p.ram.len() {
+                            let Ok(r24) = p.guest_range(a1, 24) else {
+                                p.regs[10] = LINUX_EINVAL as u64;
+                                return Ok(None);
+                            };
+                            if a2 < 24 {
                                 p.regs[10] = LINUX_EINVAL as u64;
                                 return Ok(None);
                             }
                             let mut hextets = [0u16; 8];
                             for (hi, slot) in hextets.iter_mut().enumerate() {
                                 *slot = u16::from_be_bytes([
-                                    p.ram[off + 8 + hi * 2],
-                                    p.ram[off + 8 + hi * 2 + 1],
+                                    p.ram[r24.start + 8 + hi * 2],
+                                    p.ram[r24.start + 8 + hi * 2 + 1],
                                 ]);
                             }
                             hextets
@@ -5880,12 +5985,12 @@ impl MvmSandbox {
             206 => {
                 // SYS_sendto(sockfd, buf, len, flags, dest_addr, addrlen)
                 let fd = a0 as i32;
-                let len = a2 as usize;
-                let idx = a1 as usize;
-                if idx.saturating_add(len) > p.ram.len() {
-                    return Err(MvmError::CpuTrap("SYS_sendto fault".to_string()));
-                }
-                let payload = p.ram[idx..idx + len].to_vec();
+                let len = usize::try_from(a2)
+                    .map_err(|_| MvmError::CpuTrap("SYS_sendto length overflow".to_string()))?;
+                let range = p
+                    .guest_range(a1, len)
+                    .map_err(|_| MvmError::CpuTrap("SYS_sendto fault".to_string()))?;
+                let payload = p.ram[range].to_vec();
                 if let Some(evt) = self.emit_socket_spvs_packet(p, fd, &payload) {
                     return Ok(Some(evt));
                 }
@@ -6905,7 +7010,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let state = self.load_git_state(&repo_root).unwrap();
+                let Some(state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let wt = self.collect_git_working_tree(&repo_root);
                 let mut out = format!("On branch {}\n", state.branch);
                 if !state.staged.is_empty() {
@@ -6991,7 +7106,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let mut state = self.load_git_state(&repo_root).unwrap();
+                let Some(mut state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let wt = self.collect_git_working_tree(&repo_root);
                 let specs = &words[2..];
                 let stage_all = specs
@@ -7041,7 +7166,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let mut state = self.load_git_state(&repo_root).unwrap();
+                let Some(mut state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let mut msg = String::new();
                 let mut auto_add = false;
                 let mut idx = 2usize;
@@ -7141,7 +7276,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let state = self.load_git_state(&repo_root).unwrap();
+                let Some(state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let mut out = String::new();
                 for rec in state.commits.iter().rev() {
                     out.push_str(&format!("commit {}\n\n    {}\n\n", rec.oid, rec.message));
@@ -7173,7 +7318,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let state = self.load_git_state(&repo_root).unwrap();
+                let Some(state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let wt = self.collect_git_working_tree(&repo_root);
                 let mut base = state.head_tree.clone();
                 for (k, v) in &state.staged {
@@ -7240,7 +7395,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let mut state = self.load_git_state(&repo_root).unwrap();
+                let Some(mut state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 if words.get(2).map(String::as_str) == Some("add") && words.len() >= 5 {
                     state.remote_url = Some(words[4].clone());
                     self.save_git_state(&repo_root, &state)?;
@@ -7296,7 +7461,17 @@ impl MvmSandbox {
                             cow_state_sha256: self.cow_state_sha256(),
                         }));
                     };
-                    let state = self.load_git_state(&repo_root).unwrap();
+                    let Some(state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                     let explicit_url = words.iter().skip(2).find(|a| a.contains("://")).cloned();
                     let url = explicit_url.or(state.remote_url).unwrap_or_else(|| {
                         "https://github.com/uor-foundation/repo.git".to_string()
@@ -7386,7 +7561,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let mut state = self.load_git_state(&repo_root).unwrap();
+                let Some(mut state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let mut wants_list = false;
                 let mut positional = Vec::new();
                 for arg in words.iter().skip(2) {
@@ -7517,7 +7702,17 @@ impl MvmSandbox {
                         cow_state_sha256: self.cow_state_sha256(),
                     }));
                 };
-                let state = self.load_git_state(&repo_root).unwrap();
+                let Some(state) = self.load_git_state(&repo_root) else {
+                    return Ok(MvmInteractiveOutcome::Completed(MvmExecOutcome {
+                        exit_code: 128,
+                        stdout: String::new(),
+                        stderr: "fatal: corrupt or missing .git/uor_state.json\n".to_string(),
+                        instructions_retired: 0,
+                        vsock_frames: Vec::new(),
+                        compiled_elf_machine: None,
+                        cow_state_sha256: self.cow_state_sha256(),
+                    }));
+                };
                 let mut title = String::new();
                 let mut head_branch = state.branch.clone();
                 let mut base_branch = "main".to_string();

@@ -79,7 +79,24 @@ fn sandbox_virtual_files_and_protected_paths_enforced() {
         .write_file("/workspace/prism/app.lex.tex", b"tamper")
         .is_err());
     assert!(vm.write_file("/workspace/app/state", b"tamper").is_err());
+    assert!(vm.write_file("/sbin/mvm-agent", b"tamper").is_err());
+    assert!(vm.write_file("/bin/mvmbox", b"tamper").is_err());
+    assert!(vm.write_file("/usr/include/stdio.h", b"tamper").is_err());
     assert!(vm.remove_file("/sbin/mvm-agent").is_err());
+    assert!(vm.remove_file("/bin/mvmbox").is_err());
+    assert!(vm.remove_file("/usr/include/stdio.h").is_err());
+
+    assert_ne!(vm.exec("rm /sbin/mvm-agent", "").exit_code, 0);
+    assert_ne!(vm.exec("rm -rf /usr", "").exit_code, 0);
+    vm.write_file("/workspace/src.txt", b"x").unwrap();
+    assert_ne!(
+        vm.exec("mv /workspace/src.txt /sbin/mvm-agent", "")
+            .exit_code,
+        0
+    );
+    assert_ne!(vm.exec("echo evil > /bin/mvmbox", "").exit_code, 0);
+    assert!(vm.read_file("/sbin/mvm-agent").is_some());
+    assert!(vm.read_file("/bin/mvmbox").is_some());
 }
 
 #[test]
@@ -107,7 +124,16 @@ fn sandbox_cow_snapshot_roundtrips_across_fresh_instance_and_rejects_tamper() {
     );
     assert!(fresh.read_file("/workspace/dir/marker.txt").is_some());
 
-    // Tampering with snapshot metadata/payload must fail SHA-256 verification cleanly.
+    // Tampering anywhere inside wire payload OR metadata (e.g. current_cwd byte) must fail verification.
+    let meta_pos = snap
+        .windows(b"/workspace/dir".len())
+        .position(|w| w == b"/workspace/dir")
+        .expect("metadata contains cwd");
+    let mut cwd_tampered = snap.clone();
+    cwd_tampered[meta_pos + b"/workspace/".len()] = b'x';
+    let mut untouched_cwd = MvmSandbox::new().expect("boot untouched");
+    assert!(untouched_cwd.import_cow_snapshot(&cwd_tampered).is_err());
+
     let last = snap.len() - 1;
     snap[last] ^= 0xff;
     let mut untouched = MvmSandbox::new().expect("boot untouched");
@@ -115,7 +141,7 @@ fn sandbox_cow_snapshot_roundtrips_across_fresh_instance_and_rejects_tamper() {
 }
 
 #[test]
-fn sandbox_compiles_two_c_programs_and_refuses_cargo_honestly() {
+fn sandbox_compiles_two_c_programs_and_fixes_compiler_prerequisites() {
     let mut vm = MvmSandbox::new().expect("boot MvmSandbox");
     let prog_a =
         "#include <stdio.h>\nint main(void) { printf(\"SUM=%d\\n\", 19 + 23); return 0; }\n";
@@ -142,6 +168,37 @@ fn sandbox_compiles_two_c_programs_and_refuses_cargo_honestly() {
     assert_eq!(out_b.compiled_elf_machine, Some(243));
     assert!(out_b.instructions_retired > 0);
 
+    // Covers the 3 C compiler prerequisites: global arrays, nested lexical scopes, and printf count.
+    let prereq_c = r#"
+#include <stdio.h>
+long g_arr[4];
+int main(void) {
+    g_arr[0] = 10;
+    g_arr[1] = 20;
+    g_arr[2] = g_arr[0] + g_arr[1];
+    long outer = 100;
+    {
+        long outer = 7;
+        g_arr[3] = outer;
+    }
+    int n = printf("G=%ld,%ld,%ld OUTER=%ld INNER=%ld\n", g_arr[0], g_arr[1], g_arr[2], outer, g_arr[3]);
+    printf("N=%d\n", n);
+    return 0;
+}
+"#;
+    vm.write_file("/workspace/prereq.c", prereq_c.as_bytes())
+        .unwrap();
+    let prereq_out = vm.exec(
+        "cc /workspace/prereq.c -o /workspace/prereq && /workspace/prereq",
+        "/workspace",
+    );
+    assert_eq!(prereq_out.exit_code, 0, "{}", prereq_out.stderr);
+    let expected_first = "G=10,20,30 OUTER=100 INNER=7\n";
+    assert_eq!(
+        prereq_out.stdout,
+        format!("{expected_first}N={}\n", expected_first.len())
+    );
+
     let cargo_res = vm.exec("cargo check", "/workspace");
     assert_eq!(cargo_res.exit_code, 127);
     assert!(
@@ -157,4 +214,61 @@ fn sandbox_compiles_two_c_programs_and_refuses_cargo_honestly() {
         "{}",
         rustc_res.stderr
     );
+}
+
+#[test]
+fn sandbox_utf8_paths_tar_slicing_sector_reclamation_and_malformed_git_are_safe() {
+    let mut vm = MvmSandbox::new().expect("boot MvmSandbox");
+
+    let utf8_res = vm.exec(
+        "mkdir -p /workspace/café && echo héllo > /workspace/café/naïve.txt && cat /workspace/café/naïve.txt",
+        "/workspace",
+    );
+    assert_eq!(utf8_res.exit_code, 0, "{}", utf8_res.stderr);
+    assert_eq!(utf8_res.stdout, "héllo\n");
+
+    // Multi-byte UTF-8 filename longer than 100 bytes spanning byte 100 must not panic in tar.
+    let long_utf8 = format!("{}.txt", "café_naïve_".repeat(12));
+    assert!(long_utf8.len() > 100);
+    vm.write_file(&format!("/workspace/{long_utf8}"), b"tar-utf8\n")
+        .unwrap();
+    let tar_res = vm.exec(
+        &format!("tar -cf /workspace/archive.tar /workspace/{long_utf8} && tar -tf /workspace/archive.tar"),
+        "/workspace",
+    );
+    assert_eq!(tar_res.exit_code, 0, "{}", tar_res.stderr);
+
+    // Overwriting a file 50 times must reclaim superseded sectors instead of growing unboundedly.
+    for i in 0..50u32 {
+        vm.write_file("/workspace/churn.txt", format!("iter-{i}\n").as_bytes())
+            .unwrap();
+    }
+    vm.remove_file("/workspace/churn.txt").unwrap();
+    let snap = vm.export_cow_snapshot().unwrap();
+    assert!(
+        snap.len() < 128 * 1024,
+        "snapshot retained superseded sectors: {} bytes",
+        snap.len()
+    );
+
+    // Malformed .git directory without uor_state.json must return exit 128 without panicking.
+    let git_res = vm.exec("mkdir -p /workspace/.git && git status", "/workspace");
+    assert_eq!(git_res.exit_code, 128, "{}", git_res.stderr);
+
+    // Guest C program attempting out-of-range pointer read/write or giant lseek+write must fail safely.
+    let mem_c = r#"
+#include <stdio.h>
+int main(void) {
+    char *p = (char *)0x100000000UL;
+    printf("%c\n", *p);
+    return 0;
+}
+"#;
+    vm.write_file("/workspace/fault.c", mem_c.as_bytes())
+        .unwrap();
+    let fault_out = vm.exec(
+        "cc /workspace/fault.c -o /workspace/fault && /workspace/fault",
+        "/workspace",
+    );
+    assert_ne!(fault_out.exit_code, 0);
 }

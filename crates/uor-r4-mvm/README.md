@@ -34,7 +34,9 @@ Vendored and upgraded from `Casey-allard/lexlean-r4` commit `288e2677` under `MI
 
 ## UOR modifications
 
-- `mvm_cc.rs` and `mvm_shell.rs` are byte-identical to upstream `288e2677`.
-- [The emulator patch](provenance/mvm-uor.patch) records `MVM_INITRAMFS` source-slice substitution, hardened ELF loading (`crate::elf::parse`), `next_sector` preservation in `MvmCowSnapshot`, strict vsock bounds checks, `UORCOW01` CoW binary snapshot serialization, and replacement of `wasm_ast_eval::execute_workspace_cargo` with honest exit-127 unavailability messages.
+- [mvm-uor.patch](provenance/mvm-uor.patch), [mvm_cc-uor.patch](provenance/mvm_cc-uor.patch), and [mvm_shell-uor.patch](provenance/mvm_shell-uor.patch) record every local patch against `288e2677` and are reversed in provenance tests to recover exact upstream byte lengths and SHA-256 digests.
+- `mvm.rs` fixes and security hardening: `MVM_INITRAMFS` source-slice substitution, hardened ELF loading (`crate::elf::parse`), `next_sector` preservation and full-payload SHA-256 verification for `UORCOW01` CoW snapshots, reclamation of superseded/deleted 64 KB CoW sectors, uniform read-only protection over system (`/bin`, `/sbin`, `/usr/bin`, `/usr/include`, `/usr/src`, `/etc`) and canonical paths across host/shell/syscall entry points, `wasm32`-safe checked guest memory range helpers + `MAX_GUEST_FILE_BYTES` cap on `SYS_write`, fallible malformed `.git` handling (no `.unwrap()` panics), and replacement of `wasm_ast_eval::execute_workspace_cargo` with honest exit-127 unavailability messages.
+- `mvm_cc.rs` prerequisite fixes: global array address/ptr decay (`GlobalVar.is_array`), lexical scope save/restore for `Stmt::Block` and `Stmt::For`, exact `printf`/`puts` byte count return values, and UTF-8 preservation across comment/preprocessor stripping.
+- `mvm_shell.rs` prerequisite & safety fixes: byte-preserving UTF-8 shell/pipe/heredoc parsing, safe raw-byte `tar_build_header` slicing without UTF-8 panic at byte 100, and uniform protected-path enforcement in `mv` and `tar -x`.
 - `vsock.rs` enforces exact wire frame length (`wire.len() != end`) matching `deliver_vsock_packet`.
-- `mvm_initramfs.rs` stores the pinned `UORMVM01` initramfs as a Rust slice with zero committed binaries (§3.13).
+- `mvm_initramfs.rs` stores the pinned `UORMVM01` initramfs as a Rust slice with zero committed binaries (§3.13). `Cargo.toml` reuses only existing workspace-locked `serde`, `serde_json`, `sha2`, and target-gated `wasm-bindgen`/`js-sys` (zero new external dependencies).
