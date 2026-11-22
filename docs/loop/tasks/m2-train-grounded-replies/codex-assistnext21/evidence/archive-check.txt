@@ -1,0 +1,23 @@
+prior-same-nothing.json: OK
+prior-same-home.json: OK
+prior-swap-nothing.json: OK
+prior-swap-home.json: OK
+native-nothing.json: OK
+native-home.json: OK
+next-nothing.json: OK
+next-home.json: OK
+target/release/assistant-next: OK
+source/docs/labs/question-causal-state/assistant-next/Cargo.toml: OK
+source/docs/labs/question-causal-state/assistant-next/Cargo.lock: OK
+source/docs/labs/question-causal-state/assistant-next/README.md: OK
+source/docs/labs/question-causal-state/assistant-next/main.rs: OK
+source/docs/labs/question-causal-state/assistant-next/assistant_next.rs: OK
+source/docs/labs/question-causal-state/assistant-next/native.patch: OK
+source/docs/labs/question-causal-state/assistant-next/calibrate-wick.sh: OK
+source/docs/labs/question-causal-state/assistant-next/verify-calibration.jq: OK
+source/crates/uor-r4-discrete/src/conjunction.rs: OK
+source/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs: OK
+source/crates/uor-r4-discrete/src/assistant_next.rs: OK
+build-frozen.log: OK
+runtime-tests-final.log: OK
+1010

@@ -1,0 +1,865 @@
+{
+  "all": {
+    "rows": 128,
+    "first": {
+      "rows": 128,
+      "opened": 128,
+      "emits_live": 128,
+      "addressed_live": 128,
+      "emits_live_in": 128,
+      "addressed_live_in": 64,
+      "second_home_entry": 64,
+      "second_home_text": 124,
+      "second_home_copy": 64,
+      "fourth_home_text": 32,
+      "fourth_home_copy": 32,
+      "exact": 64,
+      "terminal": [
+        {
+          "value": "eos",
+          "rows": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "relative_to_you": 9,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 12
+        },
+        {
+          "value": {
+            "relative_to_you": 10,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 36
+        },
+        {
+          "value": {
+            "relative_to_you": 11,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "relative_to_you": 12,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 4
+        },
+        {
+          "value": {
+            "relative_to_you": 4,
+            "expected": 309,
+            "actual": 3631
+          },
+          "rows": 4
+        }
+      ],
+      "offsets": [
+        {
+          "value": 14,
+          "rows": 4
+        },
+        {
+          "value": 18,
+          "rows": 4
+        },
+        {
+          "value": 19,
+          "rows": 8
+        },
+        {
+          "value": 20,
+          "rows": 32
+        },
+        {
+          "value": 21,
+          "rows": 16
+        }
+      ]
+    },
+    "retained": {
+      "rows": 128,
+      "opened": 128,
+      "emits_live": 128,
+      "addressed_live": 128,
+      "emits_live_in": 128,
+      "addressed_live_in": 64,
+      "second_home_entry": 64,
+      "second_home_text": 124,
+      "second_home_copy": 64,
+      "fourth_home_text": 32,
+      "fourth_home_copy": 32,
+      "exact": 64,
+      "terminal": [
+        {
+          "value": "eos",
+          "rows": 128
+        }
+      ],
+      "wrong": [
+        {
+          "value": {
+            "relative_to_you": 9,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 12
+        },
+        {
+          "value": {
+            "relative_to_you": 10,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 36
+        },
+        {
+          "value": {
+            "relative_to_you": 11,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 8
+        },
+        {
+          "value": {
+            "relative_to_you": 12,
+            "expected": 2997,
+            "actual": 1049
+          },
+          "rows": 4
+        },
+        {
+          "value": {
+            "relative_to_you": 4,
+            "expected": 309,
+            "actual": 3631
+          },
+          "rows": 4
+        }
+      ],
+      "offsets": [
+        {
+          "value": 14,
+          "rows": 4
+        },
+        {
+          "value": 18,
+          "rows": 4
+        },
+        {
+          "value": 19,
+          "rows": 8
+        },
+        {
+          "value": 20,
+          "rows": 32
+        },
+        {
+          "value": 21,
+          "rows": 16
+        }
+      ]
+    },
+    "retries": 64,
+    "stops": 32,
+    "continues": 32,
+    "pairs": 32
+  },
+  "by_cohort": [
+    {
+      "cohort": "passing",
+      "rows": 64,
+      "first": {
+        "rows": 64,
+        "opened": 64,
+        "emits_live": 64,
+        "addressed_live": 64,
+        "emits_live_in": 64,
+        "addressed_live_in": 64,
+        "second_home_entry": 64,
+        "second_home_text": 64,
+        "second_home_copy": 64,
+        "fourth_home_text": 32,
+        "fourth_home_copy": 32,
+        "exact": 64,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 64
+          }
+        ],
+        "wrong": [],
+        "offsets": []
+      },
+      "retained": {
+        "rows": 64,
+        "opened": 64,
+        "emits_live": 64,
+        "addressed_live": 64,
+        "emits_live_in": 64,
+        "addressed_live_in": 64,
+        "second_home_entry": 64,
+        "second_home_text": 64,
+        "second_home_copy": 64,
+        "fourth_home_text": 32,
+        "fourth_home_copy": 32,
+        "exact": 64,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 64
+          }
+        ],
+        "wrong": [],
+        "offsets": []
+      },
+      "retries": 0,
+      "stops": 32,
+      "continues": 32,
+      "pairs": 32
+    },
+    {
+      "cohort": "recovered",
+      "rows": 64,
+      "first": {
+        "rows": 64,
+        "opened": 64,
+        "emits_live": 64,
+        "addressed_live": 64,
+        "emits_live_in": 64,
+        "addressed_live_in": 0,
+        "second_home_entry": 0,
+        "second_home_text": 60,
+        "second_home_copy": 0,
+        "fourth_home_text": 0,
+        "fourth_home_copy": 0,
+        "exact": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 64
+          }
+        ],
+        "wrong": [
+          {
+            "value": {
+              "relative_to_you": 9,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 12
+          },
+          {
+            "value": {
+              "relative_to_you": 10,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 36
+          },
+          {
+            "value": {
+              "relative_to_you": 11,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 8
+          },
+          {
+            "value": {
+              "relative_to_you": 12,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 4
+          },
+          {
+            "value": {
+              "relative_to_you": 4,
+              "expected": 309,
+              "actual": 3631
+            },
+            "rows": 4
+          }
+        ],
+        "offsets": [
+          {
+            "value": 14,
+            "rows": 4
+          },
+          {
+            "value": 18,
+            "rows": 4
+          },
+          {
+            "value": 19,
+            "rows": 8
+          },
+          {
+            "value": 20,
+            "rows": 32
+          },
+          {
+            "value": 21,
+            "rows": 16
+          }
+        ]
+      },
+      "retained": {
+        "rows": 64,
+        "opened": 64,
+        "emits_live": 64,
+        "addressed_live": 64,
+        "emits_live_in": 64,
+        "addressed_live_in": 0,
+        "second_home_entry": 0,
+        "second_home_text": 60,
+        "second_home_copy": 0,
+        "fourth_home_text": 0,
+        "fourth_home_copy": 0,
+        "exact": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 64
+          }
+        ],
+        "wrong": [
+          {
+            "value": {
+              "relative_to_you": 9,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 12
+          },
+          {
+            "value": {
+              "relative_to_you": 10,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 36
+          },
+          {
+            "value": {
+              "relative_to_you": 11,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 8
+          },
+          {
+            "value": {
+              "relative_to_you": 12,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 4
+          },
+          {
+            "value": {
+              "relative_to_you": 4,
+              "expected": 309,
+              "actual": 3631
+            },
+            "rows": 4
+          }
+        ],
+        "offsets": [
+          {
+            "value": 14,
+            "rows": 4
+          },
+          {
+            "value": 18,
+            "rows": 4
+          },
+          {
+            "value": 19,
+            "rows": 8
+          },
+          {
+            "value": 20,
+            "rows": 32
+          },
+          {
+            "value": 21,
+            "rows": 16
+          }
+        ]
+      },
+      "retries": 64,
+      "stops": 0,
+      "continues": 0,
+      "pairs": 0
+    }
+  ],
+  "by_wording": [
+    {
+      "wording": "w0",
+      "rows": 32,
+      "first": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 32,
+        "second_home_entry": 32,
+        "second_home_text": 32,
+        "second_home_copy": 32,
+        "fourth_home_text": 16,
+        "fourth_home_copy": 16,
+        "exact": 32,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [],
+        "offsets": []
+      },
+      "retained": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 32,
+        "second_home_entry": 32,
+        "second_home_text": 32,
+        "second_home_copy": 32,
+        "fourth_home_text": 16,
+        "fourth_home_copy": 16,
+        "exact": 32,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [],
+        "offsets": []
+      },
+      "retries": 0,
+      "stops": 16,
+      "continues": 16,
+      "pairs": 16
+    },
+    {
+      "wording": "w1",
+      "rows": 32,
+      "first": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 32,
+        "second_home_entry": 32,
+        "second_home_text": 32,
+        "second_home_copy": 32,
+        "fourth_home_text": 16,
+        "fourth_home_copy": 16,
+        "exact": 32,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [],
+        "offsets": []
+      },
+      "retained": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 32,
+        "second_home_entry": 32,
+        "second_home_text": 32,
+        "second_home_copy": 32,
+        "fourth_home_text": 16,
+        "fourth_home_copy": 16,
+        "exact": 32,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [],
+        "offsets": []
+      },
+      "retries": 0,
+      "stops": 16,
+      "continues": 16,
+      "pairs": 16
+    },
+    {
+      "wording": "w2",
+      "rows": 32,
+      "first": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 0,
+        "second_home_entry": 0,
+        "second_home_text": 30,
+        "second_home_copy": 0,
+        "fourth_home_text": 0,
+        "fourth_home_copy": 0,
+        "exact": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [
+          {
+            "value": {
+              "relative_to_you": 9,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 6
+          },
+          {
+            "value": {
+              "relative_to_you": 10,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 18
+          },
+          {
+            "value": {
+              "relative_to_you": 11,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 4
+          },
+          {
+            "value": {
+              "relative_to_you": 12,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 2
+          },
+          {
+            "value": {
+              "relative_to_you": 4,
+              "expected": 309,
+              "actual": 3631
+            },
+            "rows": 2
+          }
+        ],
+        "offsets": [
+          {
+            "value": 14,
+            "rows": 2
+          },
+          {
+            "value": 18,
+            "rows": 2
+          },
+          {
+            "value": 19,
+            "rows": 4
+          },
+          {
+            "value": 20,
+            "rows": 16
+          },
+          {
+            "value": 21,
+            "rows": 8
+          }
+        ]
+      },
+      "retained": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 0,
+        "second_home_entry": 0,
+        "second_home_text": 30,
+        "second_home_copy": 0,
+        "fourth_home_text": 0,
+        "fourth_home_copy": 0,
+        "exact": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [
+          {
+            "value": {
+              "relative_to_you": 9,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 6
+          },
+          {
+            "value": {
+              "relative_to_you": 10,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 18
+          },
+          {
+            "value": {
+              "relative_to_you": 11,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 4
+          },
+          {
+            "value": {
+              "relative_to_you": 12,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 2
+          },
+          {
+            "value": {
+              "relative_to_you": 4,
+              "expected": 309,
+              "actual": 3631
+            },
+            "rows": 2
+          }
+        ],
+        "offsets": [
+          {
+            "value": 14,
+            "rows": 2
+          },
+          {
+            "value": 18,
+            "rows": 2
+          },
+          {
+            "value": 19,
+            "rows": 4
+          },
+          {
+            "value": 20,
+            "rows": 16
+          },
+          {
+            "value": 21,
+            "rows": 8
+          }
+        ]
+      },
+      "retries": 32,
+      "stops": 0,
+      "continues": 0,
+      "pairs": 0
+    },
+    {
+      "wording": "w3",
+      "rows": 32,
+      "first": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 0,
+        "second_home_entry": 0,
+        "second_home_text": 30,
+        "second_home_copy": 0,
+        "fourth_home_text": 0,
+        "fourth_home_copy": 0,
+        "exact": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [
+          {
+            "value": {
+              "relative_to_you": 9,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 6
+          },
+          {
+            "value": {
+              "relative_to_you": 10,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 18
+          },
+          {
+            "value": {
+              "relative_to_you": 11,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 4
+          },
+          {
+            "value": {
+              "relative_to_you": 12,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 2
+          },
+          {
+            "value": {
+              "relative_to_you": 4,
+              "expected": 309,
+              "actual": 3631
+            },
+            "rows": 2
+          }
+        ],
+        "offsets": [
+          {
+            "value": 14,
+            "rows": 2
+          },
+          {
+            "value": 18,
+            "rows": 2
+          },
+          {
+            "value": 19,
+            "rows": 4
+          },
+          {
+            "value": 20,
+            "rows": 16
+          },
+          {
+            "value": 21,
+            "rows": 8
+          }
+        ]
+      },
+      "retained": {
+        "rows": 32,
+        "opened": 32,
+        "emits_live": 32,
+        "addressed_live": 32,
+        "emits_live_in": 32,
+        "addressed_live_in": 0,
+        "second_home_entry": 0,
+        "second_home_text": 30,
+        "second_home_copy": 0,
+        "fourth_home_text": 0,
+        "fourth_home_copy": 0,
+        "exact": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "rows": 32
+          }
+        ],
+        "wrong": [
+          {
+            "value": {
+              "relative_to_you": 9,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 6
+          },
+          {
+            "value": {
+              "relative_to_you": 10,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 18
+          },
+          {
+            "value": {
+              "relative_to_you": 11,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 4
+          },
+          {
+            "value": {
+              "relative_to_you": 12,
+              "expected": 2997,
+              "actual": 1049
+            },
+            "rows": 2
+          },
+          {
+            "value": {
+              "relative_to_you": 4,
+              "expected": 309,
+              "actual": 3631
+            },
+            "rows": 2
+          }
+        ],
+        "offsets": [
+          {
+            "value": 14,
+            "rows": 2
+          },
+          {
+            "value": 18,
+            "rows": 2
+          },
+          {
+            "value": 19,
+            "rows": 4
+          },
+          {
+            "value": 20,
+            "rows": 16
+          },
+          {
+            "value": 21,
+            "rows": 8
+          }
+        ]
+      },
+      "retries": 32,
+      "stops": 0,
+      "continues": 0,
+      "pairs": 0
+    }
+  ]
+}

@@ -1,0 +1,404 @@
+[
+  {
+    "cohort": "passing",
+    "intent": "continue",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 32,
+    "full_writer_address": 32,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 32,
+    "all_current_user_including_agreement": 32,
+    "preceding_in": [
+      {
+        "cause": "writer_address",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 2997,
+        "user_after_period": 1049,
+        "cause": "other_writer",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "writer_address",
+        "steps": 222,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 222,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 190
+      }
+    ]
+  },
+  {
+    "cohort": "passing",
+    "intent": "stop",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 32,
+    "full_writer_address": 32,
+    "full_fallback_copy": 0,
+    "full_current_user_copy": 32,
+    "all_current_user_including_agreement": 32,
+    "preceding_in": [
+      {
+        "cause": "writer_address",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 2997,
+        "user_after_period": 1049,
+        "cause": "other_writer",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "writer_address",
+        "steps": 222,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 222,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 190
+      }
+    ]
+  },
+  {
+    "cohort": "recovered",
+    "intent": "continue",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 30,
+    "full_writer_address": 0,
+    "full_fallback_copy": 30,
+    "full_current_user_copy": 30,
+    "all_current_user_including_agreement": 30,
+    "preceding_in": [
+      {
+        "cause": "row_copy_agree",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 32,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 1049,
+        "user_after_period": 1049,
+        "cause": "copy_without_row",
+        "steps": 30,
+        "copied_from_current_user": 30,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 30
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "copy_over_row",
+        "steps": 50,
+        "copied_from_current_user": 50,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 50
+      },
+      {
+        "cause": "copy_without_row",
+        "steps": 164,
+        "copied_from_current_user": 164,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 164
+      },
+      {
+        "cause": "row_beats_copy",
+        "steps": 2,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 2
+      },
+      {
+        "cause": "row_only",
+        "steps": 4,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ]
+  },
+  {
+    "cohort": "recovered",
+    "intent": "continue",
+    "rows": 32,
+    "discarded": true,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 30,
+    "full_writer_address": 0,
+    "full_fallback_copy": 30,
+    "full_current_user_copy": 30,
+    "all_current_user_including_agreement": 30,
+    "preceding_in": [
+      {
+        "cause": "row_copy_agree",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 32,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 1049,
+        "user_after_period": 1049,
+        "cause": "copy_without_row",
+        "steps": 30,
+        "copied_from_current_user": 30,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 30
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "copy_over_row",
+        "steps": 50,
+        "copied_from_current_user": 50,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 50
+      },
+      {
+        "cause": "copy_without_row",
+        "steps": 164,
+        "copied_from_current_user": 164,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 164
+      },
+      {
+        "cause": "row_beats_copy",
+        "steps": 2,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 2
+      },
+      {
+        "cause": "row_only",
+        "steps": 4,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ]
+  },
+  {
+    "cohort": "recovered",
+    "intent": "stop",
+    "rows": 32,
+    "discarded": false,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 30,
+    "full_writer_address": 0,
+    "full_fallback_copy": 30,
+    "full_current_user_copy": 30,
+    "all_current_user_including_agreement": 30,
+    "preceding_in": [
+      {
+        "cause": "row_copy_agree",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 32,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 1049,
+        "user_after_period": 1049,
+        "cause": "copy_without_row",
+        "steps": 30,
+        "copied_from_current_user": 30,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 30
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "copy_over_row",
+        "steps": 50,
+        "copied_from_current_user": 50,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 50
+      },
+      {
+        "cause": "copy_without_row",
+        "steps": 164,
+        "copied_from_current_user": 164,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 164
+      },
+      {
+        "cause": "row_beats_copy",
+        "steps": 2,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 2
+      },
+      {
+        "cause": "row_only",
+        "steps": 4,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ]
+  },
+  {
+    "cohort": "recovered",
+    "intent": "stop",
+    "rows": 32,
+    "discarded": true,
+    "passes": 32,
+    "opened": 32,
+    "arrived": 32,
+    "home_surface": 30,
+    "full_writer_address": 0,
+    "full_fallback_copy": 30,
+    "full_current_user_copy": 30,
+    "all_current_user_including_agreement": 30,
+    "preceding_in": [
+      {
+        "cause": "row_copy_agree",
+        "steps": 32,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 32,
+        "copy_candidate_from_current_user": 0
+      }
+    ],
+    "after_matching_period": [
+      {
+        "observed": 1049,
+        "user_after_period": 1049,
+        "cause": "copy_without_row",
+        "steps": 30,
+        "copied_from_current_user": 30,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 30
+      }
+    ],
+    "value_through_period": [
+      {
+        "cause": "copy_over_row",
+        "steps": 50,
+        "copied_from_current_user": 50,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 50
+      },
+      {
+        "cause": "copy_without_row",
+        "steps": 164,
+        "copied_from_current_user": 164,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 164
+      },
+      {
+        "cause": "row_beats_copy",
+        "steps": 2,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 2
+      },
+      {
+        "cause": "row_only",
+        "steps": 4,
+        "copied_from_current_user": 0,
+        "writer_address_from_current_user": 0,
+        "agreement_with_current_user": 0,
+        "copy_candidate_from_original_assistant": 0,
+        "copy_candidate_from_current_user": 0
+      }
+    ]
+  }
+]
