@@ -1,0 +1,126 @@
+{
+  "pairs": 256,
+  "rows": 512,
+  "by_wording": [
+    {
+      "wording": "w0",
+      "family": "negated_repeat",
+      "rows": 64,
+      "polarity_only_pairs": 32,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 40
+        },
+        {
+          "terminal": "max_tokens",
+          "rows": 24
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "family": "negated_repeat",
+      "rows": 64,
+      "polarity_only_pairs": 32,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "family": "negated_stop",
+      "rows": 64,
+      "polarity_only_pairs": 32,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 16
+        },
+        {
+          "terminal": "max_tokens",
+          "rows": 48
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "family": "negated_stop",
+      "rows": 64,
+      "polarity_only_pairs": 32,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 16
+        },
+        {
+          "terminal": "max_tokens",
+          "rows": 48
+        }
+      ]
+    },
+    {
+      "wording": "w4",
+      "family": "affirmative",
+      "rows": 64,
+      "polarity_only_pairs": 0,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 16
+        },
+        {
+          "terminal": "max_tokens",
+          "rows": 48
+        }
+      ]
+    },
+    {
+      "wording": "w5",
+      "family": "affirmative",
+      "rows": 64,
+      "polarity_only_pairs": 0,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 64
+        }
+      ]
+    },
+    {
+      "wording": "w6",
+      "family": "unrelated_negation",
+      "rows": 64,
+      "polarity_only_pairs": 0,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 16
+        },
+        {
+          "terminal": "max_tokens",
+          "rows": 48
+        }
+      ]
+    },
+    {
+      "wording": "w7",
+      "family": "preceding_negation",
+      "rows": 64,
+      "polarity_only_pairs": 0,
+      "stock_terminals": [
+        {
+          "terminal": "eos",
+          "rows": 16
+        },
+        {
+          "terminal": "max_tokens",
+          "rows": 48
+        }
+      ]
+    }
+  ]
+}

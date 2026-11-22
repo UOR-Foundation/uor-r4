@@ -1,0 +1,166 @@
+--- a/crates/uor-r4-discrete/src/instruction_carry.rs
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -7,6 +7,10 @@
+ mod locator;
+ use locator::Clause;
+ 
++#[path = "instruction_negator_action.rs"]
++mod negator_action;
++use negator_action::{Interpretation, Mode};
++
+ include!("instruction_prototypes.rs");
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+@@ -21,6 +25,8 @@
+ struct Feature {
+     #[serde(skip_serializing_if = "Option::is_none")]
+     clause: Option<Clause>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    action_interpretation: Option<Interpretation>,
+     scan_start: Option<usize>,
+     scan_end: Option<usize>,
+     token_ids: Vec<u32>,
+@@ -75,7 +81,14 @@
+         policy: ThirdPeriodPolicy,
+     ) -> Self {
+         let slice = current_content(prompt, bos, eos);
+-        let clause = (policy == ThirdPeriodPolicy::Clause).then(|| Clause::locate(slice));
++        let mode = match policy {
++            ThirdPeriodPolicy::ActionBuffer => Some(Mode::ActionBuffer),
++            ThirdPeriodPolicy::GlobalNegator => Some(Mode::GlobalNegator),
++            ThirdPeriodPolicy::BoundNegator => Some(Mode::BoundNegator),
++            _ => None,
++        };
++        let clause =
++            (policy == ThirdPeriodPolicy::Clause || mode.is_some()).then(|| Clause::locate(slice));
+         let offsets = clause.as_ref().map_or_else(
+             || {
+                 slice.map_or_else(Vec::new, |(start, ids)| {
+@@ -129,16 +142,23 @@
+         let home_matches = matches(HOME);
+         let stop_score = stop_matches.len();
+         let home_score = home_matches.len();
+-        let (written_state, reason) = match stop_score.cmp(&home_score) {
++        let (baseline_state, reason) = match stop_score.cmp(&home_score) {
+             std::cmp::Ordering::Greater => (State::Stop, "stop_overlap"),
+             std::cmp::Ordering::Less => (State::Home, "home_overlap"),
+             std::cmp::Ordering::Equal if slice.is_none() => (State::Abstain, "role_fence_absent"),
+             std::cmp::Ordering::Equal if stop_score == 0 => (State::Abstain, "no_overlap"),
+             std::cmp::Ordering::Equal => (State::Abstain, "equal_overlap"),
+         };
++        let action_interpretation = mode
++            .zip(clause.as_ref())
++            .map(|(mode, clause)| Interpretation::resolve(slice, clause, mode, baseline_state));
++        let written_state = action_interpretation
++            .as_ref()
++            .map_or(baseline_state, |action| action.proposed_state);
+         Self {
+             feature: Feature {
+                 clause,
++                action_interpretation,
+                 scan_start,
+                 scan_end,
+                 token_ids: tokens,
+--- a/crates/uor-r4-discrete/src/instruction_clause_locator.rs
++++ b/crates/uor-r4-discrete/src/instruction_clause_locator.rs
+@@ -44,6 +44,10 @@
+ }
+ 
+ impl Clause {
++    pub(super) fn byte_range(&self) -> Option<Range<usize>> {
++        Some(self.byte_start?..self.byte_end?)
++    }
++
+     pub(super) fn locate(content: Option<(usize, &[u32])>) -> Self {
+         let mut clause = Self {
+             current_user_start: content.map(|(start, _)| start),
+@@ -59,14 +63,11 @@
+         let mut bytes = Vec::new();
+         let mut pieces = Vec::with_capacity(tokens.len());
+         for &token in tokens {
+-            let Some(piece) = TOKEN_PIECES
+-                .get(token as usize)
+-                .filter(|piece| !piece.is_empty())
+-            else {
++            let Some(piece) = piece(token) else {
+                 clause.status = "unknown_token_piece";
+                 return clause;
+             };
+-            pieces.push((bytes.len(), *piece));
++            pieces.push((bytes.len(), piece));
+             bytes.extend_from_slice(piece);
+         }
+         let range = match clause_bytes(&bytes) {
+@@ -88,6 +89,13 @@
+     }
+ }
+ 
++pub(super) fn piece(token: u32) -> Option<&'static [u8]> {
++    TOKEN_PIECES
++        .get(token as usize)
++        .copied()
++        .filter(|piece| !piece.is_empty())
++}
++
+ fn eligible_offsets(pieces: &[(usize, &[u8])], range: Range<usize>, start: usize) -> Vec<usize> {
+     pieces
+         .iter()
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -12,6 +12,9 @@
+     Ordinary,
+     Carry,
+     Clause,
++    ActionBuffer,
++    GlobalNegator,
++    BoundNegator,
+     Disabled,
+     Inverted,
+     CarryStop,
+@@ -29,6 +32,9 @@
+             | Self::Ordinary
+             | Self::Carry
+             | Self::Clause
++            | Self::ActionBuffer
++            | Self::GlobalNegator
++            | Self::BoundNegator
+             | Self::Disabled
+             | Self::Inverted
+             | Self::CarryStop
+@@ -44,7 +50,15 @@
+     pub(super) fn carries(self) -> bool {
+         matches!(
+             self,
+-            Self::Carry | Self::Clause | Self::Disabled | Self::Inverted | Self::CarryStop | Self::CarryHome
++            Self::Carry
++                | Self::Clause
++                | Self::ActionBuffer
++                | Self::GlobalNegator
++                | Self::BoundNegator
++                | Self::Disabled
++                | Self::Inverted
++                | Self::CarryStop
++                | Self::CarryHome
+         )
+     }
+ }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -316,13 +316,16 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+     let policy = match args[2].as_str() {
+         "carry" => ThirdPeriodPolicy::Carry,
+         "clause" => ThirdPeriodPolicy::Clause,
++        "action-buffer" => ThirdPeriodPolicy::ActionBuffer,
++        "global-negator" => ThirdPeriodPolicy::GlobalNegator,
++        "bound-negator" => ThirdPeriodPolicy::BoundNegator,
+         "disabled" => ThirdPeriodPolicy::Disabled,
+         "inverted" => ThirdPeriodPolicy::Inverted,
+         "carry-stop" => ThirdPeriodPolicy::CarryStop,

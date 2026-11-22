@@ -1,0 +1,10 @@
+native byte-identical
+nothing byte-identical
+home byte-identical
+carry byte-identical
+disabled byte-identical
+inverted byte-identical
+carry-stop byte-identical
+carry-home byte-identical
+ordinary byte-identical
+clause byte-identical

@@ -1,0 +1,24 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    3813
+Linked:                   20 files
+Compared:                 0 xattrs
+Compared:                 23 files
+Saved:                    800.13 MiB
+Duration:                 1.158084 seconds
+prior-clause.json: OK
+prior-disabled.json: OK
+prior-carry-stop.json: OK
+prior-carry-home.json: OK
+clause.json: OK
+disabled.json: OK
+carry-stop.json: OK
+carry-home.json: OK
+action-buffer.json: OK
+global-negator.json: OK
+bound-negator.json: OK
+    88 /mnt/plexpool/uor-r4-corpus/archives/codex-negator-action-20261122/changed-source
+  3813 /mnt/plexpool/uor-r4-corpus/archives/codex-negator-action-20261122/members
+  3901 total
+38425565 /mnt/plexpool/uor-r4-corpus/archives/codex-negator-action-20261122/evidence.tar.zst

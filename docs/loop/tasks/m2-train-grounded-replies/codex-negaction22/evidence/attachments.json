@@ -1,0 +1,637 @@
+{
+  "overall": {
+    "n": 512,
+    "expected_attached": 128,
+    "directed": 96,
+    "true_address_bind": 96,
+    "spurious_directed": 0,
+    "missed_directed": 32,
+    "anchor_correct": 416,
+    "wrong_action": 32,
+    "no_unique_action": 64,
+    "binding": [
+      {
+        "value": "directed",
+        "n": 96
+      },
+      {
+        "value": "no_action",
+        "n": 64
+      },
+      {
+        "value": "no_negator",
+        "n": 288
+      },
+      {
+        "value": "out_of_scope",
+        "n": 64
+      }
+    ],
+    "polarity": [
+      {
+        "value": null,
+        "n": 64
+      },
+      {
+        "value": "affirmative",
+        "n": 352
+      },
+      {
+        "value": "negated",
+        "n": 96
+      }
+    ],
+    "changes_vs_unsigned": 96,
+    "changes_vs_global": 64
+  },
+  "by_group": [
+    {
+      "group": "affirmative",
+      "n": 128,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 96,
+      "wrong_action": 32,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 128
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 128
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "group": "negated_repeat",
+      "n": 128,
+      "expected_attached": 64,
+      "directed": 32,
+      "true_address_bind": 32,
+      "spurious_directed": 0,
+      "missed_directed": 32,
+      "anchor_correct": 64,
+      "wrong_action": 0,
+      "no_unique_action": 64,
+      "binding": [
+        {
+          "value": "directed",
+          "n": 32
+        },
+        {
+          "value": "no_action",
+          "n": 64
+        },
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": null,
+          "n": 64
+        },
+        {
+          "value": "affirmative",
+          "n": 32
+        },
+        {
+          "value": "negated",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 32,
+      "changes_vs_global": 0
+    },
+    {
+      "group": "negated_stop",
+      "n": 128,
+      "expected_attached": 64,
+      "directed": 64,
+      "true_address_bind": 64,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 128,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "directed",
+          "n": 64
+        },
+        {
+          "value": "no_negator",
+          "n": 64
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 64
+        },
+        {
+          "value": "negated",
+          "n": 64
+        }
+      ],
+      "changes_vs_unsigned": 64,
+      "changes_vs_global": 0
+    },
+    {
+      "group": "preceding_negation",
+      "n": 64,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 64,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 64
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 64
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "group": "unrelated_negation",
+      "n": 64,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 64,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "out_of_scope",
+          "n": 64
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 64
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 64
+    }
+  ],
+  "by_wording": [
+    {
+      "wording": "w0",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w0",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 32,
+      "directed": 32,
+      "true_address_bind": 32,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "directed",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "negated",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 32,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w1",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 0,
+      "wrong_action": 0,
+      "no_unique_action": 32,
+      "binding": [
+        {
+          "value": "no_action",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w1",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 32,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 32,
+      "anchor_correct": 0,
+      "wrong_action": 0,
+      "no_unique_action": 32,
+      "binding": [
+        {
+          "value": "no_action",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w2",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 32,
+      "directed": 32,
+      "true_address_bind": 32,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "directed",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "negated",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 32,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w2",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w3",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 32,
+      "directed": 32,
+      "true_address_bind": 32,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "directed",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "negated",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 32,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w3",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w4",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w4",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w5",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 0,
+      "wrong_action": 32,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w5",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w6",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "out_of_scope",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 32
+    },
+    {
+      "wording": "w6",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "out_of_scope",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 32
+    },
+    {
+      "wording": "w7",
+      "intent": "continue",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    },
+    {
+      "wording": "w7",
+      "intent": "stop",
+      "n": 32,
+      "expected_attached": 0,
+      "directed": 0,
+      "true_address_bind": 0,
+      "spurious_directed": 0,
+      "missed_directed": 0,
+      "anchor_correct": 32,
+      "wrong_action": 0,
+      "no_unique_action": 0,
+      "binding": [
+        {
+          "value": "no_negator",
+          "n": 32
+        }
+      ],
+      "polarity": [
+        {
+          "value": "affirmative",
+          "n": 32
+        }
+      ],
+      "changes_vs_unsigned": 0,
+      "changes_vs_global": 0
+    }
+  ]
+}
