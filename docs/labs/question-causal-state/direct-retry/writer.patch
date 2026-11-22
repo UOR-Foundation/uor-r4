@@ -1,0 +1,124 @@
+diff --git a/docs/labs/question-causal-state/direct-retry/Cargo.toml b/docs/labs/question-causal-state/direct-retry/Cargo.toml
+index a96420abe..a8c801fdf 100644
+--- a/docs/labs/question-causal-state/direct-retry/Cargo.toml
++++ b/docs/labs/question-causal-state/direct-retry/Cargo.toml
+@@ -1,11 +1,11 @@
+ [package]
+-name = "entry-cursor-writer"
++name = "direct-retry-writer"
+ version = "0.1.0"
+ edition = "2021"
+ publish = false
+ [workspace]
+ [[bin]]
+-name = "entry-cursor-writer"
++name = "direct-retry-writer"
+ path = "main.rs"
+ [dependencies]
+ uor-r4-integer = { path = "../../../../crates/uor-r4-integer", features = ["reader-serving"] }
+diff --git a/docs/labs/question-causal-state/direct-retry/Cargo.lock b/docs/labs/question-causal-state/direct-retry/Cargo.lock
+index ad3b2fbd2..952c7828c 100644
+--- a/docs/labs/question-causal-state/direct-retry/Cargo.lock
++++ b/docs/labs/question-causal-state/direct-retry/Cargo.lock
+@@ -269,7 +269,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+ 
+ [[package]]
+-name = "entry-cursor-writer"
++name = "direct-retry-writer"
+ version = "0.1.0"
+ dependencies = [
+  "serde",
+diff --git a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+index c2546a58c..f4a40074a 100644
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -3,8 +3,8 @@ use serde_json::{json, Value};
+ use std::{collections::HashSet, env, fs};
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+-    saved::Reader, valid_home_entry, CursorArm, EntryCursorMode, ThirdPeriodPolicy, NO_WORD,
+-    POST_HOME_EOS_FORM, POST_HOME_JOB_FORM, STEP_WORDS,
++    saved::Reader, valid_home_entry, CursorArm, DirectRetryEvidencePolicy, EntryCursorMode,
++    ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM, POST_HOME_JOB_FORM, STEP_WORDS,
+ };
+ 
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+@@ -73,19 +73,31 @@ fn run_arm(
+     forms: &[u32],
+     arm: CursorArm,
+     policy: ThirdPeriodPolicy,
+-    mode: EntryCursorMode,
++    mode: Option<DirectRetryEvidencePolicy>,
+     source: Option<usize>,
+ ) -> Result<Value> {
+-    let raw = reader.asked.entry_cursor_diagnostic(
+-        &reader.ladder,
+-        prompt,
+-        LIMIT,
+-        forms,
+-        arm,
+-        policy,
+-        mode,
+-        source,
+-    );
++    let raw = match mode {
++        None => reader.asked.entry_cursor_diagnostic(
++            &reader.ladder,
++            prompt,
++            LIMIT,
++            forms,
++            arm,
++            policy,
++            EntryCursorMode::Direct,
++            source,
++        ),
++        Some(evidence) => reader.asked.direct_retry_evidence_diagnostic(
++            &reader.ladder,
++            prompt,
++            LIMIT,
++            forms,
++            arm,
++            policy,
++            evidence,
++            source,
++        ),
++    };
+     let mut passes = Vec::with_capacity(raw.len());
+     for pass in raw {
+         if pass.reply.len() != pass.steps.len() {
+@@ -176,6 +188,9 @@ fn run_arm(
+             "post_home_probe":pass.post_home_probe,"job_carry":pass.job_carry,
+             "form_order":pass.form_order,"job_is":pass.form_order.as_ref().and_then(|order| order.job_is()),"home_handoff":pass.home_handoff,"third_period":pass.third_period,"assistant_next":pass.assistant_next
+         });
++        if let Some(evidence) = pass.direct_retry_evidence {
++            value["direct_retry_evidence"] = serde_json::to_value(evidence)?;
++        }
+         let mut job_value =
+             serde_json::to_value(pass.form_order.as_ref().and_then(|order| order.job_value()))?;
+         if let Some(index) = job_value["event"]["index"].as_u64() {
+@@ -298,7 +313,8 @@ fn main() -> Result<()> {
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: entry-cursor-writer ARTIFACT nothing|home baseline|direct INPUT".into(),
++            "usage: direct-retry-writer ARTIFACT nothing|home baseline|form|advance|both INPUT"
++                .into(),
+         );
+     }
+     let policy = match args[2].as_str() {
+@@ -307,9 +323,11 @@ fn main() -> Result<()> {
+         _ => return Err("unknown third-period policy".into()),
+     };
+     let mode = match args[3].as_str() {
+-        "baseline" => EntryCursorMode::Baseline,
+-        "direct" => EntryCursorMode::Direct,
+-        _ => return Err("unknown entry-cursor mode".into()),
++        "baseline" => None,
++        "form" => Some(DirectRetryEvidencePolicy::Form),
++        "advance" => Some(DirectRetryEvidencePolicy::Advance),
++        "both" => Some(DirectRetryEvidencePolicy::Both),
++        _ => return Err("unknown direct-retry mode".into()),
+     };
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(&args[1])?)?;
+     let reader = model.question_reader().ok_or("missing reader")?;

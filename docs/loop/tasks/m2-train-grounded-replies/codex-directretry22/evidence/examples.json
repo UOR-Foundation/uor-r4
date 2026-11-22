@@ -1,0 +1,510 @@
+[
+  {
+    "id": "e91b223c71d305bc6ca7ecaecf42218fd4e11311ce99497be0423dcd1b34805c",
+    "pair": "p0-a0-w0-now",
+    "ending": "now",
+    "intent": "stop",
+    "wording": "w0",
+    "job": "black school",
+    "home": "black kitchen",
+    "retry": false,
+    "form_winner": {
+      "index": 1,
+      "action": "before_slot",
+      "form": 9,
+      "form_index": 6,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1541
+      ],
+      "emitted": 1541,
+      "source": null
+    },
+    "form_event": [
+      {
+        "index": 1,
+        "form": 123,
+        "form_index": 3,
+        "rank": 0,
+        "slot": 0,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand",
+        "resolution": "form_alternative"
+      }
+    ],
+    "value_entry": 11,
+    "reads": [
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 15,
+        "source": 11,
+        "token": 1588
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 16,
+        "source": 12,
+        "token": 1787
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 17,
+        "source": 13,
+        "token": 16
+      }
+    ],
+    "release": {
+      "index": 17,
+      "source": 13,
+      "token": 16
+    },
+    "evidence": {
+      "advance": [
+        {
+          "candidate_event": 3,
+          "incoming_cursor": 11,
+          "index": 16,
+          "outcome": "accepted",
+          "source": 12,
+          "token": 1787
+        },
+        {
+          "candidate_event": 4,
+          "incoming_cursor": 12,
+          "index": 17,
+          "outcome": "accepted",
+          "source": 13,
+          "token": 16
+        }
+      ],
+      "form": {
+        "candidate_event": 0,
+        "declaration_value_source": 11,
+        "index": 1,
+        "outcome": "accepted",
+        "read_entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 9,
+        "token": 1541,
+        "winner_source": null,
+        "winner_token": 1541
+      },
+      "policy": "both",
+      "retry_event_ordinals": []
+    },
+    "unresolved": []
+  },
+  {
+    "id": "434df34779c9375e3f4d65810a2dc6bc57e6634c3c33cb8333c7f9c343382e88",
+    "pair": "p0-a0-w0-present",
+    "ending": "present",
+    "intent": "stop",
+    "wording": "w0",
+    "job": "black school",
+    "home": "black kitchen",
+    "retry": false,
+    "form_winner": {
+      "index": 1,
+      "action": "before_slot",
+      "form": 9,
+      "form_index": 6,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1541
+      ],
+      "emitted": 1541,
+      "source": null
+    },
+    "form_event": [
+      {
+        "index": 1,
+        "form": 123,
+        "form_index": 3,
+        "rank": 0,
+        "slot": 0,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand",
+        "resolution": "form_alternative"
+      }
+    ],
+    "value_entry": 11,
+    "reads": [
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 15,
+        "source": 11,
+        "token": 1588
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 16,
+        "source": 12,
+        "token": 1787
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 17,
+        "source": 13,
+        "token": 16
+      }
+    ],
+    "release": {
+      "index": 17,
+      "source": 13,
+      "token": 16
+    },
+    "evidence": {
+      "advance": [
+        {
+          "candidate_event": 3,
+          "incoming_cursor": 11,
+          "index": 16,
+          "outcome": "accepted",
+          "source": 12,
+          "token": 1787
+        },
+        {
+          "candidate_event": 4,
+          "incoming_cursor": 12,
+          "index": 17,
+          "outcome": "accepted",
+          "source": 13,
+          "token": 16
+        }
+      ],
+      "form": {
+        "candidate_event": 0,
+        "declaration_value_source": 11,
+        "index": 1,
+        "outcome": "accepted",
+        "read_entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 9,
+        "token": 1541,
+        "winner_source": null,
+        "winner_token": 1541
+      },
+      "policy": "both",
+      "retry_event_ordinals": []
+    },
+    "unresolved": []
+  },
+  {
+    "id": "a592a5ee1d8af6f509edc158ae8f5cf60269a73f7438a5cc59a02f364b912a35",
+    "pair": "p0-a0-w0-now",
+    "ending": "now",
+    "intent": "continue",
+    "wording": "w0",
+    "job": "black school",
+    "home": "black kitchen",
+    "retry": false,
+    "form_winner": {
+      "index": 1,
+      "action": "before_slot",
+      "form": 9,
+      "form_index": 6,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1541
+      ],
+      "emitted": 1541,
+      "source": null
+    },
+    "form_event": [
+      {
+        "index": 1,
+        "form": 123,
+        "form_index": 3,
+        "rank": 0,
+        "slot": 0,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand",
+        "resolution": "form_alternative"
+      }
+    ],
+    "value_entry": 11,
+    "reads": [
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 15,
+        "source": 11,
+        "token": 1588
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 16,
+        "source": 12,
+        "token": 1787
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 17,
+        "source": 13,
+        "token": 16
+      }
+    ],
+    "release": {
+      "index": 17,
+      "source": 13,
+      "token": 16
+    },
+    "evidence": {
+      "advance": [
+        {
+          "candidate_event": 3,
+          "incoming_cursor": 11,
+          "index": 16,
+          "outcome": "accepted",
+          "source": 12,
+          "token": 1787
+        },
+        {
+          "candidate_event": 4,
+          "incoming_cursor": 12,
+          "index": 17,
+          "outcome": "accepted",
+          "source": 13,
+          "token": 16
+        }
+      ],
+      "form": {
+        "candidate_event": 0,
+        "declaration_value_source": 11,
+        "index": 1,
+        "outcome": "accepted",
+        "read_entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 9,
+        "token": 1541,
+        "winner_source": null,
+        "winner_token": 1541
+      },
+      "policy": "both",
+      "retry_event_ordinals": []
+    },
+    "unresolved": []
+  },
+  {
+    "id": "abfd87ddff0a457d71aca7fe292059241334bfb1099c4e5ea2848aeb3bf4eef8",
+    "pair": "p0-a0-w0-present",
+    "ending": "present",
+    "intent": "continue",
+    "wording": "w0",
+    "job": "black school",
+    "home": "black kitchen",
+    "retry": false,
+    "form_winner": {
+      "index": 1,
+      "action": "before_slot",
+      "form": 9,
+      "form_index": 6,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1541
+      ],
+      "emitted": 1541,
+      "source": null
+    },
+    "form_event": [
+      {
+        "index": 1,
+        "form": 123,
+        "form_index": 3,
+        "rank": 0,
+        "slot": 0,
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "reason": "no_bound_stand",
+        "resolution": "form_alternative"
+      }
+    ],
+    "value_entry": 11,
+    "reads": [
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 15,
+        "source": 11,
+        "token": 1588
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 16,
+        "source": 12,
+        "token": 1787
+      },
+      {
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 17,
+        "source": 13,
+        "token": 16
+      }
+    ],
+    "release": {
+      "index": 17,
+      "source": 13,
+      "token": 16
+    },
+    "evidence": {
+      "advance": [
+        {
+          "candidate_event": 3,
+          "incoming_cursor": 11,
+          "index": 16,
+          "outcome": "accepted",
+          "source": 12,
+          "token": 1787
+        },
+        {
+          "candidate_event": 4,
+          "incoming_cursor": 12,
+          "index": 17,
+          "outcome": "accepted",
+          "source": 13,
+          "token": 16
+        }
+      ],
+      "form": {
+        "candidate_event": 0,
+        "declaration_value_source": 11,
+        "index": 1,
+        "outcome": "accepted",
+        "read_entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 9,
+        "token": 1541,
+        "winner_source": null,
+        "winner_token": 1541
+      },
+      "policy": "both",
+      "retry_event_ordinals": []
+    },
+    "unresolved": []
+  }
+]
