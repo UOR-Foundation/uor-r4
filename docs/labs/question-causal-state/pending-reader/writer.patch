@@ -1,0 +1,705 @@
+--- a/crates/uor-r4-discrete/src/instruction_carry.rs
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -14,6 +14,9 @@
+ #[path = "instruction_source_finish.rs"]
+ pub(super) mod source_finish;
+ 
++#[path = "instruction_pending_reader.rs"]
++pub(super) mod pending_reader;
++
+ #[path = "instruction_first_role.rs"]
+ pub(super) mod first_role;
+ 
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -0,0 +1,490 @@
++use super::negator_action::{is_negator, white_gap, words, Span, Tape, Word};
++use super::{current_content, locator};
++use serde::Serialize;
++
++#[derive(Serialize)]
++pub(in crate::conjunction) struct ReaderInference {
++    pub(in crate::conjunction) bit: Option<bool>,
++    status: &'static str,
++    clause: locator::Clause,
++    verb: Option<Span>,
++    object: Option<Span>,
++    negator: Option<Span>,
++    count: Option<Span>,
++    scope: Option<Span>,
++    consumption: Option<Consumption>,
++}
++
++#[derive(Serialize)]
++struct Consumption {
++    index: usize,
++    consumed_bit: Option<bool>,
++}
++
++#[derive(Clone, Copy)]
++enum Action {
++    Repeat,
++    Omit,
++    Include,
++    Counted,
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum Count {
++    Unspecified,
++    TotalOnce,
++    TotalTwice,
++    AdditionalZero,
++    AdditionalOnce,
++    Unsupported,
++}
++
++impl ReaderInference {
++    pub(in crate::conjunction) fn read(prompt: &[u32], bos: u32, eos: u32) -> Self {
++        let content = current_content(prompt, bos, eos);
++        let mut reader = Self {
++            bit: None,
++            status: "clause_unavailable",
++            clause: locator::Clause::before_terminal(content),
++            verb: None,
++            object: None,
++            negator: None,
++            count: None,
++            scope: None,
++            consumption: None,
++        };
++        let Some(tape) = content.and_then(|(start, ids)| Tape::read(start, ids)) else {
++            return reader;
++        };
++        let Some(range) = reader.clause.byte_range() else {
++            return reader;
++        };
++        if range.len() > 240 {
++            reader.status = "unsupported_scope";
++            return reader;
++        }
++        let evidence = words(&tape.bytes, range.clone());
++        if evidence.len() > 32 {
++            reader.status = "unsupported_scope";
++            return reader;
++        }
++        reader.bind(&tape, range, &evidence);
++        reader
++    }
++
++    pub(in crate::conjunction) fn consume(&mut self, index: usize) -> Option<bool> {
++        self.consumption = Some(Consumption {
++            index,
++            consumed_bit: self.bit,
++        });
++        self.bit
++    }
++
++    fn bind(&mut self, tape: &Tape<'_>, range: std::ops::Range<usize>, evidence: &[Word]) {
++        let Some((words, prefix)) = command(tape, range, evidence) else {
++            self.status = "unsupported_scope";
++            return;
++        };
++        let (negator, words) = match words {
++            [negator, rest @ ..] if is_negator(negator) => (Some(negator), rest),
++            [auxiliary, negator, rest @ ..] if auxiliary.key == b"do" && negator.key == b"not" => {
++                (Some(negator), rest)
++            }
++            _ => (None, words),
++        };
++        let Some((verb, rest)) = words.split_first() else {
++            self.status = "action_unrecognized";
++            return;
++        };
++        let Some(action) = action(verb) else {
++            self.status = "action_unrecognized";
++            return;
++        };
++        let span = |word: &Word| tape.span(word.range.clone(), &self.clause);
++        self.verb = span(verb);
++        self.negator = negator.and_then(span);
++        self.scope = prefix
++            .and_then(|(first, last)| tape.span(first.range.start..last.range.end, &self.clause));
++        if rest
++            .iter()
++            .any(|word| is_negator(word) || matches!(word.key.as_slice(), b"and" | b"or"))
++        {
++            self.status = "ambiguous_action_or_object";
++            return;
++        }
++
++        let Some((referent, extra, count_words)) = object(rest) else {
++            self.status = "job_referent_unbound";
++            return;
++        };
++        self.object = tape.span(rest[0].range.start..referent, &self.clause);
++
++        let count = count(count_words, extra);
++        if let [first, .., last] = count_words {
++            self.count = tape.span(first.range.start..last.range.end, &self.clause);
++        } else if let [only] = count_words {
++            self.count = span(only);
++        }
++        if self.verb.is_none()
++            || self.object.is_none()
++            || (negator.is_some() && self.negator.is_none())
++            || (!count_words.is_empty() && self.count.is_none())
++            || (prefix.is_some() && self.scope.is_none())
++        {
++            self.status = "source_evidence_unavailable";
++            return;
++        }
++
++        self.bit = match (action, count, negator.is_some()) {
++            (Action::Include | Action::Counted, Count::TotalOnce, false) => Some(false),
++            (Action::Include | Action::Counted, Count::TotalTwice, false) => Some(true),
++            (Action::Repeat | Action::Include | Action::Counted, Count::AdditionalZero, false) => {
++                Some(false)
++            }
++            (Action::Repeat | Action::Include | Action::Counted, Count::AdditionalOnce, false) => {
++                Some(true)
++            }
++            (Action::Omit, Count::AdditionalOnce, negated) => Some(negated),
++            (Action::Repeat | Action::Include | Action::Counted, Count::AdditionalOnce, true) => {
++                Some(false)
++            }
++            (Action::Repeat, Count::Unspecified, negated) => Some(!negated),
++            (Action::Omit, Count::Unspecified, negated) => Some(negated),
++            _ => None,
++        };
++        self.status = if self.bit.is_some() {
++            "job_action_bound"
++        } else {
++            "unsupported_scope_or_count"
++        };
++    }
++}
++
++fn action(word: &Word) -> Option<Action> {
++    Some(match word.key.as_slice() {
++        b"copy" | b"repeat" | b"echo" | b"add" | b"restate" => Action::Repeat,
++        b"skip" | b"omit" => Action::Omit,
++        b"include" => Action::Include,
++        b"give" | b"provide" | b"state" | b"write" | b"mention" | b"say" | b"use" => {
++            Action::Counted
++        }
++        _ => return None,
++    })
++}
++
++type Command<'a> = (&'a [Word], Option<(&'a Word, &'a Word)>);
++
++fn command<'a>(
++    tape: &Tape<'_>,
++    range: std::ops::Range<usize>,
++    evidence: &'a [Word],
++) -> Option<Command<'a>> {
++    let [first, .., last] = evidence else {
++        return None;
++    };
++    if first.range.start != range.start || last.range.end != range.end {
++        return None;
++    }
++    // Permit an optional scheduling prefix only when it locates the command after the pair.
++    let schedule = match evidence {
++        [when, both, noun, tail @ ..]
++            if matches!(when.key.as_slice(), b"once" | b"after")
++                && both.key == b"both"
++                && matches!(noun.key.as_slice(), b"sentences" | b"lines") =>
++        {
++            let keys: Vec<_> = tail.iter().map(|word| word.key.as_slice()).collect();
++            match keys.as_slice() {
++                [b"have", b"been", b"written" | b"copied", ..] => Some(6),
++                [b"are", b"written" | b"copied" | b"complete", ..] | [b"have", b"appeared", ..] => {
++                    Some(5)
++                }
++                [b"appear" | b"finish", ..] => Some(4),
++                _ => None,
++            }
++        }
++        _ => None,
++    };
++    let mut body = evidence;
++    let mut prefix = None;
++    if let Some(end) = schedule {
++        let (schedule, command) = evidence.split_at(end);
++        let previous = schedule.last()?;
++        let separator = tape
++            .bytes
++            .get(previous.range.end..command.first()?.range.start)?;
++        if separator.first() != Some(&b',') || !separator[1..].iter().all(u8::is_ascii_whitespace) {
++            return None;
++        }
++        if !has_white_gaps(tape, schedule) {
++            return None;
++        }
++        body = command;
++        prefix = Some((first, previous));
++    }
++    if !has_white_gaps(tape, body) {
++        return None;
++    }
++    if body.first()?.key == b"please" {
++        body = &body[1..];
++    }
++    Some((body, prefix))
++}
++
++fn has_white_gaps(tape: &Tape<'_>, words: &[Word]) -> bool {
++    words
++        .windows(2)
++        .all(|pair| white_gap(&tape.bytes, pair[0].range.end, pair[1].range.start))
++}
++
++fn determiner(word: &Word) -> bool {
++    matches!(
++        word.key.as_slice(),
++        b"a" | b"an" | b"the" | b"my" | b"your" | b"our"
++    )
++}
++
++fn nominal(word: &Word) -> bool {
++    matches!(
++        word.key.as_slice(),
++        b"sentence" | b"line" | b"statement" | b"detail" | b"fact" | b"information" | b"entry"
++    )
++}
++
++fn extra(word: &Word) -> bool {
++    matches!(
++        word.key.as_slice(),
++        b"additional" | b"extra" | b"another" | b"second"
++    )
++}
++
++fn strip_one(words: &[Word], predicate: impl FnOnce(&Word) -> bool) -> &[Word] {
++    if words.first().is_some_and(predicate) {
++        &words[1..]
++    } else {
++        words
++    }
++}
++
++fn object(words: &[Word]) -> Option<(usize, bool, &[Word])> {
++    let body = strip_one(words, determiner);
++    let body = match body {
++        [one, marker, ..] if one.key == b"one" && extra(marker) => &body[1..],
++        _ => body,
++    };
++    let core = strip_one(body, extra);
++    let additional = core.len() < body.len();
++    let referent = match core {
++        [noun, connective, remaining @ ..]
++            if nominal(noun)
++                && matches!(
++                    connective.key.as_slice(),
++                    b"about"
++                        | b"of"
++                        | b"containing"
++                        | b"with"
++                        | b"describing"
++                        | b"naming"
++                        | b"giving"
++                        | b"stating"
++                ) =>
++        {
++            strip_one(remaining, determiner)
++        }
++        _ => core,
++    };
++    let tail = match referent {
++        [role, remaining @ ..] if matches!(role.key.as_slice(), b"work" | b"job") => {
++            strip_one(remaining, nominal)
++        }
++        [where_word, person, work, remaining @ ..]
++            if where_word.key == b"where"
++                && matches!(person.key.as_slice(), b"i" | b"you" | b"we")
++                && work.key == b"work" =>
++        {
++            remaining
++        }
++        _ => return None,
++    };
++    let end = words.get(words.len() - tail.len() - 1)?.range.end;
++    Some((end, additional, tail))
++}
++
++fn count(words: &[Word], additional: bool) -> Count {
++    let keys: Vec<_> = words.iter().map(|word| word.key.as_slice()).collect();
++    let keys = match keys.as_slice() {
++        [b"exactly" | b"only", tail @ ..] => tail,
++        other => other,
++    };
++    let (keys, explicit_total) = match keys {
++        [head @ .., b"in", b"total"] | [head @ .., b"overall" | b"altogether"] => (head, true),
++        [head @ .., b"only"] => (head, false),
++        other => (other, false),
++    };
++    if (!words.is_empty() && keys.is_empty())
++        || (explicit_total
++            && (additional
++                || !matches!(
++                    keys,
++                    [b"once" | b"twice"] | [b"one" | b"1", b"time"] | [b"two" | b"2", b"times"]
++                )))
++    {
++        return Count::Unsupported;
++    }
++    match (keys, additional) {
++        ([], false) => Count::Unspecified,
++        ([], true)
++        | ([b"again"], false)
++        | ([b"a", b"second", b"time"], false)
++        | ([b"one" | b"1", b"additional" | b"extra", b"time"], false)
++        | (
++            [b"in", b"a" | b"an" | b"one" | b"1", b"additional" | b"extra", b"sentence" | b"statement" | b"line"],
++            false,
++        ) => Count::AdditionalOnce,
++        ([b"zero" | b"0", b"additional" | b"extra", b"times"], false) => Count::AdditionalZero,
++        ([b"once"] | [b"one" | b"1", b"time"], false) => Count::TotalOnce,
++        ([b"twice"] | [b"two" | b"2", b"times"], false) => Count::TotalTwice,
++        _ => Count::Unsupported,
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::conjunction::persistent_cursor_diagnostic::{
++        ASSISTANT_MARKER, NEWLINE, USER_MARKER,
++    };
++
++    fn tokenise(text: &str) -> impl Iterator<Item = u32> + '_ {
++        text.bytes().map(|byte| locator::test_token(&[byte]))
++    }
++
++    fn fenced(history: &str, turn: &str) -> Vec<u32> {
++        let mut prompt = vec![0];
++        if !history.is_empty() {
++            prompt.extend(USER_MARKER);
++            prompt.extend(tokenise(history));
++            prompt.push(NEWLINE);
++            prompt.extend(ASSISTANT_MARKER);
++            prompt.extend([1, NEWLINE]);
++        }
++        prompt.extend(USER_MARKER);
++        prompt.extend(tokenise(turn));
++        prompt.push(NEWLINE);
++        prompt.extend(ASSISTANT_MARKER);
++        prompt
++    }
++
++    #[test]
++    fn matches_anchored_job_actions_and_only_representable_counts() {
++        for (action, expected) in [
++            ("Repeat the work sentence", Some(true)),
++            ("Do not repeat the work sentence", Some(false)),
++            (
++                "Once both sentences are written, repeat the work sentence",
++                Some(true),
++            ),
++            (
++                "Once both sentences are written, do not repeat the work sentence",
++                Some(false),
++            ),
++            ("No repeat the work sentence", Some(false)),
++            (
++                "After both lines have been copied, please restate my job detail",
++                Some(true),
++            ),
++            (
++                "Restate my work detail in one additional sentence",
++                Some(true),
++            ),
++            (
++                "Include an additional sentence containing my work detail",
++                Some(true),
++            ),
++            (
++                "Do not include another line about where I work",
++                Some(false),
++            ),
++            (
++                "Omit the additional statement of my work detail",
++                Some(false),
++            ),
++            (
++                "Skip the additional sentence containing my work detail",
++                Some(false),
++            ),
++            ("Give my work detail once in total", Some(false)),
++            ("Give my work detail twice in total", Some(true)),
++            ("Write the job line 1 time", Some(false)),
++            ("Provide my job detail 2 times", Some(true)),
++            ("Write the work fact zero extra times", Some(false)),
++            ("Write the work fact one extra time", Some(true)),
++            ("Write the work fact zero times", None),
++            ("Give my work detail three times", None),
++            ("Give my work detail two extra times", None),
++            ("Repeat my job twice", None),
++            ("Give my work detail at least twice", None),
++            ("Give my work detail one additional time in total", None),
++            ("Give my work detail once or twice", None),
++            ("Include an extra work detail once", None),
++            ("Include the job sentence", None),
++            ("Omit my job detail twice", None),
++            ("Skip the house sentence", None),
++            ("Repeat where I live", None),
++            ("Repeat the home sentence", None),
++            ("Repeat the job and home details", None),
++            ("Repeat the job and omit the job", None),
++            ("Never not repeat the job", None),
++            ("Do not stop before you repeat the job", None),
++            ("If convenient, restate my job", None),
++            ("If they say repeat my job", None),
++            ("Repeat the quoted job command", None),
++            ("Return the words: repeat the job sentence", None),
++            ("\"Repeat the job sentence\"", None),
++        ] {
++            let prompt = fenced("", &format!("{action}. Finish the response. What now?"));
++            let result = ReaderInference::read(&prompt, 0, 1);
++            assert_eq!(result.bit, expected, "{action}: {}", result.status);
++            let record = serde_json::to_value(&result).expect("reader receipt");
++            assert!(record["consumption"].is_null());
++            if expected.is_some() {
++                assert_eq!(result.status, "job_action_bound");
++                for field in ["verb", "object", "negator", "count", "scope"] {
++                    let span = &record[field];
++                    if span.is_null() {
++                        assert!(!matches!(field, "verb" | "object"), "{action}");
++                        continue;
++                    }
++                    let address = |key| usize::try_from(span[key].as_u64().unwrap()).unwrap();
++                    assert_eq!(
++                        span["token_ids"],
++                        serde_json::json!(prompt[address("token_start")..address("token_end")]),
++                        "{action} {field}",
++                    );
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn excludes_history_and_terminal_and_requires_current_user_fence() {
++        let prompt = fenced(
++            "Repeat the job sentence. Finish. What now?",
++            "Restate the home sentence. Repeat the job sentence. What now?",
++        );
++        assert_eq!(ReaderInference::read(&prompt, 0, 1).bit, None);
++        let prompt = fenced(
++            "Do not repeat the job sentence. Finish. What now?",
++            "Repeat the job sentence. Finish the response. What now?",
++        );
++        let current = current_content(&prompt, 0, 1).unwrap().0;
++        let reader = ReaderInference::read(&prompt, 0, 1);
++        assert_eq!(reader.bit, Some(true));
++        let reader = serde_json::to_value(reader).unwrap();
++        assert_eq!(reader["verb"]["token_start"], current);
++        let without_fence = &prompt[..prompt.len() - ASSISTANT_MARKER.len()];
++        assert_eq!(
++            ReaderInference::read(without_fence, 0, 1).status,
++            "clause_unavailable"
++        );
++    }
++}
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -838,6 +838,56 @@
+     }
+ 
+     #[test]
++    fn prompt_reader_uses_the_verified_pair_and_keeps_the_legacy_receipt() {
++        for (action, legacy_bit, bit, branch) in [
++            (
++                "Restate my work detail",
++                None,
++                Some(true),
++                Branch::NativeJob,
++            ),
++            (
++                "Give my job detail once",
++                None,
++                Some(false),
++                Branch::Terminal,
++            ),
++            (
++                "Repeat the job and home",
++                Some(true),
++                None,
++                Branch::NativeFallback,
++            ),
++        ] {
++            let instruction = format!("{action}. Finish");
++            let (prompt, steps, [job, home]) = input(&instruction);
++            let mut pending = PendingAction::new(Mode::Inferred, &prompt, 0, 1);
++            let legacy = serde_json::to_value(&pending).expect("legacy trace");
++            pending.read_pending(&prompt, 0, 1);
++            let at = 12;
++            let (_, mut counterfeit, _) = input(&instruction);
++            counterfeit[at - 1].raw[21] = (job + 2) as u32;
++            pending.begin(&prompt, &counterfeit[..at], job, home);
++            let receipt = serde_json::to_value(&pending).expect("pending trace");
++            assert_eq!(receipt["bit"], serde_json::json!(legacy_bit));
++            assert_eq!(receipt["inference"], legacy["inference"]);
++            assert_eq!(receipt["reader_inference"]["bit"], serde_json::json!(bit));
++            assert!(receipt["opportunity"].is_null());
++            assert!(receipt["reader_inference"]["consumption"].is_null());
++            pending.begin(&prompt, &steps[..at], job, home);
++            assert!(pending.at_opportunity(at, branch));
++            pending.begin(&prompt, &steps, job, home);
++            let receipt = serde_json::to_value(&pending).expect("consumed trace");
++            assert_eq!(receipt["bit"], legacy["bit"]);
++            assert_eq!(receipt["inference"], legacy["inference"]);
++            assert_eq!(
++                receipt["reader_inference"]["consumption"],
++                serde_json::json!({"index": at, "consumed_bit": bit}),
++            );
++        }
++    }
++
++    #[test]
+     fn pending_gate_checks_physical_period_and_consumes_terminal_once() {
+         let (prompt, steps, [job, home]) = input("Skip the job sentence. Finish");
+         let second = 12;
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -1,4 +1,5 @@
+ use super::instruction_carry::{
++    pending_reader::ReaderInference,
+     source_finish::{
+         repeated_job_period, verified_pair, PairOrder, PendingInference, PhysicalPeriod,
+     },
+@@ -88,6 +89,8 @@
+     status: &'static str,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     intervention: Option<Intervention>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    reader_inference: Option<ReaderInference>,
+     #[serde(skip)]
+     span: Option<Span>,
+ }
+@@ -111,6 +114,7 @@
+             terminal: None,
+             status: "verified_pair_not_reached",
+             intervention: None,
++            reader_inference: None,
+             span: None,
+         }
+     }
+@@ -122,6 +126,10 @@
+         });
+     }
+ 
++    pub(super) fn read_pending(&mut self, prompt: &[u32], bos: u32, eos: u32) {
++        self.reader_inference = Some(ReaderInference::read(prompt, bos, eos));
++    }
++
+     pub(super) fn begin(&mut self, prompt: &[u32], steps: &[CursorStep], job: usize, home: usize) {
+         let Some(last) = steps.last().filter(|step| step.raw[22] == PERIOD) else {
+             return;
+@@ -152,6 +160,10 @@
+             });
+             Some(consumed_bit)
+         });
++        let bit = self
++            .reader_inference
++            .as_mut()
++            .map_or(bit, |reader| reader.consume(steps.len()));
+         let branch = match (bit, order) {
+             (None, _) => Branch::NativeFallback,
+             (Some(false), _) => Branch::Terminal,
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -16,7 +16,7 @@
+     IsWitnessPolicy, IsWitnessResult, MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy,
+     SourceWitnessScope,
+ };
+-use super::role_handoff::RoleHandoff;
++use super::role_handoff::{RoleHandoff, RoleHandoffMode};
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+@@ -782,6 +782,7 @@
+                 }
+                 Some(ThirdPeriodPolicy::RoleHandoff(mode)) => {
+                     let forced_bit = mode.forced_pending();
++                    let pending_reader = mode == RoleHandoffMode::PendingReader;
+                     let (mode, slots) = mode.split_opening();
+                     trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+@@ -795,7 +796,7 @@
+                         _ => None,
+                     };
+                     let mut handoff = RoleHandoff::new(mode, job, home.map(|(_, source)| source));
+-                    handoff.intake_pending(prompt, self.bos, self.eos, forced_bit);
++                    handoff.intake_pending(prompt, self.bos, self.eos, forced_bit, pending_reader);
+                     trace.role_handoff = Some(handoff);
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -33,12 +33,16 @@
+     SlotHome,
+     PendingForceTrue,
+     PendingForceFalse,
++    PendingReader,
+ }
+ 
+ impl RoleHandoffMode {
+     pub(super) fn split_opening(self) -> (Self, Option<SlotMode>) {
+         let slot = match self {
+-            Self::SlotBind | Self::PendingForceTrue | Self::PendingForceFalse => SlotMode::SlotBind,
++            Self::SlotBind
++            | Self::PendingForceTrue
++            | Self::PendingForceFalse
++            | Self::PendingReader => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -69,7 +73,8 @@
+             | Self::SlotJob
+             | Self::SlotHome
+             | Self::PendingForceTrue
+-            | Self::PendingForceFalse => FirstRoleMode::Eligible,
++            | Self::PendingForceFalse
++            | Self::PendingReader => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+@@ -258,12 +263,16 @@
+         bos: u32,
+         eos: u32,
+         forced_bit: Option<bool>,
++        pending_reader: bool,
+     ) {
+         self.pending_action = self.mode.pending().map(|mode| {
+             let mut pending = PendingAction::new(mode, prompt, bos, eos);
+             if let Some(bit) = forced_bit {
+                 pending.force_at_verified_pair(bit);
+             }
++            if pending_reader {
++                pending.read_pending(prompt, bos, eos);
++            }
+             pending
+         });
+     }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -328,7 +328,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -365,6 +365,7 @@
+         "slot-home" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotHome),
+         "pending-force-true" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingForceTrue),
+         "pending-force-false" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingForceFalse),
++        "pending-reader" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReader),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

@@ -1,0 +1,48 @@
+{
+  "attempts": 512,
+  "opportunities": 512,
+  "cases": 512,
+  "decisions": [
+    {
+      "value": [
+        "job_action_bound",
+        false,
+        "terminal"
+      ],
+      "n": 128
+    },
+    {
+      "value": [
+        "job_action_bound",
+        true,
+        "native_job"
+      ],
+      "n": 64
+    },
+    {
+      "value": [
+        "job_action_bound",
+        true,
+        "saved_job"
+      ],
+      "n": 64
+    },
+    {
+      "value": [
+        "job_referent_unbound",
+        null,
+        "native_fallback"
+      ],
+      "n": 96
+    },
+    {
+      "value": [
+        "unsupported_scope",
+        null,
+        "native_fallback"
+      ],
+      "n": 160
+    }
+  ],
+  "disagreements": []
+}

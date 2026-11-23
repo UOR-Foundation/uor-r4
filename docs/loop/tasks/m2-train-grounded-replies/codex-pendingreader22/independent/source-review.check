@@ -1,0 +1,16 @@
+writer/CANDIDATE.sha256: OK
+writer/source-tree.sha256: OK
+writer/calibration/calibration.sha256: OK
+writer/target/release/direct-retry-writer: OK
+capture/CAPTURE.sha256: OK
+source/crates/uor-r4-discrete/src/instruction_carry.rs
+source/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+source/crates/uor-r4-discrete/src/instruction_source_finish.rs
+source/crates/uor-r4-discrete/src/pending_action.rs
+source/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+source/crates/uor-r4-discrete/src/role_handoff.rs
+source/docs/labs/question-causal-state/direct-retry/main.rs
+test conjunction::instruction_carry::pending_reader::tests::excludes_history_and_terminal_and_requires_current_user_fence ... ok
+test conjunction::instruction_carry::pending_reader::tests::matches_anchored_job_actions_and_only_representable_counts ... ok
+test conjunction::instruction_carry::source_finish::tests::prompt_reader_uses_the_verified_pair_and_keeps_the_legacy_receipt ... ok
+test result: ok. 118 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

@@ -1,0 +1,4 @@
+1605 archive-readback.txt
+capture.tar.gz: OK
+archive-readback.txt: OK
+readback/CAPTURE.sha256: OK
