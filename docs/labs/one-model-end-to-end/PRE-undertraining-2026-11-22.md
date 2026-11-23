@@ -46,3 +46,46 @@ checkpoint and `--micro-batch 6`.
 
 It does not test the transformer again (no control beyond the recorded run), and it does not make a
 capability claim. It answers one question that gates which work is worth doing next.
+
+## First attempt: invalid, instrument
+
+The first continuation run restarted at `--lr 0.001` with fresh optimizer moments, and dev bits rose
+while training loss fell: 6.205 (step 0) → 6.45 → 6.36 → 6.79 over 6,144 steps, at 42 k tokens/s
+(micro-batch six confirmed). Restarting a trained model at the initial learning rate with reset
+moments is a shock, not more training. The run was stopped before it reached the registered step.
+
+Corrected unit: same continuation, `--lr 0.0002 --lr-end 0`. The pass/fail thresholds are unchanged.
+
+## Second attempt: also instrument, stopped
+
+At `--lr 0.0002` the curve still degrades: 6.205 → 6.527 → 6.532 over 4,096 steps, while TRAIN loss
+falls (0.01843 → 0.01838) and the `nearest` readout loses hits (56,288 → 53,999 → 53,874). Weights
+improve; the rank readout worsens. That is the signature of restored weights inside a reset auxiliary
+state: `--init-from` brings the weights, not the writer/centroid state that the nearest read is taken
+from. Continuation cannot answer the undertraining question with this trainer.
+
+## Third unit: from scratch, schedule spanning the run
+
+Same data, split, seed, width, vocabulary, context, objective and flags; no checkpoint; 16,384 steps
+with `--lr 0.001 --lr-end 0` and `--micro-batch 6`, so the cosine decays across the whole run and no
+auxiliary state is reset. ~80 minutes on the one 4090. Pass and fail are as registered: bits ≤ 6.00 at
+16,384 means throughput is the lever; > 6.10 means the method is.
+
+## Result: FAIL
+
+From scratch, 16,384 steps (0.46 epochs), micro-batch six, 42 k tokens/s:
+
+| step | bits | nearest hits | train loss |
+|---|---|---|---|
+| 2,048 | 6.803 | 39,256 | 0.02033 |
+| 8,192 | 6.255 | 62,800 | 0.01831 |
+| 12,288 | 6.198 | 66,572 | 0.01800 |
+| 16,384 | **6.138** | 69,593 | 0.01779 |
+
+Doubling the steps from 8,192 moved bits from ~6.20 to 6.14, and the curve is non-monotonic
+(6.172 → 6.198 → 6.273 → 6.138). Registered rule: `> 6.10` is a fail. **More training is not the
+lever.** The `nearest` readout improved (56,288 → 69,593 hits) while rank bits did not, so the tail of
+the ranking is what is wrong, not the head.
+
+This run also settles the throughput question for the record: 42 k tokens/s at micro-batch six, against
+28.7 k as probed, with identical data and flags.
