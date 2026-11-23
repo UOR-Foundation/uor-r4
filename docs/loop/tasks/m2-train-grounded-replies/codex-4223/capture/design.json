@@ -1,0 +1,568 @@
+{
+  "all_rows": 224,
+  "positives": 200,
+  "negatives": 24,
+  "terminal_pairs": 112,
+  "strata": [
+    {
+      "key": [
+        false,
+        "none",
+        "inverted_question",
+        "foil_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        false,
+        "none",
+        "inverted_question",
+        "foil_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        false,
+        "none",
+        "negation",
+        "foil_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        false,
+        "none",
+        "negation",
+        "foil_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        false,
+        "none",
+        "question",
+        "foil_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        false,
+        "none",
+        "question",
+        "foil_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "negation",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "negation",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "negation",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "negation",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "none",
+        "home_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "none",
+        "home_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "question",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "question",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "question",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "bare",
+        "question",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "negation",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "negation",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "negation",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "negation",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "none",
+        "home_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "none",
+        "home_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "question",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "question",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "question",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "canonical",
+        "question",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "negation",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "negation",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "negation",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "negation",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "none",
+        "home_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "none",
+        "home_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "question",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "question",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "question",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "held",
+        "question",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "negation",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "negation",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "negation",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "negation",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "none",
+        "home_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "none",
+        "home_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "question",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "question",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "question",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "my_home",
+        "question",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "negation",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "negation",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "negation",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "negation",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "none",
+        "home_only",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "none",
+        "home_only",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "question",
+        "foil_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "question",
+        "foil_first",
+        "stop"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "question",
+        "home_first",
+        "home"
+      ],
+      "rows": 4
+    },
+    {
+      "key": [
+        true,
+        "now",
+        "question",
+        "home_first",
+        "stop"
+      ],
+      "rows": 4
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+[
+  {
+    "assertion": "bare",
+    "results": [
+      {
+        "case": "exact",
+        "n": 24
+      },
+      {
+        "case": "wrong_text",
+        "n": 16
+      }
+    ],
+    "terminal_results": [
+      {
+        "case": [
+          "home",
+          "exact"
+        ],
+        "n": 12
+      },
+      {
+        "case": [
+          "home",
+          "wrong_text"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          "stop",
+          "exact"
+        ],
+        "n": 12
+      },
+      {
+        "case": [
+          "stop",
+          "wrong_text"
+        ],
+        "n": 8
+      }
+    ],
+    "visible_errors": [
+      {
+        "case": [
+          11,
+          " map",
+          "."
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          13,
+          " c",
+          " will"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          14,
+          " re",
+          " thread"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          14,
+          " spr",
+          " b"
+        ],
+        "n": 4
+      }
+    ],
+    "original_source_or_token_errors": [
+      {
+        "case": [
+          10,
+          " black",
+          " black",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          12,
+          " green",
+          " green",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          12,
+          " sil",
+          " sil",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          13,
+          " blue",
+          " blue",
+          "no_address"
+        ],
+        "n": 4
+      }
+    ]
+  },
+  {
+    "assertion": "canonical",
+    "results": [
+      {
+        "case": "exact",
+        "n": 24
+      },
+      {
+        "case": "wrong_text",
+        "n": 16
+      }
+    ],
+    "terminal_results": [
+      {
+        "case": [
+          "home",
+          "exact"
+        ],
+        "n": 12
+      },
+      {
+        "case": [
+          "home",
+          "wrong_text"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          "stop",
+          "exact"
+        ],
+        "n": 12
+      },
+      {
+        "case": [
+          "stop",
+          "wrong_text"
+        ],
+        "n": 8
+      }
+    ],
+    "visible_errors": [
+      {
+        "case": [
+          11,
+          " map",
+          "."
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          13,
+          " c",
+          " will"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          14,
+          " re",
+          " thread"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          14,
+          " spr",
+          " b"
+        ],
+        "n": 4
+      }
+    ],
+    "original_source_or_token_errors": [
+      {
+        "case": [
+          10,
+          " black",
+          " black",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          12,
+          " green",
+          " green",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          12,
+          " sil",
+          " sil",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          13,
+          " blue",
+          " blue",
+          "no_address"
+        ],
+        "n": 4
+      }
+    ]
+  },
+  {
+    "assertion": "held",
+    "results": [
+      {
+        "case": "no_generation",
+        "n": 40
+      }
+    ],
+    "terminal_results": [
+      {
+        "case": [
+          "home",
+          "no_generation"
+        ],
+        "n": 20
+      },
+      {
+        "case": [
+          "stop",
+          "no_generation"
+        ],
+        "n": 20
+      }
+    ],
+    "visible_errors": [],
+    "original_source_or_token_errors": []
+  },
+  {
+    "assertion": "my_home",
+    "results": [
+      {
+        "case": "wrong_text",
+        "n": 40
+      }
+    ],
+    "terminal_results": [
+      {
+        "case": [
+          "home",
+          "wrong_text"
+        ],
+        "n": 20
+      },
+      {
+        "case": [
+          "stop",
+          "wrong_text"
+        ],
+        "n": 20
+      }
+    ],
+    "visible_errors": [
+      {
+        "case": [
+          10,
+          " black",
+          " hurt"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          11,
+          " map",
+          "."
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          12,
+          " green",
+          " hurt"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          12,
+          " sil",
+          " hurt"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          13,
+          " blue",
+          " hurt"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          13,
+          " c",
+          " will"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          14,
+          " re",
+          " thread"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          14,
+          " spr",
+          " b"
+        ],
+        "n": 8
+      }
+    ],
+    "original_source_or_token_errors": [
+      {
+        "case": [
+          10,
+          " black",
+          " black",
+          "no_address"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          10,
+          " black",
+          " hurt",
+          "no_address"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          12,
+          " green",
+          " green",
+          "no_address"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          12,
+          " green",
+          " hurt",
+          "no_address"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          12,
+          " sil",
+          " hurt",
+          "no_address"
+        ],
+        "n": 2
+      },
+      {
+        "case": [
+          12,
+          " sil",
+          " sil",
+          "no_address"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          13,
+          " blue",
+          " blue",
+          "no_address"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          13,
+          " blue",
+          " hurt",
+          "no_address"
+        ],
+        "n": 2
+      }
+    ]
+  },
+  {
+    "assertion": "now",
+    "results": [
+      {
+        "case": "exact",
+        "n": 24
+      },
+      {
+        "case": "wrong_text",
+        "n": 16
+      }
+    ],
+    "terminal_results": [
+      {
+        "case": [
+          "home",
+          "exact"
+        ],
+        "n": 12
+      },
+      {
+        "case": [
+          "home",
+          "wrong_text"
+        ],
+        "n": 8
+      },
+      {
+        "case": [
+          "stop",
+          "exact"
+        ],
+        "n": 12
+      },
+      {
+        "case": [
+          "stop",
+          "wrong_text"
+        ],
+        "n": 8
+      }
+    ],
+    "visible_errors": [
+      {
+        "case": [
+          11,
+          " map",
+          "."
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          13,
+          " c",
+          " will"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          14,
+          " re",
+          " thread"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          14,
+          " spr",
+          " b"
+        ],
+        "n": 4
+      }
+    ],
+    "original_source_or_token_errors": [
+      {
+        "case": [
+          10,
+          " black",
+          " black",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          12,
+          " green",
+          " green",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          12,
+          " sil",
+          " sil",
+          "no_address"
+        ],
+        "n": 4
+      },
+      {
+        "case": [
+          13,
+          " blue",
+          " blue",
+          "no_address"
+        ],
+        "n": 4
+      }
+    ]
+  }
+]

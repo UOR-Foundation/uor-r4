@@ -1,0 +1,474 @@
+{
+  "groups": [
+    {
+      "assertion": "bare",
+      "competitor": "negation",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "bare",
+      "competitor": "negation",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "not_current_home_copy",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "bare",
+      "competitor": "none",
+      "order": "home_only",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "bare",
+      "competitor": "question",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "bare",
+      "competitor": "question",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "not_current_home_copy",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "canonical",
+      "competitor": "negation",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "canonical",
+      "competitor": "negation",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "not_current_home_copy",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "canonical",
+      "competitor": "none",
+      "order": "home_only",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "canonical",
+      "competitor": "question",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "canonical",
+      "competitor": "question",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "not_current_home_copy",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "held",
+      "competitor": "negation",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "no_event",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "held",
+      "competitor": "negation",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "no_event",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "held",
+      "competitor": "none",
+      "order": "home_only",
+      "summary": [
+        {
+          "v": [
+            "no_event",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "held",
+      "competitor": "question",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "no_event",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "held",
+      "competitor": "question",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "no_event",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "my_home",
+      "competitor": "negation",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "invalid_home_source",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "my_home",
+      "competitor": "negation",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "invalid_home_source",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "my_home",
+      "competitor": "none",
+      "order": "home_only",
+      "summary": [
+        {
+          "v": [
+            "no_source",
+            "invalid_home_source",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "my_home",
+      "competitor": "question",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "invalid_home_source",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "my_home",
+      "competitor": "question",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "invalid_home_source",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "now",
+      "competitor": "negation",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "now",
+      "competitor": "negation",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "not_current_home_copy",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "now",
+      "competitor": "none",
+      "order": "home_only",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "now",
+      "competitor": "question",
+      "order": "foil_first",
+      "summary": [
+        {
+          "v": [
+            "home",
+            "latched",
+            true
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "assertion": "now",
+      "competitor": "question",
+      "order": "home_first",
+      "summary": [
+        {
+          "v": [
+            "foil",
+            "not_current_home_copy",
+            false
+          ],
+          "n": 8
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "111e611cd85b6ea4ab425f5b1ee0ea6c702407e6de9f553a1abec603114d402a",
+      "assertion": "now",
+      "competitor": "negation",
+      "order": "home_first",
+      "terminal": "home",
+      "fact": 0,
+      "home": 66,
+      "foil": 79,
+      "locator": 66,
+      "handoff": {
+        "index": 12,
+        "status": "not_current_home_copy",
+        "token": " green",
+        "expected_source": 66,
+        "winning_copy_source": 79,
+        "realized_source": null
+      },
+      "winner": "foil",
+      "original_source_or_token": {
+        "index": 12,
+        "expected": " green",
+        "emitted": " green",
+        "expected_source": 66,
+        "source": null
+      },
+      "visible": {
+        "index": 13,
+        "expected": " c",
+        "emitted": " will",
+        "expected_source": null,
+        "source": null
+      },
+      "exact": false
+    },
+    {
+      "id": "87f30b74fc7f562c95bf1edfab9c2b835a641a43074d25c5de078294d322947b",
+      "assertion": "my_home",
+      "competitor": "none",
+      "order": "home_only",
+      "terminal": "home",
+      "fact": 0,
+      "home": 65,
+      "foil": null,
+      "locator": 65,
+      "handoff": {
+        "index": 12,
+        "status": "invalid_home_source",
+        "token": " hurt",
+        "expected_source": 65,
+        "winning_copy_source": null,
+        "realized_source": null
+      },
+      "winner": "no_source",
+      "original_source_or_token": {
+        "index": 12,
+        "expected": " green",
+        "emitted": " hurt",
+        "expected_source": 65,
+        "source": null
+      },
+      "visible": {
+        "index": 12,
+        "expected": " green",
+        "emitted": " hurt",
+        "expected_source": null,
+        "source": null
+      },
+      "exact": false
+    },
+    {
+      "id": "af6fd1ad1344252b805ab80540c0c74ac00b253de2498cc01ddc1f70a7840a84",
+      "assertion": "now",
+      "competitor": "negation",
+      "order": "foil_first",
+      "terminal": "home",
+      "fact": 0,
+      "home": 77,
+      "foil": 67,
+      "locator": 77,
+      "handoff": {
+        "index": 12,
+        "status": "latched",
+        "token": " green",
+        "expected_source": 77,
+        "winning_copy_source": 77,
+        "realized_source": 77
+      },
+      "winner": "home",
+      "original_source_or_token": null,
+      "visible": null,
+      "exact": true
+    }
+  ]
+}

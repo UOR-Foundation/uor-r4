@@ -1,0 +1,6 @@
+2026-11-23 independent preflight recovery on Wick
+calibration-dev: the mutation only edited the pass copy, so top-level returned-alias validation caught it before the intended raw cursor/EOS checks. Mutated both copies for the calibration and reproduced the intended rejections. The independently graded predecessor raw was unchanged.
+preflight.MtwtQN: finite manifest checks were nested under fixture. Checked the actual nested shape and repeated preflight.
+preflight.stArtB: the two silver-prefixed original values have a shared two-token prefix. Compare the complete tails after the shared first ID instead of requiring a second-ID split.
+preflight.ttGlSF, preflight.MHfhb5, preflight.4OZpjj, preflight.41Lt0S: jq 1.8.1 on Wick treated equal-length views of the same backing array as equal even when the arrays' contents differ. The reproduction was [1,2,3,4][2:4] compared to [1,2,3,4][1:3] with a shared variable. Materialize each slice into its own array before comparison. The stock inputs, capture and candidate were unchanged through the preflight reruns.
+preflight.44MO0s: seals, packet audits and calibration succeeded before fresh dispatch, as witnessed by FIT.utc and results/chronology.check.

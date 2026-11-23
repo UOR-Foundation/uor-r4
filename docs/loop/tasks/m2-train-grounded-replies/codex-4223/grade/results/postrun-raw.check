@@ -1,0 +1,14 @@
+prior-literal.json: OK
+supplied.json: OK
+literal.json: OK
+relation.json: OK
+literal-negative.json: OK
+relation-negative.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/writer/target/release/direct-retry-writer: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homepara/writer/target/release/direct-retry-writer: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homepara/capture/home-writer-input.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homepara/capture/blind-writer-input.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homepara/capture/blind-negative-input.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homepara/analysis/dispatch-wick.sh: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homepara/grade/FIT.sha256: OK
