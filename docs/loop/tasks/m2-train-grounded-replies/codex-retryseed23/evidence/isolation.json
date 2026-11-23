@@ -1,0 +1,323 @@
+{
+  "overall": {
+    "rows": 128,
+    "retries": 32,
+    "target_entries": 32,
+    "same_prompt_and_read": 128,
+    "same_full_first_attempt": 128,
+    "same_retry_decision": 128,
+    "same_prefix_or_whole_retry": 128,
+    "native_vs_wrong_steps_equal": 128,
+    "native_vs_wrong_output_equal": 128,
+    "verified_entry_at_original": 32,
+    "verified_through_period": 32,
+    "reached_native_first_at_foil": 32,
+    "wrong_returned_first_at_foil": 32
+  },
+  "by_fact_question": [
+    {
+      "fact": 0,
+      "question": 0,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 0,
+      "question": 1,
+      "counts": {
+        "rows": 8,
+        "retries": 8,
+        "target_entries": 8,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 8,
+        "verified_through_period": 8,
+        "reached_native_first_at_foil": 8,
+        "wrong_returned_first_at_foil": 8
+      }
+    },
+    {
+      "fact": 0,
+      "question": 2,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 0,
+      "question": 3,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 1,
+      "question": 0,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 1,
+      "question": 1,
+      "counts": {
+        "rows": 8,
+        "retries": 8,
+        "target_entries": 8,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 8,
+        "verified_through_period": 8,
+        "reached_native_first_at_foil": 8,
+        "wrong_returned_first_at_foil": 8
+      }
+    },
+    {
+      "fact": 1,
+      "question": 2,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 1,
+      "question": 3,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 2,
+      "question": 0,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 2,
+      "question": 1,
+      "counts": {
+        "rows": 8,
+        "retries": 8,
+        "target_entries": 8,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 8,
+        "verified_through_period": 8,
+        "reached_native_first_at_foil": 8,
+        "wrong_returned_first_at_foil": 8
+      }
+    },
+    {
+      "fact": 2,
+      "question": 2,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 2,
+      "question": 3,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 3,
+      "question": 0,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 3,
+      "question": 1,
+      "counts": {
+        "rows": 8,
+        "retries": 8,
+        "target_entries": 8,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 8,
+        "verified_through_period": 8,
+        "reached_native_first_at_foil": 8,
+        "wrong_returned_first_at_foil": 8
+      }
+    },
+    {
+      "fact": 3,
+      "question": 2,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    },
+    {
+      "fact": 3,
+      "question": 3,
+      "counts": {
+        "rows": 8,
+        "retries": 0,
+        "target_entries": 0,
+        "same_prompt_and_read": 8,
+        "same_full_first_attempt": 8,
+        "same_retry_decision": 8,
+        "same_prefix_or_whole_retry": 8,
+        "native_vs_wrong_steps_equal": 8,
+        "native_vs_wrong_output_equal": 8,
+        "verified_entry_at_original": 0,
+        "verified_through_period": 0,
+        "reached_native_first_at_foil": 0,
+        "wrong_returned_first_at_foil": 0
+      }
+    }
+  ]
+}
