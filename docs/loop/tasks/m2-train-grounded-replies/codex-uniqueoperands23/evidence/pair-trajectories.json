@@ -1,0 +1,137 @@
+[
+  {
+    "cohort": "absent",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "bound",
+    "n": 576,
+    "unique_eq_correct": 576,
+    "unique_eq_baseline": 480,
+    "wrong_eq_baseline": 576,
+    "unique_correct_same_bit": 576,
+    "wrong_baseline_same_bit": 576
+  },
+  {
+    "cohort": "competing_mixed_relation",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "competing_owned_referent",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "competing_referent",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "competing_same_relation",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "conflict",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "interrupted_referent",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "malformed",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "other_referent",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "overlapping_referent",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  },
+  {
+    "cohort": "prohibition",
+    "n": 32,
+    "unique_eq_correct": 32,
+    "unique_eq_baseline": 32,
+    "wrong_eq_baseline": 32,
+    "unique_correct_same_bit": 32,
+    "wrong_baseline_same_bit": 32
+  },
+  {
+    "cohort": "unbound",
+    "n": 32,
+    "unique_eq_correct": 32,
+    "unique_eq_baseline": 32,
+    "wrong_eq_baseline": 32,
+    "unique_correct_same_bit": 32,
+    "wrong_baseline_same_bit": 32
+  },
+  {
+    "cohort": "unsafe_double_negative",
+    "n": 32,
+    "unique_eq_correct": 32,
+    "unique_eq_baseline": 32,
+    "wrong_eq_baseline": 32,
+    "unique_correct_same_bit": 32,
+    "wrong_baseline_same_bit": 32
+  },
+  {
+    "cohort": "unsupported",
+    "n": 16,
+    "unique_eq_correct": 16,
+    "unique_eq_baseline": 16,
+    "wrong_eq_baseline": 16,
+    "unique_correct_same_bit": 16,
+    "wrong_baseline_same_bit": 16
+  }
+]

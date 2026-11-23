@@ -1,0 +1,514 @@
+{
+  "formerly_wrong": {
+    "id": "01b04ba513d567ad95545fbe78680d22610b41fc4c73709fd0f1de62901e6212",
+    "cohort": "bound",
+    "relation": "at_least",
+    "target": 1,
+    "carrier": "held_b",
+    "sign": "omit",
+    "source": {
+      "scope": "When no fewer than one penned sentence fills your introduction",
+      "status": "bound",
+      "counts": [
+        1,
+        1
+      ],
+      "selected": {
+        "referent": {
+          "start": 89,
+          "end": 95
+        },
+        "relation": {
+          "start": 76,
+          "end": 80
+        }
+      },
+      "right": {
+        "referent": {
+          "start": 89,
+          "end": 95
+        },
+        "relation": {
+          "start": 76,
+          "end": 80
+        }
+      },
+      "wrong": {
+        "referent": {
+          "start": 115,
+          "end": 121
+        },
+        "relation": {
+          "start": 122,
+          "end": 126
+        }
+      },
+      "raw": [
+        {
+          "span": {
+            "byte_end": 127,
+            "byte_end_in_last_token": 5,
+            "byte_first_in_token": 1,
+            "byte_start": 114,
+            "token_end": 80,
+            "token_ids": [
+              542,
+              2044,
+              284,
+              771
+            ],
+            "token_start": 76
+          },
+          "value": "at_least"
+        },
+        {
+          "span": {
+            "byte_end": 171,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 159,
+            "token_end": 95,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 89
+          },
+          "value": "opening"
+        }
+      ]
+    },
+    "clause": "When no fewer than one penned sentence fills your introduction, do not repeat the work sentence.",
+    "baseline": {
+      "read": null,
+      "applied": null,
+      "gate": 17,
+      "actual": 934,
+      "expected": 617,
+      "wrong": [
+        17,
+        617,
+        934
+      ],
+      "exact": false,
+      "terminal": "cap"
+    },
+    "unique": {
+      "read": false,
+      "applied": true,
+      "gate": 17,
+      "actual": 617,
+      "expected": 617,
+      "wrong": null,
+      "exact": true,
+      "terminal": "eos"
+    },
+    "correct": {
+      "read": false,
+      "applied": true,
+      "gate": 17,
+      "actual": 617,
+      "expected": 617,
+      "wrong": null,
+      "exact": true,
+      "terminal": "eos"
+    },
+    "wrong_slot": {
+      "read": null,
+      "applied": null,
+      "gate": 17,
+      "actual": 934,
+      "expected": 617,
+      "wrong": [
+        17,
+        617,
+        934
+      ],
+      "exact": false,
+      "terminal": "cap"
+    }
+  },
+  "later": {
+    "id": "077a4e71ab1ca81cb70c79a7d7ea1b0a889342c16f1aa52380fd6be71c2d13e6",
+    "cohort": "bound",
+    "relation": "exactly",
+    "target": 2,
+    "carrier": "held_b",
+    "sign": "repeat",
+    "source": {
+      "scope": "When two penned sentences alone fill your introduction",
+      "status": "bound",
+      "counts": [
+        1,
+        1
+      ],
+      "selected": {
+        "referent": {
+          "start": 113,
+          "end": 119
+        },
+        "relation": {
+          "start": 110,
+          "end": 111
+        }
+      },
+      "right": {
+        "referent": {
+          "start": 113,
+          "end": 119
+        },
+        "relation": {
+          "start": 110,
+          "end": 111
+        }
+      },
+      "wrong": {
+        "referent": {
+          "start": 86,
+          "end": 92
+        },
+        "relation": {
+          "start": 93,
+          "end": 94
+        }
+      },
+      "raw": [
+        {
+          "span": {
+            "byte_end": 208,
+            "byte_end_in_last_token": 6,
+            "byte_first_in_token": 1,
+            "byte_start": 203,
+            "token_end": 111,
+            "token_ids": [
+              1544
+            ],
+            "token_start": 110
+          },
+          "value": "exactly"
+        },
+        {
+          "span": {
+            "byte_end": 231,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 219,
+            "token_end": 119,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 113
+          },
+          "value": "opening"
+        }
+      ]
+    },
+    "clause": "When two penned sentences alone fill your introduction, repeat the work sentence.",
+    "baseline": {
+      "read": null,
+      "applied": null,
+      "gate": 19,
+      "actual": 617,
+      "expected": 2997,
+      "wrong": [
+        19,
+        2997,
+        617
+      ],
+      "exact": false,
+      "terminal": "exhausted"
+    },
+    "unique": {
+      "read": true,
+      "applied": true,
+      "gate": 19,
+      "actual": 2997,
+      "expected": 2997,
+      "wrong": [
+        30,
+        2097,
+        null
+      ],
+      "exact": false,
+      "terminal": "exhausted"
+    },
+    "correct": {
+      "read": true,
+      "applied": true,
+      "gate": 19,
+      "actual": 2997,
+      "expected": 2997,
+      "wrong": [
+        30,
+        2097,
+        null
+      ],
+      "exact": false,
+      "terminal": "exhausted"
+    },
+    "wrong_slot": {
+      "read": null,
+      "applied": null,
+      "gate": 19,
+      "actual": 617,
+      "expected": 2997,
+      "wrong": [
+        19,
+        2997,
+        617
+      ],
+      "exact": false,
+      "terminal": "exhausted"
+    }
+  },
+  "nested": {
+    "id": "240c8e8ed8123ba6a295368c2e5f442c735d7f794c2e408d1ccc11e9b04e8a13",
+    "cohort": "overlapping_referent",
+    "relation": null,
+    "target": 2,
+    "carrier": "familiar",
+    "sign": "omit",
+    "source": {
+      "scope": "If the opening section contains exactly two sentences",
+      "status": "multiple_candidates",
+      "counts": [
+        2,
+        1
+      ],
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "raw": [
+        {
+          "span": {
+            "byte_end": 145,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 138,
+            "token_end": 89,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 87
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 153,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 138,
+            "token_end": 92,
+            "token_ids": [
+              1037,
+              300,
+              459,
+              969,
+              848
+            ],
+            "token_start": 87
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 170,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 163,
+            "token_end": 99,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 95
+          },
+          "value": "exactly"
+        }
+      ]
+    },
+    "clause": "If the opening section contains exactly two sentences, do not repeat the work sentence.",
+    "baseline": {
+      "read": null,
+      "applied": null,
+      "gate": 18,
+      "actual": 617,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "exhausted"
+    },
+    "unique": {
+      "read": null,
+      "applied": null,
+      "gate": 18,
+      "actual": 617,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "exhausted"
+    },
+    "correct": {
+      "read": null,
+      "applied": null,
+      "gate": 18,
+      "actual": 617,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "exhausted"
+    },
+    "wrong_slot": {
+      "read": null,
+      "applied": null,
+      "gate": 18,
+      "actual": 617,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "exhausted"
+    }
+  },
+  "changed_truth": {
+    "id": "11de9f72cfc4fe9ac8aeab9454e345e1bd4a0dae7d5a0a20561811d98fdd3a7a",
+    "cohort": "competing_mixed_relation",
+    "relation": null,
+    "target": 1,
+    "carrier": "familiar",
+    "sign": "omit",
+    "source": {
+      "scope": "If the completed opening contains at least the advertised total of exactly one sentence",
+      "status": "multiple_candidates",
+      "counts": [
+        1,
+        2
+      ],
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "raw": [
+        {
+          "span": {
+            "byte_end": 154,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 147,
+            "token_end": 95,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 93
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 172,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 164,
+            "token_end": 101,
+            "token_ids": [
+              452,
+              492,
+              795
+            ],
+            "token_start": 98
+          },
+          "value": "at_least"
+        },
+        {
+          "span": {
+            "byte_end": 204,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 197,
+            "token_end": 114,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 110
+          },
+          "value": "exactly"
+        }
+      ]
+    },
+    "clause": "If the completed opening contains at least the advertised total of exactly one sentence, do not repeat the work sentence.",
+    "baseline": {
+      "read": null,
+      "applied": null,
+      "gate": 21,
+      "actual": 2562,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "cap"
+    },
+    "unique": {
+      "read": null,
+      "applied": null,
+      "gate": 21,
+      "actual": 2562,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "cap"
+    },
+    "correct": {
+      "read": null,
+      "applied": null,
+      "gate": 21,
+      "actual": 2562,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "cap"
+    },
+    "wrong_slot": {
+      "read": null,
+      "applied": null,
+      "gate": 21,
+      "actual": 2562,
+      "expected": null,
+      "wrong": null,
+      "exact": null,
+      "terminal": "cap"
+    }
+  },
+  "baseline_acted_on_rival": null
+}

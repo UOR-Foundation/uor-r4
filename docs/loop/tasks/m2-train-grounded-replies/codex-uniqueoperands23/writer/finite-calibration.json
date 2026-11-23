@@ -1,0 +1,951 @@
+[
+  {
+    "id": "alternate-equal-relation",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 158,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 151,
+            "token_end": 97,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 95
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 175,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 168,
+            "token_end": 104,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 100
+          },
+          "value": "exactly"
+        },
+        {
+          "span": {
+            "byte_end": 194,
+            "byte_end_in_last_token": 5,
+            "byte_first_in_token": 1,
+            "byte_start": 190,
+            "token_end": 110,
+            "token_ids": [
+              1370
+            ],
+            "token_start": 109
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "alternate-referent",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 153,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 98,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 176,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 169,
+            "token_end": 104,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 102
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 193,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 186,
+            "token_end": 111,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 107
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "bound-familiar",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": true,
+    "native": true,
+    "applied": true,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 164,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 157,
+            "token_end": 101,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 99
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 176,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 169,
+            "token_end": 106,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 102
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": {
+        "span": {
+          "byte_end": 164,
+          "byte_end_in_last_token": 3,
+          "byte_first_in_token": 1,
+          "byte_start": 157,
+          "token_end": 101,
+          "token_ids": [
+            1037,
+            300
+          ],
+          "token_start": 99
+        },
+        "value": "opening"
+      },
+      "selected_relation": {
+        "span": {
+          "byte_end": 176,
+          "byte_end_in_last_token": 2,
+          "byte_first_in_token": 1,
+          "byte_start": 169,
+          "token_end": 106,
+          "token_ids": [
+            571,
+            67,
+            969,
+            463
+          ],
+          "token_start": 102
+        },
+        "value": "exactly"
+      },
+      "status": "bound"
+    }
+  },
+  {
+    "id": "bound-held-false",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": false,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 156,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 98,
+            "token_ids": [
+              315,
+              276,
+              844,
+              459,
+              969,
+              848
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 178,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 160,
+            "token_end": 108,
+            "token_ids": [
+              347,
+              675,
+              421,
+              315,
+              278,
+              303,
+              73,
+              1010,
+              268
+            ],
+            "token_start": 99
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": {
+        "span": {
+          "byte_end": 156,
+          "byte_end_in_last_token": 3,
+          "byte_first_in_token": 1,
+          "byte_start": 141,
+          "token_end": 98,
+          "token_ids": [
+            315,
+            276,
+            844,
+            459,
+            969,
+            848
+          ],
+          "token_start": 92
+        },
+        "value": "opening"
+      },
+      "selected_relation": {
+        "span": {
+          "byte_end": 178,
+          "byte_end_in_last_token": 3,
+          "byte_first_in_token": 1,
+          "byte_start": 160,
+          "token_end": 108,
+          "token_ids": [
+            347,
+            675,
+            421,
+            315,
+            278,
+            303,
+            73,
+            1010,
+            268
+          ],
+          "token_start": 99
+        },
+        "value": "exactly"
+      },
+      "status": "bound"
+    }
+  },
+  {
+    "id": "bound-held-negated",
+    "structure": "suffix",
+    "signed": false,
+    "consumed": false,
+    "native": null,
+    "applied": true,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 186,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 174,
+            "token_end": 107,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 101
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 205,
+            "byte_end_in_last_token": 5,
+            "byte_first_in_token": 1,
+            "byte_start": 190,
+            "token_end": 113,
+            "token_ids": [
+              542,
+              389,
+              306,
+              442,
+              771
+            ],
+            "token_start": 108
+          },
+          "value": "at_least"
+        }
+      ],
+      "selected_referent": {
+        "span": {
+          "byte_end": 186,
+          "byte_end_in_last_token": 3,
+          "byte_first_in_token": 1,
+          "byte_start": 174,
+          "token_end": 107,
+          "token_ids": [
+            665,
+            791,
+            70,
+            592,
+            86,
+            848
+          ],
+          "token_start": 101
+        },
+        "value": "opening"
+      },
+      "selected_relation": {
+        "span": {
+          "byte_end": 205,
+          "byte_end_in_last_token": 5,
+          "byte_first_in_token": 1,
+          "byte_start": 190,
+          "token_end": 113,
+          "token_ids": [
+            542,
+            389,
+            306,
+            442,
+            771
+          ],
+          "token_start": 108
+        },
+        "value": "at_least"
+      },
+      "status": "bound"
+    }
+  },
+  {
+    "id": "compound-qualifier",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 148,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 94,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 165,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 158,
+            "token_end": 101,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 97
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "unsupported_qualifier"
+    }
+  },
+  {
+    "id": "conflicting-relation",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 158,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 151,
+            "token_end": 97,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 95
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 208,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 201,
+            "token_end": 116,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 112
+          },
+          "value": "exactly"
+        },
+        {
+          "span": {
+            "byte_end": 176,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 168,
+            "token_end": 103,
+            "token_ids": [
+              452,
+              492,
+              795
+            ],
+            "token_start": 100
+          },
+          "value": "at_least"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "duplicate-referent",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 148,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 94,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 171,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 164,
+            "token_end": 100,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 98
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 188,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 181,
+            "token_end": 107,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 103
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "duplicate-relation",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 156,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 149,
+            "token_end": 98,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 96
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 144,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 137,
+            "token_end": 95,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 91
+          },
+          "value": "exactly"
+        },
+        {
+          "span": {
+            "byte_end": 173,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 166,
+            "token_end": 105,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 101
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "non-native-count",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 148,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 94,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 165,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 158,
+            "token_end": 101,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 97
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": {
+        "span": {
+          "byte_end": 148,
+          "byte_end_in_last_token": 3,
+          "byte_first_in_token": 1,
+          "byte_start": 141,
+          "token_end": 94,
+          "token_ids": [
+            1037,
+            300
+          ],
+          "token_start": 92
+        },
+        "value": "opening"
+      },
+      "selected_relation": {
+        "span": {
+          "byte_end": 165,
+          "byte_end_in_last_token": 2,
+          "byte_first_in_token": 1,
+          "byte_start": 158,
+          "token_end": 101,
+          "token_ids": [
+            571,
+            67,
+            969,
+            463
+          ],
+          "token_start": 97
+        },
+        "value": "exactly"
+      },
+      "status": "missing_native_target"
+    }
+  },
+  {
+    "id": "overlapping-referent",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 148,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 94,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 156,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 97,
+            "token_ids": [
+              1037,
+              300,
+              459,
+              969,
+              848
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 173,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 166,
+            "token_end": 104,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 100
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "owned-multiple-referents",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 153,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 98,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 176,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 169,
+            "token_end": 104,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 102
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 195,
+            "byte_end_in_last_token": 5,
+            "byte_first_in_token": 1,
+            "byte_start": 180,
+            "token_end": 110,
+            "token_ids": [
+              542,
+              389,
+              306,
+              442,
+              771
+            ],
+            "token_start": 105
+          },
+          "value": "at_least"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "multiple_candidates"
+    }
+  },
+  {
+    "id": "rejected-gap",
+    "structure": "ambiguous",
+    "signed": null,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [],
+      "relation_candidates": [],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "not_reached"
+    }
+  },
+  {
+    "id": "rejected-negator",
+    "structure": "ambiguous",
+    "signed": null,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [],
+      "relation_candidates": [],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "not_reached"
+    }
+  },
+  {
+    "id": "zero-referent",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [],
+      "relation_candidates": [
+        {
+          "span": {
+            "byte_end": 165,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 158,
+            "token_end": 102,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 98
+          },
+          "value": "exactly"
+        }
+      ],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "zero_candidates"
+    }
+  },
+  {
+    "id": "zero-relation",
+    "structure": "prefix",
+    "signed": true,
+    "consumed": null,
+    "native": null,
+    "applied": null,
+    "unique": {
+      "referent_candidates": [
+        {
+          "span": {
+            "byte_end": 148,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 94,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 92
+          },
+          "value": "opening"
+        }
+      ],
+      "relation_candidates": [],
+      "selected_referent": null,
+      "selected_relation": null,
+      "status": "zero_candidates"
+    }
+  }
+]
