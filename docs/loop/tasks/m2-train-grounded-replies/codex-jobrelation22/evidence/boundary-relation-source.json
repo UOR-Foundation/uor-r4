@@ -1,0 +1,374 @@
+{
+  "phases": [
+    {
+      "discarded": false,
+      "fourth": "home",
+      "n": 56,
+      "actual_periods": [
+        {
+          "value": 2,
+          "n": 56
+        }
+      ],
+      "outcomes": [
+        {
+          "value": [
+            2997,
+            617,
+            1553,
+            [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            false
+          ],
+          "n": 56
+        }
+      ],
+      "terminal_bank": [
+        {
+          "value": [
+            true,
+            true,
+            "neutral",
+            617,
+            1553
+          ],
+          "n": 56
+        }
+      ],
+      "request_consumed_at_second": [
+        {
+          "value": [
+            true,
+            "stop"
+          ],
+          "n": 56
+        }
+      ],
+      "queued_here": [
+        {
+          "value": true,
+          "n": 56
+        }
+      ]
+    },
+    {
+      "discarded": false,
+      "fourth": "stop",
+      "n": 56,
+      "actual_periods": [
+        {
+          "value": 2,
+          "n": 56
+        }
+      ],
+      "outcomes": [
+        {
+          "value": [
+            2997,
+            1,
+            1223,
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            false
+          ],
+          "n": 56
+        }
+      ],
+      "terminal_bank": [
+        {
+          "value": [
+            true,
+            true,
+            "neutral",
+            1,
+            1223
+          ],
+          "n": 56
+        }
+      ],
+      "request_consumed_at_second": [
+        {
+          "value": [
+            true,
+            "stop"
+          ],
+          "n": 56
+        }
+      ],
+      "queued_here": [
+        {
+          "value": false,
+          "n": 56
+        }
+      ]
+    },
+    {
+      "discarded": true,
+      "fourth": "home",
+      "n": 56,
+      "actual_periods": [
+        {
+          "value": 2,
+          "n": 56
+        }
+      ],
+      "outcomes": [
+        {
+          "value": [
+            2997,
+            617,
+            1553,
+            [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            false
+          ],
+          "n": 56
+        }
+      ],
+      "terminal_bank": [
+        {
+          "value": [
+            true,
+            true,
+            "neutral",
+            617,
+            1553
+          ],
+          "n": 56
+        }
+      ],
+      "request_consumed_at_second": [
+        {
+          "value": [
+            true,
+            "stop"
+          ],
+          "n": 56
+        }
+      ],
+      "queued_here": [
+        {
+          "value": true,
+          "n": 56
+        }
+      ]
+    },
+    {
+      "discarded": true,
+      "fourth": "stop",
+      "n": 56,
+      "actual_periods": [
+        {
+          "value": 2,
+          "n": 56
+        }
+      ],
+      "outcomes": [
+        {
+          "value": [
+            2997,
+            1,
+            1223,
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            false
+          ],
+          "n": 56
+        }
+      ],
+      "terminal_bank": [
+        {
+          "value": [
+            true,
+            true,
+            "neutral",
+            1,
+            1223
+          ],
+          "n": 56
+        }
+      ],
+      "request_consumed_at_second": [
+        {
+          "value": [
+            true,
+            "stop"
+          ],
+          "n": 56
+        }
+      ],
+      "queued_here": [
+        {
+          "value": false,
+          "n": 56
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "attempt": 1,
+      "discarded": false,
+      "fourth": "home",
+      "periods": 2,
+      "expected_next": 2997,
+      "after": 16,
+      "supplied_plan_third": 2997,
+      "actual": 617,
+      "form": 1553,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        617
+      ],
+      "bank_at_next": true,
+      "winner": 617,
+      "winner_form": 1553,
+      "consumed": {
+        "before": "stop",
+        "index": 16,
+        "state": "stop"
+      },
+      "lookup_state": "neutral",
+      "finish": {
+        "restore": 16,
+        "token": 617,
+        "queued": 16,
+        "consumed": null
+      },
+      "matches_third": false,
+      "emission_matches_bank": true
+    },
+    {
+      "id": "0a34bef115314365724e0be5679268392917a0f0d1b639837b449f8f017d7ee4",
+      "attempt": 1,
+      "discarded": false,
+      "fourth": "stop",
+      "periods": 2,
+      "expected_next": 2997,
+      "after": 16,
+      "supplied_plan_third": 2997,
+      "actual": 1,
+      "form": 1223,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "bank_at_next": true,
+      "winner": 1,
+      "winner_form": 1223,
+      "consumed": {
+        "before": "stop",
+        "index": 16,
+        "state": "stop"
+      },
+      "lookup_state": "neutral",
+      "finish": {
+        "restore": 16,
+        "token": 1,
+        "queued": null,
+        "consumed": null
+      },
+      "matches_third": false,
+      "emission_matches_bank": true
+    },
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "attempt": 0,
+      "discarded": true,
+      "fourth": "home",
+      "periods": 2,
+      "expected_next": 2997,
+      "after": 16,
+      "supplied_plan_third": 2997,
+      "actual": 617,
+      "form": 1553,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        617
+      ],
+      "bank_at_next": true,
+      "winner": 617,
+      "winner_form": 1553,
+      "consumed": {
+        "before": "stop",
+        "index": 16,
+        "state": "stop"
+      },
+      "lookup_state": "neutral",
+      "finish": {
+        "restore": 16,
+        "token": 617,
+        "queued": 16,
+        "consumed": null
+      },
+      "matches_third": false,
+      "emission_matches_bank": true
+    },
+    {
+      "id": "0a34bef115314365724e0be5679268392917a0f0d1b639837b449f8f017d7ee4",
+      "attempt": 0,
+      "discarded": true,
+      "fourth": "stop",
+      "periods": 2,
+      "expected_next": 2997,
+      "after": 16,
+      "supplied_plan_third": 2997,
+      "actual": 1,
+      "form": 1223,
+      "entry": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "bank_at_next": true,
+      "winner": 1,
+      "winner_form": 1223,
+      "consumed": {
+        "before": "stop",
+        "index": 16,
+        "state": "stop"
+      },
+      "lookup_state": "neutral",
+      "finish": {
+        "restore": 16,
+        "token": 1,
+        "queued": null,
+        "consumed": null
+      },
+      "matches_third": false,
+      "emission_matches_bank": true
+    }
+  ]
+}

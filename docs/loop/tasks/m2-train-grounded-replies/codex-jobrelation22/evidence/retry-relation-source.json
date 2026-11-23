@@ -1,0 +1,173 @@
+{
+  "groups": [
+    {
+      "attempt": 0,
+      "n": 112,
+      "flags": [
+        {
+          "value": [
+            true,
+            true,
+            true
+          ],
+          "n": 112
+        }
+      ],
+      "misses": [
+        {
+          "value": [
+            "during job copy",
+            1223,
+            "shared",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand",
+            "role_job_copy"
+          ],
+          "n": 724
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "n": 112,
+      "flags": [
+        {
+          "value": [
+            false,
+            true,
+            true
+          ],
+          "n": 112
+        }
+      ],
+      "misses": [
+        {
+          "value": [
+            "during job copy",
+            1223,
+            "shared",
+            [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "no_bound_stand",
+            "role_job_copy"
+          ],
+          "n": 724
+        }
+      ]
+    }
+  ],
+  "example": {
+    "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+    "attempt": 0,
+    "discarded": true,
+    "release": 8,
+    "period": 15,
+    "n": 6,
+    "unresolved": true,
+    "terminal": "exhausted",
+    "misses": [
+      {
+        "index": 10,
+        "form": 1223,
+        "tier": "shared",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "cause": "no_bound_stand",
+        "when": "during job copy",
+        "emitted_action": "role_job_copy"
+      },
+      {
+        "index": 11,
+        "form": 1223,
+        "tier": "shared",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "cause": "no_bound_stand",
+        "when": "during job copy",
+        "emitted_action": "role_job_copy"
+      },
+      {
+        "index": 12,
+        "form": 1223,
+        "tier": "shared",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "cause": "no_bound_stand",
+        "when": "during job copy",
+        "emitted_action": "role_job_copy"
+      },
+      {
+        "index": 13,
+        "form": 1223,
+        "tier": "shared",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "cause": "no_bound_stand",
+        "when": "during job copy",
+        "emitted_action": "role_job_copy"
+      },
+      {
+        "index": 14,
+        "form": 1223,
+        "tier": "shared",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "cause": "no_bound_stand",
+        "when": "during job copy",
+        "emitted_action": "role_job_copy"
+      },
+      {
+        "index": 15,
+        "form": 1223,
+        "tier": "shared",
+        "entry": [
+          2,
+          0,
+          2,
+          0,
+          1085
+        ],
+        "cause": "no_bound_stand",
+        "when": "during job copy",
+        "emitted_action": "role_job_copy"
+      }
+    ],
+    "exclusively_copy": true
+  }
+}

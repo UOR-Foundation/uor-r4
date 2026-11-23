@@ -1,0 +1,474 @@
+{
+  "phases": [
+    {
+      "attempt": 0,
+      "n": 112,
+      "at_key_successor": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "states": [
+        {
+          "value": "authenticated",
+          "n": 112
+        }
+      ],
+      "native_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "native_rejected": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "bound_emission": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "changed_address": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "real_same_token_rival": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "rival_followed_by_is": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "candidate_decl": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_relation": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_rival": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "actual_decl_through_period": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "selection": [
+        {
+          "value": [
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            null,
+            1541
+          ],
+          "n": 112
+        }
+      ]
+    },
+    {
+      "attempt": 1,
+      "n": 112,
+      "at_key_successor": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "states": [
+        {
+          "value": "authenticated",
+          "n": 112
+        }
+      ],
+      "native_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "native_rejected": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "bound_emission": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "changed_address": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "real_same_token_rival": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "rival_followed_by_is": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "candidate_decl": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_relation": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_question": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "annotated_rival": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "actual_decl_through_period": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "selection": [
+        {
+          "value": [
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            null,
+            1541
+          ],
+          "n": 112
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "attempt": 0,
+      "discarded": true,
+      "mode": "source",
+      "status": "authenticated",
+      "index": 9,
+      "expected": 9,
+      "source_period": 15,
+      "observed": 9,
+      "emitted": 1541,
+      "form": null,
+      "actual_entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "proposal": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "rejected": null,
+      "returned": {
+        "source": 9,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "source": 9,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "at_key_successor": true,
+      "native_question": true,
+      "native_rejected": false,
+      "bound_emission": true,
+      "changed_address": true,
+      "real_same_token_rival": false,
+      "rival_followed_by_is": true,
+      "annotated_relation": true,
+      "annotated_question": true,
+      "annotated_rival": false,
+      "source_target": true,
+      "actual_decl_through_period": true,
+      "incumbent_reads": [
+        [
+          9,
+          9,
+          1541
+        ],
+        [
+          10,
+          10,
+          435
+        ],
+        [
+          11,
+          11,
+          3566
+        ],
+        [
+          12,
+          12,
+          421
+        ],
+        [
+          13,
+          13,
+          86
+        ],
+        [
+          14,
+          14,
+          3684
+        ],
+        [
+          15,
+          15,
+          16
+        ]
+      ],
+      "period_read": {
+        "cursor": 14,
+        "incoming_cursor": 14,
+        "index": 15,
+        "lookup_cursor": 14,
+        "source": 15,
+        "token": 16
+      }
+    },
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "attempt": 1,
+      "discarded": false,
+      "mode": "source",
+      "status": "authenticated",
+      "index": 9,
+      "expected": 9,
+      "source_period": 15,
+      "observed": 9,
+      "emitted": 1541,
+      "form": null,
+      "actual_entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "proposal": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "selected": {
+        "source": 139,
+        "token": 960,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ]
+      },
+      "rejected": null,
+      "returned": {
+        "source": 9,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "candidate": {
+        "source": 9,
+        "token": 1541,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "at_key_successor": true,
+      "native_question": true,
+      "native_rejected": false,
+      "bound_emission": true,
+      "changed_address": true,
+      "real_same_token_rival": false,
+      "rival_followed_by_is": true,
+      "annotated_relation": true,
+      "annotated_question": true,
+      "annotated_rival": false,
+      "source_target": true,
+      "actual_decl_through_period": true,
+      "incumbent_reads": [
+        [
+          9,
+          9,
+          1541
+        ],
+        [
+          10,
+          10,
+          435
+        ],
+        [
+          11,
+          11,
+          3566
+        ],
+        [
+          12,
+          12,
+          421
+        ],
+        [
+          13,
+          13,
+          86
+        ],
+        [
+          14,
+          14,
+          3684
+        ],
+        [
+          15,
+          15,
+          16
+        ]
+      ],
+      "period_read": {
+        "cursor": 14,
+        "incoming_cursor": 14,
+        "index": 15,
+        "lookup_cursor": 14,
+        "source": 15,
+        "token": 16
+      }
+    }
+  ]
+}
