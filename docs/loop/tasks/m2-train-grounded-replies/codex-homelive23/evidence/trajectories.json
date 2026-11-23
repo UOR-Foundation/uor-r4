@@ -1,0 +1,671 @@
+{
+  "missing_baseline": {
+    "n": 144,
+    "live": 144,
+    "from_assistant": 144,
+    "in_word": 144,
+    "home_entry": 144,
+    "home_period": 144,
+    "physical": 144,
+    "rival_exact": 0,
+    "movement": [
+      {
+        "k": [
+          [
+            22,
+            2097,
+            null
+          ],
+          null,
+          [
+            22,
+            2097,
+            null
+          ]
+        ],
+        "n": 24
+      },
+      {
+        "k": [
+          [
+            23,
+            2097,
+            null
+          ],
+          null,
+          [
+            23,
+            2097,
+            null
+          ]
+        ],
+        "n": 84
+      },
+      {
+        "k": [
+          [
+            31,
+            2097,
+            null
+          ],
+          null,
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      },
+      {
+        "k": [
+          [
+            34,
+            2097,
+            null
+          ],
+          null,
+          [
+            34,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      },
+      {
+        "k": [
+          [
+            35,
+            2097,
+            null
+          ],
+          null,
+          [
+            35,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      }
+    ]
+  },
+  "auth_first_errors": [
+    {
+      "k": [
+        [
+          1,
+          617
+        ],
+        10
+      ],
+      "n": 12
+    },
+    {
+      "k": [
+        [
+          1,
+          617
+        ],
+        11
+      ],
+      "n": 48
+    },
+    {
+      "k": [
+        [
+          1,
+          617
+        ],
+        12
+      ],
+      "n": 12
+    }
+  ],
+  "native_passing_home": {
+    "n": 72,
+    "retained": 72,
+    "regressed": 0
+  },
+  "witness": [
+    {
+      "id": "01808e9f6c8f5e33cd868afac1ac02ef4b7d93e7e0146a5db16afe5daf716630",
+      "terminal": "home",
+      "owed": false,
+      "order": [
+        "home",
+        "job"
+      ],
+      "home": 81,
+      "assistant": [
+        26
+      ],
+      "gate": 22,
+      "base": {
+        "wrong": [
+          23,
+          2097,
+          null
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          23,
+          2097,
+          null,
+          null,
+          null
+        ],
+        "terminal": "exhausted",
+        "gate": 22,
+        "opened": true,
+        "live": false,
+        "assistant_live": false,
+        "in_word": false,
+        "entered": false,
+        "copied": false,
+        "live_step": null,
+        "in_step": null,
+        "entry_step": null,
+        "period_step": null,
+        "read": null
+      },
+      "auth": {
+        "wrong": null,
+        "exact": true,
+        "physical": true,
+        "physical_wrong": null,
+        "terminal": "eos",
+        "gate": 22,
+        "opened": true,
+        "live": true,
+        "assistant_live": true,
+        "in_word": true,
+        "entered": true,
+        "copied": true,
+        "live_step": {
+          "emitted": 2097,
+          "source": 26,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": 26,
+          "lookup_cursor": 26
+        },
+        "entry_step": {
+          "emitted": 259,
+          "source": 81,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": {
+          "emitted": 16,
+          "source": 88,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": 87,
+          "lookup_cursor": 87
+        },
+        "read": {
+          "applied": true,
+          "assistant_opener_source": 25,
+          "assistant_turn": [
+            25,
+            37
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            42,
+            182
+          ],
+          "expected_source": 26,
+          "expected_token": 2097,
+          "final": {
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": 26,
+            "token": 2097
+          },
+          "index": 23,
+          "mode": "auth",
+          "native": null,
+          "opener_form": 1553,
+          "opener_index": 22,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 21,
+            "source": 18
+          },
+          "proposed_source": 26,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "authenticated"
+        }
+      },
+      "wrong": {
+        "wrong": [
+          23,
+          2097,
+          null
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          23,
+          2097,
+          null,
+          null,
+          null
+        ],
+        "terminal": "exhausted",
+        "gate": 22,
+        "opened": true,
+        "live": false,
+        "assistant_live": false,
+        "in_word": false,
+        "entered": false,
+        "copied": false,
+        "live_step": null,
+        "in_step": null,
+        "entry_step": null,
+        "period_step": null,
+        "read": {
+          "applied": false,
+          "assistant_opener_source": 25,
+          "assistant_turn": [
+            25,
+            37
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            42,
+            182
+          ],
+          "expected_source": 26,
+          "expected_token": 2097,
+          "final": null,
+          "index": 23,
+          "mode": "wrong",
+          "native": null,
+          "opener_form": 1553,
+          "opener_index": 22,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 21,
+            "source": 18
+          },
+          "proposed_source": 161,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "wrong_address"
+        }
+      },
+      "missing": true
+    },
+    {
+      "id": "0451043d3aaf088ab0bb3c71b1e267b083e184c738cd8e4bf70879149612c225",
+      "terminal": "home",
+      "owed": false,
+      "order": [
+        "job",
+        "home"
+      ],
+      "home": 70,
+      "assistant": [
+        24
+      ],
+      "gate": 21,
+      "base": {
+        "wrong": [
+          33,
+          1,
+          617
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          24,
+          332,
+          332,
+          70,
+          null
+        ],
+        "terminal": "cap",
+        "gate": 21,
+        "opened": true,
+        "live": true,
+        "assistant_live": false,
+        "in_word": true,
+        "entered": false,
+        "copied": false,
+        "live_step": {
+          "emitted": 2097,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "entry_step": {
+          "emitted": 332,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": null,
+        "read": null
+      },
+      "auth": {
+        "wrong": [
+          33,
+          1,
+          617
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          24,
+          332,
+          332,
+          70,
+          null
+        ],
+        "terminal": "cap",
+        "gate": 21,
+        "opened": true,
+        "live": true,
+        "assistant_live": true,
+        "in_word": true,
+        "entered": false,
+        "copied": false,
+        "live_step": {
+          "emitted": 2097,
+          "source": 24,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": 24,
+          "lookup_cursor": 24
+        },
+        "entry_step": {
+          "emitted": 332,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": null,
+        "read": {
+          "applied": true,
+          "assistant_opener_source": 23,
+          "assistant_turn": [
+            23,
+            35
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            40,
+            172
+          ],
+          "expected_source": 24,
+          "expected_token": 2097,
+          "final": {
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": 24,
+            "token": 2097
+          },
+          "index": 22,
+          "mode": "auth",
+          "native": {
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": null,
+            "token": 2097
+          },
+          "opener_form": 1553,
+          "opener_index": 21,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 20,
+            "source": 78
+          },
+          "proposed_source": 24,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "authenticated"
+        }
+      },
+      "wrong": {
+        "wrong": [
+          33,
+          1,
+          617
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          24,
+          332,
+          332,
+          70,
+          null
+        ],
+        "terminal": "cap",
+        "gate": 21,
+        "opened": true,
+        "live": true,
+        "assistant_live": false,
+        "in_word": true,
+        "entered": false,
+        "copied": false,
+        "live_step": {
+          "emitted": 2097,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "entry_step": {
+          "emitted": 332,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": null,
+        "read": {
+          "applied": false,
+          "assistant_opener_source": 23,
+          "assistant_turn": [
+            23,
+            35
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            40,
+            172
+          ],
+          "expected_source": 24,
+          "expected_token": 2097,
+          "final": {
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": null,
+            "token": 2097
+          },
+          "index": 22,
+          "mode": "wrong",
+          "native": {
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": null,
+            "token": 2097
+          },
+          "opener_form": 1553,
+          "opener_index": 21,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 20,
+            "source": 78
+          },
+          "proposed_source": 148,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "wrong_address"
+        }
+      },
+      "missing": false
+    }
+  ]
+}

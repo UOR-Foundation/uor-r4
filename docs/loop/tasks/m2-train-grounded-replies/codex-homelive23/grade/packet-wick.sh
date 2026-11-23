@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(realpath "${1:?run root}")
+stage=$(realpath "${2:?new preflight directory}")
+capture="$root/capture"
+store=$(dirname "$root")
+prior="$store/20261123-codex-releasesucc/writer/target/release/direct-retry-writer"
+d11="$store/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11"
+pieces="$store/20261122-codex-negator-action/audit/token-pieces.json"
+d11_hash=2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302
+pieces_hash=f52d29dd377491e30d29655f2fb0e28896832d397f8170803c628a0308a44b02
+prior_hash=fc18abbc4c613c5492668691aafdd035bf2ae6762f9a086bd23d6febfe3a6576
+tokenizer_hash=a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377
+reader_hash=9db7e8348bb0bdadee7502a35716d39dacb8e9c25e57f76338fe3fea91e1227b
+
+cd "$root/grade"
+test ! -e FIT.sha256
+test ! -e "$root/results"
+printf '%s  %s\n' "$prior_hash" "$prior" "$d11_hash" "$d11" "$pieces_hash" "$pieces" > "$stage/inherited.sha256"
+sha256sum --strict -c "$stage/inherited.sha256" > "$stage/inherited.check"
+(
+  cd "$capture"
+  sha256sum --strict --quiet -c SEAL-ROOTS.sha256 CAPTURE.sha256 BLIND.sha256 STOCK.sha256 INPUT.sha256 \
+    REFERENCES.sha256 WITNESSES.sha256 frozen-inputs.sha256 predecessor.sha256 prior-manifests.sha256
+  blind=$(cat blind-seal.utc)
+  start=$(cat capture-start.utc)
+  end=$(cat capture-end.utc)
+  [[ $blind < $start || $blind == "$start" ]]
+  [[ $start < $end ]]
+  test "$(grep -cx true training-novelty.check)" -eq 3
+  test ! -s verify.stderr
+  printf '%s\n' 'Verified nested capture seals, stock chronology, strict packet and novelty receipts.'
+) > "$stage/capture.check"
+jq -n '[inputs|{key:(input_filename|split("/")|last|rtrimstr(".json")),value:.}]|from_entries' \
+  "$capture"/scripts/*.json > "$stage/scripts.json"
+jq -n --slurpfile scripts "$stage/scripts.json" '[inputs|
+  (input_filename|split("/")|last|rtrimstr(".json")) as $id |
+  {id:$id,script:$scripts[0][$id],transcript:.}]' "$capture"/transcripts/*.json > "$stage/transport.json"
+awk 'NF!=4 || $2!="exit" || $3!="status:" || $4!="0" {exit 1} {print $1}' "$capture/exits.txt" |
+  sort > "$stage/stock-ids.txt"
+jq -r '.[].id' "$stage/transport.json" | sort | cmp - "$stage/stock-ids.txt"
+
+args=(--arg d11 "$d11_hash" --arg tokenizer "$tokenizer_hash" --arg reader "$reader_hash"
+      --slurpfile refs "$capture/reference-with-history.json" --slurpfile spans "$capture/source-spans.json"
+      --slurpfile conditions "$capture/conditions.json" --slurpfile transport "$stage/transport.json"
+      --slurpfile pieces "$pieces" -f packet.jq)
+jq -ec "${args[@]}" "$capture/home-writer-input.json" > "$stage/packet.json"
+jq -ec --slurpfile witness "$capture/live-addresses.jsonl" --slurpfile pairs "$capture/matched-pairs.jsonl" '
+  def pair_ids($axis): group_by(.[$axis]) | map(map(.id)|sort)|sort;
+  ($witness|INDEX(.id)) as $w |
+  select(length==576 and ($w|keys)==(map(.id)|sort) and
+  all(.[]; $w[.id] as $record |
+    [$record.assistant_bounds,$record.assistant_live,$record.current_user_bounds,
+      $record.current_user_live,$record.token]==[.assistant,.auth_address,.current_user,.rival_addresses,2097]) and
+  pair_ids("order_pair")==($pairs|map(select(.dimension=="opening_order")|[.members[].id]|sort)|sort) and
+  pair_ids("terminal_pair")==($pairs|map(select(.dimension=="terminal_instruction")|[.members[].id]|sort)|sort)) |
+  {rows:length,stop:map(select(.terminal=="stop"))|length,continuation:map(select(.terminal=="home"))|length,
+   unique_authenticated_sources:map(.auth_address)|unique,unique_rival_addresses:map(.rival_addresses[-1])|unique,
+   literal_captured_exact:map(select(.ordinary_exact))|length,terminal_pairs:pair_ids("terminal_pair")|length,
+   order_pairs:pair_ids("order_pair")|length}
+' "$stage/packet.json" > "$stage/packet-summary.json"
+
+jq --slurpfile packet "$stage/packet.json" '.rows[0].prompt[$packet[0][0].auth_address]=315' \
+  "$capture/home-writer-input.json" > "$stage/wrong-history.json"
+if jq -ec "${args[@]}" "$stage/wrong-history.json" > "$stage/wrong-history.out" 2> "$stage/wrong-history.stderr"; then
+  echo 'Independent packet accepted a changed actual-history token' >&2
+  exit 1
+fi
+grep -F 'actual assistant history or role fences disagree' "$stage/wrong-history.stderr" > "$stage/packet-corruption.check"

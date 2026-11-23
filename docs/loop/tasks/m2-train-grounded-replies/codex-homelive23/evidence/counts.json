@@ -1,0 +1,894 @@
+[
+  {
+    "arm": "baseline",
+    "ordinary_count": 0,
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 576,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "n": 288,
+          "exact": 288,
+          "tokens_exact": 288,
+          "retries": 12,
+          "opened": 0,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "home": {
+          "n": 288,
+          "exact": 72,
+          "tokens_exact": 72,
+          "retries": 12,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_missing_live": {
+          "n": 144,
+          "exact": 0,
+          "tokens_exact": 0,
+          "retries": 0,
+          "opened": 144,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_exact": {
+          "n": 360,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 72,
+          "live": 72,
+          "addressed_live": 0,
+          "in_word": 72,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 576,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "n": 288,
+          "exact": 288,
+          "tokens_exact": 288,
+          "retries": 12,
+          "opened": 0,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "home": {
+          "n": 288,
+          "exact": 72,
+          "tokens_exact": 72,
+          "retries": 12,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_missing_live": {
+          "n": 144,
+          "exact": 0,
+          "tokens_exact": 0,
+          "retries": 0,
+          "opened": 144,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_exact": {
+          "n": 360,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 72,
+          "live": 72,
+          "addressed_live": 0,
+          "in_word": 72,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        }
+      }
+    ]
+  },
+  {
+    "arm": "auth",
+    "ordinary_count": 0,
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 576,
+          "exact": 504,
+          "tokens_exact": 504,
+          "retries": 24,
+          "opened": 288,
+          "live": 288,
+          "addressed_live": 288,
+          "in_word": 288,
+          "home_entry": 216,
+          "home_period": 216,
+          "gain": 144,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "n": 288,
+          "exact": 288,
+          "tokens_exact": 288,
+          "retries": 12,
+          "opened": 0,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "home": {
+          "n": 288,
+          "exact": 216,
+          "tokens_exact": 216,
+          "retries": 12,
+          "opened": 288,
+          "live": 288,
+          "addressed_live": 288,
+          "in_word": 288,
+          "home_entry": 216,
+          "home_period": 216,
+          "gain": 144,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            }
+          ]
+        },
+        "baseline_missing_live": {
+          "n": 144,
+          "exact": 144,
+          "tokens_exact": 144,
+          "retries": 0,
+          "opened": 144,
+          "live": 144,
+          "addressed_live": 144,
+          "in_word": 144,
+          "home_entry": 144,
+          "home_period": 144,
+          "gain": 144,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "baseline_exact": {
+          "n": 360,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 72,
+          "live": 72,
+          "addressed_live": 72,
+          "in_word": 72,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 576,
+          "exact": 504,
+          "tokens_exact": 504,
+          "retries": 24,
+          "opened": 288,
+          "live": 288,
+          "addressed_live": 288,
+          "in_word": 288,
+          "home_entry": 216,
+          "home_period": 216,
+          "gain": 144,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "n": 288,
+          "exact": 288,
+          "tokens_exact": 288,
+          "retries": 12,
+          "opened": 0,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "home": {
+          "n": 288,
+          "exact": 216,
+          "tokens_exact": 216,
+          "retries": 12,
+          "opened": 288,
+          "live": 288,
+          "addressed_live": 288,
+          "in_word": 288,
+          "home_entry": 216,
+          "home_period": 216,
+          "gain": 144,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            }
+          ]
+        },
+        "baseline_missing_live": {
+          "n": 144,
+          "exact": 144,
+          "tokens_exact": 144,
+          "retries": 0,
+          "opened": 144,
+          "live": 144,
+          "addressed_live": 144,
+          "in_word": 144,
+          "home_entry": 144,
+          "home_period": 144,
+          "gain": 144,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "baseline_exact": {
+          "n": 360,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 72,
+          "live": 72,
+          "addressed_live": 72,
+          "in_word": 72,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        }
+      }
+    ]
+  },
+  {
+    "arm": "wrong",
+    "ordinary_count": 0,
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 576,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "n": 288,
+          "exact": 288,
+          "tokens_exact": 288,
+          "retries": 12,
+          "opened": 0,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "home": {
+          "n": 288,
+          "exact": 72,
+          "tokens_exact": 72,
+          "retries": 12,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_missing_live": {
+          "n": 144,
+          "exact": 0,
+          "tokens_exact": 0,
+          "retries": 0,
+          "opened": 144,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_exact": {
+          "n": 360,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 72,
+          "live": 72,
+          "addressed_live": 0,
+          "in_word": 72,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 576,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "stop": {
+          "n": 288,
+          "exact": 288,
+          "tokens_exact": 288,
+          "retries": 12,
+          "opened": 0,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        },
+        "home": {
+          "n": 288,
+          "exact": 72,
+          "tokens_exact": 72,
+          "retries": 12,
+          "opened": 288,
+          "live": 144,
+          "addressed_live": 0,
+          "in_word": 144,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                1,
+                617
+              ],
+              "n": 72,
+              "offsets": [
+                32,
+                33
+              ]
+            },
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_missing_live": {
+          "n": 144,
+          "exact": 0,
+          "tokens_exact": 0,
+          "retries": 0,
+          "opened": 144,
+          "live": 0,
+          "addressed_live": 0,
+          "in_word": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": [
+            {
+              "tokens": [
+                2097,
+                null
+              ],
+              "n": 144,
+              "offsets": [
+                22,
+                23,
+                31,
+                34,
+                35
+              ]
+            }
+          ]
+        },
+        "baseline_exact": {
+          "n": 360,
+          "exact": 360,
+          "tokens_exact": 360,
+          "retries": 24,
+          "opened": 72,
+          "live": 72,
+          "addressed_live": 0,
+          "in_word": 72,
+          "home_entry": 72,
+          "home_period": 72,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "changed_at_same": 0,
+          "first_errors": []
+        }
+      }
+    ]
+  }
+]
