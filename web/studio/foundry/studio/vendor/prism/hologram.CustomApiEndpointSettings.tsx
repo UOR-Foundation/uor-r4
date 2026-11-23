@@ -101,6 +101,8 @@ export function ProviderSettingsGrid() {
         queryKey: queryKeys.languageModels.forProvider({ providerId: "custom-api" }),
       }),
       queryClient.invalidateQueries({ queryKey: queryKeys.settings.user }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.chats.all }),
+      queryClient.invalidateQueries({ queryKey: queryKeys.tokenCount.all }),
     ]);
   }, [queryClient]);
 

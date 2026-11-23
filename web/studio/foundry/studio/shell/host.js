@@ -2849,7 +2849,7 @@ handlers.set("uor-r4:select-model", ({ modelId }) => uorR4.ensureModelLoaded(mod
 handlers.set("custom-api:list", () => customApiClient.listEndpoints());
 handlers.set("custom-api:save", async (input) => {
   const res = await customApiClient.saveEndpoint(input);
-  void windowCoordination.invalidate([{ family: "language-models" }, { family: "language-model-providers" }]).catch(() => {});
+  void windowCoordination.invalidate([{ family: "token-count" }]).catch(() => {});
   return res;
 });
 handlers.set("custom-api:delete", async (input) => {
@@ -2859,15 +2859,23 @@ handlers.set("custom-api:delete", async (input) => {
   if (settings?.selectedModel?.provider === CUSTOM_API_PROVIDER && settings.selectedModel.name === deletedId) {
     await changeUserSettings(dbReady, { selectedModel: DEFAULT_SETTINGS.selectedModel }, (current, captured) => browserSettings(browserChatModeSettings({ ...DEFAULT_SETTINGS, ...current, ...captured })));
   }
+  const migratedChatIds = [];
   for (const chat of await all("chats")) {
     if (chat?.modelSelection?.provider === CUSTOM_API_PROVIDER && chat.modelSelection.name === deletedId) {
       await put("chats", chat.id, {
         ...chat,
         modelSelection: { ...DEFAULT_SETTINGS.selectedModel, effortLevel: chat.modelSelection?.effortLevel || "medium" },
       });
+      if (Number.isSafeInteger(chat.id) && chat.id > 0) migratedChatIds.push(chat.id);
     }
   }
-  void windowCoordination.invalidate([{ family: "settings" }, { family: "chats" }, { family: "language-models" }, { family: "language-model-providers" }]).catch(() => {});
+  void windowCoordination
+    .invalidate([
+      { family: "chats" },
+      { family: "token-count" },
+      ...migratedChatIds.map((chatId) => ({ family: "chat", chatId })),
+    ])
+    .catch(() => {});
   return res;
 });
 handlers.set("custom-api:test", (input) => customApiClient.testEndpoint(input));
@@ -3085,10 +3093,8 @@ handlers.set("reset-all", async () => {
     .invalidate([
       { family: "apps" },
       { family: "chats" },
-      { family: "settings" },
-      { family: "language-models" },
-      { family: "language-model-providers" },
       { family: "app-collections" },
+      { family: "token-count" },
     ])
     .catch(() => {});
 });
