@@ -1,0 +1,670 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -71,6 +71,8 @@
+ use instruction_carry::first_role;
+ #[path = "job_relation.rs"]
+ mod job_relation;
++#[path = "pending_action.rs"]
++mod pending_action;
+ #[path = "role_handoff.rs"]
+ mod role_handoff;
+ use post_home::PostHomeProbe;
+@@ -2192,11 +2194,32 @@
+         }
+         while tokens.len() - start < limit {
+             let index = tokens.len() - start;
++            if let Some(trace) = diagnostic.as_deref_mut() {
++                if let Some(handoff) = trace.role_handoff.as_mut() {
++                    if let Some((job, home)) = handoff.pending_sources() {
++                        if let Some(pending) = handoff.pending_action.as_mut() {
++                            pending.begin(prompt, &trace.steps, job, home);
++                        }
++                    }
++                }
++            }
++            let pending = diagnostic
++                .as_deref()
++                .and_then(|trace| trace.role_handoff.as_ref()?.pending_action.as_ref());
++            let pending_opening = pending.is_some_and(|pending| {
++                pending.at_opportunity(index, pending_action::Branch::SavedJob)
++            });
++            let pending_terminal = pending.is_some_and(|pending| {
++                pending.at_opportunity(index, pending_action::Branch::Terminal)
++            });
+             let carry = diagnostic
+                 .as_deref()
+                 .and_then(|trace| trace.job_carry.as_ref());
+             let carry_query = carry.and_then(JobCarry::query);
+-            let restoring = carry.is_some_and(JobCarry::needs_restore);
++            let inherited_restore = carry.is_some_and(JobCarry::needs_restore);
++            let restoring = pending.map_or(inherited_restore, |pending| {
++                pending.restore(index, inherited_restore)
++            });
+             let global_before = carry_query.as_ref().map(|_| job_carry::address(&history));
+             let query_history = carry_query
+                 .as_ref()
+@@ -2230,7 +2253,8 @@
+             let home_release = diagnostic
+                 .as_deref_mut()
+                 .and_then(|trace| trace.home_span.as_mut())
+-                .is_some_and(|span| span.begin_release(tokens.len() - start));
++                .is_some_and(|span| span.begin_release(tokens.len() - start))
++                && !pending_terminal;
+             let post_home = home_release
+                 .then(|| {
+                     let trace = diagnostic.as_deref()?;
+@@ -2306,7 +2330,7 @@
+                 std::slice::from_ref(form)
+             } else if let Some(order) = &opening_order {
+                 &order[..]
+-            } else if role_release {
++            } else if role_release || pending_opening {
+                 &[post_home::JOB_FORM][..]
+             } else if let Some(order) = &carrier_order {
+                 &order[..]
+@@ -2507,22 +2531,35 @@
+                 let proposal = job_relation::Read::native(active_forms, preview, preview_ladder);
+                 handoff.prepare_relation(decision?, &compare_at, self.bos, self.eos, proposal)
+             });
+-            let live = self.answer_with_veto(
+-                active_forms,
+-                query_history,
+-                &compare_at,
+-                empty,
+-                &mut missed,
+-                opening_lookup
+-                    .as_mut()
+-                    .or(lookup.as_mut())
+-                    .or(observed_lookup.as_mut()),
+-                retry,
+-                overlay,
+-                lookup_key.map(LookupKey::History),
+-                order,
+-                veto,
+-            );
++            let live = if pending_opening {
++                diagnostic.as_deref_mut().and_then(|trace| {
++                    trace.role_handoff.as_mut()?.repeat_key(
++                        self,
++                        decision?,
++                        forms,
++                        query_history,
++                        &compare_at,
++                        empty,
++                    )
++                })
++            } else {
++                self.answer_with_veto(
++                    active_forms,
++                    query_history,
++                    &compare_at,
++                    empty,
++                    &mut missed,
++                    opening_lookup
++                        .as_mut()
++                        .or(lookup.as_mut())
++                        .or(observed_lookup.as_mut()),
++                    retry,
++                    overlay,
++                    lookup_key.map(LookupKey::History),
++                    order,
++                    veto,
++                )
++            };
+             if let Some(decision) = decision.filter(|decision| decision.index == 0) {
+                 if let Some(handoff) = diagnostic
+                     .as_deref_mut()
+@@ -2841,6 +2878,13 @@
+                                 diagnostic.form_lookup = lookup;
+                             }
+                             if restoring {
++                                if let Some(pending) = diagnostic
++                                    .role_handoff
++                                    .as_mut()
++                                    .and_then(|handoff| handoff.pending_action.as_mut())
++                                {
++                                    pending.terminal(index, instruction_state, None);
++                                }
+                                 if let Some(fourth) = &mut diagnostic.fourth_home {
+                                     fourth.exhausted_restore(index);
+                                 }
+@@ -2890,6 +2934,22 @@
+                         handoff.observe_relation(index, relation_selected, Some(named));
+                     }
+                 }
++                if let Some(pending) = diagnostic
++                    .role_handoff
++                    .as_mut()
++                    .and_then(|handoff| handoff.pending_action.as_mut())
++                {
++                    if pending_opening {
++                        pending.opening_emitted(
++                            index,
++                            named,
++                            live.is_some_and(|(winner, _, _)| winner == named),
++                        );
++                    }
++                    if restoring {
++                        pending.terminal(index, instruction_state, Some(named));
++                    }
++                }
+                 if role_release {
+                     if let (Some(handoff), Some(lookup)) =
+                         (diagnostic.role_handoff.as_mut(), opening_lookup.take())
+--- a/crates/uor-r4-discrete/src/instruction_clause_locator.rs
++++ b/crates/uor-r4-discrete/src/instruction_clause_locator.rs
+@@ -49,6 +49,29 @@
+     }
+ 
+     pub(super) fn locate(content: Option<(usize, &[u32])>) -> Self {
++        Self::locate_with(content, clause_bytes)
++    }
++
++    pub(super) fn before_terminal(content: Option<(usize, &[u32])>) -> Self {
++        Self::locate_with(content, |bytes| {
++            let terminal = clause_bytes(bytes)?;
++            let end = bytes[..terminal.start]
++                .iter()
++                .rposition(|byte| matches!(byte, b'.' | b'!' | b'?'))
++                .ok_or("terminal_sentence_start_absent")?;
++            let start = bytes[..end]
++                .iter()
++                .rposition(|byte| matches!(byte, b'.' | b'!' | b'?'))
++                .map_or(0, |index| index + 1);
++            let inside = trim(&bytes[start..end]).ok_or("pending_clause_absent")?;
++            Ok(start + inside.start..start + inside.end)
++        })
++    }
++
++    fn locate_with(
++        content: Option<(usize, &[u32])>,
++        locate: impl FnOnce(&[u8]) -> Result<Range<usize>, &'static str>,
++    ) -> Self {
+         let mut clause = Self {
+             current_user_start: content.map(|(start, _)| start),
+             current_user_end: content.map(|(start, tokens)| start + tokens.len()),
+@@ -70,7 +93,7 @@
+             pieces.push((bytes.len(), piece));
+             bytes.extend_from_slice(piece);
+         }
+-        let range = match clause_bytes(&bytes) {
++        let range = match locate(&bytes) {
+             Ok(range) => range,
+             Err(status) => {
+                 clause.status = status;
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -314,6 +314,136 @@
+         .collect()
+ }
+ 
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(in crate::conjunction) enum PairOrder {
++    HomeFirst,
++    JobFirst,
++}
++
++#[derive(Clone, Copy, Serialize)]
++pub(in crate::conjunction) struct PhysicalPeriod {
++    pub(in crate::conjunction) index: usize,
++    pub(in crate::conjunction) source: usize,
++}
++
++pub(in crate::conjunction) fn verified_pair(
++    prompt: &[u32],
++    steps: &[CursorStep],
++    job: usize,
++    home: usize,
++) -> Option<(PairOrder, PhysicalPeriod, PhysicalPeriod)> {
++    let sentences = inventory(prompt, steps);
++    let [first, second] = sentences.as_slice() else {
++        return None;
++    };
++    let (a, b) = (first.physical?, second.physical?);
++    let order = match ((a.role, a.first_source), (b.role, b.first_source)) {
++        ((Role::Home, h), (Role::Job, j)) if (h, j) == (home, job) => PairOrder::HomeFirst,
++        ((Role::Job, j), (Role::Home, h)) if (h, j) == (home, job) => PairOrder::JobFirst,
++        _ => return None,
++    };
++    Some((
++        order,
++        PhysicalPeriod {
++            index: first.emitted_end - 1,
++            source: a.period_source,
++        },
++        PhysicalPeriod {
++            index: second.emitted_end - 1,
++            source: b.period_source,
++        },
++    ))
++}
++
++pub(in crate::conjunction) fn repeated_job_period(
++    prompt: &[u32],
++    steps: &[CursorStep],
++    start: usize,
++    job: usize,
++) -> Option<PhysicalPeriod> {
++    let third = steps.get(start..)?;
++    if !third
++        .get(..3)?
++        .iter()
++        .map(|step| step.raw[22])
++        .eq(JOB_OPENER)
++    {
++        return None;
++    }
++    let physical = copied_sentence(prompt, third, Role::Job)?;
++    (physical.first_source == job).then_some(PhysicalPeriod {
++        index: steps.len() - 1,
++        source: physical.period_source,
++    })
++}
++
++#[derive(Serialize)]
++pub(in crate::conjunction) struct PendingInference {
++    clause: locator::Clause,
++    pub(in crate::conjunction) bit: Option<bool>,
++    verb: Option<Span>,
++    object: Option<Span>,
++    negator: Option<Span>,
++    status: &'static str,
++}
++
++impl PendingInference {
++    pub(in crate::conjunction) fn read(prompt: &[u32], bos: u32, eos: u32) -> Self {
++        let content = current_content(prompt, bos, eos);
++        let mut inference = Self {
++            clause: locator::Clause::before_terminal(content),
++            bit: None,
++            verb: None,
++            object: None,
++            negator: None,
++            status: "clause_unavailable",
++        };
++        let Some(tape) = content.and_then(|(start, ids)| Tape::read(start, ids)) else {
++            return inference;
++        };
++        let Some(range) = inference.clause.byte_range() else {
++            return inference;
++        };
++        inference.status = "job_action_unrecognized";
++        let words = words(&tape.bytes, range);
++        let span = |word: &Word| tape.span(word.range.clone(), &inference.clause);
++        for (index, word) in words.iter().enumerate() {
++            let omit = matches!(word.key.as_slice(), b"skip" | b"omit");
++            if !omit && !matches!(word.key.as_slice(), b"copy" | b"repeat" | b"echo" | b"add") {
++                continue;
++            }
++            let tail = &words[index + 1..];
++            let Some((Object::Job, end)) = object(&tape.bytes, word, tail) else {
++                continue;
++            };
++            let Some((verb, object)) =
++                span(word).zip(tape.span(tail[0].range.start..end, &inference.clause))
++            else {
++                continue;
++            };
++            let negator = index
++                .checked_sub(1)
++                .map(|prior| &words[prior])
++                .filter(|prior| {
++                    is_negator(prior) && white_gap(&tape.bytes, prior.range.end, word.range.start)
++                })
++                .and_then(span);
++            if inference.bit.is_some() {
++                inference.bit = None;
++                inference.status = "ambiguous_job_action";
++                return inference;
++            }
++            inference.bit = Some(omit == negator.is_some());
++            inference.verb = Some(verb);
++            inference.object = Some(object);
++            inference.negator = negator;
++            inference.status = "job_action_bound";
++        }
++        inference
++    }
++}
++
+ fn resolve(reference: Object, slots: [Option<PhysicalSource>; 2]) -> Option<PhysicalSource> {
+     match reference {
+         Object::First => slots[0],
+@@ -570,6 +700,7 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::conjunction::pending_action::{Branch, Mode, PendingAction};
+     use crate::conjunction::persistent_cursor_diagnostic::{CursorDecision, NEWLINE};
+     use crate::conjunction::STEP_WORDS;
+ 
+@@ -634,6 +765,72 @@
+     }
+ 
+     #[test]
++    fn pending_inference_binds_only_the_prior_fenced_job_action() {
++        for (action, bit, status) in [
++            ("Copy the work sentence", Some(true), "job_action_bound"),
++            ("Skip the job sentence", Some(false), "job_action_bound"),
++            (
++                "Do not repeat the job sentence",
++                Some(false),
++                "job_action_bound",
++            ),
++            (
++                "Repeat the job and copy the job",
++                None,
++                "ambiguous_job_action",
++            ),
++            ("Read the home sentence", None, "job_action_unrecognized"),
++        ] {
++            let (prompt, _, _) = input(&format!("{action}. Copy the home sentence and finish"));
++            let result = PendingInference::read(&prompt, 0, 1);
++            assert_eq!(result.bit, bit);
++            assert_eq!(result.status, status);
++            if bit.is_some() {
++                assert!(result.verb.is_some() && result.object.is_some());
++                assert_eq!(result.negator.is_some(), action.starts_with("Do not"));
++            }
++        }
++        let (prompt, _, _) = input("Repeat the job sentence");
++        assert_eq!(PendingInference::read(&prompt, 0, 1).bit, None);
++    }
++
++    #[test]
++    fn pending_gate_checks_physical_period_and_consumes_terminal_once() {
++        let (prompt, steps, [job, home]) = input("Skip the job sentence. Finish");
++        let second = 12;
++        let third = 18;
++        for (mode, branch) in [
++            (Mode::None, Branch::Terminal),
++            (Mode::Inferred, Branch::Terminal),
++            (Mode::Job, Branch::NativeJob),
++        ] {
++            let mut pending = PendingAction::new(mode, &prompt, 0, 1);
++            let (_, mut false_release, _) = input("Skip the job sentence. Finish");
++            false_release[second - 1].raw[21] = (job + 2) as u32;
++            pending.begin(&prompt, &false_release[..second], job, home);
++            assert!(!pending.at_opportunity(second, branch));
++            pending.begin(&prompt, &steps[..second], job, home);
++            assert!(pending.at_opportunity(second, branch));
++            assert_eq!(pending.restore(second, true), branch == Branch::Terminal);
++            if branch == Branch::NativeJob {
++                let (_, mut false_repeat, _) = input("Skip the job sentence. Finish");
++                false_repeat[third - 1].raw[21] = (home + 2) as u32;
++                pending.begin(&prompt, &false_repeat, job, home);
++                assert!(!pending.restore(third, true));
++                pending.begin(&prompt, &steps, job, home);
++                assert!(pending.restore(third, false));
++            }
++            let restore = if branch == Branch::Terminal {
++                second
++            } else {
++                third
++            };
++            pending.terminal(restore, Some(State::Stop), None);
++            assert!(!pending.restore(restore, true));
++        }
++    }
++
++    #[test]
+     fn ordinals_change_under_slot_permutation_while_relative_roles_stay_bound() {
+         for (action, reference, selected, reversed) in [
+             ("Copy the first sentence", Object::First, 0, 1),
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -791,8 +791,9 @@
+                         CursorArm::Combined(job) => Some(job),
+                         _ => None,
+                     };
+-                    trace.role_handoff =
+-                        Some(RoleHandoff::new(mode, job, home.map(|(_, source)| source)));
++                    let mut handoff = RoleHandoff::new(mode, job, home.map(|(_, source)| source));
++                    handoff.intake_pending(prompt, self.bos, self.eos);
++                    trace.role_handoff = Some(handoff);
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+                 other => other,
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -1,6 +1,7 @@
+ use super::first_role::FirstRoleMode;
+ use super::home_entry::HOME_OPENER;
+ use super::job_relation::{read_from, JobRelation, Read, RelationEvent, RelationMode};
++use super::pending_action::{Mode as PendingMode, PendingAction};
+ use super::persistent_cursor_diagnostic::{
+     CursorDecision, ASSISTANT_MARKER, JOB_OPENER, NEWLINE, PERIOD, USER_MARKER,
+ };
+@@ -24,6 +25,9 @@
+     RelationVeto,
+     RelationSource,
+     RelationWrong,
++    PendingNone,
++    PendingJob,
++    PendingInferred,
+ }
+ 
+ impl RoleHandoffMode {
+@@ -32,9 +36,12 @@
+             Self::RoleEligible | Self::RoleHandoff | Self::HandoffKey | Self::HandoffBadKey => {
+                 FirstRoleMode::Eligible
+             }
+-            Self::RelationVeto | Self::RelationSource | Self::RelationWrong => {
+-                FirstRoleMode::Eligible
+-            }
++            Self::RelationVeto
++            | Self::RelationSource
++            | Self::RelationWrong
++            | Self::PendingNone
++            | Self::PendingJob
++            | Self::PendingInferred => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+@@ -42,9 +49,13 @@
+ 
+     fn key_form(self) -> Option<u32> {
+         match self {
+-            Self::HandoffKey | Self::RelationVeto | Self::RelationSource | Self::RelationWrong => {
+-                Some(JOB_FORM)
+-            }
++            Self::HandoffKey
++            | Self::RelationVeto
++            | Self::RelationSource
++            | Self::RelationWrong
++            | Self::PendingNone
++            | Self::PendingJob
++            | Self::PendingInferred => Some(JOB_FORM),
+             Self::HandoffBadKey => Some(HOME_FORM),
+             _ => None,
+         }
+@@ -52,19 +63,30 @@
+ 
+     fn relation(self) -> Option<JobRelation> {
+         let mode = match self {
+-            Self::RelationVeto => RelationMode::Veto,
++            Self::RelationVeto | Self::PendingNone | Self::PendingJob | Self::PendingInferred => {
++                RelationMode::Veto
++            }
+             Self::RelationSource => RelationMode::Source,
+             Self::RelationWrong => RelationMode::Wrong,
+             _ => return None,
+         };
+         Some(JobRelation { mode, event: None })
+     }
++
++    fn pending(self) -> Option<PendingMode> {
++        match self {
++            Self::PendingNone => Some(PendingMode::None),
++            Self::PendingJob => Some(PendingMode::Job),
++            Self::PendingInferred => Some(PendingMode::Inferred),
++            _ => None,
++        }
++    }
+ }
+ 
+ #[derive(Clone, Copy, Serialize)]
+-struct Span {
+-    start: usize,
+-    period: usize,
++pub(super) struct Span {
++    pub(super) start: usize,
++    pub(super) period: usize,
+ }
+ 
+ impl Span {
+@@ -166,6 +188,8 @@
+     job_period: Option<CopyRead>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     relation: Option<JobRelation>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub(super) pending_action: Option<PendingAction>,
+     #[serde(skip)]
+     relation_span: Option<Span>,
+     #[serde(skip)]
+@@ -193,12 +217,24 @@
+             job_reads: Vec::new(),
+             job_period: None,
+             relation: mode.relation(),
++            pending_action: None,
+             relation_span: None,
+             job,
+             home,
+         }
+     }
+ 
++    pub(super) fn intake_pending(&mut self, prompt: &[u32], bos: u32, eos: u32) {
++        self.pending_action = self
++            .mode
++            .pending()
++            .map(|mode| PendingAction::new(mode, prompt, bos, eos));
++    }
++
++    pub(super) fn pending_sources(&self) -> Option<(usize, usize)> {
++        Some((self.job?, self.home?))
++    }
++
+     pub(super) fn capture_key(
+         &mut self,
+         asked: &Asked,
+@@ -288,6 +324,51 @@
+             trace.status = "pending_role_mismatch";
+             return None;
+         }
++        let (lookup, read) =
++            Self::reread_key(asked, decision, forms, history, at, empty, key, original);
++        trace.reread = Some(lookup);
++        trace.status = if read.is_some() {
++            "reread"
++        } else {
++            "stored_row_mismatch"
++        };
++        read
++    }
++
++    pub(super) fn repeat_key(
++        &mut self,
++        asked: &Asked,
++        decision: CursorDecision,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++    ) -> Option<(Named, usize, Hit)> {
++        let reread = self
++            .key_recovery
++            .as_ref()
++            .and_then(|trace| trace.handle)
++            .filter(|(key, _)| key.form == JOB_FORM)
++            .map(|(key, original)| {
++                Self::reread_key(asked, decision, forms, history, at, empty, key, original)
++            });
++        let (lookup, read) = reread.map_or((None, None), |(lookup, read)| (Some(lookup), read));
++        self.pending_action
++            .as_mut()?
++            .opening_read(decision.index, lookup, read.is_some());
++        read
++    }
++
++    fn reread_key(
++        asked: &Asked,
++        decision: CursorDecision,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        key: HeldKey,
++        original: Named,
++    ) -> (FormLookup, Option<(Named, usize, Hit)>) {
+         let eligible = [JOB_FORM];
+         let mut lookup = FormLookup::new(
+             decision,
+@@ -322,13 +403,7 @@
+                     && hit.empty == key.empty
+             });
+         lookup.finish_forms(missed);
+-        trace.reread = Some(lookup);
+-        trace.status = if read.is_some() {
+-            "reread"
+-        } else {
+-            "stored_row_mismatch"
+-        };
+-        read
++        (lookup, read)
+     }
+ 
+     pub(super) fn begin_release(&self, index: usize) -> bool {
+@@ -598,6 +673,16 @@
+         eos: u32,
+     ) -> Option<Named> {
+         let (prompt, reply) = at.tokens.split_at(at.start);
++        if self
++            .pending_action
++            .as_ref()
++            .is_some_and(|pending| pending.reads_next(decision.index))
++        {
++            let span = self
++                .job
++                .and_then(|job| self.verify_span(true, prompt, job, job, bos, eos));
++            return self.pending_action.as_mut()?.next(decision, at, || span);
++        }
+         let job = match self.status {
+             "awaiting_initial_opener" => {
+                 if reply.len() < HOME_OPENER.len() {
+@@ -677,6 +762,14 @@
+     }
+ 
+     pub(super) fn emitted(&mut self, decision: CursorDecision, named: Named) -> &'static str {
++        if let Some(pending) = self
++            .pending_action
++            .as_mut()
++            .filter(|pending| pending.reads_next(decision.index))
++        {
++            pending.copied(decision, named);
++            return "role_job_copy";
++        }
+         let job = self.status == "job_copy";
+         let read = named.source.and_then(|source| {
+             Some(CopyRead {
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -328,7 +328,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -357,6 +357,9 @@
+         "relation-veto" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RelationVeto),
+         "relation-source" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RelationSource),
+         "relation-wrong" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RelationWrong),
++        "pending-none" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingNone),
++        "pending-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingJob),
++        "pending-inferred" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingInferred),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,
