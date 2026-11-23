@@ -1,0 +1,47 @@
+--- a/main.rs
++++ b/main.rs
+@@ -15,7 +15,7 @@
+ const EOS: u32 = 1;
+ const PERIOD: u32 = 16;
+ const CAP: usize = 48;
+-const ROWS: usize = 576;
++const ROWS: usize = 720;
+ 
+ mod panel;
+ mod verify;
+--- a/verify.rs
++++ b/verify.rs
+@@ -153,11 +153,16 @@
+         }
+         let written = &spans["clause"]["token_range"];
+         let at = written[0].as_u64().ok_or("clause starting address")? as usize;
+-        if written[1] != periods[slot + 2] + 1
+-            || at <= periods[slot + 1]
+-            || at > periods[slot + 1] + 2
+-        {
+-            return Err("candidate span escapes its physical clause slot".into());
++        let sentence = periods.partition_point(|period| *period < at);
++        let previous_period = sentence
++            .checked_sub(1)
++            .and_then(|index| periods.get(index))
++            .ok_or("candidate clause lacks an opening sentence boundary")?;
++        let closing_period = periods
++            .get(sentence)
++            .ok_or("candidate clause lacks a closing period")?;
++        if written[1] != closing_period + 1 || at > previous_period + 2 {
++            return Err("candidate span escapes its physical clause boundaries".into());
+         }
+         let command_at = spans["action"]["byte_range"][0].as_u64();
+         for name in [
+@@ -408,7 +413,10 @@
+         }
+         let source_key = [job.clone(), home.clone()];
+         if source_keys
+-            .insert(block, source_key.clone())
++            .insert(
++                field(&row["conditions"], "terminal_pair")?.to_owned(),
++                source_key.clone(),
++            )
+             .is_some_and(|old| old != source_key)
+         {
+             return Err(format!("matched rows changed original source addresses for {id}").into());

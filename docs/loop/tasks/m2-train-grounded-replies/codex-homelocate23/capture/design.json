@@ -1,0 +1,622 @@
+{
+  "rows": 720,
+  "distinct_fact_pairs": 4,
+  "terminal_pairs": 360,
+  "order_pairs": 288,
+  "placement_pairs": 288,
+  "relocation_pairs": 144,
+  "declaration_locations": [
+    {
+      "key": [
+        "after_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "after_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "before_opening",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "between_clauses",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 6
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "early"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "late"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "early"
+      ],
+      "rows": 72
+    },
+    {
+      "key": [
+        "standard",
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "late"
+      ],
+      "rows": 72
+    }
+  ],
+  "cells": [
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "repeat",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "signed_omit",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "verified_false",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "home",
+        "verified_false",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "repeat",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "signed_omit",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "verified_false",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "home",
+          "job"
+        ],
+        "stop",
+        "verified_false",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "repeat",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "signed_omit",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "verified_false",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "home",
+        "verified_false",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "repeat",
+        "repeat"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "signed_omit",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "verified_false",
+        "omit"
+      ],
+      "rows": 45
+    },
+    {
+      "key": [
+        [
+          "job",
+          "home"
+        ],
+        "stop",
+        "verified_false",
+        "repeat"
+      ],
+      "rows": 45
+    }
+  ],
+  "fact_blocks": [
+    {
+      "key": [
+        0,
+        0,
+        "exactly"
+      ],
+      "rows": 180
+    },
+    {
+      "key": [
+        1,
+        0,
+        "at_least"
+      ],
+      "rows": 180
+    },
+    {
+      "key": [
+        2,
+        1,
+        "exactly"
+      ],
+      "rows": 180
+    },
+    {
+      "key": [
+        3,
+        1,
+        "at_least"
+      ],
+      "rows": 180
+    }
+  ]
+}

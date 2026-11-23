@@ -1,0 +1,3 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/grade/preflight.yhgns2/wrong-history.json:157537): strict ordinary transport, actual assistant history or role fences disagree for 0098f30c448b6e008e243f5aa04e65b0a1efb3a71321a31d145b75978507185b
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/grade/preflight.yhgns2/wrong-declaration.json:157537): declaration, value or period does not match the original text
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/capture/home-writer-input.json:1): strict ordinary transport, actual assistant history or role fences disagree for 0098f30c448b6e008e243f5aa04e65b0a1efb3a71321a31d145b75978507185b

@@ -1,0 +1,77 @@
+{
+  "rows": 720,
+  "tokens": [
+    {
+      "token": 677,
+      "piece": " red",
+      "rows": 180
+    },
+    {
+      "token": 1269,
+      "piece": " dark",
+      "rows": 180
+    },
+    {
+      "token": 1605,
+      "piece": " white",
+      "rows": 180
+    },
+    {
+      "token": 1730,
+      "piece": " brown",
+      "rows": 180
+    }
+  ],
+  "first_differing_offsets": [
+    {
+      "offset": 1,
+      "rows": 720
+    }
+  ],
+  "job_addresses": [
+    11
+  ],
+  "home_addresses": [
+    47,
+    49,
+    50,
+    69,
+    72,
+    78,
+    80,
+    93,
+    94,
+    95,
+    98,
+    99,
+    100,
+    102,
+    103,
+    104,
+    107,
+    108,
+    109,
+    111,
+    112,
+    120,
+    122,
+    123,
+    124,
+    125,
+    126,
+    129,
+    131,
+    132,
+    133,
+    134,
+    137,
+    139,
+    140,
+    143
+  ],
+  "distinct_assistant_live_addresses": [
+    23,
+    25,
+    26
+  ]
+}
