@@ -4,7 +4,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## What did not work
 
-- **Run 6 on `vast-62093301` (`~$0.31` spent, cleanly deleted; `Running: 0 pod(s)`, cumulative D90 spend `~$1.75` of `$3.00`):**
+- **Run 6 on `vast-62093301` (`$0.3125` ledger down-uptime cost, cleanly deleted; `Running: 0 pod(s)`, cumulative D90 ledger down-uptime spend `$1.85` [`$1.8481`] across Runs 1–6 plus aborted pre-SSH timeout `vast-62080653`, inside `$3.00` cap):**
   1. Feeding `128` assistant-calibrated user+assistant continuations (`<= 448` tokens, `total_tokens = 31,470`) alongside `192` base prompts into CUDA Cholesky-GPTQ lowered `576`-pos `val.jsonl` `mean_kl_nats` from `0.116247` (Run 5) to `0.099458` (`top1 = 93.92%`, `top5 = 98.09%`, compiled Chat `98.75%` [`79/80`], compiled tool `95.31%` [`305/320`]), confirming Chat continuation calibration helps Chat parity.
   2. However, shifting Hessian weight toward long Foundry ChatML rows caused 12-prompt OOD parity to regress from `0.045925` (`83.33%` top-1, `100.00%` top-5 in Run 5) to `0.158847` (`66.67%` top-1, `91.67%` top-5 in Run 6) and dropped compiled tool validity (`97.19% -> 95.31%`), triggering [`antigravity-9/PREP.md`](../antigravity-9/PREP.md)'s stop rule for a formal Charter §5.1 / §5.2 D68 decision review rather than a 7th GPU run.
 
@@ -20,12 +20,12 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
   - BF16 Merged LoRA (`lora_eval.json`): `val_loss = 0.84872`, `320/320` (`100.00%`) tool, `79/80` (`98.75%`) Chat.
   - Bar #2 & #3 Compiled `UORR4V13` (`foundry_v13_eval.json`): `311/320` (`97.19%`) tool/build, `77/80` (`96.25%`) Chat (`bars_passed = true`, vs `11.56%` / `87.50%` baseline).
   - Bar #4a 12-prompt OOD (`foundry_v13_receipt.json`): `mean_kl_nats = 0.045925 <= 0.08`, `top5 = 100.00%`, `top1 = 83.33%`.
-  - Bar #4b `576`-pos `val.jsonl` (`foundry_v13_parity.json` + `diag_v5_kl`): `top1 = 94.10%` (`542/576`), `top5 = 97.40%` (`561/576`), `p50 = 0.0129`, `tool_call = 0.015708` (`100.00%`), `prism_write = 0.032622` (`100.00%`), `chat = 0.413637` (`76.39%`), overall `mean_kl_nats = 0.116247 <= 0.12`.
+  - Bar #4b `576`-pos `val.jsonl` (`foundry_v13_parity.json` + reproducible offline `diag_v5/diag_v5_kl.json`): `top1 = 94.10%` (`542/576`), `top5 = 97.40%` (`561/576`), `p50 = 0.012868`, `tool_call = 0.015708` (`100.00%`), `prism_write = 0.032622` (`100.00%`), `chat = 0.413637` (`76.39%`), overall `mean_kl_nats = 0.116247 <= 0.12`.
   - Bar #5 Stitch XOR 2-of-3 (`foundry_pack_verify.json`): `10/10` packs `<= 48 MiB`, `226/226` XOR exact.
 
 ## Checks run at the head
 
-- Fresh-context adversarial D68 decision review, `weights-v13-qwen3-0.6b-foundry` publication verification, `uor-harness check --staged`, `uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32`, and `uor-harness loop pr-check`: executed and recorded before posting `[antigravity] uor-review v1`.
+- Reproducible `$0.00` offline diagnostic (`local/antigravity/d90-foundry-lora/diag_v5_kl.rs` -> `diag_v5/diag_v5_kl.json`), `uor-harness check --staged`, `uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32`, and `uor-harness loop pr-check --local` (`PASS order`, `PASS commit-order`, `PASS report`) verified on Commit 2 prior to submitting for D68 review and publishing weights.
 
 ## Skills used
 
@@ -33,8 +33,8 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Complete D68 review (`research` `pro`), publish `weights-v13-qwen3-0.6b-foundry` & verify raw GitHub `HTTP 200` + SHA-256s, log on `#3939`, merge `antigravity-10`, and hand back to plan Phases 3–5.
+- Complete D68 review (`research` `pro`), publish `weights-v13-qwen3-0.6b-foundry` & verify raw GitHub `HTTP 200` + SHA-256s, commit final receipt, log on `#3939`, merge `antigravity-10`, and hand back to plan Phases 3–5.
 
 ## Plain summary
 
-Completed Run 6 (`0.099458` 576-pos KL, `98.75%` Chat, `95.31%` tool, `0.158847` OOD regression) with `$0` active pods (`~$1.75` of `$3.00` D90 spent), filed D68 Decision Card `antigravity-10` splitting Bar #4 to reflect matched OOD (`0.045925`) vs continuation KL (`0.116247`, `p50 = 0.0129`, `100%` top-1 tool parity), and queued Run 5 for publication to `weights-v13-qwen3-0.6b-foundry`.
+Completed Run 6 (`0.099458` 576-pos KL, `98.75%` Chat, `95.31%` tool, `0.158847` OOD regression) with `$0` active pods (`$1.85` [`$1.8481`] ledger down-uptime total across 6 completed pods plus aborted pre-SSH timeout `vast-62080653`, inside `$3.00` D90 cap), filed D68 Decision Card `antigravity-10` splitting Bar #4 to reflect matched OOD (`0.045925`) vs continuation KL (`0.116247`, `p50 = 0.012868`, `100%` top-1 tool parity), and prepared Commit 2 for fresh-context D68 review before publishing Run 5 to `weights-v13-qwen3-0.6b-foundry`.

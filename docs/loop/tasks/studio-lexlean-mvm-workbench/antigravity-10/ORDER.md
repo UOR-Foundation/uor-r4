@@ -1,6 +1,6 @@
 # ORDER for D68 Decision Card & Phase 2 Weight Publication (`d90-decision`)
 
-Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items/studio-lexlean-mvm-workbench.md), #3939. Base: `5c6190f7d`. Records the Charter §5.1 / §5.2 D68 decision card following Run 6 (`diag_v6/` on `vast-62093301`, `~$0.31` spent, cleanly deleted with `Running: 0 pod(s)`, cumulative D90 spend `~$1.75` of `$3.00` cap) and authorizes publishing Run 5's `UORR4V13` shard bundle (`diag_v5/v13_pieces_foundry/`, `container_sha256: 789333898aed75c3be0f1db85a4da5b50bb1067481c37a79af38c605b4488d61`) to `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`.
+Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items/studio-lexlean-mvm-workbench.md), #3939. Base: `5c6190f7d`. Records the Charter §5.1 / §5.2 D68 decision card following Run 6 (`diag_v6/` on `vast-62093301`, `$0.3125` ledger down-uptime cost, cleanly deleted with `Running: 0 pod(s)`, cumulative D90 ledger down-uptime spend `$1.85` [`$1.8481`] across 6 completed pods plus 1 aborted pre-SSH timeout `vast-62080653`, inside `$3.00` cap) and authorizes publishing Run 5's `UORR4V13` shard bundle (`diag_v5/v13_pieces_foundry/`, `container_sha256: 789333898aed75c3be0f1db85a4da5b50bb1067481c37a79af38c605b4488d61`) to `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`.
 
 ## Cancel probe
 
