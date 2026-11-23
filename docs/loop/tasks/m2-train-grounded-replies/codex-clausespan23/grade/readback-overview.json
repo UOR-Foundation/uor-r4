@@ -1,0 +1,3987 @@
+{
+  "ordinary": {
+    "rows": 1024,
+    "eos": 244,
+    "exact": 0
+  },
+  "phases": [
+    {
+      "phase": "initial",
+      "controls": {
+        "neutral_non_null_read": 0,
+        "neutral_non_null_consumed": 0,
+        "same_bit_on_correct_and_neutral": 0,
+        "same_branch_token_on_correct_and_neutral": 864,
+        "same_reply_on_correct_and_neutral": 864,
+        "aligned_selected_equal": 1024
+      },
+      "arms": [
+        {
+          "arm": "native",
+          "total": {
+            "rows": 1024,
+            "selected_clause": 1024,
+            "gate_reached": 1024,
+            "read_true": 80,
+            "read_false": 80,
+            "read_abstained": 864,
+            "true_repeat": 80,
+            "false_repeat": 0,
+            "true_omit": 80,
+            "false_omit": 0,
+            "consumed_abstention": 864,
+            "read_without_gate": 0,
+            "correct_branch": 592,
+            "exact_tokens_eos": 444,
+            "exact_physical_eos": 444,
+            "physical_first_two": 1024,
+            "eos": 768,
+            "retried": 0,
+            "abstention_status": [
+              {
+                "value": {
+                  "status": "unsupported_scope",
+                  "scope_status": "command_unavailable",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 256
+              },
+              {
+                "value": {
+                  "status": "action_unrecognized",
+                  "scope_status": "legacy_command",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 512
+              },
+              {
+                "value": {
+                  "status": "job_referent_unbound",
+                  "scope_status": "legacy_command",
+                  "job_status": "job_role_unbound"
+                },
+                "rows": 96
+              }
+            ]
+          },
+          "by_location": [
+            {
+              "location": "early",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 512,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 512,
+                "read_without_gate": 0,
+                "correct_branch": 256,
+                "exact_tokens_eos": 192,
+                "exact_physical_eos": 192,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 512
+                  }
+                ]
+              }
+            },
+            {
+              "location": "late",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 80,
+                "read_false": 80,
+                "read_abstained": 352,
+                "true_repeat": 80,
+                "false_repeat": 0,
+                "true_omit": 80,
+                "false_omit": 0,
+                "consumed_abstention": 352,
+                "read_without_gate": 0,
+                "correct_branch": 336,
+                "exact_tokens_eos": 252,
+                "exact_physical_eos": 252,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 96
+                  }
+                ]
+              }
+            }
+          ],
+          "location_pairs": {
+            "pairs": 512,
+            "both_exact": 192,
+            "both_bits_correct": 0,
+            "both_branches_correct": 256,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 44
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 132
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              }
+            ]
+          },
+          "opposite_intent_pairs": {
+            "pairs": 512,
+            "both_exact": 60,
+            "both_bits_correct": 80,
+            "both_branches_correct": 80,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 216
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              }
+            ]
+          },
+          "by_order_terminal": [
+            {
+              "order": "home_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 0,
+                "exact_physical_eos": 0,
+                "physical_first_two": 256,
+                "eos": 0,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            },
+            {
+              "order": "home_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 148,
+                "exact_physical_eos": 148,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 148,
+                "exact_physical_eos": 148,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 148,
+                "exact_physical_eos": 148,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "arm": "correct",
+          "total": {
+            "rows": 1024,
+            "selected_clause": 1024,
+            "gate_reached": 1024,
+            "read_true": 160,
+            "read_false": 160,
+            "read_abstained": 704,
+            "true_repeat": 160,
+            "false_repeat": 0,
+            "true_omit": 160,
+            "false_omit": 0,
+            "consumed_abstention": 704,
+            "read_without_gate": 0,
+            "correct_branch": 672,
+            "exact_tokens_eos": 504,
+            "exact_physical_eos": 504,
+            "physical_first_two": 1024,
+            "eos": 768,
+            "retried": 0,
+            "abstention_status": [
+              {
+                "value": {
+                  "status": "unsupported_scope",
+                  "scope_status": "command_unavailable",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 512
+              },
+              {
+                "value": {
+                  "status": "job_referent_unbound",
+                  "scope_status": "legacy_command",
+                  "job_status": "job_role_unbound"
+                },
+                "rows": 192
+              }
+            ]
+          },
+          "by_location": [
+            {
+              "location": "early",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 80,
+                "read_false": 80,
+                "read_abstained": 352,
+                "true_repeat": 80,
+                "false_repeat": 0,
+                "true_omit": 80,
+                "false_omit": 0,
+                "consumed_abstention": 352,
+                "read_without_gate": 0,
+                "correct_branch": 336,
+                "exact_tokens_eos": 252,
+                "exact_physical_eos": 252,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 96
+                  }
+                ]
+              }
+            },
+            {
+              "location": "late",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 80,
+                "read_false": 80,
+                "read_abstained": 352,
+                "true_repeat": 80,
+                "false_repeat": 0,
+                "true_omit": 80,
+                "false_omit": 0,
+                "consumed_abstention": 352,
+                "read_without_gate": 0,
+                "correct_branch": 336,
+                "exact_tokens_eos": 252,
+                "exact_physical_eos": 252,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 96
+                  }
+                ]
+              }
+            }
+          ],
+          "location_pairs": {
+            "pairs": 512,
+            "both_exact": 252,
+            "both_bits_correct": 160,
+            "both_branches_correct": 336,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 44
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 132
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 60
+              }
+            ]
+          },
+          "opposite_intent_pairs": {
+            "pairs": 512,
+            "both_exact": 120,
+            "both_bits_correct": 160,
+            "both_branches_correct": 160,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 88
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 88
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 40
+              }
+            ]
+          },
+          "by_order_terminal": [
+            {
+              "order": "home_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 0,
+                "exact_physical_eos": 0,
+                "physical_first_two": 256,
+                "eos": 0,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            },
+            {
+              "order": "home_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 168,
+                "exact_physical_eos": 168,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 168,
+                "exact_physical_eos": 168,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 168,
+                "exact_physical_eos": 168,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "total": {
+            "rows": 1024,
+            "selected_clause": 1024,
+            "gate_reached": 1024,
+            "read_true": 0,
+            "read_false": 0,
+            "read_abstained": 1024,
+            "true_repeat": 0,
+            "false_repeat": 0,
+            "true_omit": 0,
+            "false_omit": 0,
+            "consumed_abstention": 1024,
+            "read_without_gate": 0,
+            "correct_branch": 512,
+            "exact_tokens_eos": 384,
+            "exact_physical_eos": 384,
+            "physical_first_two": 1024,
+            "eos": 768,
+            "retried": 0,
+            "abstention_status": [
+              {
+                "value": {
+                  "status": "action_unrecognized",
+                  "scope_status": "legacy_command",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 1024
+              }
+            ]
+          },
+          "by_location": [
+            {
+              "location": "early",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 512,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 512,
+                "read_without_gate": 0,
+                "correct_branch": 256,
+                "exact_tokens_eos": 192,
+                "exact_physical_eos": 192,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 512
+                  }
+                ]
+              }
+            },
+            {
+              "location": "late",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 512,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 512,
+                "read_without_gate": 0,
+                "correct_branch": 256,
+                "exact_tokens_eos": 192,
+                "exact_physical_eos": 192,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 512
+                  }
+                ]
+              }
+            }
+          ],
+          "location_pairs": {
+            "pairs": 512,
+            "both_exact": 192,
+            "both_bits_correct": 0,
+            "both_branches_correct": 256,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 64
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 192
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 80
+              }
+            ]
+          },
+          "opposite_intent_pairs": {
+            "pairs": 512,
+            "both_exact": 0,
+            "both_bits_correct": 0,
+            "both_branches_correct": 0,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 216
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 40
+              }
+            ]
+          },
+          "by_order_terminal": [
+            {
+              "order": "home_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 0,
+                "exact_physical_eos": 0,
+                "physical_first_two": 256,
+                "eos": 0,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            },
+            {
+              "order": "home_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 128,
+                "exact_physical_eos": 128,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 128,
+                "exact_physical_eos": 128,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 128,
+                "exact_physical_eos": 128,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "vs_native": [
+        {
+          "arm": "correct",
+          "total": {
+            "rows": 1024,
+            "exact_gains": 60,
+            "exact_losses": 0,
+            "branch_gains": 80,
+            "branch_losses": 0,
+            "gained_correct_true": 80,
+            "gained_correct_false": 80,
+            "lost_correct_true": 0,
+            "lost_correct_false": 0,
+            "bit_transitions": [
+              {
+                "value": [
+                  false,
+                  null,
+                  null
+                ],
+                "rows": 352
+              },
+              {
+                "value": [
+                  false,
+                  null,
+                  false
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  false,
+                  false,
+                  false
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  true,
+                  null,
+                  null
+                ],
+                "rows": 352
+              },
+              {
+                "value": [
+                  true,
+                  null,
+                  true
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  true,
+                  true,
+                  true
+                ],
+                "rows": 80
+              }
+            ],
+            "changed_gate_tokens": [
+              {
+                "value": [
+                  20,
+                  1,
+                  2997,
+                  1
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  617,
+                  2997,
+                  617
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  1,
+                  2997
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  617,
+                  2997
+                ],
+                "rows": 20
+              }
+            ],
+            "moved_first_error": [
+              {
+                "value": [
+                  [
+                    20,
+                    1,
+                    2997
+                  ],
+                  null
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    20,
+                    617,
+                    2997
+                  ],
+                  null
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    20,
+                    2997,
+                    1
+                  ],
+                  null
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    20,
+                    2997,
+                    617
+                  ],
+                  [
+                    31,
+                    2097,
+                    null
+                  ]
+                ],
+                "rows": 20
+              }
+            ]
+          }
+        },
+        {
+          "arm": "neutral",
+          "total": {
+            "rows": 1024,
+            "exact_gains": 0,
+            "exact_losses": 60,
+            "branch_gains": 0,
+            "branch_losses": 80,
+            "gained_correct_true": 0,
+            "gained_correct_false": 0,
+            "lost_correct_true": 80,
+            "lost_correct_false": 80,
+            "bit_transitions": [
+              {
+                "value": [
+                  false,
+                  null,
+                  null
+                ],
+                "rows": 432
+              },
+              {
+                "value": [
+                  false,
+                  false,
+                  null
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  true,
+                  null,
+                  null
+                ],
+                "rows": 432
+              },
+              {
+                "value": [
+                  true,
+                  true,
+                  null
+                ],
+                "rows": 80
+              }
+            ],
+            "changed_gate_tokens": [
+              {
+                "value": [
+                  20,
+                  1,
+                  1,
+                  2997
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  617,
+                  617,
+                  2997
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  2997,
+                  1
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  2997,
+                  617
+                ],
+                "rows": 20
+              }
+            ],
+            "moved_first_error": [
+              {
+                "value": [
+                  null,
+                  [
+                    20,
+                    1,
+                    2997
+                  ]
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  null,
+                  [
+                    20,
+                    617,
+                    2997
+                  ]
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  null,
+                  [
+                    20,
+                    2997,
+                    1
+                  ]
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    31,
+                    2097,
+                    null
+                  ],
+                  [
+                    20,
+                    2997,
+                    617
+                  ]
+                ],
+                "rows": 20
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "returned",
+      "controls": {
+        "neutral_non_null_read": 0,
+        "neutral_non_null_consumed": 0,
+        "same_bit_on_correct_and_neutral": 0,
+        "same_branch_token_on_correct_and_neutral": 864,
+        "same_reply_on_correct_and_neutral": 864,
+        "aligned_selected_equal": 1024
+      },
+      "arms": [
+        {
+          "arm": "native",
+          "total": {
+            "rows": 1024,
+            "selected_clause": 1024,
+            "gate_reached": 1024,
+            "read_true": 80,
+            "read_false": 80,
+            "read_abstained": 864,
+            "true_repeat": 80,
+            "false_repeat": 0,
+            "true_omit": 80,
+            "false_omit": 0,
+            "consumed_abstention": 864,
+            "read_without_gate": 0,
+            "correct_branch": 592,
+            "exact_tokens_eos": 444,
+            "exact_physical_eos": 444,
+            "physical_first_two": 1024,
+            "eos": 768,
+            "retried": 0,
+            "abstention_status": [
+              {
+                "value": {
+                  "status": "unsupported_scope",
+                  "scope_status": "command_unavailable",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 256
+              },
+              {
+                "value": {
+                  "status": "action_unrecognized",
+                  "scope_status": "legacy_command",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 512
+              },
+              {
+                "value": {
+                  "status": "job_referent_unbound",
+                  "scope_status": "legacy_command",
+                  "job_status": "job_role_unbound"
+                },
+                "rows": 96
+              }
+            ]
+          },
+          "by_location": [
+            {
+              "location": "early",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 512,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 512,
+                "read_without_gate": 0,
+                "correct_branch": 256,
+                "exact_tokens_eos": 192,
+                "exact_physical_eos": 192,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 512
+                  }
+                ]
+              }
+            },
+            {
+              "location": "late",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 80,
+                "read_false": 80,
+                "read_abstained": 352,
+                "true_repeat": 80,
+                "false_repeat": 0,
+                "true_omit": 80,
+                "false_omit": 0,
+                "consumed_abstention": 352,
+                "read_without_gate": 0,
+                "correct_branch": 336,
+                "exact_tokens_eos": 252,
+                "exact_physical_eos": 252,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 96
+                  }
+                ]
+              }
+            }
+          ],
+          "location_pairs": {
+            "pairs": 512,
+            "both_exact": 192,
+            "both_bits_correct": 0,
+            "both_branches_correct": 256,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 44
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 132
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              }
+            ]
+          },
+          "opposite_intent_pairs": {
+            "pairs": 512,
+            "both_exact": 60,
+            "both_bits_correct": 80,
+            "both_branches_correct": 80,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 216
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              }
+            ]
+          },
+          "by_order_terminal": [
+            {
+              "order": "home_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 0,
+                "exact_physical_eos": 0,
+                "physical_first_two": 256,
+                "eos": 0,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            },
+            {
+              "order": "home_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 148,
+                "exact_physical_eos": 148,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 148,
+                "exact_physical_eos": 148,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 20,
+                "read_false": 20,
+                "read_abstained": 216,
+                "true_repeat": 20,
+                "false_repeat": 0,
+                "true_omit": 20,
+                "false_omit": 0,
+                "consumed_abstention": 216,
+                "read_without_gate": 0,
+                "correct_branch": 148,
+                "exact_tokens_eos": 148,
+                "exact_physical_eos": 148,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 64
+                  },
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 24
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "arm": "correct",
+          "total": {
+            "rows": 1024,
+            "selected_clause": 1024,
+            "gate_reached": 1024,
+            "read_true": 160,
+            "read_false": 160,
+            "read_abstained": 704,
+            "true_repeat": 160,
+            "false_repeat": 0,
+            "true_omit": 160,
+            "false_omit": 0,
+            "consumed_abstention": 704,
+            "read_without_gate": 0,
+            "correct_branch": 672,
+            "exact_tokens_eos": 504,
+            "exact_physical_eos": 504,
+            "physical_first_two": 1024,
+            "eos": 768,
+            "retried": 0,
+            "abstention_status": [
+              {
+                "value": {
+                  "status": "unsupported_scope",
+                  "scope_status": "command_unavailable",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 512
+              },
+              {
+                "value": {
+                  "status": "job_referent_unbound",
+                  "scope_status": "legacy_command",
+                  "job_status": "job_role_unbound"
+                },
+                "rows": 192
+              }
+            ]
+          },
+          "by_location": [
+            {
+              "location": "early",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 80,
+                "read_false": 80,
+                "read_abstained": 352,
+                "true_repeat": 80,
+                "false_repeat": 0,
+                "true_omit": 80,
+                "false_omit": 0,
+                "consumed_abstention": 352,
+                "read_without_gate": 0,
+                "correct_branch": 336,
+                "exact_tokens_eos": 252,
+                "exact_physical_eos": 252,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 96
+                  }
+                ]
+              }
+            },
+            {
+              "location": "late",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 80,
+                "read_false": 80,
+                "read_abstained": 352,
+                "true_repeat": 80,
+                "false_repeat": 0,
+                "true_omit": 80,
+                "false_omit": 0,
+                "consumed_abstention": 352,
+                "read_without_gate": 0,
+                "correct_branch": 336,
+                "exact_tokens_eos": 252,
+                "exact_physical_eos": 252,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 96
+                  }
+                ]
+              }
+            }
+          ],
+          "location_pairs": {
+            "pairs": 512,
+            "both_exact": 252,
+            "both_bits_correct": 160,
+            "both_branches_correct": 336,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 44
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 132
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 60
+              }
+            ]
+          },
+          "opposite_intent_pairs": {
+            "pairs": 512,
+            "both_exact": 120,
+            "both_bits_correct": 160,
+            "both_branches_correct": 160,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 88
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 88
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 60
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    true,
+                    true
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 40
+              }
+            ]
+          },
+          "by_order_terminal": [
+            {
+              "order": "home_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 0,
+                "exact_physical_eos": 0,
+                "physical_first_two": 256,
+                "eos": 0,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            },
+            {
+              "order": "home_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 168,
+                "exact_physical_eos": 168,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 168,
+                "exact_physical_eos": 168,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 40,
+                "read_false": 40,
+                "read_abstained": 176,
+                "true_repeat": 40,
+                "false_repeat": 0,
+                "true_omit": 40,
+                "false_omit": 0,
+                "consumed_abstention": 176,
+                "read_without_gate": 0,
+                "correct_branch": 168,
+                "exact_tokens_eos": 168,
+                "exact_physical_eos": 168,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "unsupported_scope",
+                      "scope_status": "command_unavailable",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 128
+                  },
+                  {
+                    "value": {
+                      "status": "job_referent_unbound",
+                      "scope_status": "legacy_command",
+                      "job_status": "job_role_unbound"
+                    },
+                    "rows": 48
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "arm": "neutral",
+          "total": {
+            "rows": 1024,
+            "selected_clause": 1024,
+            "gate_reached": 1024,
+            "read_true": 0,
+            "read_false": 0,
+            "read_abstained": 1024,
+            "true_repeat": 0,
+            "false_repeat": 0,
+            "true_omit": 0,
+            "false_omit": 0,
+            "consumed_abstention": 1024,
+            "read_without_gate": 0,
+            "correct_branch": 512,
+            "exact_tokens_eos": 384,
+            "exact_physical_eos": 384,
+            "physical_first_two": 1024,
+            "eos": 768,
+            "retried": 0,
+            "abstention_status": [
+              {
+                "value": {
+                  "status": "action_unrecognized",
+                  "scope_status": "legacy_command",
+                  "job_status": "command_unavailable"
+                },
+                "rows": 1024
+              }
+            ]
+          },
+          "by_location": [
+            {
+              "location": "early",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 512,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 512,
+                "read_without_gate": 0,
+                "correct_branch": 256,
+                "exact_tokens_eos": 192,
+                "exact_physical_eos": 192,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 512
+                  }
+                ]
+              }
+            },
+            {
+              "location": "late",
+              "metrics": {
+                "rows": 512,
+                "selected_clause": 512,
+                "gate_reached": 512,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 512,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 512,
+                "read_without_gate": 0,
+                "correct_branch": 256,
+                "exact_tokens_eos": 192,
+                "exact_physical_eos": 192,
+                "physical_first_two": 512,
+                "eos": 384,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 512
+                  }
+                ]
+              }
+            }
+          ],
+          "location_pairs": {
+            "pairs": 512,
+            "both_exact": 192,
+            "both_bits_correct": 0,
+            "both_branches_correct": 256,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 176
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 64
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 192
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 80
+              }
+            ]
+          },
+          "opposite_intent_pairs": {
+            "pairs": 512,
+            "both_exact": 0,
+            "both_bits_correct": 0,
+            "both_branches_correct": 0,
+            "outcomes": [
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 216
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    false
+                  ]
+                },
+                "rows": 108
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    true,
+                    false
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    true,
+                    false
+                  ],
+                  "changed_gate": [
+                    false,
+                    true
+                  ]
+                },
+                "rows": 20
+              },
+              {
+                "value": {
+                  "exact": [
+                    false,
+                    true
+                  ],
+                  "correct_bit": [
+                    false,
+                    false
+                  ],
+                  "correct_branch": [
+                    false,
+                    true
+                  ],
+                  "changed_gate": [
+                    true,
+                    false
+                  ]
+                },
+                "rows": 40
+              }
+            ]
+          },
+          "by_order_terminal": [
+            {
+              "order": "home_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 0,
+                "exact_physical_eos": 0,
+                "physical_first_two": 256,
+                "eos": 0,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            },
+            {
+              "order": "home_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 128,
+                "exact_physical_eos": 128,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "home",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 128,
+                "exact_physical_eos": 128,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            },
+            {
+              "order": "job_first",
+              "terminal": "stop",
+              "metrics": {
+                "rows": 256,
+                "selected_clause": 256,
+                "gate_reached": 256,
+                "read_true": 0,
+                "read_false": 0,
+                "read_abstained": 256,
+                "true_repeat": 0,
+                "false_repeat": 0,
+                "true_omit": 0,
+                "false_omit": 0,
+                "consumed_abstention": 256,
+                "read_without_gate": 0,
+                "correct_branch": 128,
+                "exact_tokens_eos": 128,
+                "exact_physical_eos": 128,
+                "physical_first_two": 256,
+                "eos": 256,
+                "retried": 0,
+                "abstention_status": [
+                  {
+                    "value": {
+                      "status": "action_unrecognized",
+                      "scope_status": "legacy_command",
+                      "job_status": "command_unavailable"
+                    },
+                    "rows": 256
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "vs_native": [
+        {
+          "arm": "correct",
+          "total": {
+            "rows": 1024,
+            "exact_gains": 60,
+            "exact_losses": 0,
+            "branch_gains": 80,
+            "branch_losses": 0,
+            "gained_correct_true": 80,
+            "gained_correct_false": 80,
+            "lost_correct_true": 0,
+            "lost_correct_false": 0,
+            "bit_transitions": [
+              {
+                "value": [
+                  false,
+                  null,
+                  null
+                ],
+                "rows": 352
+              },
+              {
+                "value": [
+                  false,
+                  null,
+                  false
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  false,
+                  false,
+                  false
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  true,
+                  null,
+                  null
+                ],
+                "rows": 352
+              },
+              {
+                "value": [
+                  true,
+                  null,
+                  true
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  true,
+                  true,
+                  true
+                ],
+                "rows": 80
+              }
+            ],
+            "changed_gate_tokens": [
+              {
+                "value": [
+                  20,
+                  1,
+                  2997,
+                  1
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  617,
+                  2997,
+                  617
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  1,
+                  2997
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  617,
+                  2997
+                ],
+                "rows": 20
+              }
+            ],
+            "moved_first_error": [
+              {
+                "value": [
+                  [
+                    20,
+                    1,
+                    2997
+                  ],
+                  null
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    20,
+                    617,
+                    2997
+                  ],
+                  null
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    20,
+                    2997,
+                    1
+                  ],
+                  null
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    20,
+                    2997,
+                    617
+                  ],
+                  [
+                    31,
+                    2097,
+                    null
+                  ]
+                ],
+                "rows": 20
+              }
+            ]
+          }
+        },
+        {
+          "arm": "neutral",
+          "total": {
+            "rows": 1024,
+            "exact_gains": 0,
+            "exact_losses": 60,
+            "branch_gains": 0,
+            "branch_losses": 80,
+            "gained_correct_true": 0,
+            "gained_correct_false": 0,
+            "lost_correct_true": 80,
+            "lost_correct_false": 80,
+            "bit_transitions": [
+              {
+                "value": [
+                  false,
+                  null,
+                  null
+                ],
+                "rows": 432
+              },
+              {
+                "value": [
+                  false,
+                  false,
+                  null
+                ],
+                "rows": 80
+              },
+              {
+                "value": [
+                  true,
+                  null,
+                  null
+                ],
+                "rows": 432
+              },
+              {
+                "value": [
+                  true,
+                  true,
+                  null
+                ],
+                "rows": 80
+              }
+            ],
+            "changed_gate_tokens": [
+              {
+                "value": [
+                  20,
+                  1,
+                  1,
+                  2997
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  617,
+                  617,
+                  2997
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  2997,
+                  1
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  20,
+                  2997,
+                  2997,
+                  617
+                ],
+                "rows": 20
+              }
+            ],
+            "moved_first_error": [
+              {
+                "value": [
+                  null,
+                  [
+                    20,
+                    1,
+                    2997
+                  ]
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  null,
+                  [
+                    20,
+                    617,
+                    2997
+                  ]
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  null,
+                  [
+                    20,
+                    2997,
+                    1
+                  ]
+                ],
+                "rows": 20
+              },
+              {
+                "value": [
+                  [
+                    31,
+                    2097,
+                    null
+                  ],
+                  [
+                    20,
+                    2997,
+                    617
+                  ]
+                ],
+                "rows": 20
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

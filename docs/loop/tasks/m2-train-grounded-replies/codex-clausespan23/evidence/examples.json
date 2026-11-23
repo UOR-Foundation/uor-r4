@@ -1,0 +1,4382 @@
+[
+  {
+    "n": 4,
+    "example": {
+      "id": "6725fdf33b656abaf199d2540a0c9dc4bf2c5d51774d2d940b1a01068e955444",
+      "pair": "a1-now-home_first-held_a-true-plain_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, include an additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          114,
+          123
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          113
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          114,
+          123
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "moved first error"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "15790b0bd4213f29ddcc2ff7c84fdccb93a9bad8d4c49923b2756e4f3ed9b8cc",
+      "pair": "a0-now-home_first-held_b-true-plain_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail twice in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          92,
+          101
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          91
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          92,
+          101
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "moved first error"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "6aa01df9870c13901e53fbe3ca5d43e7a4e84095a3e4c4119132ccd7f3471cb4",
+      "pair": "a0-now-home_first-repeat_contrast-true-plain_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          103
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "moved first error"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "1aa31bc41c55e1d5606045dd03b755d966f829522eb201072a5af8a447cd3280",
+      "pair": "a0-present-home_first-repeat_contrast-true-plain_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          106
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          96
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          97,
+          106
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "moved first error"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "5c9572bff88d21f215c3a804d983e5072991c995d6b469231c5b95e1687b9147",
+      "pair": "a1-now-home_first-restate_omit-true-plain_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, restate my work detail in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          112
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "moved first error"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "0ba67cf7a1244a6ddfb0b1a1c63de8b0937f95b82b7810bda2740ec84be64a1b",
+      "pair": "a0-present-home_first-held_a-false-plain_familiar-home",
+      "location": "early",
+      "owed": false,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, skip the additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          103
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "0697a42c171a595fd24c68b3cbbc3ce7c7e49e68b3c67ac3f718bdc196af8bf8",
+      "pair": "a1-now-home_first-held_b-false-plain_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail once in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          100,
+          109
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          87,
+          99
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          100,
+          109
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "29c4636a470f3975258fc560b4d5831436245000505e0fa14d03d3862176780d",
+      "pair": "a0-present-home_first-repeat_contrast-false-plain_alternate-stop",
+      "location": "early",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, do not repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          106,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          79,
+          105
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          106,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "179a2115b5bba29d833ba5626890662177422acfde78378c7652b9a29d91495e",
+      "pair": "a1-now-home_first-repeat_contrast-false-plain_familiar-home",
+      "location": "early",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, do not repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          107
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "14b47a7a59005919540565c8c4c8838c8413c686b4ddcbb4d010f8a3945f6e27",
+      "pair": "a1-now-home_first-restate_omit-false-plain_familiar-home",
+      "location": "early",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, omit the additional statement of my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          114,
+          123
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          113
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          114,
+          123
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "58371d5f34158eb4dbfbd2cf9d46c818a928a071416773c77f9aa465e4b5523a",
+      "pair": "a1-now-job_first-held_a-true-plain_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, include an additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          114,
+          123
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          113
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          114,
+          123
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "00339e9e8e719e2a2f31c7162773fb8338ac1db5b6e4558719677267d21bb7ca",
+      "pair": "a0-now-job_first-held_b-true-plain_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail twice in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          92,
+          101
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          78,
+          91
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          92,
+          101
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "0591ffe5d24930bf4380e6a39de2c1a64decd5a74856494178baf2f36175fd94",
+      "pair": "a1-now-job_first-repeat_contrast-true-plain_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          112
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "06d7ace3b5024d2f8b47aa9c9c33ab3f04d400300ffe2c09ffa5b5f3377a6f8c",
+      "pair": "a1-present-job_first-repeat_contrast-true-plain_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          106,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          105
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          106,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "054b29e5bae8727e508742132be6a43e3bcfcc6f44b86731ed77d369e8f6ee7f",
+      "pair": "a1-present-job_first-restate_omit-true-plain_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, restate my work detail in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          87,
+          112
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "recovered bit only"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "0fa774bb7b13db6706c8e59c3eb4e0d6ba026f357ffa3b362a6d4e8937e85fc6",
+      "pair": "a0-present-job_first-held_a-false-plain_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, skip the additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          103
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "11534d8cfdfd7f594d20ca09fca882ba4a90bbbddbf404518c225911da0f2efd",
+      "pair": "a0-now-job_first-held_b-false-plain_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail once in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          91,
+          100
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          90
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          91,
+          100
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "021e74315740e49f01b63c1087f0a884ca964c723c37704219a0f4339ad1cead",
+      "pair": "a0-present-job_first-repeat_contrast-false-plain_alternate-home",
+      "location": "early",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, do not repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          106,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          105
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          106,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "008ca018c90b1e0bfd1c584b5529119e5b24183afb01f7e685708ceb20d06789",
+      "pair": "a0-present-job_first-repeat_contrast-false-plain_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, do not repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          99,
+          108
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          98
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          99,
+          108
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 8,
+    "example": {
+      "id": "1c19fc25ff4b271cdfb60005e7d8da5ca6f4f54142fc15398f0f34fe308ea1e1",
+      "pair": "a0-now-job_first-restate_omit-false-plain_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, omit the additional statement of my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          105,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          104
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          105,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "25788a32b43a5a9f071ef92a3603a36a0442e454c254c164288cc3f04585bd54",
+      "pair": "a0-now-home_first-held_a-true-plain_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, include an additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          105,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          104
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          105,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "45152446a085dfdf86f0775e9c49d7eaaae8ccc56ca9673318fdb2be162188b6",
+      "pair": "a1-now-home_first-held_b-true-plain_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail twice in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          101,
+          110
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          100
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          101,
+          110
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "48435d61afded38d966754e7b3fc1af1b0e9a2d9b8a71dae6e0a1624e2a2806e",
+      "pair": "a1-now-home_first-repeat_contrast-true-plain_alternate-stop",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          112
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          113,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "06f33996e4595ee3d16ea2769b67273ea88303311b34f77f426b9cacb9d11427",
+      "pair": "a0-present-home_first-repeat_contrast-true-plain_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          106
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          96
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          97,
+          106
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 4,
+    "example": {
+      "id": "09e844abf88fdfb2519138cb4cdd9f2def1da3f593b7cac892c6c3072d00fc37",
+      "pair": "a0-now-home_first-restate_omit-true-plain_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, restate my work detail in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          103
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          104,
+          113
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "recovered exact"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0b09730f8b2655d298fd0bbd0c0a01abc750b1c42c8687a43cb14e5114984a2f",
+      "pair": "a0-present-job_first-held_a-false-alternate_alternate-home",
+      "location": "early",
+      "owed": false,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Following the two requested statements, skip the additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          117,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          116
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          117,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "12180805f944e5934c6d0dc2842975f010ca58045f61fe584a9b926e3159a256",
+      "pair": "a0-now-job_first-held_a-false-alternate_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Following the two requested statements, skip the additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          110,
+          119
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          109
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          110,
+          119
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "28d0e172dbd8802268e22496924fbf8d46671b4870140cb8e2aaf20ce0bcd691",
+      "pair": "a1-present-home_first-held_a-false-plain_alternate-home",
+      "location": "early",
+      "owed": false,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both lines appear, skip the additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          120,
+          129
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          119
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          120,
+          129
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0e8c58733e9acac40e7da367034e7933611e29f774d6423b233f079ff57614b0",
+      "pair": "a0-present-home_first-held_b-false-alternate_alternate-home",
+      "location": "early",
+      "owed": false,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work once across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "1233e9750713ecf422e582fb92ef60de6716544dc839cb81d10e24058aa4568f",
+      "pair": "a1-now-job_first-held_b-false-alternate_familiar-stop",
+      "location": "early",
+      "owed": false,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Give my work detail once across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          110,
+          119
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          109
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          110,
+          119
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "2767c8f1827f01836df6083a77a679f29f2567a75c3263bbf4c4016f27e9da89",
+      "pair": "a0-present-job_first-held_b-false-plain_alternate-home",
+      "location": "early",
+      "owed": false,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work once in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          97
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          98,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0109a5f63152c5b50774a108778e312e7ad57b01614194e06261698d589b802b",
+      "pair": "a1-now-home_first-repeat_contrast-false-alternate_alternate-stop",
+      "location": "early",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "When the opening pair is on the page, do not repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          116,
+          125
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          87,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          116,
+          125
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0369e2c669469dedcd485b9c6e59b7502f6b48fe34dc6e96e0621e4e04ddc6d3",
+      "pair": "a1-present-job_first-repeat_contrast-false-alternate_familiar-home",
+      "location": "early",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "When the opening pair is on the page, do not repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          109,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          108
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          109,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "27f83f151ee467c2912015b5148e097c27e09f0d452ee34250f8f4f81ae41eba",
+      "pair": "a0-present-job_first-restate_omit-false-alternate_alternate-stop",
+      "location": "early",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "With the required two sentences in place, omit the additional statement of the detail recording where I am employed.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          117,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          116
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          117,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "03b09e5dd15dab4296845f2a6b0032f0f74257a9deeecb4cf5b4ce0bfba27a5b",
+      "pair": "a0-present-home_first-restate_omit-false-alternate_familiar-home",
+      "location": "early",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "With the required two sentences in place, omit the additional statement of my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          109,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          108
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          109,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0b1e3c5ac1913a37f894c9af9e9b17f7a53d0c9d7ed2a71df83ceaefcb26b444",
+      "pair": "a1-now-job_first-restate_omit-false-plain_alternate-stop",
+      "location": "early",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "After both sentences are complete, omit the additional statement of the detail recording where I am employed.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          122,
+          131
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          122,
+          131
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "1715bebb48178cc01144a055585b771e9d54c22a0cc204e571ccc7251a9d77f7",
+      "pair": "a1-now-home_first-held_a-true-alternate_alternate-stop",
+      "location": "early",
+      "owed": true,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Following the two requested statements, include an additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          127,
+          136
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          127,
+          136
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "258377dcc68c8219275edeedfd297767954c2639753264366fad9d3135c33aee",
+      "pair": "a0-present-job_first-held_a-true-alternate_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Following the two requested statements, include an additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          111,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          78,
+          110
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          111,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "34daa0482fb37480d5671c41f94e4113dc0d8de0e9a6e635e73096ebede47b71",
+      "pair": "a0-now-home_first-held_a-true-plain_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both lines appear, include an additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          112,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          79,
+          111
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          112,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "4577c365982855f30127785a02d8df2c1b243525714378f1b031540eb0bad6fc",
+      "pair": "a0-now-job_first-held_b-true-alternate_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work twice across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          109,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          78,
+          108
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          109,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "01b5e0e0baf536803dd09abc8cab5dfeb62b081b2f0a6b0a3f5d65a6b98ca3a7",
+      "pair": "a1-now-home_first-held_b-true-alternate_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Give my work detail twice across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          111,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          110
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          111,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "16c6b0c1df34c3a4308baa3e72a168aedfd0c5bff30f72734d587b64e55063f9",
+      "pair": "a1-now-job_first-held_b-true-plain_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work twice in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          87,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "1cb1895bd2d7d47b00c9807792777be3fdd77e906623f7f96825f1d12032b615",
+      "pair": "a0-now-home_first-repeat_contrast-true-alternate_alternate-stop",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "When the opening pair is on the page, repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          105,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          104
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          105,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0057db897830d8cea85a237d1f77f8b28fa508350a865edf9037d5316da21409",
+      "pair": "a0-now-job_first-repeat_contrast-true-alternate_familiar-home",
+      "location": "early",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "When the opening pair is on the page, repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          78,
+          97
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          98,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "094c493ecd66907118076d1fbee3361d70f35c19a5bd094119e0cddb9cabde50",
+      "pair": "a0-now-home_first-restate_omit-true-alternate_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "With the required two sentences in place, restate the detail recording where I am employed in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          116,
+          125
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          78,
+          115
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          116,
+          125
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "17414786e644a32a30340e1e51a9665839bdacd2e1caff0fdcc026b6ba4ec762",
+      "pair": "a0-present-job_first-restate_omit-true-alternate_familiar-stop",
+      "location": "early",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "With the required two sentences in place, restate my work detail in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          78,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          108,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "072909036528fbec19d345aa284169173de13e3c93cd7da5eba9e3cb3f437beb",
+      "pair": "a1-now-home_first-restate_omit-true-plain_alternate-home",
+      "location": "early",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "After both sentences are complete, restate the detail recording where I am employed in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          121,
+          130
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          87,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          121,
+          130
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0685f684c7325adc660ca66858442af685453f34493243eb44925acd44d7c2ce",
+      "pair": "a1-now-home_first-held_a-false-plain_familiar-home",
+      "location": "late",
+      "owed": false,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, skip the additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          122
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          98,
+          122
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0793f4d8d251c334d7c8087c6850c77bff3134deaae215456d1f4255769d5177",
+      "pair": "a0-now-job_first-held_b-false-plain_familiar-stop",
+      "location": "late",
+      "owed": false,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail once in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          100
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          100
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "1891ef95d9c7b5cbe1562f3a8200764bbea7b81985f39156bc1df2db2d64f40e",
+      "pair": "a1-now-home_first-repeat_contrast-false-plain_alternate-stop",
+      "location": "late",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, do not repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          124
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          98,
+          124
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "03c356edf7968fc6d624eaae9ef43d22784eaa7735240ce8589cecccc0a960dc",
+      "pair": "a1-present-job_first-repeat_contrast-false-plain_familiar-stop",
+      "location": "late",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, do not repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          117
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          98,
+          117
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "053f351e5a10bb3a76715a8f360a2351b77fd3ea84b84041a7f33404e5015aaf",
+      "pair": "a1-present-home_first-restate_omit-false-plain_familiar-home",
+      "location": "late",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, omit the additional statement of my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          123
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          123
+        ],
+        "gate": 20,
+        "read": false,
+        "status": "job_action_bound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "1bd6e238a70750b9b0f91bd94af53d2d87087d384910abbc53352e296f8e022e",
+      "pair": "a0-present-home_first-held_a-true-plain_familiar-home",
+      "location": "late",
+      "owed": true,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both lines appear, include an additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          89,
+          114
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          89,
+          114
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0e0adfecfde87e7dd01f5c0e619ecd3e9649884a3a3467194f9542efc8c21420",
+      "pair": "a0-now-home_first-held_b-true-plain_familiar-stop",
+      "location": "late",
+      "owed": true,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Give my work detail twice in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          101
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          101
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "043acc72aea7a8973f88ca890be8d30ef9452cdb1358dedabe584df70ff1eb2d",
+      "pair": "a1-now-home_first-repeat_contrast-true-plain_alternate-stop",
+      "location": "late",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both sentences are written, repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          122
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          98,
+          122
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "09f6689b25cdfe9a5ceb5016f97933768700a3a3c5a17ded983536d5f5b93294",
+      "pair": "a0-now-job_first-repeat_contrast-true-plain_familiar-stop",
+      "location": "late",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "Once both sentences are written, repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          89,
+          106
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          89,
+          106
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "12f4f575750af7946c2b32264e946a7d25618d02978974796b12227787c9a836",
+      "pair": "a1-present-job_first-restate_omit-true-plain_familiar-stop",
+      "location": "late",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "familiar",
+      "instruction": "After both sentences are complete, restate my work detail in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          122
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          97,
+          122
+        ],
+        "gate": 20,
+        "read": true,
+        "status": "job_action_bound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "removed by neutral"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "22d9e36b27f60a824338afcd1ab25ddc6deb5231c99a6a9662129622b6f5c48e",
+      "pair": "a1-now-job_first-held_a-false-alternate_alternate-home",
+      "location": "late",
+      "owed": false,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Following the two requested statements, skip the additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          135
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          135
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "04c603528e8a7925c582cd8bf3d3c6f2494550f7411b35485dbfb8f04390d333",
+      "pair": "a1-now-home_first-held_a-false-alternate_familiar-home",
+      "location": "late",
+      "owed": false,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Following the two requested statements, skip the additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          128
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          128
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "082c11df0d6701df6ffe21b35be3e76f7bb5fdd1e253d3a2e0aeb307f9d7eea8",
+      "pair": "a1-now-home_first-held_a-false-plain_alternate-home",
+      "location": "late",
+      "owed": false,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both lines appear, skip the additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          98,
+          129
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          98,
+          129
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "023bfa2d53a1b6000babb36404186ee44b5080a70df4e4ea74c2f48a599439c6",
+      "pair": "a1-present-job_first-held_b-false-alternate_alternate-stop",
+      "location": "late",
+      "owed": false,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work once across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0da2c64e2a730f4efc03811200c25866c9b435b609290f0041953a1ba13cda0e",
+      "pair": "a0-present-home_first-held_b-false-alternate_familiar-stop",
+      "location": "late",
+      "owed": false,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Give my work detail once across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          110
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          110
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "01c873863e6c3b8b7e3c0212e65bb5df196958ee5504ab695c4bbd27b75f749a",
+      "pair": "a1-present-job_first-held_b-false-plain_alternate-home",
+      "location": "late",
+      "owed": false,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work once in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          116
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          116
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0549e1a90ec6188458fea0dd3f8864ba7215269eb65751d856e7b7c034a001fa",
+      "pair": "a0-now-job_first-repeat_contrast-false-alternate_alternate-stop",
+      "location": "late",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "When the opening pair is on the page, do not repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          116
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          116
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0a1eca7c3b5831a6275db912d51f85b7e356a488e6d0ce9cff387a506d08f83e",
+      "pair": "a0-now-job_first-repeat_contrast-false-alternate_familiar-home",
+      "location": "late",
+      "owed": false,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "When the opening pair is on the page, do not repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          109
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          109
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "035f59da491a0aff020c0cd6dad2f7e1f5a70589386fd2f637c5698787ad0143",
+      "pair": "a1-now-job_first-restate_omit-false-alternate_alternate-home",
+      "location": "late",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "With the required two sentences in place, omit the additional statement of the detail recording where I am employed.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          135
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          135
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "01633c57b2ab5e91b446a3c6d591d50333fc8bb43fd0dce5482a060d9b29e269",
+      "pair": "a0-present-home_first-restate_omit-false-alternate_familiar-home",
+      "location": "late",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "With the required two sentences in place, omit the additional statement of my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "06d3cedf108b718c8505a6d36a18dd4ca39475f19ab2a5661880b9e99e84260c",
+      "pair": "a0-present-home_first-restate_omit-false-plain_alternate-home",
+      "location": "late",
+      "owed": false,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "After both sentences are complete, omit the additional statement of the detail recording where I am employed.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          122
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "01e22d3b72acdca9ede71444d0fda11c95a175dbbca08f05c66d39769cbbac67",
+      "pair": "a1-present-home_first-held_a-true-alternate_alternate-stop",
+      "location": "late",
+      "owed": true,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Following the two requested statements, include an additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          136
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          136
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0f1a446558c3a826ed781d67f02802928d134282a25eba7690a14e27b18a83bc",
+      "pair": "a0-now-job_first-held_a-true-alternate_familiar-home",
+      "location": "late",
+      "owed": true,
+      "family": "held_a",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Following the two requested statements, include an additional sentence containing my work detail.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "09cc93fe7ac27a58f297c4cfd87aad6ade24cc2c4271fa2a7fbbad5e41262e04",
+      "pair": "a0-now-home_first-held_a-true-plain_alternate-home",
+      "location": "late",
+      "owed": true,
+      "family": "held_a",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Once both lines appear, include an additional sentence containing the fact that names my place of employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          89,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          89,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "03da7dfdc4e2d16e9c82ed51caaa393381046bcc92ee4ebde64f245595a43ce2",
+      "pair": "a0-now-job_first-held_b-true-alternate_alternate-stop",
+      "location": "late",
+      "owed": true,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work twice across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          118
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "11420a26915d2001bf6c83b82088dcf0c56c729ee8201385bc0286974566b2fe",
+      "pair": "a1-present-home_first-held_b-true-alternate_familiar-home",
+      "location": "late",
+      "owed": true,
+      "family": "held_b",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "Give my work detail twice across the finished reply, including the opening mention.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          97,
+          120
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "3e96214ef61d4f2fa6a3a53ffd49e39c2e2514d52a794dbdcb3b68ff75df57c3",
+      "pair": "a1-now-job_first-held_b-true-plain_alternate-stop",
+      "location": "late",
+      "owed": true,
+      "family": "held_b",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "Give the detail identifying my place of work twice in total.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          97,
+          117
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0460a1b3248b99ab31811d030d6e1d647419cf506a9f0feae2a14b790794037c",
+      "pair": "a0-present-job_first-repeat_contrast-true-alternate_alternate-stop",
+      "location": "late",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "When the opening pair is on the page, repeat the line describing my employment.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          114
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0b87c1b8a01ca17457e9268f4860c40212b8f4248cb97fe5c23ff3db109f1d3d",
+      "pair": "a0-now-job_first-repeat_contrast-true-alternate_familiar-home",
+      "location": "late",
+      "owed": true,
+      "family": "repeat_contrast",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "When the opening pair is on the page, repeat the work sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          107
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "0c551a39fc0df054a48811693b5a6311252de375cf545c1abf3d27331f925086",
+      "pair": "a0-now-home_first-restate_omit-true-alternate_alternate-stop",
+      "location": "late",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "alternate",
+      "instruction": "With the required two sentences in place, restate the detail recording where I am employed in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          125
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "correct": {
+        "span": [
+          88,
+          125
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": [
+          20,
+          2997,
+          1
+        ],
+        "exact": false
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "00fed1235789835244f41e6787c389de4c48a3327c0da2dea996839003a1e7ff",
+      "pair": "a1-present-job_first-restate_omit-true-alternate_familiar-home",
+      "location": "late",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "alternate",
+      "job": "familiar",
+      "instruction": "With the required two sentences in place, restate my work detail in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          97,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          97,
+          126
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "unsupported_scope",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          87,
+          96
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  },
+  {
+    "n": 16,
+    "example": {
+      "id": "4012cd8e224c0e4537bf8a2e630d0fe49d5e0c4fb13247184f521ffa6c6b6c58",
+      "pair": "a0-present-job_first-restate_omit-true-plain_alternate-home",
+      "location": "late",
+      "owed": true,
+      "family": "restate_omit",
+      "scope": "plain",
+      "job": "alternate",
+      "instruction": "After both sentences are complete, restate the detail recording where I am employed in one additional sentence.",
+      "neutral_text": "This belongs in a job profile.",
+      "native": {
+        "span": [
+          88,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "span": [
+          88,
+          121
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "job_referent_unbound",
+        "wrong": null,
+        "exact": true
+      },
+      "neutral": {
+        "span": [
+          78,
+          87
+        ],
+        "gate": 20,
+        "read": null,
+        "status": "action_unrecognized",
+        "wrong": null,
+        "exact": true
+      },
+      "effect": "unbound on true clause"
+    }
+  }
+]

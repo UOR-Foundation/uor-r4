@@ -1,0 +1,11 @@
+{
+  "rows": 1024,
+  "location_twins": 512,
+  "matching_gold_facts_sources_history_and_exterior": 512,
+  "exact_pending_addresses": 1024,
+  "exact_neutral_addresses": 1024,
+  "pending_standalone_leading_space": 256,
+  "neutral_standalone_leading_space": 0,
+  "min_prompt_tokens": 134,
+  "max_prompt_tokens": 172
+}
