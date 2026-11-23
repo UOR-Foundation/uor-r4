@@ -1,0 +1,170 @@
+{
+  "rows": 848,
+  "blocks": 8,
+  "conditions": [
+    {
+      "key": "absent",
+      "rows": 16
+    },
+    {
+      "key": "bound",
+      "rows": 576
+    },
+    {
+      "key": "competing_mixed_relation",
+      "rows": 16
+    },
+    {
+      "key": "competing_owned_referent",
+      "rows": 16
+    },
+    {
+      "key": "competing_referent",
+      "rows": 16
+    },
+    {
+      "key": "competing_same_relation",
+      "rows": 16
+    },
+    {
+      "key": "conflict",
+      "rows": 16
+    },
+    {
+      "key": "interrupted_referent",
+      "rows": 16
+    },
+    {
+      "key": "malformed",
+      "rows": 16
+    },
+    {
+      "key": "other_referent",
+      "rows": 16
+    },
+    {
+      "key": "overlapping_referent",
+      "rows": 16
+    },
+    {
+      "key": "prohibition",
+      "rows": 32
+    },
+    {
+      "key": "unbound",
+      "rows": 32
+    },
+    {
+      "key": "unsafe_double_negative",
+      "rows": 32
+    },
+    {
+      "key": "unsupported",
+      "rows": 16
+    }
+  ],
+  "competing_target_counts": [
+    {
+      "key": [
+        "competing_mixed_relation",
+        1
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        "competing_mixed_relation",
+        2
+      ],
+      "rows": 8
+    },
+    {
+      "key": [
+        "competing_owned_referent",
+        2
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "competing_referent",
+        2
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "competing_same_relation",
+        2
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "interrupted_referent",
+        2
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "overlapping_referent",
+        2
+      ],
+      "rows": 16
+    }
+  ],
+  "bound_predicates": [
+    {
+      "key": [
+        "at_least",
+        1,
+        "applies"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "at_least",
+        2,
+        "applies"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "at_least",
+        3,
+        "false"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "exactly",
+        1,
+        "false"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "exactly",
+        2,
+        "applies"
+      ],
+      "rows": 96
+    },
+    {
+      "key": [
+        "exactly",
+        3,
+        "false"
+      ],
+      "rows": 96
+    }
+  ],
+  "placement_pairs": 424,
+  "relation_pairs": 288,
+  "target_one_relation_pairs": 96
+}
