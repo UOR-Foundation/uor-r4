@@ -129,3 +129,17 @@ carry 55–83 openings. A wider rival set changing that metric to zero is either
 or an instrument fault; it should be resolved before this number is used.
 
 Unit (a) is spent: mechanism, below bar. Both files reverted; tree clean at `SHEET_RIVALS = 8`.
+
+## Control: unit (a) is void
+
+Slow selector at 8 rivals, same data, seed and flags, 2,048 steps: bits **6.648**, openings 45/642 at
+1,024 and 74/642 at 2,048. The path keeps the opening readout alive, so the zero in the 32-rival run
+belongs to the rival count, not the selector.
+
+At fixed 8 rivals the selector path alone changes the result by **0.155 bits** (fast 6.803 vs slow
+6.648). Unit (a)'s 0.24 improvement is under twice that, with the opening readout dead in the wider
+run. So 0.24 cannot be attributed to the negative width: unit (a) is an instrument artifact.
+
+What this leaves: widening the negative set is untested, not refuted. Testing it cleanly needs the
+fused selector extended past 8 so that rival count varies with the path held fixed, and the opening
+metric explained at 32. Both belong to unit (b)'s instrument check.
