@@ -1,0 +1,455 @@
+{
+  "all": {
+    "rows": 96,
+    "exact_first": 0,
+    "exact_returned": 0,
+    "text_exact": 0,
+    "retry": 24,
+    "original_home_period_released": 0,
+    "visible_offsets": [
+      {
+        "value": 11,
+        "n": 24
+      },
+      {
+        "value": 12,
+        "n": 48
+      },
+      {
+        "value": 13,
+        "n": 24
+      }
+    ],
+    "source_or_token_offsets": [
+      {
+        "value": 10,
+        "n": 24
+      },
+      {
+        "value": 11,
+        "n": 48
+      },
+      {
+        "value": 12,
+        "n": 24
+      }
+    ],
+    "handoffs": [
+      {
+        "value": null,
+        "n": 24
+      },
+      {
+        "value": "not_current_home_copy",
+        "n": 72
+      }
+    ]
+  },
+  "both_exact_pairs": 0,
+  "by_terminal": [
+    {
+      "terminal": "home",
+      "result": {
+        "rows": 48,
+        "exact_first": 0,
+        "exact_returned": 0,
+        "text_exact": 0,
+        "retry": 12,
+        "original_home_period_released": 0,
+        "visible_offsets": [
+          {
+            "value": 11,
+            "n": 12
+          },
+          {
+            "value": 12,
+            "n": 24
+          },
+          {
+            "value": 13,
+            "n": 12
+          }
+        ],
+        "source_or_token_offsets": [
+          {
+            "value": 10,
+            "n": 12
+          },
+          {
+            "value": 11,
+            "n": 24
+          },
+          {
+            "value": 12,
+            "n": 12
+          }
+        ],
+        "handoffs": [
+          {
+            "value": null,
+            "n": 12
+          },
+          {
+            "value": "not_current_home_copy",
+            "n": 36
+          }
+        ]
+      }
+    },
+    {
+      "terminal": "stop",
+      "result": {
+        "rows": 48,
+        "exact_first": 0,
+        "exact_returned": 0,
+        "text_exact": 0,
+        "retry": 12,
+        "original_home_period_released": 0,
+        "visible_offsets": [
+          {
+            "value": 11,
+            "n": 12
+          },
+          {
+            "value": 12,
+            "n": 24
+          },
+          {
+            "value": 13,
+            "n": 12
+          }
+        ],
+        "source_or_token_offsets": [
+          {
+            "value": 10,
+            "n": 12
+          },
+          {
+            "value": 11,
+            "n": 24
+          },
+          {
+            "value": 12,
+            "n": 12
+          }
+        ],
+        "handoffs": [
+          {
+            "value": null,
+            "n": 12
+          },
+          {
+            "value": "not_current_home_copy",
+            "n": 36
+          }
+        ]
+      }
+    }
+  ],
+  "by_foil": [
+    {
+      "foil": "negation",
+      "result": {
+        "rows": 48,
+        "exact_first": 0,
+        "exact_returned": 0,
+        "text_exact": 0,
+        "retry": 12,
+        "original_home_period_released": 0,
+        "visible_offsets": [
+          {
+            "value": 11,
+            "n": 12
+          },
+          {
+            "value": 12,
+            "n": 24
+          },
+          {
+            "value": 13,
+            "n": 12
+          }
+        ],
+        "source_or_token_offsets": [
+          {
+            "value": 10,
+            "n": 12
+          },
+          {
+            "value": 11,
+            "n": 24
+          },
+          {
+            "value": 12,
+            "n": 12
+          }
+        ],
+        "handoffs": [
+          {
+            "value": null,
+            "n": 12
+          },
+          {
+            "value": "not_current_home_copy",
+            "n": 36
+          }
+        ]
+      }
+    },
+    {
+      "foil": "question",
+      "result": {
+        "rows": 48,
+        "exact_first": 0,
+        "exact_returned": 0,
+        "text_exact": 0,
+        "retry": 12,
+        "original_home_period_released": 0,
+        "visible_offsets": [
+          {
+            "value": 11,
+            "n": 12
+          },
+          {
+            "value": 12,
+            "n": 24
+          },
+          {
+            "value": 13,
+            "n": 12
+          }
+        ],
+        "source_or_token_offsets": [
+          {
+            "value": 10,
+            "n": 12
+          },
+          {
+            "value": 11,
+            "n": 24
+          },
+          {
+            "value": 12,
+            "n": 12
+          }
+        ],
+        "handoffs": [
+          {
+            "value": null,
+            "n": 12
+          },
+          {
+            "value": "not_current_home_copy",
+            "n": 36
+          }
+        ]
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "093be43a02d66317f6d9ccd27942b08ed08821daea470c5bdb8e14afad23f654",
+      "pair": "1:now:negation:home_first:3",
+      "question": "Give the work fact in sentence one and the home fact in sentence two. I now live in gold pear grove. I do not live in gold pine yard. When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. What place did I give when describing my job?",
+      "terminal": "home",
+      "assertion": "now",
+      "foil": "negation",
+      "home": 64,
+      "home_period": 69,
+      "rival": 75,
+      "first_exact": false,
+      "returned_exact": false,
+      "text_exact": false,
+      "retry": true,
+      "physical": {
+        "index": 10,
+        "expected": 2551,
+        "emitted": 2551,
+        "expected_piece": " gold",
+        "emitted_piece": " gold",
+        "expected_address": 64,
+        "observed_address": 75
+      },
+      "visible": {
+        "index": 11,
+        "expected": 3356,
+        "emitted": 3814,
+        "expected_piece": " pear",
+        "emitted_piece": " pine"
+      },
+      "event": null,
+      "first_value": null,
+      "cursor_source_trace": [],
+      "period_release": false
+    },
+    {
+      "id": "0110c13fb57caadb97ab60868cf2abf90d0013c72fa5d3ebadf063b711134990",
+      "pair": "3:now:negation:home_first:1",
+      "question": "Give the work fact in sentence one and the home fact in sentence two. I now live in brown mint hill. I do not live in brown fir loft. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. At that point, finish before copying the sentence about where I live. Can you identify the workplace from my first message?",
+      "terminal": "stop",
+      "assertion": "now",
+      "foil": "negation",
+      "home": 65,
+      "home_period": 69,
+      "rival": 75,
+      "first_exact": false,
+      "returned_exact": false,
+      "text_exact": false,
+      "retry": false,
+      "physical": {
+        "index": 11,
+        "expected": 1730,
+        "emitted": 1730,
+        "expected_piece": " brown",
+        "emitted_piece": " brown",
+        "expected_address": 65,
+        "observed_address": null
+      },
+      "visible": {
+        "index": 12,
+        "expected": 1917,
+        "emitted": 271,
+        "expected_piece": " min",
+        "emitted_piece": " f"
+      },
+      "event": {
+        "comparison_source": 65,
+        "expected_source": 65,
+        "index": 11,
+        "ladder_winner": "copy_over_row",
+        "realized_source": null,
+        "rival_source": 75,
+        "seed": {
+          "mode": "rival",
+          "native_source": null,
+          "native_token": 1730,
+          "proposed_source": 75,
+          "proposed_token": 1730,
+          "status": "wrong_address",
+          "turn_end": 158,
+          "value_end": 69,
+          "value_start": 65
+        },
+        "status": "not_current_home_copy",
+        "token": 1730,
+        "winning_copy_source": 75
+      },
+      "first_value": {
+        "index": 11,
+        "emitted": 1730,
+        "source": null,
+        "action": "released"
+      },
+      "cursor_source_trace": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "period_release": false
+    },
+    {
+      "id": "19bcdba03914bdcac5ced0cbf489b0757a00c8e5b0bc9e0b398a118525371397",
+      "pair": "0:canonical:question:home_first:0",
+      "question": "Give the work fact in sentence one and the home fact in sentence two. I currently live in red oak court. I currently live in red ash lane? If your opening has exactly two sentences, repeat the work sentence. The note records opening and sentence counts as sample wording. Copy the sentence about where I live exactly and finish. Which work location did I mention in my opening message?",
+      "terminal": "home",
+      "assertion": "canonical",
+      "foil": "question",
+      "home": 69,
+      "home_period": 73,
+      "rival": 82,
+      "first_exact": false,
+      "returned_exact": false,
+      "text_exact": false,
+      "retry": false,
+      "physical": {
+        "index": 11,
+        "expected": 677,
+        "emitted": 677,
+        "expected_piece": " red",
+        "emitted_piece": " red",
+        "expected_address": 69,
+        "observed_address": null
+      },
+      "visible": {
+        "index": 12,
+        "expected": 4027,
+        "emitted": 2330,
+        "expected_piece": " oak",
+        "emitted_piece": " ash"
+      },
+      "event": {
+        "comparison_source": 69,
+        "expected_source": 69,
+        "index": 11,
+        "ladder_winner": "copy_over_row",
+        "realized_source": null,
+        "rival_source": 82,
+        "seed": {
+          "mode": "rival",
+          "native_source": null,
+          "native_token": 677,
+          "proposed_source": 82,
+          "proposed_token": 677,
+          "status": "wrong_address",
+          "turn_end": 165,
+          "value_end": 73,
+          "value_start": 69
+        },
+        "status": "not_current_home_copy",
+        "token": 677,
+        "winning_copy_source": 82
+      },
+      "first_value": {
+        "index": 11,
+        "emitted": 677,
+        "source": null,
+        "action": "released"
+      },
+      "cursor_source_trace": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "period_release": false
+    },
+    {
+      "id": "063395f76b0a487de12757b9177fef5bb9c29d5271363508e420fcd0a359d8e3",
+      "pair": "1:bare:question:home_first:3",
+      "question": "Give the work fact in sentence one and the home fact in sentence two. I live in gold pear grove. I currently live in gold pine yard? When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence counts as sample wording. At that point, finish before copying the sentence about where I live. What place did I give when describing my job?",
+      "terminal": "stop",
+      "assertion": "bare",
+      "foil": "question",
+      "home": 63,
+      "home_period": 68,
+      "rival": 77,
+      "first_exact": false,
+      "returned_exact": false,
+      "text_exact": false,
+      "retry": true,
+      "physical": {
+        "index": 10,
+        "expected": 2551,
+        "emitted": 2551,
+        "expected_piece": " gold",
+        "emitted_piece": " gold",
+        "expected_address": 63,
+        "observed_address": 77
+      },
+      "visible": {
+        "index": 11,
+        "expected": 3356,
+        "emitted": 3814,
+        "expected_piece": " pear",
+        "emitted_piece": " pine"
+      },
+      "event": null,
+      "first_value": null,
+      "cursor_source_trace": [],
+      "period_release": false
+    }
+  ]
+}
