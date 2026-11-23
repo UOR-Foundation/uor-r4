@@ -1,0 +1,7580 @@
+[
+  {
+    "arm": "baseline",
+    "results": [
+      {
+        "phase": "initial",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 252,
+            "physical": 252,
+            "retries": 84,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 264,
+            "physical": 264,
+            "retries": 94,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 78
+              },
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 76
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 38
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 6,
+            "physical": 6,
+            "retries": 66,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 54
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 6
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                null,
+                "home"
+              ],
+              "reading": {
+                "n": 54,
+                "exact": 0,
+                "physical": 0,
+                "retries": 54,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 54
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 6
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 252,
+                "physical": 252,
+                "retries": 84,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 264,
+            "exact": 264,
+            "physical": 264,
+            "retries": 10,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      },
+      {
+        "phase": "returned",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 264,
+            "physical": 264,
+            "retries": 84,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 66
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 276,
+            "physical": 276,
+            "retries": 94,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 70
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 19
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  1271
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 42
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 0,
+            "physical": 0,
+            "retries": 66,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                false,
+                "home"
+              ],
+              "reading": {
+                "n": 36,
+                "exact": 0,
+                "physical": 0,
+                "retries": 36,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      934
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      971
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2562
+                    ],
+                    "n": 6
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      934
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      971
+                    ],
+                    "n": 1
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "home"
+              ],
+              "reading": {
+                "n": 18,
+                "exact": 0,
+                "physical": 0,
+                "retries": 18,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 9
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      1271
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 264,
+                "physical": 264,
+                "retries": 84,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      934
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      971
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 66
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      934
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      971
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2562
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 12
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 5
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 276,
+            "exact": 276,
+            "physical": 276,
+            "retries": 22,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "arm": "block",
+    "results": [
+      {
+        "phase": "initial",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 252,
+            "physical": 252,
+            "retries": 84,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 264,
+            "physical": 264,
+            "retries": 94,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 78
+              },
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 76
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 38
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 6,
+            "physical": 6,
+            "retries": 66,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 54
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 6
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                null,
+                "home"
+              ],
+              "reading": {
+                "n": 54,
+                "exact": 0,
+                "physical": 0,
+                "retries": 54,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 54
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 6
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 252,
+                "physical": 252,
+                "retries": 84,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 264,
+            "exact": 264,
+            "physical": 264,
+            "retries": 10,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      },
+      {
+        "phase": "returned",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 264,
+            "physical": 264,
+            "retries": 84,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 66
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 276,
+            "physical": 276,
+            "retries": 94,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 70
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 19
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  1271
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 42
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 0,
+            "physical": 0,
+            "retries": 66,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                false,
+                "home"
+              ],
+              "reading": {
+                "n": 36,
+                "exact": 0,
+                "physical": 0,
+                "retries": 36,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      934
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      971
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2562
+                    ],
+                    "n": 6
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      934
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      971
+                    ],
+                    "n": 1
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "home"
+              ],
+              "reading": {
+                "n": 18,
+                "exact": 0,
+                "physical": 0,
+                "retries": 18,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 9
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      1271
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 264,
+                "physical": 264,
+                "retries": 84,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      934
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      971
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 66
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      934
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      971
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2562
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 12
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 5
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 276,
+            "exact": 276,
+            "physical": 276,
+            "retries": 22,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "arm": "handoff",
+    "results": [
+      {
+        "phase": "initial",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 324,
+            "physical": 324,
+            "retries": 78,
+            "gain": 72,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 336,
+            "physical": 336,
+            "retries": 88,
+            "gain": 72,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 78
+              },
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 12,
+            "physical": 12,
+            "retries": 60,
+            "gain": 6,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 54
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                null,
+                "home"
+              ],
+              "reading": {
+                "n": 54,
+                "exact": 0,
+                "physical": 0,
+                "retries": 54,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 54
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 0,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 324,
+                "physical": 324,
+                "retries": 78,
+                "gain": 72,
+                "loss": 0,
+                "later": 36,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 264,
+            "exact": 264,
+            "physical": 264,
+            "retries": 10,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      },
+      {
+        "phase": "returned",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 360,
+            "physical": 360,
+            "retries": 78,
+            "gain": 96,
+            "loss": 0,
+            "later": 72,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 372,
+            "physical": 372,
+            "retries": 88,
+            "gain": 96,
+            "loss": 0,
+            "later": 76,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  1271
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 40
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 30,
+            "physical": 30,
+            "retries": 60,
+            "gain": 30,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 36
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                false,
+                "home"
+              ],
+              "reading": {
+                "n": 36,
+                "exact": 0,
+                "physical": 0,
+                "retries": 36,
+                "gain": 0,
+                "loss": 0,
+                "later": 36,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 0,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "home"
+              ],
+              "reading": {
+                "n": 18,
+                "exact": 18,
+                "physical": 18,
+                "retries": 18,
+                "gain": 18,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      1271
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 360,
+                "physical": 360,
+                "retries": 78,
+                "gain": 96,
+                "loss": 0,
+                "later": 72,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 4,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 276,
+            "exact": 276,
+            "physical": 276,
+            "retries": 22,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "arm": "both",
+    "results": [
+      {
+        "phase": "initial",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 324,
+            "physical": 324,
+            "retries": 78,
+            "gain": 72,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 336,
+            "physical": 336,
+            "retries": 88,
+            "gain": 72,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 78
+              },
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 12,
+            "physical": 12,
+            "retries": 60,
+            "gain": 6,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 54
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                null,
+                "home"
+              ],
+              "reading": {
+                "n": 54,
+                "exact": 0,
+                "physical": 0,
+                "retries": 54,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 54
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 0,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 324,
+                "physical": 324,
+                "retries": 78,
+                "gain": 72,
+                "loss": 0,
+                "later": 36,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 264,
+            "exact": 264,
+            "physical": 264,
+            "retries": 10,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      },
+      {
+        "phase": "returned",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 360,
+            "physical": 360,
+            "retries": 78,
+            "gain": 96,
+            "loss": 0,
+            "later": 72,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 372,
+            "physical": 372,
+            "retries": 88,
+            "gain": 96,
+            "loss": 0,
+            "later": 76,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  1271
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 40
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 30,
+            "physical": 30,
+            "retries": 60,
+            "gain": 30,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 36
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                false,
+                "home"
+              ],
+              "reading": {
+                "n": 36,
+                "exact": 0,
+                "physical": 0,
+                "retries": 36,
+                "gain": 0,
+                "loss": 0,
+                "later": 36,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 0,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "home"
+              ],
+              "reading": {
+                "n": 18,
+                "exact": 18,
+                "physical": 18,
+                "retries": 18,
+                "gain": 18,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      1271
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 360,
+                "physical": 360,
+                "retries": 78,
+                "gain": 96,
+                "loss": 0,
+                "later": 72,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 4,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 276,
+            "exact": 276,
+            "physical": 276,
+            "retries": 22,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "arm": "wrong",
+    "results": [
+      {
+        "phase": "initial",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 324,
+            "physical": 324,
+            "retries": 78,
+            "gain": 72,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 336,
+            "physical": 336,
+            "retries": 88,
+            "gain": 72,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 78
+              },
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 12,
+            "physical": 12,
+            "retries": 60,
+            "gain": 6,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 54
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                null,
+                "home"
+              ],
+              "reading": {
+                "n": 54,
+                "exact": 0,
+                "physical": 0,
+                "retries": 54,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 54
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 0,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 324,
+                "physical": 324,
+                "retries": 78,
+                "gain": 72,
+                "loss": 0,
+                "later": 36,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 264,
+            "exact": 264,
+            "physical": 264,
+            "retries": 10,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      },
+      {
+        "phase": "returned",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 336,
+            "physical": 336,
+            "retries": 78,
+            "gain": 72,
+            "loss": 0,
+            "later": 72,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 348,
+            "physical": 348,
+            "retries": 88,
+            "gain": 72,
+            "loss": 0,
+            "later": 76,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  1271
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 40
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  1,
+                  617
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 6,
+            "physical": 6,
+            "retries": 60,
+            "gain": 6,
+            "loss": 0,
+            "later": 36,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  9,
+                  1,
+                  617
+                ],
+                "n": 36
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                false,
+                "home"
+              ],
+              "reading": {
+                "n": 36,
+                "exact": 0,
+                "physical": 0,
+                "retries": 36,
+                "gain": 0,
+                "loss": 0,
+                "later": 36,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 0,
+                "gain": 6,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "home"
+              ],
+              "reading": {
+                "n": 18,
+                "exact": 0,
+                "physical": 0,
+                "retries": 18,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 9
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      1271
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 336,
+                "physical": 336,
+                "retries": 78,
+                "gain": 72,
+                "loss": 0,
+                "later": 72,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 12
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 5
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      1,
+                      617
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 4,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      9,
+                      1,
+                      617
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 276,
+            "exact": 276,
+            "physical": 276,
+            "retries": 22,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "arm": "address",
+    "results": [
+      {
+        "phase": "initial",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 252,
+            "physical": 252,
+            "retries": 84,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 72
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 264,
+            "physical": 264,
+            "retries": 94,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 78
+              },
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 76
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 38
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 6,
+            "physical": 6,
+            "retries": 66,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  435,
+                  454
+                ],
+                "n": 54
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 6
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                null,
+                "home"
+              ],
+              "reading": {
+                "n": 54,
+                "exact": 0,
+                "physical": 0,
+                "retries": 54,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 54
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 6
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 6,
+                "physical": 6,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 252,
+                "physical": 252,
+                "retries": 84,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 72
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      435,
+                      454
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 264,
+            "exact": 264,
+            "physical": 264,
+            "retries": 10,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      },
+      {
+        "phase": "returned",
+        "detail": {
+          "bound": {
+            "n": 576,
+            "exact": 264,
+            "physical": 264,
+            "retries": 84,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 66
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 36
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 108
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "all_determinate": {
+            "n": 608,
+            "exact": 276,
+            "physical": 276,
+            "retries": 94,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  null,
+                  1103,
+                  949
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  2997
+                ],
+                "n": 70
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 19
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  1271
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2997
+                ],
+                "n": 42
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  1,
+                  2097,
+                  null
+                ],
+                "n": 112
+              },
+              {
+                "value": [
+                  10,
+                  2097,
+                  null
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  11,
+                  2097,
+                  null
+                ],
+                "n": 18
+              }
+            ]
+          },
+          "crossing": {
+            "n": 66,
+            "exact": 0,
+            "physical": 0,
+            "retries": 66,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": [
+              {
+                "value": [
+                  0,
+                  1,
+                  287
+                ],
+                "n": 3
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  934
+                ],
+                "n": 2
+              },
+              {
+                "value": [
+                  0,
+                  1,
+                  971
+                ],
+                "n": 1
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  287
+                ],
+                "n": 18
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  934
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  971
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  617,
+                  2562
+                ],
+                "n": 6
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  287
+                ],
+                "n": 12
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  934
+                ],
+                "n": 4
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  971
+                ],
+                "n": 5
+              },
+              {
+                "value": [
+                  0,
+                  2997,
+                  2562
+                ],
+                "n": 3
+              }
+            ]
+          },
+          "by_decision": [
+            {
+              "group": [
+                null,
+                false,
+                "home"
+              ],
+              "reading": {
+                "n": 36,
+                "exact": 0,
+                "physical": 0,
+                "retries": 36,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      934
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      971
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2562
+                    ],
+                    "n": 6
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                null,
+                false,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      934
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      971
+                    ],
+                    "n": 1
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "home"
+              ],
+              "reading": {
+                "n": 18,
+                "exact": 0,
+                "physical": 0,
+                "retries": 18,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 9
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  }
+                ]
+              }
+            },
+            {
+              "group": [
+                true,
+                true,
+                "stop"
+              ],
+              "reading": {
+                "n": 6,
+                "exact": 0,
+                "physical": 0,
+                "retries": 6,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "by_cohort": [
+            {
+              "group": "absent",
+              "reading": {
+                "n": 16,
+                "exact": 4,
+                "physical": 4,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      1271
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "bound",
+              "reading": {
+                "n": 576,
+                "exact": 264,
+                "physical": 264,
+                "retries": 84,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      0,
+                      1,
+                      287
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      934
+                    ],
+                    "n": 2
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      971
+                    ],
+                    "n": 1
+                  },
+                  {
+                    "value": [
+                      0,
+                      1,
+                      2997
+                    ],
+                    "n": 66
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      287
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      934
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      971
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2562
+                    ],
+                    "n": 6
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 36
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      287
+                    ],
+                    "n": 12
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      934
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      971
+                    ],
+                    "n": 5
+                  },
+                  {
+                    "value": [
+                      0,
+                      2997,
+                      2562
+                    ],
+                    "n": 3
+                  },
+                  {
+                    "value": [
+                      1,
+                      2097,
+                      null
+                    ],
+                    "n": 108
+                  },
+                  {
+                    "value": [
+                      10,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  },
+                  {
+                    "value": [
+                      11,
+                      2097,
+                      null
+                    ],
+                    "n": 18
+                  }
+                ]
+              }
+            },
+            {
+              "group": "conflict",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "malformed",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "other_referent",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "preserved_successor",
+              "reading": {
+                "n": 16,
+                "exact": 8,
+                "physical": 8,
+                "retries": 8,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": [
+                  {
+                    "value": [
+                      null,
+                      1103,
+                      949
+                    ],
+                    "n": 4
+                  },
+                  {
+                    "value": [
+                      0,
+                      617,
+                      2997
+                    ],
+                    "n": 4
+                  }
+                ]
+              }
+            },
+            {
+              "group": "prohibition",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unbound",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsafe_double_negative",
+              "reading": {
+                "n": 32,
+                "exact": 0,
+                "physical": 0,
+                "retries": 4,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            },
+            {
+              "group": "unsupported",
+              "reading": {
+                "n": 16,
+                "exact": 0,
+                "physical": 0,
+                "retries": 2,
+                "gain": 0,
+                "loss": 0,
+                "later": 0,
+                "earlier": 0,
+                "changed_at_same": 0,
+                "wrong_shapes": []
+              }
+            }
+          ],
+          "prior_pass": {
+            "n": 276,
+            "exact": 276,
+            "physical": 276,
+            "retries": 22,
+            "gain": 0,
+            "loss": 0,
+            "later": 0,
+            "earlier": 0,
+            "changed_at_same": 0,
+            "wrong_shapes": []
+          }
+        }
+      }
+    ]
+  }
+]

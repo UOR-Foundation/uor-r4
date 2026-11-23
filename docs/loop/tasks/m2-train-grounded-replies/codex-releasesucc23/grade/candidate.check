@@ -1,0 +1,2 @@
+test conjunction::pending_action::release_successor::tests::release_protects_native_next_into_an_addressed_fact ... ok
+fc18abbc4c613c5492668691aafdd035bf2ae6762f9a086bd23d6febfe3a6576  target/release/direct-retry-writer
