@@ -882,7 +882,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
       const rtLinux = await window.electron.ipcRenderer.invoke('terminal:get-runtime');
       const openLinux = await window.electron.ipcRenderer.invoke('terminal:open', { appId: ${mvmCheck.appId}, cols: 80, rows: 24 });
       const res = await window.__uorR4.linuxExec(
-        'uname -sr && ls -la /workspace && printf "from-linux-618" > /workspace/linux_note.txt',
+        'uname -sr && ls -la /workspace && mkdir -p /workspace/app2_only_dir && printf "nested" > /workspace/app2_only_dir/nested.txt && printf "from-linux-618" > /workspace/linux_note.txt',
         ${mvmCheck.appId},
         { timeoutMs: 30000 }
       );
@@ -895,7 +895,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
       const openMvm = await window.electron.ipcRenderer.invoke('terminal:open', { appId: ${mvmCheck.appId}, cols: 80, rows: 24 });
       await window.electron.ipcRenderer.invoke('terminal:set-runtime', { mode: 'linux', appId: ${mvmCheck.appId} });
       const crossAppSwitch = await window.__uorR4.linuxExec(
-        'ls -1 /workspace',
+        'ls -1a /workspace',
         ${promoted.appId},
         { timeoutMs: 20000 }
       );
@@ -915,7 +915,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   assert(linuxCheck.res.stdout.includes('uor-probe.txt') || linuxCheck.res.stdout.includes('package.json') || linuxCheck.res.stdout.includes('src'), `Expected Studio files inside /workspace: ${linuxCheck.res.stdout}`);
   assert(linuxCheck.syncedFile === 'from-linux-618', `9p -> IndexedDB sync failed: ${JSON.stringify(linuxCheck)}`);
   assert(linuxCheck.rtMvm.mode === 'mvm' && linuxCheck.openMvm.sessionId.startsWith('mvm-'), `MVM runtime toggle failed`);
-  assert(!linuxCheck.crossAppSwitch.stdout.includes('linux_note.txt'), `Cross-app /workspace bleed detected: ${linuxCheck.crossAppSwitch.stdout}`);
+  assert(!linuxCheck.crossAppSwitch.stdout.includes('linux_note.txt') && !linuxCheck.crossAppSwitch.stdout.includes('app2_only_dir'), `Cross-app /workspace file or dir bleed detected: ${linuxCheck.crossAppSwitch.stdout}`);
   assert(linuxCheck.promotedHasApp2File == null, `Cross-app IndexedDB bleed detected into promoted app: ${linuxCheck.promotedHasApp2File}`);
 
   // 8. Check 7: Real browser-native GitHub flow (ChaCha20-Poly1305 vault, clone, diff, CAS push, conflict, pull).

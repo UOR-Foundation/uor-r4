@@ -98,6 +98,21 @@ function ensureFs9pDir(fs9p, dirPath) {
   return parentId;
 }
 
+function delete9pEntry(fs9p, relPath) {
+  const clean = normalizeRelPath(relPath);
+  if (!clean) return false;
+  const info = fs9p.SearchPath('/' + clean);
+  if (info.id === -1 || info.parentid === -1) return false;
+  const fileName = clean.split('/').pop();
+  if (fs9p.IsDirectory(info.id)) {
+    // libv86 RecursiveDelete unlinks descendants only, leaving the directory node linked;
+    // unlink the directory node itself explicitly afterward (avoiding SearchPath().name === undefined).
+    fs9p.RecursiveDelete('/' + clean);
+  }
+  fs9p.Unlink(info.parentid, fileName);
+  return true;
+}
+
 async function write9pFile(fs9p, relPath, bytes) {
   const clean = normalizeRelPath(relPath);
   if (!clean) return;
@@ -106,30 +121,14 @@ async function write9pFile(fs9p, relPath, bytes) {
   const parentId = ensureFs9pDir(fs9p, parts.join('/'));
   const existingId = fs9p.Search(parentId, fileName);
   if (existingId !== -1) {
-    if (fs9p.IsDirectory(existingId)) {
-      fs9p.RecursiveDelete('/' + clean);
-    } else {
-      fs9p.Unlink(parentId, fileName);
-    }
+    delete9pEntry(fs9p, clean);
   }
   const u8 = bytes instanceof Uint8Array ? bytes : enc.encode(String(bytes ?? ''));
   await fs9p.CreateBinaryFile(fileName, parentId, u8);
 }
 
 function delete9pFile(fs9p, relPath) {
-  const clean = normalizeRelPath(relPath);
-  if (!clean) return false;
-  const info = fs9p.SearchPath('/' + clean);
-  const fileName = clean.split('/').pop();
-  if (info.id !== -1 && info.parentid !== -1) {
-    if (fs9p.IsDirectory(info.id)) {
-      fs9p.RecursiveDelete('/' + clean);
-    } else {
-      fs9p.Unlink(info.parentid, fileName);
-    }
-    return true;
-  }
-  return false;
+  return delete9pEntry(fs9p, relPath);
 }
 
 async function read9pFileBytes(fs9p, relPath) {
@@ -176,13 +175,7 @@ function clear9pWorkspace(fs9p) {
   const names = fs9p.read_dir('/') || [];
   for (const name of names) {
     if (!name || name === '.' || name === '..' || INTERNAL_FILE_RE.test(name)) continue;
-    const info = fs9p.SearchPath('/' + name);
-    if (info.id === -1) continue;
-    if (fs9p.IsDirectory(info.id)) {
-      fs9p.RecursiveDelete('/' + name);
-    } else {
-      fs9p.Unlink(0, name);
-    }
+    delete9pEntry(fs9p, name);
   }
 }
 
@@ -196,9 +189,11 @@ export async function reconcileVmWorkspaceForApp({
 }) {
   const appKey = targetAppId == null ? 'global' : String(targetAppId);
   let purged = false;
-  if (mountedAppId != null && mountedAppId !== targetAppId) {
+  if (mountedAppId !== undefined && mountedAppId !== targetAppId) {
     clear9pWorkspace(fs9p);
-    lastSyncedHashes.delete(String(mountedAppId));
+    if (mountedAppId != null) {
+      lastSyncedHashes.delete(String(mountedAppId));
+    }
     purged = true;
   }
   if (targetAppId == null) {
@@ -253,7 +248,7 @@ export function createLinuxVmHost({
   let vmState = 'idle'; // idle | booting | online | error
   let vmError = null;
   let activeAppId = null;
-  let mountedAppId = null;
+  let mountedAppId = undefined;
   let bootLogTail = '';
   let serialPartial = [];
   let commandTail = Promise.resolve();
@@ -292,28 +287,28 @@ export function createLinuxVmHost({
       state: vmState,
       error: vmError,
       activeAppId,
-      mountedAppId,
+      mountedAppId: mountedAppId === undefined ? null : mountedAppId,
       sessions: sessions.size,
       ethAttached: Boolean(getEthBridge?.()),
     };
   }
 
-  async function syncWorkspaceToVm(appId = activeAppId) {
+  async function syncWorkspaceToVm(appId = undefined) {
     if (!vm?.fs9p || vmState === 'idle') return { ok: false, skipped: true };
-    if (appId == null) return { ok: true, appId: null, written: 0, deleted: 0 };
+    const targetAppId = appId === undefined ? activeAppId : appId;
     clearTimeout(writeSyncTimer);
     const work = syncTail.then(async () => {
       suppressVmWriteSyncUntil = Date.now() + 500;
       const result = await reconcileVmWorkspaceForApp({
         fs9p: vm.fs9p,
         mountedAppId,
-        targetAppId: appId,
+        targetAppId,
         lastSyncedHashes,
         listAppFiles,
         readAppFile,
       });
-      mountedAppId = appId;
-      activeAppId = appId;
+      mountedAppId = targetAppId;
+      activeAppId = targetAppId;
       return result;
     });
     syncTail = work.catch(() => {});
@@ -378,8 +373,8 @@ export function createLinuxVmHost({
     }, 300);
   }
 
-  async function ensureBooted(appId = activeAppId) {
-    if (appId != null) {
+  async function ensureBooted(appId = undefined) {
+    if (appId !== undefined) {
       activeAppId = appId;
     }
     if (vm && vmState === 'online') {
@@ -538,9 +533,7 @@ export function createLinuxVmHost({
         }, 200);
       });
 
-      if (activeAppId != null) {
-        await syncWorkspaceToVm(activeAppId);
-      }
+      await syncWorkspaceToVm(activeAppId);
       return instance;
     })().catch((err) => {
       bootPromise = null;
@@ -563,10 +556,10 @@ export function createLinuxVmHost({
     }
 
     const work = commandTail.then(async () => {
-      const targetAppId = appId ?? activeAppId;
-      if (targetAppId != null) activeAppId = targetAppId;
+      const targetAppId = appId === undefined ? activeAppId : appId;
+      activeAppId = targetAppId;
       const instance = await ensureBooted(targetAppId);
-      if (targetAppId != null) {
+      if (mountedAppId !== targetAppId || targetAppId != null) {
         await syncWorkspaceToVm(targetAppId);
       }
 
@@ -645,13 +638,13 @@ export function createLinuxVmHost({
 
   async function openSession({ appId = null, cols = 80, rows = 24 } = {}) {
     const appKey = appKeyOf(appId);
-    if (appId != null) activeAppId = appId;
+    activeAppId = appId;
     const existingId = appSessions.get(appKey);
     if (existingId && sessions.has(existingId)) {
       const existing = sessions.get(existingId);
       if (!existing.exited) {
-        if (appId != null && vmState === 'online') {
-          void syncWorkspaceToVm(appId).catch(() => {});
+        if (vmState === 'online' && mountedAppId !== appId) {
+          await syncWorkspaceToVm(appId);
         }
         return {
           sessionId: existing.sessionId,
@@ -721,8 +714,11 @@ export function createLinuxVmHost({
     if (!session || session.exited) return { ok: true };
     const input = String(data ?? '');
     if (!input) return { ok: true };
-    if (session.appId != null) activeAppId = session.appId;
+    activeAppId = session.appId;
     const instance = await ensureBooted(session.appId);
+    if (mountedAppId !== session.appId) {
+      await syncWorkspaceToVm(session.appId);
+    }
     instance.serial0_send(input);
     if (input.includes('\r') || input.includes('\n')) {
       scheduleVmToWorkspaceSync();
@@ -784,7 +780,7 @@ export function createLinuxVmHost({
       vm = null;
       bootPromise = null;
       vmState = 'idle';
-      mountedAppId = null;
+      mountedAppId = undefined;
       try {
         await target.destroy?.();
       } catch {}

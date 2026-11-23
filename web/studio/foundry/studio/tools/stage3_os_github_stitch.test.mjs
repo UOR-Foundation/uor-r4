@@ -336,9 +336,10 @@ test('reconcileVmWorkspaceForApp isolates /workspace across app switches and pur
         if (!parent) root.delete(name);
       },
       RecursiveDelete(p) {
+        // Faithfully mirror libv86.js: RecursiveDelete only unlinks descendants, leaving directory `p` itself!
         const prefix = clean(p);
         for (const k of Array.from(pathIds.keys())) {
-          if (k === prefix || k.startsWith(prefix + '/')) {
+          if (k.startsWith(prefix + '/')) {
             const id = pathIds.get(k);
             pathIds.delete(k);
             idPaths.delete(id);
@@ -346,7 +347,6 @@ test('reconcileVmWorkspaceForApp isolates /workspace across app switches and pur
             dirs.delete(k);
           }
         }
-        if (!prefix.includes('/')) root.delete(prefix);
       },
       read_dir(dirQuery) {
         const c = clean(dirQuery);
@@ -367,22 +367,33 @@ test('reconcileVmWorkspaceForApp isolates /workspace across app switches and pur
 
   const fs9p = createMockFs9p();
   const appFiles = new Map([
-    [1, { 'appA.txt': 'from-A', 'src/index.ts': 'A' }],
+    [1, { 'appA.txt': 'from-A', 'app1_dir/sub/index.ts': 'A' }],
     [2, { 'appB.txt': 'from-B' }],
   ]);
   const lastSyncedHashes = new Map();
   const listAppFiles = async (id) => Object.keys(appFiles.get(id) || {});
   const readAppFile = async (id, p) => appFiles.get(id)?.[p];
 
-  const r1 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: null, targetAppId: 1, lastSyncedHashes, listAppFiles, readAppFile });
+  const r1 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: undefined, targetAppId: 1, lastSyncedHashes, listAppFiles, readAppFile });
   assert.equal(r1.written, 2);
-  assert.equal(fs9p._files.has('appA.txt'), true);
+  assert.equal(fs9p.read_dir('/').includes('app1_dir'), true);
 
   const r2 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: 1, targetAppId: 2, lastSyncedHashes, listAppFiles, readAppFile });
   assert.equal(r2.purged, true);
   assert.equal(fs9p._files.has('appA.txt'), false);
-  assert.equal(fs9p._files.has('src/index.ts'), false);
+  assert.equal(fs9p._files.has('app1_dir/sub/index.ts'), false);
+  assert.equal(fs9p.read_dir('/').includes('app1_dir'), false);
+  assert.equal(fs9p.SearchPath('/app1_dir').id, -1);
   assert.equal(fs9p._files.has('appB.txt'), true);
+
+  // Switching to null (Home Chat) purges App 2, and switching back to 1 purges any null scratch files.
+  const rNull = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: 2, targetAppId: null, lastSyncedHashes, listAppFiles, readAppFile });
+  assert.equal(rNull.purged, true);
+  assert.equal(fs9p.read_dir('/').length, 0);
+  await fs9p.CreateBinaryFile('home_scratch.txt', 0, Buffer.from('scratch'));
+  const rBackTo1 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: null, targetAppId: 1, lastSyncedHashes, listAppFiles, readAppFile });
+  assert.equal(rBackTo1.purged, true);
+  assert.equal(fs9p.read_dir('/').includes('home_scratch.txt'), false);
 });
 
 test('stitch-network validates Ed25519 stitch.signal/1 envelopes, rejects replay, and fetches local resources', async () => {

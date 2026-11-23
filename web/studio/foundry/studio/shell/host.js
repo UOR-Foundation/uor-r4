@@ -2492,7 +2492,7 @@ const githubClient = createGitHubClient({
   },
   onWorkspaceSynced: async (appId) => {
     const st = linuxVmHost?.getStatus?.();
-    if (st && st.state === "online" && (st.activeAppId == null || st.activeAppId === appId)) {
+    if (st && st.state === "online" && st.activeAppId === appId) {
       await linuxVmHost.syncWorkspaceToVm(appId).catch(() => {});
     }
   },
