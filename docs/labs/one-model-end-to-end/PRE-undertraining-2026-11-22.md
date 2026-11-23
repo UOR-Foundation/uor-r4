@@ -143,3 +143,22 @@ run. So 0.24 cannot be attributed to the negative width: unit (a) is an instrume
 What this leaves: widening the negative set is untested, not refuted. Testing it cleanly needs the
 fused selector extended past 8 so that rival count varies with the path held fixed, and the opening
 metric explained at 32. Both belong to unit (b)'s instrument check.
+
+## Unit (a), corrected: 0.085 bits, negligible
+
+With the selector path held fixed, the only variable is the rival count:
+
+| step 2,048, slow selector | bits | openings |
+|---|---|---|
+| 8 rivals | 6.648 | 74 / 642 |
+| 32 rivals | 6.563 | 0 / 642 |
+
+**0.085 bits** for four times the negatives and three times the step time. The 0.24 I first read was an
+artifact of comparing across selector paths; the path alone is worth 0.155.
+
+Verdict: unit (a) fails as a mechanism, not as an instrument. The negative width is not the explanation
+of a 2.80-bit gap. The opening collapse at 32 rivals stays recorded as an unexplained anomaly of that
+configuration; it is not needed for the verdict, because the comparison is already negligible with the
+panel behaving normally in the 8-rival run.
+
+Under the stop rule, that is one mechanism unit spent; units (b) and (c) remain.
