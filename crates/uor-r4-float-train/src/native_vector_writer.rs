@@ -518,7 +518,6 @@ impl NativeVectorWriter {
             &c.raw_scores,
             &Tensor::full(ABSENT_SCORE, c.raw_scores.shape(), self.table.device())?,
         )?;
-        let mut losses = Vec::new();
         let indices = Tensor::from_vec(
             (0..selected.dim(1)? as u32).collect::<Vec<_>>(),
             selected.dim(1)?,
@@ -526,33 +525,21 @@ impl NativeVectorWriter {
         )?
         .unsqueeze(0)?
         .broadcast_as(selected.shape())?;
-        for _ in 0..rivals {
-            let tied = selected
-                .broadcast_eq(&selected.max_keepdim(1)?)?
-                .mul(&available)?;
-            let id = tied
-                .where_cond(
-                    &c.token_ids,
-                    &Tensor::full(u32::MAX, c.token_ids.shape(), self.table.device())?,
-                )?
-                .min_keepdim(1)?;
-            let at = c
-                .token_ids
-                .broadcast_eq(&id)?
-                .mul(&c.valid)?
-                .to_dtype(DType::U32)?
-                .argmax_keepdim(1)?;
-            let rival = selected.gather(&at, 1)?;
-            let hinge = rival
-                .broadcast_sub(&target_score)?
-                .affine(1., 1.)?
-                .maximum(&Tensor::zeros((rows, 1), DType::F32, self.table.device())?)?;
-            losses.push(hinge);
-            selected = indices.broadcast_eq(&at)?.where_cond(
-                &Tensor::full(ABSENT_SCORE, selected.shape(), self.table.device())?,
-                &selected,
-            )?;
-        }
+        // Unit (b): one listwise hinge over every admitted candidate, not a margin against the
+        // nearest `rivals`. The metric is a mean rank over the whole window, so the loss covers the
+        // whole window. No softmax; the hinge and the mask are the same operators as before.
+        let count = selected.dim(1)?;
+        let zero = Tensor::zeros((rows, count), DType::F32, self.table.device())?;
+        let gaps = selected
+            .broadcast_sub(&target_score)?
+            .affine(1., 1.)?
+            .maximum(&zero)?
+            .mul(&available.to_dtype(DType::F32)?)?;
+        let denom = available
+            .to_dtype(DType::F32)?
+            .sum_keepdim(1)?
+            .affine(1., 1e-6)?;
+        let listwise = gaps.sum_keepdim(1)?.broadcast_div(&denom)?;
         let target_cells = Tensor::from_vec(
             targets
                 .iter()
@@ -575,7 +562,7 @@ impl NativeVectorWriter {
             .affine(1., 1.)?
             .maximum(&Tensor::zeros((rows, 1), DType::F32, self.table.device())?)?;
         Ok(VectorMarginRows {
-            token_margin: Tensor::cat(&losses, 1)?.mean(1)?,
+            token_margin: listwise.squeeze(1)?,
             address_margin: address_loss.squeeze(1)?,
         })
     }
