@@ -71,4 +71,4 @@ Every gate below is evaluated on the exact **unchanged held-out `val.jsonl` spli
 
 ## Fitness review
 
-Pending non-author `research` review before Pod #4 launch.
+TEST FITNESS: FIT — reviewed at 232649b8d2b71d1b8ba095ba4c033681106817d2 by fresh-context research subagent 72cf6a39-899a-4859-9b22-524008d3aba8
