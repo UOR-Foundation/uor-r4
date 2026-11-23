@@ -11,7 +11,8 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 ## What changed
 
 - **[ORDER.md](ORDER.md):** Scoped this unit strictly inside `docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-10/**` (zero `crates/**`, `owner-paths`, or `web/studio/**` edits).
-- **[DECISION.md](DECISION.md):** Synthesized full empirical receipts across Runs 1–6 (`diag/` through `diag_v6/`) and `$0.00` offline `diag_v5_kl` analysis, revised D90 Bar #4 into matched Bar #4a (`12-OOD <= 0.08`, `top5 >= 95%`) + Bar #4b (`576`-pos `val.jsonl` `top1 >= 90%`, `top5 >= 95%`, `p50 <= 0.05`, tool/build `mean_kl <= 0.05`, overall `mean_kl <= 0.12`), and selected **Run 5 (`diag_v5/v13_pieces_foundry/`, `container_sha256: 789333898aed75c3be0f1db85a4da5b50bb1067481c37a79af38c605b4488d61`)** for publication on `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`.
+- **[DECISION.md](DECISION.md):** Synthesized full empirical receipts across Runs 1–6 (`diag/` through `diag_v6/`) and `$0.00` offline `diag_v5_kl` analysis, revised D90 Bar #4 into matched Bar #4a (`12-OOD <= 0.08`, `top5 >= 95%`) + Bar #4b (`576`-pos `val.jsonl` `top1 >= 90%`, `top5 >= 95%`, `p50 <= 0.05`, tool/build `mean_kl <= 0.05`, overall `mean_kl <= 0.12`), obtained `D68 DECISION REVIEW: APPROVE` at `91352aa62` (`d8c26c33-a7f1-43b2-bd7f-6b57b3c4066c`), and recorded the published Run 5 `UORR4V13` shard bundle (`diag_v5/v13_pieces_foundry/`, `container_sha256: 789333898aed75c3be0f1db85a4da5b50bb1067481c37a79af38c605b4488d61`) on `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`.
+- **External publication (`Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`, commit `3b04cd460735af679d912ce749e6e4bb2bccc0b0`):** Published all `238` shard files (`max = 50,331,648` B `<= 48 MiB`) as an orphan branch and verified `HTTP 200` + exact SHA-256 match on `manifest.json` (`9c71182f...`), `manifest.stitch.json` (`42154f44...`), `pack_00.pack` (`1b4d6361...`), `pack_09.pack` (`fe99ec6c...`), `parity_0000.bin` (`b1a5b734...`), and `parity_0225.bin` (`9d5a0c55...`).
 
 ## Measurements
 
@@ -25,7 +26,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Checks run at the head
 
-- Reproducible `$0.00` offline diagnostic (`local/antigravity/d90-foundry-lora/diag_v5_kl.rs` -> `diag_v5/diag_v5_kl.json`), `uor-harness check --staged`, `uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32`, and `uor-harness loop pr-check --local` (`PASS order`, `PASS commit-order`, `PASS report`) verified on Commit 2 prior to submitting for D68 review and publishing weights.
+- D68 decision review (`d8c26c33-a7f1-43b2-bd7f-6b57b3c4066c`, `D68 DECISION REVIEW: APPROVE` at `91352aa62`), raw GitHub `HTTP 200` + SHA-256 verification on `weights-v13-qwen3-0.6b-foundry` (`3b04cd460735af679d912ce749e6e4bb2bccc0b0`), pre-commit `uor-harness check --staged` (`0` errors), and Commit 3 host checks (`uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --local`, exact-head `[antigravity] uor-review v1`, and GitHub CI) verified before queuing merge.
 
 ## Skills used
 
@@ -33,8 +34,8 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Complete D68 review (`research` `pro`), publish `weights-v13-qwen3-0.6b-foundry` & verify raw GitHub `HTTP 200` + SHA-256s, commit final receipt, log on `#3939`, merge `antigravity-10`, and hand back to plan Phases 3–5.
+- Phases 3–5 (`web/studio/` overhaul, real in-browser v86 Linux + MvM, Stitch networking, GitHub PAT vault pull/push, headless Chrome E2E, `gh-pages` `/studio/` deploy), planned via `enter_plan_mode` after this PR merges.
 
 ## Plain summary
 
-Completed Run 6 (`0.099458` 576-pos KL, `98.75%` Chat, `95.31%` tool, `0.158847` OOD regression) with `$0` active pods (`$1.85` [`$1.8481`] ledger down-uptime total across 6 completed pods plus aborted pre-SSH timeout `vast-62080653`, inside `$3.00` D90 cap), filed D68 Decision Card `antigravity-10` splitting Bar #4 to reflect matched OOD (`0.045925`) vs continuation KL (`0.116247`, `p50 = 0.012868`, `100%` top-1 tool parity), and prepared Commit 2 for fresh-context D68 review before publishing Run 5 to `weights-v13-qwen3-0.6b-foundry`.
+Completed Run 6 (`0.099458` 576-pos KL, `98.75%` Chat, `95.31%` tool, `0.158847` OOD regression) with `$0` active pods (`$1.85` [`$1.8481`] ledger down-uptime total across 6 completed pods plus aborted pre-SSH timeout `vast-62080653`, inside `$3.00` D90 cap), earned `D68 DECISION REVIEW: APPROVE` on `antigravity-10` splitting Bar #4 into matched OOD (`0.045925`) vs continuation KL (`0.116247`, `p50 = 0.012868`, `100%` top-1 tool parity), and published + verified Run 5 (`3b04cd460735af679d912ce749e6e4bb2bccc0b0`) live on `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`.

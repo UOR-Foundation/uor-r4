@@ -78,5 +78,14 @@ Under `CHARTER.md` §3.5, §5.1, §5.2, and D68–D69, the top session of `antig
 
 ## 5. Fresh-Context D68 Decision Review & Publication Record
 
-- **D68 Decision Review:** Pending fresh-context adversarial review at Commit 2.
-- **Published `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`:** Pending publication following `D68 DECISION REVIEW: APPROVE`.
+- **D68 Decision Review (`91352aa623c6a58357949313235724897156f6a6`):** `D68 DECISION REVIEW: APPROVE` returned by fresh-context `research` (`pro`) reviewer `d8c26c33-a7f1-43b2-bd7f-6b57b3c4066c` (`local/antigravity/d90-foundry-lora/diag_v5/diag_v5_kl.json`, `uor-harness loop pr-check --local: PASS`, `uor-r4-claim-wording`, `ratchet d23/d25/d32`, `uor-pod status: Running: 0`).
+- **Published `Casey-allard/lexlean-r4@weights-v13-qwen3-0.6b-foundry`:**
+  - **Orphan branch commit:** `3b04cd460735af679d912ce749e6e4bb2bccc0b0` (`238` files from `local/antigravity/d90-foundry-lora/diag_v5/v13_pieces_foundry/`, max file size `50,331,648` B `<= 48 MiB`, `container_sha256: 789333898aed75c3be0f1db85a4da5b50bb1067481c37a79af38c605b4488d61`).
+  - **Raw mirror base:** `https://raw.githubusercontent.com/Casey-allard/lexlean-r4/weights-v13-qwen3-0.6b-foundry`
+  - **Live `HTTP 200` + matching SHA-256 verification:**
+    - `manifest.json`: `9c71182fe5462b55990b7f139635d0183ce73b15210c9169d68326f65f704a27` (`HTTP 200`)
+    - `manifest.stitch.json`: `42154f44c064d364303b1695b6c941228719be953b0aa8f8b4254c2b3761cd61` (`HTTP 200`)
+    - `pack_00.pack`: `1b4d6361a82448c8c36ec61e4902fc4d9612006b27a2b54dae28c3a0f59043ac` (`HTTP 200`)
+    - `pack_09.pack`: `fe99ec6c1022d7e96cc546d894f32d5ad4b103e0ffa1825dfa3a376b75e95a6d` (`HTTP 200`)
+    - `parity_0000.bin`: `b1a5b7344858602890274bf13b8c7081649b8b2d61f3362731eaaa72aa143c68` (`HTTP 200`)
+    - `parity_0225.bin`: `9d5a0c55a4344b9f62401a41e8967e980c858c5e6242095def78a8663fbe1f06` (`HTTP 200`)
