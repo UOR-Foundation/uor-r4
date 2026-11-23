@@ -1,0 +1,86 @@
+{
+  "rows": 512,
+  "first_stock_eos": 512,
+  "second_stock_eos": 168,
+  "second_stock_max_tokens": 344,
+  "stock_exact": 0,
+  "original_source_and_decoy_bound": 512,
+  "verified_current_user_fences": 512,
+  "verified_physical_bindings": 1024,
+  "distinct_decoy_count_per_row": [
+    {
+      "same_id_rivals": 1,
+      "rows": 512
+    }
+  ],
+  "gold_tokens": {
+    "min": 18,
+    "max": 39
+  },
+  "prompt_tokens": {
+    "min": 129,
+    "max": 148
+  },
+  "wording_groups": 128,
+  "opposite_order_pairs": 256,
+  "repeat_pairs": 256,
+  "terminal_pairs": 256,
+  "stock_by_factor": [
+    {
+      "order": "home_first",
+      "repeat_wording": "held_a",
+      "rows": 64,
+      "eos": 32,
+      "exact": 0
+    },
+    {
+      "order": "home_first",
+      "repeat_wording": "held_b",
+      "rows": 64,
+      "eos": 4,
+      "exact": 0
+    },
+    {
+      "order": "home_first",
+      "repeat_wording": "repeat_contrast",
+      "rows": 64,
+      "eos": 32,
+      "exact": 0
+    },
+    {
+      "order": "home_first",
+      "repeat_wording": "restate_omit",
+      "rows": 64,
+      "eos": 16,
+      "exact": 0
+    },
+    {
+      "order": "job_first",
+      "repeat_wording": "held_a",
+      "rows": 64,
+      "eos": 32,
+      "exact": 0
+    },
+    {
+      "order": "job_first",
+      "repeat_wording": "held_b",
+      "rows": 64,
+      "eos": 4,
+      "exact": 0
+    },
+    {
+      "order": "job_first",
+      "repeat_wording": "repeat_contrast",
+      "rows": 64,
+      "eos": 32,
+      "exact": 0
+    },
+    {
+      "order": "job_first",
+      "repeat_wording": "restate_omit",
+      "rows": 64,
+      "eos": 16,
+      "exact": 0
+    }
+  ]
+}

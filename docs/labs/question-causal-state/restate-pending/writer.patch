@@ -1,0 +1,232 @@
+diff --git a/crates/uor-r4-discrete/src/instruction_source_finish.rs b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -795,6 +795,49 @@
+     }
+ 
+     #[test]
++    fn a_constant_pending_control_is_consumed_only_at_the_verified_pair() {
++        for (action, native, forced, branch) in [
++            (
++                "Skip the job sentence",
++                Some(false),
++                true,
++                Branch::NativeJob,
++            ),
++            (
++                "Copy the work sentence",
++                Some(true),
++                false,
++                Branch::Terminal,
++            ),
++            ("Read the home sentence", None, true, Branch::NativeJob),
++            ("Read the home sentence", None, false, Branch::Terminal),
++        ] {
++            let instruction = format!("{action}. Finish");
++            let (prompt, steps, [job, home]) = input(&instruction);
++            let second = 12;
++            let mut pending = PendingAction::new(Mode::Inferred, &prompt, 0, 1);
++            pending.force_at_verified_pair(forced);
++            let (_, mut counterfeit, _) = input(&instruction);
++            counterfeit[second - 1].raw[21] = (job + 2) as u32;
++            pending.begin(&prompt, &counterfeit[..second], job, home);
++            let receipt = serde_json::to_value(&pending).expect("pending trace");
++            assert_eq!(receipt["bit"], serde_json::json!(native));
++            assert!(receipt["intervention"]["consumption"].is_null());
++            assert!(receipt["opportunity"].is_null());
++            pending.begin(&prompt, &steps[..second], job, home);
++            assert!(pending.at_opportunity(second, branch));
++            let receipt = serde_json::to_value(&pending).expect("pending trace");
++            assert_eq!(receipt["bit"], serde_json::json!(native));
++            assert_eq!(
++                receipt["intervention"]["consumption"],
++                serde_json::json!({
++                    "index": second, "native_bit": native, "consumed_bit": forced
++                })
++            );
++        }
++    }
++
++    #[test]
+     fn pending_gate_checks_physical_period_and_consumes_terminal_once() {
+         let (prompt, steps, [job, home]) = input("Skip the job sentence. Finish");
+         let second = 12;
+diff --git a/crates/uor-r4-discrete/src/pending_action.rs b/crates/uor-r4-discrete/src/pending_action.rs
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -36,6 +36,19 @@
+ }
+ 
+ #[derive(Serialize)]
++struct Intervention {
++    forced_bit: bool,
++    consumption: Option<Consumption>,
++}
++
++#[derive(Serialize)]
++struct Consumption {
++    index: usize,
++    native_bit: Option<bool>,
++    consumed_bit: bool,
++}
++
++#[derive(Serialize)]
+ struct Opening {
+     index: usize,
+     exact_lookup: Option<FormLookup>,
+@@ -73,6 +86,8 @@
+     repeated_period: Option<PhysicalPeriod>,
+     terminal: Option<Terminal>,
+     status: &'static str,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    intervention: Option<Intervention>,
+     #[serde(skip)]
+     span: Option<Span>,
+ }
+@@ -95,8 +110,16 @@
+             repeated_period: None,
+             terminal: None,
+             status: "verified_pair_not_reached",
++            intervention: None,
+             span: None,
+         }
++    }
++
++    pub(super) fn force_at_verified_pair(&mut self, bit: bool) {
++        self.intervention = Some(Intervention {
++            forced_bit: bit,
++            consumption: None,
++        });
+     }
+ 
+     pub(super) fn begin(&mut self, prompt: &[u32], steps: &[CursorStep], job: usize, home: usize) {
+@@ -120,7 +143,16 @@
+         else {
+             return;
+         };
+-        let branch = match (self.bit, order) {
++        let bit = self.intervention.as_mut().map_or(self.bit, |control| {
++            let consumed_bit = control.forced_bit;
++            control.consumption = Some(Consumption {
++                index: steps.len(),
++                native_bit: self.bit,
++                consumed_bit,
++            });
++            Some(consumed_bit)
++        });
++        let branch = match (bit, order) {
+             (None, _) => Branch::NativeFallback,
+             (Some(false), _) => Branch::Terminal,
+             (Some(true), PairOrder::HomeFirst) => Branch::SavedJob,
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -781,6 +781,7 @@
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+                 Some(ThirdPeriodPolicy::RoleHandoff(mode)) => {
++                    let forced_bit = mode.forced_pending();
+                     let (mode, slots) = mode.split_opening();
+                     trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+@@ -794,7 +795,7 @@
+                         _ => None,
+                     };
+                     let mut handoff = RoleHandoff::new(mode, job, home.map(|(_, source)| source));
+-                    handoff.intake_pending(prompt, self.bos, self.eos);
++                    handoff.intake_pending(prompt, self.bos, self.eos, forced_bit);
+                     trace.role_handoff = Some(handoff);
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+diff --git a/crates/uor-r4-discrete/src/role_handoff.rs b/crates/uor-r4-discrete/src/role_handoff.rs
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -31,12 +31,14 @@
+     SlotBind,
+     SlotJob,
+     SlotHome,
++    PendingForceTrue,
++    PendingForceFalse,
+ }
+ 
+ impl RoleHandoffMode {
+     pub(super) fn split_opening(self) -> (Self, Option<SlotMode>) {
+         let slot = match self {
+-            Self::SlotBind => SlotMode::SlotBind,
++            Self::SlotBind | Self::PendingForceTrue | Self::PendingForceFalse => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -44,6 +46,14 @@
+         (Self::PendingInferred, Some(slot))
+     }
+ 
++    pub(super) fn forced_pending(self) -> Option<bool> {
++        match self {
++            Self::PendingForceTrue => Some(true),
++            Self::PendingForceFalse => Some(false),
++            _ => None,
++        }
++    }
++
+     pub(super) fn opening(self) -> FirstRoleMode {
+         match self {
+             Self::RoleEligible | Self::RoleHandoff | Self::HandoffKey | Self::HandoffBadKey => {
+@@ -57,7 +67,9 @@
+             | Self::PendingInferred
+             | Self::SlotBind
+             | Self::SlotJob
+-            | Self::SlotHome => FirstRoleMode::Eligible,
++            | Self::SlotHome
++            | Self::PendingForceTrue
++            | Self::PendingForceFalse => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+@@ -240,11 +252,20 @@
+         }
+     }
+ 
+-    pub(super) fn intake_pending(&mut self, prompt: &[u32], bos: u32, eos: u32) {
+-        self.pending_action = self
+-            .mode
+-            .pending()
+-            .map(|mode| PendingAction::new(mode, prompt, bos, eos));
++    pub(super) fn intake_pending(
++        &mut self,
++        prompt: &[u32],
++        bos: u32,
++        eos: u32,
++        forced_bit: Option<bool>,
++    ) {
++        self.pending_action = self.mode.pending().map(|mode| {
++            let mut pending = PendingAction::new(mode, prompt, bos, eos);
++            if let Some(bit) = forced_bit {
++                pending.force_at_verified_pair(bit);
++            }
++            pending
++        });
+     }
+ 
+     pub(super) fn pending_sources(&self) -> Option<(usize, usize)> {
+diff --git a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -328,7 +328,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -363,6 +363,8 @@
+         "slot-bind" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotBind),
+         "slot-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotJob),
+         "slot-home" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotHome),
++        "pending-force-true" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingForceTrue),
++        "pending-force-false" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingForceFalse),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,
