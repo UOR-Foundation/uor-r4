@@ -188,8 +188,8 @@ export function buildStandardsIndex(outPath = defaultOut) {
       tags: ['tools', 'workspace', 'holo', 'publish', 'inspect', 'lexlean', 'prism', 'github', 'standards'],
       summary: 'Complete reference for Studio native browser tools, <prism-write> tags, and .holo v4 portable build/inspect.',
       content: [
-        '# Foundry 16 Native Tools & .holo Publishing',
-        '- Native browser tools callable via `<tool_call>{"name": ..., "arguments": ...}</tool_call>`: `workspace_list`, `workspace_read`, `workspace_write`, `linux_exec`, `mvm_exec`, `check_problems`, `preview_status`, `holo_publish`, `holo_inspect`, `github_status`, `github_pull`, `github_push`, `lexlean_check`, `lexlean_verify`, `standards_lookup`, `stitch_status`.',
+        '# Foundry Webharness Tools & .holo Publishing',
+        '- Native browser tools callable via `<tool_call>{"name": ..., "arguments": ...}</tool_call>`: `workspace_read`, `workspace_write`, `workspace_list`, `linux_exec`, `mvm_exec`, `github_status`, `github_list_repos`, `github_clone`, `github_pull`, `github_push`, `prismpm_verify`, `holo_publish`, `holo_inspect`, `lexlean_check`, `lexlean_verify`, `standards_lookup`, `stitch_fetch`, `stitch_peer_status`.',
         '- File authoring: Build mode accepts `<prism-write path="src/App.tsx" description="...">...</prism-write>` blocks or `workspace_write({ path, content })`. Home Chat (`chat` mode) refuses file writes.',
         '- Publishing: `holo:publish` compiles React+Tailwind inside the hidden preview iframe (`compileTailwind`), bundles production JS with `esbuild`, computes BLAKE3 `kappa` in `core.wasm`, and seals a self-contained `.holo` v4 HTML archive inspectable via `holo:inspect`.',
       ].join('\n'),
@@ -203,7 +203,7 @@ export function buildStandardsIndex(outPath = defaultOut) {
       summary: 'How IndexedDB, OPFS, Service Worker caches, Linux 6.18.7 9p workspace, MVM, and Stitch work together in-browser.',
       content: [
         '# Browser APIs, Storage, Service Worker & VMs in Foundry Studio',
-        '- Storage: IndexedDB stores apps, chats, messages, versions, refs (`app-env:*`, GitHub vault), and fallback weight shards; OPFS (`uor-r4-v13-weights`) caches downloaded `pack_00`..`pack_09` model shards. Clearing session data (`clear-session-data`) clears apps/chats/previews while preserving cached model weights (`"holo"` cache / OPFS).',
+        '- Storage: IndexedDB stores apps, chats, messages, versions, refs (`app-env:*`, GitHub vault), and fallback weight shards; OPFS (`uor-r4-v13-packs`) caches downloaded `pack_00`..`pack_09` model shards. Clearing session data (`clear-session-data`) clears apps/chats/previews while preserving cached model weights (`"holo"` cache / OPFS).',
         '- Service Worker (`sw.js`): claims controlled pages, serves `/p/<id>/` live preview & Tailwind compilation frames from `"previews"` CacheStorage, and pre-caches the offline closure manifest (`manifest.json`).',
         '- In-browser compute: Linux 6.18.7 (`v86` x86) mounts `/workspace` over 9p synchronized with IndexedDB; MVM executes RV64IMAC ELFs with Copy-on-Write memory hashes; `uor_foundry_v13_wasm` runs pure-integer WASM inference inside a Dedicated Worker with `MessageChannel` yield and KV prefix reuse.',
       ].join('\n'),

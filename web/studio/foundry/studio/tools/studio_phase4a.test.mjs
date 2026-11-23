@@ -98,12 +98,15 @@ test('Phase 4A worker, runtime, and host contracts keep MessageChannel yields, o
   assert.doesNotMatch(workerSrc, /await new Promise\(\(r\) => setTimeout\(r,\s*0\)\);/);
   assert.match(workerSrc, /cacheRead\(expectedContainerSha,\s*'manifest\.json'\)/);
   assert.match(workerSrc, /cacheRead\(manifest\.container_sha256,\s*'manifest\.stitch\.json'\)/);
+  assert.match(workerSrc, /if \(!manifestFromCache\)\s*\{\s*await cacheWrite\(manifest\.container_sha256,\s*'manifest\.json'/);
+  assert.match(workerSrc, /res\.message \|\| res\.detail \|\| res\.error/);
   assert.match(workerSrc, /speculative:\s*payload\.speculative === true/);
   assert.match(workerSrc, /action === 'prewarm_v13'/);
   assert.match(workerSrc, /action === 'configure_v13'/);
 
   const runtimeSrc = fs.readFileSync(join(shellDir, 'uor-r4-runtime.mjs'), 'utf8');
   assert.match(runtimeSrc, /let defaultSpeculative = false;/);
+  assert.match(runtimeSrc, /cfg\.mlp_policy = mlpMode;/);
   assert.match(runtimeSrc, /hasOfflineV13Cache[\s\S]*'manifest\.json'[\s\S]*'manifest\.stitch\.json'[\s\S]*'pack_09\.pack'/);
   assert.match(runtimeSrc, /export async function prewarmIfCached\(/);
   assert.match(runtimeSrc, /export async function configure\(/);

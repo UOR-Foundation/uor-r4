@@ -759,6 +759,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
     cdp,
     sessionId,
     `
+      const cfgRes = await window.__uorR4.configure({ mlpMode: 'dense', shortlistK: 16384 });
       const prewarmRes = await window.__uorR4.prewarmIfCached();
       const shortPrompt = 'State what Studio Build mode does in one brief sentence.';
       const exactGen = await window.__uorR4.generate({
@@ -774,6 +775,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
         speculative: true,
       });
       return {
+        cfgRes,
         prewarmRes,
         exactGen: {
           fullText: exactGen.fullText,
@@ -795,11 +797,13 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
     `V13 prewarm & 0-LSB parity pair on ${basePath}`,
   );
   assert(
-    v13PrewarmPair.prewarmRes?.ok === true &&
+    v13PrewarmPair.cfgRes?.ok === true &&
+      v13PrewarmPair.cfgRes?.mlp_verdict === 'DenseExact' &&
+      v13PrewarmPair.prewarmRes?.ok === true &&
       v13PrewarmPair.prewarmRes?.prewarmedTokens >= 150 &&
       v13PrewarmPair.prewarmRes?.float_ops === 0 &&
       v13PrewarmPair.prewarmRes?.dense_matmul_ops === 0,
-    `V13 prewarmIfCached failed: ${JSON.stringify(v13PrewarmPair.prewarmRes)}`,
+    `V13 configure/prewarmIfCached failed: ${JSON.stringify({ cfgRes: v13PrewarmPair.cfgRes, prewarmRes: v13PrewarmPair.prewarmRes })}`,
   );
   assert(
     v13PrewarmPair.exactGen.prefixReusedTokens >= 150 &&

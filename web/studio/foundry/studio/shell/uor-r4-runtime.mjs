@@ -521,7 +521,7 @@ export async function configure({
   if (typeof speculative === 'boolean') cfg.speculative = speculative;
   if (Number.isInteger(shortlistK)) cfg.shortlist_k = shortlistK;
   if (Number.isInteger(mlpShortlistK)) cfg.mlp_shortlist_k = mlpShortlistK;
-  if (typeof mlpMode === 'string' && mlpMode) cfg.mlp_mode = mlpMode;
+  if (typeof mlpMode === 'string' && mlpMode) cfg.mlp_policy = mlpMode;
   if (Number.isInteger(flockWindow)) cfg.flock_window = flockWindow;
   const res = await serializeOp(() => callV13Worker('configure_v13', cfg, 'v13_configured', { signal }));
   if (typeof speculative === 'boolean') {

@@ -1420,7 +1420,7 @@ async function lookupStandards(query, limit = 5) {
     .slice(0, limit);
   return { ok: true, query, matches: scored.map((x) => x.sec) };
 }
-const BARE_TOOL_PROMPT_RE = /\b(workspace_list|workspace_read|workspace_write|linux_exec|mvm_exec|check_problems|preview_status|holo_publish|holo_inspect|github_status|github_pull|github_push|lexlean_check|lexlean_verify|standards_lookup|stitch_status)\b/i;
+const BARE_TOOL_PROMPT_RE = /\b(workspace_read|workspace_write|workspace_list|linux_exec|mvm_exec|github_status|github_list_repos|github_clone|github_pull|github_push|prismpm_verify|holo_publish|holo_inspect|lexlean_check|lexlean_verify|standards_lookup|stitch_fetch|stitch_peer_status)\b/i;
 async function buildTurnGroundingContext({ appId = null, chatMode = "build", prompt = "" } = {}) {
   const q = String(prompt || "").trim();
   if (!q) return "";

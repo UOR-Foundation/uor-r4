@@ -217,10 +217,12 @@ async function handleLoadV13(id, payload) {
     const expectedStitchSha = payload.stitchManifestSha256 ? String(payload.stitchManifestSha256).toLowerCase() : null;
 
     let manifestBytes = null;
+    let manifestFromCache = false;
     if (expectedContainerSha && expectedManifestSha) {
       const mHit = await cacheRead(expectedContainerSha, 'manifest.json');
       if (mHit && (await sha256Hex(mHit.bytes)) === expectedManifestSha) {
         manifestBytes = mHit.bytes;
+        manifestFromCache = true;
       }
     }
     if (!manifestBytes) {
@@ -235,7 +237,9 @@ async function handleLoadV13(id, payload) {
     if (expectedContainerSha && manifest.container_sha256 !== expectedContainerSha) {
       throw new Error(`Container SHA-256 mismatch: expected ${expectedContainerSha}, got ${manifest.container_sha256}`);
     }
-    await cacheWrite(manifest.container_sha256, 'manifest.json', manifestBytes).catch(() => {});
+    if (!manifestFromCache) {
+      await cacheWrite(manifest.container_sha256, 'manifest.json', manifestBytes).catch(() => {});
+    }
 
     let stitchManifest = null;
     if (stitchUrl) {
@@ -624,7 +628,7 @@ async function handlePrewarmV13(id, payload) {
   }
   const res = JSON.parse(wasm.v13_prewarm_prefix(String(payload?.systemPrompt || '')));
   if (!res.ok) {
-    throw new Error(res.detail || res.error || 'V13 prewarm failed');
+    throw new Error(res.message || res.detail || res.error || 'V13 prewarm failed');
   }
   self.postMessage({
     id,
@@ -642,7 +646,7 @@ async function handleConfigureV13(id, payload) {
   const wasm = await getWasm();
   const res = JSON.parse(wasm.v13_configure(JSON.stringify(payload || {})));
   if (!res.ok) {
-    throw new Error(res.detail || res.error || 'V13 configure failed');
+    throw new Error(res.message || res.detail || res.error || 'V13 configure failed');
   }
   self.postMessage({
     id,
