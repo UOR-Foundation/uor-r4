@@ -86,10 +86,3 @@ chat-grade grade-replies out=GRADE replies=v5-replies.json \
 
 Evidence: `GATE-v5-mechanism-2026-11-22.md`; artifacts and report in
 `runs/20261122-slot-name/` on the pool.
-
-## Beyond the nine attributes
-
-The nine-attribute contract above is the **frozen product**. The generalized path is now built and
-measured: `GENERAL-memory-tool-2026-11-22.md`. Any relation works, the model writes and the store
-verifies exactly, and a value the user did not say is refused. The nine attributes remain as the
-served `/18` artifact and its gate; they are no longer the shape of the memory.
