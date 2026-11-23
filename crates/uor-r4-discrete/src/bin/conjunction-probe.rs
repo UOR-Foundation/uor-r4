@@ -1220,6 +1220,21 @@ fn reader(args: &[String]) -> Result<(), String> {
                 kept.apart(&prompt[first..])
             })
             .collect::<Vec<_>>());
+        // What each row's route is asked with ([`route::With`]): the words
+        // told with each told turn, the words of statements not told here,
+        // and the words the asked turn's grams are kin to.
+        let reads = reader.asked.binding_reads(&reader.ladder, limit);
+        report["with"] = serde_json::json!(panel
+            .iter()
+            .map(|row| {
+                let (prompt, _, _) = reader.asked.told_read(&reader.ladder, &row.prompt, limit);
+                let first = kept.turn_start(&prompt, prompt.len());
+                let with = reader
+                    .asked
+                    .told_with_kin(&prompt[..first], &reads, &prompt[first..]);
+                serde_json::json!([with.each, with.elsewhere, with.kin])
+            })
+            .collect::<Vec<_>>());
         report["routed"] =
             serde_json::json!(routes.iter().filter(|route| !route.is_null()).count());
         report["routes"] = serde_json::json!(routes);
