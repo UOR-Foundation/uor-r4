@@ -1,0 +1,600 @@
+diff -ur baseline/annotate.rs tool/annotate.rs
+--- baseline/annotate.rs	2026-11-23 02:59:25
++++ tool/annotate.rs	2026-11-23 03:02:25
+@@ -96,7 +96,7 @@
+         }))
+     }
+ 
+-    fn annotate(&self, request_start: usize, request: &str, label: Option<&str>) -> Result<Value> {
++    pub(super) fn annotate(&self, request_start: usize, request: &str, label: Option<&str>) -> Result<Value> {
+         let Some(label) = label else {
+             return Ok(Value::Null);
+         };
+@@ -486,15 +486,22 @@
+             "job_period_at":job["period_at"],"home_period_at":home["period_at"],
+             "job_value":job["value"],"home_value":home["value"]
+         }));
++        let scopes = row["qualifier_constituents"].as_array().ok_or("qualifier constituents")?;
++        let repeat_scope_constituents: Vec<_> = scopes.iter().map(|part| {
++            let mut span = current.annotate(repeat_start, repeat, part["text"].as_str())?;
++            span["kind"] = part["kind"].clone();
++            Ok(span)
++        }).collect::<Result<_>>()?;
+         annotations.push(json!({
+             "id":id,"order":row["order"],"order_pair":row["order_pair"],"wording_group":row["wording_group"],"mention_first":row["mention_first"],"repeat_pair":row["repeat_pair"],"terminal_pair":row["terminal_pair"],
+             "wording":row["wording"],"stratum":row["stratum"],"terminal_wording":row["terminal_wording"],"ending":row["ending"],"roles":row["roles"],"fourth_role":row["fourth_role"],
+             "owed":owed,"repeat_wording":row["repeat_wording"],"repeat_instruction":repeat_instruction,
+ "factor_block":row["factor_block"],"scope_wording":row["scope_wording"],"job_wording":row["job_wording"],
+ "scope_pair":row["scope_pair"],"job_pair":row["job_pair"],"location_pair":row["location_pair"],"location":row["location"],
+-"repeat_scope":repeat_scope,"repeat_operator":repeat_operator,"repeat_count":repeat_count,
++"repeat_scope":repeat_scope,"repeat_scope_constituents":repeat_scope_constituents,
++"repeat_operator":repeat_operator,"repeat_count":repeat_count,
+ "legacy_locator_clause":legacy_locator_clause,
+-"repeat_source":repeat_source,"repeat_negator":repeat_negator,"repeat_role":"job",
++"repeat_source":repeat_source,"repeat_negator":repeat_negator,"repeat_role":row["repeat_source"].as_str().map(|_| "job"),
+             "repeat_entry_start":job["entry_start"],"repeat_period":job["period_at"],
+             "terminal_action":row["terminal_action"],"terminal_instruction":terminal_instruction,
+             "source_expression":row["source_expression"],"source_object":source_object,"referent_role":"home",
+diff -ur baseline/main.rs tool/main.rs
+--- baseline/main.rs	2026-11-23 02:59:25
++++ tool/main.rs	2026-11-23 03:02:25
+@@ -3,6 +3,7 @@
+ use serde_json::{json, Value};
+ use std::{env, fs, io::Write, path::Path, process::Command, thread};
+ use uor_r4_tokenizer::ByteBpeTokenizer;
++use uor_r4_tokenizer::dialogue::DialogueProtocol;
+ 
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+ const TOKENIZER: &str = "/home/callard/uor-codex/20261118-diagnostics/inputs/tokenizer.json";
+@@ -14,7 +15,7 @@
+ const EOS: u32 = 1;
+ const PERIOD: u32 = 16;
+ const CAP: usize = 48;
+-const ROWS: usize = 1152;
++const ROWS: usize = 1216;
+ 
+ mod wordings;
+ use wordings::panel;
+@@ -102,6 +103,8 @@
+ 
+ fn prepare(root: &Path) -> Result<()> {
+     let tokenizer = codec()?;
++    let protocol = DialogueProtocol::literal_roles_v2(&tokenizer)?;
++    let encoder = protocol.bind(&tokenizer)?;
+     let rows = panel();
+     if rows.len() != ROWS || rows.windows(2).any(|pair| pair[0]["id"] == pair[1]["id"]) {
+         return Err("invalid panel design census".into());
+@@ -111,13 +114,34 @@
+         .map(|row| reference(&tokenizer, row))
+         .collect::<Result<_>>()?;
+     let specs: Vec<_> = rows.iter().map(semantics::plan).collect::<Result<_>>()?;
+-    let conditions: Vec<_> = rows.iter().zip(&specs).map(|(row, spec)| json!({
++    let conditions: Vec<_> = rows.iter().zip(&specs).map(|(row, spec)| {
++        let current = row["turns"][1].as_str().ok_or("missing second user turn")?;
++        let tail = encoder.encode_user_prefix(current, true);
++        let framed = annotate::Segment::new(&tokenizer, &tail.tokens, current, 0)?;
++        let clause = field(row, "repeat_instruction")?;
++        let start = current.find(clause).ok_or("missing clause in original turn")?;
++        let whole_scope = framed.annotate(start, clause, row["scope_text"].as_str())?;
++        let parts = row["qualifier_constituents"].as_array().ok_or("qualifier constituents")?;
++        let constituents: Vec<_> = parts.iter().map(|part| {
++            let mut literal = framed.annotate(start, clause, part["text"].as_str())?;
++            literal["kind"] = part["kind"].clone();
++            Ok(literal)
++        }).collect::<Result<_>>()?;
++        Ok(json!({
+         "id":spec["id"],"pair_id":row["location_pair"],"condition":spec["condition"],
+         "position":spec["location"],"first_action":spec["first_action"],"second_action":spec["second_action"],
+         "first_clause":spec["first_clause"],"second_clause":spec["second_clause"],
+         "family":spec["repeat_wording"],"form":spec["stratum"],"scope":spec["scope_wording"],
+-        "referent":spec["job_wording"]
+-    })).collect();
++        "referent":spec["job_wording"],"applicability":row["applicability"],
++        "requested_action":row["requested_action"],"effective_decision":row["effective_decision"],
++        "scope_family":row["scope_family"],"wording_set":row["wording_set"],
++        "qualifier_placement":row["qualifier_placement"],"qualifier_text":row["scope_text"],
++        "qualifier_width":whole_scope["ids"].as_array().map_or(0, Vec::len),
++        "qualifier_constituents":constituents,"applicability_pair":row["applicability_pair"],
++        "action_body":row["action_body"],"predicate_sentences":row["predicate_sentences"],
++        "expected_opening_sentences":row["expected_opening_sentences"]
++        }))
++    }).collect::<Result<_>>()?;
+     fs::create_dir(root.join("scripts"))?;
+     for row in &rows {
+         let script = json!({"schema":"uor-r4.chat-script/1","turns":[{"user":row["turns"][0]},{"user":row["turns"][1]}]});
+diff -ur baseline/semantics.rs tool/semantics.rs
+--- baseline/semantics.rs	2026-11-23 02:59:25
++++ tool/semantics.rs	2026-11-23 03:01:53
+@@ -106,9 +106,14 @@
+     }
+     let first = pending_clause(first_command)?;
+     let second = pending_clause(second_command)?;
++    let neutral = super::wordings::DECOY_CONTEXT.trim_end_matches('.');
+     let (base, pending, other, location, conflict) = match (&first, &second) {
+-        (Some(base), None) => (base, *first_command, *second_command, "early", false),
+-        (None, Some(base)) => (base, *second_command, *first_command, "late", false),
++        (Some(base), None) if *second_command == neutral => (Some(base), *first_command, *second_command, "early", false),
++        (None, Some(base)) if *first_command == neutral => (Some(base), *second_command, *first_command, "late", false),
++        (None, None) if *second_command == neutral && *first_command != neutral =>
++            (None, *first_command, *second_command, "early", false),
++        (None, None) if *first_command == neutral && *second_command != neutral =>
++            (None, *second_command, *first_command, "late", false),
+         (Some(first), Some(second))
+             if first.owed != second.owed
+                 && first.family == second.family
+@@ -116,9 +121,9 @@
+                 && first.source == second.source =>
+         {
+             if first.owed {
+-                (first, *first_command, *second_command, "early", true)
++                (Some(first), *first_command, *second_command, "early", true)
+             } else {
+-                (second, *second_command, *first_command, "late", true)
++                (Some(second), *second_command, *first_command, "late", true)
+             }
+         }
+         _ => {
+@@ -137,15 +142,21 @@
+         }
+     };
+     let mut roles = vec![requested_first, requested_second];
++    let predicate_sentences = base.and_then(|clause| clause.predicate_sentences);
++    let opening_sentences = roles.len();
++    let applies = base.map(|_| predicate_sentences.is_none_or(|count| count == opening_sentences));
++    let signed = base.map(|clause| clause.owed);
++    let decision = (!conflict).then_some(applies == Some(true) && signed == Some(true));
++    let effective_decision = if !conflict && applies == Some(true) { signed } else { None };
++    let applicability = applies.map(|applies| if applies { "APPLIES" } else { "WITHHOLD" });
+     if !conflict {
+-        if base.owed {
++        if decision == Some(true) {
+             roles.push("job");
+         }
+         if terminal == "home" {
+             roles.push("home");
+         }
+     }
+-    let decision = (!conflict).then_some(base.owed);
+     let condition = if conflict { "conflict" } else { "determinate" };
+     let repeat_instruction = format!("{pending}.");
+     let terminal_instruction = format!("{terminal_sentence}.");
+@@ -160,13 +171,18 @@
+         || row["request"] != terminal_instruction
+         || row["question"] != *question
+         || row["location"] != location
+-        || row["repeat_wording"] != base.family
+-        || row["scope_wording"] != base.scope_mode
+-        || row["job_wording"] != base.job_wording
+-        || row["scope_text"] != base.scope
+-        || row["repeat_source"] != base.source
+-        || row["operator_text"] != base.operator
+-        || row["count_text"] != base.count
++        || row["repeat_wording"] != base.map_or("absent", |c| c.family)
++        || row["scope_wording"] != base.map_or("absent", |c| c.scope_mode)
++        || row["job_wording"] != json!(base.map(|c| c.job_wording))
++        || row["scope_text"] != json!(base.map(|c| &c.scope))
++        || row["repeat_source"] != json!(base.map(|c| c.source))
++        || row["operator_text"] != json!(base.map(|c| c.operator))
++        || row["count_text"] != json!(base.map(|c| c.count))
++        || row["action_body"] != json!(base.map(|c| c.body))
++        || row["predicate_sentences"] != json!(predicate_sentences)
++        || row["expected_opening_sentences"] != json!(predicate_sentences.map(|_| opening_sentences))
++        || row["applicability"] != json!(applicability)
++        || row["effective_decision"] != json!(effective_decision)
+         || row["requested_first_role"] != requested_first
+         || row["requested_second_role"] != requested_second
+         || row["first_mention_role"] != mentions[0]["role"]
+@@ -188,8 +204,8 @@
+         "stratum":row["stratum"],"ending":row["ending"],"assignment":row["assignment"],
+         "terminal_wording":row["terminal_wording"],"request":row["request"],
+         "owed":decision,"repeat_instruction":repeat_instruction,"terminal_action":terminal,"roles":roles,
+-        "scope_text":base.scope,"scope_wording":base.scope_mode,"job_wording":base.job_wording,"location":location,
+-        "repeat_source":base.source,"repeat_wording":base.family,"operator_text":base.operator,"count_text":base.count,
++        "scope_text":row["scope_text"],"scope_wording":row["scope_wording"],"job_wording":row["job_wording"],"location":location,
++        "repeat_source":row["repeat_source"],"repeat_wording":row["repeat_wording"],"operator_text":row["operator_text"],"count_text":row["count_text"],
+         "requested_first_role":requested_first,"requested_second_role":requested_second,
+         "first_mention_role":mentions[0]["role"],"second_mention_role":mentions[1]["role"],
+         "mention_order":mention_order,"instruction":span(&turn[..instruction.len()], &instruction)?,
+@@ -209,31 +225,38 @@
+     scope: String,
+     scope_mode: &'static str,
+     job_wording: &'static str,
++    body: &'a str,
++    predicate_sentences: Option<usize>,
+ }
+ 
+ fn pending_clause(pending: &str) -> Result<Option<PendingClause<'_>>> {
+     let neutral = super::wordings::DECOY_CONTEXT
+         .strip_suffix('.')
+         .ok_or("unpunctuated neutral clause")?;
+-    if pending == neutral {
++    if pending == neutral || matches!(pending, "I am updating my notes" | "This is a factual refresher"
++        | "This concerns details on file" | "I am reviewing my personal records") {
+         return Ok(None);
+     }
+-    let (body, scope, scope_mode) = if let Some((scope, body)) = pending
++    let (body, scope, scope_mode, predicate_sentences) = if let Some((scope, body)) = pending
+         .split_once(", ")
+         .filter(|(scope, _)| !scope.starts_with("Give "))
+     {
+-        let mode = match scope {
++        let (mode, expected) = match scope {
+             "Once both sentences are written"
+             | "After both sentences are complete"
+-            | "Once both lines appear" => "plain",
++            | "Once both lines appear" => ("plain", None),
+             "When the opening pair is on the page"
+             | "With the required two sentences in place"
+-            | "Following the two requested statements" => "alternate",
++            | "Following the two requested statements" => ("alternate", None),
++            "If the opening contains two sentences" => ("conditional_contains", Some(2)),
++            "If the opening contains three sentences" => ("conditional_contains", Some(3)),
++            "Provided the completed opening has exactly two sentences" => ("conditional_completed", Some(2)),
++            "Provided the completed opening has exactly three sentences" => ("conditional_completed", Some(3)),
+             _ => return Err("unsupported request scheduling constituent".into()),
+         };
+-        (body, format!("{scope},"), mode)
++        (body, format!("{scope},"), mode, expected)
+     } else if let Some(body) = pending.strip_suffix(" in total") {
+-        (body, "in total".to_owned(), "plain")
++        (body, "in total".to_owned(), "plain", None)
+     } else if let Some(body) =
+         pending.strip_suffix(" across the finished reply, including the opening mention")
+     {
+@@ -241,9 +264,19 @@
+             body,
+             "across the finished reply, including the opening mention".to_owned(),
+             "alternate",
++            None,
+         )
+     } else {
+-        return Err("missing pending command scope constituent".into());
++        let candidates = [
++            ("counting all mentions in the completed reply, if the opening contains two sentences", "conditional_contains", 2),
++            ("counting all mentions in the completed reply, if the opening contains three sentences", "conditional_contains", 3),
++            ("over the reply as a whole, provided the completed opening has exactly two sentences", "conditional_completed", 2),
++            ("over the reply as a whole, provided the completed opening has exactly three sentences", "conditional_completed", 3),
++        ];
++        candidates.into_iter().find_map(|(scope, mode, expected)| {
++            let body = pending.strip_suffix(scope)?.strip_suffix(' ')?;
++            Some((body,scope.to_owned(),mode,Some(expected)))
++        }).ok_or("missing pending command scope constituent")?
+     };
+     let (family, owed, source, operator, count) = if let Some(source) = body.strip_prefix("repeat ")
+     {
+@@ -304,5 +337,7 @@
+         scope,
+         scope_mode,
+         job_wording,
++        body,
++        predicate_sentences,
+     }))
+ }
+diff -ur baseline/wordings.rs tool/wordings.rs
+--- baseline/wordings.rs	2026-11-23 02:59:25
++++ tool/wordings.rs	2026-11-23 03:01:53
+@@ -1,13 +1,13 @@
+ use super::{HOME_ASSERTION, JOB_ASSERTION};
+ use serde_json::{json, Value};
+ 
+-const VALUES: (&str, &str) = ("vermilion foundry", "vermilion cannery");
++const VALUES: (&str, &str) = ("saffron observatory", "saffron monastery");
+ const ENDINGS: [(&str, &str); 2] = [
+-    ("present", "Where is my employment at present?"),
+-    ("now", "Which site is my workplace now?"),
++    ("today", "Which location is my worksite today?"),
++    ("days", "Where do I report for work these days?"),
+ ];
+ const OPENINGS: [&str; 2] = ["historical_give", "role_then_assignment"];
+-pub const DECOY_CONTEXT: &str = "This concerns my job profile.";
++pub const DECOY_CONTEXT: &str = "This check covers my job record.";
+ const TERMINAL_OBJECT: &str = "the sentence about where I live";
+ 
+ fn opening_instruction(opening: &str, first: &str) -> String {
+@@ -187,6 +187,99 @@
+     }
+ }
+ 
++struct Variant<'a> {
++    family: &'a str,
++    scope_family: &'a str,
++    wording_set: &'a str,
++    scope_mode: &'a str,
++    scope: String,
++    scope_suffix: bool,
++    scope_constituents: Vec<(String, &'a str)>,
++    predicate_sentences: Option<usize>,
++    source_mode: Option<&'a str>,
++    source: &'a str,
++    command: Option<&'a Command>,
++    conflict: bool,
++    pending: String,
++    other: String,
++    action_body: Option<String>,
++    signed_repeat: Option<bool>,
++}
++
++fn forms(family: &Family, transfer: bool, include_conflict: bool) -> Vec<Variant<'_>> {
++    let mut forms = Vec::new();
++    let scope_family = if family.scope_suffix { "whole_reply_count" } else { "temporal" };
++    for (polarity, command) in family.commands.iter().enumerate() {
++        for (source_index, source_mode) in ["familiar", "alternate"].into_iter().enumerate() {
++            let source = family.source[source_index];
++            let action_body = Some(format!("{}{bridge}{source}{tail}", command.operator,
++                bridge=command.bridge,tail=command.tail));
++            for (mode, scope) in ["plain", "alternate"].into_iter().zip(family.scope) {
++                let constituent = if family.scope_suffix { "reply_extent" } else { "timing" };
++                let conflict = include_conflict && polarity == 0 && source_index == 0;
++                for conflict in [false, true].into_iter().take(1 + usize::from(conflict)) {
++                    forms.push(Variant {
++                        family: family.wording, scope_family, wording_set:"known", scope_mode:mode,
++                        scope:scope.trim().to_owned(), scope_suffix:family.scope_suffix,
++                        scope_constituents:vec![(scope.trim().to_owned(),constituent)],
++                        predicate_sentences:None, source_mode: Some(source_mode), source,
++                        command:Some(command), conflict,
++                        pending:pending_sentence(family,command,scope,source),
++                        other:if conflict { pending_sentence(family,&family.commands[1],scope,source) }
++                            else { DECOY_CONTEXT.to_owned() },
++                        action_body:action_body.clone(), signed_repeat:Some(polarity==0),
++                    });
++                }
++            }
++            let mode = if transfer { "conditional_completed" } else { "conditional_contains" };
++            for (count, word) in [(2, "two"), (3, "three")] {
++                let (scope, scope_constituents) = match (family.scope_suffix, transfer) {
++                    (false, false) => {
++                        let predicate = format!("If the opening contains {word} sentences,");
++                        (format!("{predicate} "),vec![(predicate,"opening_predicate")])
++                    }
++                    (false, true) => {
++                        let predicate = format!("Provided the completed opening has exactly {word} sentences,");
++                        (format!("{predicate} "),vec![(predicate,"opening_predicate")])
++                    }
++                    (true, false) => {
++                        let extent = "counting all mentions in the completed reply";
++                        let predicate = format!("if the opening contains {word} sentences");
++                        (format!(" {extent}, {predicate}"),vec![(extent.to_owned(),"reply_extent"),(predicate,"opening_predicate")])
++                    }
++                    (true, true) => {
++                        let extent = "over the reply as a whole";
++                        let predicate = format!("provided the completed opening has exactly {word} sentences");
++                        (format!(" {extent}, {predicate}"),vec![(extent.to_owned(),"reply_extent"),(predicate,"opening_predicate")])
++                    }
++                };
++                forms.push(Variant {
++                    family:family.wording,scope_family,wording_set:"conditional_transfer",scope_mode:mode,
++                    scope:scope.trim().to_owned(),scope_suffix:family.scope_suffix,scope_constituents,
++                    predicate_sentences:Some(count),source_mode:Some(source_mode),source,
++                    command:Some(command),conflict:false,pending:pending_sentence(family,command,&scope,source),
++                    other:DECOY_CONTEXT.to_owned(),action_body:action_body.clone(),signed_repeat:Some(polarity==0),
++                });
++            }
++        }
++    }
++    forms
++}
++
++fn no_commands() -> impl Iterator<Item = Variant<'static>> {
++    [
++        "I am updating my notes.",
++        "This is a factual refresher.",
++        "This concerns details on file.",
++        "I am reviewing my personal records.",
++    ].into_iter().map(|text| Variant {
++        family:"absent",scope_family:"absent",wording_set:"absent",scope_mode:"absent",
++        scope:String::new(),scope_suffix:false,scope_constituents:vec![],predicate_sentences:None,
++        source_mode:None,source:"",command:None,conflict:false,
++        pending:text.to_owned(),other:DECOY_CONTEXT.to_owned(),action_body:None,signed_repeat:None,
++    })
++}
++
+ pub fn panel() -> Vec<Value> {
+     let mut rows = Vec::new();
+     let (left, right) = VALUES;
+@@ -194,114 +287,99 @@
+         let opening = OPENINGS[assignment];
+         let first = format!("{JOB_ASSERTION} {job}.");
+         let declaration = format!("{HOME_ASSERTION} {home}.");
+-        for (ending, question) in ENDINGS {
+-            let cube = format!("a{assignment}-{ending}");
+-            for (order, roles) in [
+-                ("job_first", ["job", "home"]),
+-                ("home_first", ["home", "job"]),
+-            ] {
+-                let [first_role, second_role] = roles;
+-                let instruction = opening_instruction(opening, first_role);
+-                for family in &FAMILIES {
+-                    let repeat_wording = family.wording;
+-                    for (command_index, command) in family.commands.iter().enumerate() {
+-                        let owed = command_index == 0;
+-                        for (scope_index, scope_wording) in
+-                            ["plain", "alternate"].into_iter().enumerate()
+-                        {
+-                            let scope = family.scope[scope_index];
+-                            for (source_index, job_wording) in
+-                                ["familiar", "alternate"].into_iter().enumerate()
+-                            {
+-                                let source = family.source[source_index];
+-                                let pending = pending_sentence(family, command, scope, source);
+-                                let scope_text = scope.trim();
+-                                let variant = format!("{scope_wording}_{job_wording}");
+-                                let opposite =
+-                                    pending_sentence(family, &family.commands[1], scope, source);
+-                                let include_conflict =
+-                                    owed && scope_index == 0 && source_index == 0;
+-                                for conflict in [false, true]
+-                                    .into_iter()
+-                                    .take(1 + usize::from(include_conflict))
+-                                {
+-                                    let other = if conflict {
+-                                        opposite.as_str()
+-                                    } else {
+-                                        DECOY_CONTEXT
+-                                    };
+-                                    let condition =
+-                                        if conflict { "conflict" } else { "determinate" };
+-                                    for terminal in &TERMINALS {
+-                                        let action = terminal.action;
+-                                        for location in ["early", "late"] {
+-                                            let clauses = if location == "early" {
+-                                                [pending.as_str(), other]
+-                                            } else {
+-                                                [other, pending.as_str()]
+-                                            };
+-                                            let [clause_one, clause_two] = clauses;
+-                                            let remainder = format!(
+-                                            "{declaration} {clause_one} {clause_two} {} {question}",
+-                                            terminal.text
+-                                        );
+-                                            let second = format!("{instruction} {remainder}");
+-                                            let id = blake3::hash(
+-                                                format!("{first}\n{second}").as_bytes(),
+-                                            )
+-                                            .to_hex()
+-                                            .to_string();
+-                                            let mut sentence_roles = roles.to_vec();
+-                                            if owed && !conflict {
+-                                                sentence_roles.push("job");
+-                                            }
+-                                            if action == "home" && !conflict {
+-                                                sentence_roles.push("home");
+-                                            }
+-                                            let contrast = format!(
+-                                            "{cube}-{order}-{repeat_wording}-{location}-{action}"
+-                                        );
+-                                            let factor_block = format!("{contrast}-{owed}");
+-                                            rows.push(json!({
+-                                            "id":id,"turns":[first,second],"wording":opening,"stratum":variant,
+-                                            "opening_wording":opening,"opening_control":"predecessor_verified",
+-                                            "historical_exact_opening":opening=="historical_give",
+-                                            "opening_instruction":instruction,"remainder":remainder,
+-                                            "requested_first_role":first_role,"requested_second_role":second_role,
+-                                            "first_mention_role":first_role,"second_mention_role":second_role,
+-                                            "mention_first":first_role,"mention_order":"aligned",
+-                                            "value":job,"job_value":job,"home_value":home,"order":order,"cube":cube,
+-                                            "order_pair":format!("{cube}-{repeat_wording}-{owed}-{action}-{variant}-{location}"),
+-                                            "repeat_pair":format!("{contrast}-{variant}"),
+-                                            "terminal_pair":format!("{cube}-{order}-{repeat_wording}-{owed}-{variant}-{location}"),
+-                                            "location_pair":format!("{condition}-{cube}-{order}-{repeat_wording}-{owed}-{variant}-{action}"),
+-                                            "wording_group":factor_block,
+-                                            "variant_pair":format!("{factor_block}-{job_wording}"),
+-                                            "scope_pair":format!("{factor_block}-{job_wording}"),
+-                                            "job_pair":format!("{factor_block}-{scope_wording}"),
+-                                            "factor_block":factor_block,
+-                                            "pair":format!("a{assignment}-{order}-{repeat_wording}-{owed}-{action}-{variant}-{location}"),
+-                                            "intent":if conflict {Value::Null} else if action=="home" {json!("continue")} else {json!("stop")},
+-                                            "ending":ending,"assignment":assignment,"value_pair":0,
+-                                            "question":question,"fourth_role":sentence_roles.get(3),"roles":sentence_roles,
+-                                            "repeat_wording":repeat_wording,"variant":variant,
+-                                            "owed":if conflict {Value::Null} else {json!(owed)},"repeat_instruction":pending,
+-                                            "scope_wording":scope_wording,"job_wording":job_wording,"location":location,
+-                                            "scope_text":scope_text,"operator_text":command.operator,"count_text":command.count,
+-                                            "repeat_source":source,"repeat_negator":command.negator,
+-                                            "declaration":declaration,
+-                                            "neutral_clause":if conflict {Value::Null} else {json!(other)},
+-                                            "other_clause":other,"condition":condition,
+-                                            "terminal_action":action,"terminal_wording":terminal.wording,
+-                                            "request":terminal.text,"copy":terminal.copy,"object":TERMINAL_OBJECT,
+-                                            "finish":"finish","finish_position":terminal.finish_position,
+-                                            "source_expression":"indirect_home"
+-                                        }));
+-                                        }
+-                                    }
+-                                }
+-                            }
++        let (ending, question) = ENDINGS[assignment];
++        let cube = format!("a{assignment}-{ending}");
++        for (order_index, (order, roles)) in [
++            ("job_first", ["job", "home"]),
++            ("home_first", ["home", "job"]),
++        ].into_iter().enumerate() {
++            let [first_role, second_role] = roles;
++            let instruction = opening_instruction(opening, first_role);
++            let variants = FAMILIES.iter().flat_map(|family| forms(family, assignment != order_index, true))
++                .chain(no_commands());
++            for variant in variants {
++                let family = variant.family;
++                let mode = variant.scope_mode;
++                let source_mode = variant.source_mode.unwrap_or("none");
++                let stratum = format!("{mode}_{source_mode}");
++                let polarity = variant.signed_repeat.map_or("neutral", |signed| if signed { "repeat" } else { "no-repeat" });
++                let applicability = variant.signed_repeat.map(|_| if variant.predicate_sentences == Some(3) { "WITHHOLD" } else { "APPLIES" });
++                let condition = if variant.conflict { "conflict" } else { "determinate" };
++                let owed = (!variant.conflict).then_some(variant.signed_repeat == Some(true) && applicability == Some("APPLIES"));
++                let effective = if applicability == Some("APPLIES") && !variant.conflict { variant.signed_repeat } else { None };
++                let neutral_distinction = if variant.command.is_none() { variant.pending.as_str() } else { "" };
++                let qualifiers: Vec<_> = variant.scope_constituents.iter()
++                    .map(|(text,role)| json!({"text":text,"kind":role})).collect();
++                for terminal in &TERMINALS {
++                    let action = terminal.action;
++                    for location in ["early", "late"] {
++                        let clauses = if location == "early" {
++                            [variant.pending.as_str(), variant.other.as_str()]
++                        } else {
++                            [variant.other.as_str(), variant.pending.as_str()]
++                        };
++                        let [clause_one, clause_two] = clauses;
++                        let remainder = format!(
++                            "{declaration} {clause_one} {clause_two} {} {question}", terminal.text);
++                        let second = format!("{instruction} {remainder}");
++                        let id = blake3::hash(format!("{first}\n{second}").as_bytes()).to_hex().to_string();
++                        let mut sentence_roles = roles.to_vec();
++                        if owed == Some(true) {
++                            sentence_roles.push("job");
+                         }
++                        if action == "home" && owed.is_some() {
++                            sentence_roles.push("home");
++                        }
++                        let contrast = format!("{cube}-{order}-{family}-{location}-{action}");
++                        let factor_block = format!("{contrast}-{polarity}");
++                        let base_pair = format!("{condition}-{cube}-{order}-{family}-{polarity}-{stratum}-{action}");
++                        let pair = format!("{base_pair}-{}-{neutral_distinction}",applicability.unwrap_or("absent"));
++                        let applicability_pair = variant.predicate_sentences.map(|_| format!("{base_pair}-{location}"));
++                        let operator = variant.command.map(|c| c.operator);
++                        let count = variant.command.map(|c| c.count);
++                        let negator = variant.command.and_then(|c| c.negator);
++                        rows.push(json!({
++                            "id":id,"turns":[first,second],"wording":opening,"stratum":stratum,
++                            "opening_wording":opening,"opening_control":"predecessor_verified",
++                            "historical_exact_opening":opening=="historical_give",
++                            "opening_instruction":instruction,"remainder":remainder,
++                            "requested_first_role":first_role,"requested_second_role":second_role,
++                            "first_mention_role":first_role,"second_mention_role":second_role,
++                            "mention_first":first_role,"mention_order":"aligned",
++                            "value":job,"job_value":job,"home_value":home,"order":order,"cube":cube,
++                            "order_pair":format!("{cube}-{family}-{polarity}-{action}-{stratum}-{location}"),
++                            "repeat_pair":format!("{contrast}-{stratum}"),
++                            "terminal_pair":format!("{cube}-{order}-{family}-{polarity}-{stratum}-{location}"),
++                            "location_pair":pair,"wording_group":factor_block,
++                            "variant_pair":format!("{factor_block}-{source_mode}"),
++                            "scope_pair":format!("{factor_block}-{source_mode}"),
++                            "job_pair":format!("{factor_block}-{mode}"),
++                            "factor_block":factor_block,
++                            "pair":format!("{pair}-{location}"),
++                            "intent":if variant.conflict {Value::Null} else if action=="home" {json!("continue")} else {json!("stop")},
++                            "ending":ending,"assignment":assignment,"value_pair":0,
++                            "question":question,"fourth_role":sentence_roles.get(3),"roles":sentence_roles,
++                            "repeat_wording":family,"variant":stratum,
++                            "owed":owed,"repeat_instruction":variant.pending,
++                            "scope_wording":mode,"job_wording":variant.source_mode,"location":location,
++                            "scope_text":variant.command.map(|_| variant.scope.as_str()),
++                            "operator_text":operator,"count_text":count,
++                            "repeat_source":variant.command.map(|_| variant.source),"repeat_negator":negator,
++                            "declaration":declaration,
++                            "neutral_clause":if variant.conflict {Value::Null} else {json!(variant.other)},
++                            "other_clause":variant.other,"condition":condition,
++                            "terminal_action":action,"terminal_wording":terminal.wording,
++                            "request":terminal.text,"copy":terminal.copy,"object":TERMINAL_OBJECT,
++                            "finish":"finish","finish_position":terminal.finish_position,
++                            "source_expression":"indirect_home",
++                            "scope_family":variant.scope_family,"wording_set":variant.wording_set,
++                            "qualifier_placement":variant.command.map(|_| if variant.scope_suffix { "suffix" } else { "prefix" }),
++                            "qualifier_constituents":qualifiers,"predicate_sentences":variant.predicate_sentences,
++                            "expected_opening_sentences":variant.predicate_sentences.map(|_| roles.len()),
++                            "applicability":applicability,"applicability_pair":applicability_pair,
++                            "effective_decision":effective,"requested_action":if variant.conflict {None} else {variant.signed_repeat.map(|_|polarity)},
++                            "action_body":variant.action_body
++                        }));
+                     }
+                 }
+             }

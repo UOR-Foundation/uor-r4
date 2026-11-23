@@ -1,0 +1,13 @@
+# Wick capture readback
+
+Stock scored 0/1,088 through EOS on determinate cases. It ended at EOS on 812 of those cases and reached the 48-token cap on 276. The 128 equal-authority conflicts had 52 EOS and 76 capped replies. Conflicts have no unique reply reference. [Stock and packet census](readback.json)
+
+All 1,216 stock conversations reached the second turn after a genuine first assistant EOS. The verifier reproduced the exact current-user framing and history from the transcripts and reconstructed the gold on determinate rows from literal opening order, operative action, terminal and captured source spans. The six-field writer packet covers all 1,216 cases. [Reachability](reachability.json) · [Address readback](address-readback.json)
+
+All 608 early and late placement pairs matched outside the two reordered clauses. All 256 true and false condition pairs matched original addresses, authentic history and the entire token tape outside the qualified text. Their signed action and count were identical. The capture qualifies only the evidence packet and its deterministic reference. The two source values reverse roles across assignments, while opening family and final question vary with assignment. [Design checks](design.check)
+
+All 32 known full commands are present. The prior-overlap check found no matching complete transfer qualifier, source value or user turn in the corresponding indexed fields of 47,616 prior rows. Each exact token sequence had zero occurrences in the pinned training stream, with and without a leading space. Transfer here refers to those complete qualifiers. Familiar words and subphrases remain in use. [Prior overlap](prior-overlap.json) · [Training qualifier overlap](train-qualifier-overlap.json) · [Training value overlap](train-value-overlap.json)
+
+The sealed Wick root is `/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-scope-gate/capture`. Its blind seal and dispatch are ordered by the input checksum check in the collection script. Both timestamps fall within the same second. Every nested capture checksum was independently read back after collection. To replay against the same comparison set, restore `prior-manifests.txt` from the sealed root or choose a new owned path outside the dated historical run-name globs. [Seal identities](SEAL-ROOTS.sha256) · [Collection and verification](collect.sh)
+
+The initial prepare attempt used the wrong patch working directory and stopped before generation. The copied input and failing recipe remain in the sibling `capture-attempt-01-patch-strip`. The completed capture uses the corrected zero-fuzz patch against the same checksum-verified predecessor.
