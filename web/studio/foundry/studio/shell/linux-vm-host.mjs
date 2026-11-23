@@ -683,7 +683,7 @@ export function createLinuxVmHost({
 
     void ensureBooted(appId)
       .then(() => {
-        if (appId != null) {
+        if (mountedAppId !== appId) {
           return syncWorkspaceToVm(appId);
         }
         return null;

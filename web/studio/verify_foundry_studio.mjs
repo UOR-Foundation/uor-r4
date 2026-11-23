@@ -845,7 +845,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     `Page.reload loadEventFired timed out on ${basePath}; seen=[${cdp.events.slice(reloadEvStart).map((e) => e.method).slice(-12).join(',')}]`,
   );
   await waitForEval(cdp, sessionId, `Boolean(!window.__uorBeforeReload && window.electron && window.__uorR4 && (document.querySelector('#root')?.children.length || 0) > 0)`, 20000);
-  await new Promise((r) => setTimeout(r, 800));
+  await new Promise((r) => setTimeout(r, 1200));
+  await waitForEval(cdp, sessionId, `Boolean(!window.__uorBeforeReload && window.electron && window.__uorR4 && (document.querySelector('#root')?.children.length || 0) > 0)`, 20000);
   await drainChildren();
   const reloadExternalReqs = [];
   for (const ev of cdp.events.slice(reloadEvStart)) {
@@ -929,6 +930,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         token: 'ghp_cdp_stage3_secret_token_777',
         apiBase: ${JSON.stringify(mockGitHub.origin)},
       });
+      const flowStates = await window.electron.ipcRenderer.invoke('connection-flow:get-states');
       const rawIdbDump = await new Promise((resolve, reject) => {
         const req = indexedDB.open('hologram-forge', 2);
         req.onsuccess = () => {
@@ -961,13 +963,21 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         appId: cloned.app.id,
         message: 'CDP push from Studio',
       });
-      return { conn, rawIdbDump, localDump, clonedAppId: cloned.app.id, clonedContent, diffRes, pushRes, linuxStAfterClone };
+      return { conn, flowStates, rawIdbDump, localDump, clonedAppId: cloned.app.id, clonedContent, diffRes, pushRes, linuxStAfterClone };
     `,
     60000,
     `githubStep1 on ${basePath}`,
   );
   assert(ghStep1.linuxStAfterClone.mountedAppId === promoted.appId, `Clone hijacked Linux VM mount: ${JSON.stringify(ghStep1.linuxStAfterClone)}`);
   assert(ghStep1.conn.connected && ghStep1.conn.login === 'octocat', `GitHub connect failed: ${JSON.stringify(ghStep1.conn)}`);
+  assert(
+    ghStep1.flowStates?.github?.status === 'connected' &&
+      ghStep1.flowStates?.github?.provider === 'github' &&
+      ghStep1.flowStates?.github?.invocationRef?.kind === 'connection-flow' &&
+      ghStep1.flowStates?.github?.invocationRef?.entityKey === 'github' &&
+      Boolean(ghStep1.flowStates?.github?.invocationRef?.operationId),
+    `Invalid connected connection-flow state: ${JSON.stringify(ghStep1.flowStates)}`,
+  );
   assert(!ghStep1.rawIdbDump.includes('ghp_cdp_stage3_secret_token_777'), 'Plaintext PAT leaked into raw IndexedDB!');
   assert(!ghStep1.localDump.includes('ghp_cdp_stage3_secret_token_777'), 'Plaintext PAT leaked into localStorage!');
   assert(ghStep1.clonedContent === 'export const greeting = "hello v1";\n', `Clone content mismatch: ${ghStep1.clonedContent}`);

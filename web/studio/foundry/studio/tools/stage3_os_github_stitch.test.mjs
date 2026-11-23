@@ -208,6 +208,7 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
     const refs = new Map();
     const apps = new Map();
     const files = new Map();
+    const emitted = [];
     let appSeq = 0;
 
     const vault = createGitHubVault({
@@ -231,6 +232,7 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
       getRef: async (k) => refs.get(k),
       putRef: async (k, v) => { refs.set(k, v); },
       deleteRef: async (k) => { refs.delete(k); },
+      emit: (channel, payload) => emitted.push({ channel, payload }),
       createClonedProject: async ({ name, files: initial, appDefaults }) => {
         const id = ++appSeq;
         const app = { id, name, path: name, ...appDefaults };
@@ -246,8 +248,18 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
       },
     });
 
+    assert.deepEqual(await client.getFlowState(), { status: 'disconnected', revision: 0 });
     const connected = await client.connect({ token: 'ghp_unit_secret_token_12345', apiBase: mock.baseUrl });
     assert.equal(connected.login, 'octocat');
+    const connectedFlow = await client.getFlowState();
+    assert.equal(connectedFlow.status, 'connected');
+    assert.equal(connectedFlow.provider, 'github');
+    assert.equal(connectedFlow.invocationRef?.kind, 'connection-flow');
+    assert.equal(connectedFlow.invocationRef?.entityKey, 'github');
+    assert.ok(connectedFlow.invocationRef?.operationId);
+    assert.equal(connectedFlow.revision, 1);
+    const flowEvt = emitted.find((e) => e.channel === 'connection-flow:state-changed');
+    assert.deepEqual(flowEvt?.payload?.state, connectedFlow);
 
     const cloned = await client.cloneRepoFromUrl({ url: 'octocat/hello-uor' });
     assert.equal(cloned.ok, true);
@@ -276,6 +288,9 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
     const clonedByPromptSig = await client.cloneRepoFromUrl({ repo: 'octocat/hello-uor', appName: 'prompt-cloned' });
     assert.equal(clonedByPromptSig.ok, true);
     assert.equal(clonedByPromptSig.app.name, 'prompt-cloned');
+
+    await client.disconnect();
+    assert.deepEqual(await client.getFlowState(), { status: 'disconnected', revision: 2 });
   } finally {
     await mock.close();
   }

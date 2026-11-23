@@ -88,12 +88,12 @@ export function UnconnectedGitHubConnector({
         const list = await ipc.invoke("github:list-repos");
         const arr = Array.isArray(list) ? list : [];
         setRepos(arr);
-        if (!selectedRepo && arr[0]?.full_name) {
-          setSelectedRepo(arr[0].full_name);
+        if (arr[0]?.full_name) {
+          setSelectedRepo((prev) => prev || arr[0].full_name);
         }
       }
     } catch {}
-  }, [selectedRepo]);
+  }, []);
 
   useEffect(() => {
     void load();

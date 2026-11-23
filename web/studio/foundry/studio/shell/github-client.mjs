@@ -110,6 +110,26 @@ export function createGitHubClient({
   fetchImpl = globalThis.fetch.bind(globalThis),
 }) {
   let flowRevision = 0;
+  let flowOperationId = 'github-vault';
+
+  function buildFlowState(connected) {
+    if (!connected) {
+      return {
+        status: 'disconnected',
+        revision: flowRevision,
+      };
+    }
+    return {
+      status: 'connected',
+      provider: 'github',
+      revision: flowRevision,
+      invocationRef: {
+        kind: 'connection-flow',
+        entityKey: 'github',
+        operationId: flowOperationId || 'github-vault',
+      },
+    };
+  }
 
   function resolveConfiguredBase(overrideBase) {
     if (overrideBase) return validateGitHubApiBase(overrideBase);
@@ -124,10 +144,7 @@ export function createGitHubClient({
     flowRevision += 1;
     emit?.('connection-flow:state-changed', {
       provider: 'github',
-      state: {
-        status: connected ? 'connected' : 'disconnected',
-        revision: flowRevision,
-      },
+      state: buildFlowState(connected),
     });
     void vault
       .getPublicStatus()
@@ -208,6 +225,7 @@ export function createGitHubClient({
       apiBase: cleanBase,
       oauthRelayUrl: oauthRelayUrl || null,
     });
+    flowOperationId = globalThis.crypto?.randomUUID?.() || `github-vault-${Date.now()}`;
     emitConnectionState(true);
     return { ok: true, ...status };
   }
@@ -224,10 +242,7 @@ export function createGitHubClient({
 
   async function getFlowState() {
     const status = await vault.getPublicStatus();
-    return {
-      status: status.connected ? 'connected' : 'disconnected',
-      revision: flowRevision,
-    };
+    return buildFlowState(Boolean(status.connected));
   }
 
   async function listRepos({ perPage = 50 } = {}) {
