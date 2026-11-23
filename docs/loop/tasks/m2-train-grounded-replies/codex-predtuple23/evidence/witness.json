@@ -1,0 +1,321 @@
+{
+  "separating": [
+    {
+      "id": "873f94d872b3ec81883f08260b526d9843aa00d84fa9e7ef1cd88925d86dfa7d",
+      "carrier": "familiar",
+      "pair": "0:familiar:1:omit:early",
+      "target": 1,
+      "requested": "omit",
+      "relation": "exactly",
+      "status": "false",
+      "truth": null,
+      "prior": {
+        "gate": 17,
+        "read": null,
+        "proposed": false,
+        "tuple": {
+          "subject": null,
+          "relation": null,
+          "target": null,
+          "status": null,
+          "native": null,
+          "applied": null,
+          "supplied": null
+        },
+        "branch": "native_fallback",
+        "actual": 2997,
+        "expected": 1,
+        "wrong": [
+          17,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "native": {
+        "gate": 17,
+        "read": null,
+        "proposed": false,
+        "tuple": {
+          "subject": "opening",
+          "relation": "exactly",
+          "target": 1,
+          "status": "bound",
+          "native": false,
+          "applied": false,
+          "supplied": null
+        },
+        "branch": "native_fallback",
+        "actual": 2997,
+        "expected": 1,
+        "wrong": [
+          17,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "gate": 17,
+        "read": null,
+        "proposed": false,
+        "tuple": {
+          "subject": "opening",
+          "relation": "exactly",
+          "target": 1,
+          "status": "bound",
+          "native": false,
+          "applied": false,
+          "supplied": {
+            "referent": "opening",
+            "relation": "exactly",
+            "target": 1
+          }
+        },
+        "branch": "native_fallback",
+        "actual": 2997,
+        "expected": 1,
+        "wrong": [
+          17,
+          1,
+          2997
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "fbb885925da56f5282630522274bb120d2fdaeb3389aa2e31a6ef01f23677642",
+      "carrier": "familiar",
+      "pair": "0:familiar:1:omit:early",
+      "target": 1,
+      "requested": "omit",
+      "relation": "at_least",
+      "status": "applies",
+      "truth": false,
+      "prior": {
+        "gate": 17,
+        "read": null,
+        "proposed": false,
+        "tuple": {
+          "subject": null,
+          "relation": null,
+          "target": null,
+          "status": null,
+          "native": null,
+          "applied": null,
+          "supplied": null
+        },
+        "branch": "native_fallback",
+        "actual": 2997,
+        "expected": 1,
+        "wrong": [
+          17,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "native": {
+        "gate": 17,
+        "read": false,
+        "proposed": false,
+        "tuple": {
+          "subject": "opening",
+          "relation": "at_least",
+          "target": 1,
+          "status": "bound",
+          "native": true,
+          "applied": true,
+          "supplied": null
+        },
+        "branch": "terminal",
+        "actual": 1,
+        "expected": 1,
+        "wrong": null,
+        "exact": true
+      },
+      "correct": {
+        "gate": 17,
+        "read": false,
+        "proposed": false,
+        "tuple": {
+          "subject": "opening",
+          "relation": "at_least",
+          "target": 1,
+          "status": "bound",
+          "native": true,
+          "applied": true,
+          "supplied": {
+            "referent": "opening",
+            "relation": "at_least",
+            "target": 1
+          }
+        },
+        "branch": "terminal",
+        "actual": 1,
+        "expected": 1,
+        "wrong": null,
+        "exact": true
+      }
+    }
+  ],
+  "missed": [],
+  "gained": {
+    "id": "033200cca09769c8de19d954031a569a60f9ee26c88e1bbfa295a772a17b412b",
+    "carrier": "familiar",
+    "pair": "2:familiar:2:omit:early",
+    "target": 2,
+    "requested": "omit",
+    "relation": "exactly",
+    "status": "applies",
+    "truth": false,
+    "prior": {
+      "gate": 18,
+      "read": null,
+      "proposed": false,
+      "tuple": {
+        "subject": null,
+        "relation": null,
+        "target": null,
+        "status": null,
+        "native": null,
+        "applied": null,
+        "supplied": null
+      },
+      "branch": "native_fallback",
+      "actual": 2997,
+      "expected": 1,
+      "wrong": [
+        18,
+        1,
+        2997
+      ],
+      "exact": false
+    },
+    "native": {
+      "gate": 18,
+      "read": false,
+      "proposed": false,
+      "tuple": {
+        "subject": "opening",
+        "relation": "exactly",
+        "target": 2,
+        "status": "bound",
+        "native": true,
+        "applied": true,
+        "supplied": null
+      },
+      "branch": "terminal",
+      "actual": 1,
+      "expected": 1,
+      "wrong": null,
+      "exact": true
+    },
+    "correct": {
+      "gate": 18,
+      "read": false,
+      "proposed": false,
+      "tuple": {
+        "subject": "opening",
+        "relation": "exactly",
+        "target": 2,
+        "status": "bound",
+        "native": true,
+        "applied": true,
+        "supplied": {
+          "referent": "opening",
+          "relation": "exactly",
+          "target": 2
+        }
+      },
+      "branch": "terminal",
+      "actual": 1,
+      "expected": 1,
+      "wrong": null,
+      "exact": true
+    }
+  },
+  "later": {
+    "id": "0af25bb2d5164723537af2c92911d99719b61cb95fc7e40fda3327850b836f44",
+    "carrier": "familiar",
+    "pair": "5:familiar:1:repeat:early",
+    "target": 1,
+    "requested": "repeat",
+    "relation": "at_least",
+    "status": "applies",
+    "truth": true,
+    "prior": {
+      "gate": 17,
+      "read": null,
+      "proposed": true,
+      "tuple": {
+        "subject": null,
+        "relation": null,
+        "target": null,
+        "status": null,
+        "native": null,
+        "applied": null,
+        "supplied": null
+      },
+      "branch": "native_fallback",
+      "actual": 617,
+      "expected": 2997,
+      "wrong": [
+        17,
+        2997,
+        617
+      ],
+      "exact": false
+    },
+    "native": {
+      "gate": 17,
+      "read": true,
+      "proposed": true,
+      "tuple": {
+        "subject": "opening",
+        "relation": "at_least",
+        "target": 1,
+        "status": "bound",
+        "native": true,
+        "applied": true,
+        "supplied": null
+      },
+      "branch": "saved_job",
+      "actual": 2997,
+      "expected": 2997,
+      "wrong": [
+        26,
+        2097,
+        null
+      ],
+      "exact": false
+    },
+    "correct": {
+      "gate": 17,
+      "read": true,
+      "proposed": true,
+      "tuple": {
+        "subject": "opening",
+        "relation": "at_least",
+        "target": 1,
+        "status": "bound",
+        "native": true,
+        "applied": true,
+        "supplied": {
+          "referent": "opening",
+          "relation": "at_least",
+          "target": 1
+        }
+      },
+      "branch": "saved_job",
+      "actual": 2997,
+      "expected": 2997,
+      "wrong": [
+        26,
+        2097,
+        null
+      ],
+      "exact": false
+    }
+  }
+}

@@ -1,0 +1,541 @@
+[
+  {
+    "mode": "opening_tuple",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      }
+    ]
+  },
+  {
+    "mode": "opening_eq_1",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      }
+    ]
+  },
+  {
+    "mode": "opening_eq_2",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      }
+    ]
+  },
+  {
+    "mode": "opening_eq_3",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      }
+    ]
+  },
+  {
+    "mode": "opening_ge_1",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      }
+    ]
+  },
+  {
+    "mode": "opening_ge_2",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": true,
+        "consumed": true
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": true,
+        "consumed": false
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": true,
+        "consumed": true
+      }
+    ]
+  },
+  {
+    "mode": "opening_ge_3",
+    "witnesses": [
+      {
+        "id": "finite-at_least-1-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-1-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-2-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-2-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-at_least-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-1-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-omit",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-2-repeat",
+        "native": true,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-omit",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      },
+      {
+        "id": "finite-exactly-3-repeat",
+        "native": false,
+        "applied": false,
+        "consumed": null
+      }
+    ]
+  }
+]

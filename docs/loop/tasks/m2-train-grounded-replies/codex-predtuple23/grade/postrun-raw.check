@@ -1,0 +1,15 @@
+prior.json: OK
+baseline.json: OK
+native.json: OK
+eq1.json: OK
+eq2.json: OK
+eq3.json: OK
+ge1.json: OK
+ge2.json: OK
+ge3.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-scope-gate/writer/target/release/direct-retry-writer: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/writer/target/release/direct-retry-writer: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/capture/home-writer-input.json: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/analysis/dispatch-wick.sh: OK
+/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/grade/FIT.sha256: OK
