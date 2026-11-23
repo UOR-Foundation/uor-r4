@@ -3293,9 +3293,11 @@ handlers.set("clear-session-data", async () => {
   try {
     if (typeof caches !== "undefined") {
       await caches.delete("previews").catch(() => {});
-      await caches.delete("holo").catch(() => {});
     }
   } catch {}
+  liveFrameReady = null;
+  liveFrameUrl = null;
+  coverSources.clear();
   try {
     sessionStorage.clear();
   } catch {}
@@ -3306,6 +3308,11 @@ handlers.set("clear-session-data", async () => {
       if (k && !keep.has(k)) localStorage.removeItem(k);
     }
   } catch {}
+  if (typeof caches !== "undefined" && typeof fetch !== "undefined" && workerActive) {
+    try {
+      liveFrameUrl = await liveFrame();
+    } catch {}
+  }
   return undefined;
 });
 handlers.set("list-all-media", () => ({ apps: [] }));

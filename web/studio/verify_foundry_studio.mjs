@@ -1653,6 +1653,14 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
       const favRes = await window.electron.ipcRenderer.invoke('set-chat-favorite', { chatId, isFavorite: true });
       const refRes = await window.electron.ipcRenderer.invoke('remove-chat-referenced-app', { chatId, appId });
       const clearRes = await window.electron.ipcRenderer.invoke('clear-session-data');
+      const liveAfterClearUrl = await window.__live.liveFrame();
+      const liveBaseUrl = liveAfterClearUrl.endsWith('/') ? liveAfterClearUrl : liveAfterClearUrl + '/';
+      const liveAfterClearResp = await fetch(liveBaseUrl + 'index.html', { cache: 'no-store' });
+      const pubPathname = new URL(pub.url).pathname;
+      const pubBasePath = pubPathname.endsWith('/') ? pubPathname : pubPathname + '/';
+      const holoCacheStillPresent = Boolean(
+        await (await caches.open('holo')).match(pubBasePath + 'index.html'),
+      );
 
       return {
         hasModeToggle: Boolean(modeToggle),
@@ -1680,6 +1688,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
         favRes,
         refWasVoid: refRes === undefined,
         clearWasVoid: clearRes === undefined,
+        liveAfterClearOk: liveAfterClearResp.ok && liveAfterClearUrl.includes('/p/'),
+        holoCacheStillPresent,
       };
     `,
     120000,
@@ -1724,7 +1734,11 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
     `.holo publish/inspect/download/import/export verification failed: ${JSON.stringify(phase13Check)}`,
   );
   assert(
-    phase13Check.favRes?.isFavorite === true && phase13Check.refWasVoid && phase13Check.clearWasVoid,
+    phase13Check.favRes?.isFavorite === true &&
+      phase13Check.refWasVoid &&
+      phase13Check.clearWasVoid &&
+      phase13Check.liveAfterClearOk &&
+      phase13Check.holoCacheStillPresent,
     `Quick browser adapters failed: ${JSON.stringify(phase13Check)}`,
   );
 
