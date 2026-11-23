@@ -124,3 +124,23 @@ Only then the registered comparison: 8,192 steps, baseline 6.255, pass ≤ 5.90.
 
 This sheet is the handover. Nothing is running; the tree is clean at `SHEET_RIVALS = 8`; the change is
 one function, with the exact tensor operations above.
+
+## Result: a draw at 8,192, with a crossover
+
+| step | weighted listwise | 8-rival baseline |
+|---|---|---|
+| 2,048 | 6.910 | 6.803 |
+| 4,096 | 6.563 | 6.519 |
+| 6,144 | 6.406 | 6.319 |
+| 8,192 | **6.219** | 6.255 |
+
+0.036 bits at the endpoint, against 0.155 of path-to-path variation: not a win. The shape is the only
+signal — worse through 6,144, better at 8,192 — and `nearest` hits are lower (59,031 against 62,800),
+so if anything is real it is in the tail, not the head. The uniform form was worse at every reading
+(6.910 at 2,048 against 6.648-6.803).
+
+Verdict: over 256 candidates the objective is not the lever by itself. The next lever is the writer's
+readout capacity: `kept_cells` 8 of 256 cells and `slots` 32 bound what any objective can rank. That is
+unit (c), and it is tested with the baseline objective so the capacity effect is isolated.
+
+The weighting is reverted for that test; the code stays in the record here.
