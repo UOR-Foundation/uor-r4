@@ -435,6 +435,18 @@ async function startMockGitHubServer() {
       refs.set(`${owner}/${repo}:heads/${branch}`, cSha);
       return cSha;
     },
+    deleteRemote(owner, repo, branch, path) {
+      const curHead = refs.get(`${owner}/${repo}:heads/${branch}`);
+      const parentCommit = commits.get(curHead);
+      const baseEntries = new Map((trees.get(parentCommit.tree.sha) || []).map((e) => [e.path, e]));
+      baseEntries.delete(path);
+      const tSha = sha(`tree:${seq++}`);
+      trees.set(tSha, Array.from(baseEntries.values()));
+      const cSha = sha(`commit:${seq++}:delete:${path}`);
+      commits.set(cSha, { sha: cSha, tree: { sha: tSha }, message: `Delete ${path}`, parents: [{ sha: curHead }] });
+      refs.set(`${owner}/${repo}:heads/${branch}`, cSha);
+      return cSha;
+    },
   };
 }
 
@@ -883,7 +895,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
       const rtLinux = await window.electron.ipcRenderer.invoke('terminal:get-runtime');
       const openLinux = await window.electron.ipcRenderer.invoke('terminal:open', { appId: ${mvmCheck.appId}, cols: 80, rows: 24 });
       const res = await window.__uorR4.linuxExec(
-        'uname -sr && ls -la /workspace && mkdir -p /workspace/app2_only_dir && printf "nested" > /workspace/app2_only_dir/nested.txt && printf "from-linux-618" > /workspace/linux_note.txt',
+        'uname -sr && ls -la /workspace && mkdir -p /workspace/app2_only_dir && printf "nested" > /workspace/app2_only_dir/nested.txt && printf "from-linux-618" > /workspace/linux_note.txt && printf "temp-rm" > /workspace/linux_rm_probe.txt',
         ${mvmCheck.appId},
         { timeoutMs: 30000 }
       );
@@ -891,6 +903,16 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         appId: ${mvmCheck.appId},
         filePath: 'linux_note.txt',
       });
+      const rmProbeSynced = await window.electron.ipcRenderer.invoke('read-app-file', {
+        appId: ${mvmCheck.appId},
+        filePath: 'linux_rm_probe.txt',
+      });
+      await window.__uorR4.linuxExec('rm -f /workspace/linux_rm_probe.txt', ${mvmCheck.appId}, { timeoutMs: 20000 });
+      const rmProbeAfterDelete = await window.electron.ipcRenderer.invoke('read-app-file', {
+        appId: ${mvmCheck.appId},
+        filePath: 'linux_rm_probe.txt',
+      }).catch(() => null);
+      const lsAfterRm = await window.__uorR4.linuxExec('ls -1a /workspace', ${mvmCheck.appId}, { timeoutMs: 20000 });
       await window.electron.ipcRenderer.invoke('terminal:set-runtime', { mode: 'mvm', appId: ${mvmCheck.appId} });
       const rtMvm = await window.electron.ipcRenderer.invoke('terminal:get-runtime');
       const openMvm = await window.electron.ipcRenderer.invoke('terminal:open', { appId: ${mvmCheck.appId}, cols: 80, rows: 24 });
@@ -904,7 +926,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         appId: ${promoted.appId},
         filePath: 'linux_note.txt',
       }).catch(() => null);
-      return { rtLinux, openLinux, res, syncedFile, rtMvm, openMvm, crossAppSwitch, promotedHasApp2File };
+      return { rtLinux, openLinux, res, syncedFile, rmProbeSynced, rmProbeAfterDelete, lsAfterRm, rtMvm, openMvm, crossAppSwitch, promotedHasApp2File };
     `,
     120000,
     `linuxVmCheck on ${basePath}`,
@@ -915,6 +937,9 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   assert(linuxCheck.res.stdout.includes('Linux 6.18'), `Expected Linux 6.18.7 uname: ${JSON.stringify(linuxCheck.res)}`);
   assert(linuxCheck.res.stdout.includes('uor-probe.txt') || linuxCheck.res.stdout.includes('package.json') || linuxCheck.res.stdout.includes('src'), `Expected Studio files inside /workspace: ${linuxCheck.res.stdout}`);
   assert(linuxCheck.syncedFile === 'from-linux-618', `9p -> IndexedDB sync failed: ${JSON.stringify(linuxCheck)}`);
+  assert(linuxCheck.rmProbeSynced === 'temp-rm', `Expected rm probe file to sync first: ${JSON.stringify(linuxCheck)}`);
+  assert(linuxCheck.rmProbeAfterDelete == null, `In-VM rm did not delete file from IndexedDB: ${JSON.stringify(linuxCheck.rmProbeAfterDelete)}`);
+  assert(!linuxCheck.lsAfterRm.stdout.includes('linux_rm_probe.txt'), `In-VM rm resurrected deleted file on re-sync: ${linuxCheck.lsAfterRm.stdout}`);
   assert(linuxCheck.rtMvm.mode === 'mvm' && linuxCheck.openMvm.sessionId.startsWith('mvm-'), `MVM runtime toggle failed`);
   assert(!linuxCheck.crossAppSwitch.stdout.includes('linux_note.txt') && !linuxCheck.crossAppSwitch.stdout.includes('app2_only_dir'), `Cross-app /workspace file or dir bleed detected: ${linuxCheck.crossAppSwitch.stdout}`);
   assert(linuxCheck.promotedHasApp2File == null, `Cross-app IndexedDB bleed detected into promoted app: ${linuxCheck.promotedHasApp2File}`);
@@ -1001,8 +1026,6 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         appId: ${ghStep1.clonedAppId},
         filePath: 'REMOTE.md',
       });
-      await window.electron.ipcRenderer.invoke('github:disconnect');
-      localStorage.removeItem('uor.github.apiBase');
       return { stalePush, pullRes, remoteFile };
     `,
     60000,
@@ -1010,6 +1033,28 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   );
   assert(!ghStep2.stalePush.ok && ghStep2.stalePush.conflict, `Stale push did not conflict-refuse: ${JSON.stringify(ghStep2.stalePush)}`);
   assert(ghStep2.pullRes.ok && ghStep2.remoteFile === 'from-remote-head\n', `GitHub pull failed: ${JSON.stringify(ghStep2)}`);
+
+  mockGitHub.deleteRemote('octocat', 'hello-uor', 'main', 'REMOTE.md');
+  const ghStep3 = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const pullDelRes = await window.electron.ipcRenderer.invoke('github:pull', {
+        appId: ${ghStep1.clonedAppId},
+      });
+      const deletedRemoteFile = await window.electron.ipcRenderer.invoke('read-app-file', {
+        appId: ${ghStep1.clonedAppId},
+        filePath: 'REMOTE.md',
+      }).catch(() => null);
+      await window.electron.ipcRenderer.invoke('github:disconnect');
+      localStorage.removeItem('uor.github.apiBase');
+      return { pullDelRes, deletedRemoteFile };
+    `,
+    60000,
+    `githubStep3 on ${basePath}`,
+  );
+  assert(ghStep3.pullDelRes.ok && ghStep3.pullDelRes.deletedCount === 1, `GitHub pull deletion failed: ${JSON.stringify(ghStep3)}`);
+  assert(ghStep3.deletedRemoteFile == null, `GitHub pull did not delete REMOTE.md: ${JSON.stringify(ghStep3)}`);
 
   // 9. Check 8: Stitch networking + afflom/me app.json & ?embed=me postMessage bridge.
   console.error(`[verify] verifying Stitch + afflom/me ?embed=me bridge on ${basePath}...`);

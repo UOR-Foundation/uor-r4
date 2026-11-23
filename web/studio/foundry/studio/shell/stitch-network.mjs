@@ -226,6 +226,7 @@ export function createStitchNetwork({ emit, resolveLocalResource, onEthFrame } =
         const payload = {
           type: 'stitch_fetch_res',
           id: msg.id,
+          path: msg.path,
           to: fromPeerId,
           ok: Boolean(res.ok),
           status: res.status ?? (res.ok ? 200 : 404),

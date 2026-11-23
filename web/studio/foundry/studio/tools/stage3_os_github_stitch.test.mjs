@@ -5,7 +5,9 @@ import { test } from 'node:test';
 import { createGitHubVault, validateGitHubApiBase } from '../shell/github-vault.mjs';
 import { createGitHubClient, parseGitHubRepoSpec } from '../shell/github-client.mjs';
 import { StitchSignalSession, createStitchNetwork } from '../shell/stitch-network.mjs';
-import { reconcileVmWorkspaceForApp } from '../shell/linux-vm-host.mjs';
+import { reconcileVmWorkspaceForApp, syncVmSnapshotToWorkspace } from '../shell/linux-vm-host.mjs';
+import { assertCanonicalGeneration } from '../shell/canonical-generation.mjs';
+import { stageGenerationPatch } from '../shell/generation-patch.mjs';
 
 function makeChaChaCore() {
   return {
@@ -166,6 +168,18 @@ function startMockGitHub() {
           refs.set(`${owner}/${repo}:heads/${branch}`, cSha);
           return cSha;
         },
+        deleteRemote(owner, repo, branch, path) {
+          const curHead = refs.get(`${owner}/${repo}:heads/${branch}`);
+          const parentCommit = commits.get(curHead);
+          const baseEntries = new Map((trees.get(parentCommit.tree.sha) || []).map((e) => [e.path, e]));
+          baseEntries.delete(path);
+          const tSha = sha(`tree:${nextId++}`);
+          trees.set(tSha, Array.from(baseEntries.values()));
+          const cSha = sha(`commit:${nextId++}:delete:${path}`);
+          commits.set(cSha, { sha: cSha, tree: { sha: tSha }, message: `Delete ${path}`, parents: [{ sha: curHead }] });
+          refs.set(`${owner}/${repo}:heads/${branch}`, cSha);
+          return cSha;
+        },
         close: () => new Promise((done) => server.close(done)),
       });
     });
@@ -243,8 +257,19 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
         return { app, chatId: id };
       },
       applyWorkspacePatch: async (id, patch) => {
+        const source = {
+          name: apps.get(id)?.name || `app-${id}`,
+          reference: `blake3:${'0'.repeat(64)}`,
+          files: Array.from(files.keys())
+            .filter((k) => k.startsWith(`${id}:`))
+            .sort()
+            .map((k) => [k.slice(`${id}:`.length), files.get(k)]),
+          dependencies: [],
+        };
+        assertCanonicalGeneration(source, patch, { canonicalSource: () => ({ name: 'Model' }) });
+        stageGenerationPatch(source, patch);
         for (const w of patch.writes || []) files.set(`${id}:${w.path}`, w.content);
-        for (const d of patch.deletes || []) files.delete(`${id}:${d}`);
+        for (const d of patch.deletes || []) files.delete(`${id}:${d.path}`);
       },
     });
 
@@ -283,6 +308,23 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
     assert.equal(pulled.ok, true);
     assert.equal(files.get(`${cloned.app.id}:REMOTE.md`), 'from remote\n');
 
+    // Remote deletion on pull must emit canonical { path } delete objects and pass generation-patch validation.
+    mock.deleteRemote('octocat', 'hello-uor', 'main', 'REMOTE.md');
+    const pulledDelete = await client.pull({ appId: cloned.app.id });
+    assert.equal(pulledDelete.ok, true);
+    assert.equal(pulledDelete.deletedCount, 1);
+    assert.equal(files.has(`${cloned.app.id}:REMOTE.md`), false);
+
+    // Linking an existing remote repo must allow an immediate pull() without returning alreadyUpToDate.
+    apps.set(99, { id: 99, name: 'local-app', path: 'local-app' });
+    files.set('99:LOCAL.md', 'local\n');
+    const linked = await client.linkRepo({ appId: 99, owner: 'octocat', repo: 'hello-uor', branch: 'main' });
+    assert.equal(linked.ok, true);
+    const linkedPull = await client.pull({ appId: 99 });
+    assert.equal(linkedPull.ok, true);
+    assert.equal(linkedPull.alreadyUpToDate, false);
+    assert.equal(files.get('99:src/main.ts'), 'export const greeting = "hello v2";\n');
+
     // Verify FOUNDRY_SYSTEM_PROMPT signature: github_clone(repo="owner/repo") without explicit url/owner.
     assert.deepEqual(parseGitHubRepoSpec({ repo: 'octocat/hello-uor' }), { owner: 'octocat', repo: 'hello-uor' });
     const clonedByPromptSig = await client.cloneRepoFromUrl({ repo: 'octocat/hello-uor', appName: 'prompt-cloned' });
@@ -296,35 +338,40 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
   }
 });
 
-test('reconcileVmWorkspaceForApp isolates /workspace across app switches and purges stale files', async () => {
-  // Minimal faithful mock of libv86 fs9p directory/file inodes (including SearchPath().name === undefined quirk).
-  function createMockFs9p() {
-    const root = new Map();
-    const files = new Map(); // relPath -> Uint8Array
-    const dirs = new Set(['']);
-    let nextId = 1;
-    const pathIds = new Map([['', 0]]);
-    const idPaths = new Map([[0, '']]);
-    const clean = (p) => String(p || '').replace(/^\/+|\/+$/g, '');
-    return {
-      _files: files,
-      Search(parentId, name) {
-        const parent = idPaths.get(parentId);
-        if (parent == null) return -1;
-        const full = parent ? `${parent}/${name}` : name;
-        return pathIds.has(full) ? pathIds.get(full) : -1;
-      },
-      SearchPath(p) {
-        const c = clean(p);
-        if (!c) return { id: 0, parentid: -1, name: undefined };
-        const id = pathIds.has(c) ? pathIds.get(c) : -1;
-        const parentStr = c.includes('/') ? c.slice(0, c.lastIndexOf('/')) : '';
-        const pid = pathIds.has(parentStr) ? pathIds.get(parentStr) : -1;
-        return { id, parentid: pid, name: id === -1 ? c.split('/').pop() : undefined };
-      },
-      IsDirectory(id) {
-        return dirs.has(idPaths.get(id));
-      },
+// Minimal faithful mock of libv86 fs9p directory/file inodes (including SearchPath().name === undefined quirk).
+function createMockFs9p() {
+  const root = new Map();
+  const files = new Map(); // relPath -> Uint8Array
+  const dirs = new Set(['']);
+  let nextId = 1;
+  const pathIds = new Map([['', 0]]);
+  const idPaths = new Map([[0, '']]);
+  const clean = (p) => String(p || '').replace(/^\/+|\/+$/g, '');
+  return {
+    _files: files,
+    Search(parentId, name) {
+      const parent = idPaths.get(parentId);
+      if (parent == null) return -1;
+      const full = parent ? `${parent}/${name}` : name;
+      return pathIds.has(full) ? pathIds.get(full) : -1;
+    },
+    SearchPath(p) {
+      const c = clean(p);
+      if (!c) return { id: 0, parentid: -1, name: undefined };
+      const id = pathIds.has(c) ? pathIds.get(c) : -1;
+      const parentStr = c.includes('/') ? c.slice(0, c.lastIndexOf('/')) : '';
+      const pid = pathIds.has(parentStr) ? pathIds.get(parentStr) : -1;
+      return { id, parentid: pid, name: id === -1 ? c.split('/').pop() : undefined };
+    },
+    IsDirectory(id) {
+      return dirs.has(idPaths.get(id));
+    },
+    GetInode(id) {
+      const full = idPaths.get(id);
+      if (full == null) return null;
+      const buf = files.get(full);
+      return { size: buf ? buf.byteLength : 0 };
+    },
       CreateDirectory(seg, parentId) {
         const parent = idPaths.get(parentId);
         const full = parent ? `${parent}/${seg}` : seg;
@@ -377,9 +424,10 @@ test('reconcileVmWorkspaceForApp isolates /workspace across app switches and pur
       async read_file(p) {
         return files.get(clean(p)) || null;
       },
-    };
-  }
+  };
+}
 
+test('reconcileVmWorkspaceForApp isolates /workspace across app switches and purges stale files', async () => {
   const fs9p = createMockFs9p();
   const appFiles = new Map([
     [1, { 'appA.txt': 'from-A', 'app1_dir/sub/index.ts': 'A' }],
@@ -409,6 +457,63 @@ test('reconcileVmWorkspaceForApp isolates /workspace across app switches and pur
   const rBackTo1 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: null, targetAppId: 1, lastSyncedHashes, listAppFiles, readAppFile });
   assert.equal(rBackTo1.purged, true);
   assert.equal(fs9p.read_dir('/').includes('home_scratch.txt'), false);
+});
+
+test('syncVmSnapshotToWorkspace emits canonical {path} deletes and preserves hashes on commit failure', async () => {
+  const fs9p = createMockFs9p();
+  const appFiles = new Map([[1, { 'keep.txt': 'keep', 'gone.txt': 'bye' }]]);
+  const lastSyncedHashes = new Map();
+  const listAppFiles = async (id) => Object.keys(appFiles.get(id) || {});
+  const readAppFile = async (id, p) => appFiles.get(id)?.[p];
+
+  await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: undefined, targetAppId: 1, lastSyncedHashes, listAppFiles, readAppFile });
+  assert.equal(lastSyncedHashes.get('1').has('gone.txt'), true);
+
+  fs9p.Unlink(0, 'gone.txt');
+  const syncOk = await syncVmSnapshotToWorkspace({
+    fs9p,
+    appId: 1,
+    appKey: '1',
+    lastSyncedHashes,
+    listAppFiles,
+    readAppFile,
+    applyWorkspaceChanges: async (id, patch) => {
+      const store = appFiles.get(id);
+      const source = {
+        name: `app-${id}`,
+        reference: `blake3:${'0'.repeat(64)}`,
+        files: Object.entries(store).sort(),
+        dependencies: [],
+      };
+      assertCanonicalGeneration(source, patch, { canonicalSource: () => ({ name: 'Model' }) });
+      stageGenerationPatch(source, patch);
+      for (const w of patch.writes || []) store[w.path] = w.content;
+      for (const d of patch.deletes || []) delete store[d.path];
+    },
+  });
+  assert.equal(syncOk.ok, true);
+  assert.equal(syncOk.deletes, 1);
+  assert.equal('gone.txt' in appFiles.get(1), false);
+  assert.equal(lastSyncedHashes.get('1').has('gone.txt'), false);
+
+  // If applyWorkspaceChanges throws/refuses, lastSyncedHashes must NOT drop the deleted file before commit.
+  fs9p.Unlink(0, 'keep.txt');
+  await assert.rejects(
+    () =>
+      syncVmSnapshotToWorkspace({
+        fs9p,
+        appId: 1,
+        appKey: '1',
+        lastSyncedHashes,
+        listAppFiles,
+        readAppFile,
+        applyWorkspaceChanges: async () => {
+          throw Object.assign(new Error('Refused'), { code: 'canonicalGenerationRefused' });
+        },
+      }),
+    /Refused/,
+  );
+  assert.equal(lastSyncedHashes.get('1').has('keep.txt'), true);
 });
 
 test('stitch-network validates Ed25519 stitch.signal/1 envelopes, rejects replay, and fetches local resources', async () => {

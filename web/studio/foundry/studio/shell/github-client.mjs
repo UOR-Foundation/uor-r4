@@ -402,6 +402,7 @@ export function createGitHubClient({
       headSha,
       treeSha,
       baseBlobs,
+      syncedFromRemote: true,
       syncedAt: new Date().toISOString(),
     });
     await onWorkspaceSynced?.(created.app.id);
@@ -469,6 +470,7 @@ export function createGitHubClient({
       headSha,
       treeSha,
       baseBlobs: {},
+      syncedFromRemote: false,
       syncedAt: new Date().toISOString(),
     });
     return { ok: true, owner: target.owner, repo: target.repo, branch: resolvedBranch, headSha };
@@ -551,7 +553,7 @@ export function createGitHubClient({
     const { owner, repo, branch, state } = await resolveLinkedTarget(appId, branchOverride);
     const { headSha, treeSha, entries } = await fetchBranchTree(owner, repo, branch);
     const prevBase = state.baseBlobs || {};
-    if (state.headSha === headSha) {
+    if (state.headSha === headSha && state.syncedFromRemote !== false) {
       return {
         ok: true,
         alreadyUpToDate: true,
@@ -601,7 +603,7 @@ export function createGitHubClient({
 
     for (const oldPath of Object.keys(prevBase)) {
       if (!seen.has(oldPath) && oldPath in current) {
-        deletes.push(oldPath);
+        deletes.push({ path: oldPath });
       }
     }
 
@@ -615,6 +617,7 @@ export function createGitHubClient({
       headSha,
       treeSha,
       baseBlobs: nextBase,
+      syncedFromRemote: true,
       syncedAt: new Date().toISOString(),
     });
     await onWorkspaceSynced?.(appId);
@@ -746,6 +749,7 @@ export function createGitHubClient({
       headSha: newCommitSha,
       treeSha: treeRes.sha,
       baseBlobs: nextBase,
+      syncedFromRemote: true,
       syncedAt: new Date().toISOString(),
     });
 

@@ -230,6 +230,56 @@ export async function reconcileVmWorkspaceForApp({
   return { ok: true, appId: targetAppId, purged, written, deleted };
 }
 
+export async function syncVmSnapshotToWorkspace({
+  fs9p,
+  appId,
+  appKey,
+  lastSyncedHashes,
+  listAppFiles,
+  readAppFile,
+  applyWorkspaceChanges,
+}) {
+  if (!fs9p || appId == null) {
+    return { ok: false, skipped: true };
+  }
+  const key = appKey ?? String(appId);
+  const prevMap = lastSyncedHashes.get(key) || new Map();
+  const vmFiles = await walk9pFiles(fs9p);
+  const idbPaths = new Set(((await listAppFiles?.(appId)) || []).map(normalizeRelPath).filter(Boolean));
+  const nextMap = new Map();
+  const writes = [];
+  const deletes = [];
+
+  for (const [rel, bytes] of vmFiles.entries()) {
+    if (BINARY_EXT_RE.test(rel)) continue;
+    let text;
+    try {
+      text = dec.decode(bytes);
+    } catch {
+      continue;
+    }
+    const h = await sha256Hex(bytes);
+    nextMap.set(rel, h);
+    const curText = idbPaths.has(rel) ? await readAppFile?.(appId, rel) : undefined;
+    const curHash = typeof curText === 'string' ? await sha256Hex(enc.encode(curText)) : null;
+    if (curHash !== h) {
+      writes.push({ path: rel, description: 'linux-vm-9p-sync', content: text });
+    }
+  }
+
+  for (const oldPath of prevMap.keys()) {
+    if (!vmFiles.has(oldPath) && idbPaths.has(oldPath)) {
+      deletes.push({ path: oldPath });
+    }
+  }
+
+  if (writes.length || deletes.length) {
+    await applyWorkspaceChanges?.(appId, { writes, deletes, renames: [], deps: [] });
+  }
+  lastSyncedHashes.set(key, nextMap);
+  return { ok: true, appId, writes: writes.length, deletes: deletes.length };
+}
+
 export function createLinuxVmHost({
   emit,
   getAppName,
@@ -322,42 +372,15 @@ export function createLinuxVmHost({
       if (mountedAppId !== appId) {
         return { ok: false, skipped: true, reason: 'mounted-app-mismatch', mountedAppId, appId };
       }
-      const appKey = appKeyOf(appId);
-      const prevMap = lastSyncedHashes.get(appKey) || new Map();
-      const vmFiles = await walk9pFiles(vm.fs9p);
-      const idbPaths = new Set(((await listAppFiles?.(appId)) || []).map(normalizeRelPath).filter(Boolean));
-      const nextMap = new Map();
-      const writes = [];
-      const deletes = [];
-
-      for (const [rel, bytes] of vmFiles.entries()) {
-        if (BINARY_EXT_RE.test(rel)) continue;
-        let text;
-        try {
-          text = dec.decode(bytes);
-        } catch {
-          continue;
-        }
-        const h = await sha256Hex(bytes);
-        nextMap.set(rel, h);
-        const curText = idbPaths.has(rel) ? await readAppFile?.(appId, rel) : undefined;
-        const curHash = typeof curText === 'string' ? await sha256Hex(enc.encode(curText)) : null;
-        if (curHash !== h) {
-          writes.push({ path: rel, description: 'linux-vm-9p-sync', content: text });
-        }
-      }
-
-      for (const oldPath of prevMap.keys()) {
-        if (!vmFiles.has(oldPath) && idbPaths.has(oldPath)) {
-          deletes.push(oldPath);
-        }
-      }
-
-      lastSyncedHashes.set(appKey, nextMap);
-      if (writes.length || deletes.length) {
-        await applyWorkspaceChanges?.(appId, { writes, deletes, renames: [], deps: [] });
-      }
-      return { ok: true, appId, writes: writes.length, deletes: deletes.length };
+      return syncVmSnapshotToWorkspace({
+        fs9p: vm.fs9p,
+        appId,
+        appKey: appKeyOf(appId),
+        lastSyncedHashes,
+        listAppFiles,
+        readAppFile,
+        applyWorkspaceChanges,
+      });
     });
     syncTail = work.catch(() => {});
     return work;
