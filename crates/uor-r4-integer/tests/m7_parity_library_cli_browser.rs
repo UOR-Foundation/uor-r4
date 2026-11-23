@@ -2,6 +2,20 @@
 //! across the Rust library (`IntegerStackModel` / `IntegerStackSession`), the
 //! `uor-chat` CLI (`--stack`), and the Browser WASM / Studio Web Worker
 //! (`m7-parity-library-cli-browser`, Issue #2867, Milestone #2035).
+//!
+//! One panel runner serves two inputs:
+//! - the pinned seed-5 synthetic fixture (`mk-synthetic-stack`), kept as the
+//!   regression that proves the harness itself works; and
+//! - a candidate `UORLUT01` artifact and its bound `tokenizer.json`, named by
+//!   `UOR_M7_CANDIDATE_ARTIFACT` and `UOR_M7_CANDIDATE_TOKENIZER` (optional
+//!   SHA-256 pins `UOR_M7_CANDIDATE_ARTIFACT_SHA256` and
+//!   `UOR_M7_CANDIDATE_TOKENIZER_SHA256`), run with `--ignored`.
+//!
+//! Every leg's receipt must name the candidate's measured artifact and tokenizer
+//! digests, and every library `UR4SESS1` snapshot must carry the candidate's
+//! artifact digest, so no host can substitute the fixture unnoticed. A pass on
+//! the fixture or on any synthetic candidate validates the harness; the
+//! `m7-parity-prompts-v1` bar counts only on the accepted M4 artifact.
 
 #![cfg(feature = "serving-wasm")]
 
@@ -18,6 +32,16 @@ const EXPECTED_ARTIFACT_BYTES: usize = 469_252;
 const EXPECTED_ARTIFACT_SHA256: &str =
     "d60f88d6e08ac60763b35484307f9425f702b9fead4615dd8cbe5fdbbced92df";
 const EXPECTED_WEIGHTS_PER_TOKEN: u64 = 15_968;
+
+/// Tokens per prompt in the frozen protocol, and its fresh-process split.
+const PANEL_TOKENS: usize = 48;
+const SPLIT_FIRST: usize = 32;
+const SPLIT_REST: usize = PANEL_TOKENS - SPLIT_FIRST;
+
+const ENV_CANDIDATE_ARTIFACT: &str = "UOR_M7_CANDIDATE_ARTIFACT";
+const ENV_CANDIDATE_TOKENIZER: &str = "UOR_M7_CANDIDATE_TOKENIZER";
+const ENV_CANDIDATE_ARTIFACT_SHA256: &str = "UOR_M7_CANDIDATE_ARTIFACT_SHA256";
+const ENV_CANDIDATE_TOKENIZER_SHA256: &str = "UOR_M7_CANDIDATE_TOKENIZER_SHA256";
 
 struct PromptCase {
     id: &'static str,
@@ -94,6 +118,96 @@ fn build_synthetic_40_tokenizer_json() -> Vec<u8> {
     serde_json::to_vec_pretty(&doc).expect("serialize 40-token tokenizer.json")
 }
 
+/// The artifact and tokenizer one panel run is bound to, with digests measured
+/// from the bytes on disk (never taken from a host's own report).
+struct Candidate {
+    artifact_path: PathBuf,
+    tokenizer_path: PathBuf,
+    artifact_bytes: Vec<u8>,
+    artifact_sha256: String,
+    tokenizer_sha256: String,
+    /// Pinned for the fixture; a candidate's is measured and only required to
+    /// agree across the three legs.
+    expected_weights_per_token: Option<u64>,
+}
+
+/// Read both files, measure their digests and check any supplied pins.
+fn bind_candidate(
+    artifact_path: &Path,
+    tokenizer_path: &Path,
+    pinned_artifact_sha256: Option<&str>,
+    pinned_tokenizer_sha256: Option<&str>,
+    expected_weights_per_token: Option<u64>,
+) -> Result<Candidate, String> {
+    let artifact_bytes = fs::read(artifact_path)
+        .map_err(|e| format!("cannot read artifact {}: {e}", artifact_path.display()))?;
+    let tokenizer_bytes = fs::read(tokenizer_path)
+        .map_err(|e| format!("cannot read tokenizer {}: {e}", tokenizer_path.display()))?;
+    let artifact_sha256 = sha256_hex(&artifact_bytes);
+    let tokenizer_sha256 = sha256_hex(&tokenizer_bytes);
+    if let Some(pin) = pinned_artifact_sha256 {
+        if !pin.eq_ignore_ascii_case(&artifact_sha256) {
+            return Err(format!(
+                "artifact sha256 {artifact_sha256} does not match the pin {pin}"
+            ));
+        }
+    }
+    if let Some(pin) = pinned_tokenizer_sha256 {
+        if !pin.eq_ignore_ascii_case(&tokenizer_sha256) {
+            return Err(format!(
+                "tokenizer sha256 {tokenizer_sha256} does not match the pin {pin}"
+            ));
+        }
+    }
+    Ok(Candidate {
+        artifact_path: artifact_path.to_path_buf(),
+        tokenizer_path: tokenizer_path.to_path_buf(),
+        artifact_bytes,
+        artifact_sha256,
+        tokenizer_sha256,
+        expected_weights_per_token,
+    })
+}
+
+/// A candidate run must never be the seed-5 fixture under another name.
+fn refuse_fixture_substitution(candidate_artifact_sha256: &str) -> Result<(), String> {
+    if candidate_artifact_sha256 == EXPECTED_ARTIFACT_SHA256 {
+        return Err(format!(
+            "candidate artifact is the seed-{SYNTHETIC_SEED} synthetic fixture \
+             ({EXPECTED_ARTIFACT_SHA256}); a candidate run must name another artifact"
+        ));
+    }
+    Ok(())
+}
+
+/// Pure identity check for one host's receipt: it must report exactly the
+/// candidate's measured digests. A missing field is a failure, not a pass.
+fn check_leg_identity(
+    leg: &str,
+    candidate: (&str, &str),
+    observed_artifact_sha256: Option<&str>,
+    observed_tokenizer_sha256: Option<&str>,
+) -> Result<(), String> {
+    let (expected_artifact, expected_tokenizer) = candidate;
+    match observed_artifact_sha256 {
+        Some(observed) if observed == expected_artifact => {}
+        observed => {
+            return Err(format!(
+                "{leg}: artifact sha256 {observed:?} != candidate {expected_artifact}"
+            ))
+        }
+    }
+    match observed_tokenizer_sha256 {
+        Some(observed) if observed == expected_tokenizer => {}
+        observed => {
+            return Err(format!(
+                "{leg}: tokenizer sha256 {observed:?} != candidate {expected_tokenizer}"
+            ))
+        }
+    }
+    Ok(())
+}
+
 struct LibraryRunOut {
     generated_ids: Vec<u32>,
     last_token: u32,
@@ -133,12 +247,19 @@ fn run_library_sequence(
     })
 }
 
+/// The artifact digest a `UR4SESS1` snapshot is bound to.
+fn snapshot_artifact_sha256(session_bytes: &[u8]) -> Result<String, String> {
+    Ok(session_codec::decode(session_bytes)?.artifact_sha256)
+}
+
 struct CliRunOut {
     generated_ids: Vec<u32>,
     last_token: u32,
     session_bytes: Vec<u8>,
     session_sha256: String,
     weights_per_token: u64,
+    artifact_sha256: Option<String>,
+    tokenizer_sha256: Option<String>,
 }
 
 fn run_cli_sequence(
@@ -216,11 +337,14 @@ fn run_cli_sequence(
         session_bytes,
         session_sha256,
         weights_per_token,
+        artifact_sha256: parsed["artifact_sha256"].as_str().map(str::to_owned),
+        tokenizer_sha256: parsed["tokenizer_sha256"].as_str().map(str::to_owned),
     })
 }
 
 /// Pure comparison helper for three-leg token and snapshot parity (exercised directly
 /// by both the positive 8-prompt panel test and the planted-fault tamper controls).
+#[allow(clippy::too_many_arguments)]
 fn check_three_way_row_parity(
     prompt_id: &str,
     lib_tokens_48: &[u32],
@@ -280,17 +404,30 @@ fn make_temp_dir(label: &str) -> PathBuf {
     dir
 }
 
-#[test]
-fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_frozen_panel() {
-    let temp_dir = make_temp_dir("panel");
-    let artifact_path = temp_dir.join("synthetic-stack.lut");
-    let tokenizer_path = temp_dir.join("tokenizer-40.json");
+fn repo_root() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(Path::parent)
+        .expect("repo root")
+        .to_path_buf()
+}
 
-    // 1. Generate the seed-5 synthetic UORLUT01 artifact using `mk-synthetic-stack`.
-    let mk_bin = env!("CARGO_BIN_EXE_mk-synthetic-stack");
-    let mk_out = Command::new(mk_bin)
-        .arg(SYNTHETIC_SEED.to_string())
-        .arg(&artifact_path)
+/// Run the browser leg (`web/studio/verify_m7_parity.mjs`) on named inputs.
+fn run_browser_leg(
+    artifact_path: &Path,
+    tokenizer_path: &Path,
+) -> std::io::Result<std::process::Output> {
+    Command::new("node")
+        .arg(repo_root().join("web/studio/verify_m7_parity.mjs"))
+        .env("UOR_STACK_PATH", artifact_path)
+        .env("UOR_TOKENIZER_PATH", tokenizer_path)
+        .output()
+}
+
+fn generate_synthetic_stack(seed: u64, out: &Path) {
+    let mk_out = Command::new(env!("CARGO_BIN_EXE_mk-synthetic-stack"))
+        .arg(seed.to_string())
+        .arg(out)
         .output()
         .expect("run mk-synthetic-stack");
     assert!(
@@ -298,23 +435,53 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
         "mk-synthetic-stack failed: {}",
         String::from_utf8_lossy(&mk_out.stderr)
     );
-    let artifact_bytes = fs::read(&artifact_path).expect("read synthetic-stack.lut");
-    assert_eq!(artifact_bytes.len(), EXPECTED_ARTIFACT_BYTES);
-    assert_eq!(sha256_hex(&artifact_bytes), EXPECTED_ARTIFACT_SHA256);
+}
 
-    let tokenizer_bytes = build_synthetic_40_tokenizer_json();
-    fs::write(&tokenizer_path, &tokenizer_bytes).expect("write tokenizer-40.json");
+/// What one full panel run compared, for the receipt.
+struct PanelReceipt {
+    prompts_passed: usize,
+    tokens_compared: usize,
+    snapshots_compared: usize,
+    weights_per_token: u64,
+    vocab: usize,
+    wasm_sha256: String,
+}
 
-    // 2. Run the Browser WASM + Studio Web Worker parity harness (`web/studio/verify_m7_parity.mjs`).
-    let repo_root = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .parent()
-        .and_then(Path::parent)
-        .expect("repo root");
-    let verify_mjs = repo_root.join("web/studio/verify_m7_parity.mjs");
-    let browser_out = Command::new("node")
-        .arg(&verify_mjs)
-        .env("UOR_STACK_PATH", &artifact_path)
-        .output()
+/// Run the frozen `m7-parity-prompts-v1` protocol on one bound candidate.
+/// Panics on the first divergence, naming the prompt and the leg.
+fn run_m7_panel(candidate: &Candidate, temp_dir: &Path) -> PanelReceipt {
+    let identity = (
+        candidate.artifact_sha256.as_str(),
+        candidate.tokenizer_sha256.as_str(),
+    );
+
+    // Library leg identity: the parsed model names the measured digest, and an
+    // artifact that binds a tokenizer (`/10`) accepts this one.
+    let model_a = IntegerStackModel::parse(&candidate.artifact_bytes).expect("parse model_a");
+    let model_b = IntegerStackModel::parse(&candidate.artifact_bytes).expect("parse model_b");
+    assert_eq!(
+        model_a.artifact_sha256(),
+        candidate.artifact_sha256,
+        "library: parsed model names another artifact"
+    );
+    model_a
+        .require_tokenizer_sha256(&candidate.tokenizer_sha256)
+        .expect("library: the artifact's tokenizer binding refuses the candidate tokenizer");
+    let vocab = model_a.shape().vocab;
+    for prompt in M7_PARITY_PROMPTS {
+        assert!(
+            prompt.prompt_ids.iter().all(|&id| (id as usize) < vocab),
+            "{}: prompt ids exceed the candidate vocabulary ({vocab})",
+            prompt.id
+        );
+    }
+    let weights_per_token = model_a.weights_per_token();
+    if let Some(expected) = candidate.expected_weights_per_token {
+        assert_eq!(weights_per_token, expected, "library weights_per_token");
+    }
+
+    // Browser leg: one report covers all eight prompts.
+    let browser_out = run_browser_leg(&candidate.artifact_path, &candidate.tokenizer_path)
         .expect("run node web/studio/verify_m7_parity.mjs");
     assert!(
         browser_out.status.success(),
@@ -327,13 +494,22 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
         browser_report["schema"].as_str(),
         Some("uor-r4.m7-browser-parity/1")
     );
-    assert_eq!(
+    assert_eq!(browser_report["artifact_source"].as_str(), Some("named"));
+    check_leg_identity(
+        "browser",
+        identity,
         browser_report["artifact_sha256"].as_str(),
-        Some(EXPECTED_ARTIFACT_SHA256)
+        browser_report["tokenizer_sha256"].as_str(),
+    )
+    .expect("browser receipt identity");
+    assert_eq!(
+        browser_report["worker_artifact_sha256"].as_str(),
+        Some(candidate.artifact_sha256.as_str()),
+        "browser: the Studio worker loaded another artifact"
     );
     assert_eq!(
         browser_report["weights_per_token"].as_u64(),
-        Some(EXPECTED_WEIGHTS_PER_TOKEN)
+        Some(weights_per_token)
     );
     assert_eq!(browser_report["remote_requests"].as_u64(), Some(0));
     let browser_rows = browser_report["rows"]
@@ -341,24 +517,31 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
         .expect("browser rows array");
     assert_eq!(browser_rows.len(), M7_PARITY_PROMPTS.len());
 
-    // 3. Load two independent library models (`model_a`, `model_b`) to verify fresh-instance restore.
-    let model_a = IntegerStackModel::parse(&artifact_bytes).expect("parse model_a");
-    let model_b = IntegerStackModel::parse(&artifact_bytes).expect("parse model_b");
-    assert_eq!(model_a.weights_per_token(), EXPECTED_WEIGHTS_PER_TOKEN);
-
+    let mut prompts_passed = 0;
     for (idx, prompt) in M7_PARITY_PROMPTS.iter().enumerate() {
         // Leg 1: Rust library uninterrupted 48 tokens + 32+16 fresh-instance restore.
-        let lib_full_48 = run_library_sequence(&model_a, None, prompt.prompt_ids, 48)
+        let lib_full_48 = run_library_sequence(&model_a, None, prompt.prompt_ids, PANEL_TOKENS)
             .expect("lib uninterrupted 48");
-        let lib_first_32 =
-            run_library_sequence(&model_a, None, prompt.prompt_ids, 32).expect("lib first 32");
+        let lib_first_32 = run_library_sequence(&model_a, None, prompt.prompt_ids, SPLIT_FIRST)
+            .expect("lib first 32");
         let lib_cont_16 = run_library_sequence(
             &model_b,
             Some(&lib_first_32.session_bytes),
             &[lib_first_32.last_token],
-            16,
+            SPLIT_REST,
         )
         .expect("lib cont 16");
+        for (label, bytes) in [
+            ("32-step", &lib_first_32.session_bytes),
+            ("48-step", &lib_full_48.session_bytes),
+        ] {
+            assert_eq!(
+                snapshot_artifact_sha256(bytes).expect("decode library snapshot"),
+                candidate.artifact_sha256,
+                "{}: library {label} UR4SESS1 snapshot is bound to another artifact",
+                prompt.id
+            );
+        }
         let mut lib_combined_48 = lib_first_32.generated_ids.clone();
         lib_combined_48.extend_from_slice(&lib_cont_16.generated_ids);
         assert_eq!(
@@ -378,33 +561,46 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
         let cli_restored_48_path = temp_dir.join(format!("{}_cli_restored_48.sess", prompt.id));
 
         let cli_full_48 = run_cli_sequence(
-            &artifact_path,
-            &tokenizer_path,
+            &candidate.artifact_path,
+            &candidate.tokenizer_path,
             None,
             &cli_48_path,
             prompt.prompt_ids,
-            48,
+            PANEL_TOKENS,
         )
         .expect("cli uninterrupted 48");
         let cli_first_32 = run_cli_sequence(
-            &artifact_path,
-            &tokenizer_path,
+            &candidate.artifact_path,
+            &candidate.tokenizer_path,
             None,
             &cli_32_path,
             prompt.prompt_ids,
-            32,
+            SPLIT_FIRST,
         )
         .expect("cli first 32");
         let cli_cont_16 = run_cli_sequence(
-            &artifact_path,
-            &tokenizer_path,
+            &candidate.artifact_path,
+            &candidate.tokenizer_path,
             Some(&cli_32_path),
             &cli_restored_48_path,
             &[cli_first_32.last_token],
-            16,
+            SPLIT_REST,
         )
         .expect("cli cont 16");
-        assert_eq!(cli_full_48.weights_per_token, EXPECTED_WEIGHTS_PER_TOKEN);
+        for (label, run) in [
+            ("48", &cli_full_48),
+            ("32", &cli_first_32),
+            ("16", &cli_cont_16),
+        ] {
+            check_leg_identity(
+                &format!("{}: uor-chat CLI {label}", prompt.id),
+                identity,
+                run.artifact_sha256.as_deref(),
+                run.tokenizer_sha256.as_deref(),
+            )
+            .expect("CLI receipt identity");
+            assert_eq!(run.weights_per_token, weights_per_token);
+        }
         let mut cli_combined_48 = cli_first_32.generated_ids.clone();
         cli_combined_48.extend_from_slice(&cli_cont_16.generated_ids);
         assert_eq!(
@@ -434,7 +630,7 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
             &model_b,
             Some(&cli_first_32.session_bytes),
             &[cli_first_32.last_token],
-            16,
+            SPLIT_REST,
         )
         .expect("cross-host CLI->library cont 16");
         assert_eq!(cross_cont_16.generated_ids, lib_cont_16.generated_ids);
@@ -472,7 +668,207 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
             browser_restored_sha48,
         )
         .expect("three-way row parity must hold");
+        prompts_passed += 1;
     }
+
+    PanelReceipt {
+        prompts_passed,
+        tokens_compared: prompts_passed * PANEL_TOKENS,
+        // A 32-step and a 48-step snapshot per prompt, matched across all three legs.
+        snapshots_compared: prompts_passed * 2,
+        weights_per_token,
+        vocab,
+        wasm_sha256: browser_report["wasm_sha256"]
+            .as_str()
+            .unwrap_or_default()
+            .to_owned(),
+    }
+}
+
+#[test]
+fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_frozen_panel() {
+    let temp_dir = make_temp_dir("panel");
+    let artifact_path = temp_dir.join("synthetic-stack.lut");
+    let tokenizer_path = temp_dir.join("tokenizer-40.json");
+
+    // The seed-5 synthetic UORLUT01 fixture: the harness regression.
+    generate_synthetic_stack(SYNTHETIC_SEED, &artifact_path);
+    fs::write(&tokenizer_path, build_synthetic_40_tokenizer_json())
+        .expect("write tokenizer-40.json");
+    let candidate = bind_candidate(
+        &artifact_path,
+        &tokenizer_path,
+        Some(EXPECTED_ARTIFACT_SHA256),
+        None,
+        Some(EXPECTED_WEIGHTS_PER_TOKEN),
+    )
+    .expect("bind the seed-5 fixture");
+    assert_eq!(candidate.artifact_bytes.len(), EXPECTED_ARTIFACT_BYTES);
+
+    let receipt = run_m7_panel(&candidate, &temp_dir);
+    assert_eq!(receipt.prompts_passed, M7_PARITY_PROMPTS.len());
+    assert_eq!(receipt.tokens_compared, 384);
+
+    let _ = fs::remove_dir_all(&temp_dir);
+}
+
+/// The frozen panel on a candidate named by `UOR_M7_CANDIDATE_ARTIFACT` and
+/// `UOR_M7_CANDIDATE_TOKENIZER`. Prints a JSON receipt on success. A pass on
+/// anything but the accepted M4 artifact validates the harness only.
+#[test]
+#[ignore = "requires UOR_M7_CANDIDATE_ARTIFACT and UOR_M7_CANDIDATE_TOKENIZER; run with --ignored"]
+fn candidate_artifact_passes_frozen_panel_on_all_three_hosts() {
+    let artifact = std::env::var_os(ENV_CANDIDATE_ARTIFACT)
+        .unwrap_or_else(|| panic!("{ENV_CANDIDATE_ARTIFACT} is not set"));
+    let tokenizer = std::env::var_os(ENV_CANDIDATE_TOKENIZER)
+        .unwrap_or_else(|| panic!("{ENV_CANDIDATE_TOKENIZER} is not set"));
+    let artifact_pin = std::env::var(ENV_CANDIDATE_ARTIFACT_SHA256).ok();
+    let tokenizer_pin = std::env::var(ENV_CANDIDATE_TOKENIZER_SHA256).ok();
+    let candidate = bind_candidate(
+        Path::new(&artifact),
+        Path::new(&tokenizer),
+        artifact_pin.as_deref(),
+        tokenizer_pin.as_deref(),
+        None,
+    )
+    .expect("bind the candidate");
+    refuse_fixture_substitution(&candidate.artifact_sha256).expect("candidate identity");
+
+    let temp_dir = make_temp_dir("candidate");
+    let receipt = run_m7_panel(&candidate, &temp_dir);
+    assert_eq!(receipt.prompts_passed, M7_PARITY_PROMPTS.len());
+    let record = json!({
+        "schema": "uor-r4.m7-candidate-parity-receipt/1",
+        "panel_id": "m7-parity-prompts-v1",
+        "artifact_sha256": candidate.artifact_sha256,
+        "artifact_bytes_len": candidate.artifact_bytes.len(),
+        "artifact_sha256_pinned": artifact_pin.is_some(),
+        "tokenizer_sha256": candidate.tokenizer_sha256,
+        "tokenizer_sha256_pinned": tokenizer_pin.is_some(),
+        "vocab": receipt.vocab,
+        "weights_per_token": receipt.weights_per_token,
+        "wasm_sha256": receipt.wasm_sha256,
+        "prompts_passed": receipt.prompts_passed,
+        "prompts": M7_PARITY_PROMPTS.len(),
+        "tokens_compared": receipt.tokens_compared,
+        "snapshots_compared_per_leg": receipt.snapshots_compared,
+        "hosts": ["library", "uor-chat-cli", "browser-wasm-worker"],
+    });
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&record).expect("receipt JSON")
+    );
+    let _ = fs::remove_dir_all(&temp_dir);
+}
+
+/// Substitution controls: a receipt naming the fixture, another tokenizer or no
+/// digest at all is refused, and so is a missing or mis-pinned candidate.
+#[test]
+fn substitution_controls_refuse_fixture_and_unbound_receipts() {
+    let temp_dir = make_temp_dir("substitution");
+    let candidate_path = temp_dir.join("candidate-seed6.lut");
+    let tokenizer_path = temp_dir.join("tokenizer-40.json");
+    let other_tokenizer_path = temp_dir.join("tokenizer-40-other.json");
+    generate_synthetic_stack(SYNTHETIC_SEED + 1, &candidate_path);
+    let tokenizer_bytes = build_synthetic_40_tokenizer_json();
+    fs::write(&tokenizer_path, &tokenizer_bytes).expect("write tokenizer");
+    // Same pieces, one trailing newline: different bytes, different digest.
+    let mut other = tokenizer_bytes.clone();
+    other.push(b'\n');
+    fs::write(&other_tokenizer_path, &other).expect("write other tokenizer");
+
+    let candidate = bind_candidate(&candidate_path, &tokenizer_path, None, None, None)
+        .expect("bind the seed-6 candidate");
+    assert_ne!(candidate.artifact_sha256, EXPECTED_ARTIFACT_SHA256);
+    refuse_fixture_substitution(&candidate.artifact_sha256).expect("seed 6 is not the fixture");
+    assert!(
+        refuse_fixture_substitution(EXPECTED_ARTIFACT_SHA256).is_err(),
+        "a candidate equal to the seed-5 fixture must be refused"
+    );
+    let identity = (
+        candidate.artifact_sha256.as_str(),
+        candidate.tokenizer_sha256.as_str(),
+    );
+
+    // 1. A receipt naming the fixture in place of the candidate.
+    assert!(check_leg_identity(
+        "browser",
+        identity,
+        Some(EXPECTED_ARTIFACT_SHA256),
+        Some(&candidate.tokenizer_sha256),
+    )
+    .is_err());
+    // 2. A receipt with no digest at all.
+    assert!(
+        check_leg_identity("browser", identity, None, Some(&candidate.tokenizer_sha256)).is_err()
+    );
+    assert!(
+        check_leg_identity("browser", identity, Some(&candidate.artifact_sha256), None).is_err()
+    );
+    // 3. A real uor-chat run given another tokenizer reports its digest and is refused.
+    let out_path = temp_dir.join("other.sess");
+    let other_run = run_cli_sequence(
+        &candidate_path,
+        &other_tokenizer_path,
+        None,
+        &out_path,
+        &[0, 7, 19, 31],
+        4,
+    )
+    .expect("uor-chat on the other tokenizer");
+    assert_eq!(
+        other_run.tokenizer_sha256.as_deref(),
+        Some(sha256_hex(&other).as_str())
+    );
+    assert!(
+        check_leg_identity(
+            "uor-chat CLI",
+            identity,
+            other_run.artifact_sha256.as_deref(),
+            other_run.tokenizer_sha256.as_deref(),
+        )
+        .is_err(),
+        "a CLI receipt on another tokenizer must be refused"
+    );
+    // 4. Mis-pinned candidate digests are refused before any host runs.
+    assert!(bind_candidate(
+        &candidate_path,
+        &tokenizer_path,
+        Some(EXPECTED_ARTIFACT_SHA256),
+        None,
+        None
+    )
+    .is_err());
+    assert!(bind_candidate(
+        &candidate_path,
+        &tokenizer_path,
+        None,
+        Some(&sha256_hex(&other)),
+        None
+    )
+    .is_err());
+    // 5. The browser leg refuses a missing named artifact or tokenizer instead of
+    //    rebuilding the seed-5 fixture in its place.
+    let missing = temp_dir.join("missing.lut");
+    for (artifact, tokenizer) in [
+        (missing.as_path(), tokenizer_path.as_path()),
+        (candidate_path.as_path(), missing.as_path()),
+    ] {
+        let out = run_browser_leg(artifact, tokenizer).expect("run node");
+        assert!(
+            !out.status.success(),
+            "browser leg must refuse a missing named input"
+        );
+        assert!(
+            String::from_utf8_lossy(&out.stderr).contains("refusing to substitute"),
+            "unexpected browser refusal: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    assert!(
+        !missing.exists(),
+        "the browser leg must not create the missing artifact"
+    );
 
     let _ = fs::remove_dir_all(&temp_dir);
 }
@@ -483,13 +879,7 @@ fn planted_fault_controls_detect_token_and_snapshot_tampering() {
     let artifact_path = temp_dir.join("synthetic-stack.lut");
     let tokenizer_path = temp_dir.join("tokenizer-40.json");
 
-    let mk_bin = env!("CARGO_BIN_EXE_mk-synthetic-stack");
-    let mk_out = Command::new(mk_bin)
-        .arg(SYNTHETIC_SEED.to_string())
-        .arg(&artifact_path)
-        .output()
-        .expect("run mk-synthetic-stack");
-    assert!(mk_out.status.success());
+    generate_synthetic_stack(SYNTHETIC_SEED, &artifact_path);
     let artifact_bytes = fs::read(&artifact_path).expect("read artifact");
     fs::write(&tokenizer_path, build_synthetic_40_tokenizer_json()).expect("write tokenizer");
 

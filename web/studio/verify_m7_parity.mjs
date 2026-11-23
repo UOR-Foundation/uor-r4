@@ -16,7 +16,7 @@
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -34,10 +34,22 @@ function sha256Hex(bytes) {
     return createHash('sha256').update(bytes).digest('hex');
 }
 
+// An explicitly named input must exist: a missing candidate is an error, never a
+// silent rebuild of the seed-5 fixture in its place (#2867).
+function requireNamedInput(envName) {
+    const named = process.env[envName];
+    if (named === undefined || named === '') return null;
+    assert(existsSync(named), `${envName}=${named} does not exist; refusing to substitute the synthetic fixture`);
+    return named;
+}
+
 function ensureWasmAndSyntheticStack() {
+    const namedStack = requireNamedInput('UOR_STACK_PATH');
+    const tokenizerFile = requireNamedInput('UOR_TOKENIZER_PATH');
     const wasmFile = process.env.UOR_WASM_PATH || resolve(pkgDir, 'uor_r4_integer_bg.wasm');
     const jsFile = resolve(dirname(wasmFile), 'uor_r4_integer.js');
-    const stackFile = process.env.UOR_STACK_PATH || resolve(pkgDir, 'synthetic-stack.lut');
+    const stackFile = namedStack || resolve(pkgDir, 'synthetic-stack.lut');
+    const stackSource = namedStack ? 'named' : 'default-fixture';
 
     const cargoBin = existsSync(`${process.env.HOME}/.cargo/bin/cargo`)
         ? `${process.env.HOME}/.cargo/bin/cargo`
@@ -100,7 +112,7 @@ function ensureWasmAndSyntheticStack() {
         );
     }
 
-    return { wasmFile, stackFile };
+    return { wasmFile, stackFile, stackSource, tokenizerFile };
 }
 
 export const M7_PARITY_PROMPTS = [
@@ -114,11 +126,15 @@ export const M7_PARITY_PROMPTS = [
     { id: 'P7_octave', promptIds: [0, 4, 8, 12, 16, 20, 24, 28] },
 ];
 
-const { wasmFile, stackFile } = ensureWasmAndSyntheticStack();
+const { wasmFile, stackFile, stackSource, tokenizerFile } = ensureWasmAndSyntheticStack();
 const wasmBytes = readFileSync(wasmFile);
 const stackBytes = readFileSync(stackFile);
 const wasmSha256 = sha256Hex(wasmBytes);
 const artifactSha256 = sha256Hex(stackBytes);
+// The worker generates from token ids alone; the tokenizer file is measured so the
+// receipt binds the same tokenizer bytes the library and CLI legs were given.
+const tokenizerBytes = tokenizerFile ? readFileSync(tokenizerFile) : null;
+const tokenizerSha256 = tokenizerBytes ? sha256Hex(tokenizerBytes) : null;
 
 // 1. Trap all network APIs to enforce zero remote calls during WASM and Worker execution.
 const remoteRequests = [];
@@ -243,11 +259,17 @@ await sendToWorker({
     action: 'load_model',
     payload: {
         bytes: stackBytes.buffer.slice(stackBytes.byteOffset, stackBytes.byteOffset + stackBytes.byteLength),
-        fileName: 'synthetic-stack.lut',
+        fileName: basename(stackFile),
+        // The worker refuses bytes whose SHA-256 differs from the file this script measured.
+        expectedSha256: artifactSha256,
     },
 });
 const loadedMsg = await waitForMessage((m) => m.action === 'model_loaded' || m.action === 'operation_error');
 assert(loadedMsg.action === 'model_loaded', `load_model failed: ${JSON.stringify(loadedMsg)}`);
+assert(
+    loadedMsg.sha256 === artifactSha256,
+    `worker loaded artifact sha256 ${loadedMsg.sha256}, expected ${artifactSha256}`,
+);
 
 // 3. Import the raw `wasm-pack` module (`./pkg/uor_r4_integer.js`) and allocate two independent
 // stack handles (`rawHandleA`, `rawHandleB`) for direct WASM + fresh-handle restore checks.
@@ -451,6 +473,10 @@ const report = {
     wasm_bytes_len: wasmBytes.byteLength,
     artifact_sha256: artifactSha256,
     artifact_bytes_len: stackBytes.byteLength,
+    artifact_source: stackSource,
+    worker_artifact_sha256: loadedMsg.sha256,
+    tokenizer_sha256: tokenizerSha256,
+    tokenizer_bytes_len: tokenizerBytes ? tokenizerBytes.byteLength : null,
     weights_per_token: weightsPerToken,
     remote_requests: remoteRequests.length,
     rows,

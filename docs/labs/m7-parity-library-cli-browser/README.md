@@ -57,3 +57,25 @@ CARGO_TARGET_DIR=local/antigravity/target ~/.cargo/bin/cargo test -p uor-r4-inte
 | Date | Mechanism / Line | Question / Hypothesis | Artifact & Seed | Result | Next Step |
 |---|---|---|---|---|---|
 | 2026-10-22 | M7 three-host library / CLI / browser parity harness (`#2867`, `#2035`) | Does the D11 integer stack engine (`IntegerStackModel` + `IntegerStackSession` + `stack_argmax` + `UR4SESS1` `session_codec`) produce bit-identical 48-token trajectories and byte-identical `UR4SESS1` session snapshots (both uninterrupted and `32 + 16` fresh-process save/restore) across the Rust library, the `uor-chat --stack` CLI, and the Browser WASM / Studio Web Worker across the 8-prompt `m7-parity-prompts-v1` panel? | `synthetic-stack.lut` (`469,252 B`, seed `5`, `sha256:d60f88d6e08ac60763b35484307f9425f702b9fead4615dd8cbe5fdbbced92df`), `uor_r4_integer_bg.wasm` (`381,734 B`, `sha256:656fe88cdd5740d8c82da91bbd30e872c6a25122943641105ea07651e526d356`), `crates/uor-r4-integer/tests/m7_parity_library_cli_browser.rs`, `web/studio/verify_m7_parity.mjs` | **Confirmed (harness verified on synthetic stand-in; no model capability claim):** `8 / 8` prompts (`384 / 384` uninterrupted tokens and `384 / 384` `32 + 16` fresh-process save/restore tokens) and all 16 `UR4SESS1` session snapshots (`9,782 B` to `16,130 B`) match bit-for-bit across the Rust library, `uor-chat` CLI, direct WASM, and `uor_model_worker.js` (`remote_requests = 0`, `weights_per_token = 15,968`), and all 3 planted-fault controls fail as expected. | Register the `m7-parity-prompts-v1` bar on `#2867` and re-run `m7_parity_library_cli_browser` on the accepted M4 `UORLUT01` model artifact once `#2857` lands. |
+
+## 6. Candidate-artifact mode (2026-11-23, outside contributor, `References #2867`)
+
+The harness now accepts a candidate artifact and its bound tokenizer, as the item's *How to start* asks. The frozen `m7-parity-prompts-v1` protocol is unchanged: same 8 prompts, 48 greedy tokens, fresh-process `32 + 16` split, byte-exact `UR4SESS1`.
+
+- **One panel runner.** `run_m7_panel` runs all three legs on one bound candidate. The seed-5 fixture test still pins its artifact digest, size and `weights_per_token`, and stays the regression.
+- **Receipt identity.** The library model, every `uor-chat --stack` record and the browser report must name the candidate's artifact and tokenizer digests, measured from the files on disk. The library's 32- and 48-step `UR4SESS1` snapshots must carry the candidate's artifact digest. The other legs' snapshots are byte-equal to those. A missing digest field fails. `uor-chat` reports the new `tokenizer_sha256` field in its parity record. The browser report adds `artifact_source`, `worker_artifact_sha256`, `tokenizer_sha256` and `tokenizer_bytes_len`, and the Studio worker is given `expectedSha256`.
+- **No silent substitution.** `verify_m7_parity.mjs` now refuses an explicitly named `UOR_STACK_PATH` or `UOR_TOKENIZER_PATH` that does not exist, instead of building the seed-5 fixture at that path. A candidate equal to the fixture is refused.
+- **Controls** (`substitution_controls_refuse_fixture_and_unbound_receipts`): a receipt naming the fixture, a receipt missing either digest, a real `uor-chat` run on a different tokenizer file, mis-pinned candidate digests, and a missing named artifact or tokenizer on the browser leg are each refused.
+
+Run on a candidate (the SHA-256 pins are optional):
+
+```sh
+UOR_M7_CANDIDATE_ARTIFACT=<model.lut> UOR_M7_CANDIDATE_TOKENIZER=<tokenizer.json> \
+UOR_M7_CANDIDATE_ARTIFACT_SHA256=<sha256> UOR_M7_CANDIDATE_TOKENIZER_SHA256=<sha256> \
+  cargo test --locked -p uor-r4-integer --features serving-wasm \
+  --test m7_parity_library_cli_browser -- --ignored --nocapture
+```
+
+On success it prints a `uor-r4.m7-candidate-parity-receipt/1` JSON record.
+
+**Host rehearsal, not a milestone result.** On a laptop (i5-1235U, Linux, toolchain 1.97.1, wasm-pack 0.13.1, Node 22), the candidate test passed on a second synthetic artifact: `mk-synthetic-stack` seed 6, `469,252 B`, `sha256:8346a056a5f9371261f6910b11140bcbfce6974de93111ce4a3e327dcb742691`, with the 40-token tokenizer `sha256:aed72647c4688fdd664b6fdb1687287890c5ff14926f1d42be097822bae2c50f`. Results: 8/8 prompts, 384 tokens, `weights_per_token = 15,968`, wasm `sha256:64962adeea9c1419912651f2951a35e90c86d047b91502733bca783af1f41fed`. The same test refused the seed-5 fixture named as a candidate, and refused a wrong tokenizer pin. The bar stays 0/8 until this runs on the accepted M4 `UORLUT01` (#2859).
