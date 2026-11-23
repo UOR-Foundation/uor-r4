@@ -194,6 +194,64 @@ A fresh-context reader of this lab, read-only, given this section at commit `f37
 
 A second fresh-context reader of this lab, read-only, given the section at commit `e998c8859eff0f13822f2c523feaf3ad679c8f71` and asked only for what the first did not reach. Verdict: **CONFIRMED-WITH-FIXES**, one quotation. Against `sha256sum`, `stat` and the runs' own JSON on wick it found both reader hashes and sizes, both kin table hashes and the adopted table's size, the binary and the panel `40e12f87…` to match the table, each run to name the reader and table the card says it read, and `m2-reply512` 512 exact for both. It found the M2 entry at 512 and 96 with `base_artifact` `604fcd03…a7e4dd`, and `milestones.json` in no diff of this section. Of the notebook it confirmed row 44 (the adopted reader's TRAIN and read choices), row 52 (the slice and the four thresholds), row 56 (1,702), row 57 (`590544e8…` equal on 35 panels; home questions "placed by nothing tried"). Its fix, made above: the rows say the reader and its table "stay the ones read", from row 55; the card had quoted words no row holds. It also noted that row 55 gives the fall as 12,544 to 10,842 and row 56 the figure 1,702; the citation above now says so. Not checked by either reviewer: that row 33 introduces `5aa32190…`, and rows 48 to 51 as sources of the kin table. [claude]
 
+## The unit's kin table, 23 Nov 2026 (UTC)
+
+Casey asked for this section in chat: "Adopt table first". It changes a status of this unit, which kin table and which binary its later rows and sheets read the development reader with, so it is a decision card (§5.1). It writes no field of `docs/harness/milestones.json`. [claude]
+
+What this does not claim, first [claude].
+
+- **No milestone number, and no change to M2's saved model.** `base_artifact` stays reader A in its D11 artifact (`604fcd03…a7e4dd`), `headline.current` stays 512 and `secondary[0].current` stays 96.
+- **The reader does not change.** Reader `68cacae1…` stays the unit's development reader, byte for byte. Only the second file its routed read asks, and the binary that reads it, change.
+- **The gain on development panels is one question on one panel.** 256 rows of `qrel2-v2` (`What is my hometown?`) go from unread to exact. The other 34 panels are token for token as before. `What is my address?` stays unread.
+- **No blind read.** The table was counted, and its rule chosen, on the development panels: the rule kept is the second tried, picked after the first was read on them (row 62). The only read on wording this lab did not write is on `m2-fresh256c`, whose sheet named the card's table as the counted one and this table as "beside, no bar"; that panel is spent, and its author was a fresh-context agent of this lab. A beside count registers no bar and passes nothing.
+- **On that panel the unit's bar is still missed.** With this table the arm with statements and question both reworded gives 155 of 256 rows and 34 of 128 pairs (bar 104 rows and 52 pairs); the card's table gave 112 and 0. Whether the replies that are not complete are the other role's was not counted for this table (the `--swap-pairs` grade was run for the card's table only, 86).
+- **One cause of row 64 is met, two are not.** This table reads `What did I say my trade was?` right; `What kind of work am I in?` and `Which place did I say I call home?` are routed by words of the reader, not by the table, and are unchanged (rows 64, 65).
+- **The table is larger and its second family is noisier.** 9,621,712 bytes against 8,311,544; 385,897 grams. It counts kin for seven words of the kept questions beside the statement words, and one of them, `of`, takes 8,842 grams a word at a time. No panel tests a question whose kin is a question word that asks of the other statement.
+- **Still a second file counted from the D87 corpus,** on wick's host CPU from the same slice of 268,433,031 tokens, with the same four thresholds, not varied. It stays on wick and is in no artifact. Item 3 below ("a D11 artifact that holds the reader and whatever the read needs of the kin table") is no nearer.
+- **Item 1 above was met with the table replaced here.** The sheeted read of `m2-reply512` (row 61) used `2c1c0f5c…` and binary v64. With this table and binary v66 the same panel gives 512 of 512, kernel equal to host, as a notebook row (row 62), not under a sheet.
+- **Same-lab review only.**
+
+### The decision (the lab's)
+
+Kin table `d423ba0b…`, read by binary `conjunction-probe-v66`, takes the place of table `2c1c0f5c…` and binary v64 as what this unit's later rows and sheets read reader `68cacae1…` with. [claude]
+
+| Part | Identity |
+|---|---|
+| Reader | unchanged: sha256 `68cacae174640dd0d04a7616afbe1c14361455cb4c1ed09768b29841196b5ccd` |
+| Kin table adopted | sha256 `d423ba0b927f71d65f84fb62300b03ed8a85dcc53f32e9d6616d192460141ebf`, 9,621,712 bytes, wick `runs/kin/t15/asked-all.uorkin` (row 62) |
+| Binary that reads it | `conjunction-probe-v66`, sha256 `95aee646a92eb467e843cfb9ec772da099d52f052c655d1116cfcd3063a82139`, built from the source of commit `309bf7f5d` |
+| Kin table it replaces | sha256 `2c1c0f5cce0ec8cfe3bd43690d5b1cb7412f7a14548b726b473e3e95a686a0ea`, 8,311,544 bytes, wick `runs/kin/t9/stay-all1.uorkin`; binary v64 `dc8624bf…` |
+| M2's saved model | unchanged: reader A in D11 artifact `604fcd03…a7e4dd` |
+
+### The counts
+
+Reader `68cacae1…`, routed read, reply limit 48. Development: the 35 panels of the section above (17,664 rows), run `runs/conj/trunkkey33` (adopted) beside the kept replies of `runs/conj/trunkkey29` (replaced), on wick. Spent panel: run `runs/conj/freshc1`, every reply from the GPU read kernel, graded by the panel's instrument. [claude]
+
+| Measure | `2c1c0f5c…`, v64 (replaced) | `d423ba0b…`, v66 (adopted) |
+|---|---|---|
+| Replies token for token the reference, 35 panels | 12,544 of 17,664 | 12,800 of 17,664 |
+| Replies left unread | 3,584 | 3,328 |
+| `qrel2-v2` (512 rows) | 256 exact, 256 unread | 512 of 512 |
+| The other 34 panels | | equal, reply for reply |
+| `m2-reply512` (`dev`), development | 512 of 512 | 512 of 512 |
+| `untold2-v2` control (the asked statement is not told) | 512 unread | 512 unread |
+| Routed read with every reply from the GPU kernel, equal to the host | 35 of 35 runs | 35 of 35 runs |
+| `m2-fresh256c` (spent), statements and question reworded: rows complete, pairs | 112 of 256, 0 of 128 | 155 of 256, 34 of 128 |
+| `m2-fresh256c`, question alone reworded | 78, 0 | 121, 0 |
+| `m2-fresh256c`, statements alone reworded | 171, 43 | 171, 43 |
+| `m2-fresh256c`, the grammar's wording | 256, 128 | 256, 128 |
+| `m2-fresh256c` controls `untold`, `swapped`: rows complete | 0, 0 | 0, 0 |
+
+### Reason, alternatives, cost to undo
+
+- **Reason.** On every panel the unit has, the adopted table gives each reply the replaced one gives, and more: 256 development rows, and 43 rows and 34 pairs on the one panel not in this lab's wording. No reply is lost and no control moves. Row 64 traced one of three job-question losses to the replaced table. Later rows that change what `asks` counts should start from the table that does not make that error. [claude]
+- **Turned down.** Leaving `2c1c0f5c…`: it routes the pieces of `trade` to the home. Waiting for a fresh panel to choose between the tables: a panel in wording that is not this lab's needs an author this lab does not have (item 2), and the choice costs nothing to undo. Writing either table into M2's `base_artifact`: as in the section above. [claude]
+- **Cost to undo.** None now: both tables, both binaries and both runs are kept on wick, and no number in `milestones.json` rests on the choice. Rows written after this one would need reading again with `2c1c0f5c…` and v64. Casey can reverse it on #2030. [claude]
+
+### Decision review of this section
+
+REVIEW-PLACEHOLDER
+
 ## What M2 still needs before it can close
 
 1. The reader keyed by the trunk's transported state, so the artifact holds one state and not two tables (D85; M2's "one unified model").
