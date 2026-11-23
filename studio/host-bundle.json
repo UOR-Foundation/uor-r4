@@ -92,8 +92,8 @@
     },
     {
       "path": "chat-model-route.mjs",
-      "sha256": "9bff4a6680f798970c48c2939ec914d064e3aa68231e4336a5ed4d9ac5d19a4e",
-      "bytes": 2031
+      "sha256": "5efa85819505bb9351fec51321fe9be1b3a5fa15fb10801805e5b2317741da73",
+      "bytes": 2088
     },
     {
       "path": "chat-preferences.mjs",
@@ -117,8 +117,8 @@
     },
     {
       "path": "command-registry-data.mjs",
-      "sha256": "50914f49631178437e9ebdab62729d3fcb1987f0783ce207bf99872f041d4e1b",
-      "bytes": 132965
+      "sha256": "83168119e95a7396c7501f543fb33ef8774262e89b07407a0d02094a084a9320",
+      "bytes": 133079
     },
     {
       "path": "command-registry.mjs",
@@ -134,6 +134,11 @@
       "path": "covers.mjs",
       "sha256": "dfab51578ccbbcde4900d46e5831d36bbd52a8f8c9adf8c02a888357b0bf549f",
       "bytes": 10175
+    },
+    {
+      "path": "custom-api-client.mjs",
+      "sha256": "0401cb974930f99a7aa9e76e12bcdeba9a64aacd3a876006aac05e684ad4ef5a",
+      "bytes": 16526
     },
     {
       "path": "discovery-catalog.mjs",
@@ -192,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "e84b4507c5f67ac377e0d93450b7faf096050d94435433ad0547d8ece828b312",
-      "bytes": 222425
+      "sha256": "a610e72911d95dcf406d1f7291e4f90a4a9e84239b60a4eb72c47d7e4c8ef770",
+      "bytes": 242792
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -402,13 +407,13 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "dda46490a2762fcacd07ad7d6f7321b59a4bf88df92656fa2c201c98b3cbb4a8",
-      "bytes": 8200
+      "sha256": "cf09c8e89d830ec813ffb22c5e4e452a083f63844971a2c08b275f262cf43c5e",
+      "bytes": 8450
     },
     {
       "path": "r4.mjs",
-      "sha256": "77e6b5d0320e3f7f2a9b94949594064f0ff908618f23076c09d210e1d58b2195",
-      "bytes": 2873
+      "sha256": "4151449f7e0f458537f8a70718b3062ed58d1f753427b886805968972f21e3b2",
+      "bytes": 3144
     },
     {
       "path": "routing-codec.mjs",
@@ -477,13 +482,8 @@
     },
     {
       "path": "uor-r4-runtime.mjs",
-      "sha256": "bbf139be77767d624235c1ad0377991c64eaaa5ad1fc4b23513a7d9dbe5a24d6",
-      "bytes": 28362
-    },
-    {
-      "path": "uor/js/uor_tokenizer_artifact.js",
-      "sha256": "13297dee2675773ab265c87d76f6affe9b711b75412bda5730361201ce734a6b",
-      "bytes": 12865
+      "sha256": "bca059f87b3db2a4c6c750d917ea1df560835fa538496e2a5e6369841e93bd0f",
+      "bytes": 14267
     },
     {
       "path": "version-history.mjs",
@@ -537,7 +537,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "4d0611845f9d63efd686dd636ee8ecf090fc8da3f68acc28ef1e09cecc047bac",
-    "bytes": 1010843
+    "sha256": "2580b7271a9a480ae7912200b75f9bf24883844afadf5c2b8e4f92f9e99c3765",
+    "bytes": 1018358
   }
 }
