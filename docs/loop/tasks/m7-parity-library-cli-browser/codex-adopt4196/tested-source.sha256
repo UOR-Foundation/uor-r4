@@ -1,0 +1,5 @@
+892dbb1f089e5b59715af40bf62be7bbeb84dfdf3abef9f7fa9d344d6ba9f5a5  crates/uor-r4-integer/src/bin/uor-chat.rs
+598f7f81216f48ce7e383340bd8310d525a60c296a98d20336b6b8941eaaa9ed  crates/uor-r4-integer/tests/m7_parity_library_cli_browser.rs
+f51bc8b8df3933b136f435dc06c41e7cc9151984b359fe597cb16116de7544a0  web/studio/assets/js/uor_model_worker.js
+0015456e44928d7e076ffc459ce3759e9702b82dc4a09d947660f2720b2427f1  web/studio/verify_m7_parity.mjs
+2310d80fe0b2e9709c849c418c5630ce84f04f4c2e4a4d90f8c5fe4a993241dd  web/studio/verify_studio_worker.mjs

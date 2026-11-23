@@ -60,22 +60,24 @@ CARGO_TARGET_DIR=local/antigravity/target ~/.cargo/bin/cargo test -p uor-r4-inte
 
 ## 6. Candidate-artifact mode (2026-11-23, outside contributor, `References #2867`)
 
-The harness now accepts a candidate artifact and its bound tokenizer, as the item's *How to start* asks. The frozen `m7-parity-prompts-v1` protocol is unchanged: same 8 prompts, 48 greedy tokens, fresh-process `32 + 16` split, byte-exact `UR4SESS1`.
+The harness accepts a candidate `UORLUT01` stack and checks its embedded tokenizer digest. It compares the same eight prompts, 48 greedy tokens, `32 + 16` continuations and `UR4SESS1` snapshots as the fixture. The CLI starts a new process for each segment. The library uses two model instances, and the Node browser driver restores into a second WASM handle and worker conversation in the same process. Qualification still needs a fresh browser worker and the accepted M4 artifact under the registered protocol.
 
 - **One panel runner.** `run_m7_panel` runs all three legs on one bound candidate. The seed-5 fixture test still pins its artifact digest, size and `weights_per_token`, and stays the regression.
-- **Receipt identity.** The library model, every `uor-chat --stack` record and the browser report must name the candidate's artifact and tokenizer digests, measured from the files on disk. The library's 32- and 48-step `UR4SESS1` snapshots must carry the candidate's artifact digest. The other legs' snapshots are byte-equal to those. A missing digest field fails. `uor-chat` reports the new `tokenizer_sha256` field in its parity record. The browser report adds `artifact_source`, `worker_artifact_sha256`, `tokenizer_sha256` and `tokenizer_bytes_len`, and the Studio worker is given `expectedSha256`.
+- **Receipt identity.** The library, `uor-chat --stack` processes and browser driver check the model and tokenizer digests against the candidate files. The worker verifies the model digest independently. The browser leg drives token IDs directly and records the tokenizer file digest without invoking a browser tokenizer. For `/10` the worker requires explicit token-ID mode and refuses text prompts. The browser report records the hashes of the WASM binary, JavaScript glue and Studio worker, along with whether the WASM package was built, reused, or supplied via `UOR_WASM_PATH`.
 - **No silent substitution.** `verify_m7_parity.mjs` now refuses an explicitly named `UOR_STACK_PATH` or `UOR_TOKENIZER_PATH` that does not exist, instead of building the seed-5 fixture at that path. A candidate equal to the fixture is refused.
-- **Controls** (`substitution_controls_refuse_fixture_and_unbound_receipts`): a receipt naming the fixture, a receipt missing either digest, a real `uor-chat` run on a different tokenizer file, mis-pinned candidate digests, and a missing named artifact or tokenizer on the browser leg are each refused.
+- **Controls.** The regular focused test suite exercises the original seed-5 fixture and a tokenizer-bound seed-6 test fixture. It checks missing or altered receipt fields, the unbound legacy candidate, a tokenizer with different bytes, incorrect digest pins, and missing browser inputs. The bound worker rejects text and out-of-range token IDs.
 
-Run on a candidate (the SHA-256 pins are optional):
+Run from a clean checkout at the build commit, with Node.js and `wasm-pack` available and no prebuilt `web/studio/pkg` there. Set `ARTIFACT_SHA256` and `TOKENIZER_SHA256` to the expected digests from the candidate's records. Supply absolute input paths and leave `UOR_WASM_PATH` unset for a fresh package from that checkout.
 
 ```sh
-UOR_M7_CANDIDATE_ARTIFACT=<model.lut> UOR_M7_CANDIDATE_TOKENIZER=<tokenizer.json> \
-UOR_M7_CANDIDATE_ARTIFACT_SHA256=<sha256> UOR_M7_CANDIDATE_TOKENIZER_SHA256=<sha256> \
+UOR_M7_CANDIDATE_ARTIFACT=/path/to/model.lut \
+UOR_M7_CANDIDATE_TOKENIZER=/path/to/tokenizer.json \
+UOR_M7_CANDIDATE_ARTIFACT_SHA256="${ARTIFACT_SHA256:?Set the expected artifact digest}" \
+UOR_M7_CANDIDATE_TOKENIZER_SHA256="${TOKENIZER_SHA256:?Set the expected tokenizer digest}" \
   cargo test --locked -p uor-r4-integer --features serving-wasm \
   --test m7_parity_library_cli_browser -- --ignored --nocapture
 ```
 
-On success it prints a `uor-r4.m7-candidate-parity-receipt/1` JSON record.
+On success it prints a `uor-r4.m7-candidate-parity-receipt/1` JSON record. The two external digest pins may be omitted for instrument rehearsals. The embedded tokenizer binding is checked in both cases.
 
-**Host rehearsal, not a milestone result.** On a laptop (i5-1235U, Linux, toolchain 1.97.1, wasm-pack 0.13.1, Node 22), the candidate test passed on a second synthetic artifact: `mk-synthetic-stack` seed 6, `469,252 B`, `sha256:8346a056a5f9371261f6910b11140bcbfce6974de93111ce4a3e327dcb742691`, with the 40-token tokenizer `sha256:aed72647c4688fdd664b6fdb1687287890c5ff14926f1d42be097822bae2c50f`. Results: 8/8 prompts, 384 tokens, `weights_per_token = 15,968`, wasm `sha256:64962adeea9c1419912651f2951a35e90c86d047b91502733bca783af1f41fed`. The same test refused the seed-5 fixture named as a candidate, and refused a wrong tokenizer pin. The bar stays 0/8 until this runs on the accepted M4 `UORLUT01` (#2859).
+The contributor reported an 8/8 rehearsal on the original unbound seed-6 artifact in [PR #4196](https://github.com/UOR-Foundation/uor-r4/pull/4196). That artifact now fails candidate admission. The M7 bar remains at 0/8 pending qualification on the accepted M4 `UORLUT01` (#2859).

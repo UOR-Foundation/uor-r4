@@ -6,7 +6,8 @@
 //! One panel runner serves two inputs:
 //! - the pinned seed-5 synthetic fixture (`mk-synthetic-stack`), kept as the
 //!   regression that proves the harness itself works; and
-//! - a candidate `UORLUT01` artifact and its bound `tokenizer.json`, named by
+//! - a candidate `UORLUT01` artifact with an embedded tokenizer SHA-256 and
+//!   its matching `tokenizer.json`, named by
 //!   `UOR_M7_CANDIDATE_ARTIFACT` and `UOR_M7_CANDIDATE_TOKENIZER` (optional
 //!   SHA-256 pins `UOR_M7_CANDIDATE_ARTIFACT_SHA256` and
 //!   `UOR_M7_CANDIDATE_TOKENIZER_SHA256`), run with `--ignored`.
@@ -24,8 +25,12 @@ use sha2::{Digest, Sha256};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::Mutex;
 use uor_r4_integer::session_codec;
-use uor_r4_integer::stack::{stack_argmax, IntegerStackModel};
+use uor_r4_integer::stack::{
+    stack_argmax, FbsExportProvenance, IntegerStackModel, StackContractProvenance,
+    STACK_FBS_BOUND_SCHEMA,
+};
 
 const SYNTHETIC_SEED: u64 = 5;
 const EXPECTED_ARTIFACT_BYTES: usize = 469_252;
@@ -37,6 +42,7 @@ const EXPECTED_WEIGHTS_PER_TOKEN: u64 = 15_968;
 const PANEL_TOKENS: usize = 48;
 const SPLIT_FIRST: usize = 32;
 const SPLIT_REST: usize = PANEL_TOKENS - SPLIT_FIRST;
+const PANEL_ID: &str = "m7-parity-prompts-v1";
 
 const ENV_CANDIDATE_ARTIFACT: &str = "UOR_M7_CANDIDATE_ARTIFACT";
 const ENV_CANDIDATE_TOKENIZER: &str = "UOR_M7_CANDIDATE_TOKENIZER";
@@ -126,9 +132,6 @@ struct Candidate {
     artifact_bytes: Vec<u8>,
     artifact_sha256: String,
     tokenizer_sha256: String,
-    /// Pinned for the fixture; a candidate's is measured and only required to
-    /// agree across the three legs.
-    expected_weights_per_token: Option<u64>,
 }
 
 /// Read both files, measure their digests and check any supplied pins.
@@ -137,7 +140,6 @@ fn bind_candidate(
     tokenizer_path: &Path,
     pinned_artifact_sha256: Option<&str>,
     pinned_tokenizer_sha256: Option<&str>,
-    expected_weights_per_token: Option<u64>,
 ) -> Result<Candidate, String> {
     let artifact_bytes = fs::read(artifact_path)
         .map_err(|e| format!("cannot read artifact {}: {e}", artifact_path.display()))?;
@@ -165,7 +167,6 @@ fn bind_candidate(
         artifact_bytes,
         artifact_sha256,
         tokenizer_sha256,
-        expected_weights_per_token,
     })
 }
 
@@ -178,6 +179,18 @@ fn refuse_fixture_substitution(candidate_artifact_sha256: &str) -> Result<(), St
         ));
     }
     Ok(())
+}
+
+fn require_candidate_tokenizer_binding(
+    model: &IntegerStackModel,
+    tokenizer_sha256: &str,
+) -> Result<(), String> {
+    if model.tokenizer_sha256().is_none() {
+        return Err("candidate artifact has no embedded tokenizer SHA-256 binding".to_owned());
+    }
+    model
+        .require_tokenizer_sha256(tokenizer_sha256)
+        .map_err(|error| error.to_string())
 }
 
 /// Pure identity check for one host's receipt: it must report exactly the
@@ -194,7 +207,7 @@ fn check_leg_identity(
         observed => {
             return Err(format!(
                 "{leg}: artifact sha256 {observed:?} != candidate {expected_artifact}"
-            ))
+            ));
         }
     }
     match observed_tokenizer_sha256 {
@@ -202,7 +215,7 @@ fn check_leg_identity(
         observed => {
             return Err(format!(
                 "{leg}: tokenizer sha256 {observed:?} != candidate {expected_tokenizer}"
-            ))
+            ));
         }
     }
     Ok(())
@@ -417,6 +430,9 @@ fn run_browser_leg(
     artifact_path: &Path,
     tokenizer_path: &Path,
 ) -> std::io::Result<std::process::Output> {
+    // The harness may build the default WASM package on the first invocation.
+    static PACKAGE: Mutex<()> = Mutex::new(());
+    let _package = PACKAGE.lock().expect("browser package lock");
     Command::new("node")
         .arg(repo_root().join("web/studio/verify_m7_parity.mjs"))
         .env("UOR_STACK_PATH", artifact_path)
@@ -437,6 +453,37 @@ fn generate_synthetic_stack(seed: u64, out: &Path) {
     );
 }
 
+/// Reissue a generated test fixture with the real /10 provenance shape, leaving
+/// the entire aligned payload unchanged. The parsed model validates the result.
+fn bind_synthetic_fixture(artifact: &[u8], tokenizer_sha256: &str) -> Vec<u8> {
+    const ALIGN: usize = 64;
+    let header_len = u64::from_le_bytes(artifact[8..16].try_into().expect("fixture header length"));
+    let header_end = 16 + usize::try_from(header_len).expect("fixture header fits usize");
+    let mut header: Value =
+        serde_json::from_slice(&artifact[16..header_end]).expect("fixture header");
+    assert_eq!(header["source"]["synthetic"].as_bool(), Some(true));
+    let provenance = FbsExportProvenance {
+        stack_contract: StackContractProvenance {
+            source: "synthetic M7 binding control".to_owned(),
+            // This fixture exercises the provenance shape and tokenizer binding.
+            // It does not identify a research or release contract.
+            sha256: "0".repeat(64),
+            semantic_blake3: "0".repeat(64),
+        },
+        tokenizer_sha256: tokenizer_sha256.to_owned(),
+    };
+    header["schema"] = json!(STACK_FBS_BOUND_SCHEMA);
+    header["source"]["stack_contract"] = json!(provenance.stack_contract);
+    header["source"]["tokenizer_sha256"] = json!(provenance.tokenizer_sha256);
+    let new_header = serde_json::to_vec(&header).expect("serialize bound fixture header");
+    let mut bytes = artifact[..8].to_vec();
+    bytes.extend_from_slice(&(new_header.len() as u64).to_le_bytes());
+    bytes.extend_from_slice(&new_header);
+    bytes.resize(bytes.len().div_ceil(ALIGN) * ALIGN, 0);
+    bytes.extend_from_slice(&artifact[header_end.div_ceil(ALIGN) * ALIGN..]);
+    bytes
+}
+
 /// What one full panel run compared, for the receipt.
 struct PanelReceipt {
     prompts_passed: usize,
@@ -445,28 +492,67 @@ struct PanelReceipt {
     weights_per_token: u64,
     vocab: usize,
     wasm_sha256: String,
+    wasm_glue_sha256: String,
+    worker_js_sha256: String,
+}
+
+fn measured_sha256<'a>(report: &'a Value, field: &str) -> &'a str {
+    let digest = report[field]
+        .as_str()
+        .expect("missing browser build digest");
+    assert!(
+        digest.len() == 64 && digest.bytes().all(|byte| byte.is_ascii_hexdigit()),
+        "browser {field} is not a SHA-256 digest"
+    );
+    digest
+}
+
+fn browser_token_ids(row: &Value, field: &str) -> Vec<u32> {
+    row[field]
+        .as_array()
+        .expect("browser token-id array")
+        .iter()
+        .map(|id| {
+            id.as_u64()
+                .and_then(|id| u32::try_from(id).ok())
+                .expect("browser token ID fits u32")
+        })
+        .collect()
+}
+
+enum PanelInput {
+    Seed5Fixture,
+    Candidate,
 }
 
 /// Run the frozen `m7-parity-prompts-v1` protocol on one bound candidate.
 /// Panics on the first divergence, naming the prompt and the leg.
-fn run_m7_panel(candidate: &Candidate, temp_dir: &Path) -> PanelReceipt {
+fn run_m7_panel(candidate: &Candidate, temp_dir: &Path, input: PanelInput) -> PanelReceipt {
     let identity = (
         candidate.artifact_sha256.as_str(),
         candidate.tokenizer_sha256.as_str(),
     );
 
-    // Library leg identity: the parsed model names the measured digest, and an
-    // artifact that binds a tokenizer (`/10`) accepts this one.
+    // The legacy fixture has no embedded binding. Candidate admission requires
+    // the parsed artifact to name the measured tokenizer digest.
     let model_a = IntegerStackModel::parse(&candidate.artifact_bytes).expect("parse model_a");
-    let model_b = IntegerStackModel::parse(&candidate.artifact_bytes).expect("parse model_b");
     assert_eq!(
         model_a.artifact_sha256(),
         candidate.artifact_sha256,
         "library: parsed model names another artifact"
     );
-    model_a
-        .require_tokenizer_sha256(&candidate.tokenizer_sha256)
-        .expect("library: the artifact's tokenizer binding refuses the candidate tokenizer");
+    let weights_per_token = model_a.weights_per_token();
+    match input {
+        PanelInput::Seed5Fixture => {
+            assert_eq!(weights_per_token, EXPECTED_WEIGHTS_PER_TOKEN);
+        }
+        PanelInput::Candidate => {
+            refuse_fixture_substitution(&candidate.artifact_sha256).expect("candidate identity");
+            require_candidate_tokenizer_binding(&model_a, &candidate.tokenizer_sha256)
+                .expect("library candidate tokenizer binding");
+        }
+    }
+    assert_eq!(model_a.shape().read, "lorentz", "registered M7 read mode");
     let vocab = model_a.shape().vocab;
     for prompt in M7_PARITY_PROMPTS {
         assert!(
@@ -475,11 +561,7 @@ fn run_m7_panel(candidate: &Candidate, temp_dir: &Path) -> PanelReceipt {
             prompt.id
         );
     }
-    let weights_per_token = model_a.weights_per_token();
-    if let Some(expected) = candidate.expected_weights_per_token {
-        assert_eq!(weights_per_token, expected, "library weights_per_token");
-    }
-
+    let model_b = IntegerStackModel::parse(&candidate.artifact_bytes).expect("parse model_b");
     // Browser leg: one report covers all eight prompts.
     let browser_out = run_browser_leg(&candidate.artifact_path, &candidate.tokenizer_path)
         .expect("run node web/studio/verify_m7_parity.mjs");
@@ -495,6 +577,14 @@ fn run_m7_panel(candidate: &Candidate, temp_dir: &Path) -> PanelReceipt {
         Some("uor-r4.m7-browser-parity/1")
     );
     assert_eq!(browser_report["artifact_source"].as_str(), Some("named"));
+    assert_eq!(browser_report["panel_id"].as_str(), Some(PANEL_ID));
+    assert_eq!(
+        browser_report["tokenizer_use"].as_str(),
+        Some("token-ids-only")
+    );
+    let wasm_sha256 = measured_sha256(&browser_report, "wasm_sha256");
+    let wasm_glue_sha256 = measured_sha256(&browser_report, "wasm_glue_sha256");
+    let worker_js_sha256 = measured_sha256(&browser_report, "worker_js_sha256");
     check_leg_identity(
         "browser",
         identity,
@@ -639,12 +729,16 @@ fn run_m7_panel(candidate: &Candidate, temp_dir: &Path) -> PanelReceipt {
         // Leg 3: Browser WASM + Studio Web Worker row comparison.
         let brow = &browser_rows[idx];
         assert_eq!(brow["id"].as_str(), Some(prompt.id));
-        let browser_tokens_48: Vec<u32> = brow["generated_48"]
-            .as_array()
-            .expect("browser generated_48")
-            .iter()
-            .map(|v| v.as_u64().expect("u64") as u32)
-            .collect();
+        assert_eq!(browser_token_ids(brow, "prompt_ids"), prompt.prompt_ids);
+        let browser_tokens_48 = browser_token_ids(brow, "generated_48");
+        assert_eq!(
+            browser_token_ids(brow, "first_32"),
+            lib_first_32.generated_ids
+        );
+        assert_eq!(
+            browser_token_ids(brow, "cont_16"),
+            lib_cont_16.generated_ids
+        );
         let browser_sha32 = brow["session_32_sha256"].as_str().expect("browser_sha32");
         let browser_sha48 = brow["session_48_sha256"].as_str().expect("browser_sha48");
         let browser_restored_sha48 = brow["session_restored_48_sha256"]
@@ -678,10 +772,9 @@ fn run_m7_panel(candidate: &Candidate, temp_dir: &Path) -> PanelReceipt {
         snapshots_compared: prompts_passed * 2,
         weights_per_token,
         vocab,
-        wasm_sha256: browser_report["wasm_sha256"]
-            .as_str()
-            .unwrap_or_default()
-            .to_owned(),
+        wasm_sha256: wasm_sha256.to_owned(),
+        wasm_glue_sha256: wasm_glue_sha256.to_owned(),
+        worker_js_sha256: worker_js_sha256.to_owned(),
     }
 }
 
@@ -700,12 +793,11 @@ fn library_cli_and_browser_produce_bit_identical_tokens_and_snapshots_across_fro
         &tokenizer_path,
         Some(EXPECTED_ARTIFACT_SHA256),
         None,
-        Some(EXPECTED_WEIGHTS_PER_TOKEN),
     )
     .expect("bind the seed-5 fixture");
     assert_eq!(candidate.artifact_bytes.len(), EXPECTED_ARTIFACT_BYTES);
 
-    let receipt = run_m7_panel(&candidate, &temp_dir);
+    let receipt = run_m7_panel(&candidate, &temp_dir, PanelInput::Seed5Fixture);
     assert_eq!(receipt.prompts_passed, M7_PARITY_PROMPTS.len());
     assert_eq!(receipt.tokens_compared, 384);
 
@@ -722,32 +814,42 @@ fn candidate_artifact_passes_frozen_panel_on_all_three_hosts() {
         .unwrap_or_else(|| panic!("{ENV_CANDIDATE_ARTIFACT} is not set"));
     let tokenizer = std::env::var_os(ENV_CANDIDATE_TOKENIZER)
         .unwrap_or_else(|| panic!("{ENV_CANDIDATE_TOKENIZER} is not set"));
-    let artifact_pin = std::env::var(ENV_CANDIDATE_ARTIFACT_SHA256).ok();
-    let tokenizer_pin = std::env::var(ENV_CANDIDATE_TOKENIZER_SHA256).ok();
+    let read_pin = |name| {
+        std::env::var_os(name).map(|value| {
+            value
+                .into_string()
+                .unwrap_or_else(|_| panic!("{name} is not a UTF-8 SHA-256 pin"))
+        })
+    };
+    let artifact_pin = read_pin(ENV_CANDIDATE_ARTIFACT_SHA256);
+    let tokenizer_pin = read_pin(ENV_CANDIDATE_TOKENIZER_SHA256);
     let candidate = bind_candidate(
         Path::new(&artifact),
         Path::new(&tokenizer),
         artifact_pin.as_deref(),
         tokenizer_pin.as_deref(),
-        None,
     )
     .expect("bind the candidate");
-    refuse_fixture_substitution(&candidate.artifact_sha256).expect("candidate identity");
 
     let temp_dir = make_temp_dir("candidate");
-    let receipt = run_m7_panel(&candidate, &temp_dir);
+    let receipt = run_m7_panel(&candidate, &temp_dir, PanelInput::Candidate);
     assert_eq!(receipt.prompts_passed, M7_PARITY_PROMPTS.len());
     let record = json!({
         "schema": "uor-r4.m7-candidate-parity-receipt/1",
-        "panel_id": "m7-parity-prompts-v1",
+        "panel_id": PANEL_ID,
         "artifact_sha256": candidate.artifact_sha256,
         "artifact_bytes_len": candidate.artifact_bytes.len(),
         "artifact_sha256_pinned": artifact_pin.is_some(),
         "tokenizer_sha256": candidate.tokenizer_sha256,
+        "tokenizer_artifact_binding_sha256": candidate.tokenizer_sha256,
         "tokenizer_sha256_pinned": tokenizer_pin.is_some(),
+        "browser_tokenizer_use": "token-ids-only",
+        "read_mode": "lorentz",
         "vocab": receipt.vocab,
         "weights_per_token": receipt.weights_per_token,
         "wasm_sha256": receipt.wasm_sha256,
+        "wasm_glue_sha256": receipt.wasm_glue_sha256,
+        "worker_js_sha256": receipt.worker_js_sha256,
         "prompts_passed": receipt.prompts_passed,
         "prompts": M7_PARITY_PROMPTS.len(),
         "tokens_compared": receipt.tokens_compared,
@@ -766,10 +868,11 @@ fn candidate_artifact_passes_frozen_panel_on_all_three_hosts() {
 #[test]
 fn substitution_controls_refuse_fixture_and_unbound_receipts() {
     let temp_dir = make_temp_dir("substitution");
-    let candidate_path = temp_dir.join("candidate-seed6.lut");
+    let unbound_path = temp_dir.join("unbound-seed6.lut");
+    let candidate_path = temp_dir.join("bound-seed6.lut");
     let tokenizer_path = temp_dir.join("tokenizer-40.json");
     let other_tokenizer_path = temp_dir.join("tokenizer-40-other.json");
-    generate_synthetic_stack(SYNTHETIC_SEED + 1, &candidate_path);
+    generate_synthetic_stack(SYNTHETIC_SEED + 1, &unbound_path);
     let tokenizer_bytes = build_synthetic_40_tokenizer_json();
     fs::write(&tokenizer_path, &tokenizer_bytes).expect("write tokenizer");
     // Same pieces, one trailing newline: different bytes, different digest.
@@ -777,7 +880,17 @@ fn substitution_controls_refuse_fixture_and_unbound_receipts() {
     other.push(b'\n');
     fs::write(&other_tokenizer_path, &other).expect("write other tokenizer");
 
-    let candidate = bind_candidate(&candidate_path, &tokenizer_path, None, None, None)
+    let tokenizer_sha256 = sha256_hex(&tokenizer_bytes);
+    let unbound_bytes = fs::read(&unbound_path).expect("read seed-6 fixture");
+    let unbound_model = IntegerStackModel::parse(&unbound_bytes).expect("parse unbound fixture");
+    assert!(require_candidate_tokenizer_binding(&unbound_model, &tokenizer_sha256).is_err());
+    fs::write(
+        &candidate_path,
+        bind_synthetic_fixture(&unbound_bytes, &tokenizer_sha256),
+    )
+    .expect("write tokenizer-bound seed-6 fixture");
+
+    let candidate = bind_candidate(&candidate_path, &tokenizer_path, None, None)
         .expect("bind the seed-6 candidate");
     assert_ne!(candidate.artifact_sha256, EXPECTED_ARTIFACT_SHA256);
     refuse_fixture_substitution(&candidate.artifact_sha256).expect("seed 6 is not the fixture");
@@ -805,9 +918,13 @@ fn substitution_controls_refuse_fixture_and_unbound_receipts() {
     assert!(
         check_leg_identity("browser", identity, Some(&candidate.artifact_sha256), None).is_err()
     );
-    // 3. A real uor-chat run given another tokenizer reports its digest and is refused.
+    // 3. The artifact's binding rejects a different tokenizer in both library and CLI.
+    let bound_model =
+        IntegerStackModel::parse(&candidate.artifact_bytes).expect("parse bound fixture");
+    require_candidate_tokenizer_binding(&bound_model, &tokenizer_sha256).expect("right tokenizer");
+    assert!(require_candidate_tokenizer_binding(&bound_model, &sha256_hex(&other)).is_err());
     let out_path = temp_dir.join("other.sess");
-    let other_run = run_cli_sequence(
+    let other_error = run_cli_sequence(
         &candidate_path,
         &other_tokenizer_path,
         None,
@@ -815,27 +932,20 @@ fn substitution_controls_refuse_fixture_and_unbound_receipts() {
         &[0, 7, 19, 31],
         4,
     )
-    .expect("uor-chat on the other tokenizer");
-    assert_eq!(
-        other_run.tokenizer_sha256.as_deref(),
-        Some(sha256_hex(&other).as_str())
-    );
+    .err()
+    .expect("the CLI must refuse the wrong tokenizer");
     assert!(
-        check_leg_identity(
-            "uor-chat CLI",
-            identity,
-            other_run.artifact_sha256.as_deref(),
-            other_run.tokenizer_sha256.as_deref(),
-        )
-        .is_err(),
-        "a CLI receipt on another tokenizer must be refused"
+        other_error.contains("bound artifact names tokenizer")
+            && other_error.contains(&tokenizer_sha256)
+            && other_error.contains(&sha256_hex(&other)),
+        "{other_error}"
     );
+    assert!(!out_path.exists());
     // 4. Mis-pinned candidate digests are refused before any host runs.
     assert!(bind_candidate(
         &candidate_path,
         &tokenizer_path,
         Some(EXPECTED_ARTIFACT_SHA256),
-        None,
         None
     )
     .is_err());
@@ -843,8 +953,7 @@ fn substitution_controls_refuse_fixture_and_unbound_receipts() {
         &candidate_path,
         &tokenizer_path,
         None,
-        Some(&sha256_hex(&other)),
-        None
+        Some(&sha256_hex(&other))
     )
     .is_err());
     // 5. The browser leg refuses a missing named artifact or tokenizer instead of
@@ -868,6 +977,21 @@ fn substitution_controls_refuse_fixture_and_unbound_receipts() {
     assert!(
         !missing.exists(),
         "the browser leg must not create the missing artifact"
+    );
+
+    // The positive rehearsal uses the same strict admission and panel as a candidate.
+    let receipt = run_m7_panel(&candidate, &temp_dir, PanelInput::Candidate);
+    assert_eq!(receipt.prompts_passed, M7_PARITY_PROMPTS.len());
+    assert_eq!(receipt.tokens_compared, 384);
+    assert_eq!(receipt.snapshots_compared, 16);
+    println!(
+        "bound seed-6 synthetic rehearsal: artifact sha256 {}, tokenizer sha256 {}, WASM sha256 {}, prompts {}, tokens {}, snapshots {}",
+        candidate.artifact_sha256,
+        candidate.tokenizer_sha256,
+        receipt.wasm_sha256,
+        receipt.prompts_passed,
+        receipt.tokens_compared,
+        receipt.snapshots_compared,
     );
 
     let _ = fs::remove_dir_all(&temp_dir);
