@@ -1,0 +1,864 @@
+[
+  {
+    "arm": "baseline",
+    "phase": "initial",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          960,
+          1601,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          2911,
+          534,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            2,
+            7,
+            0,
+            0,
+            0
+          ],
+          1223,
+          "released"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "after_job": [],
+    "wrong": [
+      {
+        "value": [
+          9,
+          1541,
+          960
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          9,
+          1541,
+          2911
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          10,
+          1541,
+          960
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          10,
+          1541,
+          2911
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          11,
+          1541,
+          960
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          11,
+          1541,
+          2911
+        ],
+        "n": 8
+      }
+    ],
+    "terminal": [
+      {
+        "value": "exhausted",
+        "n": 112
+      }
+    ]
+  },
+  {
+    "arm": "baseline",
+    "phase": "returned",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          960,
+          435,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          2911,
+          435,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            2,
+            7,
+            0,
+            0,
+            0
+          ],
+          1223,
+          "released"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "after_job": [],
+    "wrong": [
+      {
+        "value": [
+          9,
+          1541,
+          960
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          9,
+          1541,
+          2911
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          10,
+          1541,
+          960
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          10,
+          1541,
+          2911
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          11,
+          1541,
+          960
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          11,
+          1541,
+          2911
+        ],
+        "n": 8
+      }
+    ],
+    "terminal": [
+      {
+        "value": "exhausted",
+        "n": 112
+      }
+    ]
+  },
+  {
+    "arm": "veto",
+    "phase": "initial",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          1541,
+          435,
+          false,
+          false,
+          false
+        ],
+        "n": 112
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            1,
+            0,
+            0,
+            0,
+            1541
+          ],
+          1223,
+          "released"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "after_job": [],
+    "wrong": [
+      {
+        "value": [
+          16,
+          2997,
+          1
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          16,
+          2997,
+          617
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          17,
+          2997,
+          1
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          17,
+          2997,
+          617
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          2997,
+          1
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          19,
+          2997,
+          617
+        ],
+        "n": 16
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 56
+      },
+      {
+        "value": "exhausted",
+        "n": 56
+      }
+    ]
+  },
+  {
+    "arm": "veto",
+    "phase": "returned",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          1541,
+          435,
+          false,
+          false,
+          false
+        ],
+        "n": 112
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            1,
+            0,
+            0,
+            0,
+            1541
+          ],
+          1223,
+          "released"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "after_job": [],
+    "wrong": [
+      {
+        "value": [
+          16,
+          2997,
+          1
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          16,
+          2997,
+          617
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          17,
+          2997,
+          1
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          17,
+          2997,
+          617
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          2997,
+          1
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          19,
+          2997,
+          617
+        ],
+        "n": 16
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 56
+      },
+      {
+        "value": "exhausted",
+        "n": 56
+      }
+    ]
+  },
+  {
+    "arm": "source",
+    "phase": "initial",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          1541,
+          435,
+          true,
+          true,
+          false
+        ],
+        "n": 112
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          null,
+          "role_job_copy"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": true,
+        "n": 112
+      }
+    ],
+    "after_job": [
+      {
+        "value": [
+          1,
+          1223,
+          "native_eos",
+          false
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          617,
+          1553,
+          "released",
+          false
+        ],
+        "n": 56
+      }
+    ],
+    "wrong": [
+      {
+        "value": [
+          16,
+          2997,
+          1
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          16,
+          2997,
+          617
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          17,
+          2997,
+          1
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          17,
+          2997,
+          617
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          2997,
+          1
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          19,
+          2997,
+          617
+        ],
+        "n": 16
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 56
+      },
+      {
+        "value": "exhausted",
+        "n": 56
+      }
+    ]
+  },
+  {
+    "arm": "source",
+    "phase": "returned",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          1541,
+          435,
+          true,
+          true,
+          false
+        ],
+        "n": 112
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          null,
+          "role_job_copy"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": true,
+        "n": 112
+      }
+    ],
+    "after_job": [
+      {
+        "value": [
+          1,
+          1223,
+          "native_eos",
+          false
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          617,
+          1553,
+          "released",
+          false
+        ],
+        "n": 56
+      }
+    ],
+    "wrong": [
+      {
+        "value": [
+          16,
+          2997,
+          1
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          16,
+          2997,
+          617
+        ],
+        "n": 36
+      },
+      {
+        "value": [
+          17,
+          2997,
+          1
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          17,
+          2997,
+          617
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          19,
+          2997,
+          1
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          19,
+          2997,
+          617
+        ],
+        "n": 16
+      }
+    ],
+    "terminal": [
+      {
+        "value": "eos",
+        "n": 56
+      },
+      {
+        "value": "exhausted",
+        "n": 56
+      }
+    ]
+  },
+  {
+    "arm": "wrong",
+    "phase": "initial",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          960,
+          1601,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          2911,
+          534,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            2,
+            7,
+            0,
+            0,
+            0
+          ],
+          1223,
+          "released"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "after_job": [],
+    "wrong": [
+      {
+        "value": [
+          9,
+          1541,
+          960
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          9,
+          1541,
+          2911
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          10,
+          1541,
+          960
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          10,
+          1541,
+          2911
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          11,
+          1541,
+          960
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          11,
+          1541,
+          2911
+        ],
+        "n": 8
+      }
+    ],
+    "terminal": [
+      {
+        "value": "exhausted",
+        "n": 112
+      }
+    ]
+  },
+  {
+    "arm": "wrong",
+    "phase": "returned",
+    "eligible": 112,
+    "relation": [
+      {
+        "value": [
+          960,
+          435,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      },
+      {
+        "value": [
+          2911,
+          435,
+          false,
+          false,
+          true
+        ],
+        "n": 56
+      }
+    ],
+    "job_entry": [
+      {
+        "value": [
+          [
+            2,
+            7,
+            0,
+            0,
+            0
+          ],
+          1223,
+          "released"
+        ],
+        "n": 112
+      }
+    ],
+    "whole_job": [
+      {
+        "value": false,
+        "n": 112
+      }
+    ],
+    "after_job": [],
+    "wrong": [
+      {
+        "value": [
+          9,
+          1541,
+          960
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          9,
+          1541,
+          2911
+        ],
+        "n": 38
+      },
+      {
+        "value": [
+          10,
+          1541,
+          960
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          10,
+          1541,
+          2911
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          11,
+          1541,
+          960
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          11,
+          1541,
+          2911
+        ],
+        "n": 8
+      }
+    ],
+    "terminal": [
+      {
+        "value": "exhausted",
+        "n": 112
+      }
+    ]
+  }
+]
