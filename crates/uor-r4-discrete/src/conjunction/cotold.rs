@@ -454,6 +454,53 @@ impl Asked {
         words.dedup();
         words
     }
+    /// The words of the kept turns a kin table may be counted for beside
+    /// [`Asked::kin_words`]: a word of one token, as `marks` cut the kept
+    /// turn it stands in, that only kept turns of one statement hold. Every
+    /// kept turn that holds the token reads a frame, the frames they read
+    /// are told together each with each, and the token stands in the head
+    /// of no frame told apart from them: `where` of the questions of the
+    /// home. It is the word [`super::route::Routes::asks`] counts for a
+    /// told turn where every kept turn that holds it is placed there, read
+    /// from the reader's own reads and no list of words. In token order.
+    pub fn kin_asked(&self, reads: &[bool], marks: &super::kin::Marks) -> Vec<u32> {
+        let frames = self.frames();
+        let routes = self.routes();
+        let kept = routes.len();
+        if reads.len() != frames.len() * kept {
+            return Vec::new();
+        }
+        let read = |frame: usize| (0..kept).any(|turn| reads[frame * kept + turn]);
+        let together = |left: usize, right: usize| {
+            left == right
+                || (0..kept).any(|turn| reads[left * kept + turn] && reads[right * kept + turn])
+        };
+        let mut words: Vec<u32> = (0..kept)
+            .flat_map(|turn| marks.words(routes.turn(turn)))
+            .filter(|word| word.len() == 1)
+            .map(|word| word[0])
+            .collect();
+        words.sort_unstable();
+        words.dedup();
+        words.retain(|token| {
+            let holders: Vec<usize> = (0..kept)
+                .filter(|&turn| routes.turn(turn).contains(token))
+                .collect();
+            let of =
+                |turn: usize| (0..frames.len()).filter(move |&frame| reads[frame * kept + turn]);
+            let own: Vec<usize> = holders.iter().flat_map(|&turn| of(turn)).collect();
+            holders.iter().all(|&turn| of(turn).next().is_some())
+                && own
+                    .iter()
+                    .all(|&left| own.iter().all(|&right| together(left, right)))
+                && !(0..frames.len()).any(|frame| {
+                    read(frame)
+                        && own.iter().any(|&held| !together(held, frame))
+                        && frames.head_sorted(frame).binary_search(token).is_ok()
+                })
+        });
+        words
+    }
     /// The bindings ([`Asked::bindings`]) and the reads they are chosen
     /// by ([`Asked::binding_reads`]), read once a limit and kept beside
     /// the reader.

@@ -16,7 +16,10 @@
 //! ([`Holds::whole`]); a word of several tokens is a gram though the reader
 //! holds a piece of it (` care` of `career`). With no marks every token is
 //! a word of its own and a gram is a run of tokens the reader does not hold. A word is a token of the
-//! reader's own told frames ([`super::Asked::told_with`]). A gram stands
+//! reader's own told frames ([`super::Asked::told_with`]) or, where the
+//! count is given them, a word only the kept turns of one statement hold
+//! ([`super::Asked::kin_asked`]); a gram is kin to such a word only where
+//! no word of a told frame passes the bar for it. A gram stands
 //! near a word where a stand of the word begins within `window` tokens
 //! before the gram's first token or after its last; each stand of the gram
 //! is counted once a word. The gram is kin to the one word that, of the
@@ -180,11 +183,15 @@ pub struct Holds<'a> {
     pub held: &'a [u32],
     /// The words of more than one token the reader holds whole.
     pub whole: &'a [Vec<u32>],
-    /// The words of the reader's told frames, each one token.
+    /// The words of the reader's told frames, and of its kept turns where
+    /// the count is made for them, each one token.
     pub words: &'a [u32],
     /// For a word, the words of the values told with it (module doc); none
     /// for a count by the words and their kin alone.
     pub values: &'a [(u32, Vec<Vec<u32>>)],
+    /// Those of `words` that are words of the kept turns and of no told
+    /// frame: a gram is kin to one only where it is kin to no other word.
+    pub asked: &'a [u32],
 }
 
 /// The kin table: every kin gram with its word, in gram order.
@@ -245,6 +252,7 @@ impl Kin {
             whole,
             words,
             values,
+            asked,
         } = holds;
         if words.is_empty() || words.len() > WORDS_MOST {
             return Err(format!(
@@ -450,6 +458,8 @@ impl Kin {
         let total = tokens.len() as u128;
         let mut order: Vec<usize> = (0..words.len()).collect();
         order.sort_by_key(|&index| words[index]);
+        // A word of the kept turns is taken after every word of a frame.
+        let later: Vec<bool> = words.iter().map(|word| asked.contains(word)).collect();
         let mut kin_of = vec![u32::MAX; stands.len()];
         let mut class_at = vec![0u32; tokens.len()];
         let mut family_stands: Vec<Vec<u64>> = Vec::with_capacity(steps as usize);
@@ -512,6 +522,9 @@ impl Kin {
                         continue;
                     }
                     let better = best.is_none_or(|(held, held_count)| {
+                        if later[held] != later[index] {
+                            return later[held];
+                        }
                         more(count, class_stands[index], held_count, class_stands[held])
                     });
                     if better {
@@ -817,6 +830,7 @@ mod tests {
             whole: &[],
             words: &[7, 8],
             values: &[],
+            asked: &[],
         };
         let (kin, _) = Kin::count(&stream(), holds, 3, 8, 3, times, 1).unwrap();
         kin
@@ -836,6 +850,42 @@ mod tests {
     }
 
     #[test]
+    fn a_word_of_the_kept_turns_is_taken_after_a_word_of_a_frame() {
+        // 50 stands beside 7 and 9 at every stand; 7 stands twice more a
+        // round away from it, so 50 stands near 9 for more of its count.
+        // 60 stands beside 9 alone.
+        let mut tokens: Vec<u16> = Vec::new();
+        for round in 0..40u16 {
+            tokens.extend([1, 2, 50, 3, 7, 9, 4, 2]);
+            tokens.extend([20 + round % 9, 21, 22, 23, 24, 25, 26, 27]);
+            tokens.extend([1, 7, 2, 3, 4, 7, 2, 3]);
+            tokens.extend([30 + round % 7, 31, 32, 33, 34, 35, 36, 37]);
+            tokens.extend([2, 9, 1, 60, 3, 4, 1, 2]);
+            tokens.extend([40 + round % 5, 41, 42, 43, 44, 45, 46, 47]);
+        }
+        let held = [1, 2, 3, 4, 7, 9];
+        let count = |asked: &[u32]| {
+            let holds = Holds {
+                marks: &Marks::default(),
+                held: &held,
+                whole: &[],
+                words: &[7, 9],
+                values: &[],
+                asked,
+            };
+            Kin::count(&tokens, holds, 3, 8, 3, 1, 1).unwrap()
+        };
+        let (kin, counted) = count(&[]);
+        assert_eq!(counted.word_stands, [120, 80]);
+        assert_eq!(kin.word(&[50]), Some(9));
+        // With 9 a word of the kept turns, 50 is kin to the word of the
+        // frame, and 60, kin to no other word, stays kin to 9.
+        let (kin, _) = count(&[9]);
+        assert_eq!(kin.word(&[50]), Some(7));
+        assert_eq!(kin.word(&[60]), Some(9));
+    }
+
+    #[test]
     fn a_gram_is_kin_to_the_word_it_stands_near_beyond_chance() {
         let held = [1, 2, 3, 4, 7, 8];
         let holds = Holds {
@@ -844,6 +894,7 @@ mod tests {
             whole: &[],
             words: &[7, 8],
             values: &[],
+            asked: &[],
         };
         let (kin, counted) = Kin::count(&stream(), holds, 3, 8, 3, 1, 1).unwrap();
         // The run 50 51 stands three tokens before 7 and never near 8.
@@ -899,6 +950,7 @@ mod tests {
                 whole,
                 words: &[7, 8],
                 values: &[],
+                asked: &[],
             };
             Kin::count(&stream(), holds, 3, 8, 3, 1, 1).unwrap()
         };
@@ -980,6 +1032,7 @@ mod tests {
                 whole: &[],
                 words: &[7],
                 values: &[],
+                asked: &[],
             };
             Kin::count(&tokens, holds, 3, 8, 3, 1, steps).unwrap()
         };
@@ -1002,6 +1055,7 @@ mod tests {
             whole: &[],
             words: &[7],
             values: &[],
+            asked: &[],
         };
         assert!(Kin::count(&tokens, holds, 3, 8, 3, 1, 0).is_err());
     }
@@ -1028,6 +1082,7 @@ mod tests {
                 whole: &[],
                 words: &[7],
                 values,
+                asked: &[],
             };
             Kin::count(&tokens, holds, 3, 8, 3, 1, steps)
         };

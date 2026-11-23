@@ -557,7 +557,11 @@ impl Routes {
     /// of the asked turn stands near in a wider stream than TRAIN. A gram
     /// counts for a told turn its word is told with and some kept turn is
     /// placed at; a gram whose word is of a statement not told here leaves
-    /// the turn unplaced.
+    /// the turn unplaced. A gram's word may also be a word of the kept
+    /// turns ([`super::Asked::kin_asked`]): it counts for the told turn
+    /// every kept turn that holds it is placed at, as a token of the asked
+    /// turn would, and where those kept turns are placed nowhere the turn
+    /// is unplaced.
     pub fn asks(
         &self,
         turn: &[u32],
@@ -650,15 +654,20 @@ impl Routes {
             None => {}
         }
         // Last of all, the kin of the turn's grams.
-        if told_with.kin.iter().any(elsewhere) {
+        if told_with
+            .kin
+            .iter()
+            .any(|word| elsewhere(word) || absent(*word))
+        {
             return Asks::Nothing;
         }
         let kin = |told: usize, word: u32| {
-            told_with
-                .each
-                .get(told)
-                .is_some_and(|names| names.binary_search(&word).is_ok())
-                && (0..self.turns.len()).any(|kept| at(kept) == Some(told))
+            parts(told, word)
+                || told_with
+                    .each
+                    .get(told)
+                    .is_some_and(|names| names.binary_search(&word).is_ok())
+                    && (0..self.turns.len()).any(|kept| at(kept) == Some(told))
         };
         match most_of(&told_with.kin, &kin) {
             Some((_, true)) => Asks::Level,
@@ -1087,6 +1096,47 @@ mod tests {
         assert_eq!(
             routes.asks(&turn, &second_alone, &names, &with(&[61])),
             Asks::Nothing
+        );
+    }
+
+    #[test]
+    fn a_gram_kin_to_a_word_of_the_kept_turns_places_the_turn() {
+        // Two kept turns of each of two told turns; 9 closes all four.
+        let turns = vec![
+            vec![30, 31, 9],
+            vec![30, 32, 9],
+            vec![40, 41, 9],
+            vec![40, 42, 9],
+        ];
+        let routes = Routes::of(turns, EOS, 30);
+        let names = [vec![50], vec![51]];
+        let placed = |kept: usize| Some(kept / 2);
+        let with = |kin: &[u32]| With {
+            each: vec![vec![60], vec![62]],
+            elsewhere: vec![],
+            kin: kin.to_vec(),
+        };
+        let turn = [33, 34];
+        // A gram kin to a word only the kept turns of one told turn hold
+        // counts for that told turn, though it is told with none.
+        let of = |kin: &[u32]| routes.asks(&turn, &placed, &names, &with(kin));
+        assert_eq!(of(&[40]), Asks::Of(1));
+        assert_eq!(of(&[31]), Asks::Of(0));
+        // A word kept turns of both hold counts for neither.
+        assert_eq!(of(&[9]), Asks::Nothing);
+        // It counts as a word told with a told turn does.
+        assert_eq!(of(&[40, 60]), Asks::Level);
+        assert_eq!(of(&[40, 41, 60]), Asks::Of(1));
+        // Where every kept turn that holds it is placed nowhere the turn
+        // is unplaced, whatever other gram it holds.
+        let first_alone = |kept: usize| (kept < 2).then_some(0);
+        assert_eq!(
+            routes.asks(&turn, &first_alone, &names, &with(&[40, 60])),
+            Asks::Nothing
+        );
+        assert_eq!(
+            routes.asks(&turn, &first_alone, &names, &with(&[60])),
+            Asks::Of(0)
         );
     }
 

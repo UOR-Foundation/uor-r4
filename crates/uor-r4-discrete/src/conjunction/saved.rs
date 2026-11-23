@@ -1168,6 +1168,90 @@ mod tests {
         Ok(())
     }
 
+    #[test]
+    fn a_gram_kin_to_a_word_of_the_kept_questions_places_the_turn() -> Result<()> {
+        use crate::conjunction::kin::{Holds, Kin, Marks};
+        let (tokens, eligible) = two_wordings_stream();
+        let (mut reader, _) = Reader::train_by(
+            &tokens,
+            &eligible,
+            256,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            crate::conjunction::trained::READS,
+            Update::Free { passes: 2 },
+            None,
+        )?;
+        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
+        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
+        let prompt = [&first[..], &second, &[35, 36, 37, 22]].concat();
+        let alone = [&first[..], &[35, 36, 37, 22]].concat();
+        let ask = |reader: &Reader, prompt: &[u32]| {
+            let (reply, _, way) = reader.reply_routed(prompt, 8);
+            (reply, way.unread)
+        };
+        // The kept questions are `30 12 22` of the first statement and
+        // `31 40 22` of the second: 30 and 31 are words of one statement's
+        // questions, 22 closes both and is a word of neither.
+        let reads = reader.asked.binding_reads(&reader.ladder, 8);
+        let marks = Marks::default();
+        let asked = reader.asked.kin_asked(&reads, &marks);
+        assert!(asked.contains(&30) && asked.contains(&31) && !asked.contains(&22));
+        let told = reader.asked.kin_words(&reads);
+        assert!(!told.contains(&30) && !told.contains(&31));
+        // A wider stream where 36 37 stands beside 31 and beside no word of
+        // a told statement.
+        let mut wider: Vec<u16> = Vec::new();
+        for round in 0..20u16 {
+            wider.extend([90, 36, 37, 91, 31, 92, 93, 94, 95, 96, 97, 98]);
+            wider.extend([100 + round, 101, 102, 103, 104, 105, 106, 107]);
+        }
+        let held = reader.asked.kin_held();
+        let count = |words: &[u32]| {
+            let holds = Holds {
+                marks: &marks,
+                held: &held,
+                whole: &[],
+                words,
+                values: &[],
+                asked: &asked,
+            };
+            Kin::count(&wider, holds, 4, 8, 3, 1, 1).unwrap()
+        };
+        // Counted for the words of the told statements alone the gram is
+        // kin to nothing and the turn stays unread.
+        let (kin, _) = count(&told);
+        assert_eq!(kin.word(&[36, 37]), None);
+        reader.asked.read_kin(kin);
+        assert_eq!(ask(&reader, &prompt), (vec![1], true));
+        // Counted for the words of the kept questions too it is kin to 31,
+        // and the turn is read as the question of the second statement.
+        let mut words = told.clone();
+        words.extend(&asked);
+        words.sort_unstable();
+        words.dedup();
+        let (kin, _) = count(&words);
+        assert_eq!(kin.word(&[36, 37]), Some(31));
+        reader.asked.read_kin(kin);
+        assert_eq!(ask(&reader, &prompt), (vec![40, 245, 246, 247, 1], false));
+        // Where the second statement is not told its question is placed
+        // nowhere, and the gram leaves the turn unread.
+        assert_eq!(ask(&reader, &alone), (vec![1], true));
+        // The batch read places alike.
+        let prompts: Vec<&[u32]> = vec![&prompt, &alone];
+        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
+        assert_eq!(batch.replies, [vec![40, 245, 246, 247, 1], vec![1]]);
+        Ok(())
+    }
+
     /// The stream of [`long_value_stream`] with the first statement told
     /// in two wordings, `10 11 12` and `15 16 12`, by turns.
     fn two_wordings_stream() -> (Vec<u32>, Vec<usize>) {
@@ -1329,6 +1413,7 @@ mod tests {
             whole: &[],
             words: &words,
             values: &[],
+            asked: &[],
         };
         let (kin, _) = Kin::count(&wider, holds, 4, 8, 3, 1, 1).unwrap();
         assert_eq!(kin.word(&[36, 37]), Some(16));
