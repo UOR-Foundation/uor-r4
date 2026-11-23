@@ -92,8 +92,8 @@
     },
     {
       "path": "chat-model-route.mjs",
-      "sha256": "ea3494b9b120ca15ec557fb40e51c8912adacc0da6df189d82331b7f3b7cb0b1",
-      "bytes": 1899
+      "sha256": "9bff4a6680f798970c48c2939ec914d064e3aa68231e4336a5ed4d9ac5d19a4e",
+      "bytes": 2031
     },
     {
       "path": "chat-preferences.mjs",
@@ -117,8 +117,8 @@
     },
     {
       "path": "command-registry-data.mjs",
-      "sha256": "7876de71014244792c2e933a7f037471850c21b2aabf65b69993f794bc6a2b26",
-      "bytes": 124567
+      "sha256": "50914f49631178437e9ebdab62729d3fcb1987f0783ce207bf99872f041d4e1b",
+      "bytes": 132965
     },
     {
       "path": "command-registry.mjs",
@@ -171,6 +171,16 @@
       "bytes": 5997
     },
     {
+      "path": "github-client.mjs",
+      "sha256": "dc2fedc8ec9ce4581cca702cc4cfd105626b873623b1cee3d2017ef346e1d556",
+      "bytes": 25147
+    },
+    {
+      "path": "github-vault.mjs",
+      "sha256": "1ed3158c0baea572dd1497ec1c67229b328a424279a9b162b5b6b9ce9a432cfe",
+      "bytes": 5930
+    },
+    {
       "path": "holo.js",
       "sha256": "278146d8ab39e9f373b4a299a5eb82dcaecbb294ea956e1ee04aca13014947f4",
       "bytes": 8971
@@ -182,8 +192,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "f79261fa08b435b5e9bc0454918a19fba1ef45d2fc02118eccff66bab57585b1",
-      "bytes": 188426
+      "sha256": "e84b4507c5f67ac377e0d93450b7faf096050d94435433ad0547d8ece828b312",
+      "bytes": 222425
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -214,6 +224,11 @@
       "path": "interaction-ui.mjs",
       "sha256": "1cd61f1d338423371ea55bfa6c8fd416f4802024c62e99319ec4011c2b064231",
       "bytes": 7361
+    },
+    {
+      "path": "linux-vm-host.mjs",
+      "sha256": "80127e94b18e7da08f0f5f549b88471f76ea5b4afb3a823f929639285d3cb327",
+      "bytes": 26947
     },
     {
       "path": "live/app.mjs",
@@ -387,8 +402,8 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "4e2665bbd73c6332ca523f9580c548e605f058f6b1acd7d673aab62cd6976f7f",
-      "bytes": 3781
+      "sha256": "dda46490a2762fcacd07ad7d6f7321b59a4bf88df92656fa2c201c98b3cbb4a8",
+      "bytes": 8200
     },
     {
       "path": "r4.mjs",
@@ -419,6 +434,11 @@
       "path": "snapshot-restore.mjs",
       "sha256": "bea0d2be10425aa3fa148da898fa6f5e10185eaef0b9279d5997a6bce44448ec",
       "bytes": 4531
+    },
+    {
+      "path": "stitch-network.mjs",
+      "sha256": "662292b6e6091a4d1e06e6f2c75de4894ddc792fcc0b1b9ea9b42c7eb9ab53c9",
+      "bytes": 18236
     },
     {
       "path": "storage-request.mjs",
@@ -457,8 +477,8 @@
     },
     {
       "path": "uor-r4-runtime.mjs",
-      "sha256": "4e998de7e752566d50fd78377cafee169c2e1b23637884960a36eafb535846ef",
-      "bytes": 18008
+      "sha256": "bbf139be77767d624235c1ad0377991c64eaaa5ad1fc4b23513a7d9dbe5a24d6",
+      "bytes": 28362
     },
     {
       "path": "uor/js/uor_tokenizer_artifact.js",
@@ -517,7 +537,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "bc55c586b56df90a163acd61cca606a4489d09f9d011aa24e43e2f17034b36a5",
-    "bytes": 937689
+    "sha256": "4d0611845f9d63efd686dd636ee8ecf090fc8da3f68acc28ef1e09cecc047bac",
+    "bytes": 1010843
   }
 }

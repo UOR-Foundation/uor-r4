@@ -16,7 +16,7 @@
 //     empty capability baseline: its grant names no host, so the kernel admits no network and its
 //     files are served in a CSP sandbox with an opaque origin that reaches no other host and none of
 //     this origin's stores.
-const CLOSURE = "6077e35f4c4880e8f297a81a88a931b487e0c06446808e0f1a21f1c43876dcf9";   // written by the projector; a new shell is a new worker
+const CLOSURE = "fabc801a7d231eaf72331d77828b97c554a4f71230e4df4d9424ade0ae8f1b08";   // written by the projector; a new shell is a new worker
 const BASE = new URL(self.registration.scope).pathname;
 const matchShell = async (request, options) => (await caches.open("shell-" + CLOSURE)).match(request, options);
 
@@ -224,7 +224,7 @@ self.addEventListener("fetch", (event) => {
       // Pages maps unknown renderer routes to its HTML fallback. Keep those navigations
       // on this closure too; a route allowlist would drift when a newer renderer adds one.
       // Subapps, engine/API and resource namespaces keep their existing ownership.
-      const separate = /^(?:app|ui|p|holo|v1|engine|assets|scaffold|editor|compiler|live|q|kernel|prism|prism-code|fonts|wallpapers)(?:\/|$)/.test(path);
+      const separate = /^(?:app|ui|p|holo|v1|v13|v86|images|pkg|pkg-mvm|uor|engine|assets|scaffold|editor|compiler|live|q|kernel|prism|prism-code|fonts|wallpapers)(?:\/|$)/.test(path);
       if (event.request.mode === "navigate" && !separate) {
         return (await matchShell(BASE + "index.html")) || new Response("Document absent from the active shell", { status: 404 });
       }
