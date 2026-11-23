@@ -86,3 +86,20 @@ chat-grade grade-replies out=GRADE replies=v5-replies.json \
 
 Evidence: `GATE-v5-mechanism-2026-11-22.md`; artifacts and report in
 `runs/20261122-slot-name/` on the pool.
+
+## Stop rule for the language-model track (owner-approved 23 November 2026)
+
+The exact-memory product above is frozen and unaffected. This rule governs the separate question of
+whether the geometric stack can learn language competitively.
+
+1. The objective/readout track gets **three bounded units**, each with its own pre-registration and an
+   instrument check before the run: (a) widen the negative set, which needs the fused rival selector
+   extended past 8; (b) a rank loss over the admitted set, or a two-stage readout; (c) capacity —
+   `kept_cells`/`slots`, then one wider model.
+2. **If, after those three, the stack is still more than 2 bits behind a same-size transformer** on the
+   same dev panel, the track stops being a language-model path. The result is recorded as a negative
+   and the lab returns to the memory product and the serving lines.
+3. A unit that fails for an instrument reason is re-run once after the instrument is fixed and named.
+   A unit that fails for a mechanism reason counts against the three.
+4. No unit is opened without its pre-registration and instrument check, because the last three each
+   ended with the instrument as the finding.

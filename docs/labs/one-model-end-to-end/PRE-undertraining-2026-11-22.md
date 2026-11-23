@@ -89,3 +89,23 @@ the ranking is what is wrong, not the head.
 
 This run also settles the throughput question for the record: 42 k tokens/s at micro-batch six, against
 28.7 k as probed, with identical data and flags.
+
+## The 32-rival attempt: blocked by a kernel, not a constant
+
+Raising `SHEET_RIVALS` to 32 and the writer's invariant to `1..=64` passed the binding check and then
+failed on the first training step:
+
+    Error: Candle(the fused rival selector takes 1 to 8 positions)
+
+The fused selector (`top8_positions.cu`, used by `--fast-rivals 1`) is a kernel with a hard 8-position
+limit. So the width of the objective is capped by that kernel, not by the constant and not by the
+binding. Three attempts, three different instruments in the way — constant, binding, kernel — each
+caught correctly by the code.
+
+Options, in order of cost:
+
+1. extend the fused selector to N positions (kernel work, then the same one-variable run);
+2. use `--fast-rivals 0` (the slow fallback, ~2x per step at 8 rivals, more at 32) for a shorter,
+   indicative run at 2,048 steps against the 8-rival 2,048 reading of 6.803.
+
+Both are blocked on the same decision below.
