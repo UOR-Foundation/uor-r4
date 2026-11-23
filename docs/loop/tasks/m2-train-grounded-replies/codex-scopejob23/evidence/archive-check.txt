@@ -1,0 +1,21 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    6845
+Linked:                   27 files
+Compared:                 0 xattrs
+Compared:                 27 files
+Saved:                    1.49 GiB
+Duration:                 2.087173 seconds
+prior-pending-reader.json: OK
+pending-reader.json: OK
+pending-scope.json: OK
+pending-job-ref.json: OK
+pending-scope-job.json: OK
+pending-force-true.json: OK
+pending-force-false.json: OK
+slot-bind.json: OK
+    96 /mnt/plexpool/uor-r4-corpus/archives/codex-scope-job-20261123/changed-source
+  6845 /mnt/plexpool/uor-r4-corpus/archives/codex-scope-job-20261123/members
+  6941 total
+58554153 /mnt/plexpool/uor-r4-corpus/archives/codex-scope-job-20261123/evidence.tar.zst

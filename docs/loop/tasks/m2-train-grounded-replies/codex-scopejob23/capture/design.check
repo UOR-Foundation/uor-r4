@@ -1,0 +1,527 @@
+{
+  "rows": 1024,
+  "distinct_pending_commands": 32,
+  "cubes": 4,
+  "factor_blocks": 256,
+  "scope_pairs": 512,
+  "job_pairs": 512,
+  "intent_pairs": 512,
+  "location_pairs": 512,
+  "terminal_pairs": 512,
+  "order_pairs": 512,
+  "ending_pairs": 512,
+  "cells_by_intent": [
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_a",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "held_b",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "early",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_a",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "held_b",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "repeat_contrast",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": false,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "alternate",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "alternate",
+      "job": "familiar",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "plain",
+      "job": "alternate",
+      "rows": 16
+    },
+    {
+      "location": "late",
+      "family": "restate_omit",
+      "owed": true,
+      "scope": "plain",
+      "job": "familiar",
+      "rows": 16
+    }
+  ]
+}

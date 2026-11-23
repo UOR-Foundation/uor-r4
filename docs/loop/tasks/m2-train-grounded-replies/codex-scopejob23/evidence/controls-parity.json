@@ -1,0 +1,32 @@
+[
+  {
+    "force": true,
+    "attempts": 1024,
+    "opportunities": 1024,
+    "physical_consumptions": 1024,
+    "branches": [
+      {
+        "value": "native_job",
+        "n": 512
+      },
+      {
+        "value": "saved_job",
+        "n": 512
+      }
+    ],
+    "disagreements": []
+  },
+  {
+    "force": false,
+    "attempts": 1024,
+    "opportunities": 1024,
+    "physical_consumptions": 1024,
+    "branches": [
+      {
+        "value": "terminal",
+        "n": 1024
+      }
+    ],
+    "disagreements": []
+  }
+]

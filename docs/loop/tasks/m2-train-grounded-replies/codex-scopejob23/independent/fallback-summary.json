@@ -1,0 +1,278 @@
+[
+  {
+    "arm": "baseline",
+    "phases": 1024,
+    "recognized": 128,
+    "fallback": 896,
+    "slot_assumption_disagreed": 16,
+    "fallback_comparison": [
+      {
+        "state": [
+          null,
+          null,
+          false,
+          true,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          null,
+          null,
+          false,
+          true,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          null,
+          null,
+          true,
+          false,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          null,
+          null,
+          true,
+          false,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          false,
+          true,
+          null
+        ],
+        "n": 432
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          true,
+          false,
+          null
+        ],
+        "n": 432
+      }
+    ]
+  },
+  {
+    "arm": "both",
+    "phases": 1024,
+    "recognized": 160,
+    "fallback": 864,
+    "slot_assumption_disagreed": 16,
+    "fallback_comparison": [
+      {
+        "state": [
+          "baseline",
+          true,
+          false,
+          true,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          false,
+          true,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          true,
+          false,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          true,
+          false,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          false,
+          true,
+          null
+        ],
+        "n": 416
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          true,
+          false,
+          null
+        ],
+        "n": 416
+      }
+    ]
+  },
+  {
+    "arm": "job",
+    "phases": 1024,
+    "recognized": 160,
+    "fallback": 864,
+    "slot_assumption_disagreed": 16,
+    "fallback_comparison": [
+      {
+        "state": [
+          "baseline",
+          true,
+          false,
+          true,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          false,
+          true,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          true,
+          false,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          true,
+          false,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          false,
+          true,
+          null
+        ],
+        "n": 416
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          true,
+          false,
+          null
+        ],
+        "n": 416
+      }
+    ]
+  },
+  {
+    "arm": "scope",
+    "phases": 1024,
+    "recognized": 128,
+    "fallback": 896,
+    "slot_assumption_disagreed": 16,
+    "fallback_comparison": [
+      {
+        "state": [
+          "baseline",
+          true,
+          false,
+          true,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          false,
+          true,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          true,
+          false,
+          false
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "baseline",
+          true,
+          true,
+          false,
+          true
+        ],
+        "n": 8
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          false,
+          true,
+          null
+        ],
+        "n": 432
+      },
+      {
+        "state": [
+          "slot_bind",
+          true,
+          true,
+          false,
+          null
+        ],
+        "n": 432
+      }
+    ]
+  }
+]
