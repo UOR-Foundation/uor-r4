@@ -113,12 +113,15 @@ test('custom-api validators normalize safe URLs and refuse unsafe inputs', () =>
   assert.equal(resolveChatCompletionsUrl('https://api.example.com/v1'), 'https://api.example.com/v1/chat/completions');
   assert.equal(resolveChatCompletionsUrl('https://api.example.com/v1/chat/completions'), 'https://api.example.com/v1/chat/completions');
 
-  for (const badUrl of ['', 'ftp://host/v1', 'http://remote.example.com/v1', 'https://user:pass@api.example.com/v1', 'https://api.example.com/v1\n']) {
+  for (const badUrl of ['', 'ftp://host/v1', 'http://remote.example.com/v1', 'https://user:pass@api.example.com/v1', 'https://api.example.com/v1\n', '\thttps://api.example.com/v1']) {
     assert.throws(() => validateCustomApiBaseUrl(badUrl));
   }
   assert.throws(() => validateCustomApiName('   '));
+  assert.throws(() => validateCustomApiName('\tBadName'));
   assert.throws(() => validateCustomApiModel('bad\x07model'));
   assert.throws(() => validateCustomApiKey('sk-\r\nbad'));
+  assert.throws(() => validateCustomApiKey('sk-\x07bad'));
+  assert.throws(() => validateCustomApiKey('sk-lead\t'));
   assert.equal(validateCustomApiName('  My Endpoint  '), 'My Endpoint');
   assert.equal(validateCustomApiModel('  qwen3:8b '), 'qwen3:8b');
 });

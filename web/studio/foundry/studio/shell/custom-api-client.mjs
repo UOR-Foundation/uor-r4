@@ -9,7 +9,7 @@ const dec = new TextDecoder();
 
 export function validateCustomApiBaseUrl(raw) {
   const rawStr = String(raw ?? '');
-  if (/[\r\n\0]/.test(rawStr)) {
+  if (/[\x00-\x1f\x7f]/.test(rawStr)) {
     throw new Error('API base URL must not contain control characters');
   }
   const input = rawStr.trim();
@@ -51,16 +51,24 @@ export function resolveChatCompletionsUrl(baseUrl) {
 }
 
 export function validateCustomApiName(raw) {
-  const name = String(raw ?? '').trim();
-  if (!name || name.length > 80 || /[\r\n\0]/.test(name)) {
+  const rawStr = String(raw ?? '');
+  if (/[\x00-\x1f\x7f]/.test(rawStr)) {
+    throw new Error('Endpoint name must not contain control characters');
+  }
+  const name = rawStr.trim();
+  if (!name || name.length > 80) {
     throw new Error('Endpoint name must be 1 to 80 characters');
   }
   return name;
 }
 
 export function validateCustomApiModel(raw) {
-  const model = String(raw ?? '').trim();
-  if (!model || model.length > 256 || /[\x00-\x1f\x7f]/.test(model)) {
+  const rawStr = String(raw ?? '');
+  if (/[\x00-\x1f\x7f]/.test(rawStr)) {
+    throw new Error('Model ID must be a valid non-empty string');
+  }
+  const model = rawStr.trim();
+  if (!model || model.length > 256) {
     throw new Error('Model ID must be a valid non-empty string');
   }
   return model;
@@ -69,7 +77,7 @@ export function validateCustomApiModel(raw) {
 export function validateCustomApiKey(raw) {
   if (raw == null) return '';
   const rawStr = String(raw);
-  if (/[\r\n\0]/.test(rawStr)) {
+  if (/[\x00-\x1f\x7f]/.test(rawStr)) {
     throw new Error('Invalid API key format');
   }
   const key = rawStr.trim();

@@ -159,7 +159,7 @@ export function ProviderSettingsGrid() {
         ...(editingId ? { id: editingId } : {}),
         baseUrl,
         model,
-        apiKey: apiKey.trim() || undefined,
+        apiKey: apiKey.trim().length > 0 ? apiKey : undefined,
       });
       setTestResult(res);
     } catch (err) {
@@ -183,7 +183,7 @@ export function ProviderSettingsGrid() {
           name,
           baseUrl,
           model,
-          apiKey: apiKey.trim() || undefined,
+          apiKey: apiKey.trim().length > 0 ? apiKey : undefined,
           clearApiKey,
           contextWindow: Number(contextWindow) || 32768,
         },

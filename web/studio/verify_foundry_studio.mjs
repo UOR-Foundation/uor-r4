@@ -932,7 +932,29 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
       const templates = await window.electron.ipcRenderer.invoke('get-templates');
       const mcpServers = await window.electron.ipcRenderer.invoke('mcp:list-servers');
       const imgSub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'image_generation', encodedKey: { scope: 'jobs' } });
+      const imgDispatch = await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', { protocolVersion: 1, machineId: 'image_generation', encodedKey: { scope: 'jobs' }, messageId: 'cdp-img-1', encodedEvent: { type: 'JOB_REQUESTED' } });
       const ghOpsSub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'github_ops', encodedKey: { appId: ${builtFromHome.appId} } });
+      const ghOpsZeroReject = await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', {
+        protocolVersion: 1,
+        machineId: 'github_ops',
+        encodedKey: { appId: 0 },
+        messageId: 'cdp-gh-zero',
+        encodedEvent: { type: 'OP_REQUESTED', op: { type: 'pull' }, operationId: 'cdp-gh-zero' },
+      });
+      await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', {
+        protocolVersion: 1,
+        machineId: 'app_run',
+        encodedKey: { appId: ${builtFromHome.appId} },
+        messageId: 'cdp-run-1',
+        encodedEvent: { type: 'START', operationId: 'cdp-run-1', startedAt: Date.now(), expectedRevision: 0 },
+      });
+      let appRunState = null;
+      for (let i = 0; i < 40; i++) {
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${builtFromHome.appId} } });
+        appRunState = sub?.encodedState;
+        if (appRunState?.phase === 'ready' || appRunState?.phase === 'errored') break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
       const copied = await window.electron.ipcRenderer.invoke('copy-app', { appId: ${builtFromHome.appId}, newAppName: 'Temp Copied App', withHistory: false });
       const delCopied = await window.electron.ipcRenderer.invoke('delete-apps', { appIds: [copied.app.id] });
       await window.electron.ipcRenderer.invoke('appCollections:delete', col.id);
@@ -973,7 +995,10 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
         templatesCount: templates.length,
         mcpServersCount: mcpServers.length,
         imgJobs: imgSub?.encodedState?.jobs,
+        imgDispatch,
         ghOpsType: ghOpsSub?.encodedState?.state?.type,
+        ghOpsZeroReject,
+        appRunMode: appRunState?.url?.mode || null,
         delCopied,
         routeChecks,
         noSecurityTab,
@@ -990,7 +1015,17 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
   assert(controlsCheck.fav1?.isFavorite === true, `add-to-favorite failed: ${JSON.stringify(controlsCheck.fav1)}`);
   assert(controlsCheck.envVars?.[0]?.key === 'UOR_ENV', `env vars mismatch: ${JSON.stringify(controlsCheck.envVars)}`);
   assert(controlsCheck.problems?.outcome === 'passed', `check-problems failed: ${JSON.stringify(controlsCheck.problems)}`);
-  assert(controlsCheck.templatesCount >= 1 && Array.isArray(controlsCheck.imgJobs) && controlsCheck.ghOpsType === 'idle', `controls check failed: ${JSON.stringify(controlsCheck)}`);
+  assert(
+    controlsCheck.templatesCount >= 1 &&
+      Array.isArray(controlsCheck.imgJobs) &&
+      controlsCheck.imgDispatch?.kind === 'ignored' &&
+      Number.isSafeInteger(controlsCheck.imgDispatch?.transactionSequence) &&
+      controlsCheck.ghOpsType === 'idle' &&
+      controlsCheck.ghOpsZeroReject?.kind === 'rejected' &&
+      controlsCheck.ghOpsZeroReject?.reason === 'invalid-key' &&
+      controlsCheck.appRunMode === 'host',
+    `controls check failed: ${JSON.stringify(controlsCheck)}`,
+  );
   assert(controlsCheck.delCopied?.results?.[0]?.success === true, `copy/delete-apps failed: ${JSON.stringify(controlsCheck.delCopied)}`);
   assert(Object.values(controlsCheck.routeChecks).every((r) => r.ok), `A route failed or hit ErrorBoundary: ${JSON.stringify(controlsCheck.routeChecks)}`);
   assert(controlsCheck.noSecurityTab && controlsCheck.noTestsTab, `Unavailable security/tests tabs still visible`);
@@ -1431,11 +1466,14 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
       await new Promise((r) => setTimeout(r, 300));
       document.querySelector('[data-testid^="custom-api-delete-"]')?.click();
       let settingsAfterDelete = null;
+      let chatAfterDelete = null;
       for (let i = 0; i < 40; i++) {
         settingsAfterDelete = await window.electron.ipcRenderer.invoke('get-user-settings');
-        if (settingsAfterDelete?.selectedModel?.provider === 'uor-r4') break;
+        chatAfterDelete = await window.electron.ipcRenderer.invoke('get-chat', chatId);
+        if (settingsAfterDelete?.selectedModel?.provider === 'uor-r4' && chatAfterDelete?.modelSelection?.provider === 'uor-r4') break;
         await new Promise((r) => setTimeout(r, 100));
       }
+      const countAfterDelete = await window.electron.ipcRenderer.invoke('chat:count-tokens', { chatId, input: 'check fallback tokens' });
       return {
         providerIds: providers.map((p) => p.id),
         endpointCount: endpoints.length,
@@ -1448,6 +1486,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
         homeLast: homeReply.messages?.at(-1)?.content || '',
         studioContent,
         settingsAfterDelete: settingsAfterDelete.selectedModel,
+        chatModelAfterDelete: chatAfterDelete?.modelSelection || null,
+        countContextWindowAfterDelete: countAfterDelete?.contextWindow || 0,
       };
     `,
     60000,
@@ -1459,7 +1499,14 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub, m
   assert(!customChatCheck.rawIdbHasSecret && !customChatCheck.localStorageHasSecret, `Plaintext Custom API key leaked in storage`);
   assert(customChatCheck.homeOutcome === 'completed' && customChatCheck.homeLast.includes('Custom API Home Chat verified'), `Custom API Home Chat failed: ${JSON.stringify(customChatCheck)}`);
   assert(customChatCheck.studioContent.includes('<tool_response>') && customChatCheck.studioContent.includes('Custom API Build App verified'), `Custom API Studio tool loop failed: ${JSON.stringify(customChatCheck)}`);
-  assert(customChatCheck.settingsAfterDelete?.provider === 'uor-r4' && customChatCheck.settingsAfterDelete?.name === 'uor-r4:qwen3-0.6b-foundry', `Delete fallback failed: ${JSON.stringify(customChatCheck.settingsAfterDelete)}`);
+  assert(
+    customChatCheck.settingsAfterDelete?.provider === 'uor-r4' &&
+      customChatCheck.settingsAfterDelete?.name === 'uor-r4:qwen3-0.6b-foundry' &&
+      customChatCheck.chatModelAfterDelete?.provider === 'uor-r4' &&
+      customChatCheck.chatModelAfterDelete?.name === 'uor-r4:qwen3-0.6b-foundry' &&
+      customChatCheck.countContextWindowAfterDelete > 0,
+    `Delete fallback failed: ${JSON.stringify(customChatCheck)}`,
+  );
 
   const forbiddenIpcErrors = [];
   for (const ev of cdp.events.slice(evStart)) {

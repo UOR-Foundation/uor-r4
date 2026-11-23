@@ -460,7 +460,22 @@ handlers.set("revert-version", async ({appId,previousVersionId,expectedHeadOid,c
 
 // ---- chats as records; the stream is the next slice
 handlers.set("get-chats", async (appId) => (await all("chats")).filter((c) => appId == null || c.appId === appId).map((c) => chatRow(c)));
-handlers.set("get-chat", async (id) => { const c = await get("chats", id); if (!c) throw new Error("no chat " + id); return { ...c, chatMode: c.chatMode ?? null, referencedApps: c.referencedApps || [], messages: (c.messages || []).map((x) => ({ ...x, createdAt: x.createdAt || now() })) }; });
+handlers.set("get-chat", async (id) => {
+  const c = await get("chats", id);
+  if (!c) throw new Error("no chat " + id);
+  let nextChat = c;
+  if (
+    c.modelSelection?.provider === CUSTOM_API_PROVIDER &&
+    !(await customApiClient.listEndpoints()).some((ep) => ep.id === c.modelSelection.name)
+  ) {
+    nextChat = {
+      ...c,
+      modelSelection: { ...DEFAULT_SETTINGS.selectedModel, effortLevel: c.modelSelection?.effortLevel || "medium" },
+    };
+    await put("chats", id, nextChat);
+  }
+  return { ...nextChat, chatMode: nextChat.chatMode ?? null, referencedApps: nextChat.referencedApps || [], messages: (nextChat.messages || []).map((x) => ({ ...x, createdAt: x.createdAt || now() })) };
+});
 const chatRow = (c) => ({ id: c.id, appId: c.appId, title: c.title, createdAt: new Date(c.createdAt || Date.now()), chatMode: c.chatMode ?? null, isFavorite: !!c.isFavorite });
 handlers.set("get-chat-metadata", async (id) => { const c = await get("chats", id); return c ? chatRow(c) : null; });
 handlers.set("create-chat", async (input) => {
@@ -493,7 +508,10 @@ handlers.set("chat:count-tokens", async ({ chatId, input }) => {
   const chat = chatId != null ? await get("chats", chatId) : null;
   const settings = (await get("settings", "user")) || DEFAULT_SETTINGS;
   const route = chatModelRoute(chat?.modelSelection,settings.selectedModel);
-  const availableModels = route.provider === CUSTOM_API_PROVIDER ? await getCustomApiModels() : await getUorR4Models();
+  let availableModels = route.provider === CUSTOM_API_PROVIDER ? await getCustomApiModels() : await getUorR4Models();
+  if (route.provider === CUSTOM_API_PROVIDER && !availableModels.some((m) => m.apiName === route.model)) {
+    availableModels = await getUorR4Models();
+  }
   const contextWindow = (availableModels.find((m) => m.apiName === route.model) || availableModels[0])?.contextWindow || 4096;
   const tokens = (text) => Math.ceil(String(text || "").length / 4);
   const captured = chat && chat.appId != null ? await captureProjectSource(await dbReady,chat.appId) : null;
@@ -972,7 +990,7 @@ async function showBuilt(appId) {
   if (liveShown.has(appId)) return;
   const m = machineOf(appId);
   publish(appId, { phase: "starting", operation: "restart", invocationRef: { kind: "app-run", entityKey: appId, operationId: "built-" + appId + "-" + Date.now() }, startedAt: Date.now(), operationError: null, exit: null });
-  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "local" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
+  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "host" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
 }
 // Point the app's preview at the live frame. The iframe loads once: after this, the address it shows
 // never changes for this app, so the preview never reloads.
@@ -986,7 +1004,7 @@ async function showLive(appId) {
   // a dev server per app), and every preview here shares this origin; so a preview already showing
   // another page is first announced as restarting, the renderer's own signal to forget that route.
   if (m.state.url) publish(appId, { phase: "starting", operation: "restart", invocationRef: { kind: "app-run", entityKey: appId, operationId: "live-" + appId + "-" + Date.now() }, startedAt: Date.now(), operationError: null, exit: null });
-  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "local" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
+  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "host" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
   return appUrl;
 }
 // An app whose preview is the live frame: one with rules, or one that is a running module.
@@ -1053,7 +1071,7 @@ handlers.set("distributed-machine:subscribe", async ({ machineId, encodedKey }) 
     return { protocolVersion: 1, machineId, encodedKey: { scope: "jobs" }, actorInstanceId: "web-image_generation-jobs", revision: 0, encodedState: { jobs: [], revision: 0 } };
   }
   if (machineId === "github_ops") {
-    const appId = Number(encodedKey?.appId || 0);
+    const appId = Number(encodedKey?.appId ?? 0);
     const m = getGithubOpsMachine(appId);
     return {
       protocolVersion: 1,
@@ -1074,10 +1092,10 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
   if (machineId === "version_preview") return previewDispatch(envelope);
   if (machineId === "chat_stream") return chatDispatch(envelope);
   if (machineId === "image_generation") {
-    return { kind: "ignored", actorInstanceId: "web-image_generation-jobs", revision: 0, messageId, reason: "image-generation-unavailable" };
+    return { kind: "ignored", actorInstanceId: "web-image_generation-jobs", revision: 0, transactionSequence: 0, messageId, reason: "image-generation-unavailable" };
   }
   if (machineId === "github_ops") {
-    const appId = Number(encodedKey?.appId || 0);
+    const appId = Number(encodedKey?.appId ?? 0);
     const actorInstanceId = "web-github_ops-" + appId;
     const m = getGithubOpsMachine(appId);
     const evType = encodedEvent?.type;
@@ -1086,28 +1104,53 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
       return { kind: "applied", actorInstanceId, revision: m.revision, transactionSequence: m.revision, messageId };
     }
     if (evType === "OP_REQUESTED" && encodedEvent?.op) {
+      if (!(Number.isSafeInteger(appId) && appId > 0)) {
+        return { kind: "rejected", messageId, reason: "invalid-key" };
+      }
       const op = encodedEvent.op;
       if (m.state.type === "running") {
-        return { kind: "ignored", actorInstanceId, revision: m.revision, messageId, reason: "operation-in-progress" };
+        return { kind: "ignored", actorInstanceId, revision: m.revision, transactionSequence: m.revision, messageId, reason: "operation-in-progress" };
       }
-      const invRef = encodedEvent.activeInvocationRef || { kind: "github-operation", entityKey: appId, operationId: encodedEvent.operationId || messageId };
+      const rawRef = encodedEvent.activeInvocationRef;
+      const invRef = rawRef && Number.isSafeInteger(rawRef.entityKey) && rawRef.entityKey > 0
+        ? rawRef
+        : { kind: "github-operation", entityKey: appId, operationId: encodedEvent.operationId || messageId };
       publishGithubOps(appId, { state: { type: "running", op, banner: null }, activeInvocationRef: invRef });
       void (async () => {
         try {
           if (op.type === "push") {
-            await githubClient.push({ appId, force: op.mode === "force" });
+            const res = await githubClient.push({ appId, force: op.mode === "force" });
+            if (res && res.ok === false) {
+              throw new Error(res.error || (res.conflict ? "GitHub push conflict: pull remote changes first." : "GitHub push failed."));
+            }
           } else if (op.type === "pull" || op.type === "fetch") {
-            await githubClient.pull({ appId });
+            const res = await githubClient.pull({ appId });
+            if (res && res.ok === false) {
+              throw new Error(res.error || "GitHub pull failed.");
+            }
           } else if (op.type === "disconnect") {
             await githubClient.unlinkRepo({ appId });
           } else if (op.type === "connect-repo") {
             if (op.mode === "create") {
-              await githubClient.createRepo({ appId, org: op.org, repo: op.repo, branch: op.branch || "main" });
+              const created = await githubClient.createRepo({
+                name: op.repo,
+                isPrivate: true,
+                org: typeof op.org === "string" && op.org.trim() ? op.org.trim() : null,
+              });
+              await githubClient.linkRepo({
+                appId,
+                owner: created.owner,
+                repo: created.name,
+                branch: op.branch || created.default_branch || "main",
+              });
             } else {
               await githubClient.linkRepo({ appId, owner: op.owner, repo: op.repo, branch: op.branch || "main" });
             }
             if (op.thenAutoPush) {
-              await githubClient.push({ appId });
+              const pushRes = await githubClient.push({ appId });
+              if (pushRes && pushRes.ok === false) {
+                throw new Error(pushRes.error || (pushRes.conflict ? "GitHub auto-push conflict." : "GitHub auto-push failed."));
+              }
             }
           }
           publishGithubOps(appId, {
@@ -1154,7 +1197,7 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
         // answered still settles, or the renderer keeps waiting on it.
         if (liveShown.has(appId)) { await showLive(appId).catch(() => {}); publish(appId, { phase: "ready", operation: null, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "succeeded" } }); return; }
         const cur = machineOf(appId);
-        publish(appId, { phase: "ready", operation: null, url: { appUrl, originalUrl: appUrl, mode: "local" }, previewReloadEpoch: cur.state.previewReloadEpoch + 1, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "succeeded" } });
+        publish(appId, { phase: "ready", operation: null, url: { appUrl, originalUrl: appUrl, mode: "host" }, previewReloadEpoch: cur.state.previewReloadEpoch + 1, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "succeeded" } });
       } catch (e) {
         publish(appId, { phase: "errored", operation: null, operationError: { message: String((e && e.message) || e) }, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "failed", error: { message: String((e && e.message) || e) } } });
       }
@@ -1165,7 +1208,8 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
     const m = publish(appId, { phase: "stopped", operation: null, url: null, exit: { exitCode: 0, timestamp: Date.now() }, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "stop", outcome: "succeeded" } });
     return receipt(m);
   }
-  return { kind: "ignored", actorInstanceId: "web-app_run-" + appId, revision: machineOf(appId).revision, messageId, reason: "unknown intent " + type };
+  const curRev = machineOf(appId).revision;
+  return { kind: "ignored", actorInstanceId: "web-app_run-" + appId, revision: curRev, transactionSequence: curRev, messageId, reason: "unknown intent " + type };
 });
 handlers.set("connection-flow:get-states", async () => ({
   github: await githubClient.getFlowState(),
@@ -2067,7 +2111,7 @@ async function publishTurn(chatId, appId, messages, userId, ref, intentId) {
   if (!current) { await row("stale", out.kappa); await show(`${head}\n\nThe holo was made from earlier rules, so the current rules are not marked published. Approve them, then say publish.`); return finish(); }
   await row("granted", out.kappa);
   const run = machineOf(appId);
-  publish(appId, { phase: "ready", operation: null, url: { appUrl: out.url, originalUrl: out.url, mode: "local" }, previewReloadEpoch: run.state.previewReloadEpoch + 1 });
+  publish(appId, { phase: "ready", operation: null, url: { appUrl: out.url, originalUrl: out.url, mode: "host" }, previewReloadEpoch: run.state.previewReloadEpoch + 1 });
   await show(`${head}\n\n**Published:** [open it](${out.url}) · holo \`${out.kappa}\`, ${Math.round(out.byteLength / 1024)} KB, in ${Math.max(1, Math.round(out.ms / 1000))} s.\n\nShare the file from Publish, under Download; anyone opens it in any browser with holo.html, which checks it byte for byte before it runs.`);
   finish();
 }
@@ -2809,12 +2853,21 @@ handlers.set("custom-api:save", async (input) => {
   return res;
 });
 handlers.set("custom-api:delete", async (input) => {
+  const deletedId = String(input?.id ?? "").trim();
   const res = await customApiClient.deleteEndpoint(input);
   const settings = await inference.settingsGet();
-  if (settings?.selectedModel?.provider === CUSTOM_API_PROVIDER && settings.selectedModel.name === String(input?.id ?? "").trim()) {
+  if (settings?.selectedModel?.provider === CUSTOM_API_PROVIDER && settings.selectedModel.name === deletedId) {
     await changeUserSettings(dbReady, { selectedModel: DEFAULT_SETTINGS.selectedModel }, (current, captured) => browserSettings(browserChatModeSettings({ ...DEFAULT_SETTINGS, ...current, ...captured })));
   }
-  void windowCoordination.invalidate([{ family: "settings" }, { family: "language-models" }, { family: "language-model-providers" }]).catch(() => {});
+  for (const chat of await all("chats")) {
+    if (chat?.modelSelection?.provider === CUSTOM_API_PROVIDER && chat.modelSelection.name === deletedId) {
+      await put("chats", chat.id, {
+        ...chat,
+        modelSelection: { ...DEFAULT_SETTINGS.selectedModel, effortLevel: chat.modelSelection?.effortLevel || "medium" },
+      });
+    }
+  }
+  void windowCoordination.invalidate([{ family: "settings" }, { family: "chats" }, { family: "language-models" }, { family: "language-model-providers" }]).catch(() => {});
   return res;
 });
 handlers.set("custom-api:test", (input) => customApiClient.testEndpoint(input));
@@ -2906,12 +2959,29 @@ handlers.set("appCollections:create", async ({ name, appIds = [] } = {}) => {
   return formatCollectionDto(entry);
 });
 handlers.set("appCollections:update", async ({ id, name, appIds } = {}) => {
+  const cid = Number(id);
   const list = await readRawCollections();
-  const col = list.find((c) => Number(c.id) === Number(id));
+  const col = list.find((c) => Number(c.id) === cid);
   if (!col) throw new Error("Collection not found");
   col.name = String(name || "").trim();
+  const prevIds = Array.isArray(col.appIds) ? col.appIds.map(Number) : [];
   if (Array.isArray(appIds)) {
-    col.appIds = [...new Set(appIds.map(Number).filter(Number.isSafeInteger))];
+    const cleanIds = [...new Set(appIds.map(Number).filter(Number.isSafeInteger))];
+    for (const other of list) {
+      if (Number(other.id) !== cid) {
+        other.appIds = (other.appIds || []).filter((aid) => !cleanIds.includes(Number(aid)));
+      }
+    }
+    col.appIds = cleanIds;
+    const removed = prevIds.filter((aid) => !cleanIds.includes(aid));
+    for (const appId of removed) {
+      const app = await get("apps", appId);
+      if (app && app.collectionId === cid) await put("apps", appId, { ...app, collectionId: null });
+    }
+    for (const appId of cleanIds) {
+      const app = await get("apps", appId);
+      if (app) await put("apps", appId, { ...app, collectionId: cid });
+    }
   }
   col.updatedAt = now();
   await put("refs", COLLECTIONS_REF, list);
