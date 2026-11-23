@@ -14,7 +14,7 @@ Inside `docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-10/**` only (ze
 
 ## Done check
 
-- `D68 DECISION REVIEW: APPROVE` passed at Commit 2, Run 5 bundle published and verified via raw GitHub `HTTP 200` + matching SHA-256, D68/D69 owner log posted on `#3939`, and `uor-harness loop pr-check`, `uor-r4-claim-wording`, ratchets `d23/d25/d32`, and GitHub CI all pass.
+- `D68 DECISION REVIEW: APPROVE` passed at Commit 3 (`91352aa62`), Run 5 bundle published and verified via raw GitHub `HTTP 200` + matching SHA-256, D68/D69 owner log posted on `#3939`, and `uor-harness loop pr-check`, `uor-r4-claim-wording`, ratchets `d23/d25/d32`, and GitHub CI all pass.
 
 ## Stop and decide if
 

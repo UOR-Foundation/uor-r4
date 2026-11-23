@@ -26,7 +26,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Checks run at the head
 
-- D68 decision review (`d8c26c33-a7f1-43b2-bd7f-6b57b3c4066c`, `D68 DECISION REVIEW: APPROVE` at `91352aa62`), raw GitHub `HTTP 200` + SHA-256 verification on `weights-v13-qwen3-0.6b-foundry` (`3b04cd460735af679d912ce749e6e4bb2bccc0b0`), pre-commit `uor-harness check --staged` (`0` errors), and Commit 3 host checks (`uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --local`, exact-head `[antigravity] uor-review v1`, and GitHub CI) verified before queuing merge.
+- D68 decision review (`d8c26c33-a7f1-43b2-bd7f-6b57b3c4066c`, `D68 DECISION REVIEW: APPROVE` at `91352aa62`), raw GitHub `HTTP 200` + SHA-256 verification on `weights-v13-qwen3-0.6b-foundry` (`3b04cd460735af679d912ce749e6e4bb2bccc0b0`), `uor-harness check` (0 `harness.documented_commands` warnings), `uor-harness check --staged` (0 errors), `uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32` (0 added), `uor-harness loop report --check`, and `uor-harness loop pr-check --local` (`verdict: PASS`).
 
 ## Skills used
 
@@ -34,7 +34,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Phases 3–5 (`web/studio/` overhaul, real in-browser v86 Linux + MvM, Stitch networking, GitHub PAT vault pull/push, headless Chrome E2E, `gh-pages` `/studio/` deploy), planned via `enter_plan_mode` after this PR merges.
+- Post exact-head `[antigravity] uor-review v1`, confirm GitHub CI green on PR `#4189`, merge, and proceed to Phases 3–5 (`web/studio/` overhaul).
 
 ## Plain summary
 
