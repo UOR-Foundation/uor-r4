@@ -197,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "3663daa61f62a27e1523d43b6be6e0df6b9fba734b3090b75abcf3beea67940c",
-      "bytes": 253844
+      "sha256": "aa46f8ce8c234299a91761cf7758558509e77262b4e041d995dae7154ca18d39",
+      "bytes": 257707
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -407,8 +407,8 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "be05e171ef2b7c4f65b6dfcd07fc9e8e4ddae070e49b024a346dab3ef036daca",
-      "bytes": 12283
+      "sha256": "72c2627106c8b883bf7fc15ceeb009d8a5d52732b5358bbfcc7d7da581e6bf93",
+      "bytes": 12884
     },
     {
       "path": "r4.mjs",
@@ -482,8 +482,8 @@
     },
     {
       "path": "uor-r4-runtime.mjs",
-      "sha256": "bca059f87b3db2a4c6c750d917ea1df560835fa538496e2a5e6369841e93bd0f",
-      "bytes": 14267
+      "sha256": "cc34a0243ff8633cbfbb5f39c877b2dcf9437edcb21d15cfb3a6f27d4884e688",
+      "bytes": 17103
     },
     {
       "path": "version-history.mjs",
@@ -537,7 +537,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "de0313d01b976c014af702cefdde665935783877f789baeac2fcc21426176830",
-    "bytes": 1028616
+    "sha256": "f49428dad45fb10af81bee5fbd7e42541940c5eab741188688976daf0f8b965b",
+    "bytes": 1032365
   }
 }
