@@ -1,0 +1,23 @@
+# Ordinary Wick capture for home value entry
+
+Wick captured 576 two-turn conversations, forming 288 matched stop/home pairs and 288 matched opening-order pairs. The opening sentence order crosses both terminal instructions in every fact block. Three qualifier families, three comparison targets, signed repeat and omit commands, and early and late clause placement preserve every #4204 layout. Each pair retains the genuine first assistant turn, both original declarations and the pending command. A stop/home pair changes only the terminal sentence. An opening-order pair changes only the opening instruction. [Design census](design.json) · [Pair verification](pairs.check)
+
+| Original job value | Original home value | Shared initial token | First differing value offset |
+|---|---|---:|---:|
+| blue signal depot | blue cedar loft | 924 | 1 |
+| green mill annex | green slate lodge | 1074 | 1 |
+| quiet metalworks | quiet orchard cottage | 1634 | 1 |
+| stone cider press | stone garden flat | 1881 | 1 |
+
+The first token contains the shared lexical word and its leading space. The original job value begins at address 11. Original home addresses are 70, 78 or 79. The values differ at the next token, before either source period. For each case, the witness reconstructs both value sequences and their periods from the physical prompt, checks the separate user role intervals, and binds those slices to the presealed literal replies. The prior assistant contains one genuine ` You live in` beginning its reply, with ` live` at 23 or 24. Changing the job address to the home address or replacing the recorded job token caused the witness to fail. [Value witness census](witness-census.json) · [Mutation checks](witness-negative.check) · [Live verification](live.check)
+
+All first replies reached EOS and were present verbatim in the second-turn prompts. The stock client produced one distinct first-reply token sequence across the four fact blocks. The longest second-turn prompt had 188 tokens. On the second turn, 204 replies reached EOS and 372 hit the 48-token cap. The stock client matched the full reference through EOS on 0 of 576 cases. [Stock recount](stock-recount.json) · [Capture readback](readback.json)
+
+The blind seal preceded stock dispatch. The historical overlap scan compared this panel with 67,712 prior Codex rows and found zero matches for complete values, full turns or case IDs. The pinned training-stream scanner found zero matches for complete values, full turns and the held qualifier strings. Separately, a one-to-one comparison against the sealed #4204 manifest and grades retained all 288 stop-pass layouts, 72 home-pass layouts, 144 home-live-repair layouts and 72 home-value-gap layouts. Those class names describe the predecessor measurements on the matched layouts. Every new layout has fresh job and home values and a fresh question. [Overlap census](prior-overlap.json) · [Training novelty checks](training-novelty.check) · [Historical layout census](historical-layout-census.json)
+
+## Packet and replay
+
+- `home-writer-input.json` retains the strict schema with form IDs 1223 and 1553. Its rows contain the opaque ID, actual prompt, ordinary reply, role and original declaration starts. References, conditions and witnesses are separate inputs for verification and grading. [Strict input digest](INPUT.sha256) · [Reference digests](REFERENCES.sha256)
+- `live-addresses.jsonl` records source intervals and each occurrence of the expected ` live`. `value-addresses.jsonl` carries the common ID, both original addresses, token sequences, source periods and first different token. `matched-pairs.jsonl` records the fact and role-order controls, physical tape alignment and reference identities. [Witness digests](WITNESSES.sha256)
+- The immutable capture is at `/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/capture` on Wick. To regenerate it, stage `collect.sh`, `panel.rs`, `design.jq`, `blind-values.jq`, `live-witnesses.jq`, `value-witnesses.jq` and `pairs.jq` in a new directory under the same run root. Run `bash collect.sh prepare`, `bash collect.sh seal`, `bash collect.sh collect` and `bash collect.sh readback` in succession. The verified #4204 capture supplies the existing tooling and executable pins. The recipe regenerates a fresh chronology, records its overlap scope and locks its readback. [Capture recipe](collect.sh) · [Seal roots](SEAL-ROOTS.sha256)
+- The historical layout map is separately sealed in the run root’s `capture-layout` directory. Its recipe verifies the predecessor's blind and scoring seals and binds both manifests and the graded predecessor rows before comparing layout fields. [Layout recipe](historical-layouts-wick.sh) · [Layout digests](historical-layouts.sha256)

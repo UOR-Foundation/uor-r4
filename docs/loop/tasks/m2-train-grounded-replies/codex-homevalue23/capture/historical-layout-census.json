@@ -1,0 +1,21 @@
+{
+  "rows": 576,
+  "predecessor_layouts": [
+    [
+      "home_live_repair",
+      144
+    ],
+    [
+      "home_pass",
+      72
+    ],
+    [
+      "home_value_gap",
+      72
+    ],
+    [
+      "stop_pass",
+      288
+    ]
+  ]
+}

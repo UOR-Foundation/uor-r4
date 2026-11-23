@@ -1,0 +1,631 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2963,6 +2963,31 @@
+                             .as_mut()?
+                             .next(decision, &at, self.bos, self.eos)
+                     });
++            let home_value_entry =
++                diagnostic
++                    .as_deref_mut()
++                    .zip(decision)
++                    .and_then(|(trace, decision)| {
++                        trace.prepare_home_value(
++                            decision,
++                            &at,
++                            self.bos,
++                            self.eos,
++                            fourth_restore.is_some()
++                                || assistant_next.is_some()
++                                || job_is.is_some()
++                                || job_value.is_some()
++                                || job_copy.is_some()
++                                || role_copy.is_some(),
++                            || {
++                                pending_action::ReleaseRead::proposal(
++                                    active_forms,
++                                    held,
++                                    ladder_read,
++                                )
++                            },
++                        )
++                    });
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -2980,6 +3005,7 @@
+                         .or(job_value.map(|(named, _)| named))
+                         .or(job_copy)
+                         .or(role_copy)
++                        .or(home_value_entry)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             if let Some(pending) = diagnostic
+@@ -2991,6 +3017,9 @@
+                                     pending.release_successor = Some(event.finish(None));
+                                 }
+                                 pending.finish_home_live(index, None);
++                                if let Some(decision) = decision {
++                                    pending.finish_home_value(decision, None);
++                                }
+                             }
+                             if relation_boundary {
+                                 if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+@@ -3110,6 +3139,7 @@
+                     job_value,
+                     job_copy,
+                     role_copy,
++                    home_value_entry,
+                 );
+                 if relation_boundary {
+                     if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+@@ -3125,6 +3155,7 @@
+                         pending.release_successor = Some(event.finish(diagnostic.steps.last()));
+                     }
+                     pending.finish_home_live(index, diagnostic.steps.last());
++                    pending.finish_home_value(decision, diagnostic.steps.last());
+                     if pending_opening || explicit_job_opening {
+                         pending.opening_emitted(
+                             index,
+--- a/crates/uor-r4-discrete/src/fourth_home.rs
++++ b/crates/uor-r4-discrete/src/fourth_home.rs
+@@ -16,6 +16,13 @@
+     Both,
+ }
+ 
++#[derive(Clone, Copy)]
++pub(super) enum ValueEntrySite {
++    Available,
++    NativeReady,
++    Occupied,
++}
++
+ impl FourthHomePolicy {
+     fn span(self) -> HomeFactorial {
+         match self {
+@@ -89,6 +96,23 @@
+         self.gate.status = "restore_exhausted";
+     }
+ 
++    pub(super) fn value_entry_site(&self) -> ValueEntrySite {
++        if self.gate.status == "ready" {
++            ValueEntrySite::NativeReady
++        } else if self.span.is_some() {
++            ValueEntrySite::Occupied
++        } else {
++            ValueEntrySite::Available
++        }
++    }
++
++    pub(super) fn arm_value_entry(&mut self, source: usize, turn_end: usize) {
++        self.span = Some(HomeSpan::new(self.policy.span(), source, turn_end));
++        self.gate.authenticated_start = Some(source);
++        self.gate.opener_matched = HOME_OPENER.len();
++        self.gate.status = "ready";
++    }
++
+     pub(super) fn step(
+         &mut self,
+         decision: CursorDecision,
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -17,6 +17,10 @@
+ pub(super) use home_live::HomeLiveMode;
+ use home_live::{Boundary, HomeLive};
+ 
++#[path = "pending_home_value.rs"]
++mod home_value;
++pub(super) use home_value::{HomeValue, HomeValueMode};
++
+ #[path = "pending_release_successor.rs"]
+ mod release_successor;
+ pub(super) use release_successor::{
+@@ -108,11 +112,15 @@
+     pub(super) release_successor: Option<ReleaseSuccessor>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     home_live: Option<HomeLive>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    home_value: Option<HomeValue>,
+     #[serde(skip)]
+     successor_mode: Option<SuccessorMode>,
+     #[serde(skip)]
+     home_live_mode: Option<HomeLiveMode>,
+     #[serde(skip)]
++    home_value_mode: Option<HomeValueMode>,
++    #[serde(skip)]
+     span: Option<Span>,
+ }
+ 
+@@ -138,8 +146,10 @@
+             reader_inference: None,
+             release_successor: None,
+             home_live: None,
++            home_value: None,
+             successor_mode: None,
+             home_live_mode: None,
++            home_value_mode: None,
+             span: None,
+         }
+     }
+@@ -150,6 +160,42 @@
+ 
+     pub(super) fn set_home_live_mode(&mut self, mode: Option<HomeLiveMode>) {
+         self.home_live_mode = mode;
++    }
++
++    pub(super) fn set_home_value_mode(&mut self, mode: Option<HomeValueMode>) {
++        self.home_value_mode = mode;
++    }
++
++    pub(super) fn home_value_witness(
++        &self,
++        decision: CursorDecision,
++        at: &Place,
++        steps: &[CursorStep],
++    ) -> Option<HomeValue> {
++        if self.home_value.is_some() {
++            return None;
++        }
++        HomeValue::witness(
++            self.home_value_mode?,
++            self.home_live.as_ref()?,
++            decision,
++            at,
++            steps,
++        )
++    }
++
++    pub(super) fn record_home_value(&mut self, event: HomeValue) {
++        self.home_value = Some(event);
++    }
++
++    pub(super) fn finish_home_value(
++        &mut self,
++        decision: CursorDecision,
++        step: Option<&CursorStep>,
++    ) {
++        if let Some(event) = &mut self.home_value {
++            event.finish(decision, step);
++        }
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
+--- a/crates/uor-r4-discrete/src/pending_home_live.rs
++++ b/crates/uor-r4-discrete/src/pending_home_live.rs
+@@ -82,6 +82,10 @@
+ }
+ 
+ impl HomeLive {
++    pub(super) fn applied_source(&self) -> Option<usize> {
++        self.expected_source.filter(|_| self.applied)
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn observe(
+         mode: HomeLiveMode,
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/pending_home_value.rs
+@@ -0,0 +1,171 @@
++use super::super::{
++    fourth_home::ValueEntrySite,
++    home_entry::HOME_OPENER,
++    job_relation::read_from,
++    persistent_cursor_diagnostic::{CursorDecision, CursorStep},
++    role_handoff::Span,
++    Named, Place, NO_WORD,
++};
++use super::{HomeLive, ReleaseRead};
++use serde::Serialize;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(in crate::conjunction) enum HomeValueMode {
++    Auth,
++    Wrong,
++}
++
++#[derive(Serialize)]
++pub(in crate::conjunction) struct HomeValue {
++    mode: HomeValueMode,
++    index: usize,
++    live_index: usize,
++    live_source: usize,
++    in_index: usize,
++    in_source: Option<usize>,
++    expected_source: Option<usize>,
++    expected_token: Option<u32>,
++    job_source: Option<usize>,
++    job_token: Option<u32>,
++    proposed_source: Option<usize>,
++    proposed_token: Option<u32>,
++    same_token: bool,
++    status: &'static str,
++    old_active_cursor: Option<usize>,
++    incoming_cursor: Option<usize>,
++    lookup_cursor: Option<usize>,
++    native: Option<ReleaseRead>,
++    #[serde(rename = "final")]
++    final_read: Option<ReleaseRead>,
++    applied: bool,
++    downstream_cursor: Option<usize>,
++}
++
++impl HomeValue {
++    pub(super) fn witness(
++        mode: HomeValueMode,
++        live: &HomeLive,
++        decision: CursorDecision,
++        at: &Place,
++        steps: &[CursorStep],
++    ) -> Option<Self> {
++        let live_source = live.applied_source()?;
++        let in_step = steps.last()?;
++        let in_index = in_step.decision.index;
++        let in_source = (in_step.raw[21] != NO_WORD).then_some(in_step.raw[21] as usize);
++        if live.index.checked_add(1)? != in_index
++            || in_index.checked_add(1)? != decision.index
++            || at.tokens.len() != at.start.checked_add(decision.index)?
++            || !at.tokens.get(at.start..)?.ends_with(&HOME_OPENER)
++            || in_step.raw[22] != HOME_OPENER[2]
++            || in_step.stock_token != HOME_OPENER[2]
++            || in_step.decision.incoming_cursor != Some(live_source)
++            || in_step.decision.lookup_cursor != Some(live_source)
++            || decision.incoming_cursor != in_source
++            || decision.lookup_cursor != in_source
++            || at.cursor != in_source
++        {
++            return None;
++        }
++        Some(Self {
++            mode,
++            index: decision.index,
++            live_index: live.index,
++            live_source,
++            in_index,
++            in_source,
++            expected_source: None,
++            expected_token: None,
++            job_source: None,
++            job_token: None,
++            proposed_source: None,
++            proposed_token: None,
++            same_token: false,
++            status: "source_unverified",
++            old_active_cursor: None,
++            incoming_cursor: decision.incoming_cursor,
++            lookup_cursor: decision.lookup_cursor,
++            native: None,
++            final_read: None,
++            applied: false,
++            downstream_cursor: None,
++        })
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(in crate::conjunction) fn propose(
++        &mut self,
++        (job, home): (usize, usize),
++        at: &Place,
++        eos: u32,
++        old_active_cursor: Option<usize>,
++        site: ValueEntrySite,
++        native: Option<ReleaseRead>,
++        verify: impl Fn(bool, usize) -> Option<Span>,
++    ) -> Option<Named> {
++        let prompt = &at.tokens[..at.start];
++        self.expected_source = Some(home);
++        self.expected_token = prompt.get(home).copied();
++        self.job_source = Some(job);
++        self.job_token = prompt.get(job).copied();
++        self.old_active_cursor = old_active_cursor;
++        self.native = native;
++        self.proposed_source = match self.mode {
++            HomeValueMode::Auth => Some(home),
++            HomeValueMode::Wrong
++                if job != home
++                    && self.expected_token.is_some()
++                    && self.job_token == self.expected_token
++                    && verify(true, job).is_some() =>
++            {
++                Some(job)
++            }
++            HomeValueMode::Wrong => None,
++        };
++        self.proposed_token = self
++            .proposed_source
++            .and_then(|source| prompt.get(source).copied());
++        self.same_token =
++            self.proposed_token.is_some() && self.proposed_token == self.expected_token;
++        let Some(proposed) = self.proposed_source else {
++            self.status = "rival_unavailable";
++            return None;
++        };
++        let Some((read, _)) = read_from(at, proposed) else {
++            return None;
++        };
++        // Both arms authenticate the same home declaration. Token equality
++        // supplies a control for the comparison, never source authorization.
++        if verify(false, proposed).is_none() || !self.same_token || read.source != Some(home) {
++            if self.same_token && proposed != home {
++                self.status = "wrong_address";
++            }
++            return None;
++        }
++        if self.native.as_ref().is_some_and(|read| read.token() == eos) {
++            self.status = "native_eos";
++            return None;
++        }
++        self.status = match site {
++            ValueEntrySite::Available => "authenticated",
++            ValueEntrySite::NativeReady => "native_ready",
++            ValueEntrySite::Occupied => "competing_cursor",
++        };
++        matches!(site, ValueEntrySite::Available).then_some(read)
++    }
++
++    pub(super) fn finish(&mut self, decision: CursorDecision, step: Option<&CursorStep>) {
++        if decision.index == self.index {
++            self.final_read = step.map(ReleaseRead::finish);
++            self.applied = self.status == "authenticated"
++                && step.is_some_and(|step| {
++                    step.action == "home_value_entry"
++                        && self.expected_source == Some(step.raw[21] as usize)
++                        && self.expected_token == Some(step.raw[22])
++                });
++        } else if self.index.checked_add(1) == Some(decision.index) {
++            self.downstream_cursor = decision.incoming_cursor;
++        }
++    }
++}
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -785,6 +785,7 @@
+                     let pending_reader = mode.pending_reader();
+                     let successor = mode.successor_mode();
+                     let home_live = mode.home_live_mode();
++                    let home_value = mode.home_value_mode();
+                     let (mode, slots) = mode.split_opening();
+                     trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+@@ -802,6 +803,7 @@
+                     if let Some(pending) = handoff.pending_action.as_mut() {
+                         pending.set_successor_mode(successor);
+                         pending.set_home_live_mode(home_live);
++                        pending.set_home_value_mode(home_value);
+                     }
+                     trace.role_handoff = Some(handoff);
+                     Some(ThirdPeriodPolicy::SourceFinish)
+@@ -1231,6 +1233,39 @@
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
++    pub(super) fn prepare_home_value(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++        competing: bool,
++        native: impl FnOnce() -> Option<super::pending_action::ReleaseRead>,
++    ) -> Option<Named> {
++        use super::fourth_home::ValueEntrySite;
++        let fourth = self.fourth_home.as_mut()?;
++        let site = if self.active.is_some() || competing {
++            ValueEntrySite::Occupied
++        } else {
++            fourth.value_entry_site()
++        };
++        let read = self.role_handoff.as_mut()?.propose_home_value(
++            decision,
++            at,
++            &self.steps,
++            bos,
++            eos,
++            self.active,
++            site,
++            native,
++        )?;
++        let source = read.source?;
++        let turn_end = at.tokens[..at.start].strip_suffix(&ASSISTANT_MARKER)?.len();
++        fourth.arm_value_entry(source, turn_end);
++        Some(read)
++    }
++
++    #[allow(clippy::too_many_arguments)]
+     #[cfg(test)]
+     pub(super) fn step(
+         &mut self,
+@@ -1248,7 +1283,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None, None, None,
++            false, None, None, None, None, None, None,
+         );
+     }
+ 
+@@ -1274,6 +1309,7 @@
+         job_value: Option<(Named, JobValueMode)>,
+         job_copy: Option<Named>,
+         role_copy: Option<Named>,
++        home_value_entry: Option<Named>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -1411,15 +1447,26 @@
+             }
+             _ => (action, attempt_source),
+         };
++        let entered_home = home_value_entry.is_some_and(|entry| entry == *named);
++        let (action, attempt_source) = if entered_home {
++            ("home_value_entry", named.source)
++        } else {
++            (action, attempt_source)
++        };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if role_copy.is_some() {
++        if entered_home {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
++            raw[0] = 10;
++        } else if role_copy.is_some() {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
+             raw[0] = 9;
+         } else if copy_read.is_some() {
+             words.clear();
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -1,8 +1,9 @@
+ use super::first_role::{FirstRoleMode, SlotMode};
++use super::fourth_home::ValueEntrySite;
+ use super::home_entry::HOME_OPENER;
+ use super::instruction_carry::pending_reader::{ReaderMode, ScopeGateMode};
+ use super::job_relation::{read_from, JobRelation, Read, RelationEvent, RelationMode};
+-use super::pending_action::{Mode as PendingMode, PendingAction};
++use super::pending_action::{HomeValueMode, Mode as PendingMode, PendingAction, ReleaseRead};
+ use super::persistent_cursor_diagnostic::{
+     CursorDecision, ASSISTANT_MARKER, JOB_OPENER, NEWLINE, PERIOD, USER_MARKER,
+ };
+@@ -53,6 +54,8 @@
+     PendingReleaseWrong,
+     PendingHomeLiveAuth,
+     PendingHomeLiveWrong,
++    PendingHomeValueAuth,
++    PendingHomeValueWrong,
+     PendingOpeningAddressed {
+         owner: bool,
+         addresses: [Option<[usize; 2]>; 2],
+@@ -96,6 +99,8 @@
+             | Self::PendingReleaseWrong
+             | Self::PendingHomeLiveAuth
+             | Self::PendingHomeLiveWrong
++            | Self::PendingHomeValueAuth
++            | Self::PendingHomeValueWrong
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -142,7 +147,9 @@
+             | Self::PendingReleaseBoth
+             | Self::PendingReleaseWrong
+             | Self::PendingHomeLiveAuth
+-            | Self::PendingHomeLiveWrong => {
++            | Self::PendingHomeLiveWrong
++            | Self::PendingHomeValueAuth
++            | Self::PendingHomeValueWrong => {
+                 Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwnerUnique))
+             }
+             Self::PendingOpeningAddressed { owner, addresses } => {
+@@ -196,6 +203,8 @@
+             | Self::PendingReleaseWrong
+             | Self::PendingHomeLiveAuth
+             | Self::PendingHomeLiveWrong
++            | Self::PendingHomeValueAuth
++            | Self::PendingHomeValueWrong
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -215,7 +224,9 @@
+             Self::PendingReleaseAddress => Some(SuccessorMode::Address),
+             Self::PendingReleaseHandoff
+             | Self::PendingHomeLiveAuth
+-            | Self::PendingHomeLiveWrong => Some(SuccessorMode::Handoff),
++            | Self::PendingHomeLiveWrong
++            | Self::PendingHomeValueAuth
++            | Self::PendingHomeValueWrong => Some(SuccessorMode::Handoff),
+             Self::PendingReleaseBoth => Some(SuccessorMode::Both),
+             Self::PendingReleaseWrong => Some(SuccessorMode::Wrong),
+             _ => None,
+@@ -225,12 +236,22 @@
+     pub(super) fn home_live_mode(self) -> Option<super::pending_action::HomeLiveMode> {
+         use super::pending_action::HomeLiveMode;
+         match self {
+-            Self::PendingHomeLiveAuth => Some(HomeLiveMode::Auth),
++            Self::PendingHomeLiveAuth
++            | Self::PendingHomeValueAuth
++            | Self::PendingHomeValueWrong => Some(HomeLiveMode::Auth),
+             Self::PendingHomeLiveWrong => Some(HomeLiveMode::Wrong),
+             _ => None,
+         }
+     }
+ 
++    pub(super) fn home_value_mode(self) -> Option<HomeValueMode> {
++        match self {
++            Self::PendingHomeValueAuth => Some(HomeValueMode::Auth),
++            Self::PendingHomeValueWrong => Some(HomeValueMode::Wrong),
++            _ => None,
++        }
++    }
++
+     fn key_form(self) -> Option<u32> {
+         match self {
+             Self::HandoffKey
+@@ -432,6 +453,40 @@
+         Some((self.job?, self.home?))
+     }
+ 
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn propose_home_value(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        steps: &[super::persistent_cursor_diagnostic::CursorStep],
++        bos: u32,
++        eos: u32,
++        old_active_cursor: Option<usize>,
++        site: ValueEntrySite,
++        native: impl FnOnce() -> Option<ReleaseRead>,
++    ) -> Option<Named> {
++        let (job, home) = self.pending_sources()?;
++        let mut event = self
++            .pending_action
++            .as_ref()?
++            .home_value_witness(decision, at, steps)?;
++        let prompt = &at.tokens[..at.start];
++        let read = event.propose(
++            (job, home),
++            at,
++            eos,
++            old_active_cursor,
++            site,
++            native(),
++            |is_job, proposed| {
++                let trusted = if is_job { job } else { home };
++                self.verify_span(is_job, prompt, trusted, proposed, bos, eos)
++            },
++        );
++        self.pending_action.as_mut()?.record_home_value(event);
++        read
++    }
++
+     pub(super) fn capture_key(
+         &mut self,
+         asked: &Asked,
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -222,6 +222,7 @@
+                                 | "job_value_copy"
+                                 | "role_home_copy"
+                                 | "role_job_copy"
++                                | "home_value_entry"
+                         ) => {}
+                 _ => return Err("invalid stock proposal".into()),
+             }
+@@ -490,6 +491,12 @@
+         "pending-home-live-wrong" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeLiveWrong)
+         }
++        "pending-home-value-auth" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueAuth)
++        }
++        "pending-home-value-wrong" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueWrong)
++        }
+         "pending-opening-addressed" | "pending-opening-owner-addressed" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningAddressed {
+                 owner: args[2] == "pending-opening-owner-addressed",
