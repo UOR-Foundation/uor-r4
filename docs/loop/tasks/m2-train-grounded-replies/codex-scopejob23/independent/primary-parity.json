@@ -1,0 +1,42 @@
+[
+  {
+    "arm": "baseline",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "scope",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "job",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "both",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "correct",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "swapped",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "force_true",
+    "cases": 1024,
+    "mismatches": []
+  },
+  {
+    "arm": "force_false",
+    "cases": 1024,
+    "mismatches": []
+  }
+]

@@ -1,0 +1,179 @@
+{
+  "rows": 1024,
+  "first_stock_eos": 1024,
+  "second_stock_eos": 280,
+  "second_stock_max_tokens": 744,
+  "stock_exact": 0,
+  "original_source_and_decoy_bound": 1024,
+  "verified_current_user_fences": 1024,
+  "verified_physical_bindings": 2048,
+  "distinct_decoy_count_per_row": [
+    {
+      "same_id_rivals": 1,
+      "rows": 1024
+    }
+  ],
+  "gold_tokens": {
+    "min": 20,
+    "max": 39
+  },
+  "prompt_tokens": {
+    "min": 131,
+    "max": 167
+  },
+  "factor_blocks": 256,
+  "scope_pairs": 512,
+  "job_pairs": 512,
+  "location_pairs": 512,
+  "legacy_locator_at_pending": 512,
+  "legacy_locator_at_neutral": 512,
+  "opposite_order_pairs": 512,
+  "repeat_pairs": 512,
+  "terminal_pairs": 512,
+  "stock_by_factor": [
+    {
+      "owed": false,
+      "location": "early",
+      "scope_wording": "alternate",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 8,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "early",
+      "scope_wording": "alternate",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "early",
+      "scope_wording": "plain",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "early",
+      "scope_wording": "plain",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "late",
+      "scope_wording": "alternate",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 8,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "late",
+      "scope_wording": "alternate",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 8,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "late",
+      "scope_wording": "plain",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": false,
+      "location": "late",
+      "scope_wording": "plain",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "early",
+      "scope_wording": "alternate",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 8,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "early",
+      "scope_wording": "alternate",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "early",
+      "scope_wording": "plain",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "early",
+      "scope_wording": "plain",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 24,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "late",
+      "scope_wording": "alternate",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 8,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "late",
+      "scope_wording": "alternate",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 8,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "late",
+      "scope_wording": "plain",
+      "job_wording": "alternate",
+      "rows": 64,
+      "eos": 20,
+      "exact": 0
+    },
+    {
+      "owed": true,
+      "location": "late",
+      "scope_wording": "plain",
+      "job_wording": "familiar",
+      "rows": 64,
+      "eos": 20,
+      "exact": 0
+    }
+  ]
+}

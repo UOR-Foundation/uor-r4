@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "baseline",
+    "n": 512,
+    "recognized": 256,
+    "wrong_bits": 0
+  },
+  {
+    "arm": "scope",
+    "n": 512,
+    "recognized": 256,
+    "wrong_bits": 0
+  },
+  {
+    "arm": "job",
+    "n": 512,
+    "recognized": 288,
+    "wrong_bits": 0
+  },
+  {
+    "arm": "both",
+    "n": 512,
+    "recognized": 512,
+    "wrong_bits": 0
+  }
+]

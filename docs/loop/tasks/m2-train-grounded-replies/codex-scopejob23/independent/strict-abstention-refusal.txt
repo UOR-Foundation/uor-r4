@@ -1,0 +1,2 @@
+The preregistered independent reducer stopped during the first SlotBind fallback mismatch.
+jq: error (at scored/slot-bind.json:1): reader full pass changed outside the consumed policy or abstention fallback: 0054793e79c0e1f5766030978f5ef1c6247859ce693630b836f89b9ac7dc4776

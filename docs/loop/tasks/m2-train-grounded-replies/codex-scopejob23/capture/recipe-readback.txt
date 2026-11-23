@@ -1,0 +1,12 @@
+tool/Cargo.lock: OK
+tool/Cargo.toml: OK
+tool/annotate.rs: OK
+tool/main.rs: OK
+tool/relation.rs: OK
+tool/semantics.rs: OK
+tool/wordings.rs: OK
+README.md: OK
+collect.sh: OK
+archive.sh: OK
+design.jq: OK
+readback.jq: OK
