@@ -126,6 +126,71 @@ What changes in the list below: item 2 is met in part (a panel drawn fresh, read
 
 Decision review of this section [claude]. A fresh-context reader of this lab, read-only, given this section at commit `8fb441674611b12f7aeb4c01397ee0749456a171`, the sheet, the M2 entry, the notebook row, the four grade files (counts and hashes only) and the grader's code, and none of the reasoning behind it. Verdict: **SURVIVES-WITH-FIXES**, wording only; it found the number 96, its arithmetic and the lab's standing to set it (§5.2: a measured value, not a bar, status or scope) to hold, and the table to match the grade files and the sheet's pins. Its fixes, each made in the text above: the note now says the grade ran on the laptop CPU and that counting it as GPU scoring is the lab's reading of §3.6; the note now opens by saying the panel is not the registered `m2-fresh256`; "misstate" is now "omit"; the pair metric "stands in for" a shuffled-role control; reader N's control is named as one that could not run. Not checked by the reviewer: wick's outputs (GPU TRAIN byte equality, `equal`, the pins, the v43 binary), the panel sha256 against step 2's record, commit ancestry, and the body of the registered grader. It ran no build or test. With the fixes made, the change to `milestones.json` is applied in the same commit as this paragraph.
 
+## The unit's development reader, 22 Nov 2026 (UTC)
+
+Casey asked for this section in chat: "Write adoption card". It changes a status of this unit, which reader its later rows and sheets train and read, so it is a decision card (§5.1). It writes no field of `docs/harness/milestones.json`. [claude]
+
+What this does not claim, first [claude].
+
+- **No milestone number, and no change to M2's saved model.** `base_artifact` stays reader A in its D11 artifact (`604fcd03…a7e4dd`), `headline.current` stays 512 and `secondary[0].current` stays 96. Those counts belong to readers A and B (`44574adb…`, `9db7e834…`, `ce961568…`). They do not carry to the reader adopted here, and this section does not say they would.
+- **No fresh read.** `m2-fresh256` and `m2-fresh256b` are spent and neither reader below was read on them. Every count below is on a development panel this lab made, in this lab's wording, read many times while the read was being built. None is blind.
+- **Not a sheeted read.** The counts are notebook rows (finite kernel tests and host checks), not reads under a prep sheet with a non-author FIT.
+- **The routed read is not all in the kernel.** Every reply id is written by the GPU read kernel, but the frame, the placement of the kept questions and the route are chosen on the host from the kernel's replies.
+- **The read needs a second file, counted from the D87 corpus.** The reworded job questions are placed by a table of word kinship (`2c1c0f5c…`, 8,311,544 bytes), counted on wick's host CPU from a slice of 268,433,031 of the corpus's 1.0096B tokens. It holds corpus n-grams, stays on wick and is in no artifact. Its thresholds (window 16, least 8, longest 6, four times chance) were not varied.
+- **No D11 artifact holds this reader,** no whole-state save, and the trunk takes no part.
+- **The gain is three job questions in other words, on one TRAIN draw.** Home questions in other words (`address`, `hometown`, `place of residence`, `house`, `current residence`) are placed by nothing tried in rows 50 to 57 and stay unread. Two relation panels stay 256 of 512.
+- **The frames are brittle to wording.** A home wording that shares a head word with the job statements lost 1,702 exact replies (rows 55, 56), and a head piece that also begins a value cut the value (row 57). The reader adopted is the one those rows left standing, not one shown to be safe from the next wording.
+- **Same-lab review only.**
+
+### The decision (the lab's)
+
+Reader `68cacae1…`, with its one-step joined kin table, takes the place of reader `5aa32190…` as the reader this unit trains from and reads in later rows and sheets. [claude]
+
+| Part | Identity |
+|---|---|
+| Reader adopted | `UORRDR`, sha256 `68cacae174640dd0d04a7616afbe1c14361455cb4c1ed09768b29841196b5ccd`, 34,529,502 bytes; wick `runs/conj/trunkkey12/m2ws-free.uorrdr`; TRAIN 20,000 examples, seed 1, read choices `precise,across,free2,stay` (row 44) |
+| Its kin table | sha256 `2c1c0f5cce0ec8cfe3bd43690d5b1cb7412f7a14548b726b473e3e95a686a0ea`, wick `runs/kin/t9/stay-all1.uorkin` (rows 48 to 52) |
+| Reader it replaces | sha256 `5aa321909e417419bb291905425be196856d08c86e756d44576afb774e60f46b`, 34,426,424 bytes; wick `runs/conj/trunkkey6/m2-free.uorrdr` (row 33); kin table `2d21b8f8…49bb71` |
+| M2's saved model | unchanged: reader A in D11 artifact `604fcd03…a7e4dd` |
+
+### The counts
+
+Both readers read by one binary (`conjunction-probe-v64`, `dc8624bf…`), the routed read with the rule of row 59, reply limit 48, on the same 35 development panels (17,664 rows); runs `runs/conj/trunkkey29` (adopted) and `runs/conj/trunkkey30` (replaced) on wick. [claude]
+
+| Measure | `5aa32190…` (replaced) | `68cacae1…` (adopted) |
+|---|---|---|
+| Replies token for token the reference, 35 panels | 11,520 of 17,664 | 12,544 of 17,664 |
+| Replies left unread | 4,608 | 3,584 |
+| `m2-reply512` (`data/m2fmt/panel.json`, `40e12f87…`), development | 512 of 512 | 512 of 512 |
+| `qrel-v1`, `srel-v1`, `same-work` (512 rows each) | 256 exact, 256 unread each | 512 of 512 each |
+| `work-asked` (256 rows) | 0 exact, 256 unread | 256 of 256 |
+| The other 31 panels | equal, reply for reply | equal, reply for reply |
+| Rows where the replaced reader is exact and the adopted one is not | | 0 |
+| Six `untold` controls (the asked statement is not told) | 512 of 512 unread each | 512 of 512 unread each |
+| `swapped`, `swapped-qrel`, `lead-960` | 0 exact, 0 unread each | 0 exact, 0 unread each |
+| Routed read with every reply from the GPU kernel, equal to the host | 35 of 35 runs | 35 of 35 runs |
+| GPU TRAIN writes the host file's bytes, the same on a second run | not checked again for this card | row 44 |
+
+The 1,024 rows that differ are the whole difference: on each of them the replaced reader leaves the reply unread and the adopted one gives the reference. `swapped` and `swapped-qrel` are controls whose references a reader that reads the asked statement must miss, so 0 is the expected count. `lead-960` is 0 for both readers; why is not derived again here (row 34 made the panel). [claude]
+
+### Reason, alternatives, cost to undo
+
+- **Reason.** Since row 44 the unit's rows have read `68cacae1…`, and since row 53 they call it "the one read", while the record still names `5aa32190…` the unit's reader. On the panels the unit has, the adopted reader gives every reply the replaced one gives and 1,024 more, with no reply lost and none given wrong that was left unread. The record should name the reader the work uses. [claude]
+- **Turned down.** Writing `68cacae1…` into M2's `base_artifact`: it has no D11 artifact, no sheeted read and no fresh read, the fresh number 96 was measured on readers A and B and cannot be measured again on spent panels, and its read needs a corpus table no artifact holds. Leaving `5aa32190…` named: it is no longer what the rows read. Adopting the later readers `e7044535…` or `590544e8…`: the first loses 1,702 replies and the second reads nothing more (rows 55, 57). [claude]
+- **Cost to undo.** None beyond this section: both reader files, both tables and both runs are kept on wick, and no number in `milestones.json` rests on the choice. Casey can reverse it on #2030. [claude]
+
+### What this reader still needs before it could be M2's saved model
+
+1. A sheeted GPU read of `m2-reply512` with a non-author FIT (§4.5).
+2. A freshly drawn panel, in wording that is not this lab's, read once, with a no-memory control that does train (L-010).
+3. A D11 artifact that holds the reader and whatever the read needs of the kin table, or a read that needs no table.
+4. The frame, placement and route chosen in the kernel.
+5. Another lab's read of this section.
+
+### Decision review of this section
+
+REVIEW_PLACEHOLDER
+
 ## What M2 still needs before it can close
 
 1. The reader keyed by the trunk's transported state, so the artifact holds one state and not two tables (D85; M2's "one unified model").
