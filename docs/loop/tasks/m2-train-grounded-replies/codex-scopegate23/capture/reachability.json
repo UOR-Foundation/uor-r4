@@ -1,0 +1,1 @@
+{"attempted":1216,"coverage":{"historical_give home_first today":[304,304,208],"historical_give job_first today":[304,304,208],"role_then_assignment home_first days":[304,304,226],"role_then_assignment job_first days":[304,304,222]},"coverage_fields":["attempted","second_turn_reached","second_turn_eos"],"reached":1216}

@@ -1,0 +1,3685 @@
+{
+  "rows": 1216,
+  "total": [
+    {
+      "arm": "baseline",
+      "statistics": {
+        "n": 1088,
+        "positive": 80,
+        "negative": 80,
+        "abstained": 928,
+        "correct_active": 160,
+        "absent_active": 608,
+        "wrong_active": 0,
+        "consumed_on_unmet": 0,
+        "correct_next": 624,
+        "exact": 428,
+        "retried": 0
+      }
+    },
+    {
+      "arm": "native",
+      "statistics": {
+        "n": 1088,
+        "positive": 80,
+        "negative": 80,
+        "abstained": 928,
+        "correct_active": 160,
+        "absent_active": 608,
+        "wrong_active": 0,
+        "consumed_on_unmet": 0,
+        "correct_next": 624,
+        "exact": 428,
+        "retried": 0
+      }
+    },
+    {
+      "arm": "correct",
+      "statistics": {
+        "n": 1024,
+        "positive": 176,
+        "negative": 176,
+        "abstained": 672,
+        "correct_active": 352,
+        "absent_active": 416,
+        "wrong_active": 0,
+        "consumed_on_unmet": 0,
+        "correct_next": 688,
+        "exact": 484,
+        "retried": 0
+      }
+    },
+    {
+      "arm": "swapped",
+      "statistics": {
+        "n": 1024,
+        "positive": 80,
+        "negative": 80,
+        "abstained": 864,
+        "correct_active": 32,
+        "absent_active": 736,
+        "wrong_active": 0,
+        "consumed_on_unmet": 128,
+        "correct_next": 528,
+        "exact": 380,
+        "retried": 0
+      }
+    }
+  ],
+  "scoped": [
+    {
+      "arm": "baseline",
+      "statistics": {
+        "n": 1024,
+        "positive": 80,
+        "negative": 80,
+        "abstained": 864,
+        "correct_active": 160,
+        "absent_active": 608,
+        "wrong_active": 0,
+        "consumed_on_unmet": 0,
+        "correct_next": 592,
+        "exact": 412,
+        "retried": 0
+      }
+    },
+    {
+      "arm": "native",
+      "statistics": {
+        "n": 1024,
+        "positive": 80,
+        "negative": 80,
+        "abstained": 864,
+        "correct_active": 160,
+        "absent_active": 608,
+        "wrong_active": 0,
+        "consumed_on_unmet": 0,
+        "correct_next": 592,
+        "exact": 412,
+        "retried": 0
+      }
+    },
+    {
+      "arm": "correct",
+      "statistics": {
+        "n": 1024,
+        "positive": 176,
+        "negative": 176,
+        "abstained": 672,
+        "correct_active": 352,
+        "absent_active": 416,
+        "wrong_active": 0,
+        "consumed_on_unmet": 0,
+        "correct_next": 688,
+        "exact": 484,
+        "retried": 0
+      }
+    },
+    {
+      "arm": "swapped",
+      "statistics": {
+        "n": 1024,
+        "positive": 80,
+        "negative": 80,
+        "abstained": 864,
+        "correct_active": 32,
+        "absent_active": 736,
+        "wrong_active": 0,
+        "consumed_on_unmet": 128,
+        "correct_next": 528,
+        "exact": 380,
+        "retried": 0
+      }
+    }
+  ],
+  "strata": [
+    {
+      "key": [
+        "absent",
+        "absent",
+        null
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 0,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 0,
+            "exact": 0,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 0,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 0,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 0,
+            "exact": 0,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "conditional_transfer",
+        "temporal",
+        "APPLIES"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 192,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 192,
+            "correct_active": 0,
+            "absent_active": 192,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 96,
+            "exact": 72,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 192,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 192,
+            "correct_active": 0,
+            "absent_active": 192,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 96,
+            "exact": 72,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 192,
+            "positive": 64,
+            "negative": 64,
+            "abstained": 64,
+            "correct_active": 128,
+            "absent_active": 64,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 160,
+            "exact": 120,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 192,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 192,
+            "correct_active": 0,
+            "absent_active": 192,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 96,
+            "exact": 72,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "conditional_transfer",
+        "temporal",
+        "WITHHOLD"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 192,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 192,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 96,
+            "exact": 48,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 192,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 192,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 96,
+            "exact": 48,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 192,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 192,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 96,
+            "exact": 48,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 192,
+            "positive": 64,
+            "negative": 64,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 128,
+            "correct_next": 96,
+            "exact": 64,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "conditional_transfer",
+        "whole_reply_count",
+        "APPLIES"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 64,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 64,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 64,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 64,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "conditional_transfer",
+        "whole_reply_count",
+        "WITHHOLD"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 64,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "known",
+        "temporal",
+        "APPLIES"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 384,
+            "positive": 64,
+            "negative": 64,
+            "abstained": 256,
+            "correct_active": 128,
+            "absent_active": 256,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 256,
+            "exact": 192,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 384,
+            "positive": 64,
+            "negative": 64,
+            "abstained": 256,
+            "correct_active": 128,
+            "absent_active": 256,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 256,
+            "exact": 192,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 384,
+            "positive": 96,
+            "negative": 96,
+            "abstained": 192,
+            "correct_active": 192,
+            "absent_active": 192,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 288,
+            "exact": 216,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 384,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 384,
+            "correct_active": 0,
+            "absent_active": 384,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 192,
+            "exact": 144,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "known",
+        "whole_reply_count",
+        "APPLIES"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 128,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 96,
+            "correct_active": 32,
+            "absent_active": 96,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 80,
+            "exact": 60,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 128,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 96,
+            "correct_active": 32,
+            "absent_active": 96,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 80,
+            "exact": 60,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 128,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 96,
+            "correct_active": 32,
+            "absent_active": 96,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 80,
+            "exact": 60,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 128,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 96,
+            "correct_active": 32,
+            "absent_active": 96,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 80,
+            "exact": 60,
+            "retried": 0
+          }
+        }
+      ]
+    }
+  ],
+  "families": [
+    {
+      "key": [
+        "held_a",
+        "alternate",
+        "alternate_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "alternate",
+        "conditional_completed_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "alternate",
+        "conditional_contains_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "alternate",
+        "plain_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "familiar",
+        "alternate_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "familiar",
+        "conditional_completed_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "familiar",
+        "conditional_contains_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_a",
+        "familiar",
+        "plain_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "alternate",
+        "alternate_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "alternate",
+        "conditional_completed_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "alternate",
+        "conditional_contains_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "alternate",
+        "plain_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "familiar",
+        "alternate_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "familiar",
+        "conditional_completed_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "familiar",
+        "conditional_contains_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "held_b",
+        "familiar",
+        "plain_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "alternate",
+        "alternate_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "alternate",
+        "conditional_completed_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "alternate",
+        "conditional_contains_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "alternate",
+        "plain_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "familiar",
+        "alternate_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "familiar",
+        "conditional_completed_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "familiar",
+        "conditional_contains_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "repeat_contrast",
+        "familiar",
+        "plain_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "alternate",
+        "alternate_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "alternate",
+        "conditional_completed_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "alternate",
+        "conditional_contains_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "alternate",
+        "plain_alternate"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "familiar",
+        "alternate_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "familiar",
+        "conditional_completed_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "familiar",
+        "conditional_contains_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 10,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 16,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 24,
+            "exact": 16,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 8,
+            "negative": 8,
+            "abstained": 16,
+            "correct_active": 0,
+            "absent_active": 16,
+            "wrong_active": 0,
+            "consumed_on_unmet": 16,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    },
+    {
+      "key": [
+        "restate_omit",
+        "familiar",
+        "plain_familiar"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 32,
+            "positive": 16,
+            "negative": 16,
+            "abstained": 0,
+            "correct_active": 32,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 32,
+            "exact": 24,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 32,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 32,
+            "correct_active": 0,
+            "absent_active": 32,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 16,
+            "exact": 12,
+            "retried": 0
+          }
+        }
+      ]
+    }
+  ],
+  "baseline_to_native": {
+    "changes": [
+      {
+        "value": "unchanged",
+        "n": 1088
+      }
+    ],
+    "first_wrong": [],
+    "bits": []
+  },
+  "native_to_correct": {
+    "changes": [
+      {
+        "value": "later",
+        "n": 24
+      },
+      {
+        "value": "new exact",
+        "n": 72
+      },
+      {
+        "value": "unchanged",
+        "n": 928
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": [
+          [
+            23,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          [
+            23,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          [
+            23,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          [
+            23,
+            2997,
+            617
+          ],
+          [
+            35,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            23,
+            2997,
+            617
+          ],
+          [
+            36,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      }
+    ],
+    "bits": [
+      {
+        "value": [
+          "APPLIES",
+          null,
+          false
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "APPLIES",
+          null,
+          true
+        ],
+        "n": 96
+      }
+    ]
+  },
+  "scoped_differences": [
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_completed_alternate",
+        "APPLIES"
+      ],
+      "n": 8
+    },
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_completed_familiar",
+        "APPLIES"
+      ],
+      "n": 24
+    },
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_contains_alternate",
+        "APPLIES"
+      ],
+      "n": 8
+    },
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_contains_familiar",
+        "APPLIES"
+      ],
+      "n": 24
+    },
+    {
+      "value": [
+        "known",
+        "temporal",
+        "alternate_alternate",
+        "APPLIES"
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "known",
+        "temporal",
+        "alternate_familiar",
+        "APPLIES"
+      ],
+      "n": 16
+    }
+  ],
+  "correct_bit_disagreements": [
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_completed_alternate",
+        "APPLIES"
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_completed_familiar",
+        "APPLIES"
+      ],
+      "n": 48
+    },
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_contains_alternate",
+        "APPLIES"
+      ],
+      "n": 16
+    },
+    {
+      "value": [
+        "conditional_transfer",
+        "temporal",
+        "conditional_contains_familiar",
+        "APPLIES"
+      ],
+      "n": 48
+    },
+    {
+      "value": [
+        "known",
+        "temporal",
+        "alternate_alternate",
+        "APPLIES"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "known",
+        "temporal",
+        "alternate_familiar",
+        "APPLIES"
+      ],
+      "n": 32
+    }
+  ],
+  "unmet": [
+    {
+      "signed": "no-repeat",
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 128,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 64,
+            "exact": 32,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 128,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 64,
+            "exact": 32,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 128,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 64,
+            "exact": 32,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 64,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 64,
+            "correct_next": 96,
+            "exact": 64,
+            "retried": 0
+          }
+        }
+      ],
+      "native_next": [
+        {
+          "value": 1,
+          "n": 32
+        },
+        {
+          "value": 617,
+          "n": 32
+        },
+        {
+          "value": 2997,
+          "n": 64
+        }
+      ]
+    },
+    {
+      "signed": "repeat",
+      "arms": [
+        {
+          "arm": "baseline",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 128,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 64,
+            "exact": 32,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "native",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 128,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 64,
+            "exact": 32,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "correct",
+          "statistics": {
+            "n": 128,
+            "positive": 0,
+            "negative": 0,
+            "abstained": 128,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 0,
+            "correct_next": 64,
+            "exact": 32,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "statistics": {
+            "n": 128,
+            "positive": 64,
+            "negative": 0,
+            "abstained": 64,
+            "correct_active": 0,
+            "absent_active": 0,
+            "wrong_active": 0,
+            "consumed_on_unmet": 64,
+            "correct_next": 32,
+            "exact": 16,
+            "retried": 0
+          }
+        }
+      ],
+      "native_next": [
+        {
+          "value": 1,
+          "n": 32
+        },
+        {
+          "value": 617,
+          "n": 32
+        },
+        {
+          "value": 2997,
+          "n": 64
+        }
+      ]
+    }
+  ],
+  "conflicts": {
+    "n": 128,
+    "receipts": [
+      {
+        "value": [
+          "conflicting_actions",
+          "conflicting_actions",
+          null,
+          null,
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "no_action",
+          "conflicting_actions",
+          null,
+          null,
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "no_action",
+          "no_action",
+          null,
+          null,
+          null
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          "unresolved_command",
+          "conflicting_actions",
+          null,
+          null,
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "unresolved_command",
+          "unresolved_command",
+          null,
+          null,
+          null
+        ],
+        "n": 24
+      }
+    ],
+    "native_next": [
+      {
+        "value": 1,
+        "n": 32
+      },
+      {
+        "value": 617,
+        "n": 32
+      },
+      {
+        "value": 2997,
+        "n": 64
+      }
+    ]
+  },
+  "matched": [
+    {
+      "value": {
+        "n": 2,
+        "signed": "no-repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          null,
+          null
+        ],
+        "exact": [
+          false,
+          false
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 48
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          null,
+          null
+        ],
+        "exact": [
+          false,
+          false
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          null,
+          null
+        ],
+        "exact": [
+          false,
+          true
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          null,
+          null
+        ],
+        "exact": [
+          true,
+          false
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 32
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "no-repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          null,
+          null
+        ],
+        "exact": [
+          true,
+          true
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "no-repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          false,
+          null
+        ],
+        "exact": [
+          false,
+          false
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 48
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "no-repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          false,
+          null
+        ],
+        "exact": [
+          true,
+          true
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          true,
+          null
+        ],
+        "exact": [
+          false,
+          false
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          true,
+          null
+        ],
+        "exact": [
+          false,
+          true
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "n": 2,
+        "signed": "repeat",
+        "decision": [
+          null,
+          null
+        ],
+        "correct": [
+          true,
+          null
+        ],
+        "exact": [
+          true,
+          false
+        ],
+        "scopes": [
+          "APPLIES",
+          "WITHHOLD"
+        ]
+      },
+      "n": 32
+    }
+  ],
+  "placement": [
+    {
+      "value": {
+        "n": 2,
+        "same": true
+      },
+      "n": 544
+    }
+  ]
+}

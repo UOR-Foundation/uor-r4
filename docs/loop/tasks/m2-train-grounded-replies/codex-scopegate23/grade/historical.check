@@ -1,0 +1,3 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-scope-gate/grade/historical.j73A6V/bad-source.json:1): reported gate disagrees with the actual addressed second period or branch on 0007ac6cd29711cb4b8879e7fa5a5991319587083fd036ce9f3429d2c6583d67: 0007ac6cd29711cb4b8879e7fa5a5991319587083fd036ce9f3429d2c6583d67
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-scope-gate/grade/historical.j73A6V/bad-consumption.json:1): unaddressed switch or wrong consumption receipt for baseline on 0007ac6cd29711cb4b8879e7fa5a5991319587083fd036ce9f3429d2c6583d67: 0007ac6cd29711cb4b8879e7fa5a5991319587083fd036ce9f3429d2c6583d67
+16 predecessor rows matched through EOS, and controlled period-source and consumed-bit corruption were rejected.
