@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { createGitHubVault, validateGitHubApiBase } from '../shell/github-vault.mjs';
 import { createGitHubClient, parseGitHubRepoSpec } from '../shell/github-client.mjs';
 import { StitchSignalSession, createStitchNetwork } from '../shell/stitch-network.mjs';
+import { reconcileVmWorkspaceForApp } from '../shell/linux-vm-host.mjs';
 
 function makeChaChaCore() {
   return {
@@ -269,9 +270,119 @@ test('github-client performs clone, diff, CAS push (force:false), conflict refus
     const pulled = await client.pull({ appId: cloned.app.id });
     assert.equal(pulled.ok, true);
     assert.equal(files.get(`${cloned.app.id}:REMOTE.md`), 'from remote\n');
+
+    // Verify FOUNDRY_SYSTEM_PROMPT signature: github_clone(repo="owner/repo") without explicit url/owner.
+    assert.deepEqual(parseGitHubRepoSpec({ repo: 'octocat/hello-uor' }), { owner: 'octocat', repo: 'hello-uor' });
+    const clonedByPromptSig = await client.cloneRepoFromUrl({ repo: 'octocat/hello-uor', appName: 'prompt-cloned' });
+    assert.equal(clonedByPromptSig.ok, true);
+    assert.equal(clonedByPromptSig.app.name, 'prompt-cloned');
   } finally {
     await mock.close();
   }
+});
+
+test('reconcileVmWorkspaceForApp isolates /workspace across app switches and purges stale files', async () => {
+  // Minimal faithful mock of libv86 fs9p directory/file inodes (including SearchPath().name === undefined quirk).
+  function createMockFs9p() {
+    const root = new Map();
+    const files = new Map(); // relPath -> Uint8Array
+    const dirs = new Set(['']);
+    let nextId = 1;
+    const pathIds = new Map([['', 0]]);
+    const idPaths = new Map([[0, '']]);
+    const clean = (p) => String(p || '').replace(/^\/+|\/+$/g, '');
+    return {
+      _files: files,
+      Search(parentId, name) {
+        const parent = idPaths.get(parentId);
+        if (parent == null) return -1;
+        const full = parent ? `${parent}/${name}` : name;
+        return pathIds.has(full) ? pathIds.get(full) : -1;
+      },
+      SearchPath(p) {
+        const c = clean(p);
+        if (!c) return { id: 0, parentid: -1, name: undefined };
+        const id = pathIds.has(c) ? pathIds.get(c) : -1;
+        const parentStr = c.includes('/') ? c.slice(0, c.lastIndexOf('/')) : '';
+        const pid = pathIds.has(parentStr) ? pathIds.get(parentStr) : -1;
+        return { id, parentid: pid, name: id === -1 ? c.split('/').pop() : undefined };
+      },
+      IsDirectory(id) {
+        return dirs.has(idPaths.get(id));
+      },
+      CreateDirectory(seg, parentId) {
+        const parent = idPaths.get(parentId);
+        const full = parent ? `${parent}/${seg}` : seg;
+        const id = nextId++;
+        pathIds.set(full, id);
+        idPaths.set(id, full);
+        dirs.add(full);
+        if (!parent) root.set(seg, id);
+      },
+      async CreateBinaryFile(fileName, parentId, bytes) {
+        const parent = idPaths.get(parentId);
+        const full = parent ? `${parent}/${fileName}` : fileName;
+        const id = nextId++;
+        pathIds.set(full, id);
+        idPaths.set(id, full);
+        files.set(full, new Uint8Array(bytes));
+        if (!parent) root.set(fileName, id);
+      },
+      Unlink(parentId, name) {
+        const parent = idPaths.get(parentId);
+        const full = parent ? `${parent}/${name}` : name;
+        files.delete(full);
+        pathIds.delete(full);
+        if (!parent) root.delete(name);
+      },
+      RecursiveDelete(p) {
+        const prefix = clean(p);
+        for (const k of Array.from(pathIds.keys())) {
+          if (k === prefix || k.startsWith(prefix + '/')) {
+            const id = pathIds.get(k);
+            pathIds.delete(k);
+            idPaths.delete(id);
+            files.delete(k);
+            dirs.delete(k);
+          }
+        }
+        if (!prefix.includes('/')) root.delete(prefix);
+      },
+      read_dir(dirQuery) {
+        const c = clean(dirQuery);
+        if (!c) return Array.from(root.keys());
+        const out = [];
+        for (const k of pathIds.keys()) {
+          if (k.startsWith(c + '/') && !k.slice(c.length + 1).includes('/')) {
+            out.push(k.slice(c.length + 1));
+          }
+        }
+        return out;
+      },
+      async read_file(p) {
+        return files.get(clean(p)) || null;
+      },
+    };
+  }
+
+  const fs9p = createMockFs9p();
+  const appFiles = new Map([
+    [1, { 'appA.txt': 'from-A', 'src/index.ts': 'A' }],
+    [2, { 'appB.txt': 'from-B' }],
+  ]);
+  const lastSyncedHashes = new Map();
+  const listAppFiles = async (id) => Object.keys(appFiles.get(id) || {});
+  const readAppFile = async (id, p) => appFiles.get(id)?.[p];
+
+  const r1 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: null, targetAppId: 1, lastSyncedHashes, listAppFiles, readAppFile });
+  assert.equal(r1.written, 2);
+  assert.equal(fs9p._files.has('appA.txt'), true);
+
+  const r2 = await reconcileVmWorkspaceForApp({ fs9p, mountedAppId: 1, targetAppId: 2, lastSyncedHashes, listAppFiles, readAppFile });
+  assert.equal(r2.purged, true);
+  assert.equal(fs9p._files.has('appA.txt'), false);
+  assert.equal(fs9p._files.has('src/index.ts'), false);
+  assert.equal(fs9p._files.has('appB.txt'), true);
 });
 
 test('stitch-network validates Ed25519 stitch.signal/1 envelopes, rejects replay, and fetches local resources', async () => {

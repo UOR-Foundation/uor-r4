@@ -894,9 +894,18 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
       const rtMvm = await window.electron.ipcRenderer.invoke('terminal:get-runtime');
       const openMvm = await window.electron.ipcRenderer.invoke('terminal:open', { appId: ${mvmCheck.appId}, cols: 80, rows: 24 });
       await window.electron.ipcRenderer.invoke('terminal:set-runtime', { mode: 'linux', appId: ${mvmCheck.appId} });
-      return { rtLinux, openLinux, res, syncedFile, rtMvm, openMvm };
+      const crossAppSwitch = await window.__uorR4.linuxExec(
+        'ls -1 /workspace',
+        ${promoted.appId},
+        { timeoutMs: 20000 }
+      );
+      const promotedHasApp2File = await window.electron.ipcRenderer.invoke('read-app-file', {
+        appId: ${promoted.appId},
+        filePath: 'linux_note.txt',
+      }).catch(() => null);
+      return { rtLinux, openLinux, res, syncedFile, rtMvm, openMvm, crossAppSwitch, promotedHasApp2File };
     `,
-    90000,
+    120000,
     `linuxVmCheck on ${basePath}`,
   );
   assert(linuxCheck.rtLinux.mode === 'linux', `Expected linux runtime mode: ${JSON.stringify(linuxCheck.rtLinux)}`);
@@ -906,6 +915,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   assert(linuxCheck.res.stdout.includes('uor-probe.txt') || linuxCheck.res.stdout.includes('package.json') || linuxCheck.res.stdout.includes('src'), `Expected Studio files inside /workspace: ${linuxCheck.res.stdout}`);
   assert(linuxCheck.syncedFile === 'from-linux-618', `9p -> IndexedDB sync failed: ${JSON.stringify(linuxCheck)}`);
   assert(linuxCheck.rtMvm.mode === 'mvm' && linuxCheck.openMvm.sessionId.startsWith('mvm-'), `MVM runtime toggle failed`);
+  assert(!linuxCheck.crossAppSwitch.stdout.includes('linux_note.txt'), `Cross-app /workspace bleed detected: ${linuxCheck.crossAppSwitch.stdout}`);
+  assert(linuxCheck.promotedHasApp2File == null, `Cross-app IndexedDB bleed detected into promoted app: ${linuxCheck.promotedHasApp2File}`);
 
   // 8. Check 7: Real browser-native GitHub flow (ChaCha20-Poly1305 vault, clone, diff, CAS push, conflict, pull).
   console.error(`[verify] verifying browser-native GitHub + ChaCha20-Poly1305 vault on ${basePath}...`);
@@ -934,6 +945,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         url: 'octocat/hello-uor',
       });
       if (cloned.error) throw new Error('clone failed: ' + cloned.error);
+      // Verify cloning an unrelated app does NOT overwrite app #1's /workspace in Linux VM (activeAppId stays promotedAppId).
+      const linuxStAfterClone = await window.__uorR4.linuxStatus();
       const clonedContent = await window.electron.ipcRenderer.invoke('read-app-file', {
         appId: cloned.app.id,
         filePath: 'src/main.ts',
@@ -948,11 +961,12 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         appId: cloned.app.id,
         message: 'CDP push from Studio',
       });
-      return { conn, rawIdbDump, localDump, clonedAppId: cloned.app.id, clonedContent, diffRes, pushRes };
+      return { conn, rawIdbDump, localDump, clonedAppId: cloned.app.id, clonedContent, diffRes, pushRes, linuxStAfterClone };
     `,
     60000,
     `githubStep1 on ${basePath}`,
   );
+  assert(ghStep1.linuxStAfterClone.mountedAppId === promoted.appId, `Clone hijacked Linux VM mount: ${JSON.stringify(ghStep1.linuxStAfterClone)}`);
   assert(ghStep1.conn.connected && ghStep1.conn.login === 'octocat', `GitHub connect failed: ${JSON.stringify(ghStep1.conn)}`);
   assert(!ghStep1.rawIdbDump.includes('ghp_cdp_stage3_secret_token_777'), 'Plaintext PAT leaked into raw IndexedDB!');
   assert(!ghStep1.localDump.includes('ghp_cdp_stage3_secret_token_777'), 'Plaintext PAT leaked into localStorage!');

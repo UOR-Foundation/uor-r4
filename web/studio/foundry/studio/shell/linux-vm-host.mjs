@@ -171,6 +171,70 @@ function shellSingleQuote(value) {
   return `'${String(value).replace(/'/g, `'"'"'`)}'`;
 }
 
+function clear9pWorkspace(fs9p) {
+  if (!fs9p) return;
+  const names = fs9p.read_dir('/') || [];
+  for (const name of names) {
+    if (!name || name === '.' || name === '..' || INTERNAL_FILE_RE.test(name)) continue;
+    const info = fs9p.SearchPath('/' + name);
+    if (info.id === -1) continue;
+    if (fs9p.IsDirectory(info.id)) {
+      fs9p.RecursiveDelete('/' + name);
+    } else {
+      fs9p.Unlink(0, name);
+    }
+  }
+}
+
+export async function reconcileVmWorkspaceForApp({
+  fs9p,
+  mountedAppId,
+  targetAppId,
+  lastSyncedHashes,
+  listAppFiles,
+  readAppFile,
+}) {
+  const appKey = targetAppId == null ? 'global' : String(targetAppId);
+  let purged = false;
+  if (mountedAppId != null && mountedAppId !== targetAppId) {
+    clear9pWorkspace(fs9p);
+    lastSyncedHashes.delete(String(mountedAppId));
+    purged = true;
+  }
+  if (targetAppId == null) {
+    return { ok: true, appId: null, purged, written: 0, deleted: 0 };
+  }
+  const prevMap = lastSyncedHashes.get(appKey) || new Map();
+  const nextMap = new Map();
+  const paths = ((await listAppFiles?.(targetAppId)) || [])
+    .map(normalizeRelPath)
+    .filter((p) => p && !INTERNAL_FILE_RE.test(p));
+
+  let written = 0;
+  let deleted = 0;
+  for (const rel of paths.slice(0, MAX_SYNC_FILES)) {
+    const text = await readAppFile?.(targetAppId, rel);
+    if (typeof text !== 'string') continue;
+    const bytes = enc.encode(text);
+    if (bytes.byteLength > MAX_SYNC_FILE_BYTES) continue;
+    const h = await sha256Hex(bytes);
+    nextMap.set(rel, h);
+    const existingBytes = await read9pFileBytes(fs9p, rel);
+    const existingHash = existingBytes ? await sha256Hex(existingBytes) : null;
+    if (existingHash !== h) {
+      await write9pFile(fs9p, rel, bytes);
+      written += 1;
+    }
+  }
+  for (const oldPath of prevMap.keys()) {
+    if (!nextMap.has(oldPath)) {
+      if (delete9pFile(fs9p, oldPath)) deleted += 1;
+    }
+  }
+  lastSyncedHashes.set(appKey, nextMap);
+  return { ok: true, appId: targetAppId, purged, written, deleted };
+}
+
 export function createLinuxVmHost({
   emit,
   getAppName,
@@ -189,6 +253,7 @@ export function createLinuxVmHost({
   let vmState = 'idle'; // idle | booting | online | error
   let vmError = null;
   let activeAppId = null;
+  let mountedAppId = null;
   let bootLogTail = '';
   let serialPartial = [];
   let commandTail = Promise.resolve();
@@ -227,6 +292,7 @@ export function createLinuxVmHost({
       state: vmState,
       error: vmError,
       activeAppId,
+      mountedAppId,
       sessions: sessions.size,
       ethAttached: Boolean(getEthBridge?.()),
     };
@@ -235,38 +301,20 @@ export function createLinuxVmHost({
   async function syncWorkspaceToVm(appId = activeAppId) {
     if (!vm?.fs9p || vmState === 'idle') return { ok: false, skipped: true };
     if (appId == null) return { ok: true, appId: null, written: 0, deleted: 0 };
+    clearTimeout(writeSyncTimer);
     const work = syncTail.then(async () => {
-      const appKey = appKeyOf(appId);
-      const prevMap = lastSyncedHashes.get(appKey) || new Map();
-      const nextMap = new Map();
-      const paths = ((await listAppFiles?.(appId)) || [])
-        .map(normalizeRelPath)
-        .filter((p) => p && !INTERNAL_FILE_RE.test(p));
-
-      let written = 0;
-      let deleted = 0;
       suppressVmWriteSyncUntil = Date.now() + 500;
-      for (const rel of paths.slice(0, MAX_SYNC_FILES)) {
-        const text = await readAppFile?.(appId, rel);
-        if (typeof text !== 'string') continue;
-        const bytes = enc.encode(text);
-        if (bytes.byteLength > MAX_SYNC_FILE_BYTES) continue;
-        const h = await sha256Hex(bytes);
-        nextMap.set(rel, h);
-        const existingBytes = await read9pFileBytes(vm.fs9p, rel);
-        const existingHash = existingBytes ? await sha256Hex(existingBytes) : null;
-        if (existingHash !== h) {
-          await write9pFile(vm.fs9p, rel, bytes);
-          written += 1;
-        }
-      }
-      for (const oldPath of prevMap.keys()) {
-        if (!nextMap.has(oldPath)) {
-          if (delete9pFile(vm.fs9p, oldPath)) deleted += 1;
-        }
-      }
-      lastSyncedHashes.set(appKey, nextMap);
-      return { ok: true, appId, written, deleted };
+      const result = await reconcileVmWorkspaceForApp({
+        fs9p: vm.fs9p,
+        mountedAppId,
+        targetAppId: appId,
+        lastSyncedHashes,
+        listAppFiles,
+        readAppFile,
+      });
+      mountedAppId = appId;
+      activeAppId = appId;
+      return result;
     });
     syncTail = work.catch(() => {});
     return work;
@@ -276,6 +324,9 @@ export function createLinuxVmHost({
     if (!vm?.fs9p || vmState !== 'online') return { ok: false, skipped: true };
     if (appId == null) return { ok: true, appId: null, writes: 0, deletes: 0 };
     const work = syncTail.then(async () => {
+      if (mountedAppId !== appId) {
+        return { ok: false, skipped: true, reason: 'mounted-app-mismatch', mountedAppId, appId };
+      }
       const appKey = appKeyOf(appId);
       const prevMap = lastSyncedHashes.get(appKey) || new Map();
       const vmFiles = await walk9pFiles(vm.fs9p);
@@ -318,11 +369,12 @@ export function createLinuxVmHost({
   }
 
   function scheduleVmToWorkspaceSync() {
-    if (vmState !== 'online' || activeAppId == null) return;
+    if (vmState !== 'online' || activeAppId == null || mountedAppId !== activeAppId) return;
     if (Date.now() < suppressVmWriteSyncUntil) return;
     clearTimeout(writeSyncTimer);
+    const targetAppId = activeAppId;
     writeSyncTimer = setTimeout(() => {
-      void syncVmToWorkspace(activeAppId).catch(() => {});
+      void syncVmToWorkspace(targetAppId).catch(() => {});
     }, 300);
   }
 
@@ -732,6 +784,7 @@ export function createLinuxVmHost({
       vm = null;
       bootPromise = null;
       vmState = 'idle';
+      mountedAppId = null;
       try {
         await target.destroy?.();
       } catch {}

@@ -1218,8 +1218,14 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       const repos = await githubClient.listRepos({ perPage: per_page || 30 });
       return { ok: true, count: repos.length, repos };
     },
-    github_clone: async ({ url, owner, repo, branch, app_name } = {}) => {
-      return githubClient.cloneRepoFromUrl({ url, owner, repo, branch, appName: app_name });
+    github_clone: async ({ url, owner, repo, repository, branch, app_name, appName } = {}) => {
+      return githubClient.cloneRepoFromUrl({
+        url,
+        owner,
+        repo: repo ?? repository,
+        branch,
+        appName: app_name ?? appName,
+      });
     },
     github_pull: async ({ branch } = {}) => {
       if (!appId) return { ok: false, error: "Open a Studio app before pulling from GitHub." };
@@ -2485,7 +2491,10 @@ const githubClient = createGitHubClient({
     void windowCoordination.invalidate([{ family: "apps" }, { family: "versions", appId }]).catch(() => {});
   },
   onWorkspaceSynced: async (appId) => {
-    await linuxVmHost?.syncWorkspaceToVm?.(appId).catch(() => {});
+    const st = linuxVmHost?.getStatus?.();
+    if (st && st.state === "online" && (st.activeAppId == null || st.activeAppId === appId)) {
+      await linuxVmHost.syncWorkspaceToVm(appId).catch(() => {});
+    }
   },
   emit,
 });

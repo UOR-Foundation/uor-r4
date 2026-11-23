@@ -57,7 +57,11 @@ export function parseGitHubRepoSpec({ url, owner, repo } = {}) {
     if (!o || !r) throw new Error('Invalid GitHub owner or repo name');
     return { owner: o, repo: r };
   }
-  const raw = String(url || '').trim();
+  let raw = String(url || '').trim();
+  if (!raw && typeof repo === 'string' && repo.trim()) {
+    // Support FOUNDRY_SYSTEM_PROMPT signature: github_clone(repo="owner/repo" | "https://...", branch?)
+    raw = repo.trim();
+  }
   if (!raw) throw new Error('Repository URL or owner/repo is required');
 
   const sshMatch = raw.match(/^git@[^:]+:([^/]+)\/([^/]+?)(?:\.git)?\/?$/);
