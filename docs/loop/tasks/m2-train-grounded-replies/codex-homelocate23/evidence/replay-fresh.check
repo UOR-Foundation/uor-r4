@@ -1,0 +1,10 @@
+prior.json: OK
+supplied.json: OK
+discovered.json: OK
+job.json: OK
+late.json: OK
+baseline-parity.check: OK
+joined.json: OK
+summary.json: OK
+coverage.json: OK
+All five raw streams, joined physical grades and aggregate grades reproduced byte for byte.

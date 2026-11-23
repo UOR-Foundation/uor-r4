@@ -1,0 +1,6 @@
+eb7e74436fbff4146e17762826f5da8be86dc4f97764d6dcbf66a84056b4f6e7  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/capture/SEAL-ROOTS.sha256
+3cebacd37d598309dcef9f7234cd75e74b3b0f8a6f8517537c4c8350db514bed  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/capture-first-readback/BLIND.sha256
+1e0881ed3b15326ed0b5078ddb5b73dbba24c5bd59a3194167b7898221d6b093  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/capture-first-readback/STOCK.sha256
+887177088afc7ccce9a9e015563f1a26071cba7712f2bc52507db05f52d38736  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/capture/SEAL-ROOTS.sha256
+5dd21fd9bca5636323c1d91eb9a93a2801ee9886a229a0a4059f2f5a24ded5f2  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/capture/manifest.json
+6aae6ad9c53b32694dcb7cd69962ba14c525a5c9067d08a34630650dd3f64c46  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homelocate/capture-audit/audit-wick.sh

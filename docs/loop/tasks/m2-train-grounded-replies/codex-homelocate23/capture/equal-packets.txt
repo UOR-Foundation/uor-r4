@@ -1,0 +1,8 @@
+Equal manifest.json
+Equal reference-final.json
+Equal relative-conditions.json
+Equal blind-writer-input.json
+Equal home-writer-input.json
+Equal reference-with-history.json
+Equal source-spans.json
+Equal conditions.json

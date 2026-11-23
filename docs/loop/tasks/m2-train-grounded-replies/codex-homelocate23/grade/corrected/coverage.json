@@ -1,0 +1,53 @@
+{
+  "rows": 720,
+  "admitted_to_same_address": 720,
+  "accepted_identical_complete_traces": 720,
+  "accepted_trace_differences": 0,
+  "job_rejections": 720,
+  "job_generated": 0,
+  "passed_stop_control": 360,
+  "late_foil_visited": 360,
+  "stop_total": 360,
+  "matched_pairs": {
+    "first": {
+      "terminal": {
+        "pairs": 360,
+        "supplied": 360,
+        "discovered": 360,
+        "late": 270
+      },
+      "opening": {
+        "pairs": 288,
+        "supplied": 288,
+        "discovered": 288,
+        "late": 216
+      },
+      "location": {
+        "pairs": 144,
+        "supplied": 144,
+        "discovered": 144,
+        "late": 126
+      }
+    },
+    "returned": {
+      "terminal": {
+        "pairs": 360,
+        "supplied": 360,
+        "discovered": 360,
+        "late": 270
+      },
+      "opening": {
+        "pairs": 288,
+        "supplied": 288,
+        "discovered": 288,
+        "late": 216
+      },
+      "location": {
+        "pairs": 144,
+        "supplied": 144,
+        "discovered": 144,
+        "late": 126
+      }
+    }
+  }
+}
