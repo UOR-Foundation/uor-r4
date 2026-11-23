@@ -1,0 +1,2054 @@
+[
+  {
+    "id": "finite-familiar-at_least-1-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-1-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-1-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-1-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-1-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-1-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-1-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-1-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-1-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-1-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-1-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-1-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-2-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-2-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-2-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-2-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-2-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-2-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-at_least-2-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-2-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-2-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-2-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-2-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-2-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-at_least-3-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-at_least-3-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-1-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-2-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-exactly-2-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-exactly-2-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-exactly-2-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-exactly-2-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-exactly-2-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": true,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-familiar-exactly-2-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-exactly-2-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-exactly-2-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-exactly-2-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-exactly-2-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-exactly-2-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": true,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-familiar-exactly-3-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-familiar-exactly-3-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": false,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-prefix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-prefix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_a-at_least-1-prefix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-suffix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-suffix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_a-at_least-1-suffix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-1-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-prefix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-prefix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_a-at_least-2-prefix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-suffix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-suffix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_a-at_least-2-suffix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-2-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-prefix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-prefix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-prefix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-suffix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-suffix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-suffix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-at_least-3-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-1-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_a-exactly-2-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_a-exactly-2-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_a-exactly-2-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_a-exactly-2-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-2-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_a-exactly-3-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-prefix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-prefix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_b-at_least-1-prefix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-suffix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-suffix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_b-at_least-1-suffix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-1-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-prefix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-prefix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_b-at_least-2-prefix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-suffix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-suffix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_b-at_least-2-suffix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-2-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-prefix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-prefix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-prefix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-suffix",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-suffix",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-suffix",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-at_least-3-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-1-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_b-exactly-2-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": true,
+    "consumed": true
+  },
+  {
+    "id": "finite-held_b-exactly-2-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_b-exactly-2-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": true,
+    "consumed": false
+  },
+  {
+    "id": "finite-held_b-exactly-2-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-2-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-prefix",
+    "arm": "baseline",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-prefix",
+    "arm": "owner",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-prefix",
+    "arm": "supply",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-prefix",
+    "arm": "both",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-prefix",
+    "arm": "wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-prefix",
+    "arm": "owner_wrong",
+    "structure": "prefix",
+    "signed": true,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-suffix",
+    "arm": "baseline",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-suffix",
+    "arm": "owner",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-suffix",
+    "arm": "supply",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-suffix",
+    "arm": "both",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": false,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-suffix",
+    "arm": "wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-held_b-exactly-3-suffix",
+    "arm": "owner_wrong",
+    "structure": "suffix",
+    "signed": false,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-extra-no",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-extra-no",
+    "arm": "owner",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-extra-no",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-extra-no",
+    "arm": "both",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-extra-no",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-extra-no",
+    "arm": "owner_wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-not",
+    "arm": "baseline",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-not",
+    "arm": "owner",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-not",
+    "arm": "supply",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-not",
+    "arm": "both",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-not",
+    "arm": "wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  },
+  {
+    "id": "finite-prohibition-not",
+    "arm": "owner_wrong",
+    "structure": "ambiguous",
+    "signed": null,
+    "native": null,
+    "applied": null,
+    "consumed": null
+  }
+]
