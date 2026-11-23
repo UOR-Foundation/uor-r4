@@ -117,8 +117,8 @@
     },
     {
       "path": "command-registry-data.mjs",
-      "sha256": "83168119e95a7396c7501f543fb33ef8774262e89b07407a0d02094a084a9320",
-      "bytes": 133079
+      "sha256": "f3196bc1acd6159e8fef65c1cacddc4acc38d44673e9913b7fc59a55e8129e81",
+      "bytes": 133925
     },
     {
       "path": "command-registry.mjs",
@@ -197,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "a610e72911d95dcf406d1f7291e4f90a4a9e84239b60a4eb72c47d7e4c8ef770",
-      "bytes": 242792
+      "sha256": "3663daa61f62a27e1523d43b6be6e0df6b9fba734b3090b75abcf3beea67940c",
+      "bytes": 253844
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -232,8 +232,8 @@
     },
     {
       "path": "linux-vm-host.mjs",
-      "sha256": "80127e94b18e7da08f0f5f549b88471f76ea5b4afb3a823f929639285d3cb327",
-      "bytes": 26947
+      "sha256": "4334dccc68c030f200d1b6c30abb2b3b73c94c06c6c839b8400ed7dc3595e736",
+      "bytes": 28432
     },
     {
       "path": "live/app.mjs",
@@ -407,8 +407,8 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "cf09c8e89d830ec813ffb22c5e4e452a083f63844971a2c08b275f262cf43c5e",
-      "bytes": 8450
+      "sha256": "be05e171ef2b7c4f65b6dfcd07fc9e8e4ddae070e49b024a346dab3ef036daca",
+      "bytes": 12283
     },
     {
       "path": "r4.mjs",
@@ -537,7 +537,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "2580b7271a9a480ae7912200b75f9bf24883844afadf5c2b8e4f92f9e99c3765",
-    "bytes": 1018358
+    "sha256": "de0313d01b976c014af702cefdde665935783877f789baeac2fcc21426176830",
+    "bytes": 1028616
   }
 }
