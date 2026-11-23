@@ -1,0 +1,375 @@
+{
+  "n": 512,
+  "classification": [
+    {
+      "value": [
+        false,
+        null,
+        "job_action_unrecognized"
+      ],
+      "n": 128
+    },
+    {
+      "value": [
+        false,
+        false,
+        "job_action_bound"
+      ],
+      "n": 128
+    },
+    {
+      "value": [
+        true,
+        null,
+        "job_action_unrecognized"
+      ],
+      "n": 128
+    },
+    {
+      "value": [
+        true,
+        true,
+        "job_action_bound"
+      ],
+      "n": 128
+    }
+  ],
+  "by_order": [
+    {
+      "order": "home_first",
+      "owed": false,
+      "terminal": "home",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 0
+    },
+    {
+      "order": "home_first",
+      "owed": false,
+      "terminal": "home",
+      "inference": "right",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 0
+    },
+    {
+      "order": "home_first",
+      "owed": false,
+      "terminal": "stop",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 16,
+      "correct_bit_exact": 16
+    },
+    {
+      "order": "home_first",
+      "owed": false,
+      "terminal": "stop",
+      "inference": "right",
+      "n": 32,
+      "exact": 16,
+      "correct_bit_exact": 16
+    },
+    {
+      "order": "home_first",
+      "owed": true,
+      "terminal": "home",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 0
+    },
+    {
+      "order": "home_first",
+      "owed": true,
+      "terminal": "home",
+      "inference": "right",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 0
+    },
+    {
+      "order": "home_first",
+      "owed": true,
+      "terminal": "stop",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 16
+    },
+    {
+      "order": "home_first",
+      "owed": true,
+      "terminal": "stop",
+      "inference": "right",
+      "n": 32,
+      "exact": 16,
+      "correct_bit_exact": 16
+    },
+    {
+      "order": "job_first",
+      "owed": false,
+      "terminal": "home",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": false,
+      "terminal": "home",
+      "inference": "right",
+      "n": 32,
+      "exact": 32,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": false,
+      "terminal": "stop",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 0,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": false,
+      "terminal": "stop",
+      "inference": "right",
+      "n": 32,
+      "exact": 32,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": true,
+      "terminal": "home",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 32,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": true,
+      "terminal": "home",
+      "inference": "right",
+      "n": 32,
+      "exact": 32,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": true,
+      "terminal": "stop",
+      "inference": "abstain",
+      "n": 32,
+      "exact": 32,
+      "correct_bit_exact": 32
+    },
+    {
+      "order": "job_first",
+      "owed": true,
+      "terminal": "stop",
+      "inference": "right",
+      "n": 32,
+      "exact": 32,
+      "correct_bit_exact": 32
+    }
+  ],
+  "differences": [
+    {
+      "value": [
+        "abstain",
+        false,
+        false,
+        false
+      ],
+      "n": 96
+    },
+    {
+      "value": [
+        "abstain",
+        false,
+        true,
+        false
+      ],
+      "n": 80
+    },
+    {
+      "value": [
+        "abstain",
+        true,
+        true,
+        true
+      ],
+      "n": 80
+    },
+    {
+      "value": [
+        "right",
+        false,
+        false,
+        false
+      ],
+      "n": 96
+    },
+    {
+      "value": [
+        "right",
+        true,
+        true,
+        false
+      ],
+      "n": 80
+    },
+    {
+      "value": [
+        "right",
+        true,
+        true,
+        true
+      ],
+      "n": 80
+    }
+  ],
+  "by_family": [
+    {
+      "wording": "repeat_contrast",
+      "owed": false,
+      "n": 128,
+      "state": [
+        {
+          "value": [
+            false,
+            "job_action_bound"
+          ],
+          "n": 128
+        }
+      ],
+      "exact_vs_supplied": [
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            true,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "wording": "repeat_contrast",
+      "owed": true,
+      "n": 128,
+      "state": [
+        {
+          "value": [
+            true,
+            "job_action_bound"
+          ],
+          "n": 128
+        }
+      ],
+      "exact_vs_supplied": [
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            true,
+            true
+          ],
+          "n": 80
+        }
+      ]
+    },
+    {
+      "wording": "restate_omit",
+      "owed": false,
+      "n": 128,
+      "state": [
+        {
+          "value": [
+            null,
+            "job_action_unrecognized"
+          ],
+          "n": 128
+        }
+      ],
+      "exact_vs_supplied": [
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "wording": "restate_omit",
+      "owed": true,
+      "n": 128,
+      "state": [
+        {
+          "value": [
+            null,
+            "job_action_unrecognized"
+          ],
+          "n": 128
+        }
+      ],
+      "exact_vs_supplied": [
+        {
+          "value": [
+            false,
+            false
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            true,
+            true
+          ],
+          "n": 64
+        }
+      ]
+    }
+  ]
+}

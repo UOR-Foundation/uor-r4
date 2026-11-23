@@ -1,0 +1,2392 @@
+[
+  {
+    "from": "baseline",
+    "to": "correct",
+    "counts": [
+      {
+        "value": "both exact",
+        "n": 160
+      },
+      {
+        "value": "later",
+        "n": 32
+      },
+      {
+        "value": "recovered",
+        "n": 160
+      },
+      {
+        "value": "same error",
+        "n": 160
+      }
+    ],
+    "differences": [
+      {
+        "value": 0,
+        "n": 160
+      },
+      {
+        "value": 10,
+        "n": 24
+      },
+      {
+        "value": 11,
+        "n": 8
+      }
+    ],
+    "transitions": [
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            19,
+            2097,
+            null
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          null,
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            18,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            18,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            18,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "home",
+          null,
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "stop",
+          null,
+          null
+        ],
+        "n": 64
+      }
+    ],
+    "samples": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "old": [
+          20,
+          2097,
+          null
+        ],
+        "new": [
+          20,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "034abb70c6667392e80ca2b82db086819961c58b953d7796d5a1ca359d99963d",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "old": [
+          18,
+          2997,
+          617
+        ],
+        "new": [
+          28,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "later",
+        "delta": 10
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "01d1225c35d59834dd3baf20d34fba88961c99ab832d65045cf1ec777971393e",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "old": [
+          18,
+          2997,
+          1
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "0530a8df0d887bb9ab4585fde5e53f07b6acff5864ef377cf3f7c4400f56dd67",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "old": [
+          18,
+          617,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "old": [
+          19,
+          1,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      }
+    ]
+  },
+  {
+    "from": "swapped",
+    "to": "correct",
+    "counts": [
+      {
+        "value": "later",
+        "n": 64
+      },
+      {
+        "value": "recovered",
+        "n": 320
+      },
+      {
+        "value": "same error",
+        "n": 128
+      }
+    ],
+    "differences": [
+      {
+        "value": 0,
+        "n": 128
+      },
+      {
+        "value": 1,
+        "n": 32
+      },
+      {
+        "value": 10,
+        "n": 24
+      },
+      {
+        "value": 11,
+        "n": 8
+      }
+    ],
+    "transitions": [
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            18,
+            617,
+            2997
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          [
+            18,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            18,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            18,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            18,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "home",
+          [
+            18,
+            2997,
+            617
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "stop",
+          [
+            18,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "stop",
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 32
+      }
+    ],
+    "samples": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "old": [
+          19,
+          617,
+          2997
+        ],
+        "new": [
+          20,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "later",
+        "delta": 1
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "0a5b69093b6e5d9eb19096199ed0ff8e9881469d2da21db5407cf461af7963c4",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "old": [
+          19,
+          1,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "034abb70c6667392e80ca2b82db086819961c58b953d7796d5a1ca359d99963d",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "old": [
+          18,
+          2997,
+          617
+        ],
+        "new": [
+          28,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "later",
+        "delta": 10
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "01d1225c35d59834dd3baf20d34fba88961c99ab832d65045cf1ec777971393e",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "old": [
+          18,
+          2997,
+          1
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "0530a8df0d887bb9ab4585fde5e53f07b6acff5864ef377cf3f7c4400f56dd67",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "old": [
+          18,
+          617,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "old": [
+          19,
+          1,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "old": [
+          19,
+          2997,
+          617
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "old": [
+          18,
+          2997,
+          1
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      }
+    ]
+  },
+  {
+    "from": "baseline",
+    "to": "inferred",
+    "counts": [
+      {
+        "value": "both exact",
+        "n": 160
+      },
+      {
+        "value": "later",
+        "n": 16
+      },
+      {
+        "value": "recovered",
+        "n": 80
+      },
+      {
+        "value": "same error",
+        "n": 256
+      }
+    ],
+    "differences": [
+      {
+        "value": 0,
+        "n": 256
+      },
+      {
+        "value": 10,
+        "n": 12
+      },
+      {
+        "value": 11,
+        "n": 4
+      }
+    ],
+    "transitions": [
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            19,
+            2097,
+            null
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          null,
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            18,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            18,
+            2997,
+            1
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            18,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            18,
+            617,
+            2997
+          ],
+          [
+            18,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            18,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            18,
+            1,
+            2997
+          ],
+          [
+            18,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "home",
+          null,
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "stop",
+          null,
+          null
+        ],
+        "n": 64
+      }
+    ],
+    "samples": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "old": [
+          20,
+          2097,
+          null
+        ],
+        "new": [
+          20,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "034abb70c6667392e80ca2b82db086819961c58b953d7796d5a1ca359d99963d",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "241cb8f9e73f172eee47ac4e09c40aab2430e6a8ebc423741f60902d8ba77ee0",
+        "old": [
+          18,
+          2997,
+          617
+        ],
+        "new": [
+          28,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "later",
+        "delta": 10
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "01d1225c35d59834dd3baf20d34fba88961c99ab832d65045cf1ec777971393e",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "old": [
+          18,
+          2997,
+          1
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "0530a8df0d887bb9ab4585fde5e53f07b6acff5864ef377cf3f7c4400f56dd67",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "0668fe5cd5b8117e5af3aee1543d30859f5fa46f302be52e6214db90c6debe11",
+        "old": [
+          18,
+          617,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "old": [
+          18,
+          617,
+          2997
+        ],
+        "new": [
+          18,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "036aafbcd683762057123f8c3074cf02d7e7d39c5d922511769f6ab283e35416",
+        "old": [
+          19,
+          1,
+          2997
+        ],
+        "new": null,
+        "was": false,
+        "now": true,
+        "status": "recovered",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "old": [
+          19,
+          1,
+          2997
+        ],
+        "new": [
+          19,
+          1,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      }
+    ]
+  },
+  {
+    "from": "correct",
+    "to": "inferred",
+    "counts": [
+      {
+        "value": "both exact",
+        "n": 240
+      },
+      {
+        "value": "earlier",
+        "n": 16
+      },
+      {
+        "value": "regressed",
+        "n": 80
+      },
+      {
+        "value": "same error",
+        "n": 176
+      }
+    ],
+    "differences": [
+      {
+        "value": -11,
+        "n": 4
+      },
+      {
+        "value": -10,
+        "n": 12
+      },
+      {
+        "value": 0,
+        "n": 176
+      }
+    ],
+    "transitions": [
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            19,
+            2097,
+            null
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "home",
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          null,
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          false,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            28,
+            2097,
+            null
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            28,
+            2097,
+            null
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "home",
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          null,
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          null,
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          null,
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "home_first",
+          true,
+          "stop",
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            0,
+            617,
+            2997
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          null,
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          null,
+          [
+            18,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "home",
+          null,
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          null,
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          null,
+          [
+            18,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          false,
+          "stop",
+          null,
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "home",
+          null,
+          null
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "job_first",
+          true,
+          "stop",
+          null,
+          null
+        ],
+        "n": 64
+      }
+    ],
+    "samples": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "old": [
+          20,
+          2097,
+          null
+        ],
+        "new": [
+          20,
+          2097,
+          null
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "034abb70c6667392e80ca2b82db086819961c58b953d7796d5a1ca359d99963d",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "old": [
+          28,
+          2097,
+          null
+        ],
+        "new": [
+          18,
+          2997,
+          617
+        ],
+        "was": false,
+        "now": false,
+        "status": "earlier",
+        "delta": -10
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "01d1225c35d59834dd3baf20d34fba88961c99ab832d65045cf1ec777971393e",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "204230f3ee9ddea982066427d56e7727b389e9207364714aad694b86af11a81c",
+        "old": null,
+        "new": [
+          19,
+          2997,
+          1
+        ],
+        "was": true,
+        "now": false,
+        "status": "regressed",
+        "delta": null
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "0530a8df0d887bb9ab4585fde5e53f07b6acff5864ef377cf3f7c4400f56dd67",
+        "old": [
+          0,
+          617,
+          2997
+        ],
+        "new": [
+          0,
+          617,
+          2997
+        ],
+        "was": false,
+        "now": false,
+        "status": "same error",
+        "delta": 0
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "0668fe5cd5b8117e5af3aee1543d30859f5fa46f302be52e6214db90c6debe11",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "old": null,
+        "new": [
+          18,
+          617,
+          2997
+        ],
+        "was": true,
+        "now": false,
+        "status": "regressed",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "036aafbcd683762057123f8c3074cf02d7e7d39c5d922511769f6ab283e35416",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "old": null,
+        "new": [
+          19,
+          1,
+          2997
+        ],
+        "was": true,
+        "now": false,
+        "status": "regressed",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "old": null,
+        "new": null,
+        "was": true,
+        "now": true,
+        "status": "both exact",
+        "delta": null
+      }
+    ]
+  }
+]
