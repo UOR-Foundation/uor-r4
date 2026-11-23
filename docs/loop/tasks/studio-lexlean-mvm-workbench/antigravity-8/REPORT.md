@@ -21,7 +21,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 ## Checks run at the head
 
 - Non-author Charter §4.5 / D22 pre-registration fitness review (`473929c4-2533-4a57-a3cb-b7cd88875017` at `ae66f59be7925f46dde6b997e1cd23643633a715`): `FIT_VERDICT: FIT`, `VERDICT: APPROVE`.
-- Exact-head verification, `uor-harness check --staged`, `uor-r4-claim-wording`, `uor-harness ratchet d23/d25/d32`, and `uor-harness loop pr-check --pr 4186`: run on the final HEAD commit before enqueueing.
+- Pre-review local harness checks (`uor-harness check --staged`, `uor-r4-claim-wording .`, `uor-harness ratchet d23/d25/d32`, and `uor-harness loop pr-check --base origin/main --head HEAD --local`): run on the final HEAD commit before posting `[antigravity] uor-review v1` and running `uor-harness loop pr-check --pr 4186`.
 
 ## Skills used
 

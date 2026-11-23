@@ -9,14 +9,14 @@
 
 ## Prior Run 4 Diagnostics & Offline Root-Cause Synthesis (`vast-62072177`, deleted, `Running: 0 pod(s)`, `~$0.27` spent; combined D90 spend `~$1.13`)
 
-1. **Run 4 negatives (`diag_v4/`, `lora_alpha=16`, `128` 320-token ChatML calibration sequences, `--promote-down-int8`):**
+1. **Run 4 negatives (`diag_v4/`, `lora_alpha=16`, `192` base `calibration_prompts()` + `128` Foundry ChatML sequences truncated `<= 320` tokens [`320` total], `--promote-down-int8`):**
    - Bar #1 WAT audit PASSED (`38` funcs scanned, `compute_float_ops = 0`, `js_abi_bridge_casts = 1`, `0` non-comment source floats, `passed = true`) and Bar #5 Stitch XOR pack PASSED (`10/10` <= `48 MiB`, `226/226` XOR exact).
    - BF16 LoRA (`lora_eval.json`): `tool_validity_pct = 99.06%` (`317/320`), `chat_pass_pct = 95.00%` (`76/80`), `selected_epoch = 1`, `val_loss = 1.02184` (weaker than Run 3 `lora_alpha=32`: `100.0%/100.0%`, `val_loss = 1.01718`).
    - Recompiler OOD (`foundry_v13_receipt.json`): `mean_kl_nats = 0.071966` (`<= 0.08`, `top5 = 100.0%`, `top1 = 75.00%`).
    - Compiled `UORR4V13` (`foundry_v13_eval.json` & `foundry_v13_parity.json`): regressed to `86.25%` (`276/320`) tool, `88.75%` (`71/80`) Chat (`bars_passed = false`), and `576`-pos `val.jsonl` parity `top1 = 94.62%` / `top5 = 98.78%` / `mean_kl_nats = 0.143033` (`parity_bar_passed = false`).
 2. **Offline synthesis across Runs 3 & 4 (`diag_v3_int4/`, `diag_v3_i8/`, `diag_v4/`, and `HoloV13Model::step_token`):**
-   - Inspecting `HoloV13Model::step_token` (`DenseExact` MLP, `seq_len <= 512`, zero repetition penalty) confirmed no runtime mismatch; the `128` duplicated 180-token Foundry system prefixes in Run 4 (`max_ct <= 320`) made CUDA Cholesky-GPTQ's Hessian `H = (2/N) X^T X` ill-conditioned compared with Run 3 (`diag_v3_i8/`: `90.62%` tool / `97.50%` Chat / `94.10%` top-1 / `98.96%` top-5 / `0.075072` OOD KL / `0.110754` val-probe KL).
-   - Unsmoothed (`label_smoothing = 0.0`) cross-entropy SFT drives target vs distractor logit margins to extreme sharpness, amplifying quadratic KL sensitivity under 4-bit `q/k/v/o/gate/up` quantization (`0.110754` in Run 3 `i8` vs `0.027825` untuned `Qwen/Qwen3-0.6B`).
+   - Inspecting `HoloV13Model::step_token` (`DenseExact` MLP, `max_seq = 2048`, `DEFAULT_FLOCK_WINDOW = 512`, hard `token_causes_cycle` block with zero soft repetition penalty) confirmed no runtime mismatch; the `128` duplicated 180-token Foundry system prefixes in Run 4 (`<= 320` tokens) made CUDA Cholesky-GPTQ's Hessian `H = (2/N) X^T X` ill-conditioned compared with Run 3 (`diag_v3_i8/`: `90.62%` tool / `97.50%` Chat / `94.10%` top-1 / `98.96%` top-5 / `0.075072` OOD KL / `0.110754` val-probe KL).
+   - Unsmoothed (`label_smoothing = 0.0`) cross-entropy SFT drives target vs distractor logit margins to extreme sharpness, amplifying quadratic KL sensitivity under 4-bit `q/k/v/o/gate/up` quantization on like-for-like 12-prompt OOD parity (`0.075072` nats in Run 3 `i8` vs `0.025384` nats for untuned `Qwen/Qwen3-0.6B` pure int4 and `0.027825` nats for `weights-v13-qwen3-0.6b` Studio LoRA SFT; 576-position `val.jsonl` probe was `0.110754` nats in Run 3 `i8` and `NOT_RUN` on those two external checkpoints).
    - **Targeted fix:** Restore Run 3's exact clean `96`-prompt `calib_foundry.txt` (`4e0127d0...`, `c76451b1...`) and `lora_alpha=32`, while adding **`label_smoothing=0.05`** exclusively to training causal-LM cross-entropy (unsmoothed `val_loss` selection preserved) plus FP32 teacher parity export and `--promote-down-int8`.
 
 ## Bar
@@ -74,4 +74,4 @@ Every gate below is evaluated on the exact **unchanged held-out `val.jsonl` spli
 
 ## Fitness review
 
-TEST FITNESS: FIT — reviewed at ae66f59be7925f46dde6b997e1cd23643633a715 by fresh-context research subagent 473929c4-2533-4a57-a3cb-b7cd88875017
+Pending fresh non-author FIT review after Charter §4.6 precision fix.
