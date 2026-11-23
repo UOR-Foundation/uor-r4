@@ -1,0 +1,22 @@
+{
+  "returned": {
+    "bound_rows": 576,
+    "stop": 288,
+    "continuation": 288,
+    "passing_home": 72,
+    "exhausted_home": 144,
+    "wrong_same_token": 288,
+    "authenticated": 288,
+    "paired_auth_wrong": 288,
+    "native_eos_preserved": 0,
+    "stop_baseline_exact": 288,
+    "stop_auth_regressions": 0,
+    "stop_transitions_changed": 0,
+    "passing_home_auth_regressions": 0
+  },
+  "empty_controls": [],
+  "stop_transitions_changed": 0,
+  "stop_regressions": 0,
+  "passing_home_regressions": 0,
+  "all_required_controls_exercised": true
+}

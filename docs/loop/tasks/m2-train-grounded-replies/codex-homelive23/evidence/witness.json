@@ -1,0 +1,207 @@
+[
+  {
+    "id": "01808e9f6c8f5e33cd868afac1ac02ef4b7d93e7e0146a5db16afe5daf716630",
+    "terminal": "home",
+    "gate": 22,
+    "order": [
+      "home",
+      "job"
+    ],
+    "owed": false,
+    "home": 81,
+    "actual_assistant_live": 26,
+    "foil": 161,
+    "baseline": {
+      "literal": {
+        "index": 23,
+        "expected": " live",
+        "actual": null,
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 23,
+        "expected": " live",
+        "actual": null,
+        "expected_source": null,
+        "actual_source": null
+      },
+      "live": null,
+      "inside": null,
+      "entry": null,
+      "period": null,
+      "exact": false
+    },
+    "auth": {
+      "literal": null,
+      "physical": null,
+      "live": {
+        "token": 2097,
+        "word": " live",
+        "source": 26,
+        "form": null
+      },
+      "inside": {
+        "token": 315,
+        "word": " in",
+        "source": null,
+        "form": null
+      },
+      "entry": {
+        "token": 259,
+        "word": " t",
+        "source": 81,
+        "form": null
+      },
+      "period": {
+        "token": 16,
+        "word": ".",
+        "source": 88,
+        "form": null
+      },
+      "exact": true
+    },
+    "wrong": {
+      "literal": {
+        "index": 23,
+        "expected": " live",
+        "actual": null,
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 23,
+        "expected": " live",
+        "actual": null,
+        "expected_source": null,
+        "actual_source": null
+      },
+      "live": null,
+      "inside": null,
+      "entry": null,
+      "period": null,
+      "exact": false
+    }
+  },
+  {
+    "id": "0451043d3aaf088ab0bb3c71b1e267b083e184c738cd8e4bf70879149612c225",
+    "terminal": "home",
+    "gate": 21,
+    "order": [
+      "job",
+      "home"
+    ],
+    "owed": false,
+    "home": 70,
+    "actual_assistant_live": 24,
+    "foil": 148,
+    "baseline": {
+      "literal": {
+        "index": 33,
+        "expected": "<EOS>",
+        "actual": " You",
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 24,
+        "expected": " o",
+        "actual": " o",
+        "expected_source": 70,
+        "actual_source": null
+      },
+      "live": {
+        "token": 2097,
+        "word": " live",
+        "source": null,
+        "form": null
+      },
+      "inside": {
+        "token": 315,
+        "word": " in",
+        "source": null,
+        "form": null
+      },
+      "entry": {
+        "token": 332,
+        "word": " o",
+        "source": null,
+        "form": null
+      },
+      "period": null,
+      "exact": false
+    },
+    "auth": {
+      "literal": {
+        "index": 33,
+        "expected": "<EOS>",
+        "actual": " You",
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 24,
+        "expected": " o",
+        "actual": " o",
+        "expected_source": 70,
+        "actual_source": null
+      },
+      "live": {
+        "token": 2097,
+        "word": " live",
+        "source": 24,
+        "form": null
+      },
+      "inside": {
+        "token": 315,
+        "word": " in",
+        "source": null,
+        "form": null
+      },
+      "entry": {
+        "token": 332,
+        "word": " o",
+        "source": null,
+        "form": null
+      },
+      "period": null,
+      "exact": false
+    },
+    "wrong": {
+      "literal": {
+        "index": 33,
+        "expected": "<EOS>",
+        "actual": " You",
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 24,
+        "expected": " o",
+        "actual": " o",
+        "expected_source": 70,
+        "actual_source": null
+      },
+      "live": {
+        "token": 2097,
+        "word": " live",
+        "source": null,
+        "form": null
+      },
+      "inside": {
+        "token": 315,
+        "word": " in",
+        "source": null,
+        "form": null
+      },
+      "entry": {
+        "token": 332,
+        "word": " o",
+        "source": null,
+        "form": null
+      },
+      "period": null,
+      "exact": false
+    }
+  }
+]
