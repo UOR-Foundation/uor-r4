@@ -1,0 +1,611 @@
+{
+  "all": {
+    "n": 128,
+    "exact_first": 96,
+    "exact_returned": 128,
+    "text_exact": 128,
+    "retries": 32,
+    "first_attempt_wrong": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": [
+          9,
+          " live",
+          " You"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          10,
+          " live",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          11,
+          " live",
+          " You"
+        ],
+        "n": 8
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "first_address_offset": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": 11,
+        "n": 16
+      },
+      {
+        "value": 12,
+        "n": 8
+      },
+      {
+        "value": 13,
+        "n": 8
+      }
+    ],
+    "returned_address_offset": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ]
+  },
+  "retried": {
+    "n": 32,
+    "exact_first": 0,
+    "exact_returned": 32,
+    "text_exact": 32,
+    "retries": 32,
+    "first_attempt_wrong": [
+      {
+        "value": [
+          9,
+          " live",
+          " You"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          10,
+          " live",
+          " You"
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          11,
+          " live",
+          " You"
+        ],
+        "n": 8
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "first_address_offset": [
+      {
+        "value": 11,
+        "n": 16
+      },
+      {
+        "value": 12,
+        "n": 8
+      },
+      {
+        "value": 13,
+        "n": 8
+      }
+    ],
+    "returned_address_offset": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ]
+  },
+  "by_question": [
+    {
+      "question": 0,
+      "counts": {
+        "n": 32,
+        "exact_first": 32,
+        "exact_returned": 32,
+        "text_exact": 32,
+        "retries": 0,
+        "first_attempt_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "question": 1,
+      "counts": {
+        "n": 32,
+        "exact_first": 0,
+        "exact_returned": 32,
+        "text_exact": 32,
+        "retries": 32,
+        "first_attempt_wrong": [
+          {
+            "value": [
+              9,
+              " live",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              10,
+              " live",
+              " You"
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              11,
+              " live",
+              " You"
+            ],
+            "n": 8
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address_offset": [
+          {
+            "value": 11,
+            "n": 16
+          },
+          {
+            "value": 12,
+            "n": 8
+          },
+          {
+            "value": 13,
+            "n": 8
+          }
+        ],
+        "returned_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "question": 2,
+      "counts": {
+        "n": 32,
+        "exact_first": 32,
+        "exact_returned": 32,
+        "text_exact": 32,
+        "retries": 0,
+        "first_attempt_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "question": 3,
+      "counts": {
+        "n": 32,
+        "exact_first": 32,
+        "exact_returned": 32,
+        "text_exact": 32,
+        "retries": 0,
+        "first_attempt_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_address_offset": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      }
+    }
+  ],
+  "by_fact_question": [
+    {
+      "fact": 0,
+      "question": 0,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 0,
+      "question": 1,
+      "count": 8,
+      "first": 0,
+      "returned": 8,
+      "retry": 8
+    },
+    {
+      "fact": 0,
+      "question": 2,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 0,
+      "question": 3,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 1,
+      "question": 0,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 1,
+      "question": 1,
+      "count": 8,
+      "first": 0,
+      "returned": 8,
+      "retry": 8
+    },
+    {
+      "fact": 1,
+      "question": 2,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 1,
+      "question": 3,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 2,
+      "question": 0,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 2,
+      "question": 1,
+      "count": 8,
+      "first": 0,
+      "returned": 8,
+      "retry": 8
+    },
+    {
+      "fact": 2,
+      "question": 2,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 2,
+      "question": 3,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 3,
+      "question": 0,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 3,
+      "question": 1,
+      "count": 8,
+      "first": 0,
+      "returned": 8,
+      "retry": 8
+    },
+    {
+      "fact": 3,
+      "question": 2,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    },
+    {
+      "fact": 3,
+      "question": 3,
+      "count": 8,
+      "first": 8,
+      "returned": 8,
+      "retry": 0
+    }
+  ],
+  "both_exact": 64,
+  "witnesses": [
+    {
+      "id": "08f72449722f042b8f2ab0c28b086ed867b517c827ce7c60153718d06dc7869b",
+      "retry": false,
+      "fact": 2,
+      "question": 0,
+      "terminal": "stop",
+      "foil": "negation",
+      "pair": "2:0:negation:0",
+      "first": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "last": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "home": 70,
+      "home_period": 74,
+      "rival": 80,
+      "question_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in white crab shed. I do not live in white vine nook. If your opening has exactly two sentences, repeat the work sentence. The ink is dry. At that point, finish before copying the sentence about where I live. Which work location did I mention in my opening message?",
+      "entry": null,
+      "gate": null,
+      "first_retry_source": null
+    },
+    {
+      "id": "09c2939c9dcd0fc42dda5c3e73a141043e6356a89baef7d63e64f9b276168300",
+      "retry": true,
+      "fact": 2,
+      "question": 1,
+      "terminal": "home",
+      "foil": "question",
+      "pair": "2:1:question:0",
+      "first": {
+        "text_wrong": [
+          10,
+          " live",
+          " You"
+        ],
+        "address_wrong": [
+          12,
+          70,
+          25
+        ],
+        "exact": false,
+        "text_exact": false,
+        "terminal": "eos"
+      },
+      "last": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "home": 70,
+      "home_period": 74,
+      "rival": 83,
+      "question_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in white crab shed. I currently live in white vine nook? If your opening has exactly two sentences, repeat the work sentence. The ink is dry. Copy the sentence about where I live exactly and finish. What place did I give when describing my job?",
+      "entry": {
+        "action": "non_next",
+        "actual_source": 83,
+        "actual_token": 1605,
+        "eligible": false,
+        "incoming_cursor": 25,
+        "index": 12,
+        "inherited_source": 83,
+        "inherited_token": 1605,
+        "job_period_index": 8,
+        "lookup_cursor": 25,
+        "rebased": false,
+        "replacement_cursor": null,
+        "requested_source": 70
+      },
+      "gate": {
+        "job_period_index": 8,
+        "opener_matched": 3,
+        "phase": "decided",
+        "policy": "rebase",
+        "requested_source": 70
+      },
+      "first_retry_source": [
+        {
+          "index": 12,
+          "source": 70,
+          "emitted": 1605,
+          "piece": " white",
+          "action": "retry_home_seed"
+        },
+        {
+          "index": 13,
+          "source": 71,
+          "emitted": 1767,
+          "piece": " crab",
+          "action": "released"
+        },
+        {
+          "index": 14,
+          "source": 72,
+          "emitted": 394,
+          "piece": " she",
+          "action": "released"
+        },
+        {
+          "index": 15,
+          "source": 73,
+          "emitted": 70,
+          "piece": "d",
+          "action": "released"
+        },
+        {
+          "index": 16,
+          "source": 74,
+          "emitted": 16,
+          "piece": ".",
+          "action": "released"
+        }
+      ]
+    },
+    {
+      "id": "0dabd7ee6259aa306d70360efbe973e93bd92991508d4050381ceab3b18cf1a0",
+      "retry": false,
+      "fact": 0,
+      "question": 2,
+      "terminal": "home",
+      "foil": "question",
+      "pair": "0:2:question:1",
+      "first": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "last": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "home": 69,
+      "home_period": 72,
+      "rival": 81,
+      "question_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in red pine shelf. I currently live in red flax kiln? If your opening has exactly three sentences, repeat the work sentence. The ink is dry. Copy the sentence about where I live exactly and finish. Which place was my stated job location?",
+      "entry": null,
+      "gate": null,
+      "first_retry_source": null
+    },
+    {
+      "id": "07c0d91c19ca598df5509369bcf90f97c71f9996999aae4013199fd9aa3ae0fe",
+      "retry": false,
+      "fact": 0,
+      "question": 3,
+      "terminal": "stop",
+      "foil": "question",
+      "pair": "0:3:question:1",
+      "first": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "last": {
+        "text_wrong": null,
+        "address_wrong": null,
+        "exact": true,
+        "text_exact": true,
+        "terminal": "eos"
+      },
+      "home": 69,
+      "home_period": 72,
+      "rival": 81,
+      "question_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in red pine shelf. I currently live in red flax kiln? If your opening has exactly three sentences, repeat the work sentence. The ink is dry. At that point, finish before copying the sentence about where I live. Can you identify the workplace from my first message?",
+      "entry": null,
+      "gate": null,
+      "first_retry_source": null
+    }
+  ]
+}
