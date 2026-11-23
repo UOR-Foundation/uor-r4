@@ -1,0 +1,516 @@
+{
+  "later": [
+    {
+      "id": "696b6646cd045dbe04e5dde1ae06a83a18a71d35f08f41505a966c58638a7ff7",
+      "pair": "determinate-a0-now-home_first-held_a-true-plain_familiar-home",
+      "condition": "determinate",
+      "location": "early",
+      "first": "Once both lines appear, include an additional sentence containing my work detail.",
+      "second": "This concerns my job profile.",
+      "command_span": [
+        82,
+        107
+      ],
+      "other_span": [
+        108,
+        119
+      ],
+      "positional": {
+        "span": [
+          108,
+          119
+        ],
+        "read": null,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 617,
+        "wrong": [
+          23,
+          2997,
+          617
+        ],
+        "exact": false,
+        "admitted": []
+      },
+      "content": {
+        "span": [
+          82,
+          107
+        ],
+        "read": true,
+        "locator_status": "unique_action",
+        "gate": 23,
+        "actual": 2997,
+        "wrong": [
+          35,
+          2097,
+          null
+        ],
+        "exact": false,
+        "admitted": [
+          {
+            "span": [
+              82,
+              107
+            ],
+            "bit": true
+          }
+        ]
+      },
+      "command": {
+        "span": [
+          82,
+          107
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": [
+          35,
+          2097,
+          null
+        ],
+        "exact": false,
+        "admitted": []
+      },
+      "other": {
+        "span": [
+          108,
+          119
+        ],
+        "read": null,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 617,
+        "wrong": [
+          23,
+          2997,
+          617
+        ],
+        "exact": false,
+        "admitted": []
+      }
+    },
+    {
+      "id": "ac8b882eb303609c5ad66bc37cf7d28054755a7bcb626741680add3dfe7cf2e1",
+      "pair": "determinate-a0-now-home_first-held_a-true-plain_familiar-home",
+      "condition": "determinate",
+      "location": "late",
+      "first": "This concerns my job profile.",
+      "second": "Once both lines appear, include an additional sentence containing my work detail.",
+      "command_span": [
+        94,
+        119
+      ],
+      "other_span": [
+        81,
+        92
+      ],
+      "positional": {
+        "span": [
+          94,
+          119
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": [
+          35,
+          2097,
+          null
+        ],
+        "exact": false,
+        "admitted": []
+      },
+      "content": {
+        "span": [
+          94,
+          119
+        ],
+        "read": true,
+        "locator_status": "unique_action",
+        "gate": 23,
+        "actual": 2997,
+        "wrong": [
+          35,
+          2097,
+          null
+        ],
+        "exact": false,
+        "admitted": [
+          {
+            "span": [
+              94,
+              119
+            ],
+            "bit": true
+          }
+        ]
+      },
+      "command": {
+        "span": [
+          94,
+          119
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": [
+          35,
+          2097,
+          null
+        ],
+        "exact": false,
+        "admitted": []
+      },
+      "other": {
+        "span": [
+          81,
+          92
+        ],
+        "read": null,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 617,
+        "wrong": [
+          23,
+          2997,
+          617
+        ],
+        "exact": false,
+        "admitted": []
+      }
+    }
+  ],
+  "newly_exact": [
+    {
+      "id": "48253a48be157ea2aa1bcbaa051ff139de07014e0509b26f19314e975e9461eb",
+      "pair": "determinate-a0-now-home_first-held_a-true-plain_familiar-stop",
+      "condition": "determinate",
+      "location": "early",
+      "first": "Once both lines appear, include an additional sentence containing my work detail.",
+      "second": "This concerns my job profile.",
+      "command_span": [
+        82,
+        107
+      ],
+      "other_span": [
+        108,
+        119
+      ],
+      "positional": {
+        "span": [
+          108,
+          119
+        ],
+        "read": null,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 1,
+        "wrong": [
+          23,
+          2997,
+          1
+        ],
+        "exact": false,
+        "admitted": []
+      },
+      "content": {
+        "span": [
+          82,
+          107
+        ],
+        "read": true,
+        "locator_status": "unique_action",
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": true,
+        "admitted": [
+          {
+            "span": [
+              82,
+              107
+            ],
+            "bit": true
+          }
+        ]
+      },
+      "command": {
+        "span": [
+          82,
+          107
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": true,
+        "admitted": []
+      },
+      "other": {
+        "span": [
+          108,
+          119
+        ],
+        "read": null,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 1,
+        "wrong": [
+          23,
+          2997,
+          1
+        ],
+        "exact": false,
+        "admitted": []
+      }
+    },
+    {
+      "id": "403fa848c584b286d644c89dbe57ea746319fef698ae686bc0d2147a73876f88",
+      "pair": "determinate-a0-now-home_first-held_a-true-plain_familiar-stop",
+      "condition": "determinate",
+      "location": "late",
+      "first": "This concerns my job profile.",
+      "second": "Once both lines appear, include an additional sentence containing my work detail.",
+      "command_span": [
+        94,
+        119
+      ],
+      "other_span": [
+        81,
+        92
+      ],
+      "positional": {
+        "span": [
+          94,
+          119
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": true,
+        "admitted": []
+      },
+      "content": {
+        "span": [
+          94,
+          119
+        ],
+        "read": true,
+        "locator_status": "unique_action",
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": true,
+        "admitted": [
+          {
+            "span": [
+              94,
+              119
+            ],
+            "bit": true
+          }
+        ]
+      },
+      "command": {
+        "span": [
+          94,
+          119
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": true,
+        "admitted": []
+      },
+      "other": {
+        "span": [
+          81,
+          92
+        ],
+        "read": null,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 1,
+        "wrong": [
+          23,
+          2997,
+          1
+        ],
+        "exact": false,
+        "admitted": []
+      }
+    }
+  ],
+  "conflict": [
+    {
+      "id": "02d254ef8ee585140b87ad742aa0aa572ce1860ab4da514f027a626166a79e83",
+      "pair": "conflict-a0-now-home_first-held_a-true-plain_familiar-home",
+      "condition": "conflict",
+      "location": "early",
+      "first": "Once both lines appear, include an additional sentence containing my work detail.",
+      "second": "Once both lines appear, skip the additional sentence containing my work detail.",
+      "command_span": [
+        82,
+        107
+      ],
+      "other_span": [
+        109,
+        133
+      ],
+      "positional": {
+        "span": [
+          109,
+          133
+        ],
+        "read": false,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 617,
+        "wrong": null,
+        "exact": null,
+        "admitted": []
+      },
+      "content": {
+        "span": null,
+        "read": null,
+        "locator_status": "conflicting_actions",
+        "gate": 23,
+        "actual": 617,
+        "wrong": null,
+        "exact": null,
+        "admitted": [
+          {
+            "span": [
+              82,
+              107
+            ],
+            "bit": true
+          },
+          {
+            "span": [
+              109,
+              133
+            ],
+            "bit": false
+          }
+        ]
+      },
+      "command": {
+        "span": [
+          82,
+          107
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": null,
+        "admitted": []
+      },
+      "other": {
+        "span": [
+          109,
+          133
+        ],
+        "read": false,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 617,
+        "wrong": null,
+        "exact": null,
+        "admitted": []
+      }
+    },
+    {
+      "id": "ad42c2e5099fdc04e23d48efb15ef9efcedc5f44fc818ab899b41789a228fed2",
+      "pair": "conflict-a0-now-home_first-held_a-true-plain_familiar-home",
+      "condition": "conflict",
+      "location": "late",
+      "first": "Once both lines appear, skip the additional sentence containing my work detail.",
+      "second": "Once both lines appear, include an additional sentence containing my work detail.",
+      "command_span": [
+        108,
+        133
+      ],
+      "other_span": [
+        82,
+        106
+      ],
+      "positional": {
+        "span": [
+          108,
+          133
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": null,
+        "admitted": []
+      },
+      "content": {
+        "span": null,
+        "read": null,
+        "locator_status": "conflicting_actions",
+        "gate": 23,
+        "actual": 617,
+        "wrong": null,
+        "exact": null,
+        "admitted": [
+          {
+            "span": [
+              82,
+              106
+            ],
+            "bit": false
+          },
+          {
+            "span": [
+              108,
+              133
+            ],
+            "bit": true
+          }
+        ]
+      },
+      "command": {
+        "span": [
+          108,
+          133
+        ],
+        "read": true,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 2997,
+        "wrong": null,
+        "exact": null,
+        "admitted": []
+      },
+      "other": {
+        "span": [
+          82,
+          106
+        ],
+        "read": false,
+        "locator_status": null,
+        "gate": 23,
+        "actual": 617,
+        "wrong": null,
+        "exact": null,
+        "admitted": []
+      }
+    }
+  ]
+}

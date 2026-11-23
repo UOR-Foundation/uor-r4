@@ -1,0 +1,26 @@
+{
+  "counts": [
+    {
+      "condition": "conflict",
+      "position": "early",
+      "rows": 64
+    },
+    {
+      "condition": "conflict",
+      "position": "late",
+      "rows": 64
+    },
+    {
+      "condition": "determinate",
+      "position": "early",
+      "rows": 512
+    },
+    {
+      "condition": "determinate",
+      "position": "late",
+      "rows": 512
+    }
+  ],
+  "rows": 1152,
+  "pairs": 576
+}

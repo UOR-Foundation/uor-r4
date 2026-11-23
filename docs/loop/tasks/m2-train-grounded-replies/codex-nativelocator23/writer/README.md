@@ -1,0 +1,5 @@
+# Content selection in the integer serving diagnostic
+
+The [source patch](writer.patch) applies to the sealed [clause-address writer](../../codex-clausespan23/writer/README.md). The added mode enumerates complete period-delimited candidate sentences in the current user's content before the terminal instruction. It retains each physical token interval and runs the existing scope, action, count, negation and job-reference binding rules on the interval. Exactly one non-null result supplies a bit and source span. Two admitted opposing bits produce a conflict receipt. Multiple admitted spans with the same bit also abstain. A grammar rejection can be visible as an unresolved command or as an unsupported scope before head recognition.
+
+Wick verified 124 runtime tests and all 46 inherited CLI policies on four earlier fixtures. The two inherited address controls replayed as well. This change instruments the research serving path. The artifact, copy writer, bit consumer and token generator are inherited. [Candidate seal](CANDIDATE.sha256) · [Build](build-wick.sh) · [Old-fixture calibration](calibrate-wick.sh)

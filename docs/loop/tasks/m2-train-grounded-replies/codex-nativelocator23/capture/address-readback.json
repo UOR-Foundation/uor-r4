@@ -1,0 +1,13 @@
+{
+  "rows": 1152,
+  "location_twins": 576,
+  "matching_gold_facts_sources_history_and_exterior": 576,
+  "exact_primary_addresses": 1152,
+  "exact_other_addresses": 1152,
+  "exact_first_addresses": 1152,
+  "exact_second_addresses": 1152,
+  "primary_standalone_leading_space": 320,
+  "other_standalone_leading_space": 64,
+  "min_prompt_tokens": 141,
+  "max_prompt_tokens": 178
+}
