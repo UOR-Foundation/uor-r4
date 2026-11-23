@@ -73,4 +73,4 @@ Every gate below is evaluated on the deterministic **held-out `val.jsonl` v2 spl
 
 ## Fitness review
 
-Pending non-author fresh-context `pro` review at `PREP.md` commit SHA.
+TEST FITNESS: FIT — reviewed at a57f0a8a64f2c07330f0c7d0bb1fcdc5d439099f by fresh-context research subagent 532b3052-77b9-49f1-a8a8-4d4b304627d6
