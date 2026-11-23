@@ -1,0 +1,263 @@
+{
+  "retried": 24,
+  "facts": [
+    {
+      "value": 1,
+      "n": 24
+    }
+  ],
+  "first_entry_action": [
+    {
+      "value": null,
+      "n": 24
+    }
+  ],
+  "retry_entry_action": [
+    {
+      "value": "non_next",
+      "n": 24
+    }
+  ],
+  "retry_gate_opener_matched": [
+    {
+      "value": 3,
+      "n": 24
+    }
+  ],
+  "retry_entry_eligible": [
+    {
+      "value": false,
+      "n": 24
+    }
+  ],
+  "retry_reads_foil": 24,
+  "example": {
+    "id": "05c449c62e162fbfcbb21b8268b60337af178eaf7ec6383cb2d3bccea0ac5a18",
+    "passes": [
+      {
+        "terminal": "eos",
+        "hand": null,
+        "gate": {
+          "job_period_index": null,
+          "opener_matched": 0,
+          "phase": "dormant",
+          "policy": "rebase",
+          "requested_source": 68
+        },
+        "entry": null,
+        "steps": [
+          {
+            "index": 0,
+            "piece": " Your",
+            "source": null,
+            "kind": 0,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "piece": " job",
+            "source": 157,
+            "kind": 0,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "piece": " des",
+            "source": 151,
+            "kind": 0,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "piece": "c",
+            "source": 152,
+            "kind": 1,
+            "action": "opener_mismatch"
+          },
+          {
+            "index": 4,
+            "piece": "ri",
+            "source": 153,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 5,
+            "piece": "b",
+            "source": 154,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 6,
+            "piece": "ing",
+            "source": 155,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 7,
+            "piece": " gold",
+            "source": 11,
+            "kind": 0,
+            "action": "released"
+          },
+          {
+            "index": 8,
+            "piece": " paper",
+            "source": 12,
+            "kind": 0,
+            "action": "released"
+          },
+          {
+            "index": 9,
+            "piece": " mill",
+            "source": 13,
+            "kind": 0,
+            "action": "released"
+          },
+          {
+            "index": 10,
+            "piece": ".",
+            "source": 14,
+            "kind": 0,
+            "action": "released"
+          },
+          {
+            "index": 11,
+            "piece": " You",
+            "source": 21,
+            "kind": 0,
+            "action": "released"
+          },
+          {
+            "index": 12,
+            "piece": " live",
+            "source": 22,
+            "kind": 1,
+            "action": "released"
+          }
+        ]
+      },
+      {
+        "terminal": "cap",
+        "hand": null,
+        "gate": {
+          "job_period_index": 6,
+          "opener_matched": 3,
+          "phase": "decided",
+          "policy": "rebase",
+          "requested_source": 68
+        },
+        "entry": {
+          "action": "non_next",
+          "actual_source": 79,
+          "actual_token": 2551,
+          "eligible": false,
+          "incoming_cursor": 23,
+          "index": 10,
+          "inherited_source": 79,
+          "inherited_token": 2551,
+          "job_period_index": 6,
+          "lookup_cursor": 23,
+          "rebased": false,
+          "replacement_cursor": null,
+          "requested_source": 68
+        },
+        "steps": [
+          {
+            "index": 0,
+            "piece": " Your",
+            "source": null,
+            "kind": 0,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "piece": " job",
+            "source": 157,
+            "kind": 0,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "piece": " is",
+            "source": 10,
+            "kind": 0,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "piece": " gold",
+            "source": 11,
+            "kind": 1,
+            "action": "entry_latch"
+          },
+          {
+            "index": 4,
+            "piece": " paper",
+            "source": 12,
+            "kind": 1,
+            "action": "continue"
+          },
+          {
+            "index": 5,
+            "piece": " mill",
+            "source": 13,
+            "kind": 0,
+            "action": "continue"
+          },
+          {
+            "index": 6,
+            "piece": ".",
+            "source": 14,
+            "kind": 0,
+            "action": "continue"
+          },
+          {
+            "index": 7,
+            "piece": " You",
+            "source": 21,
+            "kind": 0,
+            "action": "released"
+          },
+          {
+            "index": 8,
+            "piece": " live",
+            "source": 22,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 9,
+            "piece": " in",
+            "source": 23,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 10,
+            "piece": " gold",
+            "source": 79,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 11,
+            "piece": " pine",
+            "source": 80,
+            "kind": 1,
+            "action": "released"
+          },
+          {
+            "index": 12,
+            "piece": " yard",
+            "source": 81,
+            "kind": 1,
+            "action": "released"
+          }
+        ]
+      }
+    ]
+  }
+}

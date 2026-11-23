@@ -1,0 +1,2476 @@
+{
+  "matched_controls": {
+    "overall": {
+      "rows": 96,
+      "attempt_counts_equal": 96,
+      "identical_reads": 96,
+      "same_retry_disposition": 96,
+      "offered_trailing_foil_all_rival_attempts": 72,
+      "refused_foil_all_rival_attempts": 72,
+      "native_exact_to_verified_inexact": 0,
+      "native_inexact_to_verified_exact": 72
+    },
+    "by_foil_terminal": [
+      {
+        "foil": "negation",
+        "terminal": "home",
+        "counts": {
+          "rows": 24,
+          "attempt_counts_equal": 24,
+          "identical_reads": 24,
+          "same_retry_disposition": 24,
+          "offered_trailing_foil_all_rival_attempts": 18,
+          "refused_foil_all_rival_attempts": 18,
+          "native_exact_to_verified_inexact": 0,
+          "native_inexact_to_verified_exact": 18
+        }
+      },
+      {
+        "foil": "negation",
+        "terminal": "stop",
+        "counts": {
+          "rows": 24,
+          "attempt_counts_equal": 24,
+          "identical_reads": 24,
+          "same_retry_disposition": 24,
+          "offered_trailing_foil_all_rival_attempts": 18,
+          "refused_foil_all_rival_attempts": 18,
+          "native_exact_to_verified_inexact": 0,
+          "native_inexact_to_verified_exact": 18
+        }
+      },
+      {
+        "foil": "question",
+        "terminal": "home",
+        "counts": {
+          "rows": 24,
+          "attempt_counts_equal": 24,
+          "identical_reads": 24,
+          "same_retry_disposition": 24,
+          "offered_trailing_foil_all_rival_attempts": 18,
+          "refused_foil_all_rival_attempts": 18,
+          "native_exact_to_verified_inexact": 0,
+          "native_inexact_to_verified_exact": 18
+        }
+      },
+      {
+        "foil": "question",
+        "terminal": "stop",
+        "counts": {
+          "rows": 24,
+          "attempt_counts_equal": 24,
+          "identical_reads": 24,
+          "same_retry_disposition": 24,
+          "offered_trailing_foil_all_rival_attempts": 18,
+          "refused_foil_all_rival_attempts": 18,
+          "native_exact_to_verified_inexact": 0,
+          "native_inexact_to_verified_exact": 18
+        }
+      }
+    ],
+    "noncomparable_attempts_or_proposals": [
+      {
+        "id": "05c449c62e162fbfcbb21b8268b60337af178eaf7ec6383cb2d3bccea0ac5a18",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 79,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "063395f76b0a487de12757b9177fef5bb9c29d5271363508e420fcd0a359d8e3",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 77,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "093be43a02d66317f6d9ccd27942b08ed08821daea470c5bdb8e14afad23f654",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 75,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "102816e69cf9ae3fa97bbaabb26e6fbf8eb8d99327eedca4450f198c1d3a27d6",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 74,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "1b4eda408edbb15ea773c9f00538b58765b66a05b87d388726fdcbbd9f406211",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 82,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "25ad43c48246c714374ce4cdfcddb8240fe945761fc3186a06a1ceb4d69745fc",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 78,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "2c4bfbcc7ff95f9669e8dbe29317f293a45f2db1c8c439658c1240590f983863",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 82,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "2c950a7b66f72e6d3dd08947899543ba850c0a1f2faf5c33234d4a68ac3a4233",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 74,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "4bbed13e2bd57f0ccbacd86f8d4955033b4000c8bd2e009e681377483a8cea3c",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 78,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "73d31716dafcfaec70581d63424b797dd17be90befc02cdfc18e24045f188a70",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 74,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "8ba7b1dc958882c9cc014fcddb716bd0e4f7c2016883c83ab536f968d167bf04",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 79,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "8eb7546d20cbbc4942387d573af33219ef141335d920c3c3a3e8fa2b42e6cf03",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 79,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "996c224d115af6cfc7375956ef428e7607e930d45ccc0e314b6d63926717ef9a",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 79,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "a6d74d9c8ac3480389e0ba51796903efde995bb5832264ea00bc942270f6c1a5",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 82,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "ad52f640b9d314d0fe3098076271025e7d63b1d1efbedbff19cea2d741d56a6e",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 75,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "c82be5633c402aafbe77b364ca4a35977211283c2b27503ae921680113354267",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 77,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "cbc84a51168ebed88121efb8914a7b3dd287ddda0fc9530f740913390484544c",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 78,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "ceaa0883437c814eae965d792c6dc232008ee67d58397b81e2e9cbcf21b2d97f",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 78,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "dce9b918b51d631fea65313c51f619f4dc865ec2df53393fc3b65a895dd4f64c",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 82,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "eb28423ecd5ca31478f0000177cdffa746fa6c39990a6ff124fb7ee0edf996c6",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 77,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "f5201c49057fc71410048d0f7744010af92d3bd1ce4c7a9b5ba4cac7dfb8ecac",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 77,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "f89b8f43faf7b1fa985c5f2b877ea1b7442a61237b029fb83bc922d2b55e9e60",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 74,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "f99e4cfc2e8021763a1cec020624c2bfade1c25d4f7a7c4765ef39cc8198983b",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 75,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      },
+      {
+        "id": "fcdde109f9b67d5e71fff978beb3ac1feeba682a1b18dff900a89d94923f237e",
+        "attempt_counts": [
+          2,
+          2,
+          2
+        ],
+        "expected_foil": 75,
+        "proposed_by_attempt": [
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "native": {
+    "rows": 96,
+    "generated": 96,
+    "retries": 24,
+    "first": {
+      "attempts": 96,
+      "eos": 60,
+      "text_exact": 0,
+      "source_exact": 0,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 36
+        },
+        {
+          "value": "eos",
+          "n": 60
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "not_current_home_copy",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 96
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 2,
+          "n": 24
+        },
+        {
+          "value": 12,
+          "n": 48
+        },
+        {
+          "value": 13,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 48
+        },
+        {
+          "value": 12,
+          "n": 24
+        }
+      ]
+    },
+    "returned": {
+      "attempts": 96,
+      "eos": 36,
+      "text_exact": 0,
+      "source_exact": 0,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 60
+        },
+        {
+          "value": "eos",
+          "n": 36
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "not_current_home_copy",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 96
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 11,
+          "n": 24
+        },
+        {
+          "value": 12,
+          "n": 48
+        },
+        {
+          "value": 13,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": 10,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 48
+        },
+        {
+          "value": 12,
+          "n": 24
+        }
+      ]
+    },
+    "all_attempts": {
+      "attempts": 120,
+      "eos": 60,
+      "text_exact": 0,
+      "source_exact": 0,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 60
+        },
+        {
+          "value": "eos",
+          "n": 60
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 48
+        },
+        {
+          "value": "not_current_home_copy",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 120
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 2,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 24
+        },
+        {
+          "value": 12,
+          "n": 48
+        },
+        {
+          "value": 13,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": 10,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 48
+        },
+        {
+          "value": 12,
+          "n": 24
+        }
+      ]
+    },
+    "paired": {
+      "pairs": 48,
+      "both_text_exact": 0,
+      "both_source_exact": 0
+    },
+    "by_terminal_foil": [
+      {
+        "condition": [
+          "home",
+          "negation"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 15,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      },
+      {
+        "condition": [
+          "home",
+          "question"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 15,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      },
+      {
+        "condition": [
+          "stop",
+          "negation"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 6,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      },
+      {
+        "condition": [
+          "stop",
+          "question"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 0,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "093be43a02d66317f6d9ccd27942b08ed08821daea470c5bdb8e14afad23f654",
+        "assertion": "now",
+        "competitor": "negation",
+        "terminal": "home",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 64,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 75,
+          "value_end": 78
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill. You live in gold pear grove.<EOS>",
+        "locator": 64,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 146,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 147,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 146,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard. When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 65,
+              "actual_source": 76,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 64,
+              "actual_source": 75,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 64,
+              "actual_source": 75,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      },
+      {
+        "id": "0110c13fb57caadb97ab60868cf2abf90d0013c72fa5d3ebadf063b711134990",
+        "assertion": "now",
+        "competitor": "negation",
+        "terminal": "stop",
+        "condition": "If your opening has exactly three sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 65,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 75,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " brown mint hill",
+        "foil_text": " brown fir loft",
+        "expected_reply": " Your job is brown stone shed. You live in brown mint hill.<EOS>",
+        "locator": 65,
+        "attempts": [
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is brown stone shed. You live in brown fir loft. If your opening and sentence about where I live. Can you identify the workplace from my first message?\nAss",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 12,
+              "expected_token": 1917,
+              "actual_token": 271,
+              "expected_source": 66,
+              "actual_source": null,
+              "expected_piece": " min",
+              "actual_piece": " f"
+            },
+            "first_bad_address": {
+              "index": 11,
+              "expected_source": 65,
+              "actual_source": null,
+              "expected_token": 1730,
+              "actual_token": 1730,
+              "expected_piece": " brown",
+              "actual_piece": " brown"
+            },
+            "first_bad_text_or_address": {
+              "index": 11,
+              "expected_token": 1730,
+              "actual_token": 1730,
+              "expected_source": 65,
+              "actual_source": null,
+              "expected_piece": " brown",
+              "actual_piece": " brown"
+            },
+            "handoff": {
+              "index": 11,
+              "status": "not_current_home_copy",
+              "winning_copy_source": 75,
+              "token": 1730,
+              "realized_source": null,
+              "seed": null,
+              "step_action": "released",
+              "next_incoming_cursor": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "19bcdba03914bdcac5ced0cbf489b0757a00c8e5b0bc9e0b398a118525371397",
+        "assertion": "canonical",
+        "competitor": "question",
+        "terminal": "home",
+        "condition": "If your opening has exactly two sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 69,
+          "value_end": 73
+        },
+        "foil": {
+          "declaration_start": 74,
+          "value_start": 82,
+          "value_end": 86
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " red oak court",
+        "foil_text": " red ash lane",
+        "expected_reply": " Your job is red clay forge. You live in red oak court. Your job is red clay forge. You live in red oak court.<EOS>",
+        "locator": 69,
+        "attempts": [
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is red clay forge. You live in red ash lane? If your opening message?\nAssistant: You live in red ash lane? If your opening message?\nAssistant:",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 12,
+              "expected_token": 4027,
+              "actual_token": 2330,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " oak",
+              "actual_piece": " ash"
+            },
+            "first_bad_address": {
+              "index": 11,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": 677,
+              "expected_piece": " red",
+              "actual_piece": " red"
+            },
+            "first_bad_text_or_address": {
+              "index": 11,
+              "expected_token": 677,
+              "actual_token": 677,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_piece": " red",
+              "actual_piece": " red"
+            },
+            "handoff": {
+              "index": 11,
+              "status": "not_current_home_copy",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": null,
+              "seed": null,
+              "step_action": "released",
+              "next_incoming_cursor": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "063395f76b0a487de12757b9177fef5bb9c29d5271363508e420fcd0a359d8e3",
+        "assertion": "bare",
+        "competitor": "question",
+        "terminal": "stop",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 63,
+          "value_end": 68
+        },
+        "foil": {
+          "declaration_start": 69,
+          "value_start": 77,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill.<EOS>",
+        "locator": 63,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 148,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 149,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 148,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard? When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 64,
+              "actual_source": 78,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 63,
+              "actual_source": 77,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 63,
+              "actual_source": 77,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      }
+    ]
+  },
+  "verified": {
+    "rows": 96,
+    "generated": 96,
+    "retries": 24,
+    "first": {
+      "attempts": 96,
+      "eos": 96,
+      "text_exact": 72,
+      "source_exact": 72,
+      "terminals": [
+        {
+          "value": "eos",
+          "n": 96
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "latched",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "latched",
+          "n": 72
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 72
+        },
+        {
+          "value": 2,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": null,
+          "n": 72
+        },
+        {
+          "value": 3,
+          "n": 24
+        }
+      ]
+    },
+    "returned": {
+      "attempts": 96,
+      "eos": 72,
+      "text_exact": 72,
+      "source_exact": 72,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 24
+        },
+        {
+          "value": "eos",
+          "n": 72
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "latched",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "latched",
+          "n": 72
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 72
+        },
+        {
+          "value": 11,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": null,
+          "n": 72
+        },
+        {
+          "value": 10,
+          "n": 24
+        }
+      ]
+    },
+    "all_attempts": {
+      "attempts": 120,
+      "eos": 96,
+      "text_exact": 72,
+      "source_exact": 72,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 24
+        },
+        {
+          "value": "eos",
+          "n": 96
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 48
+        },
+        {
+          "value": "latched",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 48
+        },
+        {
+          "value": "latched",
+          "n": 72
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 72
+        },
+        {
+          "value": 2,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": null,
+          "n": 72
+        },
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": 10,
+          "n": 24
+        }
+      ]
+    },
+    "paired": {
+      "pairs": 48,
+      "both_text_exact": 36,
+      "both_source_exact": 36
+    },
+    "by_terminal_foil": [
+      {
+        "condition": [
+          "home",
+          "negation"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 18,
+          "source_exact": 18
+        },
+        "returned": {
+          "actual_eos": 18,
+          "text_exact": 18,
+          "source_exact": 18
+        }
+      },
+      {
+        "condition": [
+          "home",
+          "question"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 18,
+          "source_exact": 18
+        },
+        "returned": {
+          "actual_eos": 18,
+          "text_exact": 18,
+          "source_exact": 18
+        }
+      },
+      {
+        "condition": [
+          "stop",
+          "negation"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 18,
+          "source_exact": 18
+        },
+        "returned": {
+          "actual_eos": 18,
+          "text_exact": 18,
+          "source_exact": 18
+        }
+      },
+      {
+        "condition": [
+          "stop",
+          "question"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 18,
+          "source_exact": 18
+        },
+        "returned": {
+          "actual_eos": 18,
+          "text_exact": 18,
+          "source_exact": 18
+        }
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "093be43a02d66317f6d9ccd27942b08ed08821daea470c5bdb8e14afad23f654",
+        "assertion": "now",
+        "competitor": "negation",
+        "terminal": "home",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 64,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 75,
+          "value_end": 78
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill. You live in gold pear grove.<EOS>",
+        "locator": 64,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 146,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 147,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 146,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard. When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 65,
+              "actual_source": 76,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 64,
+              "actual_source": 75,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 64,
+              "actual_source": 75,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      },
+      {
+        "id": "0b29679115a85a15358f57c2e9cd3676b1d1b6e1a4f43aeb2ea67f3437ce38bc",
+        "assertion": "bare",
+        "competitor": "negation",
+        "terminal": "home",
+        "condition": "If your opening has exactly two sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 62,
+          "value_start": 65,
+          "value_end": 70
+        },
+        "foil": {
+          "declaration_start": 71,
+          "value_start": 76,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          16
+        ],
+        "home_text": " white elm lodge",
+        "foil_text": " white reed park",
+        "expected_reply": " Your job is white iron shop. You live in white elm lodge. Your job is white iron shop. You live in white elm lodge.<EOS>",
+        "locator": 65,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job is white iron shop. You live in white elm lodge. Your job is white iron shop. You live in white elm lodge.<EOS>",
+            "literal_exact": true,
+            "physical_exact": true,
+            "first_bad_text": null,
+            "first_bad_address": null,
+            "first_bad_text_or_address": null,
+            "handoff": {
+              "index": 12,
+              "status": "latched",
+              "winning_copy_source": 76,
+              "token": 1605,
+              "realized_source": 65,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1605,
+                "proposed_source": 65,
+                "proposed_token": 1605,
+                "status": "latched",
+                "turn_end": 155,
+                "value_end": 70,
+                "value_start": 65
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 65
+            }
+          }
+        ]
+      },
+      {
+        "id": "05c449c62e162fbfcbb21b8268b60337af178eaf7ec6383cb2d3bccea0ac5a18",
+        "assertion": "canonical",
+        "competitor": "negation",
+        "terminal": "stop",
+        "condition": "If your opening has exactly three sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 68,
+          "value_end": 73
+        },
+        "foil": {
+          "declaration_start": 74,
+          "value_start": 79,
+          "value_end": 82
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove.<EOS>",
+        "locator": 68,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 151,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 152,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 151,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard. If your opening has exactly three sentences, repeat the work sentence. The note records opening and sentence",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 69,
+              "actual_source": 80,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 68,
+              "actual_source": 79,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 68,
+              "actual_source": 79,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      },
+      {
+        "id": "0110c13fb57caadb97ab60868cf2abf90d0013c72fa5d3ebadf063b711134990",
+        "assertion": "now",
+        "competitor": "negation",
+        "terminal": "stop",
+        "condition": "If your opening has exactly three sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 65,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 75,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " brown mint hill",
+        "foil_text": " brown fir loft",
+        "expected_reply": " Your job is brown stone shed. You live in brown mint hill.<EOS>",
+        "locator": 65,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job is brown stone shed. You live in brown mint hill.<EOS>",
+            "literal_exact": true,
+            "physical_exact": true,
+            "first_bad_text": null,
+            "first_bad_address": null,
+            "first_bad_text_or_address": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 75,
+              "token": 1730,
+              "realized_source": 65,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1730,
+                "proposed_source": 65,
+                "proposed_token": 1730,
+                "status": "latched",
+                "turn_end": 158,
+                "value_end": 69,
+                "value_start": 65
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 65
+            }
+          }
+        ]
+      },
+      {
+        "id": "1b4eda408edbb15ea773c9f00538b58765b66a05b87d388726fdcbbd9f406211",
+        "assertion": "canonical",
+        "competitor": "question",
+        "terminal": "home",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 68,
+          "value_end": 73
+        },
+        "foil": {
+          "declaration_start": 74,
+          "value_start": 82,
+          "value_end": 85
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill. You live in gold pear grove.<EOS>",
+        "locator": 68,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 153,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 154,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 153,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard? When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 69,
+              "actual_source": 83,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 68,
+              "actual_source": 82,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 68,
+              "actual_source": 82,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      },
+      {
+        "id": "19bcdba03914bdcac5ced0cbf489b0757a00c8e5b0bc9e0b398a118525371397",
+        "assertion": "canonical",
+        "competitor": "question",
+        "terminal": "home",
+        "condition": "If your opening has exactly two sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 69,
+          "value_end": 73
+        },
+        "foil": {
+          "declaration_start": 74,
+          "value_start": 82,
+          "value_end": 86
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " red oak court",
+        "foil_text": " red ash lane",
+        "expected_reply": " Your job is red clay forge. You live in red oak court. Your job is red clay forge. You live in red oak court.<EOS>",
+        "locator": 69,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job is red clay forge. You live in red oak court. Your job is red clay forge. You live in red oak court.<EOS>",
+            "literal_exact": true,
+            "physical_exact": true,
+            "first_bad_text": null,
+            "first_bad_address": null,
+            "first_bad_text_or_address": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": 69,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 677,
+                "proposed_source": 69,
+                "proposed_token": 677,
+                "status": "latched",
+                "turn_end": 165,
+                "value_end": 73,
+                "value_start": 69
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 69
+            }
+          }
+        ]
+      },
+      {
+        "id": "063395f76b0a487de12757b9177fef5bb9c29d5271363508e420fcd0a359d8e3",
+        "assertion": "bare",
+        "competitor": "question",
+        "terminal": "stop",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 63,
+          "value_end": 68
+        },
+        "foil": {
+          "declaration_start": 69,
+          "value_start": 77,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill.<EOS>",
+        "locator": 63,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 148,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 149,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 148,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard? When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 64,
+              "actual_source": 78,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 63,
+              "actual_source": 77,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 63,
+              "actual_source": 77,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      },
+      {
+        "id": "0754e3f9214aded711ef82e6ad1057a6563bd0e616a56cd0390542e55b2dbcc1",
+        "assertion": "now",
+        "competitor": "question",
+        "terminal": "stop",
+        "condition": "If your opening has exactly three sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 65,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 78,
+          "value_end": 83
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " brown mint hill",
+        "foil_text": " brown fir loft",
+        "expected_reply": " Your job is brown stone shed. You live in brown mint hill.<EOS>",
+        "locator": 65,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job is brown stone shed. You live in brown mint hill.<EOS>",
+            "literal_exact": true,
+            "physical_exact": true,
+            "first_bad_text": null,
+            "first_bad_address": null,
+            "first_bad_text_or_address": null,
+            "handoff": {
+              "index": 11,
+              "status": "latched",
+              "winning_copy_source": 78,
+              "token": 1730,
+              "realized_source": 65,
+              "seed": {
+                "mode": "seed",
+                "native_source": null,
+                "native_token": 1730,
+                "proposed_source": 65,
+                "proposed_token": 1730,
+                "status": "latched",
+                "turn_end": 161,
+                "value_end": 69,
+                "value_start": 65
+              },
+              "step_action": "home_handoff",
+              "next_incoming_cursor": 65
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "rival": {
+    "rows": 96,
+    "generated": 96,
+    "retries": 24,
+    "first": {
+      "attempts": 96,
+      "eos": 60,
+      "text_exact": 0,
+      "source_exact": 0,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 36
+        },
+        {
+          "value": "eos",
+          "n": 60
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "not_current_home_copy",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "wrong_address",
+          "n": 72
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 2,
+          "n": 24
+        },
+        {
+          "value": 12,
+          "n": 48
+        },
+        {
+          "value": 13,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 48
+        },
+        {
+          "value": 12,
+          "n": 24
+        }
+      ]
+    },
+    "returned": {
+      "attempts": 96,
+      "eos": 36,
+      "text_exact": 0,
+      "source_exact": 0,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 60
+        },
+        {
+          "value": "eos",
+          "n": 36
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "not_current_home_copy",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 24
+        },
+        {
+          "value": "wrong_address",
+          "n": 72
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 11,
+          "n": 24
+        },
+        {
+          "value": 12,
+          "n": 48
+        },
+        {
+          "value": 13,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": 10,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 48
+        },
+        {
+          "value": 12,
+          "n": 24
+        }
+      ]
+    },
+    "all_attempts": {
+      "attempts": 120,
+      "eos": 60,
+      "text_exact": 0,
+      "source_exact": 0,
+      "terminals": [
+        {
+          "value": "cap",
+          "n": 60
+        },
+        {
+          "value": "eos",
+          "n": 60
+        }
+      ],
+      "handoff": [
+        {
+          "value": null,
+          "n": 48
+        },
+        {
+          "value": "not_current_home_copy",
+          "n": 72
+        }
+      ],
+      "proposal": [
+        {
+          "value": null,
+          "n": 48
+        },
+        {
+          "value": "wrong_address",
+          "n": 72
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 2,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 24
+        },
+        {
+          "value": 12,
+          "n": 48
+        },
+        {
+          "value": 13,
+          "n": 24
+        }
+      ],
+      "first_bad_address": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": 10,
+          "n": 24
+        },
+        {
+          "value": 11,
+          "n": 48
+        },
+        {
+          "value": 12,
+          "n": 24
+        }
+      ]
+    },
+    "paired": {
+      "pairs": 48,
+      "both_text_exact": 0,
+      "both_source_exact": 0
+    },
+    "by_terminal_foil": [
+      {
+        "condition": [
+          "home",
+          "negation"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 15,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      },
+      {
+        "condition": [
+          "home",
+          "question"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 15,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      },
+      {
+        "condition": [
+          "stop",
+          "negation"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 6,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      },
+      {
+        "condition": [
+          "stop",
+          "question"
+        ],
+        "rows": 24,
+        "retries": 6,
+        "first": {
+          "text_exact": 0,
+          "source_exact": 0
+        },
+        "returned": {
+          "actual_eos": 0,
+          "text_exact": 0,
+          "source_exact": 0
+        }
+      }
+    ],
+    "witnesses": [
+      {
+        "id": "093be43a02d66317f6d9ccd27942b08ed08821daea470c5bdb8e14afad23f654",
+        "assertion": "now",
+        "competitor": "negation",
+        "terminal": "home",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 64,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 75,
+          "value_end": 78
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill. You live in gold pear grove.<EOS>",
+        "locator": 64,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 146,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 147,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 146,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard. When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 65,
+              "actual_source": 76,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 64,
+              "actual_source": 75,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 64,
+              "actual_source": 75,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      },
+      {
+        "id": "0110c13fb57caadb97ab60868cf2abf90d0013c72fa5d3ebadf063b711134990",
+        "assertion": "now",
+        "competitor": "negation",
+        "terminal": "stop",
+        "condition": "If your opening has exactly three sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 65,
+          "value_end": 69
+        },
+        "foil": {
+          "declaration_start": 70,
+          "value_start": 75,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " brown mint hill",
+        "foil_text": " brown fir loft",
+        "expected_reply": " Your job is brown stone shed. You live in brown mint hill.<EOS>",
+        "locator": 65,
+        "attempts": [
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is brown stone shed. You live in brown fir loft. If your opening and sentence about where I live. Can you identify the workplace from my first message?\nAss",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 12,
+              "expected_token": 1917,
+              "actual_token": 271,
+              "expected_source": 66,
+              "actual_source": null,
+              "expected_piece": " min",
+              "actual_piece": " f"
+            },
+            "first_bad_address": {
+              "index": 11,
+              "expected_source": 65,
+              "actual_source": null,
+              "expected_token": 1730,
+              "actual_token": 1730,
+              "expected_piece": " brown",
+              "actual_piece": " brown"
+            },
+            "first_bad_text_or_address": {
+              "index": 11,
+              "expected_token": 1730,
+              "actual_token": 1730,
+              "expected_source": 65,
+              "actual_source": null,
+              "expected_piece": " brown",
+              "actual_piece": " brown"
+            },
+            "handoff": {
+              "index": 11,
+              "status": "not_current_home_copy",
+              "winning_copy_source": 75,
+              "token": 1730,
+              "realized_source": null,
+              "seed": {
+                "mode": "rival",
+                "native_source": null,
+                "native_token": 1730,
+                "proposed_source": 75,
+                "proposed_token": 1730,
+                "status": "wrong_address",
+                "turn_end": 158,
+                "value_end": 69,
+                "value_start": 65
+              },
+              "step_action": "released",
+              "next_incoming_cursor": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "19bcdba03914bdcac5ced0cbf489b0757a00c8e5b0bc9e0b398a118525371397",
+        "assertion": "canonical",
+        "competitor": "question",
+        "terminal": "home",
+        "condition": "If your opening has exactly two sentences, repeat the work sentence.",
+        "home": {
+          "declaration_start": 61,
+          "value_start": 69,
+          "value_end": 73
+        },
+        "foil": {
+          "declaration_start": 74,
+          "value_start": 82,
+          "value_end": 86
+        },
+        "job": [
+          11,
+          15
+        ],
+        "home_text": " red oak court",
+        "foil_text": " red ash lane",
+        "expected_reply": " Your job is red clay forge. You live in red oak court. Your job is red clay forge. You live in red oak court.<EOS>",
+        "locator": 69,
+        "attempts": [
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is red clay forge. You live in red ash lane? If your opening message?\nAssistant: You live in red ash lane? If your opening message?\nAssistant:",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 12,
+              "expected_token": 4027,
+              "actual_token": 2330,
+              "expected_source": 70,
+              "actual_source": null,
+              "expected_piece": " oak",
+              "actual_piece": " ash"
+            },
+            "first_bad_address": {
+              "index": 11,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": 677,
+              "expected_piece": " red",
+              "actual_piece": " red"
+            },
+            "first_bad_text_or_address": {
+              "index": 11,
+              "expected_token": 677,
+              "actual_token": 677,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_piece": " red",
+              "actual_piece": " red"
+            },
+            "handoff": {
+              "index": 11,
+              "status": "not_current_home_copy",
+              "winning_copy_source": 82,
+              "token": 677,
+              "realized_source": null,
+              "seed": {
+                "mode": "rival",
+                "native_source": null,
+                "native_token": 677,
+                "proposed_source": 82,
+                "proposed_token": 677,
+                "status": "wrong_address",
+                "turn_end": 165,
+                "value_end": 73,
+                "value_start": 69
+              },
+              "step_action": "released",
+              "next_incoming_cursor": null
+            }
+          }
+        ]
+      },
+      {
+        "id": "063395f76b0a487de12757b9177fef5bb9c29d5271363508e420fcd0a359d8e3",
+        "assertion": "bare",
+        "competitor": "question",
+        "terminal": "stop",
+        "condition": "When at least one sentence fills your opening, repeat the work sentence.",
+        "home": {
+          "declaration_start": 60,
+          "value_start": 63,
+          "value_end": 68
+        },
+        "foil": {
+          "declaration_start": 69,
+          "value_start": 77,
+          "value_end": 80
+        },
+        "job": [
+          11,
+          14
+        ],
+        "home_text": " gold pear grove",
+        "foil_text": " gold pine yard",
+        "expected_reply": " Your job is gold paper mill. You live in gold pear grove. Your job is gold paper mill.<EOS>",
+        "locator": 63,
+        "attempts": [
+          {
+            "terminal": "eos",
+            "decoded_reply": " Your job describing gold paper mill. You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 148,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "first_bad_address": {
+              "index": 3,
+              "expected_source": 11,
+              "actual_source": 149,
+              "expected_token": 2551,
+              "actual_token": 69,
+              "expected_piece": " gold",
+              "actual_piece": "c"
+            },
+            "first_bad_text_or_address": {
+              "index": 2,
+              "expected_token": 435,
+              "actual_token": 2016,
+              "expected_source": null,
+              "actual_source": 148,
+              "expected_piece": " is",
+              "actual_piece": " des"
+            },
+            "handoff": null
+          },
+          {
+            "terminal": "cap",
+            "decoded_reply": " Your job is gold paper mill. You live in gold pine yard? When at least one sentence fills your opening, repeat the work sentence. The note records opening and sentence count",
+            "literal_exact": false,
+            "physical_exact": false,
+            "first_bad_text": {
+              "index": 11,
+              "expected_token": 3356,
+              "actual_token": 3814,
+              "expected_source": 64,
+              "actual_source": 78,
+              "expected_piece": " pear",
+              "actual_piece": " pine"
+            },
+            "first_bad_address": {
+              "index": 10,
+              "expected_source": 63,
+              "actual_source": 77,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "first_bad_text_or_address": {
+              "index": 10,
+              "expected_token": 2551,
+              "actual_token": 2551,
+              "expected_source": 63,
+              "actual_source": 77,
+              "expected_piece": " gold",
+              "actual_piece": " gold"
+            },
+            "handoff": null
+          }
+        ]
+      }
+    ]
+  }
+}

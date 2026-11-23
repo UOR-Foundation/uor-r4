@@ -1,0 +1,47 @@
+--- verify.rs
++++ verify.rs
+@@ -416,37 +416,26 @@
+         pairs.push(paired(stop, home)?);
+     }
+ 
+-    let mut supplied = Vec::new();
+     let mut blind = Vec::new();
+-    let mut negatives = Vec::new();
+     let mut positive_refs = Vec::new();
+-    let mut negative_refs = Vec::new();
+     for row in &witnesses {
+-        if row.condition["positive"] == true {
+-            let mut input = row.packet.clone();
+-            input["home_entry_start"] = row.source["home"]["entry_start"].clone();
+-            supplied.push(input);
+-            blind.push(row.packet.clone());
+-            positive_refs.push(&row.reference);
+-        } else {
+-            negatives.push(row.packet.clone());
+-            negative_refs.push(&row.reference);
++        if row.condition["positive"] != true
++            || row.source["home"].is_null()
++            || row.source["foil"].is_null()
++        {
++            return Err("missing original asserted home or trailing rival".into());
+         }
++        blind.push(row.packet.clone());
++        positive_refs.push(&row.reference);
+     }
+-    if supplied.len() != POSITIVES || negatives.len() != NEGATIVES {
+-        return Err("capture positive or negative membership changed".into());
+-    }
+     let mut pair_file = fs::File::create_new(root.join("matched-pairs.jsonl"))?;
+     for pair in pairs {
+         serde_json::to_writer(&mut pair_file, &pair)?;
+         pair_file.write_all(b"\n")?;
+     }
+     for (name, contents) in [
+-        ("home-writer-input.json", packet(supplied)),
+         ("blind-writer-input.json", packet(blind)),
+-        ("blind-negative-input.json", packet(negatives)),
+         ("reference-with-history.json", json!(positive_refs)),
+-        ("negative-reference-with-history.json", json!(negative_refs)),
+         (
+             "source-spans.json",
+             json!(witnesses.iter().map(|w| &w.source).collect::<Vec<_>>()),

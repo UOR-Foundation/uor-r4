@@ -1,0 +1,26 @@
+{
+  "rows": 96,
+  "prompt_equal": 96,
+  "reader_equal": 96,
+  "prefix_equal": 96,
+  "control_reply_equal": 96,
+  "control_steps_equal": 96,
+  "attempt_counts": [
+    {
+      "counts": [
+        1,
+        1,
+        1
+      ],
+      "n": 72
+    },
+    {
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "n": 24
+    }
+  ]
+}
