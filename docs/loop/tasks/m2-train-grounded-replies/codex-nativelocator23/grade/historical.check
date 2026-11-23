@@ -1,0 +1,2 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-native-locator/grade/historical.YrugSJ/bad-source.json:1): reported gate disagrees with the actual addressed second period or branch on 00339e9e8e719e2a2f31c7162773fb8338ac1db5b6e4558719677267d21bb7ca: 00339e9e8e719e2a2f31c7162773fb8338ac1db5b6e4558719677267d21bb7ca
+16 earlier source-addressed rows: physical opening, exact, first wrong, gate, reader bit, reply and terminal match

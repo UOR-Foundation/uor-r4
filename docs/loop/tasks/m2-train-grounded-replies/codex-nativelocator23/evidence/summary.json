@@ -1,0 +1,736 @@
+{
+  "determinate": {
+    "positional": {
+      "all": {
+        "n": 1024,
+        "bits": [
+          {
+            "value": null,
+            "n": 864
+          },
+          {
+            "value": false,
+            "n": 80
+          },
+          {
+            "value": true,
+            "n": 80
+          }
+        ],
+        "correct_bits": 160,
+        "wrong_bits": 0,
+        "branch_ok": 592,
+        "exact": 444,
+        "addressed_command": 512,
+        "addressed_other": 512,
+        "retries": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 768
+          },
+          {
+            "value": "exhausted",
+            "n": 256
+          }
+        ]
+      },
+      "location": [
+        {
+          "location": "early",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 512
+              }
+            ],
+            "correct_bits": 0,
+            "wrong_bits": 0,
+            "branch_ok": 256,
+            "exact": 192,
+            "addressed_command": 0,
+            "addressed_other": 512,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        },
+        {
+          "location": "late",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 352
+              },
+              {
+                "value": false,
+                "n": 80
+              },
+              {
+                "value": true,
+                "n": 80
+              }
+            ],
+            "correct_bits": 160,
+            "wrong_bits": 0,
+            "branch_ok": 336,
+            "exact": 252,
+            "addressed_command": 512,
+            "addressed_other": 0,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        }
+      ],
+      "pairs": {
+        "n": 512,
+        "both_exact": 192,
+        "same_reply": 432
+      }
+    },
+    "content": {
+      "all": {
+        "n": 1024,
+        "bits": [
+          {
+            "value": null,
+            "n": 704
+          },
+          {
+            "value": false,
+            "n": 160
+          },
+          {
+            "value": true,
+            "n": 160
+          }
+        ],
+        "correct_bits": 320,
+        "wrong_bits": 0,
+        "branch_ok": 672,
+        "exact": 504,
+        "addressed_command": 320,
+        "addressed_other": 0,
+        "retries": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 768
+          },
+          {
+            "value": "exhausted",
+            "n": 256
+          }
+        ]
+      },
+      "location": [
+        {
+          "location": "early",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 352
+              },
+              {
+                "value": false,
+                "n": 80
+              },
+              {
+                "value": true,
+                "n": 80
+              }
+            ],
+            "correct_bits": 160,
+            "wrong_bits": 0,
+            "branch_ok": 336,
+            "exact": 252,
+            "addressed_command": 160,
+            "addressed_other": 0,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        },
+        {
+          "location": "late",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 352
+              },
+              {
+                "value": false,
+                "n": 80
+              },
+              {
+                "value": true,
+                "n": 80
+              }
+            ],
+            "correct_bits": 160,
+            "wrong_bits": 0,
+            "branch_ok": 336,
+            "exact": 252,
+            "addressed_command": 160,
+            "addressed_other": 0,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        }
+      ],
+      "pairs": {
+        "n": 512,
+        "both_exact": 252,
+        "same_reply": 512
+      }
+    },
+    "command": {
+      "all": {
+        "n": 1024,
+        "bits": [
+          {
+            "value": null,
+            "n": 704
+          },
+          {
+            "value": false,
+            "n": 160
+          },
+          {
+            "value": true,
+            "n": 160
+          }
+        ],
+        "correct_bits": 320,
+        "wrong_bits": 0,
+        "branch_ok": 672,
+        "exact": 504,
+        "addressed_command": 1024,
+        "addressed_other": 0,
+        "retries": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 768
+          },
+          {
+            "value": "exhausted",
+            "n": 256
+          }
+        ]
+      },
+      "location": [
+        {
+          "location": "early",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 352
+              },
+              {
+                "value": false,
+                "n": 80
+              },
+              {
+                "value": true,
+                "n": 80
+              }
+            ],
+            "correct_bits": 160,
+            "wrong_bits": 0,
+            "branch_ok": 336,
+            "exact": 252,
+            "addressed_command": 512,
+            "addressed_other": 0,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        },
+        {
+          "location": "late",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 352
+              },
+              {
+                "value": false,
+                "n": 80
+              },
+              {
+                "value": true,
+                "n": 80
+              }
+            ],
+            "correct_bits": 160,
+            "wrong_bits": 0,
+            "branch_ok": 336,
+            "exact": 252,
+            "addressed_command": 512,
+            "addressed_other": 0,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        }
+      ],
+      "pairs": {
+        "n": 512,
+        "both_exact": 252,
+        "same_reply": 512
+      }
+    },
+    "other": {
+      "all": {
+        "n": 1024,
+        "bits": [
+          {
+            "value": null,
+            "n": 1024
+          }
+        ],
+        "correct_bits": 0,
+        "wrong_bits": 0,
+        "branch_ok": 512,
+        "exact": 384,
+        "addressed_command": 0,
+        "addressed_other": 1024,
+        "retries": 0,
+        "terminal": [
+          {
+            "value": "eos",
+            "n": 768
+          },
+          {
+            "value": "exhausted",
+            "n": 256
+          }
+        ]
+      },
+      "location": [
+        {
+          "location": "early",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 512
+              }
+            ],
+            "correct_bits": 0,
+            "wrong_bits": 0,
+            "branch_ok": 256,
+            "exact": 192,
+            "addressed_command": 0,
+            "addressed_other": 512,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        },
+        {
+          "location": "late",
+          "total": {
+            "n": 512,
+            "bits": [
+              {
+                "value": null,
+                "n": 512
+              }
+            ],
+            "correct_bits": 0,
+            "wrong_bits": 0,
+            "branch_ok": 256,
+            "exact": 192,
+            "addressed_command": 0,
+            "addressed_other": 512,
+            "retries": 0,
+            "terminal": [
+              {
+                "value": "eos",
+                "n": 384
+              },
+              {
+                "value": "exhausted",
+                "n": 128
+              }
+            ]
+          }
+        }
+      ],
+      "pairs": {
+        "n": 512,
+        "both_exact": 192,
+        "same_reply": 512
+      }
+    },
+    "equal_reply_to_command": 1024,
+    "equal_bit_to_command": 1024,
+    "statuses": [
+      {
+        "value": [
+          "no_action",
+          4,
+          0
+        ],
+        "n": 256
+      },
+      {
+        "value": [
+          "unique_action",
+          4,
+          1
+        ],
+        "n": 320
+      },
+      {
+        "value": [
+          "unresolved_command",
+          4,
+          0
+        ],
+        "n": 448
+      }
+    ],
+    "moves": [
+      {
+        "value": "exact gain",
+        "n": 60
+      },
+      {
+        "value": "later",
+        "n": 20
+      },
+      {
+        "value": "unchanged",
+        "n": 944
+      }
+    ],
+    "moved_tokens": [
+      {
+        "value": [
+          [
+            23,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            23,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            23,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            23,
+            2997,
+            617
+          ],
+          [
+            35,
+            2097,
+            null
+          ]
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          [
+            23,
+            2997,
+            617
+          ],
+          [
+            36,
+            2097,
+            null
+          ]
+        ],
+        "n": 10
+      }
+    ],
+    "bits_gained": [
+      {
+        "value": [
+          "early",
+          "held_a",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "held_a",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "held_b",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "held_b",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "repeat_contrast",
+          "plain",
+          "alternate",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "repeat_contrast",
+          "plain",
+          "alternate",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "repeat_contrast",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "repeat_contrast",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "restate_omit",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "early",
+          "restate_omit",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      }
+    ],
+    "unresolved": [
+      {
+        "value": [
+          "job_referent_unbound",
+          "unresolved_command"
+        ],
+        "n": 192
+      },
+      {
+        "value": [
+          "unsupported_scope",
+          "no_action"
+        ],
+        "n": 256
+      },
+      {
+        "value": [
+          "unsupported_scope",
+          "unresolved_command"
+        ],
+        "n": 256
+      }
+    ]
+  },
+  "conflict": {
+    "rows": 128,
+    "status": [
+      {
+        "value": [
+          "conflicting_actions",
+          null,
+          4,
+          2
+        ],
+        "n": 128
+      }
+    ],
+    "forced": [
+      {
+        "value": [
+          true,
+          false
+        ],
+        "n": 128
+      }
+    ],
+    "positional": [
+      {
+        "value": [
+          "early",
+          false
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "late",
+          true
+        ],
+        "n": 64
+      }
+    ],
+    "actual_next": [
+      {
+        "value": [
+          1,
+          "eos"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          617,
+          "exhausted"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          2997,
+          "eos"
+        ],
+        "n": 64
+      }
+    ],
+    "forced_distinct": 128,
+    "equal_reply_on_swap": 64
+  }
+}

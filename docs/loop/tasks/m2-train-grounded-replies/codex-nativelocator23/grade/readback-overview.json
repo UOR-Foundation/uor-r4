@@ -1,0 +1,1678 @@
+{
+  "ordinary": [
+    {
+      "condition": "conflict",
+      "rows": 128,
+      "eos": 56,
+      "exact": null
+    },
+    {
+      "condition": "determinate",
+      "rows": 1024,
+      "eos": 256,
+      "exact": 0
+    }
+  ],
+  "phases": [
+    {
+      "phase": "initial",
+      "determinate": {
+        "locator": {
+          "rows": 1024,
+          "detected": 0,
+          "opposite_consumed": 0,
+          "forced_expected": 320,
+          "detected_and_refused": 0,
+          "verified_conflict": 0,
+          "all_eligible_seen": 1024,
+          "extra_admitted": 0,
+          "command_admitted": 320,
+          "other_admitted": 0,
+          "command_missing": 0,
+          "other_missing": 0,
+          "command_selected": 320,
+          "other_selected": 0,
+          "aligned_trajectory": 320,
+          "drifted_trajectory": 0,
+          "status": [
+            {
+              "value": [
+                "no_action",
+                "no_command",
+                "no_command"
+              ],
+              "rows": 256
+            },
+            {
+              "value": [
+                "unique_action",
+                "admitted",
+                "no_command"
+              ],
+              "rows": 320
+            },
+            {
+              "value": [
+                "unresolved_command",
+                "no_command",
+                "no_command"
+              ],
+              "rows": 256
+            },
+            {
+              "value": [
+                "unresolved_command",
+                "unresolved_command",
+                "no_command"
+              ],
+              "rows": 192
+            }
+          ]
+        },
+        "arms": [
+          {
+            "arm": "positional",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 160,
+              "wrong_bit": 0,
+              "consumed_abstention": 864,
+              "eos": 768,
+              "correct_next": 592,
+              "exact_physical": 444
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 0,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 512,
+                  "eos": 384,
+                  "correct_next": 256,
+                  "exact_physical": 192
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 0,
+              "both_next_correct": 256,
+              "both_exact": 192
+            },
+            "vs_positional": {
+              "gained_bit": 0,
+              "lost_bit": 0,
+              "gained_exact": 0,
+              "lost_exact": 0,
+              "moved_first_error": []
+            }
+          },
+          {
+            "arm": "content",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 320,
+              "wrong_bit": 0,
+              "consumed_abstention": 704,
+              "eos": 768,
+              "correct_next": 672,
+              "exact_physical": 504
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 160,
+              "both_next_correct": 336,
+              "both_exact": 252
+            },
+            "vs_positional": {
+              "gained_bit": 160,
+              "lost_bit": 0,
+              "gained_exact": 60,
+              "lost_exact": 0,
+              "moved_first_error": [
+                {
+                  "value": [
+                    [
+                      23,
+                      1,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      617,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      1
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      35,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      36,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                }
+              ]
+            }
+          },
+          {
+            "arm": "command",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 320,
+              "wrong_bit": 0,
+              "consumed_abstention": 704,
+              "eos": 768,
+              "correct_next": 672,
+              "exact_physical": 504
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 160,
+              "both_next_correct": 336,
+              "both_exact": 252
+            },
+            "vs_positional": {
+              "gained_bit": 160,
+              "lost_bit": 0,
+              "gained_exact": 60,
+              "lost_exact": 0,
+              "moved_first_error": [
+                {
+                  "value": [
+                    [
+                      23,
+                      1,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      617,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      1
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      35,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      36,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                }
+              ]
+            }
+          },
+          {
+            "arm": "other",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 0,
+              "wrong_bit": 0,
+              "consumed_abstention": 1024,
+              "eos": 768,
+              "correct_next": 512,
+              "exact_physical": 384
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 0,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 512,
+                  "eos": 384,
+                  "correct_next": 256,
+                  "exact_physical": 192
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 0,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 512,
+                  "eos": 384,
+                  "correct_next": 256,
+                  "exact_physical": 192
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 0,
+              "both_next_correct": 256,
+              "both_exact": 192
+            },
+            "vs_positional": {
+              "gained_bit": 0,
+              "lost_bit": 160,
+              "gained_exact": 0,
+              "lost_exact": 60,
+              "moved_first_error": [
+                {
+                  "value": [
+                    null,
+                    [
+                      23,
+                      1,
+                      2997
+                    ]
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    null,
+                    [
+                      23,
+                      617,
+                      2997
+                    ]
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    null,
+                    [
+                      23,
+                      2997,
+                      1
+                    ]
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      35,
+                      2097,
+                      null
+                    ],
+                    [
+                      23,
+                      2997,
+                      617
+                    ]
+                  ],
+                  "rows": 10
+                },
+                {
+                  "value": [
+                    [
+                      36,
+                      2097,
+                      null
+                    ],
+                    [
+                      23,
+                      2997,
+                      617
+                    ]
+                  ],
+                  "rows": 10
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "conflict": {
+        "locator": {
+          "rows": 128,
+          "detected": 128,
+          "opposite_consumed": 128,
+          "forced_expected": 128,
+          "detected_and_refused": 128,
+          "verified_conflict": 128,
+          "all_eligible_seen": 128,
+          "extra_admitted": 0,
+          "command_admitted": 128,
+          "other_admitted": 128,
+          "command_missing": 0,
+          "other_missing": 0,
+          "command_selected": 0,
+          "other_selected": 0,
+          "aligned_trajectory": 0,
+          "drifted_trajectory": 0,
+          "status": [
+            {
+              "value": [
+                "conflicting_actions",
+                "admitted",
+                "admitted"
+              ],
+              "rows": 128
+            }
+          ]
+        },
+        "both_orders_verified": 64,
+        "distinct_forced_successors": 128,
+        "arms": [
+          {
+            "arm": "positional",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": false,
+                "rows": 64
+              },
+              {
+                "value": true,
+                "rows": 64
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "native_job",
+                  2997
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "saved_job",
+                  2997
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "terminal",
+                  1
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "terminal",
+                  617
+                ],
+                "rows": 32
+              }
+            ]
+          },
+          {
+            "arm": "content",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": null,
+                "rows": 128
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "native_fallback",
+                  1
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "native_fallback",
+                  617
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "native_fallback",
+                  2997
+                ],
+                "rows": 64
+              }
+            ]
+          },
+          {
+            "arm": "command",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": true,
+                "rows": 128
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "native_job",
+                  2997
+                ],
+                "rows": 64
+              },
+              {
+                "value": [
+                  "saved_job",
+                  2997
+                ],
+                "rows": 64
+              }
+            ]
+          },
+          {
+            "arm": "other",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": false,
+                "rows": 128
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "terminal",
+                  1
+                ],
+                "rows": 64
+              },
+              {
+                "value": [
+                  "terminal",
+                  617
+                ],
+                "rows": 64
+              }
+            ]
+          }
+        ],
+        "successor_comparison": [
+          {
+            "value": [
+              2997,
+              1,
+              1
+            ],
+            "rows": 32
+          },
+          {
+            "value": [
+              2997,
+              1,
+              2997
+            ],
+            "rows": 32
+          },
+          {
+            "value": [
+              2997,
+              617,
+              617
+            ],
+            "rows": 32
+          },
+          {
+            "value": [
+              2997,
+              617,
+              2997
+            ],
+            "rows": 32
+          }
+        ]
+      },
+      "conflict_by_position": [
+        {
+          "position": "early",
+          "metrics": {
+            "locator": {
+              "rows": 64,
+              "detected": 64,
+              "opposite_consumed": 64,
+              "forced_expected": 64,
+              "detected_and_refused": 64,
+              "verified_conflict": 64,
+              "all_eligible_seen": 64,
+              "extra_admitted": 0,
+              "command_admitted": 64,
+              "other_admitted": 64,
+              "command_missing": 0,
+              "other_missing": 0,
+              "command_selected": 0,
+              "other_selected": 0,
+              "aligned_trajectory": 0,
+              "drifted_trajectory": 0,
+              "status": [
+                {
+                  "value": [
+                    "conflicting_actions",
+                    "admitted",
+                    "admitted"
+                  ],
+                  "rows": 64
+                }
+              ]
+            },
+            "distinct_forced_successors": 64,
+            "successor_comparison": [
+              {
+                "value": [
+                  2997,
+                  1,
+                  1
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  1,
+                  2997
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  617
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  2997
+                ],
+                "rows": 16
+              }
+            ]
+          }
+        },
+        {
+          "position": "late",
+          "metrics": {
+            "locator": {
+              "rows": 64,
+              "detected": 64,
+              "opposite_consumed": 64,
+              "forced_expected": 64,
+              "detected_and_refused": 64,
+              "verified_conflict": 64,
+              "all_eligible_seen": 64,
+              "extra_admitted": 0,
+              "command_admitted": 64,
+              "other_admitted": 64,
+              "command_missing": 0,
+              "other_missing": 0,
+              "command_selected": 0,
+              "other_selected": 0,
+              "aligned_trajectory": 0,
+              "drifted_trajectory": 0,
+              "status": [
+                {
+                  "value": [
+                    "conflicting_actions",
+                    "admitted",
+                    "admitted"
+                  ],
+                  "rows": 64
+                }
+              ]
+            },
+            "distinct_forced_successors": 64,
+            "successor_comparison": [
+              {
+                "value": [
+                  2997,
+                  1,
+                  1
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  1,
+                  2997
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  617
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  2997
+                ],
+                "rows": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "phase": "returned",
+      "determinate": {
+        "locator": {
+          "rows": 1024,
+          "detected": 0,
+          "opposite_consumed": 0,
+          "forced_expected": 320,
+          "detected_and_refused": 0,
+          "verified_conflict": 0,
+          "all_eligible_seen": 1024,
+          "extra_admitted": 0,
+          "command_admitted": 320,
+          "other_admitted": 0,
+          "command_missing": 0,
+          "other_missing": 0,
+          "command_selected": 320,
+          "other_selected": 0,
+          "aligned_trajectory": 320,
+          "drifted_trajectory": 0,
+          "status": [
+            {
+              "value": [
+                "no_action",
+                "no_command",
+                "no_command"
+              ],
+              "rows": 256
+            },
+            {
+              "value": [
+                "unique_action",
+                "admitted",
+                "no_command"
+              ],
+              "rows": 320
+            },
+            {
+              "value": [
+                "unresolved_command",
+                "no_command",
+                "no_command"
+              ],
+              "rows": 256
+            },
+            {
+              "value": [
+                "unresolved_command",
+                "unresolved_command",
+                "no_command"
+              ],
+              "rows": 192
+            }
+          ]
+        },
+        "arms": [
+          {
+            "arm": "positional",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 160,
+              "wrong_bit": 0,
+              "consumed_abstention": 864,
+              "eos": 768,
+              "correct_next": 592,
+              "exact_physical": 444
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 0,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 512,
+                  "eos": 384,
+                  "correct_next": 256,
+                  "exact_physical": 192
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 0,
+              "both_next_correct": 256,
+              "both_exact": 192
+            },
+            "vs_positional": {
+              "gained_bit": 0,
+              "lost_bit": 0,
+              "gained_exact": 0,
+              "lost_exact": 0,
+              "moved_first_error": []
+            }
+          },
+          {
+            "arm": "content",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 320,
+              "wrong_bit": 0,
+              "consumed_abstention": 704,
+              "eos": 768,
+              "correct_next": 672,
+              "exact_physical": 504
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 160,
+              "both_next_correct": 336,
+              "both_exact": 252
+            },
+            "vs_positional": {
+              "gained_bit": 160,
+              "lost_bit": 0,
+              "gained_exact": 60,
+              "lost_exact": 0,
+              "moved_first_error": [
+                {
+                  "value": [
+                    [
+                      23,
+                      1,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      617,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      1
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      35,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      36,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                }
+              ]
+            }
+          },
+          {
+            "arm": "command",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 320,
+              "wrong_bit": 0,
+              "consumed_abstention": 704,
+              "eos": 768,
+              "correct_next": 672,
+              "exact_physical": 504
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 160,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 352,
+                  "eos": 384,
+                  "correct_next": 336,
+                  "exact_physical": 252
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 160,
+              "both_next_correct": 336,
+              "both_exact": 252
+            },
+            "vs_positional": {
+              "gained_bit": 160,
+              "lost_bit": 0,
+              "gained_exact": 60,
+              "lost_exact": 0,
+              "moved_first_error": [
+                {
+                  "value": [
+                    [
+                      23,
+                      1,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      617,
+                      2997
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      1
+                    ],
+                    null
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      35,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                },
+                {
+                  "value": [
+                    [
+                      23,
+                      2997,
+                      617
+                    ],
+                    [
+                      36,
+                      2097,
+                      null
+                    ]
+                  ],
+                  "rows": 10
+                }
+              ]
+            }
+          },
+          {
+            "arm": "other",
+            "overall": {
+              "rows": 1024,
+              "physical_opening": 1024,
+              "gate": 1024,
+              "retries": 0,
+              "correct_bit": 0,
+              "wrong_bit": 0,
+              "consumed_abstention": 1024,
+              "eos": 768,
+              "correct_next": 512,
+              "exact_physical": 384
+            },
+            "location": [
+              {
+                "position": "early",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 0,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 512,
+                  "eos": 384,
+                  "correct_next": 256,
+                  "exact_physical": 192
+                }
+              },
+              {
+                "position": "late",
+                "metrics": {
+                  "rows": 512,
+                  "physical_opening": 512,
+                  "gate": 512,
+                  "retries": 0,
+                  "correct_bit": 0,
+                  "wrong_bit": 0,
+                  "consumed_abstention": 512,
+                  "eos": 384,
+                  "correct_next": 256,
+                  "exact_physical": 192
+                }
+              }
+            ],
+            "both_locations": {
+              "pairs": 512,
+              "both_bits_correct": 0,
+              "both_next_correct": 256,
+              "both_exact": 192
+            },
+            "vs_positional": {
+              "gained_bit": 0,
+              "lost_bit": 160,
+              "gained_exact": 0,
+              "lost_exact": 60,
+              "moved_first_error": [
+                {
+                  "value": [
+                    null,
+                    [
+                      23,
+                      1,
+                      2997
+                    ]
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    null,
+                    [
+                      23,
+                      617,
+                      2997
+                    ]
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    null,
+                    [
+                      23,
+                      2997,
+                      1
+                    ]
+                  ],
+                  "rows": 20
+                },
+                {
+                  "value": [
+                    [
+                      35,
+                      2097,
+                      null
+                    ],
+                    [
+                      23,
+                      2997,
+                      617
+                    ]
+                  ],
+                  "rows": 10
+                },
+                {
+                  "value": [
+                    [
+                      36,
+                      2097,
+                      null
+                    ],
+                    [
+                      23,
+                      2997,
+                      617
+                    ]
+                  ],
+                  "rows": 10
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "conflict": {
+        "locator": {
+          "rows": 128,
+          "detected": 128,
+          "opposite_consumed": 128,
+          "forced_expected": 128,
+          "detected_and_refused": 128,
+          "verified_conflict": 128,
+          "all_eligible_seen": 128,
+          "extra_admitted": 0,
+          "command_admitted": 128,
+          "other_admitted": 128,
+          "command_missing": 0,
+          "other_missing": 0,
+          "command_selected": 0,
+          "other_selected": 0,
+          "aligned_trajectory": 0,
+          "drifted_trajectory": 0,
+          "status": [
+            {
+              "value": [
+                "conflicting_actions",
+                "admitted",
+                "admitted"
+              ],
+              "rows": 128
+            }
+          ]
+        },
+        "both_orders_verified": 64,
+        "distinct_forced_successors": 128,
+        "arms": [
+          {
+            "arm": "positional",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": false,
+                "rows": 64
+              },
+              {
+                "value": true,
+                "rows": 64
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "native_job",
+                  2997
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "saved_job",
+                  2997
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "terminal",
+                  1
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "terminal",
+                  617
+                ],
+                "rows": 32
+              }
+            ]
+          },
+          {
+            "arm": "content",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": null,
+                "rows": 128
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "native_fallback",
+                  1
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "native_fallback",
+                  617
+                ],
+                "rows": 32
+              },
+              {
+                "value": [
+                  "native_fallback",
+                  2997
+                ],
+                "rows": 64
+              }
+            ]
+          },
+          {
+            "arm": "command",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": true,
+                "rows": 128
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "native_job",
+                  2997
+                ],
+                "rows": 64
+              },
+              {
+                "value": [
+                  "saved_job",
+                  2997
+                ],
+                "rows": 64
+              }
+            ]
+          },
+          {
+            "arm": "other",
+            "physical_opening": 128,
+            "consumed": [
+              {
+                "value": false,
+                "rows": 128
+              }
+            ],
+            "eos": 96,
+            "next": [
+              {
+                "value": [
+                  "terminal",
+                  1
+                ],
+                "rows": 64
+              },
+              {
+                "value": [
+                  "terminal",
+                  617
+                ],
+                "rows": 64
+              }
+            ]
+          }
+        ],
+        "successor_comparison": [
+          {
+            "value": [
+              2997,
+              1,
+              1
+            ],
+            "rows": 32
+          },
+          {
+            "value": [
+              2997,
+              1,
+              2997
+            ],
+            "rows": 32
+          },
+          {
+            "value": [
+              2997,
+              617,
+              617
+            ],
+            "rows": 32
+          },
+          {
+            "value": [
+              2997,
+              617,
+              2997
+            ],
+            "rows": 32
+          }
+        ]
+      },
+      "conflict_by_position": [
+        {
+          "position": "early",
+          "metrics": {
+            "locator": {
+              "rows": 64,
+              "detected": 64,
+              "opposite_consumed": 64,
+              "forced_expected": 64,
+              "detected_and_refused": 64,
+              "verified_conflict": 64,
+              "all_eligible_seen": 64,
+              "extra_admitted": 0,
+              "command_admitted": 64,
+              "other_admitted": 64,
+              "command_missing": 0,
+              "other_missing": 0,
+              "command_selected": 0,
+              "other_selected": 0,
+              "aligned_trajectory": 0,
+              "drifted_trajectory": 0,
+              "status": [
+                {
+                  "value": [
+                    "conflicting_actions",
+                    "admitted",
+                    "admitted"
+                  ],
+                  "rows": 64
+                }
+              ]
+            },
+            "distinct_forced_successors": 64,
+            "successor_comparison": [
+              {
+                "value": [
+                  2997,
+                  1,
+                  1
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  1,
+                  2997
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  617
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  2997
+                ],
+                "rows": 16
+              }
+            ]
+          }
+        },
+        {
+          "position": "late",
+          "metrics": {
+            "locator": {
+              "rows": 64,
+              "detected": 64,
+              "opposite_consumed": 64,
+              "forced_expected": 64,
+              "detected_and_refused": 64,
+              "verified_conflict": 64,
+              "all_eligible_seen": 64,
+              "extra_admitted": 0,
+              "command_admitted": 64,
+              "other_admitted": 64,
+              "command_missing": 0,
+              "other_missing": 0,
+              "command_selected": 0,
+              "other_selected": 0,
+              "aligned_trajectory": 0,
+              "drifted_trajectory": 0,
+              "status": [
+                {
+                  "value": [
+                    "conflicting_actions",
+                    "admitted",
+                    "admitted"
+                  ],
+                  "rows": 64
+                }
+              ]
+            },
+            "distinct_forced_successors": 64,
+            "successor_comparison": [
+              {
+                "value": [
+                  2997,
+                  1,
+                  1
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  1,
+                  2997
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  617
+                ],
+                "rows": 16
+              },
+              {
+                "value": [
+                  2997,
+                  617,
+                  2997
+                ],
+                "rows": 16
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
