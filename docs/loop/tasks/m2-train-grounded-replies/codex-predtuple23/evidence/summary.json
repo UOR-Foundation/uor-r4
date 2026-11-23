@@ -1,0 +1,2669 @@
+{
+  "n": 688,
+  "bound": [
+    {
+      "arm": "baseline",
+      "result": {
+        "n": 576,
+        "read_true": 0,
+        "read_false": 0,
+        "nulls": 576,
+        "proper_active": 0,
+        "wrong_on_active": 0,
+        "false_consumed": 0,
+        "extra_unmet": 144,
+        "next_right": 288,
+        "exact": 180,
+        "scored": 576,
+        "retried": 72
+      }
+    },
+    {
+      "arm": "native",
+      "result": {
+        "n": 576,
+        "read_true": 48,
+        "read_false": 48,
+        "nulls": 480,
+        "proper_active": 96,
+        "wrong_on_active": 0,
+        "false_consumed": 0,
+        "extra_unmet": 144,
+        "next_right": 336,
+        "exact": 216,
+        "scored": 576,
+        "retried": 66
+      }
+    },
+    {
+      "arm": "correct",
+      "result": {
+        "n": 576,
+        "read_true": 80,
+        "read_false": 80,
+        "nulls": 416,
+        "proper_active": 160,
+        "wrong_on_active": 0,
+        "false_consumed": 0,
+        "extra_unmet": 144,
+        "next_right": 368,
+        "exact": 240,
+        "scored": 576,
+        "retried": 62
+      }
+    },
+    {
+      "arm": "swapped",
+      "result": {
+        "n": 576,
+        "read_true": 112,
+        "read_false": 112,
+        "nulls": 352,
+        "proper_active": 128,
+        "wrong_on_active": 0,
+        "false_consumed": 96,
+        "extra_unmet": 144,
+        "next_right": 352,
+        "exact": 240,
+        "scored": 576,
+        "retried": 58
+      }
+    }
+  ],
+  "operands": {
+    "n": 576,
+    "subject": 192,
+    "relation": 192,
+    "target": 384,
+    "full": 192,
+    "truth": 192,
+    "interpreted_false": 96,
+    "unknown": 384,
+    "status": [
+      {
+        "value": null,
+        "n": 192
+      },
+      {
+        "value": "bound",
+        "n": 192
+      },
+      {
+        "value": "unknown",
+        "n": 192
+      }
+    ]
+  },
+  "carriers": [
+    {
+      "key": "familiar",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 192,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 192,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 96,
+            "exact": 60,
+            "scored": 192,
+            "retried": 24
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 192,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 96,
+            "proper_active": 96,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 144,
+            "exact": 96,
+            "scored": 192,
+            "retried": 18
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 192,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 96,
+            "proper_active": 96,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 144,
+            "exact": 96,
+            "scored": 192,
+            "retried": 18
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 192,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 96,
+            "proper_active": 64,
+            "wrong_on_active": 0,
+            "false_consumed": 32,
+            "extra_unmet": 48,
+            "next_right": 128,
+            "exact": 88,
+            "scored": 192,
+            "retried": 18
+          }
+        }
+      ],
+      "operands": {
+        "n": 192,
+        "subject": 192,
+        "relation": 192,
+        "target": 192,
+        "full": 192,
+        "truth": 192,
+        "interpreted_false": 96,
+        "unknown": 0,
+        "status": [
+          {
+            "value": "bound",
+            "n": 192
+          }
+        ]
+      }
+    },
+    {
+      "key": "held_a",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 192,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 192,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 96,
+            "exact": 60,
+            "scored": 192,
+            "retried": 24
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 192,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 192,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 96,
+            "exact": 60,
+            "scored": 192,
+            "retried": 24
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 192,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 160,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 112,
+            "exact": 72,
+            "scored": 192,
+            "retried": 22
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 192,
+            "read_true": 32,
+            "read_false": 32,
+            "nulls": 128,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 32,
+            "extra_unmet": 48,
+            "next_right": 112,
+            "exact": 76,
+            "scored": 192,
+            "retried": 20
+          }
+        }
+      ],
+      "operands": {
+        "n": 192,
+        "subject": 0,
+        "relation": 0,
+        "target": 96,
+        "full": 0,
+        "truth": 0,
+        "interpreted_false": 0,
+        "unknown": 192,
+        "status": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": "unknown",
+            "n": 96
+          }
+        ]
+      }
+    },
+    {
+      "key": "held_b",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 192,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 192,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 96,
+            "exact": 60,
+            "scored": 192,
+            "retried": 24
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 192,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 192,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 96,
+            "exact": 60,
+            "scored": 192,
+            "retried": 24
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 192,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 160,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 112,
+            "exact": 72,
+            "scored": 192,
+            "retried": 22
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 192,
+            "read_true": 32,
+            "read_false": 32,
+            "nulls": 128,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 32,
+            "extra_unmet": 48,
+            "next_right": 112,
+            "exact": 76,
+            "scored": 192,
+            "retried": 20
+          }
+        }
+      ],
+      "operands": {
+        "n": 192,
+        "subject": 0,
+        "relation": 0,
+        "target": 96,
+        "full": 0,
+        "truth": 0,
+        "interpreted_false": 0,
+        "unknown": 192,
+        "status": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": "unknown",
+            "n": 96
+          }
+        ]
+      }
+    }
+  ],
+  "grid": [
+    {
+      "key": [
+        "at_least",
+        1
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 48,
+            "exact": 36,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 96,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 64,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 64,
+            "exact": 48,
+            "scored": 96,
+            "retried": 10
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 96,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 64,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 64,
+            "exact": 48,
+            "scored": 96,
+            "retried": 10
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 48,
+            "exact": 36,
+            "scored": 96,
+            "retried": 12
+          }
+        }
+      ],
+      "operands": {
+        "n": 96,
+        "subject": 32,
+        "relation": 32,
+        "target": 32,
+        "full": 32,
+        "truth": 32,
+        "interpreted_false": 0,
+        "unknown": 64,
+        "status": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "key": [
+        "at_least",
+        2
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 48,
+            "exact": 36,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 96,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 64,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 64,
+            "exact": 48,
+            "scored": 96,
+            "retried": 10
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 96,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 64,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 64,
+            "exact": 48,
+            "scored": 96,
+            "retried": 10
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 96,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 64,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 64,
+            "exact": 48,
+            "scored": 96,
+            "retried": 10
+          }
+        }
+      ],
+      "operands": {
+        "n": 96,
+        "subject": 32,
+        "relation": 32,
+        "target": 32,
+        "full": 32,
+        "truth": 32,
+        "interpreted_false": 0,
+        "unknown": 64,
+        "status": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "key": [
+        "at_least",
+        3
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        }
+      ],
+      "operands": {
+        "n": 96,
+        "subject": 32,
+        "relation": 32,
+        "target": 32,
+        "full": 32,
+        "truth": 32,
+        "interpreted_false": 32,
+        "unknown": 64,
+        "status": [
+          {
+            "value": null,
+            "n": 64
+          },
+          {
+            "value": "bound",
+            "n": 32
+          }
+        ]
+      }
+    },
+    {
+      "key": [
+        "exactly",
+        1
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 96,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 96,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 36,
+            "scored": 96,
+            "retried": 6
+          }
+        }
+      ],
+      "operands": {
+        "n": 96,
+        "subject": 32,
+        "relation": 32,
+        "target": 96,
+        "full": 32,
+        "truth": 32,
+        "interpreted_false": 32,
+        "unknown": 64,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          },
+          {
+            "value": "unknown",
+            "n": 64
+          }
+        ]
+      }
+    },
+    {
+      "key": [
+        "exactly",
+        2
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 48,
+            "exact": 36,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 96,
+            "read_true": 16,
+            "read_false": 16,
+            "nulls": 64,
+            "proper_active": 32,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 64,
+            "exact": 48,
+            "scored": 96,
+            "retried": 10
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 96,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 0,
+            "proper_active": 96,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 96,
+            "exact": 72,
+            "scored": 96,
+            "retried": 6
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 96,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 0,
+            "proper_active": 96,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 96,
+            "exact": 72,
+            "scored": 96,
+            "retried": 6
+          }
+        }
+      ],
+      "operands": {
+        "n": 96,
+        "subject": 32,
+        "relation": 32,
+        "target": 96,
+        "full": 32,
+        "truth": 32,
+        "interpreted_false": 0,
+        "unknown": 64,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          },
+          {
+            "value": "unknown",
+            "n": 64
+          }
+        ]
+      }
+    },
+    {
+      "key": [
+        "exactly",
+        3
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 96,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 96,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 48,
+            "next_right": 48,
+            "exact": 24,
+            "scored": 96,
+            "retried": 12
+          }
+        }
+      ],
+      "operands": {
+        "n": 96,
+        "subject": 32,
+        "relation": 32,
+        "target": 96,
+        "full": 32,
+        "truth": 32,
+        "interpreted_false": 32,
+        "unknown": 64,
+        "status": [
+          {
+            "value": "bound",
+            "n": 32
+          },
+          {
+            "value": "unknown",
+            "n": 64
+          }
+        ]
+      }
+    }
+  ],
+  "controls": [
+    {
+      "key": "absent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 8,
+            "exact": 4,
+            "scored": 16,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 8,
+            "exact": 4,
+            "scored": 16,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 0,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 0,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 0
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            null,
+            "no_action",
+            null,
+            null
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            null,
+            "unresolved_command",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "key": "bound",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 576,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 576,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 144,
+            "next_right": 288,
+            "exact": 180,
+            "scored": 576,
+            "retried": 72
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 576,
+            "read_true": 48,
+            "read_false": 48,
+            "nulls": 480,
+            "proper_active": 96,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 144,
+            "next_right": 336,
+            "exact": 216,
+            "scored": 576,
+            "retried": 66
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 576,
+            "read_true": 80,
+            "read_false": 80,
+            "nulls": 416,
+            "proper_active": 160,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 144,
+            "next_right": 368,
+            "exact": 240,
+            "scored": 576,
+            "retried": 62
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 576,
+            "read_true": 112,
+            "read_false": 112,
+            "nulls": 352,
+            "proper_active": 128,
+            "wrong_on_active": 0,
+            "false_consumed": 96,
+            "extra_unmet": 144,
+            "next_right": 352,
+            "exact": 240,
+            "scored": 576,
+            "retried": 58
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            null,
+            "no_action",
+            null,
+            null
+          ],
+          "n": 96
+        },
+        {
+          "value": [
+            null,
+            "unresolved_command",
+            null,
+            null
+          ],
+          "n": 96
+        },
+        {
+          "value": [
+            "bound",
+            "unique_action",
+            null,
+            false
+          ],
+          "n": 96
+        },
+        {
+          "value": [
+            "bound",
+            "unique_action",
+            false,
+            true
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            "bound",
+            "unique_action",
+            true,
+            true
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            "unknown",
+            "unique_action",
+            null,
+            null
+          ],
+          "n": 192
+        }
+      ]
+    },
+    {
+      "key": "conflict",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            null,
+            "no_action",
+            null,
+            null
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            null,
+            "unresolved_command",
+            null,
+            null
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            "bound",
+            "conflicting_actions",
+            null,
+            true
+          ],
+          "n": 6
+        },
+        {
+          "value": [
+            "unknown",
+            "conflicting_actions",
+            null,
+            null
+          ],
+          "n": 4
+        }
+      ]
+    },
+    {
+      "key": "malformed",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 0,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 0,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 0
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            "unknown",
+            "unique_action",
+            null,
+            null
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "key": "other_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 16,
+            "read_true": 4,
+            "read_false": 4,
+            "nulls": 8,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 16,
+            "read_true": 6,
+            "read_false": 4,
+            "nulls": 6,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            "unknown",
+            "unique_action",
+            null,
+            null
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "key": "unbound",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 32,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 32,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 12,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 4
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 32,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 32,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 12,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 4
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 32,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 32,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 12,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 4
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 32,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 32,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 12,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 4
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            null,
+            "no_action",
+            null,
+            null
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            null,
+            "unresolved_command",
+            null,
+            null
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            "bound",
+            "unresolved_command",
+            null,
+            false
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            "bound",
+            "unresolved_command",
+            null,
+            true
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            "unknown",
+            "unresolved_command",
+            null,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "key": "unsupported",
+      "arms": [
+        {
+          "arm": "baseline",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "native",
+          "result": {
+            "n": 16,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 16,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 2
+          }
+        },
+        {
+          "arm": "correct",
+          "result": {
+            "n": 0,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 0
+          }
+        },
+        {
+          "arm": "swapped",
+          "result": {
+            "n": 0,
+            "read_true": 0,
+            "read_false": 0,
+            "nulls": 0,
+            "proper_active": 0,
+            "wrong_on_active": 0,
+            "false_consumed": 0,
+            "extra_unmet": 0,
+            "next_right": 0,
+            "exact": 0,
+            "scored": 0,
+            "retried": 0
+          }
+        }
+      ],
+      "states": [
+        {
+          "value": [
+            "unknown",
+            "unique_action",
+            null,
+            null
+          ],
+          "n": 16
+        }
+      ]
+    }
+  ],
+  "from_baseline": {
+    "movement": [
+      {
+        "value": "exact gain",
+        "n": 36
+      },
+      {
+        "value": "later",
+        "n": 12
+      },
+      {
+        "value": "unchanged",
+        "n": 528
+      }
+    ],
+    "tokens": [
+      {
+        "value": [
+          [
+            15,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            17,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            17,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            17,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            17,
+            2997,
+            617
+          ],
+          [
+            26,
+            2097,
+            null
+          ]
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            18,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 6
+      }
+    ],
+    "decision": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 480
+      },
+      {
+        "value": [
+          null,
+          false
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          null,
+          true
+        ],
+        "n": 48
+      }
+    ]
+  },
+  "to_correct": {
+    "movement": [
+      {
+        "value": "exact gain",
+        "n": 24
+      },
+      {
+        "value": "later",
+        "n": 8
+      },
+      {
+        "value": "unchanged",
+        "n": 544
+      }
+    ],
+    "tokens": [
+      {
+        "value": [
+          [
+            15,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            17,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            17,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            17,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            17,
+            2997,
+            617
+          ],
+          [
+            26,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 4
+      }
+    ],
+    "decision": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 416
+      },
+      {
+        "value": [
+          null,
+          false
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          null,
+          true
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          false
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          true,
+          true
+        ],
+        "n": 48
+      }
+    ]
+  },
+  "matched": [
+    {
+      "value": {
+        "target": 3,
+        "carrier": "familiar",
+        "sign": "omit",
+        "truth": [
+          false,
+          false
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "familiar",
+        "sign": "repeat",
+        "truth": [
+          false,
+          false
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "familiar",
+        "sign": "omit",
+        "truth": [
+          false,
+          true
+        ],
+        "read": [
+          null,
+          false
+        ],
+        "oracle": [
+          null,
+          false
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "familiar",
+        "sign": "repeat",
+        "truth": [
+          false,
+          true
+        ],
+        "read": [
+          null,
+          true
+        ],
+        "oracle": [
+          null,
+          true
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "familiar",
+        "sign": "omit",
+        "truth": [
+          true,
+          true
+        ],
+        "read": [
+          false,
+          false
+        ],
+        "oracle": [
+          false,
+          false
+        ],
+        "both_exact": false
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "familiar",
+        "sign": "repeat",
+        "truth": [
+          true,
+          true
+        ],
+        "read": [
+          true,
+          true
+        ],
+        "oracle": [
+          true,
+          true
+        ],
+        "both_exact": false
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "held_a",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_a",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "held_a",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_a",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_a",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          false,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_a",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          true,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 8
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "held_b",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_b",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "held_b",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 16
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_b",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_b",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          false,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_b",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          true,
+          null
+        ],
+        "both_exact": false
+      },
+      "n": 8
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "familiar",
+        "sign": "omit",
+        "truth": [
+          false,
+          false
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "familiar",
+        "sign": "repeat",
+        "truth": [
+          false,
+          false
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "familiar",
+        "sign": "omit",
+        "truth": [
+          false,
+          true
+        ],
+        "read": [
+          null,
+          false
+        ],
+        "oracle": [
+          null,
+          false
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "familiar",
+        "sign": "repeat",
+        "truth": [
+          false,
+          true
+        ],
+        "read": [
+          null,
+          true
+        ],
+        "oracle": [
+          null,
+          true
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "familiar",
+        "sign": "omit",
+        "truth": [
+          true,
+          true
+        ],
+        "read": [
+          false,
+          false
+        ],
+        "oracle": [
+          false,
+          false
+        ],
+        "both_exact": true
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "familiar",
+        "sign": "repeat",
+        "truth": [
+          true,
+          true
+        ],
+        "read": [
+          true,
+          true
+        ],
+        "oracle": [
+          true,
+          true
+        ],
+        "both_exact": true
+      },
+      "n": 12
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "held_a",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_a",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_a",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_a",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          false,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_a",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          true,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 8
+    },
+    {
+      "value": {
+        "target": 1,
+        "carrier": "held_b",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_b",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 3,
+        "carrier": "held_b",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          null,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_b",
+        "sign": "omit",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          false,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 4
+    },
+    {
+      "value": {
+        "target": 2,
+        "carrier": "held_b",
+        "sign": "repeat",
+        "truth": [
+          null,
+          null
+        ],
+        "read": [
+          null,
+          null
+        ],
+        "oracle": [
+          true,
+          null
+        ],
+        "both_exact": true
+      },
+      "n": 8
+    }
+  ],
+  "unmet_fallback": {
+    "cases": 288,
+    "extra_job_at_gate": 144,
+    "exact": 72,
+    "nulls": 288
+  }
+}

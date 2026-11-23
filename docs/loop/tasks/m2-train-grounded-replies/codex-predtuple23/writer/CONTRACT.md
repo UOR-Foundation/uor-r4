@@ -1,0 +1,9 @@
+# Opening tuple writer contract
+
+`pending-opening-tuple` reads the opening referent, relation and target only from a qualifier already isolated by the installed scope/body extraction. The comparison accepts `exactly` or `at least` and an integer target of one, two or three. The qualifier must explicitly relate that count to the opening. The reader records the original byte ranges, token ranges, within-token byte offsets and token IDs for each individually supported field. Ambiguous and partial operands can coexist with a bound action. Whole-reply and next-sentence qualifiers retain their existing applicability. Temporal qualifiers with an implicit relation have an unknown tuple.
+
+Six fixed policies supply one tuple for the entire dispatch. Each uses the current opening and the equality or lower-bound relation for target 1, 2 or 3. The command locator and signed job action bind before the physical gate. Multiple actions remain in conflict. An extracted candidate whose action is unbound can report the operands and native Boolean while its applied result remains null. A supplied tuple acts only on an accepted temporal or conditional qualifier with a uniquely selected signed action.
+
+The gate runs when the existing source checks verify both complete initial sentences. It counts the authenticated physical periods and evaluates equality or the lower bound at that count. Native and applied comparisons report distinct booleans or null. An applicable repeat consumes true, an applicable omit consumes false, and withheld or unknown scope follows the existing null fallback. The reader records the physical count and the consumed bit at the same release index.
+
+All eight arms take `ARTIFACT POLICY both INPUT`. The new modes reject addressed-clause sidecars. The installed `pending-scope-gate` mode retains its existing raw output. The candidate uses the sealed predecessor source and fixed D11 artifact in a bounded integer CPU serving diagnostic on Wick.

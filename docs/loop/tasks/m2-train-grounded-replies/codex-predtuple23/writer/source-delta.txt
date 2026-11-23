@@ -1,0 +1,18 @@
+--- /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-scope-gate/writer/source-tree.sha256	2026-11-23 03:08:44.087397112 -0500
++++ source-tree.sha256	2026-11-23 09:58:16.419842329 -0500
+@@ -11828 +11828,2 @@
+-9e29987c32ddc23e92c877003ec38373495a91897c13426e159efa0ee40da3cc  source/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++b60462fe415915378f7e282a73fd867c7d495b991240066292d32368069b55b7  source/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
++0b63699aa675589d9e2b45eaa8fbce3216e79de439dd537641b03b8d4691a731  source/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -11832 +11833 @@
+-9248b4379053e3a45c36cf90b216dc5b6eaf01422107f034096504273030cb89  source/crates/uor-r4-discrete/src/instruction_scope_gate.rs
++69d4364233b9072534b913a28b561ca144569f0fd1cdb97d0aaaf67288195708  source/crates/uor-r4-discrete/src/instruction_scope_gate.rs
+@@ -11881 +11882 @@
+-02405d63706d70a77c059b2ce5accf968706ab47dd4a2e5252907c3cfb8fdb4e  source/crates/uor-r4-discrete/src/pending_action.rs
++23a434883537a0379d63e365d5a74e684886d213d8353b687d0b56819ebd1ad6  source/crates/uor-r4-discrete/src/pending_action.rs
+@@ -11900 +11901 @@
+-1f43869b3f88b32976214558222ec84589e0b3e68b21033561691f84cb51adea  source/crates/uor-r4-discrete/src/role_handoff.rs
++5543004d4dbbe7acb3d61084d623f3c11929921b10041468a13ce8974b81ae86  source/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -15399 +15400 @@
+-9327143a95a2149ce2edc1522391b5f8b4109e479b6aeff80811205c1403e105  source/docs/labs/question-causal-state/direct-retry/main.rs
++c6eee3d8ff91ca105e74b336f693f83ceef94dac44ad86c6744af256f7c50b72  source/docs/labs/question-causal-state/direct-retry/main.rs

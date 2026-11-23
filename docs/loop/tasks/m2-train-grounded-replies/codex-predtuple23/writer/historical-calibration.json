@@ -1,0 +1,79 @@
+[
+  {
+    "mode": "opening_tuple",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 2,
+    "consumed_omit": 3,
+    "consumed_null": 27
+  },
+  {
+    "mode": "opening_eq_1",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 0,
+    "consumed_omit": 0,
+    "consumed_null": 32
+  },
+  {
+    "mode": "opening_eq_2",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 10,
+    "consumed_omit": 11,
+    "consumed_null": 11
+  },
+  {
+    "mode": "opening_eq_3",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 0,
+    "consumed_omit": 0,
+    "consumed_null": 32
+  },
+  {
+    "mode": "opening_ge_1",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 10,
+    "consumed_omit": 11,
+    "consumed_null": 11
+  },
+  {
+    "mode": "opening_ge_2",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 10,
+    "consumed_omit": 11,
+    "consumed_null": 11
+  },
+  {
+    "mode": "opening_ge_3",
+    "checked": 32,
+    "verified_counts": [
+      2
+    ],
+    "unique_bound": 21,
+    "consumed_repeat": 0,
+    "consumed_omit": 0,
+    "consumed_null": 32
+  }
+]
