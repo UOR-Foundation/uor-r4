@@ -1,0 +1,287 @@
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -114,7 +114,7 @@
+ enum PassEvidence {
+     Is(IsWitnessPolicy),
+     Copy(CopyEvidencePolicy, EntryCursorMode),
+-    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>),
++    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>, Option<bool>),
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -155,6 +155,7 @@
+     pub fourth_home: Option<FourthHome>,
+     pub post_job: Option<serde_json::Value>,
+     pub assistant_next: Vec<AssistantNextDecision>,
++    pub job_open: Option<serde_json::Value>,
+     pub opening_reads: Vec<serde_json::Value>,
+ }
+ 
+@@ -203,6 +204,8 @@
+     post_job_key_mode: Option<PostJobKeyMode>,
+     assistant_next_mode: Option<AssistantNextMode>,
+     assistant_next: Vec<AssistantNextDecision>,
++    job_open_rival: Option<bool>,
++    job_open: Option<serde_json::Value>,
+     pub(super) opening_reads: Vec<serde_json::Value>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+@@ -659,6 +662,26 @@
+         seed: Option<HomeSeed>,
+         retry_rival: Option<bool>,
+     ) -> Vec<CursorPass> {
++        self.direct_retry_job_open_diagnostic(
++            ladder, prompt, limit, forms, arm, third, policy, source, seed, retry_rival, None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn direct_retry_job_open_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        policy: DirectRetryEvidencePolicy,
++        source: Option<usize>,
++        seed: Option<HomeSeed>,
++        retry_rival: Option<bool>,
++        job_open_rival: Option<bool>,
++    ) -> Vec<CursorPass> {
+         self.run_persistent_retry_diagnostic(
+             ladder,
+             prompt,
+@@ -666,7 +689,7 @@
+             forms,
+             arm,
+             third,
+-            PassEvidence::DirectRetry(policy, seed, retry_rival),
++            PassEvidence::DirectRetry(policy, seed, retry_rival, job_open_rival),
+             source,
+         )
+     }
+@@ -852,7 +875,12 @@
+             trace.home_handoff = fourth_home_policy
+                 .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
+-            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival))) =
++            if let Some(PassEvidence::DirectRetry(_, _, _, mode)) = evidence {
++                if !empty_read {
++                    trace.job_open_rival = mode;
++                }
++            }
++            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, _))) =
+                 (trace.home_handoff.as_mut(), evidence)
+             {
+                 trace.seed = seed;
+@@ -998,6 +1026,7 @@
+                 role_handoff: trace.role_handoff,
+                 fourth_home: trace.fourth_home,
+                 post_job: trace.post_job,
++                job_open: trace.job_open,
+                 opening_reads: trace.opening_reads,
+                 assistant_next: trace.assistant_next,
+             });
+@@ -1041,6 +1070,8 @@
+             post_job_key_mode: None,
+             assistant_next_mode: None,
+             assistant_next: Vec::new(),
++            job_open: None,
++            job_open_rival: None,
+             opening_reads: Vec::new(),
+             source_witness_policy: None,
+         }
+@@ -1331,6 +1362,84 @@
+         );
+     }
+ 
++    // The inherited value address anchors the original declaration. The
++    // previous output's source may instead point into the final question.
++    fn read_job_open(
++        &mut self,
++        decision: CursorDecision,
++        form: Option<u32>,
++        native: Named,
++        realized: Named,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++    ) -> Option<Named> {
++        let rival = self.job_open_rival?;
++        let CursorArm::Combined(job) = self.arm else { return None };
++        if decision.index != 2 || form != Some(super::post_home::JOB_FORM)
++            || at.tokens.get(at.start..) != Some(&JOB_OPENER[..2]) || native != realized
++        {
++            return None;
++        }
++        let prompt = at.tokens.get(..at.start)?;
++        let expected = job.checked_sub(1);
++        // Protocol 2 tokens for " My current job is", at the original user
++        // turn onset. Span independently verifies the value up to its period.
++        const DECLARATION: [u32; 7] = [2496, 280, 456, 275, 349, 1541, 435];
++        let start = job.checked_sub(DECLARATION.len());
++        let original = start.is_some_and(|start| {
++            let user = start.checked_sub(USER_MARKER.len());
++            user.is_some_and(|user| prompt.get(user..start) == Some(&USER_MARKER))
++                && prompt.get(start..job) == Some(&DECLARATION)
++        }) && super::role_handoff::Span::job_turn_end(prompt, eos, job).is_some_and(|end|
++            super::role_handoff::Span::authenticated(prompt, job, job, end, bos, eos).is_some());
++        let expected_token = expected.and_then(|address| prompt.get(address)).copied();
++        let offered = if rival {
++            super::instruction_carry::current_content(prompt, bos, eos).and_then(|(start, content)| {
++                // The foil reads the predicate of the neutral "The ink" sentence.
++                // Its subject selects the address independently of the token read.
++                const NEUTRAL_SUBJECT: [u32; 2] = [287, 3795];
++                let mut cursor = start;
++                for sentence in content.split_inclusive(|word| [PERIOD, 33, 3, NEWLINE].contains(word)) {
++                    let onset = cursor;
++                    cursor += sentence.len();
++                    if sentence.last() == Some(&PERIOD) && sentence.starts_with(&NEUTRAL_SUBJECT)
++                        && sentence.len() > NEUTRAL_SUBJECT.len() + 1
++                    {
++                        return Some(onset + NEUTRAL_SUBJECT.len());
++                    }
++                }
++                None
++            })
++        } else {
++            expected
++        };
++        let read = offered.and_then(|source| super::job_relation::read_from(at, source))
++            .map(|(named, _)| named);
++        let token = read.map(|named| named.token);
++        let status = if !original || expected_token != Some(JOB_OPENER[2]) {
++            "source_unverified"
++        } else if native.source == expected && Some(native.token) == expected_token {
++            "native_authenticated"
++        } else if offered.is_none() {
++            "rival_unavailable"
++        } else if token != expected_token {
++            "source_unverified"
++        } else if offered != expected {
++            "wrong_address"
++        } else {
++            "latched"
++        };
++        self.job_open = Some(serde_json::json!({
++            "index": decision.index, "form": form, "job_entry_start": job,
++            "declaration_start": start, "source_verified": original,
++            "expected_source": expected, "expected_token": expected_token,
++            "native_source": native.source, "native_token": native.token,
++            "offered_source": offered, "offered_token": token, "status": status,
++        }));
++        read.filter(|_| status == "latched")
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn step_with_fourth(
+         &mut self,
+@@ -1507,6 +1616,16 @@
+         } else {
+             (action, attempt_source)
+         };
++        let opening = self.read_job_open(
++            decision, held.and_then(|(_, rank, _)| forms.get(rank).copied()),
++            proposal, *named, at, bos, eos,
++        );
++        let (action, attempt_source) = if let Some(read) = opening {
++            *named = read;
++            ("job_open_successor", read.source)
++        } else {
++            (action, attempt_source)
++        };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+@@ -1553,7 +1672,7 @@
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+             raw[0] = 7;
+-        } else if retry_seeded || handoff || (*named != before_fourth && named.by == super::Entry::Next) {
++        } else if opening.is_some() || retry_seeded || handoff || (*named != before_fourth && named.by == super::Entry::Next) {
+             raw[16..21].copy_from_slice(&super::saved::entry_fields(named.by));
+         }
+         raw[21] = named.source.map_or(NO_WORD, |source| source as u32);
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -251,6 +251,7 @@
+     source: Option<usize>,
+     seed: Option<HomeSeed>,
+     retry_rival: Option<bool>,
++    job_open_rival: Option<bool>,
+ ) -> Result<Value> {
+     let raw = match mode {
+         None => reader.asked.entry_cursor_diagnostic(
+@@ -263,7 +264,7 @@
+             EntryCursorMode::Direct,
+             source,
+         ),
+-        Some(evidence) => reader.asked.direct_retry_home_diagnostic(
++        Some(evidence) => reader.asked.direct_retry_job_open_diagnostic(
+             &reader.ladder,
+             prompt,
+             LIMIT,
+@@ -274,6 +275,7 @@
+             source,
+             seed,
+             retry_rival,
++            job_open_rival,
+         ),
+     };
+     let mut passes = Vec::with_capacity(raw.len());
+@@ -369,6 +371,9 @@
+             "post_home_probe":pass.post_home_probe,"job_carry":pass.job_carry,
+             "form_order":pass.form_order,"job_is":pass.form_order.as_ref().and_then(|order| order.job_is()),"home_handoff":pass.home_handoff,"third_period":pass.third_period,"assistant_next":pass.assistant_next
+         });
++        if let Some(event) = pass.job_open {
++            value["job_open"] = event;
++        }
+         if let Some(carry) = pass.instruction_carry {
+             value["instruction_carry"] = serde_json::to_value(carry)?;
+         }
+@@ -594,6 +599,8 @@
+         | "pending-home-relation-rival"
+         | "pending-home-retry-seed"
+         | "pending-home-retry-rival"
++        | "pending-job-open-seed"
++        | "pending-job-open-rival"
+         | "pending-home-supplied-oracle" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueAuth)
+         }
+@@ -640,7 +647,7 @@
+         "pending-home-locate-auth" => Some(HomeLocatorMode::Auth),
+         "pending-home-locate-wrong" => Some(HomeLocatorMode::Wrong),
+         "pending-home-relation-auth" | "pending-home-relation-seed" | "pending-home-relation-rival"
+-        | "pending-home-retry-seed" | "pending-home-retry-rival" =>
++        | "pending-home-retry-seed" | "pending-home-retry-rival" | "pending-job-open-seed" | "pending-job-open-rival" =>
+             Some(HomeLocatorMode::Relation),
+         _ => None,
+     };
+@@ -737,7 +744,7 @@
+         };
+         let (home_entry_start, home_locator, seed) = if let Some(locator) = locator {
+             let rival = match args[2].as_str() {
+-                "pending-home-relation-seed" | "pending-home-retry-seed" | "pending-home-retry-rival" => Some(false),
++                "pending-home-relation-seed" | "pending-home-retry-seed" | "pending-home-retry-rival" | "pending-job-open-seed" | "pending-job-open-rival" => Some(false),
+                 "pending-home-relation-rival" => Some(true),
+                 _ => None,
+             };
+@@ -780,10 +787,15 @@
+             home_entry_start,
+             seed,
+             match args[2].as_str() {
+-                "pending-home-retry-seed" => Some(false),
++                "pending-home-retry-seed" | "pending-job-open-seed" | "pending-job-open-rival" => Some(false),
+                 "pending-home-retry-rival" => Some(true),
+                 _ => None,
+             },
++            match args[2].as_str() {
++                "pending-job-open-seed" => Some(false),
++                "pending-job-open-rival" => Some(true),
++                _ => None,
++            },
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()
