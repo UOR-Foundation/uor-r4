@@ -51,3 +51,22 @@ Baseline: 8 rivals, micro-batch six, from scratch, 8,192 steps = **6.255 bits**.
 
 One build plus 8,192 steps at the micro-batch-six rate (~42 k tokens/s if the loss is cheap; the
 listwise term over `count` candidates may cost more, which is reported rather than hidden).
+
+## Instrument check, first item: measured
+
+`slots = vocabulary.div_ceil(CELLS) = 8192 / 256 = 32`, and a row's candidates are
+`kept_cells × slots` = **8 × 32 = 256**. So, per row:
+
+| quantity | count | share |
+|---|---|---|
+| vocabulary ranked by the metric | 8,192 | 100 % |
+| candidates the writer offers | 256 | 3.1 % |
+| candidates the margin hinge constrains | 8 | 0.1 % of the vocabulary, 3.1 % of candidates |
+
+That is the mismatch in numbers: the loss separates a target from 8 candidates inside a 256-candidate
+window, and is graded on a mean rank over 8,192.
+
+It also settles the shape of unit (b): the listwise term can be expressed over the existing `(rows, 256)`
+score tensor, so no new kernel and no selector change is needed to constrain all 256 candidates. The
+remaining instrument items (non-zero gradient at maximum rank; loss and rank_bits agreeing on a short
+run) are code checks to run at implementation time, not before.
