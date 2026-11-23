@@ -20,7 +20,8 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Checks run at the head
 
-- To be completed after committing `PREP.md` and `REPORT.md` and receiving non-author `FIT` + `APPROVE`.
+- Non-author Charter §4.5 / D22 pre-registration fitness review (`d2a98584-6245-4156-aa60-ed3db6f6c710` at `4ed3c93a1fe1ade4f3cafa101021068442cf2678`): `FIT_VERDICT: FIT`, `VERDICT: APPROVE`.
+- Exact-head verification, `uor-harness check --staged`, `xtask links`, `uor-r4-claim-wording`, `uor-harness ratchet d23/d25/d32`, and `uor-harness loop pr-check --pr 4180`: run on the final HEAD commit before enqueueing.
 
 ## Skills used
 
@@ -28,7 +29,7 @@ Lab: antigravity. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/items
 
 ## Still open
 
-- Run local harness checks, push `antigravity-6` PR, obtain fresh-context `research` (`pro`) `FIT` + `APPROVE`, merge via `uor-harness loop queue`, and run `d90-foundry-lora-v3` on Pod #3.
+- Post `[antigravity] uor-review v1`, verify `uor-harness loop pr-check --pr 4180`, merge PR #4180 via `uor-harness loop queue`, and run `d90-foundry-lora-v3` on Pod #3.
 
 ## Plain summary
 

@@ -14,7 +14,7 @@ Run 2 under `d90-foundry-lora-v2` established clear Bar #1 and Bar #2 passes whi
 2. **Untuned baseline (`baseline_eval.json`, `val_sha256 = 8ae0ec5c...`):** `Qwen/Qwen3-0.6B` scored `37/320` (`11.56%`) on tool/build and `70/80` (`87.50%`) on Chat.
 3. **Run 2 BF16 (`1` epoch, `lr=1.2e-4`, `dropout=0.10`, `wd=0.05`, `val_loss=1.00785`):**
    - **Bar #2 Tool/Build PASSED:** `310/320` (**`96.88%`** >= `90%`). All `10` misses were two unseen phrasing pairs in `VAL_TEMPLATES`: `github_pull` (`4` rows adding an unexpected `message` arg) and `github_push` (`6` rows hallucinating `workspace_etch`/`workspace_upload`).
-   - **Bar #3 Chat (`70/80`, `87.50%`, target `>= 95.0%`):** `6` of `10` Chat misses (`val_ch_000, 008, 040, 056, 064, 072`) fell on `CHAT_TOPICS_VAL[0]` (`Walk me through staying in Home Chat mode before pushing a project to the Studio builder.`), emitting `<prism-write` tags or `"No project is saved yet..."`. Root causes: (a) `CHAT_TOPICS_TRAIN[16]` included literal `` `<tool_call>` `` / `` `<tool_response>` `` tags inside a Chat target, and (b) Chat comprised only `1,200 / 6,400` (`18.75%`) of `train.jsonl` (`50` rows per topic × `1` epoch) versus `62.5%` tool/`<prism-write>` rows. The remaining `4` misses (`val_ch_002, 012, 049, 058`) came from under-exposure across the `1`-epoch schedule.
+   - **Bar #3 Chat (`70/80`, `87.50%`, target `>= 95.0%`):** `6` of `10` Chat misses (`val_ch_000, 008, 040, 056, 064, 072`) fell on `CHAT_TOPICS_VAL[0]` (`Walk me through staying in Home Chat mode before pushing a project to the Studio builder.`), emitting `<prism-write` tags or `"No project is saved yet..."`. Root causes: (a) `CHAT_TOPICS_TRAIN[16]` included literal `` `<tool_call>` `` / `` `<tool_response>` `` tags inside a Chat target, and (b) Chat comprised only `1,200 / 6,400` (`18.75%`) of `train.jsonl` (`50` rows per topic × `1` epoch) versus `81.25%` (`5,200/6,400`) tool/build rows (`63.75%` single-turn tool + `<prism-write>`). The remaining `4` misses (`val_ch_002, 012, 049, 058`) came from under-exposure across the `1`-epoch schedule.
 
 ## Bar
 
@@ -46,11 +46,11 @@ Every gate below is evaluated on the exact **unchanged held-out `val.jsonl` spli
 
 ## Steps
 
-1. Check `uor-pod status` (`0` pods); provision `1× RTX 5090` (`uor-pod up --lab antigravity --session d90-foundry-lora-v3 --count 1 --hours 2 --no-bootstrap`) and arm an `L-004` watcher (`schedule` 60-min timer). Copy ZERO secrets/tokens to the pod (§3.13).
+1. Check `uor-pod status` (`0` pods); provision `1× RTX 5090` (`uor-pod up --lab antigravity --session d90-foundry-lora-v3 --count 1 --hours 2 --no-bootstrap --purpose "D90 v3 Qwen3-0.6B Foundry LoRA + UORR4V13 recompile"`) and arm an `L-004` watcher (`schedule` 60-min timer). Copy ZERO secrets/tokens to the pod (§3.13).
 2. Upload the 6 pinned local files and verify all 6 SHA-256 digests on the pod; install `transformers peft accelerate safetensors hf_transfer` + Rust `1.97.1` (`rustup target add --toolchain 1.97.1 wasm32-unknown-unknown`) + `wasm-tools`; clone `Casey-allard/lexlean-r4@e782e7bc`; run `patch_recompile.py`; build `lexlean_r4_wasm.wasm`, `recompile_holo_v13`, and `foundry_v13_eval_pack`.
 3. Run Bar #1 fail-closed WAT audit (`eval_foundry_v13.py --wasm ... --holo-src ... --out wasm_float_audit.json`) confirming `passed == true`, `compute_float_ops == 0`, `holo_runtime_src_noncomment_float_lines == 0`.
 4. Run `generate_foundry_sft.py` (confirming `train_sha256 == 79780c7e...` & `val_sha256 == 8ae0ec5c...`), then run `train_foundry_lora.py` (`--epochs 2 --lr 1.0e-4`, outputting `baseline_eval.json`, `lora_eval.json`, `merged_qwen3_06b/`, `parity_probe_tokens.json`, `teacher_parity_logits.bin`).
-5. Run `UOR_CUDA_ARCH=sm_120 recompile_holo_v13 --cache-dir ... --calib-file ... --out-receipt ... --pieces-dir ...` (`foundry_v13_receipt.json`, `raw_pieces/`), then `foundry_v13_eval_pack --mode eval` (`foundry_v13_parity.json`, `foundry_v13_predictions.jsonl`) + `eval_foundry_v13.py` (`foundry_v13_eval.json`), then `foundry_v13_eval_pack --mode pack` (`v13_pieces_foundry/`, `foundry_pack_verify.json`). Assert ALL Bars #1–#5 pass.
+5. Run `UOR_CUDA_ARCH=sm_120` (or `sm_89` if falling back to RTX 4090) `recompile_holo_v13 --cache-dir ... --calib-file ... --out-receipt ... --pieces-dir ...` (`foundry_v13_receipt.json`, `raw_pieces/`), then `foundry_v13_eval_pack --mode eval` (`foundry_v13_parity.json`, `foundry_v13_predictions.jsonl`) + `eval_foundry_v13.py` (`foundry_v13_eval.json`), then `foundry_v13_eval_pack --mode pack` (`v13_pieces_foundry/`, `foundry_pack_verify.json`). Assert ALL Bars #1–#5 pass.
 6. Copy `v13_pieces_foundry/` and all JSON receipts to `/Users/casey.allard/uor-r4/local/antigravity/d90-foundry-lora/results/`, verify local SHA-256 digests, IMMEDIATELY release lease & `uor-pod down <POD> --confirm-archived`, confirm `Running: 0 pod(s)`, and cancel `L-004` watcher.
 7. Push orphan branch `weights-v13-qwen3-0.6b-foundry` to `https://github.com/Casey-allard/lexlean-r4.git` from the laptop only and verify HTTP `200` + matching SHA-256 on `manifest.json`, `manifest.stitch.json`, and `pack_00.pack`.
 
@@ -72,4 +72,4 @@ Every gate below is evaluated on the exact **unchanged held-out `val.jsonl` spli
 
 ## Fitness review
 
-Pending non-author `research` review before Pod #3 launch.
+TEST FITNESS: FIT — reviewed at 4ed3c93a1fe1ade4f3cafa101021068442cf2678 by fresh-context research subagent d2a98584-6245-4156-aa60-ed3db6f6c710
