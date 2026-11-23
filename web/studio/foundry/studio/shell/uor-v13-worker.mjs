@@ -12,6 +12,7 @@ let wasmModulePromise = null;
 let mountedContainerSha = null;
 let mountedModelId = null;
 let activeTurn = null; // { id, turnId: BigInt, cancelled: boolean }
+let activeLoad = null; // { id, controller: AbortController }
 
 async function getWasm() {
   if (!wasmModulePromise) {
@@ -117,8 +118,8 @@ async function cacheWrite(scopeKey, fileKey, bytes) {
   }
 }
 
-async function fetchBytes(url, expectedSha = null) {
-  const resp = await fetch(url);
+async function fetchBytes(url, expectedSha = null, signal = undefined) {
+  const resp = await fetch(url, { signal, credentials: 'omit' });
   if (!resp.ok) {
     throw new Error(`HTTP ${resp.status} fetching ${url}`);
   }
@@ -136,7 +137,17 @@ async function fetchBytes(url, expectedSha = null) {
 function resolveBase(manifestUrl, mirrorBaseUrl) {
   const raw = String(mirrorBaseUrl || '').trim();
   if (raw) {
-    return raw.endsWith('/') ? raw : `${raw}/`;
+    const parsed = new URL(raw, self.location?.href || manifestUrl);
+    const sameOrigin = Boolean(self.location?.origin && parsed.origin === self.location.origin);
+    const isLoopback =
+      parsed.hostname === '127.0.0.1' ||
+      parsed.hostname === 'localhost' ||
+      parsed.hostname === '[::1]';
+    if (!['http:', 'https:'].includes(parsed.protocol) || (!sameOrigin && !isLoopback)) {
+      throw new Error(`Disallowed mirrorBaseUrl origin: ${parsed.origin}`);
+    }
+    const href = parsed.href;
+    return href.endsWith('/') ? href : `${href}/`;
   }
   return new URL('./', manifestUrl).href;
 }
@@ -184,101 +195,116 @@ async function handleLoadV13(id, payload) {
   const stitchUrl = payload.mirrorBaseUrl
     ? new URL('manifest.stitch.json', baseHref).href
     : payload.stitchManifestUrl;
+  const loadCtrl = new AbortController();
+  activeLoad = { id, controller: loadCtrl };
 
-  self.postMessage({
-    id,
-    action: 'v13_progress',
-    phase: 'manifest',
-    percent: 1,
-    packsDone: 0,
-    packsTotal: 0,
-    piecesDone: 0,
-    piecesTotal: 0,
-    bytesLoaded: 0,
-    bytesTotal: Number(payload.sizeBytes || 0),
-    recoveredPieces: [],
-  });
-
-  const manifestRes = await fetchBytes(
-    manifestUrl,
-    payload.manifestSha256 ? String(payload.manifestSha256).toLowerCase() : null,
-  );
-  const manifestText = new TextDecoder('utf-8').decode(manifestRes.bytes);
-  const manifest = JSON.parse(manifestText);
-  if (manifest.format !== 'UORR4V13' || !Array.isArray(manifest.packs) || !Array.isArray(manifest.pieces)) {
-    throw new Error('Invalid UORR4V13 pack manifest');
-  }
-  if (expectedContainerSha && manifest.container_sha256 !== expectedContainerSha) {
-    throw new Error(`Container SHA-256 mismatch: expected ${expectedContainerSha}, got ${manifest.container_sha256}`);
-  }
-
-  let stitchManifest = null;
-  if (stitchUrl) {
-    const stitchRes = await fetchBytes(
-      stitchUrl,
-      payload.stitchManifestSha256 ? String(payload.stitchManifestSha256).toLowerCase() : null,
-    );
-    const stitchText = new TextDecoder('utf-8').decode(stitchRes.bytes);
-    const vres = JSON.parse(wasm.v13_stitch_verify_manifest(stitchText));
-    if (!vres.ok) {
-      throw new Error(`Stitch manifest verification failed: ${vres.message || vres.error_code}`);
-    }
-    stitchManifest = JSON.parse(stitchText);
-  }
-
-  const containerSha = manifest.container_sha256;
-  const packsTotal = manifest.packs.length;
-  const piecesTotal = manifest.piece_count;
-  const bytesTotal = manifest.packs.reduce((n, p) => n + p.byte_length, 0);
-  const pieceBuffers = new Array(piecesTotal).fill(null);
-  const failedPieces = new Set();
-  const recoveredPieces = [];
-
-  let packsDone = 0;
-  let piecesDone = 0;
-  let bytesLoaded = 0;
-  let cacheBackend = 'network';
-  let allFromCache = true;
-
-  const emitProgress = (phase) => {
-    const pct = bytesTotal > 0 ? Math.min(95, Math.round((bytesLoaded / bytesTotal) * 90) + 2) : 50;
+  try {
     self.postMessage({
       id,
       action: 'v13_progress',
-      phase,
-      percent: phase === 'mounting' ? 96 : pct,
-      packsDone,
-      packsTotal,
-      piecesDone,
-      piecesTotal,
-      bytesLoaded,
-      bytesTotal,
-      cached: allFromCache,
-      cacheBackend,
-      recoveredPieces: [...recoveredPieces],
+      phase: 'manifest',
+      percent: 1,
+      packsDone: 0,
+      packsTotal: 0,
+      piecesDone: 0,
+      piecesTotal: 0,
+      bytesLoaded: 0,
+      bytesTotal: Number(payload.sizeBytes || 0),
+      recoveredPieces: [],
     });
-  };
 
-  await mapLimit(manifest.packs, 2, async (pack) => {
-    let packBytes = null;
-    const hit = await cacheRead(containerSha, pack.file);
-    if (hit && hit.bytes.byteLength === pack.byte_length && (await sha256Hex(hit.bytes)) === pack.sha256) {
-      packBytes = hit.bytes;
-      cacheBackend = hit.backend;
-    } else {
-      allFromCache = false;
-      const url = new URL(pack.file, baseHref).href;
-      try {
-        const fetched = await fetchBytes(url, pack.sha256);
-        packBytes = fetched.bytes;
-        cacheBackend = await cacheWrite(containerSha, pack.file, packBytes);
-      } catch (err) {
-        // Attempt piece-level inspection if pack bytes were returned with SHA mismatch.
-        if (err?.bytes && err.bytes.byteLength === pack.byte_length) {
-          packBytes = err.bytes;
+    const manifestRes = await fetchBytes(
+      manifestUrl,
+      payload.manifestSha256 ? String(payload.manifestSha256).toLowerCase() : null,
+      loadCtrl.signal,
+    );
+    const manifestText = new TextDecoder('utf-8').decode(manifestRes.bytes);
+    const manifest = JSON.parse(manifestText);
+    if (manifest.format !== 'UORR4V13' || !Array.isArray(manifest.packs) || !Array.isArray(manifest.pieces)) {
+      throw new Error('Invalid UORR4V13 pack manifest');
+    }
+    if (expectedContainerSha && manifest.container_sha256 !== expectedContainerSha) {
+      throw new Error(`Container SHA-256 mismatch: expected ${expectedContainerSha}, got ${manifest.container_sha256}`);
+    }
+
+    let stitchManifest = null;
+    if (stitchUrl) {
+      const stitchRes = await fetchBytes(
+        stitchUrl,
+        payload.stitchManifestSha256 ? String(payload.stitchManifestSha256).toLowerCase() : null,
+        loadCtrl.signal,
+      );
+      const stitchText = new TextDecoder('utf-8').decode(stitchRes.bytes);
+      const vres = JSON.parse(wasm.v13_stitch_verify_manifest(stitchText));
+      if (!vres.ok) {
+        throw new Error(`Stitch manifest verification failed: ${vres.message || vres.error_code}`);
+      }
+      stitchManifest = JSON.parse(stitchText);
+    }
+
+    const containerSha = manifest.container_sha256;
+    const packsTotal = manifest.packs.length;
+    const piecesTotal = manifest.piece_count;
+    const bytesTotal = manifest.packs.reduce((n, p) => n + p.byte_length, 0);
+    const pieceBuffers = new Array(piecesTotal).fill(null);
+    const failedPieces = new Set();
+    const recoveredPieces = [];
+
+    let packsDone = 0;
+    let piecesDone = 0;
+    let bytesLoaded = 0;
+    let cacheBackend = 'network';
+    let allFromCache = true;
+
+    const emitProgress = (phase) => {
+      if (loadCtrl.signal.aborted) return;
+      const pct = bytesTotal > 0 ? Math.min(95, Math.round((bytesLoaded / bytesTotal) * 90) + 2) : 50;
+      self.postMessage({
+        id,
+        action: 'v13_progress',
+        phase,
+        percent: phase === 'mounting' ? 96 : pct,
+        packsDone,
+        packsTotal,
+        piecesDone,
+        piecesTotal,
+        bytesLoaded,
+        bytesTotal,
+        cached: allFromCache,
+        cacheBackend,
+        recoveredPieces: [...recoveredPieces],
+      });
+    };
+
+    const throwIfCancelled = () => {
+      if (loadCtrl.signal.aborted) {
+        throw Object.assign(new Error('V13 download cancelled'), { name: 'AbortError' });
+      }
+    };
+
+    await mapLimit(manifest.packs, 2, async (pack) => {
+      throwIfCancelled();
+      let packBytes = null;
+      const hit = await cacheRead(containerSha, pack.file);
+      if (hit && hit.bytes.byteLength === pack.byte_length && (await sha256Hex(hit.bytes)) === pack.sha256) {
+        packBytes = hit.bytes;
+        cacheBackend = hit.backend;
+      } else {
+        throwIfCancelled();
+        allFromCache = false;
+        const url = new URL(pack.file, baseHref).href;
+        try {
+          const fetched = await fetchBytes(url, pack.sha256, loadCtrl.signal);
+          packBytes = fetched.bytes;
+          cacheBackend = await cacheWrite(containerSha, pack.file, packBytes);
+        } catch (err) {
+          if (err?.name === 'AbortError' || loadCtrl.signal.aborted) throw err;
+          // Attempt piece-level inspection if pack bytes were returned with SHA mismatch.
+          if (err?.bytes && err.bytes.byteLength === pack.byte_length) {
+            packBytes = err.bytes;
+          }
         }
       }
-    }
 
     for (let p = pack.piece_start; p < pack.piece_start + pack.piece_count; p += 1) {
       const pieceMeta = manifest.pieces[p];
@@ -306,23 +332,24 @@ async function handleLoadV13(id, payload) {
     if (!stitchManifest || !Array.isArray(stitchManifest.groups)) {
       throw new Error(`Shard download failed for pieces [${[...failedPieces].slice(0, 6).join(', ')}] and no Stitch parity manifest is available`);
     }
-    emitProgress('stitch-healing');
-    for (const p of [...failedPieces].sort((a, b) => a - b)) {
-      const group = stitchManifest.groups.find((g) => g.left.index === p || g.right?.index === p);
-      if (!group) {
-        throw new Error(`No Stitch parity group covers piece ${p}`);
-      }
-      const recoverLeft = group.left.index === p;
-      const partnerEntry = recoverLeft ? group.right : group.left;
-      if (!partnerEntry) {
-        throw new Error(`Piece ${p} has no partner shard in group ${group.group_index}`);
-      }
-      let partnerBytes = pieceBuffers[partnerEntry.index];
-      if (!partnerBytes) {
-        const fetchedPartner = await fetchBytes(new URL(partnerEntry.file, baseHref).href, partnerEntry.sha256);
-        partnerBytes = fetchedPartner.bytes;
-      }
-      const fetchedParity = await fetchBytes(new URL(group.parity.file, baseHref).href, group.parity.sha256);
+      emitProgress('stitch-healing');
+      for (const p of [...failedPieces].sort((a, b) => a - b)) {
+        throwIfCancelled();
+        const group = stitchManifest.groups.find((g) => g.left.index === p || g.right?.index === p);
+        if (!group) {
+          throw new Error(`No Stitch parity group covers piece ${p}`);
+        }
+        const recoverLeft = group.left.index === p;
+        const partnerEntry = recoverLeft ? group.right : group.left;
+        if (!partnerEntry) {
+          throw new Error(`Piece ${p} has no partner shard in group ${group.group_index}`);
+        }
+        let partnerBytes = pieceBuffers[partnerEntry.index];
+        if (!partnerBytes) {
+          const fetchedPartner = await fetchBytes(new URL(partnerEntry.file, baseHref).href, partnerEntry.sha256, loadCtrl.signal);
+          partnerBytes = fetchedPartner.bytes;
+        }
+        const fetchedParity = await fetchBytes(new URL(group.parity.file, baseHref).href, group.parity.sha256, loadCtrl.signal);
       const recovered = wasm.v13_stitch_recover_pair(
         JSON.stringify(group),
         recoverLeft,
@@ -340,52 +367,58 @@ async function handleLoadV13(id, payload) {
     }
   }
 
-  emitProgress('mounting');
-  const beginMount = JSON.parse(wasm.v13_begin_mount(modelId, piecesTotal, containerSha, true));
-  if (!beginMount.ok) {
-    throw new Error(beginMount.message || 'v13_begin_mount failed');
-  }
-  for (let p = 0; p < piecesTotal; p += 1) {
-    const buf = pieceBuffers[p];
-    pieceBuffers[p] = null; // Free JS copy incrementally while copying into WASM heap.
-    if (!buf) {
-      throw new Error(`Missing verified piece ${p} during V13 mount`);
+    throwIfCancelled();
+    emitProgress('mounting');
+    const beginMount = JSON.parse(wasm.v13_begin_mount(modelId, piecesTotal, containerSha, true));
+    if (!beginMount.ok) {
+      throw new Error(beginMount.message || 'v13_begin_mount failed');
     }
-    const pushRes = JSON.parse(wasm.v13_push_piece(buf));
-    if (!pushRes.ok) {
-      throw new Error(pushRes.message || `v13_push_piece(${p}) failed`);
+    for (let p = 0; p < piecesTotal; p += 1) {
+      const buf = pieceBuffers[p];
+      pieceBuffers[p] = null; // Free JS copy incrementally while copying into WASM heap.
+      if (!buf) {
+        throw new Error(`Missing verified piece ${p} during V13 mount`);
+      }
+      const pushRes = JSON.parse(wasm.v13_push_piece(buf));
+      if (!pushRes.ok) {
+        throw new Error(pushRes.message || `v13_push_piece(${p}) failed`);
+      }
     }
-  }
-  const finalized = JSON.parse(wasm.v13_finalize_mount());
-  if (!finalized.ok || finalized.container_sha256 !== containerSha) {
-    throw new Error(finalized.message || 'v13_finalize_mount verification failed');
-  }
+    const finalized = JSON.parse(wasm.v13_finalize_mount());
+    if (!finalized.ok || finalized.container_sha256 !== containerSha) {
+      throw new Error(finalized.message || 'v13_finalize_mount verification failed');
+    }
 
-  mountedContainerSha = containerSha;
-  mountedModelId = modelId;
-  self.postMessage({
-    id,
-    action: 'v13_progress',
-    phase: 'ready',
-    percent: 100,
-    packsDone,
-    packsTotal,
-    piecesDone,
-    piecesTotal,
-    bytesLoaded,
-    bytesTotal,
-    cached: allFromCache,
-    cacheBackend,
-    recoveredPieces,
-  });
-  self.postMessage({
-    id,
-    action: 'v13_loaded',
-    modelId,
-    status: finalized,
-    cacheBackend,
-    recoveredPieces,
-  });
+    mountedContainerSha = containerSha;
+    mountedModelId = modelId;
+    self.postMessage({
+      id,
+      action: 'v13_progress',
+      phase: 'ready',
+      percent: 100,
+      packsDone,
+      packsTotal,
+      piecesDone,
+      piecesTotal,
+      bytesLoaded,
+      bytesTotal,
+      cached: allFromCache,
+      cacheBackend,
+      recoveredPieces,
+    });
+    self.postMessage({
+      id,
+      action: 'v13_loaded',
+      modelId,
+      status: finalized,
+      cacheBackend,
+      recoveredPieces,
+    });
+  } finally {
+    if (activeLoad && activeLoad.id === id) {
+      activeLoad = null;
+    }
+  }
 }
 
 async function handleGenerateV13(id, payload) {
@@ -475,9 +508,15 @@ async function handleGenerateV13(id, payload) {
 async function handleTestStitchRecover(id, payload) {
   const wasm = await getWasm();
   const baseHref = resolveBase(payload.manifestUrl, payload.mirrorBaseUrl);
-  const stitchUrl = new URL('manifest.stitch.json', baseHref).href;
-  const manifestUrl = new URL('manifest.json', baseHref).href;
-  const stitchBytes = (await fetchBytes(stitchUrl)).bytes;
+  const stitchUrl = payload.mirrorBaseUrl
+    ? new URL('manifest.stitch.json', baseHref).href
+    : payload.stitchManifestUrl || new URL('manifest.stitch.json', baseHref).href;
+  const manifestUrl = payload.mirrorBaseUrl
+    ? new URL('manifest.json', baseHref).href
+    : payload.manifestUrl;
+  const expectedStitchSha = payload.stitchManifestSha256 ? String(payload.stitchManifestSha256).toLowerCase() : null;
+  const expectedManifestSha = payload.manifestSha256 ? String(payload.manifestSha256).toLowerCase() : null;
+  const stitchBytes = (await fetchBytes(stitchUrl, expectedStitchSha)).bytes;
   const stitchText = new TextDecoder('utf-8').decode(stitchBytes);
   const verify = JSON.parse(wasm.v13_stitch_verify_manifest(stitchText));
   if (!verify.ok) {
@@ -486,18 +525,34 @@ async function handleTestStitchRecover(id, payload) {
   const stitch = JSON.parse(stitchText);
   const groupIdx = Number(payload.groupIndex || 0);
   const group = stitch.groups[groupIdx];
-  const manifest = JSON.parse(new TextDecoder('utf-8').decode((await fetchBytes(manifestUrl)).bytes));
-  const pack0 = manifest.packs[0];
-  const pack0Bytes = (await fetchBytes(new URL(pack0.file, baseHref).href, pack0.sha256)).bytes;
+  if (!group) {
+    throw new Error(`Stitch group ${groupIdx} not found`);
+  }
+  if (!group.right) {
+    throw new Error(`Stitch group ${groupIdx} is an unpaired singleton`);
+  }
+  const manifest = JSON.parse(new TextDecoder('utf-8').decode((await fetchBytes(manifestUrl, expectedManifestSha)).bytes));
+  const findPackForPiece = (idx) =>
+    manifest.packs.find((p) => idx >= p.piece_start && idx < p.piece_start + p.piece_count);
+  const rightPack = findPackForPiece(group.right.index);
+  const leftPack = findPackForPiece(group.left.index);
+  if (!rightPack || !leftPack) {
+    throw new Error(`Pack not found for stitch group ${groupIdx}`);
+  }
+  const rightPackBytes = (await fetchBytes(new URL(rightPack.file, baseHref).href, rightPack.sha256)).bytes;
   const rightMeta = manifest.pieces[group.right.index];
-  const rightSlice = pack0Bytes.subarray(
-    rightMeta.byte_offset - pack0.byte_offset,
-    rightMeta.byte_offset - pack0.byte_offset + rightMeta.byte_length,
+  const rightSlice = rightPackBytes.subarray(
+    rightMeta.byte_offset - rightPack.byte_offset,
+    rightMeta.byte_offset - rightPack.byte_offset + rightMeta.byte_length,
   );
+  const leftPackBytes =
+    leftPack.file === rightPack.file
+      ? rightPackBytes
+      : (await fetchBytes(new URL(leftPack.file, baseHref).href, leftPack.sha256)).bytes;
   const leftMeta = manifest.pieces[group.left.index];
-  const origLeft = pack0Bytes.subarray(
-    leftMeta.byte_offset - pack0.byte_offset,
-    leftMeta.byte_offset - pack0.byte_offset + leftMeta.byte_length,
+  const origLeft = leftPackBytes.subarray(
+    leftMeta.byte_offset - leftPack.byte_offset,
+    leftMeta.byte_offset - leftPack.byte_offset + leftMeta.byte_length,
   );
   const parityBytes = (await fetchBytes(new URL(group.parity.file, baseHref).href, group.parity.sha256)).bytes;
   const recovered = wasm.v13_stitch_recover_pair(
@@ -532,6 +587,9 @@ self.onmessage = async ({ data }) => {
     if (action === 'cancel_v13') {
       if (activeTurn && (!id || activeTurn.id === id)) {
         activeTurn.cancelled = true;
+      }
+      if (activeLoad && (!id || activeLoad.id === id)) {
+        activeLoad.controller.abort(Object.assign(new Error('V13 download cancelled'), { name: 'AbortError' }));
       }
       self.postMessage({ id, action: 'v13_cancel_ack', ok: true });
       return;

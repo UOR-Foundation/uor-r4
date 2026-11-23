@@ -616,6 +616,10 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin) {
     builtFromHome.model === 'uor-r4:qwen3-0.6b-foundry',
     `Build App chat used wrong model: ${JSON.stringify(builtFromHome)}`,
   );
+  assert(
+    builtFromHome.hasToolCall && builtFromHome.hasToolResponse,
+    `Expected full <tool_call>/<tool_response> round-trip on Build App turn: ${JSON.stringify(builtFromHome)}`,
+  );
   console.error(`[verify] Home Build App create-app + Run 5 generation succeeded: app=${builtFromHome.appId} toolCall=${builtFromHome.hasToolCall} toolResp=${builtFromHome.hasToolResponse} preview=${JSON.stringify(builtFromHome.replyPreview)}`);
 
   // 6. Test <prism-write> parsing + MVM RV64IMAC CoW persistence + reload survival.
@@ -693,6 +697,17 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin) {
   );
   await waitForEval(cdp, sessionId, `Boolean(!window.__uorBeforeReload && window.electron && window.__uorR4 && (document.querySelector('#root')?.children.length || 0) > 0)`, 20000);
   await new Promise((r) => setTimeout(r, 800));
+  await drainChildren();
+  const reloadExternalReqs = [];
+  for (const ev of cdp.events.slice(reloadEvStart)) {
+    if (ev.method === 'Network.requestWillBeSent') {
+      const reqUrl = ev.params?.request?.url || '';
+      if (/^https?:\/\//i.test(reqUrl) && new URL(reqUrl).origin !== origin) {
+        reloadExternalReqs.push(reqUrl);
+      }
+    }
+  }
+  assert(reloadExternalReqs.length === 0, `Unexpected external requests on reload (${basePath}): ${JSON.stringify(reloadExternalReqs)}`);
   const reloadCheck = await evalAsync(
     cdp,
     sessionId,

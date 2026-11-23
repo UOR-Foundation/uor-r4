@@ -60,6 +60,7 @@ export function useHomeChat({
   const [messages, setMessages] = useState<HomeChatMessage[]>([]);
   const [sending, setSending] = useState(false);
   const [promoting, setPromoting] = useState(false);
+  const promotingRef = useRef(false);
   const [error, setError] = useState<string | null>(null);
   const [hydration, setHydration] = useState<HomeHydrationProgress | null>(null);
 
@@ -150,7 +151,8 @@ export function useHomeChat({
 
   const promoteToStudio = useCallback(async () => {
     const ipc = getIpc();
-    if (!ipc || promoting) return;
+    if (!ipc || promotingRef.current) return;
+    promotingRef.current = true;
     setError(null);
     setPromoting(true);
     try {
@@ -162,9 +164,10 @@ export function useHomeChat({
     } catch (err) {
       setError(String((err as Error)?.message || err));
     } finally {
+      promotingRef.current = false;
       setPromoting(false);
     }
-  }, [onPromoted, promoting]);
+  }, [onPromoted]);
 
   return {
     messages,

@@ -92,15 +92,33 @@ export function getHydrationState() {
   return { ...hydrationState };
 }
 
+function sanitizeMirrorBase(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  try {
+    const parsed = new URL(s, globalThis.location?.href || 'http://127.0.0.1/');
+    if (!['http:', 'https:'].includes(parsed.protocol)) return '';
+    const sameOrigin = Boolean(globalThis.location?.origin && parsed.origin === globalThis.location.origin);
+    const isLoopback =
+      parsed.hostname === '127.0.0.1' ||
+      parsed.hostname === 'localhost' ||
+      parsed.hostname === '[::1]';
+    if (!sameOrigin && !isLoopback) return '';
+    return parsed.href;
+  } catch {
+    return '';
+  }
+}
+
 function getV13MirrorBase() {
   try {
     if (typeof globalThis.__UOR_V13_MIRROR__ === 'string' && globalThis.__UOR_V13_MIRROR__.trim()) {
-      return globalThis.__UOR_V13_MIRROR__.trim();
+      return sanitizeMirrorBase(globalThis.__UOR_V13_MIRROR__);
     }
     const q = new URLSearchParams(globalThis.location?.search || '').get('v13Mirror');
-    if (q && q.trim()) return q.trim();
+    if (q && q.trim()) return sanitizeMirrorBase(q);
     const s = globalThis.localStorage?.getItem('uor.v13.mirror');
-    if (s && s.trim()) return s.trim();
+    if (s && s.trim()) return sanitizeMirrorBase(s);
   } catch {}
   return '';
 }
@@ -365,14 +383,22 @@ function callV13Worker(action, payload, expectAction, { onToken, signal } = {}) 
   const w = ensureV13Worker();
   const id = `v13-${nextMsgId++}`;
   return new Promise((resolve, reject) => {
+    let settled = false;
     const onAbort = () => {
       try {
         w.postMessage({ action: 'cancel_v13', id });
       } catch {}
+      setTimeout(() => {
+        if (!settled && pendingV13Replies.has(id)) {
+          pendingV13Replies.delete(id);
+          settled = true;
+          reject(Object.assign(new Error('V13 operation cancelled'), { name: 'AbortError' }));
+        }
+      }, 250);
     };
     if (signal) {
       if (signal.aborted) {
-        reject(Object.assign(new Error('Generation cancelled'), { name: 'AbortError' }));
+        reject(Object.assign(new Error('V13 operation cancelled'), { name: 'AbortError' }));
         return;
       }
       signal.addEventListener('abort', onAbort, { once: true });
@@ -381,10 +407,14 @@ function callV13Worker(action, payload, expectAction, { onToken, signal } = {}) 
       expectAction,
       onToken,
       resolve: (value) => {
+        if (settled) return;
+        settled = true;
         signal?.removeEventListener('abort', onAbort);
         resolve(value);
       },
       reject: (err) => {
+        if (settled) return;
+        settled = true;
         signal?.removeEventListener('abort', onAbort);
         reject(err);
       },
@@ -559,8 +589,8 @@ async function loadV13Entry(entry, { signal } = {}) {
         modelId: toFullModelId(entry.id),
         manifestUrl: entry.manifest_url,
         stitchManifestUrl: entry.stitch_manifest_url,
-        manifestSha256: mirrorBaseUrl ? null : entry.manifest_sha256,
-        stitchManifestSha256: mirrorBaseUrl ? null : entry.stitch_manifest_sha256,
+        manifestSha256: entry.manifest_sha256,
+        stitchManifestSha256: entry.stitch_manifest_sha256,
         containerSha256: entry.container_sha256,
         sizeBytes: entry.size_bytes,
         mirrorBaseUrl,
@@ -819,7 +849,10 @@ export async function testStitchRecover({ mirrorBaseUrl = '', groupIndex = 0, si
     'test_stitch_recover',
     {
       manifestUrl: FALLBACK_V13_MODEL.manifest_url,
-      mirrorBaseUrl: mirrorBaseUrl || getV13MirrorBase(),
+      stitchManifestUrl: FALLBACK_V13_MODEL.stitch_manifest_url,
+      manifestSha256: FALLBACK_V13_MODEL.manifest_sha256,
+      stitchManifestSha256: FALLBACK_V13_MODEL.stitch_manifest_sha256,
+      mirrorBaseUrl: mirrorBaseUrl ? sanitizeMirrorBase(mirrorBaseUrl) : getV13MirrorBase(),
       groupIndex,
     },
     'stitch_recover_result',

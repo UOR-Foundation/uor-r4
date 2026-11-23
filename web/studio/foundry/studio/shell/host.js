@@ -1250,12 +1250,79 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       if (target.startsWith("stitch://")) {
         return { ok: false, error: "stitch:// peer transport initializes with Stitch signaling in Stage 3." };
       }
-      const parsed = new URL(target, location.href);
-      if (parsed.protocol !== "https:" && parsed.origin !== location.origin) {
-        return { ok: false, error: "Only https: or same-origin URLs are allowed" };
+      const safeMethod = String(method || "GET").trim().toUpperCase();
+      if (!["GET", "HEAD"].includes(safeMethod)) {
+        return { ok: false, error: "stitch_fetch supports GET or HEAD methods only" };
       }
-      const resp = await fetch(parsed.href, { method: method || "GET", signal });
-      const text = (await resp.text()).slice(0, 8192);
+      let parsed;
+      try {
+        parsed = new URL(target, location.href);
+      } catch {
+        return { ok: false, error: "Invalid URL" };
+      }
+      const isSameOrigin = parsed.origin === location.origin;
+      const defaultAllowedHosts = new Set([
+        "raw.githubusercontent.com",
+        "api.github.com",
+        "github.com",
+        "huggingface.co",
+        "cdn-lfs.huggingface.co",
+        "uor-foundation.github.io",
+        "casey-allard.github.io",
+        "registry.npmjs.org",
+      ]);
+      let customAllowed = [];
+      try {
+        customAllowed = JSON.parse(localStorage.getItem("uor.stitch.allowedOrigins") || "[]");
+      } catch {}
+      const originAllowed =
+        isSameOrigin ||
+        (parsed.protocol === "https:" &&
+          (defaultAllowedHosts.has(parsed.hostname) ||
+            (Array.isArray(customAllowed) && customAllowed.includes(parsed.origin))));
+      if (!originAllowed) {
+        return {
+          ok: false,
+          error: `stitch_fetch blocked cross-origin URL (${parsed.origin}); only same-origin or explicitly allowlisted HTTPS hosts are permitted.`,
+        };
+      }
+      const resp = await fetch(parsed.href, {
+        method: safeMethod,
+        credentials: "omit",
+        redirect: "error",
+        signal,
+      });
+      const MAX_PREVIEW_BYTES = 8192;
+      let text = "";
+      if (safeMethod !== "HEAD" && resp.body?.getReader) {
+        const reader = resp.body.getReader();
+        const chunks = [];
+        let total = 0;
+        try {
+          for (;;) {
+            const { done, value } = await reader.read();
+            if (done || !value) break;
+            const take = Math.min(value.byteLength, MAX_PREVIEW_BYTES - total);
+            if (take > 0) chunks.push(value.subarray(0, take));
+            total += take;
+            if (total >= MAX_PREVIEW_BYTES) {
+              void reader.cancel().catch(() => {});
+              break;
+            }
+          }
+        } finally {
+          reader.releaseLock();
+        }
+        const merged = new Uint8Array(total);
+        let offset = 0;
+        for (const chunk of chunks) {
+          merged.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        text = dec.decode(merged);
+      } else if (safeMethod !== "HEAD") {
+        text = (await resp.text()).slice(0, MAX_PREVIEW_BYTES);
+      }
       return { ok: resp.ok, status: resp.status, url: parsed.href, body_preview: text };
     },
     stitch_peer_status: async ({ peer_id } = {}) => ({
@@ -1294,7 +1361,7 @@ function publishChat(chatId, patch) {
 // for minutes. So: a newer shell waits until no turn runs (the worker announces it, see sw.template.js);
 // leaving the page while one runs asks first; and a turn a reload did cut is marked as cut, not left as a
 // silent half message.
-function turnRunning() { return [...chatMachines.values()].some((m) => ["admitting", "streaming", "finalizing", "cancelling"].includes(m.state.phase)); }
+function turnRunning() { return [...chatMachines.values()].some((m) => ["admitting", "streaming", "finalizing", "cancelling"].includes(m.state.phase)) || Boolean(homeChatAbort); }
 var shellUpdate = { waiting: false };
 function reloadIfIdle() { if (shellUpdate.waiting && !turnRunning()) location.reload(); }
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => {
@@ -2389,33 +2456,41 @@ handlers.set("uor-r4:load-local-file", async ({ fileName, bytes, bytesBase64, to
 handlers.set("uor-r4:predict-discrete", ({ modelId, prompt, tokenIds }) => uorR4.predictDiscrete({ modelId, prompt, tokenIds }));
 
 let homeChatAbort = null;
+let homeChatEpoch = 0;
 handlers.set("home-chat:history", async () => {
   const stored = (await get("refs", "home-chat:history")) || [];
   return { messages: Array.isArray(stored) ? stored : [] };
 });
 handlers.set("home-chat:clear", async () => {
+  homeChatEpoch += 1;
   if (homeChatAbort) {
     homeChatAbort.abort(new Error("Cleared"));
     homeChatAbort = null;
   }
   await put("refs", "home-chat:history", []);
   emit("home-chat:chunk", { messages: [] });
+  emit("home-chat:end", { outcome: "cancelled", messages: [] });
+  reloadIfIdle();
   return { messages: [] };
 });
 handlers.set("home-chat:cancel", async () => {
   if (homeChatAbort) {
     homeChatAbort.abort(new Error("Cancelled"));
-    homeChatAbort = null;
   }
   return { cancelled: true };
 });
 handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
   const text = String(prompt ?? "").trim();
   if (!text) throw new Error("Prompt is required");
+  homeChatEpoch += 1;
+  const myEpoch = homeChatEpoch;
   if (homeChatAbort) {
     homeChatAbort.abort(new Error("Superseded"));
     homeChatAbort = null;
   }
+  const abort = new AbortController();
+  homeChatAbort = abort;
+
   const settings = (await get("settings", "user")) || DEFAULT_SETTINGS;
   const fallbackModel =
     !settings.selectedModel ||
@@ -2427,19 +2502,42 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
   const requested = modelId ? { provider: UOR_R4_PROVIDER, name: modelId } : null;
   const homeRoute = chatModelRoute(requested, fallbackModel);
   const activeModel = homeRoute.model;
+  if (myEpoch !== homeChatEpoch) {
+    return { outcome: "cancelled", messages: [] };
+  }
   const prior = ((await get("refs", "home-chat:history")) || []).filter(Boolean);
+  if (myEpoch !== homeChatEpoch) {
+    return { outcome: "cancelled", messages: [] };
+  }
   const nextId = prior.length ? Math.max(...prior.map((x) => Number(x.id) || 0)) + 1 : 1;
   const userMsg = { id: nextId, role: "user", content: text, createdAt: now() };
   const asstMsg = { id: nextId + 1, role: "assistant", content: "", model: activeModel, createdAt: now() };
   const messages = [...prior, userMsg, asstMsg];
   await put("refs", "home-chat:history", messages);
+  if (myEpoch !== homeChatEpoch) {
+    return { outcome: "cancelled", messages: [] };
+  }
   emit("home-chat:chunk", { messages });
 
-  const abort = new AbortController();
-  homeChatAbort = abort;
   let error = null;
   let latest = "";
   let lastSave = 0;
+  let homeTextWork = Promise.resolve();
+  const enqueueHomeText = (partial) => {
+    homeTextWork = homeTextWork.then(async () => {
+      if (myEpoch !== homeChatEpoch) return;
+      latest = prism.withoutThinking(partial);
+      messages[messages.length - 1] = { ...messages[messages.length - 1], content: latest };
+      emit("home-chat:chunk", { messages: [...messages] });
+      if (Date.now() - lastSave > 200) {
+        lastSave = Date.now();
+        await put("refs", "home-chat:history", messages).catch(() => {});
+      }
+    });
+    void homeTextWork.catch(() => {});
+    return homeTextWork;
+  };
+
   try {
     await uorR4.ensureModelLoaded(activeModel, { signal: abort.signal });
     const status = uorR4.getStatus();
@@ -2461,45 +2559,47 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
       uorR4Runtime: uorR4,
       mvmHost,
       tools: createFoundryTools({ appId: null, chatMode: "chat", signal: abort.signal }),
-      onText: async (partial) => {
-        latest = prism.withoutThinking(partial);
-        messages[messages.length - 1] = { ...messages[messages.length - 1], content: latest };
-        emit("home-chat:chunk", { messages: [...messages] });
-        if (Date.now() - lastSave > 200) {
-          lastSave = Date.now();
-          await put("refs", "home-chat:history", messages).catch(() => {});
-        }
-      },
+      onText: enqueueHomeText,
     });
-    latest = prism.withoutThinking(result.fullText || latest);
-    const made = r4Request({
-      provider: homeRoute.provider,
-      engine: "match",
-      weights: result.weightsMatched ? "match" : "mismatch",
-    });
-    const shown = await r4Decide(made);
-    if (shown.outcome !== "answer") throw new Error(r4Refusal(shown, made));
-    messages[messages.length - 1] = {
-      ...messages[messages.length - 1],
-      content: latest,
-      toolExecutions: result.toolExecutions || 0,
-      model: activeModel,
-    };
+    await homeTextWork;
+    if (myEpoch === homeChatEpoch) {
+      latest = prism.withoutThinking(result.fullText || latest);
+      const made = r4Request({
+        provider: homeRoute.provider,
+        engine: "match",
+        weights: result.weightsMatched ? "match" : "mismatch",
+      });
+      const shown = await r4Decide(made);
+      if (shown.outcome !== "answer") throw new Error(r4Refusal(shown, made));
+      messages[messages.length - 1] = {
+        ...messages[messages.length - 1],
+        content: latest,
+        toolExecutions: result.toolExecutions || 0,
+        model: activeModel,
+      };
+    }
   } catch (e) {
-    error = abort.signal.aborted ? null : String(e?.message || e);
-    if (abort.signal.aborted) {
-      messages[messages.length - 1] = {
-        ...messages[messages.length - 1],
-        content: latest + (latest ? "\n\n_Cancelled._" : "_Cancelled._"),
-      };
-    } else if (error) {
-      messages[messages.length - 1] = {
-        ...messages[messages.length - 1],
-        content: (latest ? latest + "\n\n" : "") + `**Error:** ${error}`,
-      };
+    await homeTextWork.catch(() => {});
+    if (myEpoch === homeChatEpoch) {
+      error = abort.signal.aborted ? null : String(e?.message || e);
+      if (abort.signal.aborted) {
+        messages[messages.length - 1] = {
+          ...messages[messages.length - 1],
+          content: latest + (latest ? "\n\n_Cancelled._" : "_Cancelled._"),
+        };
+      } else if (error) {
+        messages[messages.length - 1] = {
+          ...messages[messages.length - 1],
+          content: (latest ? latest + "\n\n" : "") + `**Error:** ${error}`,
+        };
+      }
     }
   } finally {
     if (homeChatAbort === abort) homeChatAbort = null;
+    reloadIfIdle();
+  }
+  if (myEpoch !== homeChatEpoch) {
+    return { outcome: "cancelled", messages: [] };
   }
   await put("refs", "home-chat:history", messages);
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";

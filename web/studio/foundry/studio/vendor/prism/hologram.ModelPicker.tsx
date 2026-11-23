@@ -184,6 +184,7 @@ export function ModelPicker() {
     } catch (err) {
       setSelectionError(String((err as Error)?.message || err));
       setOpen(true);
+    } finally {
       setSelecting(false);
     }
   };
