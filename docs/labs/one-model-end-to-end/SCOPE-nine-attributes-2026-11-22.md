@@ -87,19 +87,35 @@ chat-grade grade-replies out=GRADE replies=v5-replies.json \
 Evidence: `GATE-v5-mechanism-2026-11-22.md`; artifacts and report in
 `runs/20261122-slot-name/` on the pool.
 
-## Stop rule for the language-model track (owner-approved 23 November 2026)
+## The language-model track does not stop (owner, 23 November 2026)
 
-The exact-memory product above is frozen and unaffected. This rule governs the separate question of
-whether the geometric stack can learn language competitively.
+The owner has withdrawn the stop rule that previously stood here. The owner's words: "we are not giving
+up on the geometric language model track no matter what - that is the track, that is the entire project,
+if we cannot accomplish it then the project fails."
 
-1. The objective/readout track gets **three bounded units**, each with its own pre-registration and an
-   instrument check before the run: (a) widen the negative set, which needs the fused rival selector
-   extended past 8; (b) a rank loss over the admitted set, or a two-stage readout; (c) capacity —
-   `kept_cells`/`slots`, then one wider model.
-2. **If, after those three, the stack is still more than 2 bits behind a same-size transformer** on the
-   same dev panel, the track stops being a language-model path. The result is recorded as a negative
-   and the lab returns to the memory product and the serving lines.
-3. A unit that fails for an instrument reason is re-run once after the instrument is fixed and named.
-   A unit that fails for a mechanism reason counts against the three.
-4. No unit is opened without its pre-registration and instrument check, because the last three each
-   ended with the instrument as the finding.
+What that changes, and what it does not:
+
+- **Withdrawn:** any rule that ends the track, or reclassifies the stack as "not a language-model path",
+  on the basis of a measurement. Results are now inputs to prioritisation, never an exit.
+- **Kept:** pre-registration and instrument checks before each run, because four consecutive units
+  ended with the instrument as the finding. The discipline protects the track from false negatives; it
+  no longer doubles as a verdict.
+- **Changed:** every gate becomes "what to fix next", with a stated target and the next lever behind it,
+  rather than pass/fail on the project.
+
+The ladder of levers, in order, each with the evidence that put it there:
+
+1. **Training signal width.** The loss constrains 8 of 256 admitted candidates and the metric ranks
+   8,192: 0.1% of the vocabulary against 100%. Unit (b), the listwise hinge, is in flight.
+2. **Readout capacity.** Writer admission (`kept_cells` 8 of 256 cells, `slots` 32) bounds what any
+   objective can rank. Next after the signal.
+3. **Capacity and scale.** Width 256 / 6 layers / 6.3 M parameters, and 0.23 epochs. Both are far below
+   what the task may need; neither has been varied at a fixed budget yet.
+4. **Kernels.** 42 k tokens/s at micro-batch six, ~9.5 ms per layer, 1,536 threads in the scan: real
+   headroom, measured, and behind the learning questions because speed without the right signal is
+   wasted.
+5. **Data and curriculum.** 0.23 epochs on one split; no curriculum; the opening rows behave oddly at
+   wider rival sets and are unexplained.
+
+The track continues through all five. A negative on any one of them is a fact about that lever, not about
+the project.
