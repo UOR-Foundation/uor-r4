@@ -288,16 +288,22 @@ assert(loadedMsg.capabilities.can_restore_session, 'the M7 panel requires worker
 
 if (loadedMsg.schema === 'uor-r4.lut-stack/10') {
     assert(loadedMsg.capabilities.token_ids_only, 'the worker must expose bound stacks in token-ID mode');
-    for (const [id, payload, message] of [
-        ['reject_text', { prompt: '1 + 1' }, 'requires a non-empty tokenIds array'],
-        ['reject_invalid_id', { tokenIds: [loadedMsg.capabilities.shape.vocab] }, 'outside stack vocab range'],
-    ]) {
+    const invalidTokenIds = [[null], [false], [''], ['0'], [0.5], [-1], [loadedMsg.capabilities.shape.vocab], Array(1)];
+    const probes = [
+        [{ prompt: '1 + 1' }, 'requires a non-empty tokenIds array'],
+        [{ tokenIds: [] }, 'requires a non-empty tokenIds array'],
+        // Use 32 new conversation IDs and leave them alone. If invalid IDs
+        // allocate sessions, the successful panel below will hit the worker cap.
+        ...Array.from({ length: 32 }, (_, index) => [
+            { tokenIds: invalidTokenIds[index % invalidTokenIds.length] }, 'must be an integer in stack vocab range',
+        ]),
+    ];
+    for (const [index, [payload, message]] of probes.entries()) {
+        const id = `reject_prompt_${index}`;
         await sendToWorker({ action: 'generate', id, payload: { ...payload, conversationId: id } });
         const result = await waitForMessage((m) => m.id === id && m.action.startsWith('generate_'));
         assert(result.action === 'generate_error' && result.error.includes(message), `worker accepted invalid ${id}`);
     }
-    await sendToWorker({ action: 'close_session', payload: { conversationId: 'reject_invalid_id' } });
-    await waitForMessage((m) => m.action === 'session_reset' && m.conversationId === 'reject_invalid_id');
 }
 
 // 3. Import the raw `wasm-pack` module (`./pkg/uor_r4_integer.js`) and allocate two independent

@@ -252,6 +252,18 @@ function cancelActive() {
     }
 }
 
+function strictPromptTokenIds(tokenIds, vocabSize) {
+    if (!Array.isArray(tokenIds) || tokenIds.length === 0) {
+        throw new Error('This tokenizer-bound stack requires a non-empty tokenIds array.');
+    }
+    return Array.from(tokenIds, (id, index) => {
+        if (!Object.hasOwn(tokenIds, index) || !Number.isInteger(id) || id < 0 || id >= vocabSize) {
+            throw new Error(`Token ID at index ${index} must be an integer in stack vocab range 0..${vocabSize - 1}.`);
+        }
+        return id;
+    });
+}
+
 function encodePromptTokens(payload, vocabSize, artifact) {
     if (Array.isArray(payload.tokenIds) && payload.tokenIds.length > 0) {
         return payload.tokenIds.map((t) => {
@@ -700,10 +712,6 @@ self.onmessage = async ({ data }) => {
             throw new Error('Another generation is active. Wait for its completion or cancellation.');
         }
 
-        const decodeText = !Array.isArray(payload.tokenIds) || payload.tokenIds.length === 0;
-        if (capabilities?.token_ids_only && decodeText) {
-            throw new Error('This tokenizer-bound stack requires a non-empty tokenIds array.');
-        }
         const exactTool = capabilities?.token_ids_only ? null : exactToolFromPayload(payload);
         if (exactTool) {
             const started = performance.now();
@@ -739,6 +747,9 @@ self.onmessage = async ({ data }) => {
             return;
         }
 
+        const strictTokenIds = capabilities?.token_ids_only
+            ? strictPromptTokenIds(payload.tokenIds, capabilities.shape.vocab)
+            : null;
         const hasTurnMemory = Boolean(capabilities && capabilities.turn_memory && capabilities.turn_memory.present);
         const convId = payload.conversationId || 'default';
         const entry = hasTurnMemory ? null : ensureSessionEntry(convId);
@@ -747,7 +758,8 @@ self.onmessage = async ({ data }) => {
             wasmModule.restoreSession(activeHandle, entry.bytes);
         }
 
-        const promptTokens = encodePromptTokens(payload, capabilities.shape.vocab, tokenizerArtifact);
+        const decodeText = !Array.isArray(payload.tokenIds) || payload.tokenIds.length === 0;
+        const promptTokens = strictTokenIds ?? encodePromptTokens(payload, capabilities.shape.vocab, tokenizerArtifact);
         const maxTokens = Math.min(4096, Math.max(1, Number(payload.options?.max_new_tokens) || 32));
         const job = { id, conversationId: convId, epoch: startEpoch, cancelled: false };
         activeJob = job;
