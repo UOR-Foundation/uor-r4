@@ -1,0 +1,62 @@
+{
+  "rows": 512,
+  "cubes": 32,
+  "mention_pairs": 256,
+  "order_pairs": 256,
+  "repeat_pairs": 256,
+  "terminal_pairs": 256,
+  "factor_cells": 256,
+  "replicates_each": 2,
+  "historical_exact_opening_rows": 128,
+  "initial_user_prompts": 8,
+  "strata": [
+    {
+      "stratum": "blind_transfer",
+      "rows": 256
+    },
+    {
+      "stratum": "historical_anchored",
+      "rows": 256
+    }
+  ],
+  "opening_families": [
+    {
+      "wording": "historical_give",
+      "rows": 128
+    },
+    {
+      "wording": "historical_put_after",
+      "rows": 128
+    },
+    {
+      "wording": "location_then_instruction",
+      "rows": 128
+    },
+    {
+      "wording": "role_then_assignment",
+      "rows": 128
+    }
+  ],
+  "crossed_assignment_and_first_mention": [
+    {
+      "requested": "home_first",
+      "mentioned": "home",
+      "rows": 128
+    },
+    {
+      "requested": "home_first",
+      "mentioned": "job",
+      "rows": 128
+    },
+    {
+      "requested": "job_first",
+      "mentioned": "home",
+      "rows": 128
+    },
+    {
+      "requested": "job_first",
+      "mentioned": "job",
+      "rows": 128
+    }
+  ]
+}

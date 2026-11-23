@@ -1,0 +1,161 @@
+diff --git a/crates/uor-r4-discrete/src/instruction_first_role.rs b/crates/uor-r4-discrete/src/instruction_first_role.rs
+--- a/crates/uor-r4-discrete/src/instruction_first_role.rs
++++ b/crates/uor-r4-discrete/src/instruction_first_role.rs
+@@ -14,6 +14,11 @@
+ use serde::Serialize;
+ use std::ops::Range;
+ 
++#[path = "instruction_role_slot.rs"]
++mod role_slot;
++use role_slot::SlotBinding;
++pub(in crate::conjunction) use role_slot::SlotMode;
++
+ #[derive(Clone, Copy, PartialEq, Eq, Serialize)]
+ pub enum FirstRoleMode {
+     #[serde(rename = "first-neutral")]
+@@ -404,6 +409,8 @@
+     consumed: Option<Role>,
+     consume_index: Option<usize>,
+     lookup: Option<Lookup>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    slot_binding: Option<SlotBinding>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -421,6 +428,16 @@
+         bos: u32,
+         eos: u32,
+     ) -> Self {
++        Self::intake_opening(mode, prompt, bos, eos, None)
++    }
++
++    pub(in crate::conjunction) fn intake_opening(
++        mode: FirstRoleMode,
++        prompt: &[u32],
++        bos: u32,
++        eos: u32,
++        slots: Option<SlotMode>,
++    ) -> Self {
+         let mut trace = Self {
+             mode,
+             scan_start: None,
+@@ -431,6 +448,7 @@
+             consumed: None,
+             consume_index: None,
+             lookup: None,
++            slot_binding: None,
+         };
+         if let Some((start, ids)) = current_content(prompt, bos, eos) {
+             trace.scan_start = Some(start);
+@@ -438,10 +456,17 @@
+             if let Some(tape) = Tape::read(start, ids) {
+                 trace.signals = signals(&tape);
+                 (trace.inferred, trace.recognition) = resolve(&trace.signals);
++                trace.slot_binding = slots.map(|mode| {
++                    SlotBinding::intake(mode, Some(&tape), trace.inferred, trace.recognition)
++                });
+             } else {
+                 trace.recognition = "unknown_token_piece";
+             }
+         }
++        if trace.slot_binding.is_none() {
++            trace.slot_binding = slots
++                .map(|mode| SlotBinding::intake(mode, None, trace.inferred, trace.recognition));
++        }
+         trace
+     }
+ 
+@@ -459,6 +484,9 @@
+             FirstRoleMode::Job => Some(Role::Job),
+             FirstRoleMode::Home | FirstRoleMode::HomeEligible => Some(Role::Home),
+         };
++        if let Some(binding) = &self.slot_binding {
++            self.consumed = binding.first();
++        }
+         let first = self.consumed.unwrap_or(Role::Job);
+         Some([first.form(), first.other().form()])
+     }
+diff --git a/crates/uor-r4-discrete/src/role_handoff.rs b/crates/uor-r4-discrete/src/role_handoff.rs
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -1,4 +1,4 @@
+-use super::first_role::FirstRoleMode;
++use super::first_role::{FirstRoleMode, SlotMode};
+ use super::home_entry::HOME_OPENER;
+ use super::job_relation::{read_from, JobRelation, Read, RelationEvent, RelationMode};
+ use super::pending_action::{Mode as PendingMode, PendingAction};
+@@ -28,9 +28,22 @@
+     PendingNone,
+     PendingJob,
+     PendingInferred,
++    SlotBind,
++    SlotJob,
++    SlotHome,
+ }
+ 
+ impl RoleHandoffMode {
++    pub(super) fn split_opening(self) -> (Self, Option<SlotMode>) {
++        let slot = match self {
++            Self::SlotBind => SlotMode::SlotBind,
++            Self::SlotJob => SlotMode::SlotJob,
++            Self::SlotHome => SlotMode::SlotHome,
++            _ => return (self, None),
++        };
++        (Self::PendingInferred, Some(slot))
++    }
++
+     pub(super) fn opening(self) -> FirstRoleMode {
+         match self {
+             Self::RoleEligible | Self::RoleHandoff | Self::HandoffKey | Self::HandoffBadKey => {
+@@ -41,7 +54,10 @@
+             | Self::RelationWrong
+             | Self::PendingNone
+             | Self::PendingJob
+-            | Self::PendingInferred => FirstRoleMode::Eligible,
++            | Self::PendingInferred
++            | Self::SlotBind
++            | Self::SlotJob
++            | Self::SlotHome => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -781,11 +781,13 @@
+                     Some(ThirdPeriodPolicy::SourceFinish)
+                 }
+                 Some(ThirdPeriodPolicy::RoleHandoff(mode)) => {
+-                    trace.first_role = Some(FirstRoleTrace::intake(
++                    let (mode, slots) = mode.split_opening();
++                    trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+                         prompt,
+                         self.bos,
+                         self.eos,
++                        slots,
+                     ));
+                     let job = match arm {
+                         CursorArm::Combined(job) => Some(job),
+diff --git a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -328,7 +328,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -360,6 +360,9 @@
+         "pending-none" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingNone),
+         "pending-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingJob),
+         "pending-inferred" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingInferred),
++        "slot-bind" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotBind),
++        "slot-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotJob),
++        "slot-home" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::SlotHome),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

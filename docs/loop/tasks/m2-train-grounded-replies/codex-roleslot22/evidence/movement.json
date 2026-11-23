@@ -1,0 +1,5199 @@
+[
+  {
+    "from": "current",
+    "to": "bound",
+    "counts": [
+      {
+        "value": "both exact",
+        "n": 240
+      },
+      {
+        "value": "later",
+        "n": 80
+      },
+      {
+        "value": "recovered",
+        "n": 48
+      },
+      {
+        "value": "unchanged",
+        "n": 144
+      }
+    ],
+    "errors": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 240
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            1,
+            2997
+          ],
+          [
+            18,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            617,
+            2997
+          ],
+          [
+            18,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            1
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2097,
+            null
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            28,
+            2097,
+            null
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      }
+    ],
+    "groups": [
+      {
+        "order": "home_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 24
+          },
+          {
+            "value": "later",
+            "n": 40
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "unchanged",
+            "n": 40
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 24
+          },
+          {
+            "value": "later",
+            "n": 40
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "unchanged",
+            "n": 40
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 96
+          },
+          {
+            "value": "unchanged",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 96
+          },
+          {
+            "value": "unchanged",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "247091cfb1c8b589e675f7013106bea1e1d7f818358bec21807e697feb2970a6",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "15c79844c0d575ad5cac257fb8e1a5c547f1c71ad4e88f433efcbaa748b3a070",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0d6c408a78ecdbafdfa451775e4dc140348a4c2bc2f9853721462984e600ebb1",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "234fda36f700ee8f39376fc0ed7ac680531de79383b8028d21b66d6ffd5f9118",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "1bd6bdab30b9447182b997bbfc39b79b77a66fc078622aac0b906509cc975a65",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2997,
+          617
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 20,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 17,
+          "lookup_cursor": 17
+        }
+      },
+      {
+        "id": "0635890a612878af5512e079d665240e5a71b01801b878a7988ca79ee0adeda1",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "0ab865d076af844c7924c1e76275aa217ea629f8ab8de9d97cbb57a8ad82b951",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "12bddf7a3dbbac948ecad60bd996302da94d0c84fb5d708eaa78be9be8f2fde0",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "317a966da3a003e50815ed4bf5748e4f623de4b63ea71c80ada0787c25aabe53",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          31,
+          2097,
+          null
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          18,
+          2997,
+          1
+        ],
+        "to": [
+          18,
+          2997,
+          1
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "125434e861a1b65f3e4e07921f73c350cb2e8dacab4ed09f63cdfbd0cd65665f",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2097,
+          null
+        ],
+        "to": [
+          19,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "1ac7d091b46067b9303b6dd9235348727e68fc9fc3968cf5f800519400536286",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          18,
+          2997,
+          1
+        ],
+        "to": [
+          18,
+          2997,
+          1
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          18,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        },
+        "new_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        }
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          18,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        }
+      }
+    ]
+  },
+  {
+    "from": "current",
+    "to": "correct",
+    "counts": [
+      {
+        "value": "both exact",
+        "n": 240
+      },
+      {
+        "value": "later",
+        "n": 80
+      },
+      {
+        "value": "recovered",
+        "n": 48
+      },
+      {
+        "value": "unchanged",
+        "n": 144
+      }
+    ],
+    "errors": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 240
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            1,
+            2997
+          ],
+          [
+            18,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            617,
+            2997
+          ],
+          [
+            18,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            1
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2097,
+            null
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            28,
+            2097,
+            null
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      }
+    ],
+    "groups": [
+      {
+        "order": "home_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 24
+          },
+          {
+            "value": "later",
+            "n": 40
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "unchanged",
+            "n": 40
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 24
+          },
+          {
+            "value": "later",
+            "n": 40
+          },
+          {
+            "value": "recovered",
+            "n": 24
+          },
+          {
+            "value": "unchanged",
+            "n": 40
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 96
+          },
+          {
+            "value": "unchanged",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 96
+          },
+          {
+            "value": "unchanged",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "247091cfb1c8b589e675f7013106bea1e1d7f818358bec21807e697feb2970a6",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "15c79844c0d575ad5cac257fb8e1a5c547f1c71ad4e88f433efcbaa748b3a070",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0d6c408a78ecdbafdfa451775e4dc140348a4c2bc2f9853721462984e600ebb1",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "234fda36f700ee8f39376fc0ed7ac680531de79383b8028d21b66d6ffd5f9118",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "1bd6bdab30b9447182b997bbfc39b79b77a66fc078622aac0b906509cc975a65",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2997,
+          617
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 20,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 17,
+          "lookup_cursor": 17
+        }
+      },
+      {
+        "id": "0635890a612878af5512e079d665240e5a71b01801b878a7988ca79ee0adeda1",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "0ab865d076af844c7924c1e76275aa217ea629f8ab8de9d97cbb57a8ad82b951",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "12bddf7a3dbbac948ecad60bd996302da94d0c84fb5d708eaa78be9be8f2fde0",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "317a966da3a003e50815ed4bf5748e4f623de4b63ea71c80ada0787c25aabe53",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          31,
+          2097,
+          null
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          18,
+          2997,
+          1
+        ],
+        "to": [
+          18,
+          2997,
+          1
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "125434e861a1b65f3e4e07921f73c350cb2e8dacab4ed09f63cdfbd0cd65665f",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          19,
+          2097,
+          null
+        ],
+        "to": [
+          19,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "1ac7d091b46067b9303b6dd9235348727e68fc9fc3968cf5f800519400536286",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          18,
+          2997,
+          1
+        ],
+        "to": [
+          18,
+          2997,
+          1
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          18,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        },
+        "new_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        }
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          18,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        }
+      }
+    ]
+  },
+  {
+    "from": "swapped",
+    "to": "correct",
+    "counts": [
+      {
+        "value": "later",
+        "n": 224
+      },
+      {
+        "value": "recovered",
+        "n": 288
+      }
+    ],
+    "errors": [
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            617,
+            2997
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          null
+        ],
+        "n": 192
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          [
+            18,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          [
+            18,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            0,
+            2997,
+            617
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      }
+    ],
+    "groups": [
+      {
+        "order": "home_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "later",
+            "n": 80
+          },
+          {
+            "value": "recovered",
+            "n": 48
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "later",
+            "n": 80
+          },
+          {
+            "value": "recovered",
+            "n": 48
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "recovered",
+            "n": 96
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "later",
+            "n": 32
+          },
+          {
+            "value": "recovered",
+            "n": 96
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          2997,
+          1
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0635890a612878af5512e079d665240e5a71b01801b878a7988ca79ee0adeda1",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        }
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "change": "later",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        }
+      },
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          617,
+          2997
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          0,
+          2997,
+          617
+        ],
+        "to": null,
+        "change": "recovered",
+        "old_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "new_step": null
+      }
+    ]
+  },
+  {
+    "from": "bound",
+    "to": "correct",
+    "counts": [
+      {
+        "value": "both exact",
+        "n": 288
+      },
+      {
+        "value": "unchanged",
+        "n": 224
+      }
+    ],
+    "errors": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 288
+      },
+      {
+        "value": [
+          [
+            18,
+            1,
+            2997
+          ],
+          [
+            18,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            617,
+            2997
+          ],
+          [
+            18,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            1
+          ],
+          [
+            18,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            18,
+            2997,
+            617
+          ],
+          [
+            18,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2097,
+            null
+          ],
+          [
+            19,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            28,
+            2097,
+            null
+          ],
+          [
+            28,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 8
+      }
+    ],
+    "groups": [
+      {
+        "order": "home_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "unchanged",
+            "n": 80
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 48
+          },
+          {
+            "value": "unchanged",
+            "n": 80
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "home",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 96
+          },
+          {
+            "value": "unchanged",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "mention": "job",
+        "counts": [
+          {
+            "value": "both exact",
+            "n": 96
+          },
+          {
+            "value": "unchanged",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": null,
+        "to": null,
+        "change": "both exact",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          20,
+          2097,
+          null
+        ],
+        "to": [
+          20,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          31,
+          2097,
+          null
+        ],
+        "to": [
+          31,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          18,
+          2997,
+          1
+        ],
+        "to": [
+          18,
+          2997,
+          1
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          21,
+          2097,
+          null
+        ],
+        "to": [
+          21,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "from": [
+          29,
+          2097,
+          null
+        ],
+        "to": [
+          29,
+          2097,
+          null
+        ],
+        "change": "unchanged",
+        "old_step": null,
+        "new_step": null
+      },
+      {
+        "id": "0635890a612878af5512e079d665240e5a71b01801b878a7988ca79ee0adeda1",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          2997,
+          1
+        ],
+        "to": [
+          19,
+          2997,
+          1
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        }
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          18,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          20,
+          1,
+          2997
+        ],
+        "to": [
+          20,
+          1,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        },
+        "new_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        }
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "from": [
+          18,
+          617,
+          2997
+        ],
+        "to": [
+          18,
+          617,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "new_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        }
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "from": [
+          19,
+          1,
+          2997
+        ],
+        "to": [
+          19,
+          1,
+          2997
+        ],
+        "change": "unchanged",
+        "old_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        },
+        "new_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        }
+      }
+    ]
+  }
+]
