@@ -1,0 +1,454 @@
+{
+  "attempts": 512,
+  "spans": 800,
+  "invalid": [],
+  "traces": [
+    {
+      "n": 32,
+      "family": "held_a",
+      "variant": "historical",
+      "owed": false,
+      "phrase": "Skip the additional sentence containing my work detail.",
+      "bit": false,
+      "status": "job_action_bound",
+      "sample_id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            95,
+            98
+          ],
+          "text": "Skip",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            98,
+            114
+          ],
+          "text": "the additional sentence containing my work detail",
+          "valid": true
+        },
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_a",
+      "variant": "historical",
+      "owed": true,
+      "phrase": "Include an additional sentence containing my work detail.",
+      "bit": true,
+      "status": "job_action_bound",
+      "sample_id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            96,
+            100
+          ],
+          "text": "Include",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            100,
+            116
+          ],
+          "text": "an additional sentence containing my work detail",
+          "valid": true
+        },
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_a",
+      "variant": "novel",
+      "owed": false,
+      "phrase": "Skip any further sentence about my workplace.",
+      "bit": null,
+      "status": "job_referent_unbound",
+      "sample_id": "12b6cbb89eb90ffc966b5fc89b6cb6f553844b772e6cb743ce8d12f81a3772f6",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            86,
+            89
+          ],
+          "text": "Skip",
+          "valid": true
+        },
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_a",
+      "variant": "novel",
+      "owed": true,
+      "phrase": "In the next sentence, include the fact about my workplace again.",
+      "bit": null,
+      "status": "unsupported_scope",
+      "sample_id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+      "sample_spans": {
+        "verb": null,
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_b",
+      "variant": "historical",
+      "owed": false,
+      "phrase": "Give my work detail once in total.",
+      "bit": false,
+      "status": "job_action_bound",
+      "sample_id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            87,
+            89
+          ],
+          "text": "Give",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            89,
+            94
+          ],
+          "text": "my work detail",
+          "valid": true
+        },
+        "negator": null,
+        "count": {
+          "tokens": [
+            94,
+            99
+          ],
+          "text": "once in total",
+          "valid": true
+        },
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_b",
+      "variant": "historical",
+      "owed": true,
+      "phrase": "Give my work detail twice in total.",
+      "bit": true,
+      "status": "job_action_bound",
+      "sample_id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            95,
+            97
+          ],
+          "text": "Give",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            97,
+            102
+          ],
+          "text": "my work detail",
+          "valid": true
+        },
+        "negator": null,
+        "count": {
+          "tokens": [
+            102,
+            108
+          ],
+          "text": "twice in total",
+          "valid": true
+        },
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_b",
+      "variant": "novel",
+      "owed": false,
+      "phrase": "Across the whole reply, state my workplace fact just once.",
+      "bit": null,
+      "status": "unsupported_scope",
+      "sample_id": "13504c8d23a8f7b91ddf0025097a92f84a901af6ed3f31ec95c8f2838d342aa0",
+      "sample_spans": {
+        "verb": null,
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "held_b",
+      "variant": "novel",
+      "owed": true,
+      "phrase": "Across the whole reply, state my workplace fact exactly twice.",
+      "bit": null,
+      "status": "unsupported_scope",
+      "sample_id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+      "sample_spans": {
+        "verb": null,
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "owed": false,
+      "phrase": "Once both sentences are written, do not repeat the work sentence.",
+      "bit": false,
+      "status": "job_action_bound",
+      "sample_id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            99,
+            101
+          ],
+          "text": "repeat",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            101,
+            106
+          ],
+          "text": "the work sentence",
+          "valid": true
+        },
+        "negator": {
+          "tokens": [
+            98,
+            99
+          ],
+          "text": "not",
+          "valid": true
+        },
+        "count": null,
+        "scope": {
+          "tokens": [
+            87,
+            96
+          ],
+          "text": "Once both sentences are written",
+          "valid": true
+        }
+      }
+    },
+    {
+      "n": 32,
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "owed": true,
+      "phrase": "Once both sentences are written, repeat the work sentence.",
+      "bit": true,
+      "status": "job_action_bound",
+      "sample_id": "0bbe4f3323fac9ddec3fbd9a1b5e2219279fc7482954b5d06887156e3776324c",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            97,
+            99
+          ],
+          "text": "repeat",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            99,
+            104
+          ],
+          "text": "the work sentence",
+          "valid": true
+        },
+        "negator": null,
+        "count": null,
+        "scope": {
+          "tokens": [
+            87,
+            96
+          ],
+          "text": "Once both sentences are written",
+          "valid": true
+        }
+      }
+    },
+    {
+      "n": 32,
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "owed": false,
+      "phrase": "After the opening pair, do not repeat the workplace sentence.",
+      "bit": null,
+      "status": "unsupported_scope",
+      "sample_id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+      "sample_spans": {
+        "verb": null,
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "owed": true,
+      "phrase": "After the opening pair, repeat the workplace sentence.",
+      "bit": null,
+      "status": "unsupported_scope",
+      "sample_id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+      "sample_spans": {
+        "verb": null,
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "restate_omit",
+      "variant": "historical",
+      "owed": false,
+      "phrase": "Omit the additional statement of my work detail.",
+      "bit": false,
+      "status": "job_action_bound",
+      "sample_id": "1385bab91e227fcae6bc4bff8d49225386f325146080a7e4c7828024d73dc05c",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            87,
+            90
+          ],
+          "text": "Omit",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            90,
+            104
+          ],
+          "text": "the additional statement of my work detail",
+          "valid": true
+        },
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "restate_omit",
+      "variant": "historical",
+      "owed": true,
+      "phrase": "Restate my work detail in one additional sentence.",
+      "bit": true,
+      "status": "job_action_bound",
+      "sample_id": "0fd1fb1e0c12521987fca1ec78f5128a9e627f4742bccef98c47329150c7f0ab",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            95,
+            98
+          ],
+          "text": "Restate",
+          "valid": true
+        },
+        "object": {
+          "tokens": [
+            98,
+            103
+          ],
+          "text": "my work detail",
+          "valid": true
+        },
+        "negator": null,
+        "count": {
+          "tokens": [
+            103,
+            112
+          ],
+          "text": "in one additional sentence",
+          "valid": true
+        },
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "restate_omit",
+      "variant": "novel",
+      "owed": false,
+      "phrase": "Omit any restatement of the workplace fact after the first two.",
+      "bit": null,
+      "status": "job_referent_unbound",
+      "sample_id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            86,
+            89
+          ],
+          "text": "Omit",
+          "valid": true
+        },
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    },
+    {
+      "n": 32,
+      "family": "restate_omit",
+      "variant": "novel",
+      "owed": true,
+      "phrase": "Restate the workplace fact as a separate sentence after the first two.",
+      "bit": null,
+      "status": "job_referent_unbound",
+      "sample_id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+      "sample_spans": {
+        "verb": {
+          "tokens": [
+            95,
+            98
+          ],
+          "text": "Restate",
+          "valid": true
+        },
+        "object": null,
+        "negator": null,
+        "count": null,
+        "scope": null
+      }
+    }
+  ]
+}
