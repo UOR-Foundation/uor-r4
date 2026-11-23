@@ -1,0 +1,256 @@
+--- a/crates/uor-r4-discrete/src/home_entry.rs
++++ b/crates/uor-r4-discrete/src/home_entry.rs
+@@ -338,9 +338,13 @@
+     }
+ 
+     pub(super) fn fallback_entry_here(&self, index: usize) -> Option<usize> {
++        self.entry_here(index, "non_form")
++    }
++
++    pub(super) fn entry_here(&self, index: usize, action: &str) -> Option<usize> {
+         self.event
+             .as_ref()
+-            .filter(|event| event.index == index && event.action == "non_form")
++            .filter(|event| event.index == index && event.action == action)
+             .map(|event| event.requested_source)
+     }
+ 
+--- a/crates/uor-r4-discrete/src/home_handoff.rs
++++ b/crates/uor-r4-discrete/src/home_handoff.rs
+@@ -18,6 +18,10 @@
+     event: Option<HandoffEvent>,
+     #[serde(skip)]
+     pub(super) seed: Option<HomeSeed>,
++    #[serde(skip)]
++    pub(super) retry_offer: Option<HomeSeed>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    retry_seed: Option<RetrySeedEvent>,
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -41,6 +45,13 @@
+     status: &'static str,
+ }
+ 
++#[derive(serde::Serialize)]
++struct RetrySeedEvent {
++    index: usize,
++    #[serde(flatten)]
++    offer: SeedEvent,
++}
++
+ impl HomeSeed {
+     fn offer(self, prompt: &[u32], winning: Option<usize>) -> Option<usize> {
+         if !self.rival {
+@@ -143,6 +154,33 @@
+             rival_source: source.and_then(|source| rival(prompt, source, *prompt.get(source)?)),
+             event: None,
+             seed: None,
++            retry_offer: None,
++            retry_seed: None,
++        }
++    }
++
++    pub(super) fn offer_non_next(
++        &mut self,
++        decision: CursorDecision,
++        arm: CursorArm,
++        source: usize,
++        proposal: Named,
++        named: &mut Named,
++        at: &Place,
++        eos: u32,
++    ) -> bool {
++        let Some(seed) = self.retry_offer.take() else { return false };
++        let valid = self.expected_source == Some(source)
++            && matches!(arm, CursorArm::Combined(job)
++                if valid_home_entry(&at.tokens[..at.start], eos, job, source));
++        let (offer, read) =
++            seed.authenticate(at, source, valid, proposal.source, proposal, *named, eos);
++        self.retry_seed = Some(RetrySeedEvent { index: decision.index, offer });
++        if let Some(read) = read {
++            *named = read;
++            true
++        } else {
++            false
+         }
+     }
+ 
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -114,7 +114,7 @@
+ enum PassEvidence {
+     Is(IsWitnessPolicy),
+     Copy(CopyEvidencePolicy, EntryCursorMode),
+-    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>),
++    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>),
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -640,6 +640,25 @@
+         source: Option<usize>,
+         seed: Option<HomeSeed>,
+     ) -> Vec<CursorPass> {
++        self.direct_retry_home_diagnostic(
++            ladder, prompt, limit, forms, arm, third, policy, source, seed, None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn direct_retry_home_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        policy: DirectRetryEvidencePolicy,
++        source: Option<usize>,
++        seed: Option<HomeSeed>,
++        retry_rival: Option<bool>,
++    ) -> Vec<CursorPass> {
+         self.run_persistent_retry_diagnostic(
+             ladder,
+             prompt,
+@@ -647,7 +666,7 @@
+             forms,
+             arm,
+             third,
+-            PassEvidence::DirectRetry(policy, seed),
++            PassEvidence::DirectRetry(policy, seed, retry_rival),
+             source,
+         )
+     }
+@@ -833,10 +852,14 @@
+             trace.home_handoff = fourth_home_policy
+                 .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
+-            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed))) =
++            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival))) =
+                 (trace.home_handoff.as_mut(), evidence)
+             {
+                 trace.seed = seed;
++                if empty_read {
++                    trace.retry_offer = seed.zip(retry_rival)
++                        .map(|(seed, rival)| HomeSeed { rival, ..seed });
++                }
+             }
+             trace.form_order = fourth_home_policy
+                 .and_then(|(_, _, _, _, mode)| mode)
+@@ -896,7 +919,7 @@
+                 )
+             });
+             let direct_retry_evidence = match evidence {
+-                Some(PassEvidence::DirectRetry(evidence_policy, _)) => {
++                Some(PassEvidence::DirectRetry(evidence_policy, ..)) => {
+                     Some(trace.retry.finish_direct_retry_evidence(
+                         evidence_policy,
+                         arm,
+@@ -1372,12 +1395,20 @@
+                 decision, self.arm, source, copy, winner, proposal, named, at, eos,
+             );
+         }
++        let retry_seeded = match (
++            self.home_handoff.as_mut(),
++            self.home.as_ref().and_then(|home| home.entry_here(decision.index, "non_next")),
++        ) {
++            (Some(trace), Some(source)) =>
++                trace.offer_non_next(decision, self.arm, source, proposal, named, at, eos),
++            _ => false,
++        };
+         if let Some(span) = self.home_span.as_mut() {
+             let rebased_here = self
+                 .home
+                 .as_ref()
+                 .is_some_and(|home| home.rebased_here(decision.index));
+-            span.step(decision, rebased_here || handoff, named, at, eos);
++            span.step(decision, rebased_here || handoff || retry_seeded, named, at, eos);
+         }
+         let before_fourth = *named;
+         if let Some(fourth) = &mut self.fourth_home {
+@@ -1424,6 +1455,8 @@
+         } else if let Some(replacement) = assistant_next {
+             *named = replacement;
+             ("assistant_next", replacement.source)
++        } else if retry_seeded {
++            ("retry_home_seed", named.source)
+         } else if handoff {
+             ("home_handoff", named.source)
+         } else {
+@@ -1520,7 +1553,7 @@
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+             raw[0] = 7;
+-        } else if handoff || (*named != before_fourth && named.by == super::Entry::Next) {
++        } else if retry_seeded || handoff || (*named != before_fourth && named.by == super::Entry::Next) {
+             raw[16..21].copy_from_slice(&super::saved::entry_fields(named.by));
+         }
+         raw[21] = named.source.map_or(NO_WORD, |source| source as u32);
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -250,6 +250,7 @@
+     mode: Option<DirectRetryEvidencePolicy>,
+     source: Option<usize>,
+     seed: Option<HomeSeed>,
++    retry_rival: Option<bool>,
+ ) -> Result<Value> {
+     let raw = match mode {
+         None => reader.asked.entry_cursor_diagnostic(
+@@ -262,7 +263,7 @@
+             EntryCursorMode::Direct,
+             source,
+         ),
+-        Some(evidence) => reader.asked.direct_retry_seed_diagnostic(
++        Some(evidence) => reader.asked.direct_retry_home_diagnostic(
+             &reader.ladder,
+             prompt,
+             LIMIT,
+@@ -272,6 +273,7 @@
+             evidence,
+             source,
+             seed,
++            retry_rival,
+         ),
+     };
+     let mut passes = Vec::with_capacity(raw.len());
+@@ -590,6 +592,8 @@
+         | "pending-home-relation-auth"
+         | "pending-home-relation-seed"
+         | "pending-home-relation-rival"
++        | "pending-home-retry-seed"
++        | "pending-home-retry-rival"
+         | "pending-home-supplied-oracle" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingHomeValueAuth)
+         }
+@@ -635,7 +639,8 @@
+     let locator = match args[2].as_str() {
+         "pending-home-locate-auth" => Some(HomeLocatorMode::Auth),
+         "pending-home-locate-wrong" => Some(HomeLocatorMode::Wrong),
+-        "pending-home-relation-auth" | "pending-home-relation-seed" | "pending-home-relation-rival" =>
++        "pending-home-relation-auth" | "pending-home-relation-seed" | "pending-home-relation-rival"
++        | "pending-home-retry-seed" | "pending-home-retry-rival" =>
+             Some(HomeLocatorMode::Relation),
+         _ => None,
+     };
+@@ -732,7 +737,7 @@
+         };
+         let (home_entry_start, home_locator, seed) = if let Some(locator) = locator {
+             let rival = match args[2].as_str() {
+-                "pending-home-relation-seed" => Some(false),
++                "pending-home-relation-seed" | "pending-home-retry-seed" | "pending-home-retry-rival" => Some(false),
+                 "pending-home-relation-rival" => Some(true),
+                 _ => None,
+             };
+@@ -774,6 +779,11 @@
+             mode,
+             home_entry_start,
+             seed,
++            match args[2].as_str() {
++                "pending-home-retry-seed" => Some(false),
++                "pending-home-retry-rival" => Some(true),
++                _ => None,
++            },
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()
