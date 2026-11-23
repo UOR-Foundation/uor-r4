@@ -1,0 +1,18 @@
+# Independent readback of the fixed-artifact Wick comparison
+
+The bound arm left 224/512 replies incomplete or incorrect. Of these, 96 exhausted after emitting the appended home opener and before token 2097. Those cases all requested home first and reached the correct branch token after the first two sentences. The remaining 128 first failed at the token directly after the two physical sentences on an abstaining pending-action decision. Across every arm the prompt-derived pending inference stayed the same, with 128 correct positive bits, 128 correct negative bits and 256 abstentions. All arms reached 512 physical opportunities, including cases where the two sentences arrived in the opposite requested order. The binder abstained on the 128 rows in the location-then-instruction family. All 128 fell back to an already-correct opening.
+
+I checked the raw attempts against gold reconstructed from prompt token IDs, the decoded requested order and the two physical declaration ranges. I independently authenticated each reported source address against the causal tape, checked sentence values through their original physical periods, and kept exhaustion as a null observed ID at the first wrong offset. First winning D11 rows matched the actual token, source, and form. I verified each binder evidence interval against the current-user tape, including its clause, ordinal or ordering cue, and role noun. The strict capture check separately corroborated the order and action sidecar spans and pair definitions. The independent scores matched primary scores on each of the 3,072 arm/case comparisons for first wrong ID and offset, full tape, EOS, exact with physical provenance, opener, branch token and sentence-level outcomes. Each row had one attempt.
+
+| Policy | Correct opener | Both first sentences physical and in order | Exact through EOS with physical provenance | Both mention variants exact | Both requested orders exact at fixed mention |
+|---|---:|---:|---:|---:|---:|
+| Pending inferred | 384/512 | 384/512 | 240/512 | 120/256 | 32/256 |
+| Slot binding | 512/512 | 512/512 | 288/512 | 144/256 | 64/256 |
+| Fixed job first | 256/512 | 256/512 | 192/512 | 96/256 | 0/256 |
+| Fixed home first | 256/512 | 256/512 | 96/512 | 48/256 | 0/256 |
+| Correct fixed map by external join | 512/512 | 512/512 | 288/512 | 144/256 | 64/256 |
+| Swapped fixed map by external join | 0/512 | 0/512 | 0/512 | 0/256 | 0/256 |
+
+All 256 fixed-request mention pairs kept their first token and reply IDs in both the baseline and the bound arm. Binding raised the number of those pairs with both openers correct from 192 to 256. On fixed-mention opposite-request pairs the baseline emitted the same opening for 128 pairs, while the bound arm followed both requested roles in all 256. Bound cases gained 48 exact replies and lost zero baseline exact replies. After removing only the binding receipt, the full native pass matched the selected fixed map for all 384 resolved cases and the frozen baseline for all 128 fallback cases. The dispatcher ran every arm after the FIT timestamp and the fresh predecessor/candidate pending-inferred outputs were byte-identical.
+
+During historical readback I found that the auxiliary aggregate filter evaluated a predicate before entering the row iterator. The original FIT and its files remain archived byte-for-byte. The readback manifest includes the corrected aggregate filter and invocation. The per-attempt scorer, strict-packet verifier, state comparison and casewise comparison were used as sealed. The corrected aggregate was validated on the historical output before processing the fresh raw files.

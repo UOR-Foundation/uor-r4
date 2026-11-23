@@ -1,0 +1,18 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    2029
+Linked:                   2 files
+Compared:                 0 xattrs
+Compared:                 2 files
+Saved:                    352.96 MiB
+Duration:                 0.483722 seconds
+prior-pending-inferred.json: OK
+pending-inferred.json: OK
+slot-bind.json: OK
+slot-job.json: OK
+slot-home.json: OK
+    94 /mnt/plexpool/uor-r4-corpus/archives/codex-role-slot-20261122/changed-source
+  2029 /mnt/plexpool/uor-r4-corpus/archives/codex-role-slot-20261122/members
+  2123 total
+27598071 /mnt/plexpool/uor-r4-corpus/archives/codex-role-slot-20261122/evidence.tar.zst

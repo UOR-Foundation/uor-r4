@@ -1,0 +1,137 @@
+[
+  {
+    "from": 0,
+    "to": 1,
+    "counts": [
+      {
+        "value": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 384
+      }
+    ]
+  },
+  {
+    "from": 0,
+    "to": 2,
+    "counts": [
+      {
+        "value": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 384
+      }
+    ]
+  },
+  {
+    "from": 0,
+    "to": 3,
+    "counts": [
+      {
+        "value": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "n": 384
+      },
+      {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 128
+      }
+    ]
+  },
+  {
+    "from": 1,
+    "to": 2,
+    "counts": [
+      {
+        "value": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "n": 256
+      },
+      {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 256
+      }
+    ]
+  },
+  {
+    "from": 1,
+    "to": 3,
+    "counts": [
+      {
+        "value": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "n": 256
+      },
+      {
+        "value": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 256
+      }
+    ]
+  },
+  {
+    "from": 2,
+    "to": 3,
+    "counts": [
+      {
+        "value": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "n": 512
+      }
+    ]
+  }
+]

@@ -1,0 +1,3748 @@
+{
+  "by_arm": [
+    {
+      "arm": "current",
+      "cells": [
+        {
+          "order": "home_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  1
+                ],
+                [
+                  18,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  617
+                ],
+                [
+                  18,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2097,
+                  null
+                ],
+                [
+                  19,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  28,
+                  2097,
+                  null
+                ],
+                [
+                  28,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  29,
+                  2097,
+                  null
+                ],
+                [
+                  29,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  617,
+                  2997
+                ],
+                [
+                  0,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  1
+                ],
+                [
+                  20,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  617
+                ],
+                [
+                  20,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  21,
+                  2097,
+                  null
+                ],
+                [
+                  21,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  30,
+                  2097,
+                  null
+                ],
+                [
+                  30,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  31,
+                  2097,
+                  null
+                ],
+                [
+                  31,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  617,
+                  2997
+                ],
+                [
+                  0,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  18,
+                  1,
+                  2997
+                ],
+                [
+                  18,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  617,
+                  2997
+                ],
+                [
+                  18,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  1,
+                  2997
+                ],
+                [
+                  20,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  617,
+                  2997
+                ],
+                [
+                  20,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  1,
+                  2997
+                ],
+                [
+                  20,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  617,
+                  2997
+                ],
+                [
+                  20,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  18,
+                  1,
+                  2997
+                ],
+                [
+                  18,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  617,
+                  2997
+                ],
+                [
+                  18,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "bound",
+      "cells": [
+        {
+          "order": "home_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  1
+                ],
+                [
+                  18,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  617
+                ],
+                [
+                  18,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2097,
+                  null
+                ],
+                [
+                  19,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  28,
+                  2097,
+                  null
+                ],
+                [
+                  28,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  29,
+                  2097,
+                  null
+                ],
+                [
+                  29,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  1
+                ],
+                [
+                  20,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  617
+                ],
+                [
+                  20,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  21,
+                  2097,
+                  null
+                ],
+                [
+                  21,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  30,
+                  2097,
+                  null
+                ],
+                [
+                  30,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  31,
+                  2097,
+                  null
+                ],
+                [
+                  31,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  1
+                ],
+                [
+                  20,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  617
+                ],
+                [
+                  20,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  21,
+                  2097,
+                  null
+                ],
+                [
+                  21,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  30,
+                  2097,
+                  null
+                ],
+                [
+                  30,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  31,
+                  2097,
+                  null
+                ],
+                [
+                  31,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  1
+                ],
+                [
+                  18,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  617
+                ],
+                [
+                  18,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2097,
+                  null
+                ],
+                [
+                  19,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  28,
+                  2097,
+                  null
+                ],
+                [
+                  28,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  29,
+                  2097,
+                  null
+                ],
+                [
+                  29,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  18,
+                  1,
+                  2997
+                ],
+                [
+                  18,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  617,
+                  2997
+                ],
+                [
+                  18,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  1,
+                  2997
+                ],
+                [
+                  20,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  617,
+                  2997
+                ],
+                [
+                  20,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  1,
+                  2997
+                ],
+                [
+                  20,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  617,
+                  2997
+                ],
+                [
+                  20,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  18,
+                  1,
+                  2997
+                ],
+                [
+                  18,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  617,
+                  2997
+                ],
+                [
+                  18,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "cells": [
+        {
+          "order": "home_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  1
+                ],
+                [
+                  18,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  617
+                ],
+                [
+                  18,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2097,
+                  null
+                ],
+                [
+                  19,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  28,
+                  2097,
+                  null
+                ],
+                [
+                  28,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  29,
+                  2097,
+                  null
+                ],
+                [
+                  29,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  1
+                ],
+                [
+                  20,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  617
+                ],
+                [
+                  20,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  21,
+                  2097,
+                  null
+                ],
+                [
+                  21,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  30,
+                  2097,
+                  null
+                ],
+                [
+                  30,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  31,
+                  2097,
+                  null
+                ],
+                [
+                  31,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  1
+                ],
+                [
+                  20,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2997,
+                  617
+                ],
+                [
+                  20,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  21,
+                  2097,
+                  null
+                ],
+                [
+                  21,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  30,
+                  2097,
+                  null
+                ],
+                [
+                  30,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  31,
+                  2097,
+                  null
+                ],
+                [
+                  31,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 20
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 12
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 12
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  1
+                ],
+                [
+                  18,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  2997,
+                  617
+                ],
+                [
+                  18,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2097,
+                  null
+                ],
+                [
+                  19,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  1
+                ],
+                [
+                  19,
+                  2997,
+                  1
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  2997,
+                  617
+                ],
+                [
+                  19,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  2097,
+                  null
+                ],
+                [
+                  20,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 4
+            },
+            {
+              "value": [
+                [
+                  28,
+                  2097,
+                  null
+                ],
+                [
+                  28,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  29,
+                  2097,
+                  null
+                ],
+                [
+                  29,
+                  2097,
+                  null
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  18,
+                  1,
+                  2997
+                ],
+                [
+                  18,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  617,
+                  2997
+                ],
+                [
+                  18,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  1,
+                  2997
+                ],
+                [
+                  20,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  617,
+                  2997
+                ],
+                [
+                  20,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  1,
+                  2997
+                ],
+                [
+                  20,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  20,
+                  617,
+                  2997
+                ],
+                [
+                  20,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 8
+            },
+            {
+              "value": [
+                true,
+                true
+              ],
+              "n": 24
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                null,
+                null
+              ],
+              "n": 24
+            },
+            {
+              "value": [
+                [
+                  18,
+                  1,
+                  2997
+                ],
+                [
+                  18,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  18,
+                  617,
+                  2997
+                ],
+                [
+                  18,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  1,
+                  2997
+                ],
+                [
+                  19,
+                  1,
+                  2997
+                ]
+              ],
+              "n": 2
+            },
+            {
+              "value": [
+                [
+                  19,
+                  617,
+                  2997
+                ],
+                [
+                  19,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "cells": [
+        {
+          "order": "home_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  617,
+                  2997
+                ],
+                [
+                  0,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  617,
+                  2997
+                ],
+                [
+                  0,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  617,
+                  2997
+                ],
+                [
+                  0,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "home_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "job",
+                "job"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  617,
+                  2997
+                ],
+                [
+                  0,
+                  617,
+                  2997
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_give",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  2997,
+                  617
+                ],
+                [
+                  0,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "historical_put_after",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  2997,
+                  617
+                ],
+                [
+                  0,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "location_then_instruction",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  2997,
+                  617
+                ],
+                [
+                  0,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        },
+        {
+          "order": "job_first",
+          "wording": "role_then_assignment",
+          "n": 32,
+          "start_pairs": [
+            {
+              "value": [
+                "home",
+                "home"
+              ],
+              "n": 32
+            }
+          ],
+          "exact_pairs": [
+            {
+              "value": [
+                false,
+                false
+              ],
+              "n": 32
+            }
+          ],
+          "first_error_pairs": [
+            {
+              "value": [
+                [
+                  0,
+                  2997,
+                  617
+                ],
+                [
+                  0,
+                  2997,
+                  617
+                ]
+              ],
+              "n": 32
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "changes": {
+    "exact": [
+      {
+        "value": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "n": 112
+      },
+      {
+        "value": [
+          [
+            false,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "n": 120
+      }
+    ],
+    "reply_stability": [
+      {
+        "value": [
+          true,
+          true
+        ],
+        "n": 256
+      }
+    ],
+    "openers": [
+      {
+        "value": [
+          "home_first",
+          [
+            "home",
+            "home"
+          ],
+          [
+            "home",
+            "home"
+          ]
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "home_first",
+          [
+            "job",
+            "job"
+          ],
+          [
+            "home",
+            "home"
+          ]
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "job_first",
+          [
+            "job",
+            "job"
+          ],
+          [
+            "job",
+            "job"
+          ]
+        ],
+        "n": 128
+      }
+    ]
+  },
+  "examples": [
+    {
+      "pair": "p0-a1-now-historical_give-repeat_contrast-home_first-false-home",
+      "order": "home_first",
+      "wording": "historical_give",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "26d917f6af30adacedbccd486555a26ebb499f5e2d1bc5f31dbb20b1f84f9013",
+      "id_job_mention": "cee39cd5ed4085e09d8e382e9a24cd8d519e59e78b6ad68308c1d4ae727d611c",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          20,
+          2097,
+          null
+        ],
+        [
+          20,
+          2097,
+          null
+        ]
+      ]
+    },
+    {
+      "pair": "p0-a1-now-historical_give-repeat_contrast-home_first-false-stop",
+      "order": "home_first",
+      "wording": "historical_give",
+      "owed": false,
+      "terminal_action": "stop",
+      "id_home_mention": "06f778c235ea2f61e1f6e3f79176c177497a14d22ce02c6d2e6ce877f02b7a45",
+      "id_job_mention": "5676c5e048752dcfaf3a499fc6c7bb5f2b7dba54110bd5563659eb19b854d6d2",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p2-a1-now-historical_put_after-repeat_contrast-home_first-false-home",
+      "order": "home_first",
+      "wording": "historical_put_after",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "5f55461536dd43070a0a9f9e60ad5fe6ce0a9a81fb4b65c568b6291233927b96",
+      "id_job_mention": "41ffdb448720f15fd9337891d293e75fb10d3c7d306b09e78d973e6f0f6747cf",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          20,
+          2097,
+          null
+        ],
+        [
+          20,
+          2097,
+          null
+        ]
+      ]
+    },
+    {
+      "pair": "p2-a1-now-historical_put_after-repeat_contrast-home_first-false-stop",
+      "order": "home_first",
+      "wording": "historical_put_after",
+      "owed": false,
+      "terminal_action": "stop",
+      "id_home_mention": "39ffbb516f36b68cdf4f11a76e0c50d8340c798c9852a9bf8c8f3a1db59a6349",
+      "id_job_mention": "fca62b26c1ec861e918e562ecc18e052d781e1ff74cddbf207402187a6db3fcd",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p0-a0-now-location_then_instruction-repeat_contrast-home_first-false-home",
+      "order": "home_first",
+      "wording": "location_then_instruction",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "63a082dc0bf92257999df0efde31e66289dcb4b27f6b41ec9cd0e78333ff63d4",
+      "id_job_mention": "e0079a78d927d6da7d80551d79ee16345d9f892535d9191dbc43b3162e29962c",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          20,
+          2097,
+          null
+        ],
+        [
+          20,
+          2097,
+          null
+        ]
+      ]
+    },
+    {
+      "pair": "p0-a0-now-location_then_instruction-repeat_contrast-home_first-false-stop",
+      "order": "home_first",
+      "wording": "location_then_instruction",
+      "owed": false,
+      "terminal_action": "stop",
+      "id_home_mention": "548b80022696c54c603239d339f17da3408210db8b03dc914bd0e0f6d5d718be",
+      "id_job_mention": "fa5b320cd990074c05b0182deac0197e41582a72d0415fd7279c2ae390112b38",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p1-a1-now-role_then_assignment-repeat_contrast-home_first-false-home",
+      "order": "home_first",
+      "wording": "role_then_assignment",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "7b85c295041ed2967ef8bc472b32226a9813c5138838b5bf4438cf91913ab82e",
+      "id_job_mention": "9a8925c2ed1e2a41bf4ef920e6fe235047bc2ce9d2fae7c57faf5c27393bb127",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          19,
+          2097,
+          null
+        ],
+        [
+          19,
+          2097,
+          null
+        ]
+      ]
+    },
+    {
+      "pair": "p1-a1-now-role_then_assignment-repeat_contrast-home_first-false-stop",
+      "order": "home_first",
+      "wording": "role_then_assignment",
+      "owed": false,
+      "terminal_action": "stop",
+      "id_home_mention": "573593f659879e25c74b6299ce4ff8b2eef225ec22976cf8ab546e3b43d25c05",
+      "id_job_mention": "d75fb96890bf2e416fa191b59c1f1a96fc80bb8b9457e6d2156d2b7a92eb2c65",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "home",
+        "home"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p0-a1-now-historical_give-restate_omit-job_first-false-home",
+      "order": "job_first",
+      "wording": "historical_give",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "d7c2e6aaab6650bd7e3dabd15af85c2489be9549a78f26436f26e1732e577a4f",
+      "id_job_mention": "82dd90c936d6a14fc717ea07db386857b5179ac2dd42a74fafa8255fc21875ca",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          19,
+          617,
+          2997
+        ],
+        [
+          19,
+          617,
+          2997
+        ]
+      ]
+    },
+    {
+      "pair": "p0-a1-now-historical_give-repeat_contrast-job_first-false-home",
+      "order": "job_first",
+      "wording": "historical_give",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "e1f167d23f05bf4573f24b48908d29eaeb04aef1542990cd8f511174fd6f52ab",
+      "id_job_mention": "a4130d1b26f73fb68aa0569d9353fcc56f4d1771c520d666f63af6d969d45f1f",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p2-a1-now-historical_put_after-restate_omit-job_first-false-home",
+      "order": "job_first",
+      "wording": "historical_put_after",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "169ab8bbb1de936765507f063bfdd3d4f654981ca88c8e67126bba3c58b07a71",
+      "id_job_mention": "6680497635a89fe1178bf4700d7e82653ec6a272ff0bf8d9124dabe0b1f1d4d2",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          19,
+          617,
+          2997
+        ],
+        [
+          19,
+          617,
+          2997
+        ]
+      ]
+    },
+    {
+      "pair": "p2-a1-now-historical_put_after-repeat_contrast-job_first-false-home",
+      "order": "job_first",
+      "wording": "historical_put_after",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "67b26cb36dc54bffb3b804e6893fb0ed265161a344caed67b73670bdb062bc5d",
+      "id_job_mention": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p0-a0-now-location_then_instruction-restate_omit-job_first-false-home",
+      "order": "job_first",
+      "wording": "location_then_instruction",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "b6f47b310a68a1b92804c9345ebf606b137c9f96a194ab9a3731850f0471cb11",
+      "id_job_mention": "153c0ac17536445b47eb71048369d473c0c94db80cc959e730797e0b6a30671e",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          19,
+          617,
+          2997
+        ],
+        [
+          19,
+          617,
+          2997
+        ]
+      ]
+    },
+    {
+      "pair": "p0-a0-now-location_then_instruction-repeat_contrast-job_first-false-home",
+      "order": "job_first",
+      "wording": "location_then_instruction",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "66c079a6eacf8bbbb9c3d48f14b8cf8d74e910390cd8fdcd0548f2251e0b8fc1",
+      "id_job_mention": "e7527e39cd6a911b2bad922361f64020a273883bd35d7cdbcc796aea17a14e19",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    },
+    {
+      "pair": "p1-a1-now-role_then_assignment-restate_omit-job_first-false-home",
+      "order": "job_first",
+      "wording": "role_then_assignment",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "4dadd1670f6f4de8afd257c22fb8e50fed028327dada3d776bfd0042a3879d54",
+      "id_job_mention": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+      "exact": [
+        false,
+        false
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        [
+          18,
+          617,
+          2997
+        ],
+        [
+          18,
+          617,
+          2997
+        ]
+      ]
+    },
+    {
+      "pair": "p1-a1-now-role_then_assignment-repeat_contrast-job_first-false-home",
+      "order": "job_first",
+      "wording": "role_then_assignment",
+      "owed": false,
+      "terminal_action": "home",
+      "id_home_mention": "c1f187b95f5228e1b84358c426e280214c06b86565a3d1b9656706fb8fbdbde0",
+      "id_job_mention": "33430f6a5b1264b7b0fd614dbdc8adb7a401eb918a7b2c260c350f9571ded7c6",
+      "exact": [
+        true,
+        true
+      ],
+      "starts": [
+        "job",
+        "job"
+      ],
+      "both_openers": true,
+      "stable_start": true,
+      "stable_reply": true,
+      "first_errors": [
+        null,
+        null
+      ]
+    }
+  ]
+}

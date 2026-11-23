@@ -1,0 +1,32 @@
+[
+  {
+    "arm": "current",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "bound",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "job",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "home",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "correct",
+    "cases": 512,
+    "mismatches": []
+  },
+  {
+    "arm": "swapped",
+    "cases": 512,
+    "mismatches": []
+  }
+]

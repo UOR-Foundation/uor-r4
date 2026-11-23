@@ -1,0 +1,47 @@
+{
+  "cases": 512,
+  "outcomes": [
+    {
+      "status": "bound",
+      "effective": "home",
+      "legacy": null,
+      "current_full_state_equal": false,
+      "n": 128
+    },
+    {
+      "status": "bound",
+      "effective": "home",
+      "legacy": "home",
+      "current_full_state_equal": true,
+      "n": 64
+    },
+    {
+      "status": "bound",
+      "effective": "job",
+      "legacy": null,
+      "current_full_state_equal": false,
+      "n": 128
+    },
+    {
+      "status": "bound",
+      "effective": "job",
+      "legacy": "job",
+      "current_full_state_equal": true,
+      "n": 64
+    },
+    {
+      "status": "incomplete_slots",
+      "effective": "home",
+      "legacy": "home",
+      "current_full_state_equal": true,
+      "n": 64
+    },
+    {
+      "status": "incomplete_slots",
+      "effective": "job",
+      "legacy": "job",
+      "current_full_state_equal": true,
+      "n": 64
+    }
+  ]
+}
