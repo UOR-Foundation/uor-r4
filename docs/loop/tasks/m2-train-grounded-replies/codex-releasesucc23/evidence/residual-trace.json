@@ -1,0 +1,126 @@
+{
+  "total": 144,
+  "by_last": [
+    {
+      "last": 617,
+      "terminal": "exhausted",
+      "n": 144
+    }
+  ],
+  "examples": [
+    {
+      "id": "0089b047975a5d9a69cd740853fedf4b1369d37a44756d384e02f01f3ad4ab0d",
+      "terminal": "exhausted",
+      "gate": 19,
+      "bad": [
+        20,
+        2097,
+        null
+      ],
+      "stop": "home",
+      "decision": "verified_false",
+      "offset": 20,
+      "last": {
+        "action": "released",
+        "emitted": 617,
+        "form": 1553,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "incoming_cursor": 16,
+        "lookup_cursor": 16,
+        "source": null,
+        "stock_token": 617,
+        "stock_source": null
+      },
+      "exhaustion": {
+        "incoming_cursor": null,
+        "index": 20,
+        "lookup_cursor": null,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "empty_read": false
+    },
+    {
+      "id": "0162d04ddce237663ff2f1d147c24bfbd7780e22f3f59f4b119f254725f96035",
+      "terminal": "exhausted",
+      "gate": 20,
+      "bad": [
+        31,
+        2097,
+        null
+      ],
+      "stop": "home",
+      "decision": "repeat",
+      "offset": 31,
+      "last": {
+        "action": "released",
+        "emitted": 617,
+        "form": 1553,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "incoming_cursor": 17,
+        "lookup_cursor": 17,
+        "source": null,
+        "stock_token": 617,
+        "stock_source": null
+      },
+      "exhaustion": {
+        "incoming_cursor": null,
+        "index": 31,
+        "lookup_cursor": null,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "empty_read": false
+    },
+    {
+      "id": "026f3184aef8a35cd4d71b7b010b31203e1c3bc81b705b0dc6f634808ab0368d",
+      "terminal": "exhausted",
+      "gate": 20,
+      "bad": [
+        31,
+        2097,
+        null
+      ],
+      "stop": "home",
+      "decision": "repeat",
+      "offset": 31,
+      "last": {
+        "action": "released",
+        "emitted": 617,
+        "form": 1553,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "incoming_cursor": 17,
+        "lookup_cursor": 17,
+        "source": null,
+        "stock_token": 617,
+        "stock_source": null
+      },
+      "exhaustion": {
+        "incoming_cursor": null,
+        "index": 31,
+        "lookup_cursor": null,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "empty_read": false
+    }
+  ]
+}

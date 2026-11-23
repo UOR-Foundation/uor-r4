@@ -1,0 +1,774 @@
+{
+  "bound_triggers": [
+    {
+      "k": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "n": 408
+    },
+    {
+      "k": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "n": 102
+    },
+    {
+      "k": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "n": 66
+    }
+  ],
+  "crossed": [
+    {
+      "k": [
+        "repeat",
+        "home",
+        2997,
+        287,
+        287,
+        2997,
+        2997,
+        287
+      ],
+      "n": 9
+    },
+    {
+      "k": [
+        "repeat",
+        "home",
+        2997,
+        934,
+        934,
+        2997,
+        2997,
+        934
+      ],
+      "n": 3
+    },
+    {
+      "k": [
+        "repeat",
+        "home",
+        2997,
+        971,
+        971,
+        2997,
+        2997,
+        971
+      ],
+      "n": 3
+    },
+    {
+      "k": [
+        "repeat",
+        "home",
+        2997,
+        2562,
+        2562,
+        2997,
+        2997,
+        2562
+      ],
+      "n": 3
+    },
+    {
+      "k": [
+        "repeat",
+        "stop",
+        2997,
+        287,
+        287,
+        2997,
+        2997,
+        287
+      ],
+      "n": 3
+    },
+    {
+      "k": [
+        "repeat",
+        "stop",
+        2997,
+        934,
+        934,
+        2997,
+        2997,
+        934
+      ],
+      "n": 1
+    },
+    {
+      "k": [
+        "repeat",
+        "stop",
+        2997,
+        971,
+        971,
+        2997,
+        2997,
+        971
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        "verified_false",
+        "home",
+        617,
+        287,
+        287,
+        617,
+        617,
+        617
+      ],
+      "n": 18
+    },
+    {
+      "k": [
+        "verified_false",
+        "home",
+        617,
+        934,
+        934,
+        617,
+        617,
+        617
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        "verified_false",
+        "home",
+        617,
+        971,
+        971,
+        617,
+        617,
+        617
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        "verified_false",
+        "home",
+        617,
+        2562,
+        2562,
+        617,
+        617,
+        617
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        "verified_false",
+        "stop",
+        1,
+        287,
+        287,
+        1,
+        1,
+        1
+      ],
+      "n": 3
+    },
+    {
+      "k": [
+        "verified_false",
+        "stop",
+        1,
+        934,
+        934,
+        1,
+        1,
+        1
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        "verified_false",
+        "stop",
+        1,
+        971,
+        971,
+        1,
+        1,
+        1
+      ],
+      "n": 1
+    }
+  ],
+  "after_combined_errors": [
+    {
+      "k": [
+        1,
+        617,
+        9
+      ],
+      "n": 36
+    },
+    {
+      "k": [
+        1,
+        617,
+        11
+      ],
+      "n": 36
+    },
+    {
+      "k": [
+        2097,
+        null,
+        1
+      ],
+      "n": 108
+    },
+    {
+      "k": [
+        2097,
+        null,
+        10
+      ],
+      "n": 18
+    },
+    {
+      "k": [
+        2097,
+        null,
+        11
+      ],
+      "n": 18
+    }
+  ],
+  "foil": {
+    "count": 144,
+    "all_same": true,
+    "applied_block": 24
+  },
+  "witness_rows": [
+    {
+      "k": [
+        null,
+        null,
+        null,
+        false,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "n": 8
+    },
+    {
+      "k": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "n": 4
+    }
+  ],
+  "examples": [
+    {
+      "id": "024dc1662567ee48c536ffec1eead5b558b338afda0a8c98162f905494bb5b21",
+      "cohort": "bound",
+      "stop": "home",
+      "job": 11,
+      "home": 70,
+      "source": 76,
+      "crossed": true,
+      "gate": 18,
+      "period": 75,
+      "bad": [
+        18,
+        2997,
+        2562
+      ],
+      "exact": false,
+      "bit": true,
+      "applied": true,
+      "decision": "repeat",
+      "blockbad": [
+        18,
+        2997,
+        2562
+      ],
+      "blocktoken": 2562,
+      "blockfinal": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 76,
+        "token": 2562
+      },
+      "handbad": null,
+      "handtoken": 2997,
+      "handfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "form": 1223,
+        "source": null,
+        "token": 2997
+      },
+      "bothbad": null,
+      "bothtoken": 2997,
+      "bothfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          2997
+        ],
+        "form": 1223,
+        "source": null,
+        "token": 2997
+      },
+      "wrongbad": [
+        18,
+        2997,
+        2562
+      ],
+      "wrongtoken": 2562,
+      "wrongfinal": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 76,
+        "token": 2562
+      },
+      "bothdest": {
+        "emitted_token": 2997,
+        "expected_source": 11,
+        "expected_token": 2390,
+        "form": 1223,
+        "proposed_source": 11,
+        "proposed_token": 2390,
+        "same_token": true,
+        "status": "authenticated"
+      },
+      "wrongdest": {
+        "emitted_token": 2997,
+        "expected_source": 11,
+        "expected_token": 2390,
+        "form": 1223,
+        "proposed_source": 70,
+        "proposed_token": 2390,
+        "same_token": true,
+        "status": "wrong_address"
+      },
+      "after_block": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 76,
+        "token": 2562
+      },
+      "addressbad": [
+        18,
+        2997,
+        2562
+      ],
+      "addresstoken": 2562,
+      "addressfinal": {
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": null,
+        "source": null,
+        "token": 2562
+      },
+      "addressafter": {
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": null,
+        "source": null,
+        "token": 2562
+      },
+      "protected": false,
+      "active_block": true,
+      "active_hand": true,
+      "active_both": true,
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_form": 123
+    },
+    {
+      "id": "3383bfb315264752c15fa9a1258aa1713f601700ccaccf99f82edadfbf724bc0",
+      "cohort": "bound",
+      "stop": "stop",
+      "job": 11,
+      "home": 81,
+      "source": 88,
+      "crossed": true,
+      "gate": 21,
+      "period": 87,
+      "bad": [
+        21,
+        1,
+        287
+      ],
+      "exact": false,
+      "bit": null,
+      "applied": false,
+      "decision": "verified_false",
+      "blockbad": [
+        21,
+        1,
+        287
+      ],
+      "blocktoken": 287,
+      "blockfinal": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 88,
+        "token": 287
+      },
+      "handbad": null,
+      "handtoken": 1,
+      "handfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 9,
+        "source": null,
+        "token": 1
+      },
+      "bothbad": null,
+      "bothtoken": 1,
+      "bothfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 9,
+        "source": null,
+        "token": 1
+      },
+      "wrongbad": null,
+      "wrongtoken": 1,
+      "wrongfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "form": 9,
+        "source": null,
+        "token": 1
+      },
+      "bothdest": {
+        "emitted_token": 1,
+        "expected_source": null,
+        "expected_token": null,
+        "form": 9,
+        "proposed_source": null,
+        "proposed_token": null,
+        "same_token": false,
+        "status": "authenticated"
+      },
+      "wrongdest": {
+        "emitted_token": 1,
+        "expected_source": null,
+        "expected_token": null,
+        "form": 9,
+        "proposed_source": null,
+        "proposed_token": null,
+        "same_token": false,
+        "status": "authenticated"
+      },
+      "after_block": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 88,
+        "token": 287
+      },
+      "addressbad": [
+        21,
+        1,
+        287
+      ],
+      "addresstoken": 287,
+      "addressfinal": {
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": null,
+        "source": null,
+        "token": 287
+      },
+      "addressafter": {
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": null,
+        "source": null,
+        "token": 287
+      },
+      "protected": false,
+      "active_block": true,
+      "active_hand": true,
+      "active_both": true,
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_form": 123
+    },
+    {
+      "id": "001a772c0bededa5f3bfe095753cd01c765adeef2038619af85bd2a6f1a8494b",
+      "cohort": "bound",
+      "stop": "home",
+      "job": 11,
+      "home": 70,
+      "source": 76,
+      "crossed": true,
+      "gate": 18,
+      "period": 75,
+      "bad": [
+        18,
+        617,
+        287
+      ],
+      "exact": false,
+      "bit": null,
+      "applied": false,
+      "decision": "verified_false",
+      "blockbad": [
+        18,
+        617,
+        287
+      ],
+      "blocktoken": 287,
+      "blockfinal": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 76,
+        "token": 287
+      },
+      "handbad": [
+        27,
+        1,
+        617
+      ],
+      "handtoken": 617,
+      "handfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "form": 1553,
+        "source": null,
+        "token": 617
+      },
+      "bothbad": [
+        27,
+        1,
+        617
+      ],
+      "bothtoken": 617,
+      "bothfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "form": 1553,
+        "source": null,
+        "token": 617
+      },
+      "wrongbad": [
+        27,
+        1,
+        617
+      ],
+      "wrongtoken": 617,
+      "wrongfinal": {
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "form": 1553,
+        "source": null,
+        "token": 617
+      },
+      "bothdest": {
+        "emitted_token": 617,
+        "expected_source": 70,
+        "expected_token": 2390,
+        "form": 1553,
+        "proposed_source": 70,
+        "proposed_token": 2390,
+        "same_token": true,
+        "status": "authenticated"
+      },
+      "wrongdest": {
+        "emitted_token": 617,
+        "expected_source": 70,
+        "expected_token": 2390,
+        "form": 1553,
+        "proposed_source": 70,
+        "proposed_token": 2390,
+        "same_token": true,
+        "status": "authenticated"
+      },
+      "after_block": {
+        "entry": [
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": 123,
+        "source": 76,
+        "token": 287
+      },
+      "addressbad": [
+        18,
+        617,
+        287
+      ],
+      "addresstoken": 287,
+      "addressfinal": {
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": null,
+        "source": null,
+        "token": 287
+      },
+      "addressafter": {
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "form": null,
+        "source": null,
+        "token": 287
+      },
+      "protected": false,
+      "active_block": true,
+      "active_hand": true,
+      "active_both": true,
+      "entry": [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_form": 123
+    }
+  ]
+}

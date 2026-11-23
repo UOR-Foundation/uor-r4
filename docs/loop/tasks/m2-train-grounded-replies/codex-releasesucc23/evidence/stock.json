@@ -1,0 +1,20 @@
+{
+  "all": {
+    "rows": 768,
+    "returned_eos": 341,
+    "determinate": 608,
+    "exact": 0
+  },
+  "bound": {
+    "rows": 576,
+    "returned_eos": 240,
+    "determinate": 576,
+    "exact": 0
+  },
+  "witness": {
+    "rows": 16,
+    "returned_eos": 8,
+    "determinate": 16,
+    "exact": 0
+  }
+}

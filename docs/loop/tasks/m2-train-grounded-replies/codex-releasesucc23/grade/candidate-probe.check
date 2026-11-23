@@ -1,0 +1,51 @@
+{
+  "coverage": {
+    "crossed": 7,
+    "preserved_passing": 2,
+    "accepted_repeat": 2,
+    "refused_same_token": 2,
+    "stop": 3,
+    "home": 3,
+    "unresolved": 2,
+    "typed_veto_same_address": 6,
+    "address_veto_displaced": 6
+  },
+  "verified_false_held": [
+    {
+      "id": "1c8a31198ab8dbf500d997522ed7c492f85df8d18b5ce8b59495774b3d768c03",
+      "carrier": "held_a",
+      "terminal": "home",
+      "native_truth": null,
+      "applied_truth": false,
+      "read": null,
+      "destination": "authenticated"
+    },
+    {
+      "id": "14214fb86c4c35d12c8057d889464e9450dbd76d37c31204ae4c294a770ff611",
+      "carrier": "held_a",
+      "terminal": "stop",
+      "native_truth": null,
+      "applied_truth": false,
+      "read": null,
+      "destination": "authenticated"
+    },
+    {
+      "id": "20b43e759bc0a524f814c8bfe1f9a606c7d33cfc5444300978bc5d7979be8b1b",
+      "carrier": "held_b",
+      "terminal": "home",
+      "native_truth": null,
+      "applied_truth": false,
+      "read": null,
+      "destination": "authenticated"
+    },
+    {
+      "id": "13a8bddde32b497366d1b8bd7faca7bd5704d99af57c2af0e173e1704567d480",
+      "carrier": "held_b",
+      "terminal": "stop",
+      "native_truth": null,
+      "applied_truth": false,
+      "read": null,
+      "destination": "authenticated"
+    }
+  ]
+}

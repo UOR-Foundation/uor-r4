@@ -1,0 +1,22 @@
+# Successor at the second sourced period
+
+The five new policies keep the #4202 opening reader, current-user operands, signed action consumption, copied-period authentication, integer artifact and direct-retry policy. They use the same strict dispatch object and reject operand or destination sidecars.
+
+| Policy | Intervention |
+|---|---|
+| `pending-opening-owner-unique` | Frozen #4202 behavior |
+| `pending-release-block` | Veto form 123's `Entry::Next` to the crossing address and run the native remaining lookup |
+| `pending-release-address` | Veto every slot in form 123 that resolves to the crossing address and run the native remaining lookup |
+| `pending-release-handoff` | Select the independently authenticated destination form |
+| `pending-release-both` | Apply the typed next-slot veto and select the independently authenticated destination form |
+| `pending-release-wrong` | Run both with the current user’s original home value proposed as the repeat destination authorization |
+
+The release lookup is immediately after two emitted original facts whose full value ranges and periods already passed `verified_pair`. The next-slot veto requires a job-first pair, the second period in the framed current user turn, both cursors at that period, and a stock form 123 `Next` read at the very next tape address. The token must remain inside the same user turn and outside its delimiters. A complete immediate role sentence with the canonical three-token job or home opener and a nonempty bounded value followed by a period is protected. Unresolved actions and protected successors retain stock behavior. The address-only arm uses the same eligibility and excludes other entries in that same form only when they resolve to that same forbidden address. The native remaining forms and ladder still run.
+
+The writer reads the already consumed signed bit at that release. True requests a job. False is a signed omit. A null bit means verified false only if the selected signed candidate is withheld and the #4202 unique opening comparison computed an applied result of false. The comparison printed by the older decoder can remain null in this case. Other null outcomes are unresolved. For signed omit and verified false, the existing source-finish plan selects home for a bound home copy, or EOS for finish-first or finish-only. Unsupported or ambiguous plans provide no explicit destination.
+
+For an explicit job selection, the original-user reader must authenticate the proposed value address and recover the same job period as the physical pair. An accepted literal from form 1223 starts the existing pending original-job copy. Home form 1553 requires the original current-user home address to pass the existing home authenticator. Form 9 admits the native EOS literal. The focused lookup uses the existing row placements and collision rules. A source-less stock match and a protected fact retain their native path. A refused destination or a focused lookup miss resumes the ordinary or vetoed native search according to the arm. The handoff chooses the first lookup. Subsequent home continuation stays on existing paths.
+
+The wrong arm varies repeat authorization at the destination, using a distinct home value address only if it carries the same first token as the original job value. The original-user reader still evaluates that address and refuses it. The literal opener itself has no tape address. A separate runtime test ties a same-token home opener to the actual prior-assistant address and checks that the focused literal verifier refuses that address when attached to the same form token.
+
+The new per-pass field `role_handoff.pending_action.release_successor` appears only when a new policy reaches the authenticated lookup. The receipt records the verified first and second periods, release index and order, current-user bounds, cursor addresses, native decision, frozen stock result, protected-fact and crossing predicates, and the requested and applied factors. `stock`, `after_block` and `final` each store form, slot entry, token and carried source or null on exhaustion. The result of the veto search is recorded even when an independently selected destination takes precedence. The destination records the intended form and output token, expected and proposed original value addresses and their token IDs, the token equality test, and the result status. A destination may be authenticated, retained from stock, protected, declined, unavailable or missed at lookup.
