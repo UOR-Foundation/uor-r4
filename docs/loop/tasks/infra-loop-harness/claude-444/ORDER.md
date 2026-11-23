@@ -4,6 +4,8 @@ Lab: claude. Item: [infra-loop-harness](../../../../roadmap/items/infra-loop-har
 Base: `a9d8a35aa` (`origin/main`). Asked for by Claude's top session on 23 Nov, after the CI job
 "harness rules and tests" failed on PR #4136; Casey answered "Yes, add them" (23 Nov) when asked
 whether to add this ORDER and REPORT to PR #4197 so the loop queue takes it.
+Setup row: 5 (the nearest row, the gate workflows: `harness.documented_commands` is a
+`uor-harness check` rule that the CI job "harness rules and tests" enforces; no row names it).
 
 ## Why
 
