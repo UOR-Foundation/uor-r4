@@ -1,0 +1,162 @@
+{
+  "rows": 138,
+  "passes": 172,
+  "baseline_byte_parity": true,
+  "refusal_parity": true,
+  "historical_controls": [
+    {
+      "class": "physical_home",
+      "rows": 18
+    },
+    {
+      "class": "residual",
+      "rows": 72
+    },
+    {
+      "class": "retry_home",
+      "rows": 12
+    },
+    {
+      "class": "retry_stop",
+      "rows": 12
+    },
+    {
+      "class": "stop",
+      "rows": 6
+    }
+  ],
+  "receipts": [
+    {
+      "class": "compact",
+      "phase": 0,
+      "status": "absent",
+      "foil": "absent",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 10
+    },
+    {
+      "class": "compact",
+      "phase": 0,
+      "status": "authenticated",
+      "foil": "wrong_address",
+      "before": "cap",
+      "after": "eos",
+      "applied": true,
+      "count": 3
+    },
+    {
+      "class": "compact",
+      "phase": 0,
+      "status": "native_ready",
+      "foil": "wrong_address",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 5
+    },
+    {
+      "class": "compact",
+      "phase": 1,
+      "status": "absent",
+      "foil": "absent",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 5
+    },
+    {
+      "class": "compact",
+      "phase": 1,
+      "status": "authenticated",
+      "foil": "wrong_address",
+      "before": "cap",
+      "after": "eos",
+      "applied": true,
+      "count": 3
+    },
+    {
+      "class": "compact",
+      "phase": 1,
+      "status": "native_ready",
+      "foil": "wrong_address",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 2
+    },
+    {
+      "class": "physical_home",
+      "phase": 0,
+      "status": "native_ready",
+      "foil": "wrong_address",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 18
+    },
+    {
+      "class": "residual",
+      "phase": 0,
+      "status": "authenticated",
+      "foil": "wrong_address",
+      "before": "cap",
+      "after": "eos",
+      "applied": true,
+      "count": 72
+    },
+    {
+      "class": "retry_home",
+      "phase": 0,
+      "status": "native_ready",
+      "foil": "wrong_address",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 12
+    },
+    {
+      "class": "retry_home",
+      "phase": 1,
+      "status": "native_ready",
+      "foil": "wrong_address",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 12
+    },
+    {
+      "class": "retry_stop",
+      "phase": 0,
+      "status": "absent",
+      "foil": "absent",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 12
+    },
+    {
+      "class": "retry_stop",
+      "phase": 1,
+      "status": "absent",
+      "foil": "absent",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 12
+    },
+    {
+      "class": "stop",
+      "phase": 0,
+      "status": "absent",
+      "foil": "absent",
+      "before": "eos",
+      "after": "eos",
+      "applied": false,
+      "count": 6
+    }
+  ],
+  "residual_release": 72,
+  "residual_eos": 72
+}

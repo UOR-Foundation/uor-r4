@@ -1,0 +1,2 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/grade/preflight.VvIaPP/wrong-history.json:127606): strict ordinary transport, actual assistant history or role fences disagree for 00653aa9d71aaa9df1a88c7c9ea4fd9c3781a603cabbb0c724c283373e242a34
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/grade/preflight.VvIaPP/wrong-declaration.json:127606): declaration, value or period does not match the original text
