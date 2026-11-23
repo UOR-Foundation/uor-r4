@@ -109,3 +109,23 @@ Options, in order of cost:
    indicative run at 2,048 steps against the 8-rival 2,048 reading of 6.803.
 
 Both are blocked on the same decision below.
+
+## Unit (a), widened negatives: below the bar
+
+The fused selector refuses more than 8, so the run used `--fast-rivals 0` (generic in k) at 32 rivals,
+2,048 steps, same data, seed and flags. It costs 3x per step (14.3 k tokens/s against 42 k).
+
+| configuration | step 1,024 | step 2,048 | train loss at 2,048 |
+|---|---|---|---|
+| 8 rivals (fused) | — | 6.803 | 0.02033 |
+| 32 rivals (generic) | 7.091 | **6.563** | 0.01862 |
+
+0.24 bits better at 2,048 steps, against the 0.30 bar registered for this unit. Directionally the
+hypothesis holds — more negatives, better ranking, lower train loss — but the size does not support it
+as the explanation of a 2.80-bit gap, and it costs three times the step.
+
+One anomaly to check before trusting the row: `openings 0/642` at both evals, where the 8-rival runs
+carry 55–83 openings. A wider rival set changing that metric to zero is either a real admission effect
+or an instrument fault; it should be resolved before this number is used.
+
+Unit (a) is spent: mechanism, below bar. Both files reverted; tree clean at `SHEET_RIVALS = 8`.
