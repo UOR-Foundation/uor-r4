@@ -77,4 +77,4 @@ Every gate below is evaluated on the exact **unchanged held-out `val.jsonl` spli
 
 ## Fitness review
 
-Pending non-author FIT review.
+TEST FITNESS: FIT — reviewed at 8c5af319d4faba000b5fc752bda5b9209def6088 by fresh-context research subagent ca2233d8-1982-408d-b9a8-4cef81c451a6
