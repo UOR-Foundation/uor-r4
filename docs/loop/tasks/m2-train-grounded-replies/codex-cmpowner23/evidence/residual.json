@@ -1,0 +1,80 @@
+[
+  {
+    "outcome": "applies",
+    "consumed": false,
+    "applied": true,
+    "rows": 144,
+    "exact": 108,
+    "gate_errors": 0,
+    "earlier": 0,
+    "later": 36,
+    "errors": [
+      {
+        "gate_relative_offset": 1,
+        "expected": 2097,
+        "emitted": null,
+        "termination": "exhausted",
+        "n": 36
+      }
+    ]
+  },
+  {
+    "outcome": "applies",
+    "consumed": true,
+    "applied": true,
+    "rows": 144,
+    "exact": 108,
+    "gate_errors": 0,
+    "earlier": 0,
+    "later": 36,
+    "errors": [
+      {
+        "gate_relative_offset": 9,
+        "expected": 2097,
+        "emitted": null,
+        "termination": "exhausted",
+        "n": 18
+      },
+      {
+        "gate_relative_offset": 10,
+        "expected": 2097,
+        "emitted": null,
+        "termination": "exhausted",
+        "n": 18
+      }
+    ]
+  },
+  {
+    "outcome": "false",
+    "consumed": null,
+    "applied": false,
+    "rows": 288,
+    "exact": 72,
+    "gate_errors": 144,
+    "earlier": 0,
+    "later": 72,
+    "errors": [
+      {
+        "gate_relative_offset": 0,
+        "expected": 1,
+        "emitted": 2997,
+        "termination": "eos",
+        "n": 72
+      },
+      {
+        "gate_relative_offset": 0,
+        "expected": 617,
+        "emitted": 2997,
+        "termination": "eos",
+        "n": 72
+      },
+      {
+        "gate_relative_offset": 1,
+        "expected": 2097,
+        "emitted": null,
+        "termination": "exhausted",
+        "n": 72
+      }
+    ]
+  }
+]
