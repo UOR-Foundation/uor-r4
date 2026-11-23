@@ -70,3 +70,57 @@ It also settles the shape of unit (b): the listwise term can be expressed over t
 score tensor, so no new kernel and no selector change is needed to constrain all 256 candidates. The
 remaining instrument items (non-zero gradient at maximum rank; loss and rank_bits agreeing on a short
 run) are code checks to run at implementation time, not before.
+
+## Implementation, mapped to the line
+
+The change is confined to `native_vector_writer.rs::margin_rows`, which today does:
+
+```rust
+for _ in 0..rivals {                    // 8 iterations
+    let rival = selected.gather(&at, 1)?;                // one candidate per iteration
+    let hinge = rival.broadcast_sub(&target_score)?.affine(1., 1.)?.maximum(&zeros)?;
+    losses.push(hinge);
+    selected = ...;                     // mask the taken candidate
+}
+...
+token_margin: Tensor::cat(&losses, 1)?.mean(1)?
+```
+
+Replace the loop with one listwise term over every admitted candidate. All operations are already
+used elsewhere in this file, so no new dependency and no softmax (§3.2):
+
+```rust
+let rows = c.query.dim(0)?;
+let count = selected.dim(1)?;                                  // 256
+let zero = Tensor::zeros((rows, count), DType::F32, self.table.device())?;
+let gaps = selected
+    .broadcast_sub(&target_score)?                             // score - target score
+    .affine(1., 1.)?                                           // + margin 1
+    .maximum(&zero)?                                           // hinge, elementwise
+    .mul(&available.to_dtype(DType::F32)?)?;                   // drop absent candidates
+let denom = available
+    .to_dtype(DType::F32)?
+    .sum_keepdim(1)?
+    .clamp(1e-12, f64::INFINITY)?;                             // avoid 0/0 on empty rows
+let listwise = gaps.sum_keepdim(1)?.broadcast_div(&denom)?;    // mean hinge over all candidates
+```
+
+Then `token_margin: listwise.squeeze(1)?` in place of the `cat(...).mean(1)`.
+
+Rank weighting (1/log2(rank+2)) is a second step, only if the flat listwise term moves the metric:
+sorting per row is expensive and should not be in the first version.
+
+## What must be checked before the 8,192-step run
+
+1. It compiles and a 16-step run finishes without NaN.
+2. `token_margin` on the same batch differs from the 8-rival value and is non-zero.
+3. Perturb the lowest-scored admitted candidate of one row and confirm the loss moves (gradient
+   reaches the tail).
+4. Loss and `rank_bits` move together over 512 steps, or the disagreement is explained.
+
+Only then the registered comparison: 8,192 steps, baseline 6.255, pass ≤ 5.90.
+
+## Session boundary
+
+This sheet is the handover. Nothing is running; the tree is clean at `SHEET_RIVALS = 8`; the change is
+one function, with the exact tensor operations above.
