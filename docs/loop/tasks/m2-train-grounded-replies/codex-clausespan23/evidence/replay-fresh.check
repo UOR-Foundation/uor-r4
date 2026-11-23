@@ -1,0 +1,12 @@
+prior.json: OK
+native.json: OK
+correct.json: OK
+neutral.json: OK
+chronology.check: OK
+postrun-fit.check: OK
+postrun-raw.check: OK
+joined.json: OK
+summary.json: OK
+aligned-control.check: OK
+true
+4 raw streams, independent grade, recount and visible-address check matched original bytes

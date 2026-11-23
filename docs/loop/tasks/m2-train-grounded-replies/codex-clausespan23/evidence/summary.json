@@ -1,0 +1,662 @@
+{
+  "profiles": [
+    {
+      "total": {
+        "rows": 1024,
+        "correct": 160,
+        "miss": 864,
+        "wrong_bit": 0,
+        "right_branch": 592,
+        "exact": 444,
+        "retries": 0
+      },
+      "locations": [
+        {
+          "location": "early",
+          "metrics": {
+            "rows": 512,
+            "correct": 0,
+            "miss": 512,
+            "wrong_bit": 0,
+            "right_branch": 256,
+            "exact": 192,
+            "retries": 0
+          }
+        },
+        {
+          "location": "late",
+          "metrics": {
+            "rows": 512,
+            "correct": 160,
+            "miss": 352,
+            "wrong_bit": 0,
+            "right_branch": 336,
+            "exact": 252,
+            "retries": 0
+          }
+        }
+      ],
+      "pairs_both_exact": 192
+    },
+    {
+      "total": {
+        "rows": 1024,
+        "correct": 320,
+        "miss": 704,
+        "wrong_bit": 0,
+        "right_branch": 672,
+        "exact": 504,
+        "retries": 0
+      },
+      "locations": [
+        {
+          "location": "early",
+          "metrics": {
+            "rows": 512,
+            "correct": 160,
+            "miss": 352,
+            "wrong_bit": 0,
+            "right_branch": 336,
+            "exact": 252,
+            "retries": 0
+          }
+        },
+        {
+          "location": "late",
+          "metrics": {
+            "rows": 512,
+            "correct": 160,
+            "miss": 352,
+            "wrong_bit": 0,
+            "right_branch": 336,
+            "exact": 252,
+            "retries": 0
+          }
+        }
+      ],
+      "pairs_both_exact": 252
+    },
+    {
+      "total": {
+        "rows": 1024,
+        "correct": 0,
+        "miss": 1024,
+        "wrong_bit": 0,
+        "right_branch": 512,
+        "exact": 384,
+        "retries": 0
+      },
+      "locations": [
+        {
+          "location": "early",
+          "metrics": {
+            "rows": 512,
+            "correct": 0,
+            "miss": 512,
+            "wrong_bit": 0,
+            "right_branch": 256,
+            "exact": 192,
+            "retries": 0
+          }
+        },
+        {
+          "location": "late",
+          "metrics": {
+            "rows": 512,
+            "correct": 0,
+            "miss": 512,
+            "wrong_bit": 0,
+            "right_branch": 256,
+            "exact": 192,
+            "retries": 0
+          }
+        }
+      ],
+      "pairs_both_exact": 192
+    }
+  ],
+  "native_to_correct": {
+    "bit_flips": [
+      {
+        "value": [
+          "early",
+          false,
+          null,
+          false
+        ],
+        "n": 80
+      },
+      {
+        "value": [
+          "early",
+          true,
+          null,
+          true
+        ],
+        "n": 80
+      }
+    ],
+    "recovered": [
+      {
+        "value": [
+          "held_a",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "held_a",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "held_b",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "held_b",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "repeat_contrast",
+          "plain",
+          "alternate",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "repeat_contrast",
+          "plain",
+          "alternate",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "repeat_contrast",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "repeat_contrast",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "restate_omit",
+          "plain",
+          "familiar",
+          false
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "restate_omit",
+          "plain",
+          "familiar",
+          true
+        ],
+        "n": 16
+      }
+    ],
+    "movement": [
+      {
+        "value": "exact gained",
+        "n": 60
+      },
+      {
+        "value": "later",
+        "n": 20
+      },
+      {
+        "value": "unchanged",
+        "n": 944
+      }
+    ],
+    "errors": [
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 20
+      }
+    ]
+  },
+  "native_to_neutral": {
+    "bit_flips": [
+      {
+        "value": [
+          "late",
+          false,
+          false,
+          null
+        ],
+        "n": 80
+      },
+      {
+        "value": [
+          "late",
+          true,
+          true,
+          null
+        ],
+        "n": 80
+      }
+    ],
+    "recovered": [],
+    "movement": [
+      {
+        "value": "earlier",
+        "n": 20
+      },
+      {
+        "value": "exact lost",
+        "n": 60
+      },
+      {
+        "value": "unchanged",
+        "n": 944
+      }
+    ],
+    "errors": [
+      {
+        "value": [
+          null,
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          null,
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          null,
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 20
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 20
+      }
+    ]
+  },
+  "correct_failures": [
+    {
+      "value": [
+        [
+          1,
+          2997
+        ],
+        "job_first",
+        "stop"
+      ],
+      "n": 88
+    },
+    {
+      "value": [
+        [
+          617,
+          2997
+        ],
+        "job_first",
+        "home"
+      ],
+      "n": 88
+    },
+    {
+      "value": [
+        [
+          2097,
+          null
+        ],
+        "home_first",
+        "home"
+      ],
+      "n": 168
+    },
+    {
+      "value": [
+        [
+          2997,
+          1
+        ],
+        "home_first",
+        "stop"
+      ],
+      "n": 88
+    },
+    {
+      "value": [
+        [
+          2997,
+          617
+        ],
+        "home_first",
+        "home"
+      ],
+      "n": 88
+    }
+  ],
+  "correct_unbound": [
+    {
+      "value": [
+        "early",
+        "alternate",
+        "alternate",
+        "held_a",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "alternate",
+        "held_b",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "alternate",
+        "repeat_contrast",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "alternate",
+        "restate_omit",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "familiar",
+        "held_a",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "familiar",
+        "held_b",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "familiar",
+        "repeat_contrast",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "alternate",
+        "familiar",
+        "restate_omit",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "plain",
+        "alternate",
+        "held_a",
+        "job_referent_unbound"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "plain",
+        "alternate",
+        "held_b",
+        "job_referent_unbound"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "early",
+        "plain",
+        "alternate",
+        "restate_omit",
+        "job_referent_unbound"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "alternate",
+        "held_a",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "alternate",
+        "held_b",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "alternate",
+        "repeat_contrast",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "alternate",
+        "restate_omit",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "familiar",
+        "held_a",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "familiar",
+        "held_b",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "familiar",
+        "repeat_contrast",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "alternate",
+        "familiar",
+        "restate_omit",
+        "unsupported_scope"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "plain",
+        "alternate",
+        "held_a",
+        "job_referent_unbound"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "plain",
+        "alternate",
+        "held_b",
+        "job_referent_unbound"
+      ],
+      "n": 32
+    },
+    {
+      "value": [
+        "late",
+        "plain",
+        "alternate",
+        "restate_omit",
+        "job_referent_unbound"
+      ],
+      "n": 32
+    }
+  ]
+}

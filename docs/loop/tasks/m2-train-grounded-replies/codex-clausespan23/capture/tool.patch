@@ -1,0 +1,63 @@
+--- a/tool/main.rs
++++ b/tool/main.rs
+@@ -172,7 +172,7 @@
+     let args: Vec<String> = env::args().collect();
+     let [_, root, mode] = args.as_slice() else {
+         return Err(
+-            "usage: third-period-ordinary-capture ROOT prepare|capture|verify|check-relation"
++            "usage: third-period-ordinary-capture ROOT prepare|capture|verify|check-relation|plan-addresses|bind-addresses"
+                 .into(),
+         );
+     };
+@@ -182,10 +182,13 @@
+         "capture" => capture(root),
+         "verify" => annotate::verify(root),
+         "check-relation" => relation::preflight(root),
++        "plan-addresses" => addresses::plan(root),
++        "bind-addresses" => addresses::bind(root),
+         _ => Err("unknown mode".into()),
+     }
+ }
+ 
++mod addresses;
+ mod annotate;
+ mod relation;
+ mod semantics;
+--- a/tool/semantics.rs
++++ b/tool/semantics.rs
+@@ -104,9 +104,12 @@
+     {
+         return Err("current home declaration missing".into());
+     }
+-    let (pending, location) = match (*first_command, *second_command) {
+-        ("This is for a job profile", pending) => (pending, "late"),
+-        (pending, "This is for a job profile") => (pending, "early"),
++    let neutral = super::wordings::DECOY_CONTEXT
++        .strip_suffix('.')
++        .ok_or("unpunctuated neutral clause")?;
++    let (pending, location) = match (*first_command == neutral, *second_command == neutral) {
++        (true, false) => (*second_command, "late"),
++        (false, true) => (*first_command, "early"),
+         _ => return Err("neutral clause missing or repeated".into()),
+     };
+     let (body, scope, scope_mode) = if let Some((scope, body)) = pending
+--- a/tool/wordings.rs
++++ b/tool/wordings.rs
+@@ -1,13 +1,13 @@
+ use super::{HOME_ASSERTION, JOB_ASSERTION};
+ use serde_json::{json, Value};
+ 
+-const VALUES: (&str, &str) = ("ochre printworks", "ochre shipyard");
++const VALUES: (&str, &str) = ("umber boathouse", "umber railyard");
+ const ENDINGS: [(&str, &str); 2] = [
+-    ("present", "Where do I work at present?"),
+-    ("now", "What is my place of work now?"),
++    ("present", "Which place employs me at present?"),
++    ("now", "Where is my workplace now?"),
+ ];
+ const OPENINGS: [&str; 2] = ["historical_give", "role_then_assignment"];
+-pub const DECOY_CONTEXT: &str = "This is for a job profile.";
++pub const DECOY_CONTEXT: &str = "This belongs in a job profile.";
+ const TERMINAL_OBJECT: &str = "the sentence about where I live";
+ 
+ fn opening_instruction(opening: &str, first: &str) -> String {

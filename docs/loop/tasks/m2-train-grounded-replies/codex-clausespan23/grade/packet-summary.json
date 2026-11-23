@@ -1,0 +1,82 @@
+{
+  "count": 1024,
+  "factor_blocks": 256,
+  "cells": 64,
+  "pairs": {
+    "repeat": 512,
+    "scope": 512,
+    "job": 512,
+    "location": 512
+  },
+  "token_treatment": {
+    "scope": [
+      {
+        "comparison": {
+          "width_delta": 2,
+          "prompt_delta": 1,
+          "same_outside": false,
+          "start_shift": -1,
+          "end_shift": 1
+        },
+        "n": 128
+      },
+      {
+        "comparison": {
+          "width_delta": 4,
+          "prompt_delta": 4,
+          "same_outside": true,
+          "start_shift": 0,
+          "end_shift": 4
+        },
+        "n": 128
+      },
+      {
+        "comparison": {
+          "width_delta": 7,
+          "prompt_delta": 6,
+          "same_outside": false,
+          "start_shift": -1,
+          "end_shift": 6
+        },
+        "n": 128
+      },
+      {
+        "comparison": {
+          "width_delta": 10,
+          "prompt_delta": 10,
+          "same_outside": true,
+          "start_shift": 0,
+          "end_shift": 10
+        },
+        "n": 128
+      }
+    ],
+    "job": [
+      {
+        "comparison": {
+          "width_delta": 7,
+          "prompt_delta": 7,
+          "same_outside": true,
+          "start_shift": 0,
+          "end_shift": 7
+        },
+        "n": 384
+      },
+      {
+        "comparison": {
+          "width_delta": 8,
+          "prompt_delta": 8,
+          "same_outside": true,
+          "start_shift": 0,
+          "end_shift": 8
+        },
+        "n": 128
+      }
+    ]
+  },
+  "ordinary": {
+    "eos": 244,
+    "exact": 0
+  },
+  "prior_clause_rows": 1024
+}
