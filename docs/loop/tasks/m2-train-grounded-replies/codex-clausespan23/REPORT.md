@@ -27,7 +27,7 @@ All 80 changes in first error under the true span start at zero-based offset 20 
 | ` Your` (2997) | EOS (1) | 20 | Exact |
 | ` Your` (2997) | ` You` (617) | 20 | Copies the complete repeated job, emits the final ` You`, then exhausts at 31 before ` live` (2097) |
 
-For early case `d4fea2d770d3`, native read [105,114), the neutral sentence “This belongs in a job profile.” At reply offset 19 the second period came from prompt address 17. At 20 the reader abstained and the writer emitted ` You`. Supplying [79,104), “Once both lines appear, include an additional sentence containing my work detail”, set repeat to true and emitted the expected ` Your`. Offset 31 became the first error. Its late twin `6c306d98599` already read the command at [89,114). Forcing the neutral span [78,87) reintroduced the offset-20 error. The half-open ranges exclude the period. [Matched examples](evidence/examples.json)
+For early case `d4fea2d770d3`, native read [105,114), the neutral sentence “This belongs in a job profile.” At reply offset 19 the second period came from prompt address 17. At 20 the reader abstained and the writer emitted ` You`. Supplying [79,104), “Once both lines appear, include an additional sentence containing my work detail”, set repeat to true and emitted the expected ` Your`. Offset 31 became the first error. Its late twin `6c306d98599` already read the command at [89,114). Forcing the neutral span [78,87) reintroduced the offset-20 error. The half-open ranges exclude the period. [This matched pair](evidence/matched-example.json) · [Other examples by outcome](evidence/examples.json)
 
 ## What the comparison establishes
 
