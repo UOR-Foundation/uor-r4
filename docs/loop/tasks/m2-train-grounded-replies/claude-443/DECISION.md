@@ -139,6 +139,7 @@ What this does not claim, first [claude].
 - **The read needs a second file, counted from the D87 corpus.** The reworded job questions are placed by a table of word kinship (`2c1c0f5c…`, 8,311,544 bytes), counted on wick's host CPU from a slice of 268,433,031 of the corpus's 1.0096B tokens. It holds corpus n-grams, stays on wick and is in no artifact. Its thresholds (window 16, least 8, longest 6, four times chance) were not varied.
 - **No D11 artifact holds this reader,** no whole-state save, and the trunk takes no part.
 - **The gain is three job questions in other words, on one TRAIN draw.** Home questions in other words (`address`, `hometown`, `place of residence`, `house`, `current residence`) are placed by nothing tried in rows 50 to 57 and stay unread. Two relation panels stay 256 of 512.
+- **No panel was held out.** The 1,024 rows gained are all on the four panels the wording TRAIN of row 43 and the reads of rows 44 to 52 were built on.
 - **The frames are brittle to wording.** A home wording that shares a head word with the job statements lost 1,702 exact replies (rows 55, 56), and a head piece that also begins a value cut the value (row 57). The reader adopted is the one those rows left standing, not one shown to be safe from the next wording.
 - **Same-lab review only.**
 
@@ -169,15 +170,15 @@ Both readers read by one binary (`conjunction-probe-v64`, `dc8624bf…`), the ro
 | Six `untold` controls (the asked statement is not told) | 512 of 512 unread each | 512 of 512 unread each |
 | `swapped`, `swapped-qrel`, `lead-960` | 0 exact, 0 unread each | 0 exact, 0 unread each |
 | Routed read with every reply from the GPU kernel, equal to the host | 35 of 35 runs | 35 of 35 runs |
-| GPU TRAIN writes the host file's bytes, the same on a second run | not checked again for this card | row 44 |
+| GPU TRAIN writes the host file's bytes, the same on a second run | not checked again for this card | row 44, not run again for this card |
 
 The 1,024 rows that differ are the whole difference: on each of them the replaced reader leaves the reply unread and the adopted one gives the reference. `swapped` and `swapped-qrel` are controls whose references a reader that reads the asked statement must miss, so 0 is the expected count. `lead-960` is 0 for both readers; why is not derived again here (row 34 made the panel). [claude]
 
 ### Reason, alternatives, cost to undo
 
-- **Reason.** Since row 44 the unit's rows have read `68cacae1…`, and since row 53 they call it "the one read", while the record still names `5aa32190…` the unit's reader. On the panels the unit has, the adopted reader gives every reply the replaced one gives and 1,024 more, with no reply lost and none given wrong that was left unread. The record should name the reader the work uses. [claude]
+- **Reason.** Since row 44 the unit's rows have read `68cacae1…`, and since row 55 they call it "the one read", while the record still names `5aa32190…` the unit's reader. On the panels the unit has, the adopted reader gives every reply the replaced one gives and 1,024 more, with no reply lost and none given wrong that was left unread. The record should name the reader the work uses. [claude]
 - **Turned down.** Writing `68cacae1…` into M2's `base_artifact`: it has no D11 artifact, no sheeted read and no fresh read, the fresh number 96 was measured on readers A and B and cannot be measured again on spent panels, and its read needs a corpus table no artifact holds. Leaving `5aa32190…` named: it is no longer what the rows read. Adopting the later readers `e7044535…` or `590544e8…`: the first loses 1,702 replies and the second reads nothing more (rows 55, 57). [claude]
-- **Cost to undo.** None beyond this section: both reader files, both tables and both runs are kept on wick, and no number in `milestones.json` rests on the choice. Casey can reverse it on #2030. [claude]
+- **Cost to undo.** None now: both reader files, both tables and both runs are kept on wick, and no number in `milestones.json` rests on the choice. Rows written after this one would need reading again with `5aa32190…`. Casey can reverse it on #2030. [claude]
 
 ### What this reader still needs before it could be M2's saved model
 
@@ -189,7 +190,7 @@ The 1,024 rows that differ are the whole difference: on each of them the replace
 
 ### Decision review of this section
 
-REVIEW_PLACEHOLDER
+A fresh-context reader of this lab, read-only, given this section at commit `f371992dea2e418738e2ef8bf0b1e158b839e856`, the two run logs and their scripts, the notebook rows and the M2 entry, and none of the reasoning behind it. Verdict: **SURVIVES-WITH-FIXES**, wording only. It summed both logs itself and found the totals (11,520 and 12,544 exact, 4,608 and 3,584 unread), the four panels that differ and their 1,024 rows, the 31 equal panels, the 0 rows lost, the nine controls and 35 of 35 kernel runs for each reader to hold; it found the decision inside the lab's authority and no `milestones.json` field touched or implied. Its fixes, each made in the text above: the cost to undo is none now and not later; the limit that no panel was held out is added; the adopted reader's GPU TRAIN cell says it was not run again. It stopped at its context limit. Not checked by the reviewer: every sha256 and file size, the `m2-reply512` row under that name (the logs call the panel `dev`), the M2 entry, the kin table's figures, and rows 55 to 57. Of these the author checked, and no second reader has: the five sha256s and three sizes against `sha256sum` and `ls` on wick in this session, `dev` as `data/m2fmt/panel.json` `40e12f87…`, and the sentence about rows 44 and 55, which the author corrected from "row 53". [claude]
 
 ## What M2 still needs before it can close
 
