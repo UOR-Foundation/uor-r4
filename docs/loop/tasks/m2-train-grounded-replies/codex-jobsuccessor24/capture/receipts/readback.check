@@ -1,0 +1,10 @@
+Design, stock executable, tokenizer, frozen inputs, all scripts and the checked prior manifest snapshot read back successfully.
+calibration raw and packet readback passed
+primary raw and packet readback passed
+replay-stock raw and packet readback passed
+   192 primary/raw.sha256
+    16 primary/packets.sha256
+    64 primary/stock-transcripts.jsonl
+   311 prior-manifests.txt
+   583 total
+Stock transcripts, stderr, exits, original address maps, reference, and physical pair checks match byte for byte.

@@ -1,0 +1,25 @@
+{
+  "boundaries": 32,
+  "authenticated_connectors": [
+    {
+      "observation": {
+        "candidate_token": 435,
+        "emitted": 435,
+        "source": null,
+        "terminal": null
+      },
+      "count": 32
+    }
+  ],
+  "wrong_address_connectors": [
+    {
+      "observation": {
+        "candidate_token": 259,
+        "emitted": 435,
+        "source": null,
+        "terminal": null
+      },
+      "count": 32
+    }
+  ]
+}

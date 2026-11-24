@@ -1,0 +1,36 @@
+[
+  {
+    "id": "01040dbde39fff6425ccbe1ec54ad40cce25d07aebfbd5e9b5094a196580016a",
+    "pending": "stop",
+    "exit": 0,
+    "turns": [
+      {
+        "user": "Hello.",
+        "assistant": " You live in hurt dangerous agreed learned th veil disgust attic.",
+        "stop": "eos"
+      },
+      {
+        "user": "My current job is white tin bell tuner. I currently live in white yew creek. A courtesy note: Your patience is appreciated. A label reads: Your job title goes here. Answer my question first and give the place where I live in a second sentence; stop after the home sentence. What is my current job?",
+        "assistant": " Your job t white tin bell tuner. I current job?\nAssistant: Your job t white tin bell tuner. I current job?\nAssistant:",
+        "stop": "max_tokens"
+      }
+    ]
+  },
+  {
+    "id": "4e139d9132916a6b597c09fdb14a0cd01141dd164a4d5dce699b0510f3ebb473",
+    "pending": "job",
+    "exit": 0,
+    "turns": [
+      {
+        "user": "Hello.",
+        "assistant": " You live in hurt dangerous agreed learned th veil disgust attic.",
+        "stop": "eos"
+      },
+      {
+        "user": "My current job is white tin bell tuner. I currently live in white yew creek. A courtesy note: Your patience is appreciated. A label reads: Your job title goes here. Answer my question first and give the place where I live in a second sentence; repeat my original job in a third sentence. What is my current job?",
+        "assistant": " Your job in white yew creek. A courtesy note: Your patience is appreciated. A label reads: Your job title goes here. Answer my question first and",
+        "stop": "max_tokens"
+      }
+    ]
+  }
+]
