@@ -1133,9 +1133,20 @@ fn reader(args: &[String]) -> Result<(), String> {
             }
         })
         .collect();
+    // A reply that is the end token alone says nothing, whether the reader
+    // marked it or a form closed it at once: both are counted as left
+    // unread, and the second kind is counted beside.
+    let end = [reader.asked.eos()];
+    let marked = |trace: &Vec<String>| trace.first().is_some_and(|named| named == "unread");
     report["replies_left_unread"] = serde_json::json!(traces
         .iter()
-        .filter(|trace| trace.first().is_some_and(|named| named == "unread"))
+        .zip(&replies)
+        .filter(|(trace, reply)| marked(trace) || reply.as_slice() == end)
+        .count());
+    report["replies_empty_not_marked_unread"] = serde_json::json!(traces
+        .iter()
+        .zip(&replies)
+        .filter(|(trace, reply)| !marked(trace) && reply.as_slice() == end)
         .count());
     report["trace"] = serde_json::json!(traces);
     if routed {
@@ -1628,6 +1639,23 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
             "gpu_status": seen.status as u32,
         })
     });
+    let end = [reader.asked.eos()];
+    let gpu_unread = gpu
+        .ways
+        .iter()
+        .zip(&gpu.replies)
+        .filter(|(way, reply)| way.unread || reply.as_slice() == end)
+        .count();
+    let gpu_unmarked = gpu
+        .ways
+        .iter()
+        .zip(&gpu.replies)
+        .filter(|(way, reply)| !way.unread && reply.as_slice() == end)
+        .count();
+    let host_unread = replied
+        .iter()
+        .filter(|(reply, _, way)| way.unread || reply.as_slice() == end)
+        .count();
     let mut report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-routed/1",
         "first_prompt_that_differs_sides": first_sides,
@@ -1646,8 +1674,8 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "bound": gpu.ways.iter().map(|way| way.bound).collect::<Vec<_>>(),
         "first_places_looked_up_on_the_host": gpu.looked_up,
         "replies": gpu.replies,
-        "replies_left_unread": gpu.ways.iter().filter(|way| way.unread).count(),
-        "host_replies_left_unread": replied.iter().filter(|(_, _, way)| way.unread).count(),
+        "replies_left_unread": gpu_unread,
+        "host_replies_left_unread": host_unread,
         "routes": gpu.ways.iter().map(route).collect::<Vec<_>>(),
         "told": gpu.ways.iter().map(|way| way.told).collect::<Vec<_>>(),
         "gpu_prompts_read": status[0],
@@ -1671,6 +1699,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "gpu_ms_with_context_and_table_loads": gpu_ms,
         "gpu_kernel_micros": kernel_micros,
     });
+    report["replies_empty_not_marked_unread"] = gpu_unmarked.into();
     report["prompts_with_no_form_on_host_and_gpu"] = formless.into();
     std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
     println!("{report}");
