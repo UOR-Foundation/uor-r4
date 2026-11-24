@@ -156,6 +156,10 @@ impl Marks {
         }
         lengths
     }
+    /// The marks, one a token id.
+    pub fn each(&self) -> &[u8] {
+        &self.marks
+    }
     /// Every word of `turn`, as it stands.
     pub fn words<'a>(&self, turn: &'a [u32]) -> Vec<&'a [u32]> {
         let lengths = self.lengths(turn.len(), |place| turn[place]);

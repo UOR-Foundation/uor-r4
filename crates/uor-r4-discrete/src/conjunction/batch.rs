@@ -75,7 +75,7 @@ pub fn routed<T: Clone>(
     let routes = asked.routes();
     let framed: Vec<(Vec<u32>, u32)> = prompts
         .iter()
-        .map(|prompt| asked.frames().route(prompt))
+        .map(|prompt| asked.route_told(prompt))
         .collect();
     // The frames bound ([`Asked::bindings`]) and which kept turn reads
     // which frame ([`Asked::binding_reads`]): one batch reads every kept

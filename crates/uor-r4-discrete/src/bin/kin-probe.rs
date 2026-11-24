@@ -57,6 +57,22 @@
 //! list of token ids; the report gives for each word of each turn what the
 //! count saw of it.
 //!
+//! `kin-probe told READER_FILE TOKENS_U16 LIMIT MARKS WINDOW LEAST LONGEST TIMES OVER UNDER OUT_TOLD OUT_JSON`
+//! counts the told table of one reader (`conjunction::told`), by which a told
+//! turn no frame reads is read: the reader's held tokens
+//! (`Asked::kin_held_told`), the linking words (the `follows` count's words
+//! at or over `OVER` to `UNDER` of chance under a last word, first in at
+//! least `LEAST` pairs), and for the reader's words (`Asked::told_words`,
+//! at reply limit `LIMIT`) the whole words of the stream that stand within
+//! `WINDOW` tokens of one at least `LEAST` times and over `TIMES` times
+//! chance. The table is written to `OUT_TOLD` and what the count saw to
+//! `OUT_JSON`.
+//!
+//! `kin-probe told-read TOLD_FILE IDS` prints how the table reads the body
+//! `IDS` (a comma list: a told turn short of the tail it ends in): where
+//! its value begins, the word it tells, the pair that names it and the
+//! heads it would be read under (`Told::place`).
+//!
 //! A host count over a stream, not a model read and not a milestone count.
 
 use serde_json::json;
@@ -205,6 +221,117 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// The last word of every head of the reader's frames no other head goes on
+/// from, cut by `marks`: the word a told value follows.
+fn lasts_of(
+    reader: &uor_r4_discrete::conjunction::saved::Reader,
+    marks: &uor_r4_discrete::conjunction::kin::Marks,
+) -> Vec<Vec<u32>> {
+    let heads: Vec<&[u32]> = reader.asked.frames().each().map(|(head, _)| head).collect();
+    let mut lasts: Vec<Vec<u32>> = heads
+        .iter()
+        .filter(|head| {
+            !heads
+                .iter()
+                .any(|other| other.len() > head.len() && other.starts_with(head))
+        })
+        .filter_map(|head| marks.words(head).last().map(|word| word.to_vec()))
+        .collect();
+    lasts.sort_unstable();
+    lasts.dedup();
+    lasts
+}
+
+/// `kin-probe told` (file doc): the told table of one reader, counted from
+/// a stream.
+fn told(args: &[String]) -> Result<(), Box<dyn Error>> {
+    use uor_r4_discrete::conjunction::{
+        follows::Follows,
+        kin::Marks,
+        saved::Reader,
+        told::{Bars, Told},
+    };
+    if args.len() != 14 {
+        return Err(
+            "usage: kin-probe told READER_FILE TOKENS_U16 LIMIT MARKS WINDOW LEAST LONGEST TIMES OVER UNDER OUT_TOLD OUT_JSON"
+                .into(),
+        );
+    }
+    for out in [&args[12], &args[13]] {
+        if std::path::Path::new(out).exists() {
+            return Err(format!("{out} exists").into());
+        }
+    }
+    let started = std::time::Instant::now();
+    let file = std::fs::read(&args[2])?;
+    let reader = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
+    let marks_file = std::fs::read(&args[5])?;
+    let marks = Marks::of(serde_json::from_slice(&marks_file)?)?;
+    let reads = reader.asked.binding_reads(&reader.ladder, args[4].parse()?);
+    let words = reader.asked.told_words(&reads, &marks);
+    let held = reader.asked.kin_held_told();
+    let lasts = lasts_of(&reader, &marks);
+    let bars = Bars {
+        window: args[6].parse()?,
+        least: args[7].parse()?,
+        longest: args[8].parse()?,
+        times: args[9].parse()?,
+    };
+    let (over, under): (u32, u32) = (args[10].parse()?, args[11].parse()?);
+    if over == 0 || under == 0 {
+        return Err("OVER and UNDER are at least 1".into());
+    }
+    let tokens = tokens_of(&args[3])?;
+    let follows = Follows::count(
+        &tokens,
+        &marks,
+        &lasts,
+        bars.least,
+        bars.longest as usize,
+        bars.times,
+    )?;
+    let links = follows.over(over, under);
+    let table = Told::count(&tokens, &marks, held, links, words, bars)?;
+    let bytes = table.to_bytes();
+    std::fs::write(&args[12], &bytes)?;
+    let each: Vec<_> = table
+        .words()
+        .iter()
+        .enumerate()
+        .map(|(index, word)| {
+            let pairs = table
+                .near()
+                .iter()
+                .filter(|pair| pair.word as usize == index)
+                .count();
+            json!({ "word": word.word, "stands": word.stands, "heads": word.heads, "pairs": pairs })
+        })
+        .collect();
+    let report = json!({
+        "schema": "uor-r4.told-count/1",
+        "reader_sha256": hex(&file),
+        "marks_sha256": hex(&marks_file),
+        "tokens": tokens.len(),
+        "window": bars.window,
+        "least": bars.least,
+        "longest": bars.longest,
+        "times_chance": bars.times,
+        "link_bar": [over, under],
+        "last_words": lasts,
+        "pairs_of_the_follows_count": follows.pairs,
+        "links": table.links().len(),
+        "held": table.held().len(),
+        "words": each,
+        "near_pairs": table.near().len(),
+        "told_sha256": hex(&bytes),
+        "told_bytes": bytes.len(),
+        "count_ms_on_the_host_cpu": started.elapsed().as_millis() as u64,
+    });
+    std::fs::write(&args[13], serde_json::to_string(&report)?)?;
+    println!("{report}");
+    Ok(())
+}
+
 /// `kin-probe follows` (file doc): the words that stand where the last
 /// word of a reader's frames stands, counted from a stream.
 fn follows(args: &[String]) -> Result<(), Box<dyn Error>> {
@@ -223,20 +350,7 @@ fn follows(args: &[String]) -> Result<(), Box<dyn Error>> {
     let reader = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
     let marks_file = std::fs::read(&args[4])?;
     let marks = Marks::of(serde_json::from_slice(&marks_file)?)?;
-    // The last word of every head no other head goes on from: the word a
-    // told value follows.
-    let heads: Vec<&[u32]> = reader.asked.frames().each().map(|(head, _)| head).collect();
-    let mut lasts: Vec<Vec<u32>> = heads
-        .iter()
-        .filter(|head| {
-            !heads
-                .iter()
-                .any(|other| other.len() > head.len() && other.starts_with(head))
-        })
-        .filter_map(|head| marks.words(head).last().map(|word| word.to_vec()))
-        .collect();
-    lasts.sort_unstable();
-    lasts.dedup();
+    let lasts = lasts_of(&reader, &marks);
     let turns: Vec<Vec<u32>> = serde_json::from_slice(&std::fs::read(&args[8])?)?;
     let tokens = tokens_of(&args[3])?;
     let count = Follows::count(
@@ -386,6 +500,29 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     if args.get(1).map(String::as_str) == Some("follows") {
         return follows(&args);
+    }
+    if args.get(1).map(String::as_str) == Some("told") {
+        return told(&args);
+    }
+    if args.get(1).map(String::as_str) == Some("told-read") && args.len() == 4 {
+        use uor_r4_discrete::conjunction::told::Told;
+        let table = Told::from_bytes(&std::fs::read(&args[2])?)?;
+        let body: Vec<u32> = ids(&args[3])?.into_iter().map(u32::from).collect();
+        let read = match table.place(&body) {
+            None => json!(null),
+            Some(placed) => json!({
+                "cut": placed.cut,
+                "value": body[placed.cut..],
+                "word": placed.word.word,
+                "heads": placed.word.heads,
+                "gram": placed.by.gram,
+                "near": placed.by.near,
+                "gram_stands": placed.by.stands,
+                "word_stands": placed.word.stands,
+            }),
+        };
+        println!("{read}");
+        return Ok(());
     }
     if args.len() != 7 || args[1] != "count" {
         return Err("usage: kin-probe count TOKENS_U16 WINDOW WORDS SPANS OUT_JSON".into());

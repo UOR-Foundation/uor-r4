@@ -35,13 +35,13 @@ pub const LONGEST_MOST: usize = 6;
 
 /// The key of a word: 17 bits a token, the token plus one, so that words
 /// of different lengths have different keys.
-fn key(word: &[u16]) -> u128 {
+pub(super) fn key(word: &[u16]) -> u128 {
     word.iter()
         .fold(0u128, |key, &token| (key << 17) | (u128::from(token) + 1))
 }
 
 /// The word of a key.
-fn word_of(mut key: u128) -> Vec<u32> {
+pub(super) fn word_of(mut key: u128) -> Vec<u32> {
     let mut word = Vec::new();
     while key != 0 {
         word.push((key & 0x1ffff) as u32 - 1);
@@ -195,6 +195,27 @@ impl Follows {
         }
         let over = 100 * u128::from(seen.alike[last]) * u128::from(self.pairs);
         u64::try_from(over / under).unwrap_or(u64::MAX)
+    }
+    /// Every word that stands first in at least `least` pairs and stands as
+    /// some last word at or over `over` to `under` of chance:
+    /// `alike * pairs * under >= over * first * chance`. In word order.
+    pub fn over(&self, over: u32, under: u32) -> Vec<Vec<u32>> {
+        let passes = |seen: &Seen| {
+            seen.first >= u64::from(self.least)
+                && (0..self.lasts.len()).any(|last| {
+                    seen.alike[last] > 0
+                        && u128::from(seen.alike[last]) * u128::from(self.pairs) * u128::from(under)
+                            >= u128::from(over) * u128::from(seen.first) * self.chance[last]
+                })
+        };
+        let mut words: Vec<Vec<u32>> = self
+            .seen
+            .iter()
+            .filter(|&(_, seen)| passes(seen))
+            .map(|(&key, _)| word_of(key))
+            .collect();
+        words.sort_unstable();
+        words
     }
     /// The last word `seen` is listed under (module doc).
     pub fn stands_as(&self, seen: &Seen) -> Option<usize> {

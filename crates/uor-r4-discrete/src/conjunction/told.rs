@@ -1,0 +1,719 @@
+//! Told turns no frame reads, read by two counts of a wider token stream.
+//!
+//! A reader reads a told turn as its nearest frame
+//! ([`super::route::Frames::told`]): the frame's last word must stand in the
+//! turn. "My money comes from being ▢." holds no such word, so nothing the
+//! reader holds says where its value begins or which fact it tells. Two
+//! counts of a wider stream can.
+//!
+//! **Where the value begins.** The body of the turn (the turn short of the
+//! tail it ends in) is cut into words by the tokenizer's marks
+//! ([`Marks`]). The anchor is the last word of one token the reader holds in
+//! a frame or a kept turn ([`super::Asked::kin_held_told`]), or the body's
+//! first place where there is none. A linking word is one what comes after
+//! which is what comes after the last word of a frame, at or over a bar
+//! times chance ([`super::follows::Follows::over`]). The value begins after
+//! the first run of linking words that begins at or after the anchor; a
+//! linking word is taken only with a word after it. No such run, and the
+//! turn is not read.
+//!
+//! **Which fact it tells.** Each word of the body before that start that
+//! holds no held token is a gram. For a gram `g` and a word `w` the table is
+//! counted for, `near(g, w)` is the places `g` stands with a stand of `w`
+//! beginning within `window` tokens before its first token or after its
+//! last, each place counted once a word. The pair is kept where
+//! `near >= least` and
+//! `near * tokens > times * stands(g) * stands(w) * 2 * window`. Of the
+//! kept pairs of the turn's grams the one of the greatest
+//! `near / (stands(g) * stands(w))`, compared by cross-multiplying whole
+//! numbers, names the word, and the turn is read under the first head
+//! listed for that word that begins as the turn begins. Two pairs as near
+//! as each other that name two words, and the turn is not read.
+//!
+//! The words are the reader's own ([`super::Asked::told_words`]): no word,
+//! link or pair is listed by hand, and nothing is scaled, squashed or
+//! normalised. The table is counted for one reader and kept in a file
+//! beside it ([`super::Asked::read_told`]).
+
+use super::follows::{key, word_of};
+use super::kin::Marks;
+use sha2::{Digest, Sha256};
+use std::collections::HashMap;
+
+const MAGIC: &[u8; 8] = b"UORTOLD1";
+/// Most words a table is counted for.
+pub const WORDS_MOST: usize = 32;
+/// Longest gram or word: six tokens of 17 bits.
+pub const LONGEST_MOST: usize = 6;
+/// Most tokens a listed head holds.
+const HEAD_MOST: usize = 64;
+
+/// A word the table is counted for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Word {
+    /// Its tokens.
+    pub word: Vec<u32>,
+    /// Places it stands in the stream, as a run of tokens.
+    pub stands: u64,
+    /// The heads a turn that tells it is read under, the first that begins
+    /// as the turn begins.
+    pub heads: Vec<Vec<u32>>,
+}
+
+/// A gram that stands near a word more often than the bar times chance.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Near {
+    /// The gram: a whole word of the stream.
+    pub gram: Vec<u32>,
+    /// Index of the word in [`Told::words`].
+    pub word: u32,
+    /// Places the gram stands with the word near.
+    pub near: u64,
+    /// Places the gram stands.
+    pub stands: u64,
+}
+
+/// The bars of a count.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Bars {
+    /// Tokens before a gram and after it a word may begin in.
+    pub window: u32,
+    /// Fewest places a pair stands near.
+    pub least: u32,
+    /// Longest gram, in tokens.
+    pub longest: u32,
+    /// Times chance a kept pair stands over.
+    pub times: u32,
+}
+
+/// How a body was read ([`Told::place`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Placed<'a> {
+    /// Where the value begins in the body.
+    pub cut: usize,
+    /// The pair that names the word.
+    pub by: &'a Near,
+    /// The word.
+    pub word: &'a Word,
+}
+
+/// The table: the reader's held tokens, the linking words, the words and
+/// the pairs that stand near (module doc).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Told {
+    pub bars: Bars,
+    /// Tokens of the counted stream.
+    pub tokens: u64,
+    marks: Marks,
+    held: Vec<u32>,
+    links: Vec<Vec<u32>>,
+    words: Vec<Word>,
+    near: Vec<Near>,
+}
+
+impl Told {
+    /// Counts `tokens` for `words`, each with the heads it is read under.
+    /// `held` are the tokens the reader holds in a frame or a kept turn and
+    /// `links` the linking words (module doc).
+    pub fn count(
+        tokens: &[u16],
+        marks: &Marks,
+        mut held: Vec<u32>,
+        mut links: Vec<Vec<u32>>,
+        words: Vec<(Vec<u32>, Vec<Vec<u32>>)>,
+        bars: Bars,
+    ) -> Result<Self, String> {
+        let longest = bars.longest as usize;
+        if longest == 0 || longest > LONGEST_MOST {
+            return Err(format!("longest is 1 to {LONGEST_MOST}"));
+        }
+        if bars.window == 0 || bars.times == 0 {
+            return Err("the window and the times are at least 1".into());
+        }
+        if words.is_empty() || words.len() > WORDS_MOST {
+            return Err(format!(
+                "{} words: 1 to {WORDS_MOST} are counted",
+                words.len()
+            ));
+        }
+        let mut runs: Vec<Vec<u16>> = Vec::with_capacity(words.len());
+        for (word, heads) in &words {
+            if word.is_empty() || word.len() > longest {
+                return Err(format!("a word holds 1 to {longest} tokens"));
+            }
+            if heads.iter().any(|head| head.len() > HEAD_MOST) {
+                return Err(format!("a head holds at most {HEAD_MOST} tokens"));
+            }
+            let run: Vec<u16> = word
+                .iter()
+                .map(|&token| u16::try_from(token).map_err(|_| "a token is past 16 bits"))
+                .collect::<Result<_, _>>()?;
+            if runs.contains(&run) {
+                return Err("a word is given twice".into());
+            }
+            runs.push(run);
+        }
+        held.sort_unstable();
+        held.dedup();
+        links.sort_unstable();
+        links.dedup();
+        // Where each word stands in the stream, in order.
+        let mut starts: Vec<Vec<usize>> = vec![Vec::new(); runs.len()];
+        let mut by_first: HashMap<u16, Vec<usize>> = HashMap::new();
+        for (index, run) in runs.iter().enumerate() {
+            by_first.entry(run[0]).or_default().push(index);
+        }
+        for (place, token) in tokens.iter().enumerate() {
+            let Some(begun) = by_first.get(token) else {
+                continue;
+            };
+            for &index in begun {
+                if tokens[place..].starts_with(&runs[index]) {
+                    starts[index].push(place);
+                }
+            }
+        }
+        let mut is_held = vec![false; usize::from(u16::MAX) + 1];
+        for &token in &held {
+            if let Ok(token) = u16::try_from(token) {
+                is_held[usize::from(token)] = true;
+            }
+        }
+        // Each gram: the places it stands and, a word, the places it stands
+        // with the word near.
+        let lengths = marks.lengths(tokens.len(), |place| u32::from(tokens[place]));
+        let many = runs.len();
+        let window = bars.window as usize;
+        let mut ids: HashMap<u128, usize> = HashMap::new();
+        let mut stands: Vec<u64> = Vec::new();
+        let mut near: Vec<u32> = Vec::new();
+        // For each word, the first of its stands at or after the place.
+        let mut next = vec![0usize; many];
+        for place in 0..tokens.len() {
+            let length = usize::from(lengths[place]);
+            let gram = &tokens[place..place + length];
+            if length == 0 || length > longest {
+                continue;
+            }
+            if gram.iter().any(|&token| is_held[usize::from(token)]) {
+                continue;
+            }
+            let id = *ids.entry(key(gram)).or_insert_with(|| {
+                stands.push(0);
+                near.resize(near.len() + many, 0);
+                stands.len() - 1
+            });
+            stands[id] += 1;
+            let after = place + length;
+            for word in 0..many {
+                let of = &starts[word];
+                while next[word] < of.len() && of[next[word]] < place {
+                    next[word] += 1;
+                }
+                let before = next[word] > 0 && of[next[word] - 1] + window >= place;
+                let mut later = next[word];
+                while later < of.len() && of[later] < after {
+                    later += 1;
+                }
+                if before || (later < of.len() && of[later] < after + window) {
+                    near[id * many + word] = near[id * many + word].saturating_add(1);
+                }
+            }
+        }
+        let words: Vec<Word> = words
+            .into_iter()
+            .zip(&starts)
+            .map(|((word, heads), starts)| Word {
+                word,
+                stands: starts.len() as u64,
+                heads,
+            })
+            .collect();
+        let mut kept: Vec<Near> = Vec::new();
+        for (&gram, &id) in &ids {
+            for (word, held) in words.iter().enumerate() {
+                let count = u64::from(near[id * many + word]);
+                let chance = u128::from(bars.times)
+                    * u128::from(stands[id])
+                    * u128::from(held.stands)
+                    * 2
+                    * u128::from(bars.window);
+                if count >= u64::from(bars.least)
+                    && u128::from(count) * tokens.len() as u128 > chance
+                {
+                    kept.push(Near {
+                        gram: word_of(gram),
+                        word: word as u32,
+                        near: count,
+                        stands: stands[id],
+                    });
+                }
+            }
+        }
+        kept.sort_unstable();
+        Ok(Self {
+            bars,
+            tokens: tokens.len() as u64,
+            marks: marks.clone(),
+            held,
+            links,
+            words,
+            near: kept,
+        })
+    }
+    /// The words the table is counted for.
+    pub fn words(&self) -> &[Word] {
+        &self.words
+    }
+    /// The kept pairs, in gram order.
+    pub fn near(&self) -> &[Near] {
+        &self.near
+    }
+    /// The linking words, in word order.
+    pub fn links(&self) -> &[Vec<u32>] {
+        &self.links
+    }
+    /// The tokens the reader holds in a frame or a kept turn, in order.
+    pub fn held(&self) -> &[u32] {
+        &self.held
+    }
+    /// Whether the first pair stands nearer than the second: the greater
+    /// `near / (stands(gram) * stands(word))`, cross-multiplied.
+    fn nearer(&self, first: &Near, second: &Near) -> std::cmp::Ordering {
+        let under = |pair: &Near| {
+            u128::from(pair.stands) * u128::from(self.words[pair.word as usize].stands)
+        };
+        (u128::from(first.near) * under(second)).cmp(&(u128::from(second.near) * under(first)))
+    }
+    /// Where the value of a told turn's body begins and the word it tells
+    /// (module doc). `None` where no run of linking words begins at or
+    /// after the anchor with a word after it, where no gram before the
+    /// start stands near a word, and where two pairs as near as each other
+    /// name two words.
+    pub fn place(&self, body: &[u32]) -> Option<Placed<'_>> {
+        let lengths = self.marks.lengths(body.len(), |place| body[place]);
+        let length = |place: usize| usize::from(lengths[place]);
+        let anchor = (0..body.len())
+            .rev()
+            .find(|&place| length(place) == 1 && self.held.binary_search(&body[place]).is_ok())
+            .unwrap_or(0);
+        // A linking word, taken only with a word after it.
+        let takes = |place: usize| {
+            let end = place + length(place);
+            length(place) > 0
+                && end < body.len()
+                && self
+                    .links
+                    .binary_search_by(|link| link.as_slice().cmp(&body[place..end]))
+                    .is_ok()
+        };
+        let first = (anchor..body.len()).find(|&place| takes(place))?;
+        let mut cut = first + length(first);
+        while cut < body.len() && takes(cut) {
+            cut += length(cut);
+        }
+        let mut best: Option<&Near> = None;
+        let mut tied = false;
+        for place in (0..cut).filter(|&place| length(place) > 0) {
+            let gram = &body[place..place + length(place)];
+            let from = self
+                .near
+                .partition_point(|pair| pair.gram.as_slice() < gram);
+            for pair in self.near[from..]
+                .iter()
+                .take_while(|pair| pair.gram.as_slice() == gram)
+            {
+                match best.map(|held| (held, self.nearer(pair, held))) {
+                    Some((_, std::cmp::Ordering::Less)) => {}
+                    Some((held, std::cmp::Ordering::Equal)) => tied |= held.word != pair.word,
+                    _ => {
+                        best = Some(pair);
+                        tied = false;
+                    }
+                }
+            }
+        }
+        let by = best.filter(|_| !tied)?;
+        Some(Placed {
+            cut,
+            by,
+            word: &self.words[by.word as usize],
+        })
+    }
+    /// The table as the bytes of its file, closed by their SHA-256.
+    pub fn to_bytes(&self) -> Vec<u8> {
+        let mut bytes = MAGIC.to_vec();
+        let Bars {
+            window,
+            least,
+            longest,
+            times,
+        } = self.bars;
+        for number in [window, least, longest, times] {
+            bytes.extend(number.to_le_bytes());
+        }
+        bytes.extend(self.tokens.to_le_bytes());
+        let run = |bytes: &mut Vec<u8>, run: &[u32]| {
+            bytes.extend((run.len() as u32).to_le_bytes());
+            for token in run {
+                bytes.extend(token.to_le_bytes());
+            }
+        };
+        run(&mut bytes, &self.held);
+        bytes.extend((self.links.len() as u32).to_le_bytes());
+        for link in &self.links {
+            run(&mut bytes, link);
+        }
+        bytes.extend((self.words.len() as u32).to_le_bytes());
+        for word in &self.words {
+            run(&mut bytes, &word.word);
+            bytes.extend(word.stands.to_le_bytes());
+            bytes.extend((word.heads.len() as u32).to_le_bytes());
+            for head in &word.heads {
+                run(&mut bytes, head);
+            }
+        }
+        bytes.extend((self.near.len() as u32).to_le_bytes());
+        for pair in &self.near {
+            run(&mut bytes, &pair.gram);
+            bytes.extend(pair.word.to_le_bytes());
+            bytes.extend(pair.near.to_le_bytes());
+            bytes.extend(pair.stands.to_le_bytes());
+        }
+        bytes.extend((self.marks.len() as u32).to_le_bytes());
+        bytes.extend(self.marks.each());
+        let digest = Sha256::digest(&bytes);
+        bytes.extend(digest);
+        bytes
+    }
+    /// The table of a file written by [`Told::to_bytes`]; a changed or cut
+    /// file is refused.
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
+        let refused = || "not a told table, or a changed one".to_string();
+        let body = bytes
+            .len()
+            .checked_sub(32)
+            .filter(|&body| body >= MAGIC.len())
+            .ok_or_else(refused)?;
+        if bytes[..MAGIC.len()] != MAGIC[..] || Sha256::digest(&bytes[..body])[..] != bytes[body..]
+        {
+            return Err(refused());
+        }
+        let mut read = Read {
+            bytes: &bytes[..body],
+            at: MAGIC.len(),
+        };
+        let bars = Bars {
+            window: read.short()?,
+            least: read.short()?,
+            longest: read.short()?,
+            times: read.short()?,
+        };
+        if bars.longest as usize > LONGEST_MOST {
+            return Err(refused());
+        }
+        let tokens = read.long()?;
+        let held = read.run(usize::MAX)?;
+        let mut links = Vec::new();
+        for _ in 0..read.short()? {
+            links.push(read.run(LONGEST_MOST)?);
+        }
+        let mut words = Vec::new();
+        for _ in 0..read.short()? {
+            let word = read.run(LONGEST_MOST)?;
+            let stands = read.long()?;
+            let mut heads = Vec::new();
+            for _ in 0..read.short()? {
+                heads.push(read.run(HEAD_MOST)?);
+            }
+            words.push(Word {
+                word,
+                stands,
+                heads,
+            });
+        }
+        let mut near = Vec::new();
+        for _ in 0..read.short()? {
+            near.push(Near {
+                gram: read.run(LONGEST_MOST)?,
+                word: read.short()?,
+                near: read.long()?,
+                stands: read.long()?,
+            });
+        }
+        let many = read.short()? as usize;
+        let marks = read
+            .bytes
+            .get(read.at..read.at.checked_add(many).ok_or_else(refused)?)
+            .ok_or_else(refused)?;
+        let marks = Marks::of(marks.to_vec()).map_err(|_| refused())?;
+        let ordered = held.windows(2).all(|pair| pair[0] < pair[1])
+            && links.windows(2).all(|pair| pair[0] < pair[1])
+            && near.windows(2).all(|pair| pair[0] < pair[1]);
+        if read.at + many != body
+            || !ordered
+            || words.len() > WORDS_MOST
+            || near.iter().any(|pair| pair.word as usize >= words.len())
+        {
+            return Err(refused());
+        }
+        Ok(Self {
+            bars,
+            tokens,
+            marks,
+            held,
+            links,
+            words,
+            near,
+        })
+    }
+}
+
+/// The bytes of a table's file, read in order.
+struct Read<'a> {
+    bytes: &'a [u8],
+    at: usize,
+}
+
+impl Read<'_> {
+    fn take<const N: usize>(&mut self) -> Result<[u8; N], String> {
+        let taken = self
+            .at
+            .checked_add(N)
+            .and_then(|end| self.bytes.get(self.at..end))
+            .and_then(|taken| <[u8; N]>::try_from(taken).ok())
+            .ok_or_else(|| "not a told table, or a changed one".to_string())?;
+        self.at += N;
+        Ok(taken)
+    }
+    fn short(&mut self) -> Result<u32, String> {
+        Ok(u32::from_le_bytes(self.take()?))
+    }
+    fn long(&mut self) -> Result<u64, String> {
+        Ok(u64::from_le_bytes(self.take()?))
+    }
+    /// A run of at most `most` tokens.
+    fn run(&mut self, most: usize) -> Result<Vec<u32>, String> {
+        let many = self.short()? as usize;
+        if many > most || many > self.bytes.len() {
+            return Err("not a told table, or a changed one".into());
+        }
+        (0..many).map(|_| self.short()).collect()
+    }
+}
+
+impl super::Asked {
+    /// The words a told table is counted for, each with the heads a turn
+    /// that tells it is read under.
+    ///
+    /// The heads are those of the frames a kept turn reads that no other
+    /// such head goes on from: the head ends in the word a told value
+    /// follows. The words are the words of those heads, cut by `marks`,
+    /// that hold only tokens of [`super::Asked::kin_words`] (no token a
+    /// frame told apart holds), each with the heads that hold it; and the
+    /// words of the kept turns ([`super::Asked::kin_asked`]), each with the
+    /// heads of the frames the kept turns that hold it read. A word's heads
+    /// are in the order of most kept turns reading the frame, then the
+    /// shortest head, then the table's order. `reads` is
+    /// [`super::Asked::binding_reads`]. In word order.
+    pub fn told_words(&self, reads: &[bool], marks: &Marks) -> Vec<(Vec<u32>, Vec<Vec<u32>>)> {
+        let frames = self.frames();
+        let routes = self.routes();
+        let kept = routes.len();
+        if kept == 0 || reads.len() != frames.len() * kept {
+            return Vec::new();
+        }
+        let heads: Vec<&[u32]> = frames.each().map(|(head, _)| head).collect();
+        let readers = |frame: usize| (0..kept).filter(|&turn| reads[frame * kept + turn]).count();
+        let whole: Vec<usize> = (0..heads.len())
+            .filter(|&frame| {
+                readers(frame) > 0
+                    && !(0..heads.len()).any(|other| {
+                        readers(other) > 0
+                            && heads[other].len() > heads[frame].len()
+                            && heads[other].starts_with(heads[frame])
+                    })
+            })
+            .collect();
+        let own = self.kin_words(reads);
+        let mut each: Vec<(Vec<u32>, Vec<usize>)> = Vec::new();
+        let mut add = |word: &[u32], frame: usize| match each
+            .iter_mut()
+            .find(|(held, _)| held.as_slice() == word)
+        {
+            Some((_, of)) if of.contains(&frame) => {}
+            Some((_, of)) => of.push(frame),
+            None => each.push((word.to_vec(), vec![frame])),
+        };
+        for &frame in &whole {
+            for word in marks.words(heads[frame]) {
+                if word.iter().all(|token| own.binary_search(token).is_ok()) {
+                    add(word, frame);
+                }
+            }
+        }
+        for token in self.kin_asked(reads, marks) {
+            for turn in (0..kept).filter(|&turn| routes.turn(turn).contains(&token)) {
+                for &frame in whole.iter().filter(|&&frame| reads[frame * kept + turn]) {
+                    add(&[token][..], frame);
+                }
+            }
+        }
+        let mut words: Vec<(Vec<u32>, Vec<Vec<u32>>)> = each
+            .into_iter()
+            .map(|(word, mut of)| {
+                of.sort_by_key(|&frame| {
+                    (std::cmp::Reverse(readers(frame)), heads[frame].len(), frame)
+                });
+                let mut under: Vec<Vec<u32>> = Vec::new();
+                for frame in of {
+                    if !under.iter().any(|head| head.as_slice() == heads[frame]) {
+                        under.push(heads[frame].to_vec());
+                    }
+                }
+                (word, under)
+            })
+            .collect();
+        words.sort_unstable();
+        words
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::route::Frames;
+    use super::*;
+
+    /// A stream where 70 stands beside 12 and 71 beside 40, far from each
+    /// other, among tokens that stand once each.
+    fn stream() -> Vec<u16> {
+        let mut tokens = Vec::new();
+        let mut filler = 1000u16;
+        for round in 0..40 {
+            let pair = if round % 2 == 0 { [70, 12] } else { [71, 40] };
+            tokens.extend(pair);
+            for _ in 0..30 {
+                tokens.push(filler);
+                filler += 1;
+            }
+        }
+        tokens
+    }
+
+    fn bars() -> Bars {
+        Bars {
+            window: 2,
+            least: 8,
+            longest: 6,
+            times: 4,
+        }
+    }
+
+    fn table() -> Told {
+        Told::count(
+            &stream(),
+            &Marks::default(),
+            vec![1, 10, 11, 12, 13, 40, 20, 21],
+            vec![vec![80], vec![81]],
+            vec![
+                (vec![12], vec![vec![10, 11, 12]]),
+                (vec![40], vec![vec![10, 13, 40]]),
+            ],
+            bars(),
+        )
+        .unwrap()
+    }
+
+    fn frames() -> Frames {
+        Frames::of(
+            [
+                (vec![10, 11, 12], vec![20, 21]),
+                (vec![10, 13, 40], vec![20, 21]),
+            ]
+            .into_iter(),
+            1,
+        )
+    }
+
+    #[test]
+    fn a_gram_is_kept_with_the_word_it_stands_near() {
+        let table = table();
+        let pairs: Vec<(&[u32], u32, u64, u64)> = table
+            .near()
+            .iter()
+            .map(|pair| (pair.gram.as_slice(), pair.word, pair.near, pair.stands))
+            .collect();
+        assert_eq!(pairs, [(&[70][..], 0, 20, 20), (&[71][..], 1, 20, 20)]);
+        assert_eq!(table.words()[0].stands, 20);
+    }
+
+    #[test]
+    fn the_value_begins_after_the_linking_words_past_the_anchor() {
+        let table = table();
+        // 10 is held, 80 and 81 link, 5 and 6 are the value.
+        let placed = table.place(&[10, 70, 80, 81, 5, 6]).unwrap();
+        assert_eq!((placed.cut, placed.word.word.as_slice()), (4, &[12][..]));
+        // A linking word that ends the body is the value's, not a link.
+        let placed = table.place(&[10, 71, 80, 81]).unwrap();
+        assert_eq!((placed.cut, placed.word.word.as_slice()), (3, &[40][..]));
+        // A link before the anchor is not the run: 10 stands after it.
+        assert_eq!(table.place(&[70, 80, 10, 5, 6]), None);
+        // No link, no gram near a word.
+        assert_eq!(table.place(&[10, 70, 5, 6]), None);
+        assert_eq!(table.place(&[10, 90, 80, 5, 6]), None);
+        // Two grams as near as each other that name two words.
+        assert_eq!(table.place(&[10, 70, 71, 80, 5, 6]), None);
+    }
+
+    #[test]
+    fn a_table_is_read_back_from_its_bytes_and_a_changed_one_refused() {
+        let table = table();
+        let bytes = table.to_bytes();
+        assert_eq!(Told::from_bytes(&bytes).unwrap(), table);
+        let mut changed = bytes.clone();
+        changed[MAGIC.len() + 1] ^= 1;
+        assert!(Told::from_bytes(&changed).is_err());
+        assert!(Told::from_bytes(&bytes[..bytes.len() - 1]).is_err());
+    }
+
+    #[test]
+    fn a_told_turn_no_frame_reads_is_read_under_the_head_of_its_word() {
+        let (frames, table) = (frames(), table());
+        let prompt = [10, 70, 80, 5, 6, 20, 21, 1, 30, 31];
+        // Without the table the turn is left as written.
+        assert_eq!(frames.route(&prompt), (prompt.to_vec(), 0));
+        assert_eq!(
+            frames.route_by(&prompt, Some(&table)),
+            (vec![10, 11, 12, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
+        // A turn a frame reads is read as before, table or none.
+        let framed = [10, 9, 12, 5, 6, 20, 21, 1, 30, 31];
+        assert_eq!(
+            frames.route_by(&framed, Some(&table)),
+            frames.route(&framed)
+        );
+        // A turn that begins as no listed head begins is left as written.
+        let other = [14, 70, 80, 5, 6, 20, 21, 1, 30, 31];
+        assert_eq!(frames.route_by(&other, Some(&table)), (other.to_vec(), 0));
+    }
+
+    #[test]
+    fn two_turns_read_under_the_same_names_are_both_left_as_written() {
+        let (frames, table) = (frames(), table());
+        let prompt = [
+            10, 70, 80, 5, 6, 20, 21, 1, 10, 70, 80, 7, 8, 20, 21, 1, 30, 31,
+        ];
+        assert_eq!(frames.route_by(&prompt, Some(&table)), (prompt.to_vec(), 0));
+        // Two turns that tell two words are both read.
+        let both = [
+            10, 70, 80, 5, 6, 20, 21, 1, 10, 71, 80, 7, 8, 20, 21, 1, 30, 31,
+        ];
+        assert_eq!(
+            frames.route_by(&both, Some(&table)),
+            (
+                vec![10, 11, 12, 5, 6, 20, 21, 1, 10, 13, 40, 7, 8, 20, 21, 1, 30, 31],
+                2
+            )
+        );
+    }
+}

@@ -40,6 +40,7 @@ pub mod free;
 pub mod kin;
 pub mod route;
 pub mod saved;
+pub mod told;
 pub mod trained;
 pub mod trunk_key;
 
@@ -1147,6 +1148,10 @@ pub struct Asked {
     /// stream than TRAIN ([`kin::Kin`]). Empty unless read in beside the
     /// reader ([`Asked::read_kin`]). Not saved.
     kin: kin::Kin,
+    /// How a told turn no frame reads is read, counted from a wider stream
+    /// than TRAIN ([`told::Told`]). None unless read in beside the reader
+    /// ([`Asked::read_told`]). Not saved.
+    told: Option<told::Told>,
 }
 
 /// Tokens marked as met, read back once each in order. A token past
@@ -1292,6 +1297,7 @@ impl Asked {
             placements: Default::default(),
             cotold: Default::default(),
             kin: Default::default(),
+            told: None,
         }
     }
     pub fn forms(&self) -> usize {
@@ -2043,6 +2049,17 @@ impl Asked {
     /// places is placed by the kin of its grams ([`route::Routes::asks`]).
     pub fn read_kin(&mut self, kin: kin::Kin) {
         self.kin = kin;
+    }
+    /// Reads a told table in beside the reader: a told turn no frame reads
+    /// is read by its counts ([`route::Frames::route_by`]).
+    pub fn read_told(&mut self, told: told::Told) {
+        self.told = Some(told);
+    }
+    /// The prompt with its told turns read as frames
+    /// ([`route::Frames::route`]), and by the told table where one is read
+    /// in ([`Asked::read_told`]); with how many were.
+    pub fn route_told(&self, prompt: &[u32]) -> (Vec<u32>, u32) {
+        self.frames().route_by(prompt, self.told.as_ref())
     }
     /// The tokens no gram of a kin table counted for this reader may hold
     /// ([`kin::Kin::count`]): those of [`Asked::told_key`].

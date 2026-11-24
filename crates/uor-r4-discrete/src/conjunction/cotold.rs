@@ -541,7 +541,7 @@ impl Asked {
     /// then as the frame told with it ([`Asked::bound`]); with how many of
     /// each were.
     pub fn told_read(&self, ladder: &Ladder, prompt: &[u32], limit: usize) -> (Vec<u32>, u32, u32) {
-        let (prompt, told) = self.frames().route(prompt);
+        let (prompt, told) = self.route_told(prompt);
         let (prompt, bound) = self.bound(ladder, &prompt, limit);
         (prompt, told, bound)
     }

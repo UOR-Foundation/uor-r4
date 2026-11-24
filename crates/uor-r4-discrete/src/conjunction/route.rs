@@ -380,6 +380,49 @@ impl Frames {
     /// turn that only holds a frame's last word in what it tells is so not
     /// read over the turn that tells those names.
     pub fn route(&self, prompt: &[u32]) -> (Vec<u32>, u32) {
+        self.route_by(prompt, None)
+    }
+    /// A told turn no frame reads, read by the counts of `table`
+    /// ([`super::told::Told::place`]): the head listed first for the word
+    /// the turn tells that begins as the turn begins and is a frame's with
+    /// a tail the turn ends in, then the turn from where its value begins.
+    /// The body the table reads is the turn short of the longest tail it
+    /// ends in. Such a read shares nothing with its frame and stands at the
+    /// greatest distance: a turn a frame reads tells its names before it,
+    /// and two such reads of the same names are both left
+    /// ([`Frames::route`]).
+    fn placed(&self, turn: &[u32], table: &super::told::Told) -> Option<(Vec<u32>, Framed)> {
+        let tail = self
+            .frames
+            .iter()
+            .filter(|frame| turn.len() > frame.tail.len() && turn.ends_with(&frame.tail))
+            .map(|frame| frame.tail.len())
+            .max()?;
+        let placed = table.place(&turn[..turn.len() - tail])?;
+        let frame = placed
+            .word
+            .heads
+            .iter()
+            .filter(|head| head.first() == turn.first())
+            .find_map(|head| {
+                self.frames
+                    .iter()
+                    .position(|frame| frame.head == *head && turn.ends_with(&frame.tail))
+            })?;
+        let mut read = self.frames[frame].head.clone();
+        read.extend(&turn[placed.cut..]);
+        let how = Framed {
+            frame,
+            shared: 0,
+            distance: u32::MAX,
+            cut: placed.cut,
+        };
+        Some((read, how))
+    }
+    /// [`Frames::route`] with a told turn no frame reads, and that is no
+    /// frame as it stands, read by the counts of `table` where one is given
+    /// ([`super::told`]).
+    pub fn route_by(&self, prompt: &[u32], table: Option<&super::told::Told>) -> (Vec<u32>, u32) {
         // Each told turn: where it stands, how a frame reads it, and the
         // names it then tells.
         let mut turns: Vec<(usize, usize, Option<(Vec<u32>, Framed)>, Vec<u32>)> = Vec::new();
@@ -389,7 +432,10 @@ impl Frames {
                 continue;
             }
             let turn = &prompt[first..place];
-            let read = self.told(turn);
+            let read = self.told(turn).or_else(|| {
+                let table = table.filter(|_| self.tells(turn).is_none())?;
+                self.placed(turn, table)
+            });
             let names = match &read {
                 Some((read, _)) => self.tells(read),
                 None => self.tells(turn),

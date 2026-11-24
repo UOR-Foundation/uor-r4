@@ -1009,12 +1009,16 @@ fn reader(args: &[String]) -> Result<(), String> {
     // `kin:KIN_FILE` after `routed`: the kin table read in beside the reader
     // (`conjunction::kin`, written by `kin-probe build`).
     let kin_path = args.get(6).and_then(|text| text.strip_prefix("kin:"));
+    // `told:TOLD_FILE` after the kin table: the told table read in beside
+    // the reader (`conjunction::told`, written by `kin-probe told`).
+    let told_path = args.get(7).and_then(|text| text.strip_prefix("told:"));
     if args.len() != 5
         && !(args.len() == 6 && (sharper || rows || routed || beside.is_some()))
         && !(args.len() == 7 && routed && kin_path.is_some())
+        && !(args.len() == 8 && routed && kin_path.is_some() && told_path.is_some())
     {
         return Err(
-            "usage: conjunction-probe reader-replies READER_FILE PANEL_JSON OUT_JSON LIMIT [sharper|rows|routed [kin:KIN_FILE]|trunk:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-replies READER_FILE PANEL_JSON OUT_JSON LIMIT [sharper|rows|routed [kin:KIN_FILE [told:TOLD_FILE]]|trunk:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -1034,6 +1038,16 @@ fn reader(args: &[String]) -> Result<(), String> {
             let grams = kin.len();
             reader.asked.read_kin(kin);
             Some((sha(&file), grams))
+        }
+    };
+    let told_read = match told_path {
+        None => None,
+        Some(path) => {
+            let file = read(&path.to_string())?;
+            reader
+                .asked
+                .read_told(conjunction::told::Told::from_bytes(&file)?);
+            Some(sha(&file))
         }
     };
     let load_ms = started.elapsed().as_millis() as u64;
@@ -1253,6 +1267,21 @@ fn reader(args: &[String]) -> Result<(), String> {
     if let Some((sha, grams)) = &kin_read {
         report["kin_sha256"] = serde_json::json!(sha);
         report["kin_grams"] = serde_json::json!(grams);
+    }
+    if let Some(sha) = &told_read {
+        // Told turns the table read: those read with it beyond the frames'.
+        let by_table: Vec<u32> = panel
+            .iter()
+            .map(|row| {
+                let (_, with) = reader.asked.route_told(&row.prompt);
+                let (_, frames) = reader.asked.frames().route(&row.prompt);
+                with.saturating_sub(frames)
+            })
+            .collect();
+        report["told_sha256"] = serde_json::json!(sha);
+        report["told_table_turns"] = serde_json::json!(by_table.iter().sum::<u32>());
+        report["told_table_rows"] =
+            serde_json::json!(by_table.iter().filter(|&&turns| turns > 0).count());
     }
     std::fs::write(
         &args[3],
@@ -1491,9 +1520,13 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
     use uor_r4_discrete::reader_read_device as device;
 
     let kin_path = args.get(5).and_then(|text| text.strip_prefix("kin:"));
-    if args.len() != 5 && !(args.len() == 6 && kin_path.is_some()) {
+    let told_path = args.get(6).and_then(|text| text.strip_prefix("told:"));
+    if args.len() != 5
+        && !(args.len() == 6 && kin_path.is_some())
+        && !(args.len() == 7 && kin_path.is_some() && told_path.is_some())
+    {
         return Err(
-            "usage: conjunction-probe reader-gpu-routed READER_FILE PANEL_JSON LIMIT OUT_JSON [kin:KIN_FILE]"
+            "usage: conjunction-probe reader-gpu-routed READER_FILE PANEL_JSON LIMIT OUT_JSON [kin:KIN_FILE [told:TOLD_FILE]]"
                 .into(),
         );
     }
@@ -1518,6 +1551,16 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
             let grams = kin.len();
             reader.asked.read_kin(kin);
             Some((sha(&kin_file), grams))
+        }
+    };
+    let told_read = match told_path {
+        None => None,
+        Some(path) => {
+            let told_file = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+            reader
+                .asked
+                .read_told(conjunction::told::Told::from_bytes(&told_file)?);
+            Some(sha(&told_file))
         }
     };
     let flat = Flat::of(&reader).map_err(|e| e.to_string())?;
@@ -1700,6 +1743,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         "gpu_kernel_micros": kernel_micros,
     });
     report["replies_empty_not_marked_unread"] = gpu_unmarked.into();
+    report["told_sha256"] = serde_json::json!(told_read);
     report["prompts_with_no_form_on_host_and_gpu"] = formless.into();
     std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
     println!("{report}");
