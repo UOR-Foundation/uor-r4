@@ -1,0 +1,26 @@
+[
+  {
+    "owed": false,
+    "terminal": "home",
+    "next": 617,
+    "rows": 32
+  },
+  {
+    "owed": false,
+    "terminal": "stop",
+    "next": 1,
+    "rows": 32
+  },
+  {
+    "owed": true,
+    "terminal": "home",
+    "next": 2997,
+    "rows": 32
+  },
+  {
+    "owed": true,
+    "terminal": "stop",
+    "next": 2997,
+    "rows": 32
+  }
+]
