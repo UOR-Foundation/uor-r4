@@ -83,3 +83,12 @@ Byte-identical to Run 1 (`DATA_SEED = 20261127`, verified `train_val_overlap_has
 ## Minimum test power
 
 - Held-out `val.jsonl` (`440` unseen prompts: `340` tool/build `95% CI <= 2.9 pp`; `100` Chat across `20` disjoint topics × `5` phrasings `95% CI <= 4.3 pp`) plus `576 >= 512` `DenseExact` parity positions (`16 × 36`) and `12` OOD general prompts inside `recompile_holo_v13`.
+
+## Fitness review
+
+TEST FITNESS: FIT — reviewed at fee6353f73da6b879703eb42faba0131dbb2df97 by fresh-context research subagent 62e3085b-5672-44bb-b352-1fae6c6f7d34.
+
+Non-blocking execution notes from FIT review (no change to `v3.1` spec or bars):
+- Pass `--max-new-tokens 448` explicitly to `foundry_v13_eval_pack_v2 --mode eval` (its compiled default is `384`) and pass `--mirror-url https://raw.githubusercontent.com/Casey-allard/lexlean-r4/weights-v13-qwen3-1.7b-foundry` explicitly to `--mode pack`.
+- `val_ch_050` (`57` words) is a single-turn `[Standards]` RAG episode (`history: []`), whereas `val_ch_073` (`27` words) and `val_ch_074` (`31` words) carry `34`-word `chat` turn-1 assistant history.
+- Verify `UOR_POD_VAST_DISK_GB=80 uor-pod status` shows a `<= $0.65/h` RTX 5090 offer immediately before running `uor-pod up`.
