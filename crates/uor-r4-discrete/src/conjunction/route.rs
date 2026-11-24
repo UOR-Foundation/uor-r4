@@ -240,6 +240,21 @@ impl Frames {
         turn: &[u32],
         marks: Option<&super::kin::Marks>,
     ) -> Option<(Vec<u32>, Framed)> {
+        self.told_in(turn, marks, None)
+    }
+    /// [`Frames::told_by`] with the marks of `table` and its linking words:
+    /// where one word stands between the cut and a run of linking words,
+    /// the run begins after those ([`super::told::Told::past_one_word`]).
+    /// "I am greeted as ▢" tells ▢, not "greeted as ▢".
+    pub fn told_with(&self, turn: &[u32], table: &super::told::Told) -> Option<(Vec<u32>, Framed)> {
+        self.told_in(turn, Some(table.marks()), Some(table))
+    }
+    fn told_in(
+        &self,
+        turn: &[u32],
+        marks: Option<&super::kin::Marks>,
+        table: Option<&super::told::Told>,
+    ) -> Option<(Vec<u32>, Framed)> {
         let inside = marks.map_or(Vec::new(), |marks| inside(marks, turn));
         let inside = |cut: usize| inside.get(cut).copied().unwrap_or(false);
         let mut best: Option<(Vec<u32>, Framed)> = None;
@@ -275,6 +290,11 @@ impl Frames {
                 let mut from = place + 1;
                 while from + 1 < body && self.wording.binary_search(&turn[from]).is_ok() {
                     from += 1;
+                }
+                // One word and then linking words: the value begins after
+                // those.
+                if let Some(table) = table {
+                    from = table.past_one_word(&turn[..body], from);
                 }
                 if inside(place + 1) || inside(from) {
                     continue;
@@ -493,7 +513,9 @@ impl Frames {
     ///
     /// With a table a frame reads a turn by the table's marks
     /// ([`Frames::told_by`]): a turn a frame would cut inside a word is no
-    /// turn that frame reads, and the table reads it.
+    /// turn that frame reads, and the table reads it. The frame's cut is
+    /// moved past one word and the linking words after it
+    /// ([`Frames::told_with`]).
     pub fn route_by(&self, prompt: &[u32], table: Option<&super::told::Told>) -> (Vec<u32>, u32) {
         // Each told turn: where it stands, how a frame reads it, and the
         // names it then tells.
@@ -507,8 +529,11 @@ impl Frames {
             }
             let turn = &prompt[first..place];
             let mut near = None;
-            let marks = table.map(super::told::Told::marks);
-            let read = self.told_by(turn, marks).or_else(|| {
+            let framed = match table {
+                Some(table) => self.told_with(turn, table),
+                None => self.told(turn),
+            };
+            let read = framed.or_else(|| {
                 let table = table.filter(|_| self.tells(turn).is_none())?;
                 let (read, how, by) = self.placed(turn, table, &[])?;
                 near = Some(by);

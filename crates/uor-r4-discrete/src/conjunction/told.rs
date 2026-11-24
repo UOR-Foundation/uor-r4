@@ -59,6 +59,18 @@
 //! and the table does. A head of the wording alone (` I am`) tells no name
 //! and is met as before.
 //!
+//! **One word between two links.** A frame cuts a turn after its head's
+//! last word, and in "Most mornings at the clinic I am greeted as ▢" that
+//! word is ` am`: the frame read "greeted as ▢" for the value. ` am` links
+//! and so does ` as`, and one word stands between them. With a table,
+//! where one word that does not link stands at a frame's cut and a run of
+//! linking words follows it, each taken only with a word after it, the
+//! value begins after that run ([`Told::past_one_word`],
+//! [`super::route::Frames::told_with`]). Two words before the link, or
+//! none, and the cut stands. Nothing in the counts tells "greeted as ▢"
+//! from a value whose second word links ("head of ▢"): such a value loses
+//! its first two words. [`Told::place`] is not changed by this.
+//!
 //! The words are the reader's own ([`super::Asked::told_words`]): no word,
 //! link or pair is listed by hand, and nothing is scaled, squashed or
 //! normalised. The table is counted for one reader and kept in a file
@@ -431,6 +443,32 @@ impl Told {
             by,
             word: &self.words[by.word as usize],
         })
+    }
+    /// Where the value of `body` begins when a frame cuts it at `from`
+    /// (module doc, "One word between two links"): past the run of linking
+    /// words that follows the one word at `from`, each taken only with a
+    /// word after it. `from` itself where the word there links, where no
+    /// linking word follows it, and where `from` is no start of a word.
+    pub fn past_one_word(&self, body: &[u32], from: usize) -> usize {
+        let lengths = self.marks.lengths(body.len(), |place| body[place]);
+        let length = |place: usize| lengths.get(place).map_or(0, |&held| usize::from(held));
+        let takes = |place: usize| {
+            let end = place + length(place);
+            length(place) > 0
+                && end < body.len()
+                && self
+                    .links
+                    .binary_search_by(|link| link.as_slice().cmp(&body[place..end]))
+                    .is_ok()
+        };
+        if length(from) == 0 || takes(from) || !takes(from + length(from)) {
+            return from;
+        }
+        let mut cut = from + length(from);
+        while cut < body.len() && takes(cut) {
+            cut += length(cut);
+        }
+        cut
     }
     /// The table as the bytes of its file, closed by their SHA-256.
     pub fn to_bytes(&self) -> Vec<u8> {
@@ -957,6 +995,42 @@ mod tests {
         assert_eq!(alone[..7], [10, 11, 12, 5, 6, 20, 21]);
         let (routed, _) = frames.route_by(&prompt, Some(&table()));
         assert_ne!(routed[..7], [10, 11, 12, 5, 6, 20, 21]);
+    }
+
+    #[test]
+    fn a_frame_cut_is_moved_past_one_word_and_the_links_after_it() {
+        let (frames, table) = (frames(), table());
+        // 12 ends the first head, 60 is one word, 80 links, 5 and 6 are the
+        // value.
+        let turn = [10, 9, 12, 60, 80, 5, 6, 20, 21];
+        let alone = frames.told(&turn).map(|(read, _)| read);
+        assert_eq!(alone, Some(vec![10, 11, 12, 60, 80, 5, 6, 20, 21]));
+        let (read, how) = frames.told_with(&turn, &table).unwrap();
+        assert_eq!((read, how.cut), (vec![10, 11, 12, 5, 6, 20, 21], 5));
+        // A run of links is passed whole.
+        let run = [10, 9, 12, 60, 80, 81, 5, 6, 20, 21];
+        let (read, _) = frames.told_with(&run, &table).unwrap();
+        assert_eq!(read, [10, 11, 12, 5, 6, 20, 21]);
+        // Two words before the link, a link at the cut, and a link that
+        // ends the body: the cut stands.
+        for turn in [
+            &[10, 9, 12, 60, 61, 80, 5, 20, 21][..],
+            &[10, 9, 12, 80, 5, 6, 20, 21],
+            &[10, 9, 12, 60, 80, 20, 21],
+        ] {
+            assert_eq!(frames.told_with(turn, &table), frames.told(turn));
+        }
+        // The routed read takes the moved cut with the table and not
+        // without it.
+        let prompt = [10, 9, 12, 60, 80, 5, 6, 20, 21, 1, 30, 31];
+        assert_eq!(
+            frames.route_by(&prompt, Some(&table)),
+            (vec![10, 11, 12, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
+        assert_eq!(
+            frames.route(&prompt),
+            (vec![10, 11, 12, 60, 80, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
     }
 
     #[test]

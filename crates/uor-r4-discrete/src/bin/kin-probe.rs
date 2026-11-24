@@ -76,7 +76,7 @@
 //! `kin-probe told-turns READER_FILE KIN_FILE TOLD_FILE LIMIT PANEL_JSON`
 //! prints, a row of the panel, how the reader with both tables read in
 //! reads the told turns of the prompt: each turn's frame where a frame reads
-//! it by the table's marks (`Frames::told_by`: the frame, its names, the cut
+//! it with the table (`Frames::told_with`: the frame, its names, the cut
 //! and the run), whether the turn is a frame as it stands, the prompt as
 //! frames and table read it (`Asked::route_told`) and as the routed read
 //! takes it (`Asked::told_read`). A listing: no reply is read.
@@ -543,7 +543,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                         continue;
                     }
                     let turn = &row.prompt[first..place];
-                    let framed = frames.told_by(turn, Some(table.marks())).map(|(_, how)| {
+                    let framed = frames.told_with(turn, &table).map(|(_, how)| {
                         json!({
                             "frame": how.frame,
                             "names": frames.names_of(how.frame),
