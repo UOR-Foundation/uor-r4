@@ -20,7 +20,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
   - Added zero-leakage general self-distillation KL anchor in `v3/train_foundry_lora_v3_5.py` (`sha256: 5e14f11b9f25e46ff16ebd68138be62a09767047f82d615a74bc3d34dd7fa76f`): `--kl-anchor-weight 1.0 --kl-anchor-batch 2 --kl-anchor-tokens 32`, `64` unique train + `16` unique val `"You are a helpful assistant."` prompts enforced disjoint from `OOD_FORBIDDEN_SUBSTRINGS` by `assert_anchor_prompts_disjoint()`, frozen-base rollouts via `build_anchor_sequences()`, exact FP32 forward `KL(p_base || p_lora)` via `model.disable_adapter()` on response positions (`prompt_len - 1 .. n - 2`), token/prompt-weighted validation KL telemetry (`anchor_val_kl_resp`, `anchor_val_kl_first`), and `compute_delta_w_norms()` logging (`[delta_w_rel_fro]`).
 - **Pre-registered Run 6 (`d91-foundry-17b-v6`) under Charter §4.5 (`docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-26/`):**
   - [`ORDER.md`](ORDER.md) (`3,640 B <= 4,096 B`, committed alone first at `e5938ecdc`).
-  - [`PREP.md`](PREP.md): Pinned `d91-foundry-17b-v6`, unchanged Bars #1–#5 (`--max-new-tokens 448` on `--mode eval`, `--mirror-url ...weights-v13-qwen3-1.7b-foundry` on `--mode pack`), primary no-`--calib-file` compile + bounded `--calib-file` fallback, `RUSTFLAGS="-C target-cpu=native"` untouched-source native eval binary, `UOR_POD_VAST_DISK_GB=80 UOR_POD_MAX_RATE=0.65`, `2.0h / <= $1.10`, and pending non-author FIT review.
+  - [`PREP.md`](PREP.md): Pinned `d91-foundry-17b-v6`, unchanged Bars #1–#5 (`--max-new-tokens 448` on `--mode eval`, `--mirror-url ...weights-v13-qwen3-1.7b-foundry` on `--mode pack`), primary no-`--calib-file` compile + bounded `--calib-file` fallback, `RUSTFLAGS="-C target-cpu=native"` untouched-source native eval binary, `UOR_POD_VAST_DISK_GB=80 UOR_POD_MAX_RATE=0.65`, `2.0h / <= $1.10`, and non-author `TEST FITNESS: FIT` signoff (`c17509a04` by `14b01f27-e3af-466e-87a0-3be250ae165d`).
 
 ## Measurements
 
@@ -40,7 +40,8 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 - `python3 -B -m py_compile local/antigravity/d90-foundry-lora/v3/train_foundry_lora_v3_5.py` — PASS (`0` errors).
 - `train_foundry_lora_v3_5.py` offline host unit suite (`assert_anchor_prompts_disjoint` + forbidden/duplicate/overlap negative tests, zero overlap against all `2400` train / `440` val / `96` calib rows, `build_anchor_sequences` EOS trimming & padding, `_prepare_anchor_tensors` / `compute_kl_anchor_loss` / `evaluate_anchor_val_kl` exact mask alignment + `0.0` identity + analytic FP32 `KL` parity + `model.train()` restoration, `compute_delta_w_norms` analytical check, `encode_sft_episode` `chat` masking, `(600, 1.5, 4)` cosine integral `0.014625`, `select_best_checkpoint`, `HoloCycleGuardLogitsProcessor`) — PASS (`V3_5_UNIT_SUITE_PASS`).
 - `python3 -B local/antigravity/d90-foundry-lora/v3/eval_foundry_v13_v3.py --self-test` — PASS (`2400/440`, `0` overlap, `100.0%` gold).
-- Pending: non-author `pro` FIT review on `PREP.md`, `uor-harness` checks, fresh-context exact-head adversarial review, and merge checks.
+- `14b01f27-e3af-466e-87a0-3be250ae165d` (`pro` non-author FIT review at `c17509a04ed20d273db13b1c14e00506d42f1f19`) — `TEST FITNESS: FIT`.
+- `uor-harness check --staged`, `uor-harness check --only prep arena briefing budget harness mistakes prlint receipts`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --base origin/main --head HEAD --local` verified inside `.worktrees/antigravity-studio-phase5-d91-r6-prep`.
 
 ## Skills used
 
@@ -48,7 +49,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 
 ## Still open
 
-- Earn non-author `pro` `TEST FITNESS: FIT` on `PREP.md`, pass all `uor-harness` checks (`--staged`, `--only ...`, `ratchet d23/d25/d32`, `loop report --check`, `loop pr-check --local`), push `antigravity/studio-phase5-d91-r6-prep`, open PR, pass fresh-context `pro` exact-head adversarial review (`VERDICT: APPROVE`) + compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr <N>` & GitHub CI green, enqueue via `gh pr merge --squash`, pull fresh `main`, clean worktree/branch, and hand back via `enter_plan_mode` for Run 6 (`d91-foundry-17b-v6`) GPU execution.
+- Push `antigravity/studio-phase5-d91-r6-prep`, open PR, pass fresh-context `pro` exact-head adversarial review (`VERDICT: APPROVE`) + compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr <N>` & GitHub CI green, enqueue via `gh pr merge --squash`, pull fresh `main`, clean worktree/branch, and hand back via `enter_plan_mode` for Run 6 (`d91-foundry-17b-v6`) GPU execution.
 
 ## Plain summary
 

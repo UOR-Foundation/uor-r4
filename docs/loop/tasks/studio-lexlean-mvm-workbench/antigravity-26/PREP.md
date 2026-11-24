@@ -94,4 +94,8 @@ Byte-identical to Runs 1–5 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 
 ## Fitness review
 
-Pending non-author FIT review.
+TEST FITNESS: FIT — reviewed at c17509a04ed20d273db13b1c14e00506d42f1f19 by fresh-context research subagent 14b01f27-e3af-466e-87a0-3be250ae165d.
+
+Non-blocking execution notes from FIT review (no change to `v3.5` spec or bars):
+- Verify `--target-dir /workspace/target-native` host SIMD build leaves `lexlean_r4_wasm.wasm` (`a6f57c99...`) untouched and audited separately in `--target wasm32-unknown-unknown --release`.
+- Keep `--max-new-tokens 448` explicit on `foundry_v13_eval_pack_v2 --mode eval` and `--mirror-url https://raw.githubusercontent.com/Casey-allard/lexlean-r4/weights-v13-qwen3-1.7b-foundry` explicit on `--mode pack`.
