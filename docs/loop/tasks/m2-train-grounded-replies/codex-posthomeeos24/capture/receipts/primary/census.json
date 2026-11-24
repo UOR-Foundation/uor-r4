@@ -1,0 +1,279 @@
+{
+  "overall": {
+    "attempted": 64,
+    "reached": 64,
+    "first_eos": 64,
+    "first_capped": 0,
+    "first_exhausted": 0,
+    "failed_cli": 0,
+    "exact_through_eos": 0,
+    "unavailable": 0,
+    "first_job_through_period": 0,
+    "second_home_through_period": 0,
+    "third_job_through_period": 0,
+    "second_eos": 0,
+    "second_exhausted": 0,
+    "second_capped": 64
+  },
+  "directions": [
+    {
+      "pending": "job",
+      "attempted": 32,
+      "reached": 32,
+      "first_eos": 32,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 32
+    },
+    {
+      "pending": "stop",
+      "attempted": 32,
+      "reached": 32,
+      "first_eos": 32,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 32
+    }
+  ],
+  "families": [
+    {
+      "family": "after-answering",
+      "pending": "job",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "after-answering",
+      "pending": "stop",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "after-first-answer",
+      "pending": "job",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "after-first-answer",
+      "pending": "stop",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "answer-first",
+      "pending": "job",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "answer-first",
+      "pending": "stop",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "once-answered",
+      "pending": "job",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    },
+    {
+      "family": "once-answered",
+      "pending": "stop",
+      "attempted": 8,
+      "reached": 8,
+      "first_eos": 8,
+      "first_capped": 0,
+      "first_exhausted": 0,
+      "failed_cli": 0,
+      "exact_through_eos": 0,
+      "unavailable": 0,
+      "first_job_through_period": 0,
+      "second_home_through_period": 0,
+      "third_job_through_period": 0,
+      "second_eos": 0,
+      "second_exhausted": 0,
+      "second_capped": 8
+    }
+  ],
+  "pairs": {
+    "attempted": 32,
+    "reached": 32,
+    "both_exact_through_eos": 0
+  },
+  "first_mismatches": [
+    {
+      "offset": 2,
+      "expected_id": 435,
+      "observed_id": 16,
+      "count": 16
+    },
+    {
+      "offset": 2,
+      "expected_id": 435,
+      "observed_id": 315,
+      "count": 8
+    },
+    {
+      "offset": 2,
+      "expected_id": 435,
+      "observed_id": 602,
+      "count": 8
+    },
+    {
+      "offset": 2,
+      "expected_id": 435,
+      "observed_id": 3451,
+      "count": 8
+    },
+    {
+      "offset": 4,
+      "expected_id": 279,
+      "observed_id": 2551,
+      "count": 3
+    },
+    {
+      "offset": 4,
+      "expected_id": 283,
+      "observed_id": 1605,
+      "count": 3
+    },
+    {
+      "offset": 4,
+      "expected_id": 457,
+      "observed_id": 1605,
+      "count": 3
+    },
+    {
+      "offset": 4,
+      "expected_id": 581,
+      "observed_id": 2551,
+      "count": 3
+    },
+    {
+      "offset": 4,
+      "expected_id": 2654,
+      "observed_id": 1730,
+      "count": 3
+    },
+    {
+      "offset": 4,
+      "expected_id": 3356,
+      "observed_id": 677,
+      "count": 3
+    },
+    {
+      "offset": 5,
+      "expected_id": 292,
+      "observed_id": 677,
+      "count": 3
+    },
+    {
+      "offset": 5,
+      "expected_id": 834,
+      "observed_id": 1730,
+      "count": 3
+    }
+  ]
+}
