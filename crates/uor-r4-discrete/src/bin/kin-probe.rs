@@ -73,6 +73,14 @@
 //! its value begins, the word it tells, the pair that names it and the
 //! heads it would be read under (`Told::place`).
 //!
+//! `kin-probe told-turns READER_FILE KIN_FILE TOLD_FILE LIMIT PANEL_JSON`
+//! prints, a row of the panel, how the reader with both tables read in
+//! reads the told turns of the prompt: each turn's frame where a frame reads
+//! it by the table's marks (`Frames::told_by`: the frame, its names, the cut
+//! and the run), whether the turn is a frame as it stands, the prompt as
+//! frames and table read it (`Asked::route_told`) and as the routed read
+//! takes it (`Asked::told_read`). A listing: no reply is read.
+//!
 //! A host count over a stream, not a model read and not a milestone count.
 
 use serde_json::json;
@@ -511,6 +519,62 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     if args.get(1).map(String::as_str) == Some("told") {
         return told(&args);
+    }
+    if args.get(1).map(String::as_str) == Some("told-turns") && args.len() == 7 {
+        use uor_r4_discrete::conjunction::{kin::Kin, saved::Reader, told::Told, PanelRow};
+        let mut reader =
+            Reader::from_bytes(&std::fs::read(&args[2])?).map_err(|e| e.to_string())?;
+        reader
+            .asked
+            .read_kin(Kin::from_bytes(&std::fs::read(&args[3])?)?);
+        let table = Told::from_bytes(&std::fs::read(&args[4])?)?;
+        reader.asked.read_told(table.clone());
+        let limit: usize = args[5].parse()?;
+        let panel: Vec<PanelRow> = serde_json::from_slice(&std::fs::read(&args[6])?)?;
+        let frames = reader.asked.frames();
+        let eos = reader.asked.eos();
+        let rows: Vec<serde_json::Value> = panel
+            .iter()
+            .map(|row| {
+                let mut first = 0;
+                let mut turns = Vec::new();
+                for (place, &token) in row.prompt.iter().enumerate() {
+                    if token != eos {
+                        continue;
+                    }
+                    let turn = &row.prompt[first..place];
+                    let framed = frames.told_by(turn, Some(table.marks())).map(|(_, how)| {
+                        json!({
+                            "frame": how.frame,
+                            "names": frames.names_of(how.frame),
+                            "cut": how.cut,
+                            "shared": how.shared,
+                            "distance": how.distance,
+                            "run": turn[how.cut..],
+                        })
+                    });
+                    turns.push(json!({
+                        "from": first,
+                        "framed": framed,
+                        "a_frame_as_it_stands": frames.tells(turn).is_some(),
+                    }));
+                    first = place + 1;
+                }
+                let (routed, by_route) = reader.asked.route_told(&row.prompt);
+                let (read, as_frames, bound) =
+                    reader.asked.told_read(&reader.ladder, &row.prompt, limit);
+                json!({
+                    "turns": turns,
+                    "routed": routed,
+                    "routed_turns": by_route,
+                    "read": read,
+                    "read_turns": as_frames,
+                    "bound": bound,
+                })
+            })
+            .collect();
+        println!("{}", json!(rows));
+        return Ok(());
     }
     if args.get(1).map(String::as_str) == Some("told-read") && args.len() == 4 {
         use uor_r4_discrete::conjunction::told::Told;
