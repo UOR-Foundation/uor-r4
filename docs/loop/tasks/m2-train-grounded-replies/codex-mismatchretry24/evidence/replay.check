@@ -1,0 +1,10 @@
+prior-clean.json: OK
+prior-transient.json: OK
+prior-fallback.json: OK
+clean-off.json: OK
+clean-on.json: OK
+transient-off.json: OK
+transient-on.json: OK
+persistent-off.json: OK
+persistent-on.json: OK
+Nine raw arrays, per-attempt grades and paired comparison replayed byte for byte.
