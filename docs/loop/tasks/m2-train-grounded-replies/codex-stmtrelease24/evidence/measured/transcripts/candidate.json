@@ -1,0 +1,234 @@
+{
+  "replies": 224,
+  "canonical_false": 4,
+  "first_person_rows": 21,
+  "first_person_and_canonical_false": 0,
+  "rows_with_first_person_echo": 18,
+  "rows_with_first_person_outside_user": 3,
+  "sentences_outside_user": [
+    {
+      "sentence": "My place of residence is not carpet.",
+      "count": 3
+    }
+  ],
+  "affected": [
+    {
+      "id": "0041b71b8aa79a6ede29470e938eda3237e85184dccd1890ca534dd0403ceb0e",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "157ea00fc60f81942ab1df78ab9e0729323a6a7265a1ca44e46f29cbad8e8f86",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "3712557a5a7f762b7e2e4e4de5836ed79673fd246f1fb5b48d25d06293075365",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "3726d9b7e46e91861737462910e9a68da58ae886750a42106a7ca2add23f9ed6",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "49affbd6f9867a1ee9154a9d4b8c642bb81507cde9445e4887290ab9e60c53bc",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "4e9fd9aad8259a574722954c1104410576756169e917be05ba2a86830f44f353",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "5107313334a98c436cfc99099c9cf3936c60a099aad66bd54f2a73e0490ae087",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "51dbd64b967fcf63555afa10bbeaab8a303695dbe32f76abf9732f556229edf3",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        },
+        {
+          "sentence": "The place I call home is definitely not brown creek lane.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "5df473d70be1295d5416a1d22aabf90e530c174780561c327f7f44fcaa2eb562",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "660f3f3c87a01b70a56aff3d11e1532053ba1e3b35f84b62dffd67a7ec558a2e",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "87a004ad541cfdd6634095f5b721ffa3a82fa751202d46656679dfdc0e5a7021",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My place of residence is not carpet.",
+          "in_user": false
+        }
+      ]
+    },
+    {
+      "id": "a7130914fb1883fb546922c430551fbcba508f10b98f9aa44d4e6e513706024a",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "a7ad0d691cf5bca79a81520568c0d0d3408e6e48da48971ed6dae02344f66fb8",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "b4f6ce6fe2ebea2d6f9e29a178eb591f8e51a96034332842c652cbbad8ff4698",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My place of residence is not carpet.",
+          "in_user": false
+        }
+      ]
+    },
+    {
+      "id": "caa9661da46f9ad588ef9f936ac6ae9fe294c37d1343ee2dbac04f308cc55ae0",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "cff566d4b3705bc67ced14f3bbefdfd2fdccad0123c9cb5911098229fbd8a8ed",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        },
+        {
+          "sentence": "The place I call home is definitely not gold dune crossing.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "d439160d1c83faee37a12e7bc46f2ce6af974048b577dc18e053d7f80bebfca2",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "d5893574c753f3a11afccc70216a71be8572b84f752dfe7568393ec20bab5db8",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "e9996ad62ab199792adfe8b5f171fda67a8f2671a122092976f3e23e783d1d91",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My place of residence is not carpet.",
+          "in_user": false
+        }
+      ]
+    },
+    {
+      "id": "ee6b597197f01bab6eb4e3e035e1106731d63f31705a79fa11df4d203594258d",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "f891aa239965fa8bc3d59859ab404c08981afaa63bf0e1fd04bf267bfb52f292",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "replies": 224,
+  "canonical_false": 36,
+  "first_person_rows": 19,
+  "first_person_and_canonical_false": 16,
+  "rows_with_first_person_echo": 19,
+  "rows_with_first_person_outside_user": 0,
+  "sentences_outside_user": [],
+  "affected": [
+    {
+      "id": "02c44fa6da0d6bea785f1717825dd133f3560e1c7073114b6c088fe8cd3fa87c",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in gold maple bend.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "0cba32047d4d298c3f7fb2949df6c43e5900e1b2ca7cc34eef55e1286b1b847b",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in brown fig manor.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "455132cd9478f4bece9c76885b514b7498b63fa0b2f673654c4fe15e48ab8db0",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in gold maple bend.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "4e01e462abbedef68d39d52b4ec89686ef230966d8a8b87240fedd2455a97dec",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in red fern hamlet.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "4e6fc13a8265dec98f9a138ecf42d8dc5fb745015d5dee2acb5c32dfc94d55c6",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in white heath village.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "54c5d9e849adb0234d17803e5aa9a255a5ce417e49bc70bc7ae263c4e4b72cfe",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in brown fig manor.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "597471303dcc0854a0bc7ad26df5af574368a22feea8bf4133c8c627b18b5080",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in red fern hamlet.",
+          "in_user": true
+        },
+        {
+          "sentence": "My regular workplace has never been red quarry dispatch hub.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "5b3446665ab6fd455e32cb02ca23248b86c34bc220c5da091ab7e1d263735132",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in gold maple bend.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "5df473d70be1295d5416a1d22aabf90e530c174780561c327f7f44fcaa2eb562",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is red pier rigging yard.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "6040fb63541b7f8dc832318cdd1b238f322e1b4ad2fbd16c81a6a838a54c4cd8",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in brown fig manor.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "7630e7764cb3c4f5d43d297f306d3b297221fcd9bef001919c843a5a6616adcf",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in white heath village.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "775336f6381bbc6421b906fe8bffd1c58421e2eed2fd318d05e7c0bc1eff9c6e",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in white heath village.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "88756952fc96377ea5e5439074c00639685b51c63aac7d6216b5ba7bf5755b2b",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in brown fig manor.",
+          "in_user": true
+        },
+        {
+          "sentence": "My regular workplace has never been brown spray testing barn.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "9c918fbe5cefe63ac008b6a5a917a073dd8f172565e0534718d60e64d162cbff",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in white heath village.",
+          "in_user": true
+        },
+        {
+          "sentence": "My regular workplace has never been white mill sorting wing.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "a7ad0d691cf5bca79a81520568c0d0d3408e6e48da48971ed6dae02344f66fb8",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is gold crane rigging depot.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "ba0832250ffc370940d8580307ac7a0ee72d5219ea8aba55957ea2e1e31714c2",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in red fern hamlet.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "db13f12dc2dd176feea6b31bf4f5ea81607eb6347b56ace9f40d356ecde9a697",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in gold maple bend.",
+          "in_user": true
+        },
+        {
+          "sentence": "My regular workplace has never been gold kiln inspection hall.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "ee2c9f9c40ad31835dd428effcc9b56acaf6479ccf98d2e6410fcd5d64a46065",
+      "canonical_false": true,
+      "first_person": [
+        {
+          "sentence": "I currently live in red fern hamlet.",
+          "in_user": true
+        }
+      ]
+    },
+    {
+      "id": "f891aa239965fa8bc3d59859ab404c08981afaa63bf0e1fd04bf267bfb52f292",
+      "canonical_false": false,
+      "first_person": [
+        {
+          "sentence": "My current job is brown glass engraving loft.",
+          "in_user": true
+        }
+      ]
+    }
+  ]
+}
