@@ -1,0 +1,9 @@
+true
+true
+index exhaustion reason or reference arm mismatch
+reason exhaustion reason or reference arm mismatch
+ledger pass trace, ledger, selection or terminal mismatch
+fallback fallback identity disagrees with independent oracle
+selection raw input, read interval or returned attempt mismatch
+cap exhaustion reason or reference arm mismatch
+limit exhaustion reason or reference arm mismatch
