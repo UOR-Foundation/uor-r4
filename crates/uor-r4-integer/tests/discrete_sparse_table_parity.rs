@@ -411,15 +411,19 @@ fn fixture_sparse_data() -> (Vec<u32>, [Vec<u32>; 12]) {
         (u32::from(pack_4block_roots(token_4block_roots(0))), 4, 2),
         (u32::from(pack_4block_roots(token_4block_roots(3))), 5, 3),
         (u32::from(pack_4block_roots(token_4block_roots(5))), 6, 4),
-        (u32::from(pack_4block_roots(token_4block_roots(5))), 9, 4),
     ]);
-    let rec_table = encode_triples(&[
-        (rec0, 7, 1),
-        (u32::from(identity_fixture_codes(&[4]).1), 5, 10),
-        (u32::from(identity_fixture_codes(&[4]).1), 11, 10),
-    ]);
+    let rec_table = encode_triples(&[(rec0, 7, 1)]);
     let read_rec_table = encode_triples(&[(r3_c3, 12, 8)]);
-    let query_table = encode_triples(&[(0, 2, 5), (1, 3, 2), (2, 8, 1), (6, 13, 3), (10, 1, 7)]);
+    let query_table = encode_triples(&[
+        (0, 2, 5),
+        (1, 3, 2),
+        (2, 8, 1),
+        (4, 5, 10),
+        (4, 11, 10),
+        (5, 9, 8),
+        (6, 13, 3),
+        (10, 1, 7),
+    ]);
     let query_read_table = encode_triples(&[(q0_r0, 4, 3), (q1_r1, 10, 5)]);
     let query_rec_table = encode_triples(&[(q2_c2, 15, 6)]);
 
@@ -522,6 +526,11 @@ fn trunk_sparse_loader_matches_btreemap_oracle_on_sorted_and_shuffled_triples() 
         assert_eq!(traced_s, traced_u, "traced replay mismatch on {prefix:?}");
     }
 
+    // Non-vacuous guards verifying active unigram tie-break, token-ID overwrite, and fallback.
+    assert_eq!(model_sorted.evaluate_prefix(&[4]).unwrap().prediction, 11);
+    assert_eq!(model_sorted.evaluate_prefix(&[5]).unwrap().prediction, 6);
+    assert_eq!(model_sorted.evaluate_prefix(&[7]).unwrap().prediction, 14);
+
     // Multi-step 4-token autoregressive rollout parity against BTreeMap oracle.
     let mut seq_model = vec![0u32];
     let mut seq_oracle = vec![0u32];
@@ -549,7 +558,7 @@ fn trunk_sparse_loader_rejects_planted_faults_across_all_12_sections() {
     let norms = [0u32; 4];
     let (unigram, sorted_sections) = fixture_sparse_data();
 
-    for target_idx in [0usize, 3, 6, 7, 9, 11] {
+    for target_idx in 0..12 {
         // 1) zero count fault
         let mut zero_cnt = sorted_sections.clone();
         zero_cnt[target_idx] = vec![1, 2, 0];
