@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+p=$(realpath "${1:?supply the sealed Wick capture directory}")
+q=$(realpath -m "${2:?supply a new output directory}")
+mkdir "$q"
+cp -r "$p/scripts" "$p/manifest.json" "$p/reference-final.json" "$q/"
+cd "$q"
+program="$p/owned-capture-target/release/release-successor-ordinary-capture"
+"$program" "$q" capture > capture.stdout 2> exits.txt
+"$program" "$q" verify > verify.stdout 2> verify.stderr
+pieces=$(cut -c67- "$p/token-pieces.sha256")
+(cd "$p" && sha256sum --strict --quiet -c token-pieces.sha256)
+jq -ef "$p/original-openers.jq" --slurpfile pieces "$pieces" --slurpfile manifest manifest.json \
+    --slurpfile references reference-with-history.json --slurpfile sources source-spans.json \
+    --slurpfile conditions conditions.json blind-writer-input.json > original-openers.json
+rg '  (transcripts/|stderr/)' "$p/STOCK.sha256" > stock-replay.sha256
+rg '  (conditions.json|source-spans.json|original-openers.json|reference-with-history.json|matched-pairs.jsonl)$' \
+    "$p/REFERENCES.sha256" > reference-replay.sha256
+test "$(wc -l < stock-replay.sha256)" = 256
+test "$(wc -l < reference-replay.sha256)" = 5
+sha256sum --strict --quiet -c stock-replay.sha256 reference-replay.sha256 "$p/INPUT.sha256"
+echo "128 transcripts and 128 stderr streams matched the sealed stock digests. The blind writer packet and all five grading inputs matched the original capture digests." > stock-replay.check

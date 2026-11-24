@@ -1,0 +1,9 @@
+{
+  "rows": 128,
+  "prior_rows": 76944,
+  "prior_turns": 153888,
+  "prior_turn_substrings_matching_fresh_values": 0,
+  "common_values": [],
+  "common_full_turns": [],
+  "common_ids": []
+}
