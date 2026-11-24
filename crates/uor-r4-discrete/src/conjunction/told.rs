@@ -43,6 +43,13 @@
 //! the other is read again by its nearest pair that tells other names
 //! ([`Told::place_by`], [`super::route::Frames::route_by`]).
 //!
+//! **A frame that cuts inside a word.** A frame meets a turn where its
+//! head's last word stands in it, and by tokens alone ` in` stands in
+//! ` instructor`: the frame "I live in" cut that value in two and read the
+//! turn as a home. With a table a frame reads by the table's marks
+//! ([`super::route::Frames::told_by`]): a cut inside a word of the turn is
+//! no cut, the frame does not read the turn, and the table does.
+//!
 //! The words are the reader's own ([`super::Asked::told_words`]): no word,
 //! link or pair is listed by hand, and nothing is scaled, squashed or
 //! normalised. The table is counted for one reader and kept in a file
@@ -866,6 +873,55 @@ mod tests {
         // A turn that begins as no listed head begins is left as written.
         let other = [14, 70, 80, 5, 6, 20, 21, 1, 30, 31];
         assert_eq!(frames.route_by(&other, Some(&table)), (other.to_vec(), 0));
+    }
+
+    #[test]
+    fn a_frame_does_not_cut_inside_a_word() {
+        // 6 joins the token before it: `12 6` is one word, and the 12 in it
+        // is not the word the first frame's head ends in.
+        let mut marks = vec![1u8; 2300];
+        marks[6] = 2;
+        let marks = Marks::of(marks).unwrap();
+        let joined = Told::count(
+            &stream(),
+            &marks,
+            vec![1, 10, 11, 12, 13, 40, 20, 21],
+            vec![vec![80], vec![81]],
+            vec![
+                (vec![12], vec![vec![10, 11, 12]]),
+                (vec![40], vec![vec![10, 13, 40]]),
+            ],
+            &[],
+            bars(),
+        )
+        .unwrap();
+        let frames = frames();
+        let turn = [10, 70, 80, 5, 12, 6, 20, 21];
+        // By tokens alone the frame cuts after the 12 and keeps `6`.
+        let cut = frames.told(&turn).map(|(read, _)| read);
+        assert_eq!(cut, Some(vec![10, 11, 12, 6, 20, 21]));
+        // By the marks that cut is inside a word and no frame reads the turn.
+        assert_eq!(frames.told_by(&turn, Some(&marks)), None);
+        // Where the 12 stands as a word of its own it is read as before.
+        let whole = [10, 70, 80, 12, 5, 6, 20, 21];
+        assert!(frames.told(&whole).is_some());
+        assert_eq!(frames.told_by(&whole, Some(&marks)), frames.told(&whole));
+        // With the table the turn is read by its counts, the value whole;
+        // without it, as before.
+        let prompt = [10, 70, 80, 5, 12, 6, 20, 21, 1, 30, 31];
+        assert_eq!(
+            frames.route(&prompt),
+            (vec![10, 11, 12, 6, 20, 21, 1, 30, 31], 1)
+        );
+        assert_eq!(
+            frames.route_by(&prompt, Some(&joined)),
+            (vec![10, 11, 12, 5, 12, 6, 20, 21, 1, 30, 31], 1)
+        );
+        // A table with no marks leaves every cut as it was.
+        assert_eq!(
+            frames.route_by(&prompt, Some(&table())),
+            frames.route(&prompt)
+        );
     }
 
     #[test]

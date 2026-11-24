@@ -221,6 +221,21 @@ impl Frames {
     /// the turn itself, and where two frames as near as each other read it
     /// two ways.
     pub fn told(&self, turn: &[u32]) -> Option<(Vec<u32>, Framed)> {
+        self.told_by(turn, None)
+    }
+    /// [`Frames::told`] with the turn cut into words by `marks`: a cut is
+    /// not taken inside a word of the turn. The head's last word stands in
+    /// the turn where a word of the turn ends with it; a token that is a
+    /// piece of a longer word (` in` of ` instructor`) is not that word, and
+    /// a run does not begin inside a word. With no marks every token is a
+    /// word of its own and every cut is taken as before.
+    pub fn told_by(
+        &self,
+        turn: &[u32],
+        marks: Option<&super::kin::Marks>,
+    ) -> Option<(Vec<u32>, Framed)> {
+        let inside = marks.map_or(Vec::new(), |marks| inside(marks, turn));
+        let inside = |cut: usize| inside.get(cut).copied().unwrap_or(false);
         let mut best: Option<(Vec<u32>, Framed)> = None;
         let mut tied = false;
         for (index, frame) in self.frames.iter().enumerate() {
@@ -245,6 +260,9 @@ impl Frames {
                 let mut from = place + 1;
                 while from + 1 < body && self.wording.binary_search(&turn[from]).is_ok() {
                     from += 1;
+                }
+                if inside(place + 1) || inside(from) {
+                    continue;
                 }
                 let shared = shared(&before, &self.sorted[index]);
                 let how = Framed {
@@ -457,6 +475,10 @@ impl Frames {
     /// is read again by its nearest pair that tells other names; with no
     /// such pair it is left as written. The nearest turn is settled first.
     /// Two as near as each other are both left.
+    ///
+    /// With a table a frame reads a turn by the table's marks
+    /// ([`Frames::told_by`]): a turn a frame would cut inside a word is no
+    /// turn that frame reads, and the table reads it.
     pub fn route_by(&self, prompt: &[u32], table: Option<&super::told::Told>) -> (Vec<u32>, u32) {
         // Each told turn: where it stands, how a frame reads it, and the
         // names it then tells.
@@ -470,7 +492,8 @@ impl Frames {
             }
             let turn = &prompt[first..place];
             let mut near = None;
-            let read = self.told(turn).or_else(|| {
+            let marks = table.map(super::told::Told::marks);
+            let read = self.told_by(turn, marks).or_else(|| {
                 let table = table.filter(|_| self.tells(turn).is_none())?;
                 let (read, how, by) = self.placed(turn, table, &[])?;
                 near = Some(by);
@@ -570,6 +593,19 @@ impl Frames {
         tokens.extend(&prompt[first..]);
         (tokens, told)
     }
+}
+
+/// For each place of `turn`, and the place past its end, whether a cut
+/// before it falls inside a word, as `marks` cut the turn into words.
+fn inside(marks: &super::kin::Marks, turn: &[u32]) -> Vec<bool> {
+    let lengths = marks.lengths(turn.len(), |place| turn[place]);
+    let mut inside = vec![false; turn.len() + 1];
+    for (place, &length) in lengths.iter().enumerate() {
+        for cut in place + 1..place + usize::from(length) {
+            inside[cut] = true;
+        }
+    }
+    inside
 }
 
 /// Whether every name of `left`, which holds one, is a name of `right`.
