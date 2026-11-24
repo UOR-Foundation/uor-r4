@@ -18,3 +18,13 @@ bash grade/grade-wick.sh "$PWD" release "$PWD/results/release" /path/to/new-rele
 cmp /path/to/new-statement-grades/graded.sha256 grades/statement/graded.sha256
 cmp /path/to/new-release-grades/graded.sha256 grades/release/graded.sha256
 ```
+
+To reproduce the supplemental speaker-attribution counts, run the following from the extracted archive. Set `evidence_dir` to the absolute path of this PR's `evidence` directory. The filter reads the sealed ordinary transcripts and their registered grades.
+
+```sh
+for arm in baseline candidate; do
+  jq -n --slurpfile grades "grades/statement/$arm.rows.json" \
+    -f "$evidence_dir/transcript-claims.jq" "results/statement/$arm-client/"*.json |
+    cmp - "$evidence_dir/measured/transcripts/$arm.json" || exit 1
+done
+```
