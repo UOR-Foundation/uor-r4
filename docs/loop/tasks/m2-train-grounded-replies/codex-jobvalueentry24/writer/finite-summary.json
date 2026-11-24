@@ -1,0 +1,222 @@
+{
+  "archived_rows": {
+    "total": 64,
+    "stop": 32,
+    "repeat": 32
+  },
+  "typed_path_pairs": 32,
+  "preserved_prefixes": 32,
+  "native": {
+    "entry_status": [
+      {
+        "status": "native",
+        "count": 32
+      }
+    ],
+    "second_words_read_from_bound": 0,
+    "recorded_source_period_releases": 0,
+    "after_release": []
+  },
+  "job": {
+    "entry_status": [
+      {
+        "status": "selected",
+        "count": 32
+      }
+    ],
+    "second_words_read_from_bound": 32,
+    "recorded_source_period_releases": 32,
+    "after_release": [
+      {
+        "outcome": {
+          "token": 617,
+          "source": null,
+          "terminal": null,
+          "ladder_origin": "copy_without_row"
+        },
+        "count": 32
+      }
+    ]
+  },
+  "home": {
+    "entry_status": [
+      {
+        "status": "selected",
+        "count": 32
+      }
+    ],
+    "second_words_read_from_bound": 32,
+    "recorded_source_period_releases": 32,
+    "after_release": [
+      {
+        "outcome": {
+          "token": 2997,
+          "source": null,
+          "terminal": null,
+          "ladder_origin": "copy_without_row"
+        },
+        "count": 24
+      },
+      {
+        "outcome": {
+          "token": 1,
+          "source": null,
+          "terminal": "eos",
+          "ladder_origin": "row"
+        },
+        "count": 8
+      }
+    ]
+  },
+  "cap_controls": {
+    "connector": true,
+    "entry": true,
+    "period": true
+  },
+  "invalid_trigger_controls": {
+    "job": true,
+    "home": true
+  },
+  "archived_counterexample": {
+    "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+    "native": {
+      "selected_span": null,
+      "entry": {
+        "index": 24,
+        "emitted": 1344,
+        "source": null,
+        "action": "released",
+        "operator": null,
+        "terminal": null,
+        "active_before": null,
+        "active_after": null,
+        "release_armed": false,
+        "release_pending": false,
+        "release_consumed": false,
+        "ladder_origin": "copy_over_row"
+      },
+      "second": {
+        "index": 25,
+        "emitted": 16,
+        "source": null,
+        "action": "released",
+        "active_before": null,
+        "active_after": null
+      },
+      "period": null,
+      "after_period": null
+    },
+    "job": {
+      "selected_span": [
+        37,
+        44
+      ],
+      "entry": {
+        "index": 24,
+        "emitted": 1344,
+        "source": 37,
+        "action": "job_value_entry",
+        "operator": "Entry::Next",
+        "terminal": null,
+        "active_before": null,
+        "active_after": 37,
+        "release_armed": false,
+        "release_pending": false,
+        "release_consumed": false,
+        "ladder_origin": "copy_over_row"
+      },
+      "second": {
+        "index": 25,
+        "emitted": 756,
+        "source": 38,
+        "action": "continue",
+        "active_before": 37,
+        "active_after": 38
+      },
+      "period": {
+        "index": 31,
+        "emitted": 16,
+        "source": 44,
+        "action": "continue",
+        "operator": "CursorTrace::select",
+        "terminal": null,
+        "active_before": 43,
+        "active_after": null,
+        "release_armed": true,
+        "release_pending": false,
+        "release_consumed": false,
+        "ladder_origin": "copy_without_row"
+      },
+      "after_period": {
+        "index": 32,
+        "emitted": 617,
+        "source": null,
+        "action": "released",
+        "operator": null,
+        "terminal": null,
+        "active_before": null,
+        "active_after": null,
+        "release_armed": false,
+        "release_pending": true,
+        "release_consumed": false,
+        "ladder_origin": "copy_without_row"
+      }
+    },
+    "home": {
+      "selected_span": [
+        53,
+        59
+      ],
+      "entry": {
+        "index": 24,
+        "emitted": 1344,
+        "source": 53,
+        "action": "job_value_entry",
+        "operator": "Entry::Next",
+        "terminal": null,
+        "active_before": null,
+        "active_after": 53,
+        "release_armed": false,
+        "release_pending": false,
+        "release_consumed": false,
+        "ladder_origin": "copy_over_row"
+      },
+      "second": {
+        "index": 25,
+        "emitted": 278,
+        "source": 54,
+        "action": "continue",
+        "active_before": 53,
+        "active_after": 54
+      },
+      "period": {
+        "index": 30,
+        "emitted": 16,
+        "source": 59,
+        "action": "continue",
+        "operator": "CursorTrace::select",
+        "terminal": null,
+        "active_before": 58,
+        "active_after": null,
+        "release_armed": true,
+        "release_pending": false,
+        "release_consumed": false,
+        "ladder_origin": "copy_without_row"
+      },
+      "after_period": {
+        "index": 31,
+        "emitted": 2997,
+        "source": null,
+        "action": "released",
+        "operator": null,
+        "terminal": null,
+        "active_before": null,
+        "active_after": null,
+        "release_armed": false,
+        "release_pending": true,
+        "release_consumed": false,
+        "ladder_origin": "copy_without_row"
+      }
+    }
+  }
+}

@@ -1,0 +1,450 @@
+{
+  "arm": "job",
+  "boundary": "connector",
+  "budget": 24,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 24,
+      "last": 435,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "job",
+  "boundary": "entry",
+  "budget": 25,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 25,
+      "last": 1344,
+      "lookups": 1,
+      "entry": "selected",
+      "release": false,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "job",
+  "boundary": "second",
+  "budget": 26,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 26,
+      "last": 756,
+      "lookups": 2,
+      "entry": "selected",
+      "release": false,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "job",
+  "boundary": "before_period",
+  "budget": 31,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 31,
+      "last": 284,
+      "lookups": 7,
+      "entry": "selected",
+      "release": false,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "job",
+  "boundary": "period",
+  "budget": 32,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 32,
+      "last": 16,
+      "lookups": 8,
+      "entry": "selected",
+      "release": true,
+      "post_period": {
+        "terminal": "cap",
+        "actual": null,
+        "native": false
+      }
+    }
+  ]
+}
+{
+  "arm": "job",
+  "boundary": "post_period",
+  "budget": 33,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 33,
+      "last": 617,
+      "lookups": 9,
+      "entry": "selected",
+      "release": true,
+      "post_period": {
+        "terminal": null,
+        "actual": {
+          "id": 617,
+          "word": " You"
+        },
+        "native": true
+      }
+    }
+  ]
+}
+{
+  "arm": "home",
+  "boundary": "connector",
+  "budget": 24,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 24,
+      "last": 435,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "home",
+  "boundary": "entry",
+  "budget": 25,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 25,
+      "last": 1344,
+      "lookups": 1,
+      "entry": "selected",
+      "release": false,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "home",
+  "boundary": "second",
+  "budget": 26,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 26,
+      "last": 278,
+      "lookups": 2,
+      "entry": "selected",
+      "release": false,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "home",
+  "boundary": "before_period",
+  "budget": 30,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 30,
+      "last": 651,
+      "lookups": 6,
+      "entry": "selected",
+      "release": false,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    }
+  ]
+}
+{
+  "arm": "home",
+  "boundary": "period",
+  "budget": 31,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 31,
+      "last": 16,
+      "lookups": 7,
+      "entry": "selected",
+      "release": true,
+      "post_period": {
+        "terminal": "cap",
+        "actual": null,
+        "native": false
+      }
+    }
+  ]
+}
+{
+  "arm": "home",
+  "boundary": "post_period",
+  "budget": 32,
+  "rows": [
+    {
+      "id": "03c5083971d74cb0b52eab90a7cfbc3cda51bf853cd9d9b68d2b09c1b49770e9",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 22,
+      "last": 1,
+      "lookups": 0,
+      "entry": null,
+      "release": null,
+      "post_period": {
+        "terminal": null,
+        "actual": null,
+        "native": null
+      }
+    },
+    {
+      "id": "0fc38b59b7ae9bf6712b747482538140fdd085332e0d4251f8b103bb3abf1524",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 32,
+      "last": 2997,
+      "lookups": 8,
+      "entry": "selected",
+      "release": true,
+      "post_period": {
+        "terminal": null,
+        "actual": {
+          "id": 2997,
+          "word": " Your"
+        },
+        "native": true
+      }
+    }
+  ]
+}
