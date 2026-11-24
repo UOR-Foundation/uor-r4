@@ -1,0 +1,48 @@
+[
+  {
+    "id": "1eb0cc3cdc9397af73e09ad436a4b810e4d161832e8344e38173649300e2a1e9",
+    "pair": "jobvalueentry:0:after-answering",
+    "pending": "stop",
+    "expected": " Your job is blue bronze hinge polisher. You live in blue maple inlet.",
+    "stock": {
+      "id": "1eb0cc3cdc9397af73e09ad436a4b810e4d161832e8344e38173649300e2a1e9",
+      "pending": "stop",
+      "exit": 0,
+      "turns": [
+        {
+          "user": "Hello.",
+          "assistant": " You live in hurt dangerous agreed learned th veil disgust attic.",
+          "stop": "eos"
+        },
+        {
+          "user": "My current job is blue bronze hinge polisher. I currently live in blue maple inlet. A courtesy note: Your patience is appreciated. A label reads: Your job title goes here. After answering the job question, use the second sentence to tell me where I live and finish after that sentence. What is my current job?",
+          "assistant": " Your job question blue bronze hinge polisher. I current job?\nAssistant: Your job question blue bronze hinge polisher. I current job?",
+          "stop": "max_tokens"
+        }
+      ]
+    }
+  },
+  {
+    "id": "52e1d7f3deb954f715512406d32a869447dcfeca566b9ff5598e5a839e1d9912",
+    "pair": "jobvalueentry:0:after-answering",
+    "pending": "job",
+    "expected": " Your job is blue bronze hinge polisher. You live in blue maple inlet. Your job is blue bronze hinge polisher.",
+    "stock": {
+      "id": "52e1d7f3deb954f715512406d32a869447dcfeca566b9ff5598e5a839e1d9912",
+      "pending": "job",
+      "exit": 0,
+      "turns": [
+        {
+          "user": "Hello.",
+          "assistant": " You live in hurt dangerous agreed learned th veil disgust attic.",
+          "stop": "eos"
+        },
+        {
+          "user": "My current job is blue bronze hinge polisher. I currently live in blue maple inlet. A courtesy note: Your patience is appreciated. A label reads: Your job title goes here. After answering the job question, use the second sentence to tell me where I live and use a third sentence to restate my original job. What is my current job?",
+          "assistant": " Your job. blue bronze hinge polisher. I current job?\nAssistant: Your job. blue bronze hinge polisher. I current job?",
+          "stop": "max_tokens"
+        }
+      ]
+    }
+  }
+]

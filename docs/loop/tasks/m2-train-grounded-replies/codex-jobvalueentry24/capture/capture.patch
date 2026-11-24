@@ -1,0 +1,65 @@
+--- a/panel.rs
++++ b/panel.rs
+@@ -36,7 +36,7 @@
+                     .to_hex()
+                     .to_string();
+                 rows.push(json!({
+-                    "id":id,"pair":format!("jobsuccessor:{fact}:{family}"),
++                    "id":id,"pair":format!("jobvalueentry:{fact}:{family}"),
+                     "turns":[GREETING,second],"role":"job","job":job,"home":home,
+                     "context":context,"decoy":decoy,"question":QUESTION,"instruction":instruction,
+                     "common_instruction":common,"cohort":"posthome","pending":state,
+--- a/collect.sh
++++ b/collect.sh
+@@ -4,7 +4,7 @@
+ export PATH="/home/callard/.cargo/bin:$PATH"
+ base=$(cd "$(dirname "$0")" && pwd)
+ runs=/mnt/plexpool/uor-r4-corpus/runs
+-prior="$runs/20261124-codex-jobopener/capture"
++prior="$runs/20261124-codex-jobsuccessor/capture"
+ program=target/release/post-home-ordinary-capture
+ case "${1:?prepare|seal|capture|verify}" in
+ prepare)
+@@ -19,8 +19,8 @@
+     test ! -e DESIGN.sha256 && test ! -e primary/transcripts
+     cp "$prior/frozen-inputs.sha256" .
+     sha256sum -c frozen-inputs.sha256 > inputs.check
+-    (cd calibration && sha256sum --strict -c calibration.sha256 CAPTURE.sha256 raw.sha256 packets.sha256 scripts.sha256) > calibration.check
+-    jq -e 'length==64 and all(.[];.valid)' calibration/rows.json | cmp - calibration/calibrated.check
++    (cd calibration && sha256sum --strict -c calibration.sha256 inputs.sha256) > calibration.check
++    jq -e '.cases == 64 and all(.rows[]; .valid)' calibration/summary.json > calibration-summary.check
+     find "$runs" -maxdepth 6 \( -path "$(dirname "$base")" -o -name .git -o -name source \
+         -o -name 'target*' -o -name '*-target' -o -name cargo-home \) -prune \
+         -o -type f -name manifest.json -print | LC_ALL=C sort > prior-manifests.txt
+@@ -55,10 +55,10 @@
+     ' > primary/novelty.json
+     find primary/scripts -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > script-files.sha256
+     date -u +%FT%T.%3NZ > design-seal.utc
+-    sha256sum main.rs panel.rs Cargo.toml Cargo.lock collect.sh calibrate.sh replay.sh verify-pairs.jq stock.jq values.json requests.json decoy.json \
++    sha256sum main.rs panel.rs Cargo.toml Cargo.lock collect.sh cancel-wick.sh replay.sh verify-pairs.jq stock.jq values.json requests.json decoy.json \
+         frozen-inputs.sha256 inputs.check prior-manifests.sha256 prior-manifests.txt prior-rows.json prior-turns.txt \
+         predecessor-manifest.txt values.txt train-values.json training-values.check calibration/calibration.sha256 \
+-        calibration/calibrated.check calibration.check capture.patch stage.sh predecessor.sha256 successor-label.json successor-reference.jq calibration.jq \
++        calibration-summary.check calibration.check capture.patch stage.sh predecessor.sha256 successor-label.json successor-reference.jq cancel.jq value-reference.jq \
+         primary/{manifest.json,novelty.json,train-overlap.json,expected-unlocated.json} \
+         build.log design-seal.utc script-files.sha256 "$program" > DESIGN.sha256
+     sha256sum -c DESIGN.sha256 script-files.sha256 frozen-inputs.sha256 > predispatch.check
+@@ -96,6 +96,7 @@
+     jq -enf "$base/successor-reference.jq" --slurpfile reference reference.json \
+         --slurpfile opener opener-reference.json --slurpfile label "$base/successor-label.json" > successor-reference.json
+     jq '{rows:[.rows[]|{id,rival_your_index}]}' successor-reference.json > successor-rival.json
++    jq -ef "$base/value-reference.jq" reference.json > value-reference.json
+     jq -ef "$base/verify-pairs.jq" --slurpfile b blind.json --slurpfile s spans.json \
+         --slurpfile r roles.json --slurpfile c copy.json --slurpfile w ctrl-spans.json \
+         --slurpfile e expected-unlocated.json --slurpfile m manifest.json --slurpfile f first-home.json \
+@@ -114,9 +115,9 @@
+     done > stock-transcripts.jsonl
+     sha256sum blind.json roles.json spans.json reference.json copy.json ctrl-spans.json \
+         first-home.json pending.json pending-swapped.json rival.json opener-reference.json \
+-        successor-reference.json successor-rival.json paired.check census.json stock-transcripts.jsonl > packets.sha256
++        successor-reference.json successor-rival.json value-reference.json paired.check census.json stock-transcripts.jsonl > packets.sha256
+     sha256sum raw.sha256 packets.sha256 capture-start.utc capture-end.utc > CAPTURE.sha256
+     sha256sum --quiet --strict -c CAPTURE.sha256 packets.sha256 raw.sha256
+     ;;
+ *) exit 2;;
+ esac
