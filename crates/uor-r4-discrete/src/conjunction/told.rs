@@ -71,6 +71,14 @@
 //! from a value whose second word links ("head of ▢"): such a value loses
 //! its first two words. [`Told::place`] is not changed by this.
 //!
+//! **Withdrawn.** A second panel by another hand held seven values whose
+//! second word links ("head of sales", "Port of Spain", "Hay on Wye"), and
+//! under the grammar's own statements every row that asked for one of them
+//! was answered without its first two words. No frame moves its cut now
+//! ([`super::route::Frames::told_with`]) and "greeted as ▢" is read as it
+//! was before the rule. [`Told::past_one_word`] still says where the rule
+//! would cut; no reader calls it.
+//!
 //! **A link that takes the anchor.** The value is looked for after a run
 //! of linking words at or after the anchor, and "The neighbours on my
 //! street all call home ▢" ends in its anchor: ` call` links, the word it
@@ -478,6 +486,8 @@ impl Told {
     /// words that follows the one word at `from`, each taken only with a
     /// word after it. `from` itself where the word there links, where no
     /// linking word follows it, and where `from` is no start of a word.
+    /// Withdrawn: no reader calls this, since the one word and the link may
+    /// be the first two words of the value.
     pub fn past_one_word(&self, body: &[u32], from: usize) -> usize {
         let lengths = self.marks.lengths(body.len(), |place| body[place]);
         let length = |place: usize| lengths.get(place).map_or(0, |&held| usize::from(held));
@@ -1027,37 +1037,33 @@ mod tests {
     }
 
     #[test]
-    fn a_frame_cut_is_moved_past_one_word_and_the_links_after_it() {
+    fn a_frame_cut_stands_where_one_word_and_then_links_follow_it() {
         let (frames, table) = (frames(), table());
-        // 12 ends the first head, 60 is one word, 80 links, 5 and 6 are the
-        // value.
+        // 12 ends the first head, 60 is one word, 80 links, 5 and 6 follow.
+        // 60 80 may be words of the statement ("greeted as") or the first
+        // two words of the value ("head of"): the frame's cut stands.
         let turn = [10, 9, 12, 60, 80, 5, 6, 20, 21];
-        let alone = frames.told(&turn).map(|(read, _)| read);
-        assert_eq!(alone, Some(vec![10, 11, 12, 60, 80, 5, 6, 20, 21]));
-        let (read, how) = frames.told_with(&turn, &table).unwrap();
-        assert_eq!((read, how.cut), (vec![10, 11, 12, 5, 6, 20, 21], 5));
-        // A run of links is passed whole.
-        let run = [10, 9, 12, 60, 80, 81, 5, 6, 20, 21];
-        let (read, _) = frames.told_with(&run, &table).unwrap();
-        assert_eq!(read, [10, 11, 12, 5, 6, 20, 21]);
-        // Two words before the link, a link at the cut, and a link that
-        // ends the body: the cut stands.
+        let alone = frames.told(&turn);
+        let read = alone.as_ref().map(|(read, _)| read.clone());
+        assert_eq!(read, Some(vec![10, 11, 12, 60, 80, 5, 6, 20, 21]));
+        assert_eq!(frames.told_with(&turn, &table), alone);
+        // A run of links, two words before the link, a link at the cut and
+        // a link that ends the body: the cut stands on each.
         for turn in [
-            &[10, 9, 12, 60, 61, 80, 5, 20, 21][..],
+            &[10, 9, 12, 60, 80, 81, 5, 6, 20, 21][..],
+            &[10, 9, 12, 60, 61, 80, 5, 20, 21],
             &[10, 9, 12, 80, 5, 6, 20, 21],
             &[10, 9, 12, 60, 80, 20, 21],
         ] {
             assert_eq!(frames.told_with(turn, &table), frames.told(turn));
         }
-        // The routed read takes the moved cut with the table and not
-        // without it.
+        // The table still says where the withdrawn rule would cut.
+        assert_eq!(table.past_one_word(&turn[..7], 3), 5);
+        assert_eq!(table.past_one_word(&turn[..7], 4), 4);
+        // The routed read keeps the frame's cut with the table as without.
         let prompt = [10, 9, 12, 60, 80, 5, 6, 20, 21, 1, 30, 31];
         assert_eq!(
             frames.route_by(&prompt, Some(&table)),
-            (vec![10, 11, 12, 5, 6, 20, 21, 1, 30, 31], 1)
-        );
-        assert_eq!(
-            frames.route(&prompt),
             (vec![10, 11, 12, 60, 80, 5, 6, 20, 21, 1, 30, 31], 1)
         );
     }
