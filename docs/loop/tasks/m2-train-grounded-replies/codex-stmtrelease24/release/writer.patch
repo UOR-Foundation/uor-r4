@@ -1,0 +1,366 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -45,10 +45,14 @@
+ #[path = "fact_source.rs"]
+ mod fact_source;
+ pub use fact_source::{BoundFact, FactRole};
++#[path = "statement_release.rs"]
++mod statement_release;
++pub use statement_release::{Pending, ReleaseKey, ReleaseReceipt, ReleaseRoute, StoredReleaseKey};
+ #[path = "home_handoff.rs"]
+ mod home_handoff;
+ pub use home_handoff::{HomeHandoffMode, HomeSeed};
+ use persistent_cursor_diagnostic::{CursorTrace, DecodeEnd};
++use statement_release::SelectedRow;
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+@@ -2229,6 +2233,10 @@
+         }
+         while tokens.len() - start < limit {
+             let index = tokens.len() - start;
++            let continued_forms = diagnostic
++                .as_deref()
++                .and_then(|trace| trace.statement_forms(forms));
++            let forms = continued_forms.as_deref().unwrap_or(forms);
+             if let Some(trace) = diagnostic.as_deref_mut() {
+                 if let Some(handoff) = trace.role_handoff.as_mut() {
+                     if let Some((job, home)) = handoff.pending_sources() {
+@@ -2270,6 +2278,17 @@
+                 .map(|diagnostic| diagnostic.begin_decision(index, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
++            let statement = diagnostic
++                .as_deref_mut()
++                .zip(decision)
++                .and_then(|(trace, decision)| {
++                    let (fact, completion) = trace.statement_boundary(prompt, decision)?;
++                    let (receipt, selected) = self.statement_destination(
++                        fact, completion, ladder, decision, forms, query_history, &at, empty, missed,
++                    );
++                    trace.record_statement_release(receipt, selected.is_some().then(|| completion.next()).flatten());
++                    selected
++                });
+             let opening = diagnostic
+                 .as_deref_mut()
+                 .and_then(|trace| trace.first_role.as_mut())
+@@ -2688,8 +2707,21 @@
+                 winner.map(|winner| (winner, focused, focused_lookup, focused_missed))
+             });
+             let mut explicit_job_opening = false;
+-            let live = if let Some((winner, focused, focused_lookup, focused_missed)) = &destination
+-            {
++            let live = if let Some(SelectedRow::Held(focused, key)) = &statement {
++                self.answer_with_lookup(
++                    focused,
++                    query_history,
++                    &compare_at,
++                    empty,
++                    &mut missed,
++                    None,
++                    retry,
++                    None,
++                    *key,
++                    None,
++                )
++            } else if let Some((winner, focused, focused_lookup, focused_missed)) = &destination {
++
+                 missed = *focused_missed;
+                 explicit_job_opening = focused[0] == post_home::JOB_FORM;
+                 if explicit_job_opening {
+@@ -2723,9 +2755,10 @@
+                     release_veto.or(veto),
+                 )
+             };
+-            let active_forms = destination
+-                .as_ref()
+-                .map_or(active_forms, |(_, forms, _, _)| forms);
++            let active_forms = match &statement {
++                Some(SelectedRow::Held(forms, _)) => forms,
++                _ => destination.as_ref().map_or(active_forms, |(_, forms, _, _)| forms),
++            };
+             if let Some(decision) = decision.filter(|decision| decision.index == 0) {
+                 if let Some(handoff) = diagnostic
+                     .as_deref_mut()
+@@ -2748,8 +2781,16 @@
+             } else {
+                 None
+             };
+-            let held = live.or(recovered);
+-            let fallback_read = if held.is_none() { fallback() } else { None };
++            let held = if matches!(statement, Some(SelectedRow::Ladder(..))) {
++                None
++            } else {
++                live.or(recovered)
++            };
++            let fallback_read = match statement {
++                Some(SelectedRow::Ladder(named, source, origin)) => Some((named, source, origin)),
++                _ if held.is_none() => fallback(),
++                _ => None,
++            };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
+             let relation_selected = relation_boundary
+                 .then(|| job_relation::Read::native(active_forms, held, fallback_read))
+--- a/crates/uor-r4-discrete/src/fact_source.rs
++++ b/crates/uor-r4-discrete/src/fact_source.rs
+@@ -31,6 +31,7 @@
+ pub struct BoundFact {
+     pub(super) role: FactRole,
+     pub(super) span: [usize; 2],
++    pub(super) completion: Option<super::statement_release::Completion>,
+ }
+ 
+ impl Asked {
+@@ -68,7 +69,7 @@
+                 if source.period != span[1] {
+                     return None;
+                 }
+-                bound = Some(BoundFact { role, span });
++                bound = Some(BoundFact { role, span, completion: None });
+             }
+         }
+         bound
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -18,6 +18,7 @@
+ };
+ use super::role_handoff::RoleHandoff;
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
++use super::statement_release::{self, Completion, ReleaseReceipt};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+ pub const JOB_OPENER: [u32; 3] = [2997, 1541, 435];
+@@ -211,6 +212,7 @@
+ }
+ 
+ pub struct CursorPass {
++    pub release_receipt: Option<ReleaseReceipt>,
+     pub discarded: bool,
+     pub exhaustion_retry: Option<serde_json::Value>,
+     pub terminal_swap: Option<serde_json::Value>,
+@@ -299,6 +301,8 @@
+ }
+ 
+ pub(super) struct CursorTrace {
++    release_receipt: Option<ReleaseReceipt>,
++    statement_next: Option<(super::BoundFact, usize)>,
+     pub(super) decode_end: DecodeEnd,
+     arm: CursorArm,
+     entry_cursor: EntryCursorMode,
+@@ -1401,6 +1405,7 @@
+                 event
+             });
+             passes.push(CursorPass {
++                release_receipt: trace.release_receipt,
+                 discarded,
+                 exhaustion_retry,
+                 terminal_check,
+@@ -1475,6 +1480,8 @@
+ impl CursorTrace {
+     fn new(arm: CursorArm) -> Self {
+         Self {
++            release_receipt: None,
++            statement_next: None,
+             decode_end: DecodeEnd::Cap,
+             arm,
+             entry_cursor: EntryCursorMode::Baseline,
+@@ -1714,6 +1721,42 @@
+         self.steps.first()
+     }
+ 
++    pub(super) fn statement_boundary(
++        &self,
++        prompt: &[u32],
++        decision: CursorDecision,
++    ) -> Option<(super::BoundFact, Completion)> {
++        let CursorArm::Fact(fact) = self.arm else { return None };
++        let completion = fact.completion?;
++        (self.release_receipt.is_none()
++            && statement_release::copied_first_period(fact, prompt, &self.steps, decision))
++            .then_some((fact, completion))
++    }
++
++    pub(super) fn record_statement_release(
++        &mut self,
++        receipt: ReleaseReceipt,
++        next: Option<super::BoundFact>,
++    ) {
++        self.statement_next = next.map(|next| (next, receipt.index));
++        self.release_receipt = Some(receipt);
++    }
++
++    pub(super) fn statement_forms(&self, forms: &[u32]) -> Option<Vec<u32>> {
++        let promoted = self.statement_next?.0.role.form();
++        let mut result = Vec::with_capacity(forms.len() + 1);
++        result.push(promoted);
++        result.extend(forms.iter().copied().filter(|&f| f != promoted));
++        Some(result)
++    }
++
++    fn active_fact(&self) -> Option<(super::BoundFact, usize)> {
++        self.statement_next.or_else(|| match self.arm {
++            CursorArm::Fact(fact) => Some((fact, 0)),
++            _ => None,
++        })
++    }
++
+     pub(super) fn begin_decision(
+         &mut self,
+         index: usize,
+@@ -2304,7 +2347,7 @@
+             }
+         }
+         let expected_copy = match (action, active_before, self.arm) {
+-            ("entry_latch", None, CursorArm::Fact(fact)) => Some(fact.span[0]),
++            ("entry_latch", None, CursorArm::Fact(_)) => self.active_fact().map(|(fact, _)| fact.span[0]),
+             ("continue", Some(active), CursorArm::Fact(_)) => active.checked_add(1),
+             (
+                 "entry_latch",
+@@ -2332,8 +2375,9 @@
+         bos: u32,
+         eos: u32,
+     ) -> (&'static str, Option<usize>) {
++        let fact = self.active_fact();
+         let (entry, continuation) = match self.arm {
+-            CursorArm::Fact(fact) => (Some(fact.span[0]), true),
++            CursorArm::Fact(_) => (fact.map(|(fact, _)| fact.span[0]), true),
+             CursorArm::Promoted => return ("disabled", None),
+             CursorArm::Current => return self.current(named, entering, &tokens[..start]),
+             CursorArm::Entry(source) => (Some(source), false),
+@@ -2352,10 +2396,10 @@
+         let (source, action) = if let Some(active) = self.active.take() {
+             (active.checked_add(1), "continue")
+         } else {
+-            let opener = match self.arm {
+-                CursorArm::Fact(fact) => fact.role.opener(),
+-                _ => &JOB_OPENER,
+-            };
++            let (opener, opener_offset) = fact.map_or((&JOB_OPENER[..], 0), |(fact, offset)| {
++                (fact.role.opener(), offset)
++            });
++            let reply = &reply[opener_offset..];
+             if reply.len() < opener.len() {
+                 return ("before_slot", None);
+             }
+@@ -2374,7 +2418,7 @@
+         let Some(source) = source else {
+             return ("source_missing", None);
+         };
+-        if matches!(self.arm, CursorArm::Fact(fact) if source > fact.span[1]) {
++        if fact.is_some_and(|(fact, _)| source > fact.span[1]) {
+             return ("source_boundary", Some(source));
+         }
+         let Some(&token) = prompt.get(source) else {
+--- a/crates/uor-r4-integer/src/bin/factbind/serving.rs
++++ b/crates/uor-r4-integer/src/bin/factbind/serving.rs
+@@ -7,12 +7,13 @@
+ };
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+-    CursorArm, DirectRetryEvidencePolicy, FactRole, OpeningProbe, ThirdPeriodPolicy, NO_WORD,
++    CursorArm, DirectRetryEvidencePolicy, FactRole, OpeningProbe, Pending, ReleaseRoute,
++    ThirdPeriodPolicy, NO_WORD,
+ };
+ 
+ pub type Result<T> = std::result::Result<T, Box<dyn Error>>;
+ 
+-#[derive(Deserialize, Serialize)]
++#[derive(Deserialize, Serialize, Copy, Clone)]
+ pub struct Sources {
+     pub job: Option<[usize; 2]>,
+     pub home: Option<[usize; 2]>,
+@@ -77,12 +78,28 @@
+     supplied_role: Option<FactRole>,
+     supplied_sources: Option<&Sources>,
+ ) -> Result<Binding> {
++    serve_release(model, prompt, limit, supplied_role, supplied_sources, None)
++}
++
++pub fn validate(model: &IntegerDiscreteModel) -> Result<()> {
+     if model.artifact_sha256() != "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302"
+         || model.question_reader_sha256()
+             != Some("9db7e8348bb0bdadee7502a35716d39dacb8e9c25e57f76338fe3fea91e1227b")
+     {
+         return Err("unexpected artifact or held rows".into());
+     }
++    Ok(())
++}
++
++pub fn serve_release(
++    model: &IntegerDiscreteModel,
++    prompt: &[u32],
++    limit: usize,
++    supplied_role: Option<FactRole>,
++    supplied_sources: Option<&Sources>,
++    completion: Option<(Pending, ReleaseRoute)>,
++) -> Result<Binding> {
++    validate(model)?;
+     if prompt.len() > model.shape().context as usize
+         || prompt.iter().any(|&t| t >= model.shape().vocabulary)
+     {
+@@ -94,7 +111,7 @@
+         None
+     };
+     let role = supplied_role.or_else(|| inferred.as_ref()?.role);
+-    let sources = supplied_sources.or_else(|| inferred.as_ref().map(|r| &r.sources));
++    let sources = supplied_sources.or_else(|| inferred.as_ref().map(|r| &r.sources)).copied();
+     let span = role.and_then(|r| sources?.select(r));
+     let mut result = Binding {
+         role,
+@@ -116,6 +133,15 @@
+         result.status = "invalid_user_span";
+         return Ok(result);
+     };
++    let fact = if let Some((pending, route)) = completion {
++        let next = pending.role().and_then(|next| {
++            let span = sources?.select(next)?;
++            held.asked.bind_fact(prompt, next, span)
++        });
++        fact.with_completion(pending, next, route)
++    } else {
++        fact
++    };
+     result.status = "admitted";
+     let form = role.form();
+     result.forms.push(form);
+@@ -143,6 +169,9 @@
+         None,
+     );
+     for p in passes {
++        if p.release_receipt.as_ref().is_some_and(|r| !r.matches_emission(&p.steps)) {
++            return Err("selected release receipt differs from emitted row".into());
++        }
+         let mut steps = Vec::with_capacity(p.steps.len());
+         if p.reply.len() != p.steps.len() {
+             return Err("step/reply count mismatch".into());
+@@ -172,12 +201,16 @@
+         }
+         result.terminal = p.terminal;
+         result.reply.clone_from(&p.reply);
+-        result.passes.push(json!({
++        let mut pass = json!({
+             "discarded":p.discarded,"empty_read":p.empty_read,"missed":p.missed,"unresolved_missed":p.unresolved_missed,
+             "terminal":p.terminal,"reply":p.reply,"steps":steps,"exhaustion":p.exhaustion,
+             "mismatch_retry":p.mismatch_retry,"exhaustion_retry":p.exhaustion_retry,"preemit":p.preemit,
+             "miss_events":p.miss_events,"retry_policy":p.retry_policy,
+-        }));
++        });
++        if completion.is_some() {
++            pass["release_receipts"] = json!(p.release_receipt.into_iter().collect::<Vec<_>>());
++        }
++        result.passes.push(pass);
+     }
+     Ok(result)
+ }
+--- a/docs/labs/question-causal-state/direct-retry/Cargo.toml
++++ b/docs/labs/question-causal-state/direct-retry/Cargo.toml
+@@ -10,6 +10,9 @@
+ [[bin]]
+ name = "factbind-batch"
+ path = "../../../../crates/uor-r4-integer/src/bin/factbind/batch.rs"
++[[bin]]
++name = "statement-release"
++path = "../../../../crates/uor-r4-integer/src/bin/statement_release/batch.rs"
+ [dependencies]
+ uor-r4-integer = { path = "../../../../crates/uor-r4-integer", features = ["reader-serving"] }
+ serde = { version = "1", features = ["derive"] }
