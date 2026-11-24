@@ -83,3 +83,11 @@ Byte-identical to Runs 1–2 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 ## Minimum test power
 
 - Held-out `val.jsonl` (`440` unseen prompts: `340` tool/build `95% CI <= 2.9 pp`; `100` Chat across `20` disjoint topics × `5` phrasings `95% CI <= 4.3 pp`) plus `576 >= 512` `DenseExact` parity positions (`16 × 36`) and `12` OOD general prompts inside `recompile_holo_v13`.
+
+## Fitness review
+
+TEST FITNESS: FIT — reviewed at bd14425f8c3c9fef6cea4a343642d9816428b961 by fresh-context research subagent 85ef6380-4be2-4788-b8d7-2851f296cf53.
+
+Non-blocking execution notes from FIT review (no change to `v3.2` spec or bars):
+- At telemetry step `0.50` (`opt_step=75` of `150`, `W=12`), the exact cosine scheduler LR is `9.089e-5` (cosmetic `1.12e-4` typo above has no execution effect; checkpoint candidates `{0.75, 0.875, 1.00}` are `2.81e-5`, `7.37e-6`, `0.0`). On `foundry_v13_receipt.json`, `0.157731` is exact `quantile(0.50)` (`ood_08_http`), middle-two mean `0.1559155`; and `diag_v5/train.log` ran `epochs=2` restoring `best_epoch=1`.
+- If the optional Bar #4a no-`--calib-file` diagnostic recompile runs, pass explicit `--out-weights-dir /workspace/d91-out/v13_weights_nocalib`, `--out-receipt /workspace/d91-out/foundry_v13_receipt_nocalib.json`, and `--pieces-dir /workspace/d91-out/v13_pieces_nocalib` (plus `--cache-dir`, `--hf-repo`, `--mirror-url`, `--promote-down-int8`). Keep `--max-new-tokens 448` explicit on `--mode eval` and `--mirror-url ...weights-v13-qwen3-1.7b-foundry` explicit on `--mode pack`.
