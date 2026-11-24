@@ -5,7 +5,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 ## What did not work
 
 - **D91 Run 7 (`d91-foundry-17b-v7`, `v3.5`, `vast-62341307`, `uptime_s: 1302` @ `$0.508/h` = `$0.1837`) passed Bar #1 WAT (`compute_float_ops: 0`), reached a Run 1–7 best BF16 Bar #2 (**`98.82%`** = `336/340`) and lowest `total_failures: 10`, then halted cleanly at Stop Gate #1 missing BF16 Bar #3 by 1 item (`94.0%` = `94/100 < 95.0%`):**
-  - Raising `--kl-anchor-weight` down to `0.25` resolved Run 6's `1:1` SFT stall (`val_loss_chat: 2.78726 -> 3.07777`, `anchor_val_kl_first: 0.040735`, `<prism-write>: 52/52 = 100.0%`, `<tool_call>: 284/288`).
+  - Lowering `--kl-anchor-weight` from `1.0` to `0.25` resolved Run 6's `1:1` SFT stall (`val_loss_chat: 2.78726 -> 3.07777`, `anchor_val_kl_first: 0.040735`, `<prism-write>: 52/52 = 100.0%`, `<tool_call>: 284/288`).
   - However, raising `--label-smoothing` from `0.02` to `0.05` across Qwen3's `151,936`-token bilingual vocabulary triggered **`2` partial-UTF-8 `U+FFFD` (`\ufffd`) byte-fallback glitches** inside English Chat sentences (`val_ch_016`: ``"so\ufffd\ufffd证 that file pieces"``, `val_ch_070`: ``"can\ufffd\ufffd证 output integrity"`` — both splitting `"验证"`), failing Bar #3 at `94/100` (`total_failures: 10`, also `val_ch_025, 027, 045` `missing_expected_keyword` and `val_ch_048` `too_few_words:37` [`36` words]).
   - An exact cross-run audit of `results_v3_run1..7/d91-out/lora_predictions.jsonl` confirmed **`0/2,640`** validation outputs across Runs 1–6 (`label_smoothing = 0.02`: `\ufffd = 0` in all 6 runs, `cjk = 0, 10, 0, 3, 9, 0`) ever emitted `\ufffd`, whereas Run 7 (`label_smoothing = 0.05`) emitted `2/440` (`cjk = 10`, `\ufffd = 2`).
   - Run 7 halted cleanly at Stop Gate #1 before `recompile_holo_v13` (`run7_meta.json`: `stop_gate: "gate1_bf16"`, `active_mode: "none"`), archived diagnostics locally, and tore down (`Running: 0 pod(s)`).
@@ -18,7 +18,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
   - Left `train_foundry_lora_v3.py`..`v3_5.py`, `generate_foundry_sft_v3.py`, `eval_foundry_v13_v3.py`, `foundry_schemas_v2.json`, `foundry_v13_eval_pack_v2.rs`, `patch_recompile.py`, and held-out `val.jsonl` (`06814bd9...`, `N = 440`) 100% unchanged.
 - **Pre-registered Run 8 (`d91-foundry-17b-v8`) under Charter §4.5 (`docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-28/`):**
   - [`ORDER.md`](ORDER.md) (`4,025 B <= 4,096 B`, committed alone first at `c10188d80`).
-  - [`PREP.md`](PREP.md): Pinned surgical Run 8 CLI tuning on untouched `v3/train_foundry_lora_v3_5.py` (`--label-smoothing 0.02` restoring the `0/2,640` `\ufffd` setting, `--kl-anchor-weight 0.30`, `--weight-decay 0.025`, `--lr 1.35e-4` with exact `∫lr = 0.015187500`, and `--skip-baseline` reusing verified baseline `a1ba2937...`), explicit `--mode eval` & `--logits /workspace/d91-out/teacher_parity_logits.bin` on Bar #4b, unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` compile, `2.0h / <= $1.00` ceiling inside `$1.3621` remaining D91 headroom, and `PENDING` non-author FIT review.
+  - [`PREP.md`](PREP.md): Pinned surgical Run 8 CLI tuning on untouched `v3/train_foundry_lora_v3_5.py` (`--label-smoothing 0.02` restoring the `0/2,640` `\ufffd` setting, `--kl-anchor-weight 0.30`, `--weight-decay 0.025`, `--lr 1.35e-4` with exact `∫lr = 0.015187500`, and `--skip-baseline` reusing verified baseline `a1ba2937...`), explicit `--mode eval` & `--logits /workspace/d91-out/teacher_parity_logits.bin` on Bar #4b, unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` compile, `2.0h / <= $1.00` ceiling inside `$1.3621` remaining D91 headroom, and non-author `TEST FITNESS: FIT` signoff (`a6f4a13ef` by `597c4007-4c60-4e37-8a16-1d5e055c46cb`).
 
 ## Measurements
 
@@ -37,6 +37,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 - `python3 -B -m py_compile local/antigravity/d90-foundry-lora/v3/train_foundry_lora_v3_5.py` — PASS (`0` errors).
 - `python3 -B local/antigravity/d90-foundry-lora/v3/eval_foundry_v13_v3.py --self-test` — PASS (`2400/440`, `0` overlap, `100.0%` gold).
 - `/Users/casey.allard/uor-r4/scripts/pod/uor-pod status` (from main checkout) — `Running: 0 pod(s) ($0/h of $8.00/h)`.
+- `597c4007-4c60-4e37-8a16-1d5e055c46cb` (`pro` non-author FIT review at `a6f4a13efacb6b65579e4332ba4dbed21247ebfd`) — `TEST FITNESS: FIT`.
 - `uor-harness check --staged`, `uor-harness check --only prep arena briefing budget harness mistakes prlint receipts`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --base origin/main --head HEAD --local` inside `.worktrees/antigravity-studio-phase5-d91-r8-prep`.
 
 ## Skills used

@@ -88,4 +88,8 @@ Byte-identical to Runs 1–7 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 
 ## Fitness review
 
-PENDING — awaiting fresh-context non-author `pro` FIT review.
+TEST FITNESS: FIT — reviewed at a6f4a13efacb6b65579e4332ba4dbed21247ebfd by fresh-context research subagent 597c4007-4c60-4e37-8a16-1d5e055c46cb.
+
+Non-blocking execution notes from FIT review (no change to Run 8 spec or bars):
+- Pass required `--data-dir /workspace/d91-data --out-dir /workspace/d91-out --schemas /workspace/d91-scripts/foundry_schemas_v2.json` alongside Step 3's tuned `v3/train_foundry_lora_v3_5.py` CLI flags.
+- Execute `./scripts/pod/uor-pod` from the main checkout `/Users/casey.allard/uor-r4`.
