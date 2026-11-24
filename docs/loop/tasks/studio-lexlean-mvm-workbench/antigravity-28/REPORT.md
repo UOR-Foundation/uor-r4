@@ -18,7 +18,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
   - Left `train_foundry_lora_v3.py`..`v3_5.py`, `generate_foundry_sft_v3.py`, `eval_foundry_v13_v3.py`, `foundry_schemas_v2.json`, `foundry_v13_eval_pack_v2.rs`, `patch_recompile.py`, and held-out `val.jsonl` (`06814bd9...`, `N = 440`) 100% unchanged.
 - **Pre-registered Run 8 (`d91-foundry-17b-v8`) under Charter §4.5 (`docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-28/`):**
   - [`ORDER.md`](ORDER.md) (`4,085 B <= 4,096 B`, committed alone first at `c10188d80`).
-  - [`PREP.md`](PREP.md): Pinned surgical Run 8 CLI tuning on untouched `v3/train_foundry_lora_v3_5.py` (`--label-smoothing 0.02` restoring Runs 2–6's `0/2,200` `\ufffd` setting [`0/2,640` across Runs 1–6], `--kl-anchor-weight 0.30`, `--weight-decay 0.025`, `--lr 1.35e-4` with exact `∫lr = 0.015187500`, and `--skip-baseline` reusing verified baseline `a1ba2937...`), explicit `--mode eval` & `--logits /workspace/d91-out/teacher_parity_logits.bin` on Bar #4b, unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` compile, `2.0h / <= $1.00` ceiling inside `$1.3621` remaining D91 headroom, and non-author `TEST FITNESS: FIT` signoff (`a6f4a13ef` by `597c4007-4c60-4e37-8a16-1d5e055c46cb`).
+  - [`PREP.md`](PREP.md): Pinned surgical Run 8 CLI tuning on untouched `v3/train_foundry_lora_v3_5.py` (`--label-smoothing 0.02` restoring Runs 2–6's `0/2,200` `\ufffd` setting [`0/2,640` across Runs 1–6], `--kl-anchor-weight 0.30`, `--weight-decay 0.025`, `--lr 1.35e-4` with exact `∫lr = 0.015187500`, and `--skip-baseline` reusing verified baseline `a1ba2937...`), explicit `--mode eval` & `--logits /workspace/d91-out/teacher_parity_logits.bin` on Bar #4b, unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` compile, `2.0h / <= $1.00` ceiling inside `$1.3621` remaining D91 headroom, and non-author `TEST FITNESS: FIT` signoff (`3d2214aee` by `597c4007-4c60-4e37-8a16-1d5e055c46cb`).
 
 ## Measurements
 
@@ -37,7 +37,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 - `python3 -B -m py_compile local/antigravity/d90-foundry-lora/v3/train_foundry_lora_v3_5.py` — PASS (`0` errors).
 - `python3 -B local/antigravity/d90-foundry-lora/v3/eval_foundry_v13_v3.py --self-test` — PASS (`2400/440`, `0` overlap, `100.0%` gold).
 - `/Users/casey.allard/uor-r4/scripts/pod/uor-pod status` (from main checkout) — `Running: 0 pod(s) ($0/h of $8.00/h)`.
-- `597c4007-4c60-4e37-8a16-1d5e055c46cb` (`pro` non-author FIT review at `a6f4a13efacb6b65579e4332ba4dbed21247ebfd`) — `TEST FITNESS: FIT`.
+- `597c4007-4c60-4e37-8a16-1d5e055c46cb` (`pro` non-author FIT review at `3d2214aeee0354e257f1f03269b27e7fb528fc0e`) — `TEST FITNESS: FIT`.
 - `uor-harness check --staged`, `uor-harness check --only prep arena briefing budget harness mistakes prlint receipts`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --base origin/main --head HEAD --local` inside `.worktrees/antigravity-studio-phase5-d91-r8-prep`.
 
 ## Skills used
