@@ -1,0 +1,182 @@
+{
+  "all": {
+    "attempted": 128,
+    "reached": 88,
+    "asked_present": 64,
+    "asked_missing": 24,
+    "literal": 2,
+    "original_source_eos": 2,
+    "both_original_pairs": 0,
+    "alternate_source_eos": 0,
+    "initial_source_eos": 2,
+    "source_wrong_despite_literal": 0,
+    "correct_role": 88,
+    "wrong_role": 0,
+    "no_role": 0,
+    "correct_binding_on_present": 24,
+    "correct_binding_writer_failed": 22,
+    "selected_binding": [
+      {
+        "key": "correct_absence",
+        "count": 10
+      },
+      {
+        "key": "exact",
+        "count": 24
+      },
+      {
+        "key": "missing_span",
+        "count": 26
+      },
+      {
+        "key": "other",
+        "count": 20
+      },
+      {
+        "key": "rival",
+        "count": 8
+      }
+    ],
+    "admission": [
+      {
+        "key": "admitted",
+        "count": 52
+      },
+      {
+        "key": "missing_span",
+        "count": 36
+      }
+    ],
+    "abstained": 36,
+    "answerable_abstain": 26,
+    "missing_abstain": 10,
+    "missing_abstain_confirmed": 10,
+    "misbound_abstained": 0,
+    "wrong_role_abstained": 0,
+    "source_unavailable_abstained": 36,
+    "missing_emitted": 14,
+    "returned_eos": 20,
+    "retries": 42,
+    "emitted_steps_all_attempts": 943
+  },
+  "by_request": [
+    {
+      "role": "home",
+      "totals": {
+        "attempted": 64,
+        "reached": 44,
+        "asked_present": 34,
+        "asked_missing": 10,
+        "literal": 2,
+        "original_source_eos": 2,
+        "both_original_pairs": 0,
+        "alternate_source_eos": 0,
+        "initial_source_eos": 2,
+        "source_wrong_despite_literal": 0,
+        "correct_role": 44,
+        "wrong_role": 0,
+        "no_role": 0,
+        "correct_binding_on_present": 12,
+        "correct_binding_writer_failed": 10,
+        "selected_binding": [
+          {
+            "key": "correct_absence",
+            "count": 4
+          },
+          {
+            "key": "exact",
+            "count": 12
+          },
+          {
+            "key": "missing_span",
+            "count": 20
+          },
+          {
+            "key": "rival",
+            "count": 8
+          }
+        ],
+        "admission": [
+          {
+            "key": "admitted",
+            "count": 20
+          },
+          {
+            "key": "missing_span",
+            "count": 24
+          }
+        ],
+        "abstained": 24,
+        "answerable_abstain": 20,
+        "missing_abstain": 4,
+        "missing_abstain_confirmed": 4,
+        "misbound_abstained": 0,
+        "wrong_role_abstained": 0,
+        "source_unavailable_abstained": 24,
+        "missing_emitted": 6,
+        "returned_eos": 10,
+        "retries": 10,
+        "emitted_steps_all_attempts": 222
+      }
+    },
+    {
+      "role": "job",
+      "totals": {
+        "attempted": 64,
+        "reached": 44,
+        "asked_present": 30,
+        "asked_missing": 14,
+        "literal": 0,
+        "original_source_eos": 0,
+        "both_original_pairs": 0,
+        "alternate_source_eos": 0,
+        "initial_source_eos": 0,
+        "source_wrong_despite_literal": 0,
+        "correct_role": 44,
+        "wrong_role": 0,
+        "no_role": 0,
+        "correct_binding_on_present": 12,
+        "correct_binding_writer_failed": 12,
+        "selected_binding": [
+          {
+            "key": "correct_absence",
+            "count": 6
+          },
+          {
+            "key": "exact",
+            "count": 12
+          },
+          {
+            "key": "missing_span",
+            "count": 6
+          },
+          {
+            "key": "other",
+            "count": 20
+          }
+        ],
+        "admission": [
+          {
+            "key": "admitted",
+            "count": 32
+          },
+          {
+            "key": "missing_span",
+            "count": 12
+          }
+        ],
+        "abstained": 12,
+        "answerable_abstain": 6,
+        "missing_abstain": 6,
+        "missing_abstain_confirmed": 6,
+        "misbound_abstained": 0,
+        "wrong_role_abstained": 0,
+        "source_unavailable_abstained": 12,
+        "missing_emitted": 8,
+        "returned_eos": 10,
+        "retries": 32,
+        "emitted_steps_all_attempts": 721
+      }
+    }
+  ]
+}

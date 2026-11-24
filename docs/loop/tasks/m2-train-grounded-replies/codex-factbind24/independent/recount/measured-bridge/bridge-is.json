@@ -1,0 +1,154 @@
+{
+  "all": {
+    "attempted": 128,
+    "reached": 128,
+    "asked_present": 96,
+    "asked_missing": 32,
+    "literal": 34,
+    "original_source_eos": 34,
+    "both_original_pairs": 2,
+    "alternate_source_eos": 0,
+    "initial_source_eos": 34,
+    "source_wrong_despite_literal": 0,
+    "correct_role": 128,
+    "wrong_role": 0,
+    "no_role": 0,
+    "correct_binding_on_present": 96,
+    "correct_binding_writer_failed": 62,
+    "selected_binding": [
+      {
+        "key": "correct_absence",
+        "count": 32
+      },
+      {
+        "key": "exact",
+        "count": 96
+      }
+    ],
+    "admission": [
+      {
+        "key": "admitted",
+        "count": 96
+      },
+      {
+        "key": "missing_span",
+        "count": 32
+      }
+    ],
+    "abstained": 32,
+    "answerable_abstain": 0,
+    "missing_abstain": 32,
+    "missing_abstain_confirmed": 32,
+    "misbound_abstained": 0,
+    "wrong_role_abstained": 0,
+    "source_unavailable_abstained": 32,
+    "missing_emitted": 0,
+    "returned_eos": 55,
+    "retries": 44,
+    "emitted_steps_all_attempts": 3321
+  },
+  "by_request": [
+    {
+      "role": "home",
+      "totals": {
+        "attempted": 64,
+        "reached": 64,
+        "asked_present": 48,
+        "asked_missing": 16,
+        "literal": 10,
+        "original_source_eos": 10,
+        "both_original_pairs": 0,
+        "alternate_source_eos": 0,
+        "initial_source_eos": 10,
+        "source_wrong_despite_literal": 0,
+        "correct_role": 64,
+        "wrong_role": 0,
+        "no_role": 0,
+        "correct_binding_on_present": 48,
+        "correct_binding_writer_failed": 38,
+        "selected_binding": [
+          {
+            "key": "correct_absence",
+            "count": 16
+          },
+          {
+            "key": "exact",
+            "count": 48
+          }
+        ],
+        "admission": [
+          {
+            "key": "admitted",
+            "count": 48
+          },
+          {
+            "key": "missing_span",
+            "count": 16
+          }
+        ],
+        "abstained": 16,
+        "answerable_abstain": 0,
+        "missing_abstain": 16,
+        "missing_abstain_confirmed": 16,
+        "misbound_abstained": 0,
+        "wrong_role_abstained": 0,
+        "source_unavailable_abstained": 16,
+        "missing_emitted": 0,
+        "returned_eos": 26,
+        "retries": 0,
+        "emitted_steps_all_attempts": 1520
+      }
+    },
+    {
+      "role": "job",
+      "totals": {
+        "attempted": 64,
+        "reached": 64,
+        "asked_present": 48,
+        "asked_missing": 16,
+        "literal": 24,
+        "original_source_eos": 24,
+        "both_original_pairs": 0,
+        "alternate_source_eos": 0,
+        "initial_source_eos": 24,
+        "source_wrong_despite_literal": 0,
+        "correct_role": 64,
+        "wrong_role": 0,
+        "no_role": 0,
+        "correct_binding_on_present": 48,
+        "correct_binding_writer_failed": 24,
+        "selected_binding": [
+          {
+            "key": "correct_absence",
+            "count": 16
+          },
+          {
+            "key": "exact",
+            "count": 48
+          }
+        ],
+        "admission": [
+          {
+            "key": "admitted",
+            "count": 48
+          },
+          {
+            "key": "missing_span",
+            "count": 16
+          }
+        ],
+        "abstained": 16,
+        "answerable_abstain": 0,
+        "missing_abstain": 16,
+        "missing_abstain_confirmed": 16,
+        "misbound_abstained": 0,
+        "wrong_role_abstained": 0,
+        "source_unavailable_abstained": 16,
+        "missing_emitted": 0,
+        "returned_eos": 29,
+        "retries": 44,
+        "emitted_steps_all_attempts": 1801
+      }
+    }
+  ]
+}
