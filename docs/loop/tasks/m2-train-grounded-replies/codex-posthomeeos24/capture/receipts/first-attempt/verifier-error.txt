@@ -1,0 +1,5 @@
+jq: error (at reference.json:1): Cannot iterate over boolean (true)
+The stock capture and the Rust reference completed. The jq cross-check
+stopped before packet sealing. Wick preserved the original design, scripts,
+physical references and all raw files for comparison with the corrected
+capture.

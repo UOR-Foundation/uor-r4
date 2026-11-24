@@ -1,0 +1,6 @@
+evidence.tar.zst: OK
+Reproduced the independently authored grader and separate token/address recount from the portable archive.
+5510589 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-posthomerelease-archive/evidence.tar.zst
+1176 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-posthomerelease-archive/files.txt
+bd9ae2150e114be4ca2d2176510613f7a53df4d1629fa5a2d304d12f823989c2  evidence.tar.zst
+Each archived member is byte-identical to the Wick original. Recount reproduced all decisions from the unpacked raw streams.

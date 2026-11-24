@@ -1,0 +1,18 @@
+[
+  "positive exact two sentences and actual EOS",
+  "positive exact third source span and actual EOS",
+  "authentic but early EOS damages the third request",
+  "exhaustion at the right boundary is a missing EOS",
+  "false EOS terminal metadata rejected",
+  "same token at the wrong physical job address stays literal only",
+  "same-token wrong-address trigger rejected",
+  "correct literal period at the first span cannot close the second span",
+  "second-period crossing trigger rejected",
+  "wrong supplied direction rejected",
+  "premature receipt rejected",
+  "duplicated receipt rejected",
+  "wrong saved row rejected",
+  "row without observed EOS slot rejected",
+  "changed native pre-release word rejected",
+  "changed live history at the allowed lookup rejected"
+]
