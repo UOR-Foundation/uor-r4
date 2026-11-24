@@ -1,0 +1,209 @@
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -2,7 +2,7 @@
+ use super::first_role::FirstRoleTrace;
+ use super::form_order::{FormOrder, FormOrderMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
+-use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
++use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace, HOME_OPENER};
+ use super::home_handoff::{HomeHandoff, HomeHandoffMode, HomeSeed};
+ use super::home_release::{HomeFactorial, HomeSpan};
+ use super::instruction_carry::{source_finish::SourceFinish, InstructionCarry};
+@@ -119,6 +119,9 @@
+     Evidence,
+     Both,
+     AssistantRival,
++    AssistantSpan,
++    AssistantSpanRival,
++    AssistantSpanStale,
+     EvidenceRival,
+     EvidenceStale,
+ }
+@@ -170,6 +173,7 @@
+     pub assistant_next: Vec<AssistantNextDecision>,
+     pub job_open: Option<serde_json::Value>,
+     pub assistant_successor: Option<serde_json::Value>,
++    pub assistant_span: Option<serde_json::Value>,
+     pub job_evidence: Option<serde_json::Value>,
+     pub opening_reads: Vec<serde_json::Value>,
+ }
+@@ -187,6 +191,14 @@
+     pub action: &'static str,
+     pub decision: CursorDecision,
+     pub release_armed: bool,
++}
++
++struct OpenerCursor {
++    turn_start: usize,
++    turn_end: usize,
++    live_index: usize,
++    live_source: usize,
++    endpoint_source: usize,
+ }
+ 
+ pub(super) struct CursorTrace {
+@@ -222,6 +234,8 @@
+     opening_probe: OpeningProbe,
+     verified_open: Option<(usize, Named)>,
+     assistant_successor: Option<serde_json::Value>,
++    span_cursor: Option<OpenerCursor>,
++    assistant_span: Option<serde_json::Value>,
+     job_open_rival: Option<bool>,
+     job_open: Option<serde_json::Value>,
+     pub(super) opening_reads: Vec<serde_json::Value>,
+@@ -1072,6 +1086,7 @@
+                 job_open: trace.job_open,
+                 job_evidence,
+                 assistant_successor: trace.assistant_successor,
++                assistant_span: trace.assistant_span,
+                 opening_reads: trace.opening_reads,
+                 assistant_next: trace.assistant_next,
+             });
+@@ -1137,6 +1152,8 @@
+             opening_probe: OpeningProbe::Off,
+             verified_open: None,
+             assistant_successor: None,
++            span_cursor: None,
++            assistant_span: None,
+             job_open: None,
+             job_open_rival: None,
+             opening_reads: Vec::new(),
+@@ -1498,7 +1515,8 @@
+         &mut self, decision: CursorDecision, at: &Place, native: Named,
+         realized: Named, bos: u32, eos: u32,
+     ) -> Option<Named> {
+-        if !matches!(self.opening_probe, OpeningProbe::Assistant | OpeningProbe::Both | OpeningProbe::AssistantRival)
++        if !matches!(self.opening_probe, OpeningProbe::Assistant | OpeningProbe::Both | OpeningProbe::AssistantRival
++            | OpeningProbe::AssistantSpan | OpeningProbe::AssistantSpanRival | OpeningProbe::AssistantSpanStale)
+             || self.verified_open.is_none() || native != realized || native.token != 617
+         {
+             return None;
+@@ -1546,9 +1564,82 @@
+             "expected_token":next.map(|word| word.token),"offered_source":offered.and_then(|word| word.source),
+             "offered_token":offered.map(|word| word.token),"status":status,
+         }));
++        if status == "latched" && next.is_some_and(|word| word.token == HOME_OPENER[1])
++            && matches!(self.opening_probe, OpeningProbe::AssistantSpan | OpeningProbe::AssistantSpanRival | OpeningProbe::AssistantSpanStale)
++        {
++            self.span_cursor = Some(OpenerCursor {
++                turn_start: start, turn_end: end, live_source: expected_source,
++                endpoint_source: expected_source.checked_add(1)?, live_index: decision.index,
++            });
++        }
+         offered.filter(|_| status == "latched")
+     }
+ 
++    fn consume_opener_endpoint(
++        &mut self, decision: CursorDecision, at: &Place, native: Named, realized: Named,
++        bos: u32, eos: u32,
++    ) -> Option<Named> {
++        // Take the one-step lease even on refusal. The following value has no span cursor.
++        let cursor = self.span_cursor.take()?;
++        let CursorArm::Combined(job) = self.arm else { return None };
++        let prompt = at.tokens.get(..at.start)?;
++        let prior = self.steps.last()?;
++        let offered_index = if self.opening_probe == OpeningProbe::AssistantSpanStale {
++            cursor.live_index
++        } else {
++            decision.index
++        };
++        let span_verified = super::assistant_next::previous_assistant(prompt, bos, eos, job)
++            == Some((cursor.turn_start, cursor.turn_end))
++            && cursor.turn_start >= at.floor && cursor.endpoint_source < cursor.turn_end
++            && prompt.get(cursor.turn_start..=cursor.endpoint_source) == Some(&HOME_OPENER)
++            && cursor.turn_start.checked_add(1) == Some(cursor.live_source)
++            && cursor.live_source.checked_add(1) == Some(cursor.endpoint_source)
++            && prior.decision.index == cursor.live_index && prior.action == "assistant_next"
++            && prior.raw[21] as usize == cursor.live_source && prior.raw[22] == HOME_OPENER[1]
++            && at.tokens.get(at.start..)?.ends_with(&HOME_OPENER[..2])
++            && at.tokens.len() == at.start.checked_add(decision.index)?
++            && decision.incoming_cursor == Some(cursor.live_source)
++            && decision.lookup_cursor == Some(cursor.live_source) && at.cursor == Some(cursor.live_source)
++            && native == realized;
++        let original = span_verified.then(|| super::Entry::Next.name(at)).flatten();
++        let offered = if self.opening_probe == OpeningProbe::AssistantSpanRival {
++            super::instruction_carry::current_content(prompt, bos, eos).and_then(|(base, user)| {
++                let offset = user.windows(2).position(|words| words == &HOME_OPENER[1..])?;
++                let endpoint = base.checked_add(offset)?.checked_add(1)?;
++                super::job_relation::read_from(at, endpoint).map(|(word, _)| word)
++            })
++        } else {
++            original
++        };
++        let status = if cursor.live_index.checked_add(1) != Some(offered_index)
++            || decision.index != offered_index
++        {
++            "stale"
++        } else if !original.is_some_and(|word| word.source == Some(cursor.endpoint_source)
++            && word.token == HOME_OPENER[2])
++        {
++            "source_unverified"
++        } else {
++            match offered {
++                None => "rival_unavailable",
++                Some(word) if word.token != HOME_OPENER[2] => "source_unverified",
++                Some(word) if Some(word) != original => "wrong_address",
++                Some(_) => "latched",
++            }
++        };
++        self.assistant_span = Some(serde_json::json!({
++            "index":decision.index, "live_index":cursor.live_index, "offered_index":offered_index,
++            "turn_start":cursor.turn_start, "turn_end":cursor.turn_end,
++            "live_source":cursor.live_source, "endpoint_source":cursor.endpoint_source,
++            "incoming_cursor":decision.incoming_cursor, "lookup_cursor":decision.lookup_cursor,
++            "expected_token":HOME_OPENER[2], "native_token":native.token, "native_source":native.source,
++            "offered_source":offered.and_then(|word| word.source), "offered_token":offered.map(|word| word.token),
++            "span_verified":span_verified, "status":status, "released":status == "latched",
++        }));
++        offered.filter(|_| status == "latched")
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn step_with_fourth(
+         &mut self,
+@@ -1587,7 +1678,13 @@
+         } else {
+             self.select(named, tokens, start, at.cursor, bos, eos)
+         };
+-        let assistant_next = assistant_next.or_else(|| {
++        let endpoint = if assistant_next.is_none() && !native_exhausted {
++            self.consume_opener_endpoint(decision, at, proposal, *named, bos, eos)
++        } else {
++            self.span_cursor = None;
++            None
++        };
++        let assistant_next = assistant_next.or(endpoint).or_else(|| {
+             if native_exhausted { None } else { self.duplicate_assistant_successor(decision, at, proposal, *named, bos, eos) }
+         });
+         if let Some(replacement) = assistant_next {
+@@ -1675,7 +1772,7 @@
+             (action, replacement.source)
+         } else if let Some(replacement) = assistant_next {
+             *named = replacement;
+-            ("assistant_next", replacement.source)
++            (if endpoint.is_some() { "assistant_span_endpoint" } else { "assistant_next" }, replacement.source)
+         } else if retry_seeded {
+             ("retry_home_seed", named.source)
+         } else if handoff {
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -374,6 +374,9 @@
+         });
+         if let Some(event) = pass.assistant_successor {
+             value["assistant_successor"] = event;
++        }
++        if let Some(event) = pass.assistant_span {
++            value["assistant_span"] = event;
+         }
+         if let Some(event) = pass.job_evidence {
+             value["job_evidence"] = event;
+@@ -525,6 +528,9 @@
+     }
+     let (probe, base_mode) = match args[2].as_str() {
+         "pending-assistant-next" => (OpeningProbe::Assistant, "pending-job-open-seed"),
++        "pending-assistant-span" => (OpeningProbe::AssistantSpan, "pending-job-open-seed"),
++        "pending-assistant-span-rival" => (OpeningProbe::AssistantSpanRival, "pending-job-open-seed"),
++        "pending-assistant-span-stale" => (OpeningProbe::AssistantSpanStale, "pending-job-open-seed"),
+         "pending-job-evidence" => (OpeningProbe::Evidence, "pending-job-open-seed"),
+         "pending-assistant-next-job-evidence" => (OpeningProbe::Both, "pending-job-open-seed"),
+         "pending-assistant-next-rival" => (OpeningProbe::AssistantRival, "pending-job-open-seed"),

@@ -1,0 +1,449 @@
+{
+  "all": {
+    "rows": 128,
+    "attempts": 160,
+    "first_exact": 96,
+    "ret_exact": 128,
+    "retries": 32,
+    "discarded_exact": 0,
+    "false_accepts": 0,
+    "gate": [
+      {
+        "value": [
+          "closed",
+          2,
+          null,
+          null
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "decided",
+          3,
+          "non_form",
+          "latched"
+        ],
+        "n": 96
+      }
+    ],
+    "accept": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": "wrong_address",
+        "n": 32
+      }
+    ],
+    "authenticated_three": 0,
+    "role_of_first_value": [
+      {
+        "value": "assistant history",
+        "n": 32
+      },
+      {
+        "value": "original home",
+        "n": 96
+      }
+    ],
+    "incoming_from_endpoint": 0,
+    "entered_original": 96,
+    "period_copied": 96,
+    "job_home_text_prefix_exact": 96,
+    "next_step": [
+      {
+        "value": [
+          "home_handoff",
+          null
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "released",
+          123
+        ],
+        "n": 32
+      }
+    ],
+    "first_bad_text": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": [
+          10,
+          " in",
+          " You"
+        ],
+        "n": 32
+      }
+    ],
+    "remaining_misses": [
+      {
+        "value": [],
+        "n": 96
+      },
+      {
+        "value": [
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            2,
+            1223
+          ]
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "targeted": {
+    "rows": 32,
+    "attempts": 64,
+    "first_exact": 0,
+    "ret_exact": 32,
+    "retries": 32,
+    "discarded_exact": 0,
+    "false_accepts": 0,
+    "gate": [
+      {
+        "value": [
+          "closed",
+          2,
+          null,
+          null
+        ],
+        "n": 32
+      }
+    ],
+    "accept": [
+      {
+        "value": "wrong_address",
+        "n": 32
+      }
+    ],
+    "authenticated_three": 0,
+    "role_of_first_value": [
+      {
+        "value": "assistant history",
+        "n": 32
+      }
+    ],
+    "incoming_from_endpoint": 0,
+    "entered_original": 0,
+    "period_copied": 0,
+    "job_home_text_prefix_exact": 0,
+    "next_step": [
+      {
+        "value": [
+          "released",
+          123
+        ],
+        "n": 32
+      }
+    ],
+    "first_bad_text": [
+      {
+        "value": [
+          10,
+          " in",
+          " You"
+        ],
+        "n": 32
+      }
+    ],
+    "remaining_misses": [
+      {
+        "value": [
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            2,
+            1223
+          ]
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "untouched": {
+    "rows": 96,
+    "attempts": 96,
+    "first_exact": 96,
+    "ret_exact": 96,
+    "retries": 0,
+    "discarded_exact": 0,
+    "false_accepts": 0,
+    "gate": [
+      {
+        "value": [
+          "decided",
+          3,
+          "non_form",
+          "latched"
+        ],
+        "n": 96
+      }
+    ],
+    "accept": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "authenticated_three": 0,
+    "role_of_first_value": [
+      {
+        "value": "original home",
+        "n": 96
+      }
+    ],
+    "incoming_from_endpoint": 0,
+    "entered_original": 96,
+    "period_copied": 96,
+    "job_home_text_prefix_exact": 96,
+    "next_step": [
+      {
+        "value": [
+          "home_handoff",
+          null
+        ],
+        "n": 96
+      }
+    ],
+    "first_bad_text": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "remaining_misses": [
+      {
+        "value": [],
+        "n": 96
+      }
+    ]
+  },
+  "by_wording": [
+    {
+      "wording": 0,
+      "first": 32,
+      "returned": 32,
+      "retried": 0,
+      "rows": 32
+    },
+    {
+      "wording": 1,
+      "first": 0,
+      "returned": 32,
+      "retried": 32,
+      "rows": 32
+    },
+    {
+      "wording": 2,
+      "first": 32,
+      "returned": 32,
+      "retried": 0,
+      "rows": 32
+    },
+    {
+      "wording": 3,
+      "first": 32,
+      "returned": 32,
+      "retried": 0,
+      "rows": 32
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "025c2b6c94810d90a060c8f588e13090b84f963d5df71e859598375146daf8a0",
+      "fact": 1,
+      "question": 1,
+      "terminal": "home",
+      "targeted": true,
+      "result": {
+        "first": false,
+        "returned": true,
+        "retry": true,
+        "terminal": "eos",
+        "final_terminal": "eos",
+        "first_bad_text": [
+          10,
+          " in",
+          " You"
+        ],
+        "first_bad_token_or_copy": [
+          10,
+          " in",
+          " You",
+          null,
+          22
+        ]
+      },
+      "baseline": {
+        "first": false,
+        "returned": true,
+        "retry": true,
+        "terminal": "eos",
+        "final_terminal": "eos",
+        "first_bad_text": [
+          10,
+          " in",
+          " You"
+        ],
+        "first_bad_token_or_copy": [
+          10,
+          " in",
+          " You",
+          null,
+          22
+        ]
+      },
+      "gate": {
+        "job_period_index": 7,
+        "opener_matched": 2,
+        "phase": "closed",
+        "policy": "rebase",
+        "requested_source": 69
+      },
+      "entry": null,
+      "handoff": null,
+      "endpoint": {
+        "endpoint_source": 24,
+        "expected_token": 315,
+        "incoming_cursor": 23,
+        "index": 10,
+        "live_index": 9,
+        "live_source": 23,
+        "lookup_cursor": 23,
+        "native_source": 22,
+        "native_token": 617,
+        "offered_index": 10,
+        "offered_source": 68,
+        "offered_token": 315,
+        "released": false,
+        "span_verified": true,
+        "status": "wrong_address",
+        "turn_end": 34,
+        "turn_start": 22
+      },
+      "miss_count": 7,
+      "unresolved": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          2,
+          1223
+        ]
+      ],
+      "job_period": 7,
+      "home": 69,
+      "home_period": 75,
+      "foil": 84,
+      "assistant_bounds": [
+        22,
+        35
+      ],
+      "opener": [
+        [
+          8,
+          617,
+          22
+        ],
+        [
+          9,
+          2097,
+          23
+        ],
+        [
+          10,
+          617,
+          22
+        ]
+      ],
+      "triplet": false,
+      "at_value": {
+        "index": 11,
+        "form": 123,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 23,
+        "incoming_cursor": 22,
+        "lookup_cursor": 22,
+        "emitted": 2097,
+        "piece": " live",
+        "action": "released",
+        "stock_source": 23,
+        "stock_token": " live"
+      },
+      "following": {
+        "index": 12,
+        "form": 123,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 24,
+        "incoming_cursor": 23,
+        "lookup_cursor": 23,
+        "emitted": 315,
+        "piece": " in",
+        "action": "released",
+        "stock_source": 24,
+        "stock_token": " in"
+      },
+      "after_period": {
+        "index": 18,
+        "form": 123,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 30,
+        "incoming_cursor": 29,
+        "lookup_cursor": 29,
+        "emitted": 3387,
+        "piece": " veil",
+        "action": "released",
+        "stock_source": 30,
+        "stock_token": " veil"
+      },
+      "value_cursor_from_endpoint": false,
+      "source_class": "assistant history",
+      "copied_home": false,
+      "complete_prefix": false
+    }
+  ]
+}
