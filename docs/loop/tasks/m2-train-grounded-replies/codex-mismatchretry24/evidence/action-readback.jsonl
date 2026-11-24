@@ -1,0 +1,6 @@
+{"arm":"clean-off","attempts":128,"matched":128,"discrepancies_flagged":0,"swaps":0}
+{"arm":"clean-on","attempts":128,"matched":128,"discrepancies_flagged":0,"swaps":0}
+{"arm":"transient-off","attempts":128,"matched":0,"discrepancies_flagged":128,"swaps":128}
+{"arm":"transient-on","attempts":256,"matched":128,"discrepancies_flagged":128,"swaps":128}
+{"arm":"persistent-off","attempts":128,"matched":0,"discrepancies_flagged":128,"swaps":128}
+{"arm":"persistent-on","attempts":256,"matched":0,"discrepancies_flagged":256,"swaps":256}
