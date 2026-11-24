@@ -1,0 +1,82 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2814,6 +2814,36 @@
+                 _ => None,
+             };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            if let Some(receipt) = diagnostic.as_deref_mut()
++                .and_then(|trace| trace.job_opener_successor(index))
++            {
++                let ahead = compare_at.ahead();
++                let next = Entry::Next.name(&compare_at);
++                let window = window_at(&tokens, tokens.len(), self.context, self.bos);
++                receipt.successor_lookup = Some(serde_json::json!({
++                    "index": index,
++                    "incoming_cursor": cursor,
++                    "lookup_cursor": compare_at.cursor,
++                    "native_floor": compare_at.floor,
++                    "native_ceiling": compare_at.start,
++                    "candidate_address": compare_at.cursor.and_then(|source| source.checked_add(1)),
++                    "native_ahead": ahead,
++                    "native_next": next.map(job_relation::Read::named),
++                    "effective_forms": active_forms,
++                    "empty_lookup": empty,
++                    "held_failed_read": missed,
++                    "held_winner": job_relation::Read::native(active_forms, held, None),
++                    "held_rows_at_key": self.rows_at(active_forms, query_history, &compare_at, empty, lookup_key),
++                    "ordinary_held_rows_at_key": empty.then(|| {
++                        self.rows_at(active_forms, query_history, &compare_at, false, lookup_key)
++                    }),
++                    "ladder_queried": held.is_none(),
++                    "ladder_winner": job_relation::Read::native(active_forms, None, fallback_read),
++                    "ladder_trace": held.is_none().then(|| {
++                        ladder.post_job_trace(window, ladder_read.map(|named| named.token))
++                    }),
++                }));
++            }
+             let relation_selected = relation_boundary
+                 .then(|| job_relation::Read::native(active_forms, held, fallback_read))
+                 .flatten();
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1767,6 +1767,14 @@
+ 
+     pub(super) fn record_post_home(&mut self, receipt: PostHomeReceipt) {
+         self.post_home_receipt = Some(receipt);
++    }
++
++    pub(super) fn job_opener_successor(
++        &mut self,
++        index: usize,
++    ) -> Option<&mut post_home_release::JobOpenerReceipt> {
++        self.post_home_receipt.as_mut()?.job_opener.as_mut()
++            .filter(|receipt| receipt.measures_successor(index))
+     }
+ 
+     pub(super) fn statement_forms(&self, forms: &[u32]) -> Option<Vec<u32>> {
+--- a/crates/uor-r4-discrete/src/post_home_release.rs
++++ b/crates/uor-r4-discrete/src/post_home_release.rs
+@@ -69,9 +69,15 @@
+     read_ceiling: Option<usize>,
+     operator: Option<&'static str>,
+     address_provenance: Option<&'static str>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    pub(super) successor_lookup: Option<serde_json::Value>,
+ }
+ 
+ impl JobOpenerReceipt {
++    pub(super) fn measures_successor(&self, index: usize) -> bool {
++        self.status == "selected" && self.index.checked_add(1) == Some(index)
++    }
++
+     pub fn matches_emission(&self, steps: &[CursorStep]) -> bool {
+         self.status != "selected"
+             || (steps.get(self.index).is_some_and(|step| {
+@@ -215,6 +221,7 @@
+             read_ceiling: None,
+             operator: None,
+             address_provenance: None,
++            successor_lookup: None,
+         };
+         // The caller has checked both original-source copies and the intervening
+         // HOME release. Bind the current assistant address to the already emitted first JOB.
