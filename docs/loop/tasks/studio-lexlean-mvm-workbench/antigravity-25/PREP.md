@@ -18,7 +18,7 @@
      - **Bar #3 Chat FAIL (just 2 prompts short):** `93/100` (**`93.0% < 95.0%`**), `total_failures: 19` (`12` tool + `7` Chat: `2` `missing_expected_keyword` [`val_ch_025, 045`], `2` `too_few_words` [`val_ch_046:46`, `val_ch_073:37`], `1` `repeated_4gram:4` [`val_ch_008`], `1` `bad_terminator:'*'` [`val_ch_048`], `1` `forbidden_tag:<tool_call>` [`val_ch_071`]). Halted cleanly at Stop Rule Gate #1 (`recompile_holo_v13` & `--mode pack` skipped).
    - **Root cause comparing Run 4 (`93.0%`) vs Run 2 (`96.0%` Chat, `97.35%` Tool):**
      - Run 4 restored `r=32, alpha=64, dropout=0.05` (`1.9861%` trainable) and lifted Chat from Run 3's `86.0%` to **`93.0%`** while keeping `val_loss_chat = 2.78850` (well below Run 2's `3.01057`).
-     - However, compressing `∫lr = 0.015000` into `1` epoch (`T=150, W=12, lr=2.0e-4`) spent **`79%` of its total LR budget by `0.50 ep`** (`cum_∫lr = 0.011795` vs Run 2's gentle `0.007336`), raising early `val_loss_tool` (`0.43108` vs Run 2's `0.41397` at `0.50 ep`) and leaving occasional tail noise (`val_ch_048` ended on markdown `*`, `val_ch_046` & `val_ch_073` terminated concisely at `45`/`37` words, `val_ch_008` repeated `make, git`).
+     - However, compressing `∫lr = 0.015000` into `1` epoch (`T=150, W=12, lr=2.0e-4`) spent **`79%` of its total LR budget by `0.50 ep`** (`cum_∫lr = 0.011795` vs Run 2's gentle `0.007336`), raising early `val_loss_tool` (`0.43108` vs Run 2's `0.41397` at `0.50 ep`) and leaving occasional tail noise (`val_ch_048` ended on markdown `*`, `val_ch_046` & `val_ch_073` terminated concisely at `46`/`37` `_words()` [`45` whitespace words on `046`], `val_ch_008` repeated `('uor', 'r4', 'studio', 'mvm')` 4 times + `make, git` bigram).
      - Pacing virtually the same total LR budget (`∫lr = 0.014625000` vs Run 2's `0.014188` and Run 4's `0.015000`) at Run 2's gentle peak LR (`1.3e-4`, `W=18`) over **`1.50` epochs** (`900` batches, `225` opt steps) matches Run 2's gentle early trajectory (`cum_∫lr` at `0.50/0.75/1.00 ep` = `0.008081 / 0.011481 / 0.013619` vs Run 2's `0.007336 / 0.011114 / 0.014188`) and then cools smoothly all the way to `lr = 0.0` at `1.50 ep` (`0.0010` residual cooling tail vs Run 2's uncooled `lr = 6.817e-5` stop).
 
 2. **Exact Controlled Changes in `v3/train_foundry_lora_v3_4.py` (Dataset & Prompts 100% Unchanged):**
@@ -91,4 +91,8 @@ Byte-identical to Runs 1–4 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 
 ## Fitness review
 
-PENDING — awaiting non-author research (`pro`) FIT review against exact staged draft commit.
+TEST FITNESS: FIT — reviewed at 0115eb7d167bf3682c8d40e04eef2fba49c7cd58 by fresh-context research subagent b70740ed-05e0-4fad-b16c-d48ef3c810c5.
+
+Non-blocking execution notes from FIT review (no change to `v3.4` spec or bars):
+- Corrected `val_ch_008` (`('uor', 'r4', 'studio', 'mvm')` 4-gram trigger) and `val_ch_046` (`46` `_words()` / `45` whitespace words) prose details above.
+- Keep `--max-new-tokens 448` explicit on `foundry_v13_eval_pack_v2 --mode eval`, `--mirror-url https://raw.githubusercontent.com/Casey-allard/lexlean-r4/weights-v13-qwen3-1.7b-foundry` explicit on `--mode pack`, and verify all 3 Bar #4a criteria (including intact English output) before selecting `$ACTIVE_PIECES` (whether `v13_pieces_raw` or `v13_pieces_nocalib`). Note `DataLoader(..., shuffle=True, generator=gen_rng)` draws epoch 1's first `300` batches (`global_batch = 601..900`) cleanly on GPU (`torch` is absent locally).
