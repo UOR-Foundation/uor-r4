@@ -1,0 +1,10 @@
+prior-clean.json: OK
+prior-wrong.json: OK
+prior-fallback.json: OK
+clean-gated.json: OK
+clean-extra.json: OK
+wrong-gated.json: OK
+wrong-extra.json: OK
+cap-gated.json: OK
+cap-extra.json: OK
+Nine raw arrays, per-attempt grades and paired comparison replayed byte for byte.
