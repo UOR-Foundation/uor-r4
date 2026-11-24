@@ -11,7 +11,7 @@
 ## Empirical Diagnosis Across Runs 1–8 & Exact `v3.5` Run 9 Configuration
 
 1. **Verified Run 8 Outcomes (`results_v3_run8/d91-out/`, `results_v3_run8.tar.gz` `sha256: 7f11d887cbcb2963223b760513a68420f735cdadc9a731d9bf5805b4279c0ffa`):**
-   - **Bar #1 (`wasm_float_audit.json`):** PASS (`wasm_sha256: a6f57c99f62957e09d651679a0a406b76662803bfffe03af68bb104a711fc4b6`, `holo_inference_functions_scanned: 248`, `compute_float_ops: 0`, `float_ops: 0`, `js_abi_bridge_casts: 1`, `holo_src_sha256: 6b84de0364efe6dd80fe8146c9bf1cc08631e3069e13bb6414c358a0c00907ae`, `holo_runtime_src_noncomment_float_lines: 0`, `passed: true`). Pod build logs are archived locally in `results_v3_run8/d91-out/pod_build.log` (`9,974 B`) and `job_gpu0.log` (`10,974 B`), confirming compilation of `/workspace/d91-out/foundry_v13_eval_pack_v2_native` (`5.2M`, `AMD Ryzen 7 7800X3D`) and `/workspace/d91-out/recompile_holo_v13` (`4.6M`) with `.wasm` re-verified unchanged (`a6f57c99...`); the compiled ELF binaries were not archived locally. `run8_meta.json` records `native_cpu_build: true`, `host_ram_gb: 30`, `host_avail_gb: 28`, `nproc: 16`, `skip_baseline: true`, `stop_gate: "gate1_bf16"`.
+   - **Bar #1 (`wasm_float_audit.json`):** PASS (`wasm_sha256: a6f57c99f62957e09d651679a0a406b76662803bfffe03af68bb104a711fc4b6`, `holo_inference_functions_scanned: 248`, `compute_float_ops: 0`, `float_ops: 0`, `js_abi_bridge_casts: 1`, `holo_src_sha256: 6b84de0364efe6dd80fe8146c9bf1cc08631e3069e13bb6414c358a0c00907ae`, `holo_runtime_src_noncomment_float_lines: 0`, `passed: true`). Pod build logs are archived locally in `results_v3_run8/d91-out/pod_build.log` (`9,974 B`) and `job_gpu0.log` (`10,974 B`), confirming compilation of `/workspace/d91-out/foundry_v13_eval_pack_v2_native` (`5.2M`) and `/workspace/d91-out/recompile_holo_v13` (`4.6M`) with `.wasm` re-verified unchanged (`a6f57c99...`); the compiled ELF binaries were not archived locally. `run8_meta.json` records `native_cpu_build: true`, `host_ram_gb: 30`, `host_avail_gb: 28`, `nproc: 16`, `skip_baseline: true`, `stop_gate: "gate1_bf16"`.
    - **KL Anchor & Regularization Telemetry (`train.log`):** `ep=0.50 -> 1.50` (`opt_step=225/225`, `lr=0.0` restored): `train_loss: 2.61004 -> 0.86049`, `val_loss: 1.45358 -> 1.82762`, `val_loss_tool: 0.41020 -> 0.51793`, `val_loss_chat: 2.51890 -> 3.16485`, `anchor_kl_train: 0.121892 -> 0.020788`, `anchor_val_kl_resp: 0.118462 -> 0.087008`, `anchor_val_kl_first: 0.113603 -> 0.055465`; `[delta_w_rel_fro]`: `overall_mean=0.010622` (`down_proj=0.006062, gate_proj=0.018294, up_proj=0.013247, q_proj=0.008939, k_proj=0.009316, v_proj=0.008445, o_proj=0.010052`).
    - **BF16 `lora_eval.json` (`pred_sha256: f7c539eaa3316f92cf66ec527aa69123402137f0f92f3f65cf52a683e063799c`) Halted Cleanly at Stop Gate #1:**
      - **Bar #2 Tool/Build PASS (`332/340 = 97.65%`):** `284/288` `<tool_call>` + `48/52` `<prism-write>`.
@@ -72,14 +72,14 @@ Byte-identical to Runs 1–8 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 ## Stop rule & finality
 
 - Stop cleanly (archive diagnostics locally, release & tear down pod to `0` running, cancel watchdogs, hand back via `enter_plan_mode`) if `compute_float_ops != 0`, `lora_eval` fails Bar #2 (`>= 92.0%`) or Bar #3 (`>= 95.0%`), both primary and bounded `--calib-file` fallback fail Bar #4a or Bar #4b, compiled `foundry_v13_eval` fails Bar #2 or Bar #3, `foundry_pack_verify` fails Bar #5, or elapsed pod cost approaches **`$1.00` / `2.0h`** inside D91's `$1.1887` remaining cap.
-- **Explicit D91 Finality:** Run 9 (`d91-foundry-17b-v9`) is the final `1.7B` training configuration under D91's `+$3.00` cap (`<= $2.81 / $3.00`). No Run 10 absent an unambiguous instrument defect.
+- **Explicit D91 Finality:** Run 9 (`d91-foundry-17b-v9`) is the final `1.7B` training configuration under D91's `+$3.00` cap (`<= $2.82 / $3.00`). No Run 10 absent an unambiguous instrument defect.
 - **What pass unlocks:** Hand back with verified local `results_v3_run9/` digests, Bar #1–#5 receipts, and `v13_pieces_foundry_17b_run9.tar` to publish `weights-v13-qwen3-1.7b-foundry`, wire `Qwen3-1.7B` as an opt-in selector in `web/studio/` alongside default `0.6B`, verify E2E, and transition back to core native UOR-R4 M2+ milestones per [D91](../../../../integration/DECISIONS.md#decisions-after-the-charter-from-d43).
 - **What fail unlocks:** Close D91 `1.7B` training via Charter §5.1 / D68 decision review across Runs 1–9 (leaving live `gh-pages` and fast `0.6B` Studio untouched at PR #4213) and return to core native UOR-R4 M2+ milestones.
 
 ## Cost
 
 - **Target hardware:** `1× RTX 5090` (`32 GB VRAM`, `UOR_POD_VAST_DISK_GB=80 UOR_POD_MAX_RATE=0.65`) via `uor-pod up --count 1`.
-- **Budget cap:** Hard ceiling **`2.0h` / `<= $1.00`** for Run 9 (`d91-foundry-17b-v9`), keeping cumulative D91 spend `<= $2.81` of `+$3.00`.
+- **Budget cap:** Hard ceiling **`2.0h` / `<= $1.00`** for Run 9 (`d91-foundry-17b-v9`), keeping cumulative D91 spend `<= $2.82` of `+$3.00`.
 
 ## Minimum test power
 

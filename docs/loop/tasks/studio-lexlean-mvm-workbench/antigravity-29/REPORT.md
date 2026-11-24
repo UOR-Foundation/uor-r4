@@ -46,7 +46,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 
 ## Still open
 
-- Complete offline host checks (`$0.00`), non-author `pro` FIT review on `PREP.md`, record FIT SHA, run all `uor-harness` + `claim-wording` gates, open PR, pass fresh-context `pro` exact-head adversarial review (`VERDICT: APPROVE`) + compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr <N>` & CI green, merge via squash queue, pull fresh `main`, clean worktree/branch, and hand back via `enter_plan_mode` for final Run 9 (`d91-foundry-17b-v9`) GPU execution.
+- Earn refreshed `TEST FITNESS: FIT` on updated `PREP.md`, push exact head, obtain fresh-context `pro` exact-head `VERDICT: APPROVE` on PR #4235, post compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr 4235` & GitHub CI green, enqueue via `gh pr merge 4235 --squash`, pull fresh `main`, clean worktree/branch, and hand back via `enter_plan_mode` for final Run 9 (`d91-foundry-17b-v9`) GPU execution.
 
 ## Plain summary
 
