@@ -85,4 +85,4 @@ Unchanged strict verification gates evaluated on the deterministic **held-out `v
 
 ## Fitness review
 
-Pending non-author `pro` FIT review on `antigravity-19/PREP.md` and `v2.3` scripts.
+TEST FITNESS: FIT — reviewed at 195a0b527a847c36fec1f782db502a43de8f1155 by fresh-context research subagent 64af0cf6-0d5e-4d15-bc1b-483eafec74d5.
