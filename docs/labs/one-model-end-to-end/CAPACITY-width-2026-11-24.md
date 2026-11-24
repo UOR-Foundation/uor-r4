@@ -49,3 +49,21 @@ now been separated:
 One seed, one size, one corpus. The effect is consistent across four checkpoints, which is stronger than
 a single endpoint, but it is not yet a scaling law. The 512 run and a second seed are what turn it into
 one.
+
+## Second seed: the effect replicates
+
+| step | width 256, seed 1 | width 384, seed 1 | width 384, seed 2 |
+|---|---|---|---|
+| 2,048 | 6.910 | 6.544 | 6.640 |
+| 4,096 | 6.563 | 6.339 | 6.313 |
+| 6,144 | 6.406 | 6.200 | 6.261 |
+| 8,192 | 6.219 | **5.985** | **6.037** |
+
+The two 384 seeds agree within **0.052** at the endpoint and within 0.10 at every checkpoint, and both
+sit ~0.21 below the 256 control. Width is a lever, not a seed.
+
+Caveat still standing: the 256 control has one seed. Before the number is used as a slope, the control
+needs its second seed too — otherwise the comparison is two seeds against one.
+
+Next: width 512 on both seeds, and a seed-2 control at 256, run through one harness so the noise floor
+is measured rather than assumed.
