@@ -35,6 +35,7 @@ pub mod batch;
 pub mod bind;
 pub mod cotold;
 pub mod flat;
+pub mod follows;
 pub mod free;
 pub mod kin;
 pub mod route;

@@ -45,6 +45,15 @@
 //! `kin-probe frames READER_FILE LIMIT` prints the head and tail of each of the
 //! reader's frames and the kept turns that read it.
 //!
+//! `kin-probe follows READER_FILE TOKENS_U16 MARKS LEAST LONGEST TIMES TURNS_JSON OUT_JSON`
+//! counts the words that stand where the last word of the reader's frames
+//! stands (`conjunction::follows`): the last words are the last word of each
+//! head no other head goes on from, cut by `MARKS`, and a word is listed
+//! where what comes after it is what comes after a last word more than
+//! `TIMES` times as often as chance. `TURNS_JSON` is a list of turns, each a
+//! list of token ids; the report gives for each word of each turn what the
+//! count saw of it.
+//!
 //! A host count over a stream, not a model read and not a milestone count.
 
 use serde_json::json;
@@ -179,6 +188,105 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// `kin-probe follows` (file doc): the words that stand where the last
+/// word of a reader's frames stands, counted from a stream.
+fn follows(args: &[String]) -> Result<(), Box<dyn Error>> {
+    use uor_r4_discrete::conjunction::{follows::Follows, kin::Marks, saved::Reader};
+    if args.len() != 10 {
+        return Err(
+            "usage: kin-probe follows READER_FILE TOKENS_U16 MARKS LEAST LONGEST TIMES TURNS_JSON OUT_JSON"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[9]).exists() {
+        return Err(format!("{} exists", args[9]).into());
+    }
+    let started = std::time::Instant::now();
+    let file = std::fs::read(&args[2])?;
+    let reader = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
+    let marks_file = std::fs::read(&args[4])?;
+    let marks = Marks::of(serde_json::from_slice(&marks_file)?)?;
+    // The last word of every head no other head goes on from: the word a
+    // told value follows.
+    let heads: Vec<&[u32]> = reader.asked.frames().each().map(|(head, _)| head).collect();
+    let mut lasts: Vec<Vec<u32>> = heads
+        .iter()
+        .filter(|head| {
+            !heads
+                .iter()
+                .any(|other| other.len() > head.len() && other.starts_with(head))
+        })
+        .filter_map(|head| marks.words(head).last().map(|word| word.to_vec()))
+        .collect();
+    lasts.sort_unstable();
+    lasts.dedup();
+    let turns: Vec<Vec<u32>> = serde_json::from_slice(&std::fs::read(&args[8])?)?;
+    let tokens = tokens_of(&args[3])?;
+    let count = Follows::count(
+        &tokens,
+        &marks,
+        &lasts,
+        args[5].parse()?,
+        args[6].parse()?,
+        args[7].parse()?,
+    )?;
+    let listed = count.listed();
+    let listed_by_last: Vec<usize> = (0..lasts.len())
+        .map(|last| listed.iter().filter(|(_, under)| *under == last).count())
+        .collect();
+    // Each word of each turn: its tokens, the pairs it stands first in, how
+    // many hundredths of chance it stands as each last word, and the last
+    // word it is listed under.
+    let read: Vec<_> = turns
+        .iter()
+        .map(|turn| {
+            marks
+                .words(turn)
+                .into_iter()
+                .map(|word| match count.seen(word) {
+                    Some(seen) => {
+                        let hundredths: Vec<u64> = (0..lasts.len())
+                            .map(|last| count.hundredths(&seen, last))
+                            .collect();
+                        json!([word, seen.first, hundredths, count.stands_as(&seen)])
+                    }
+                    None => json!([word, 0, [], null]),
+                })
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    let report = json!({
+        "schema": "uor-r4.follows-count/1",
+        "reader_sha256": hex(&file),
+        "marks_sha256": hex(&marks_file),
+        "tokens": tokens.len(),
+        "pairs": count.pairs,
+        "least": count.least,
+        "longest": count.longest,
+        "times_chance": count.times,
+        "last_words": lasts,
+        "chance_by_last_word": count.chance.iter().map(|chance| chance.to_string()).collect::<Vec<_>>(),
+        "words_first_in_a_pair": count.len(),
+        "listed": listed.len(),
+        "listed_by_last_word": listed_by_last,
+        "listed_words": listed,
+        "turns": read,
+        "count_ms_on_the_host_cpu": started.elapsed().as_millis() as u64,
+    });
+    std::fs::write(&args[9], serde_json::to_string(&report)?)?;
+    println!(
+        "{}",
+        json!({
+            "pairs": count.pairs,
+            "last_words": report["last_words"],
+            "listed": listed.len(),
+            "listed_by_last_word": report["listed_by_last_word"],
+            "count_ms_on_the_host_cpu": report["count_ms_on_the_host_cpu"],
+        })
+    );
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().collect();
     if args.get(1).map(String::as_str) == Some("build") {
@@ -253,6 +361,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             json!({ "grams": kin.len(), "words": kin.words(&turn) })
         );
         return Ok(());
+    }
+    if args.get(1).map(String::as_str) == Some("follows") {
+        return follows(&args);
     }
     if args.len() != 7 || args[1] != "count" {
         return Err("usage: kin-probe count TOKENS_U16 WINDOW WORDS SPANS OUT_JSON".into());
