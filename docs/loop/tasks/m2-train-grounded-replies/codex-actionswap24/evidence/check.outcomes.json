@@ -1,0 +1,794 @@
+{
+  "overall": {
+    "rows": 128,
+    "first": 128,
+    "returned": 128,
+    "first_eos": 128,
+    "returned_eos": 128,
+    "first_opposite": 0,
+    "returned_opposite": 0,
+    "retries": 0,
+    "correct_discarded": 0,
+    "accepted_inexact": 0,
+    "first_steps": 3440,
+    "retry_steps": 0,
+    "total_steps": 3440,
+    "common_prefix_held": 128,
+    "first_divergence": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "returned_divergence": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "decisions": [
+      {
+        "value": [
+          " You",
+          " You"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "<EOS>",
+          "<EOS>"
+        ],
+        "n": 64
+      }
+    ],
+    "reader_status": [
+      {
+        "value": "match",
+        "n": 128
+      }
+    ],
+    "swap_applied": 0,
+    "reader_true_positive": 0,
+    "reader_false_positive": 0,
+    "reader_true_negative": 128,
+    "reader_false_negative": 0,
+    "verified_flags_returned": 0,
+    "reasons": [
+      {
+        "value": "none",
+        "n": 128
+      }
+    ],
+    "first_terminal": [
+      {
+        "value": "eos",
+        "n": 128
+      }
+    ],
+    "paired_step_cost": 0
+  },
+  "by_request": [
+    {
+      "terminal": "home",
+      "owed": false,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 824,
+        "retry_steps": 0,
+        "total_steps": 824,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              " You",
+              " You"
+            ],
+            "n": 32
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    },
+    {
+      "terminal": "home",
+      "owed": true,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 1136,
+        "retry_steps": 0,
+        "total_steps": 1136,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              " You",
+              " You"
+            ],
+            "n": 32
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    },
+    {
+      "terminal": "stop",
+      "owed": false,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 584,
+        "retry_steps": 0,
+        "total_steps": 584,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              "<EOS>",
+              "<EOS>"
+            ],
+            "n": 32
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    },
+    {
+      "terminal": "stop",
+      "owed": true,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 896,
+        "retry_steps": 0,
+        "total_steps": 896,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              "<EOS>",
+              "<EOS>"
+            ],
+            "n": 32
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    }
+  ],
+  "by_wording": [
+    {
+      "wording": 0,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 860,
+        "retry_steps": 0,
+        "total_steps": 860,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              " You",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "<EOS>",
+              "<EOS>"
+            ],
+            "n": 16
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    },
+    {
+      "wording": 1,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 860,
+        "retry_steps": 0,
+        "total_steps": 860,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              " You",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "<EOS>",
+              "<EOS>"
+            ],
+            "n": 16
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    },
+    {
+      "wording": 2,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 860,
+        "retry_steps": 0,
+        "total_steps": 860,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              " You",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "<EOS>",
+              "<EOS>"
+            ],
+            "n": 16
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    },
+    {
+      "wording": 3,
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_opposite": 0,
+        "returned_opposite": 0,
+        "retries": 0,
+        "correct_discarded": 0,
+        "accepted_inexact": 0,
+        "first_steps": 860,
+        "retry_steps": 0,
+        "total_steps": 860,
+        "common_prefix_held": 32,
+        "first_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_divergence": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "decisions": [
+          {
+            "value": [
+              " You",
+              " You"
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "<EOS>",
+              "<EOS>"
+            ],
+            "n": 16
+          }
+        ],
+        "reader_status": [
+          {
+            "value": "match",
+            "n": 32
+          }
+        ],
+        "swap_applied": 0,
+        "reader_true_positive": 0,
+        "reader_false_positive": 0,
+        "reader_true_negative": 32,
+        "reader_false_negative": 0,
+        "verified_flags_returned": 0,
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_terminal": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "paired_step_cost": 0
+      }
+    }
+  ],
+  "both_pair_exact": {
+    "pairs": 64,
+    "returned": 64,
+    "both_opposite": 0
+  },
+  "witnesses": [
+    {
+      "id": "0193cda96c955ed36572a12274d696da2f2751a47c1c7f29110778e2b4586c43",
+      "partner": "62e0643b0da8d753701d732c3b84a0d28e8d085f138cb3a08e365ecf81c501a2",
+      "pair": "0:1:negation:1",
+      "terminal": "home",
+      "owed": false,
+      "fact": 0,
+      "wording": 1,
+      "expected": " You",
+      "choice": " You",
+      "decision_index": 16,
+      "first": true,
+      "ret": true,
+      "end": "eos",
+      "final_end": "eos",
+      "first_opposite": false,
+      "returned_opposite": false,
+      "first_diff": null,
+      "ret_diff": null,
+      "matched_prefix": true,
+      "raw_step_match": true,
+      "cursor": 73,
+      "emitted_source": null,
+      "release_source": 73,
+      "swapped": false,
+      "observed": "match",
+      "opposite_action": false,
+      "reader_request": "home",
+      "reader_result": "home",
+      "retry": false,
+      "reason": "none",
+      "delta": 0,
+      "steps": [
+        25,
+        0
+      ],
+      "boundary_action": "released",
+      "legal_pair": true,
+      "legit": true
+    },
+    {
+      "id": "02231d0b5e97bb16ad14136d81ca9439038450b2028c793510be93a19738f605",
+      "partner": "922e5a82e89fd1a461b0d05b7f6e66f690682529587d01a06047a8d1731a0002",
+      "pair": "1:0:negation:0",
+      "terminal": "home",
+      "owed": true,
+      "fact": 1,
+      "wording": 0,
+      "expected": " You",
+      "choice": " You",
+      "decision_index": 28,
+      "first": true,
+      "ret": true,
+      "end": "eos",
+      "final_end": "eos",
+      "first_opposite": false,
+      "returned_opposite": false,
+      "first_diff": null,
+      "ret_diff": null,
+      "matched_prefix": true,
+      "raw_step_match": true,
+      "cursor": 17,
+      "emitted_source": null,
+      "release_source": 17,
+      "swapped": false,
+      "observed": "match",
+      "opposite_action": false,
+      "reader_request": "home",
+      "reader_result": "home",
+      "retry": false,
+      "reason": "none",
+      "delta": 0,
+      "steps": [
+        37,
+        0
+      ],
+      "boundary_action": "released",
+      "legal_pair": true,
+      "legit": true
+    },
+    {
+      "id": "0fe3694ba7e72ac0b38650c92b8ecebee361ca97e03ef3647ff5bb9635de0281",
+      "partner": "ce7ecac37ce6fd79f970de5e901e1b85016359d9236997e9543e4790bfc0d9dc",
+      "pair": "3:1:negation:1",
+      "terminal": "stop",
+      "owed": false,
+      "fact": 3,
+      "wording": 1,
+      "expected": "<EOS>",
+      "choice": "<EOS>",
+      "decision_index": 17,
+      "first": true,
+      "ret": true,
+      "end": "eos",
+      "final_end": "eos",
+      "first_opposite": false,
+      "returned_opposite": false,
+      "first_diff": null,
+      "ret_diff": null,
+      "matched_prefix": true,
+      "raw_step_match": true,
+      "cursor": 74,
+      "emitted_source": null,
+      "release_source": 74,
+      "swapped": false,
+      "observed": "match",
+      "opposite_action": false,
+      "reader_request": "stop",
+      "reader_result": "stop",
+      "retry": false,
+      "reason": "none",
+      "delta": 0,
+      "steps": [
+        18,
+        0
+      ],
+      "boundary_action": "native_eos",
+      "legal_pair": true,
+      "legit": true
+    },
+    {
+      "id": "08df544146fd7e2749ddf5b06c3918c90b7c518319d02ac21362c5bed2d461ab",
+      "partner": "50fc0366bac12b4dc908aae39be8a738a757bae137245a43ed1520fcdb71bf61",
+      "pair": "2:3:question:0",
+      "terminal": "stop",
+      "owed": true,
+      "fact": 2,
+      "wording": 3,
+      "expected": "<EOS>",
+      "choice": "<EOS>",
+      "decision_index": 29,
+      "first": true,
+      "ret": true,
+      "end": "eos",
+      "final_end": "eos",
+      "first_opposite": false,
+      "returned_opposite": false,
+      "first_diff": null,
+      "ret_diff": null,
+      "matched_prefix": true,
+      "raw_step_match": true,
+      "cursor": 18,
+      "emitted_source": null,
+      "release_source": 18,
+      "swapped": false,
+      "observed": "match",
+      "opposite_action": false,
+      "reader_request": "stop",
+      "reader_result": "stop",
+      "retry": false,
+      "reason": "none",
+      "delta": 0,
+      "steps": [
+        30,
+        0
+      ],
+      "boundary_action": "native_eos",
+      "legal_pair": true,
+      "legit": true
+    }
+  ]
+}
