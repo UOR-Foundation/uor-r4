@@ -1,0 +1,10 @@
+{
+  "cases": 64,
+  "repeated_job_traversals": 32,
+  "post_period_lookups": 32,
+  "repeated_job_exact": 4,
+  "repeated_job_overflow": 28,
+  "repeated_job_capped": 16,
+  "repeated_job_late_eos": 12,
+  "two_sentence_exact": 32
+}

@@ -1,0 +1,726 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -62,6 +62,9 @@
+ #[path = "job_value_entry.rs"]
+ mod job_value_entry;
+ pub use job_value_entry::JobValueEntryArm;
++#[path = "third_job_action.rs"]
++mod third_job_action;
++pub use third_job_action::ThirdJobActionArm;
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+@@ -2505,6 +2508,9 @@
+                     (named, source.map(|offset| floor + offset), winner)
+                 })
+             };
++            let third_job_boundary = diagnostic.as_deref().zip(decision)
++                .and_then(|(trace, decision)| trace.third_job_action_boundary(decision, &at));
++            let third_job_missed_before = missed;
+             // Replay the unmodified query for observation only. Its misses cannot
+             // affect the active pass and it never advances any carried state.
+             let original = decision
+@@ -2813,17 +2819,51 @@
+             } else {
+                 None
+             };
+-            let held = if matches!(statement, Some(SelectedRow::Ladder(..))) {
++            let mut held = if matches!(statement, Some(SelectedRow::Ladder(..))) {
+                 None
+             } else {
+                 live.or(recovered)
+             };
+-            let fallback_read = match statement {
++            let mut fallback_read = match statement {
+                 Some(SelectedRow::Ladder(named, source, origin)) => Some((named, source, origin)),
+                 _ if held.is_none() => fallback(),
+                 _ => None,
+             };
++            let mut third_job_action = third_job_boundary.zip(decision).zip(lookup.as_ref())
++                .map(|(((arm, entry, span), decision), original)| {
++                    third_job_action::ThirdJobActionReceipt::observe(
++                        self, arm, entry, span, decision, active_forms, query_history,
++                        &compare_at, empty, third_job_missed_before, missed, original.clone(),
++                        held, fallback_read,
++                    )
++                });
++            let active_forms = if let Some(action) = third_job_action.as_mut() {
++                if let Some(focus) = action.focus() {
++                    // Keep the ordinary read above as the retry instrument's input.
++                    // The one controlled read changes the emitted choice only.
++                    let mut focused_missed = third_job_missed_before;
++                    held = self.answer_with_lookup(
++                        focus, query_history, &compare_at, empty, &mut focused_missed,
++                        action.selected_lookup.as_mut(), None,
++                        action.rows.as_ref().map(|rows| rows as &dyn RowOverlay),
++                        None, None,
++                    );
++                    fallback_read = held.is_none().then(fallback).flatten();
++                    action.selection(focus, held, fallback_read, focused_missed);
++                    focus
++                } else {
++                    action.selection(active_forms, held, fallback_read, missed);
++                    active_forms
++                }
++            } else {
++                active_forms
++            };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            let next_third_job_lookup = diagnostic.as_deref()
++                .filter(|trace| trace.measures_next_third_job_lookup(index))
++                .map(|_| job_successor::ConnectorLookup::observe(
++                    index, cursor, &compare_at, active_forms, missed, held, fallback_read,
++                ));
+             if let Some(receipt) = diagnostic.as_deref_mut()
+                 .and_then(|trace| trace.job_successor_connector(index))
+             {
+@@ -3105,6 +3145,8 @@
+                     let Some(named) = fallback.or(suffix.map(|offer| offer.word)).or(job_opener).or(job_successor).or(job_value_entry) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.finish_job_connector(index, None, self.eos);
++                            diagnostic.finish_third_job_action(third_job_action.take(), false, self.eos);
++                            diagnostic.finish_next_third_job_lookup(next_third_job_lookup, None, self.eos);
+                             if let Some(lookup) = value_lookup {
+                                 diagnostic.finish_job_value_lookup(lookup, None, self.eos);
+                             }
+@@ -3247,6 +3289,8 @@
+                     job_value_entry,
+                 );
+                 diagnostic.finish_job_connector(index, Some(named), self.eos);
++                diagnostic.finish_third_job_action(third_job_action.take(), true, self.eos);
++                diagnostic.finish_next_third_job_lookup(next_third_job_lookup, Some(named), self.eos);
+                 if let Some(lookup) = value_lookup {
+                     diagnostic.finish_job_value_lookup(lookup, Some(named), self.eos);
+                 }
+--- a/crates/uor-r4-discrete/src/job_value_entry.rs
++++ b/crates/uor-r4-discrete/src/job_value_entry.rs
+@@ -1,6 +1,6 @@
+ use super::job_successor::ConnectorLookup;
+ use super::persistent_cursor_diagnostic::{
+-    CursorDecision, CursorStep, ASSISTANT_MARKER, JOB_OPENER, NEWLINE,
++    CursorDecision, CursorStep, ASSISTANT_MARKER, JOB_OPENER, NEWLINE, PERIOD,
+ };
+ use super::{job_relation, saved, Asked, BoundFact, Hit, Named, Place, NO_WORD};
+ use serde::Serialize;
+@@ -42,6 +42,52 @@
+             && (prior.active_after.is_some() || prior.release_armed)
+     }
+ 
++    pub(super) fn verified_release(
++        &self,
++        job: BoundFact,
++        steps: &[CursorStep],
++        decision: CursorDecision,
++        at: &Place,
++    ) -> bool {
++        let [first, period] = job.span;
++        if self.status != "selected"
++            || !matches!(self.arm, JobValueEntryArm::Job)
++            || self.job_span != job.span
++            || self.selected_span != Some(job.span)
++            || self.connector_index.checked_add(1) != Some(self.index)
++            || decision.index != steps.len()
++            || !decision.release_pending
++            || decision.release_consumed
++            || decision.incoming_cursor != Some(period)
++            || decision.lookup_cursor != Some(period)
++            || at.cursor != Some(period)
++            || period >= at.start
++            || at.tokens.get(period) != Some(&PERIOD)
++            || !self.matches_emission(steps)
++        {
++            return false;
++        }
++        let Some(copies) = steps.get(self.index..) else {
++            return false;
++        };
++        period.checked_sub(first).and_then(|length| length.checked_add(1)) == Some(copies.len())
++            && copies.iter().zip(first..=period).all(|(step, source)| {
++                let end = source == period;
++                let initial = source == first;
++                let token = step.raw[22];
++                step.action == if initial { "job_value_entry" } else { "continue" }
++                    && step.raw[21] as usize == source
++                    && at.tokens.get(source) == Some(&token)
++                    && at.start.checked_add(step.decision.index)
++                        .and_then(|index| at.tokens.get(index)) == Some(&token)
++                    && (token == PERIOD) == end
++                    && step.active_before == (!initial).then_some(source.saturating_sub(1))
++                    && step.active_after == (!end).then_some(source)
++                    && step.release_armed == end
++                    && !step.decision.release_pending
++            })
++    }
++
+     pub fn matches_emission(&self, steps: &[CursorStep]) -> bool {
+         self.status != "selected" || steps.get(self.index).is_some_and(|step| {
+             step.action == "job_value_entry"
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1825,6 +1825,53 @@
+         Some(read)
+     }
+ 
++    pub(super) fn third_job_action_boundary(
++        &self,
++        decision: CursorDecision,
++        at: &Place,
++    ) -> Option<(super::ThirdJobActionArm, usize, [usize; 2])> {
++        let CursorArm::Fact(job) = self.arm else { return None };
++        let arm = job.completion?.post_home?.third_job_action()?;
++        let post_home = self.post_home_receipt.as_ref()?;
++        let entry = post_home.job_value_entry.as_ref()?;
++        (self.active.is_none()
++            && post_home.third_job_action.is_none()
++            && entry.verified_release(job, &self.steps, decision, at))
++        .then_some((arm, entry.index, job.span))
++    }
++
++    pub(super) fn finish_third_job_action(
++        &mut self,
++        receipt: Option<super::third_job_action::ThirdJobActionReceipt>,
++        emitted: bool,
++        eos: u32,
++    ) {
++        if let (Some(mut receipt), Some(post_home)) = (receipt, self.post_home_receipt.as_mut()) {
++            receipt.finish(emitted.then(|| self.steps.last()).flatten(), eos);
++            post_home.third_job_action = Some(receipt);
++        }
++    }
++
++    pub(super) fn measures_next_third_job_lookup(&self, index: usize) -> bool {
++        self.post_home_receipt.as_ref().and_then(|receipt| receipt.third_job_action.as_ref())
++            .is_some_and(|receipt| receipt.index.checked_add(1) == Some(index))
++    }
++
++    pub(super) fn finish_next_third_job_lookup(
++        &mut self,
++        lookup: Option<super::job_successor::ConnectorLookup>,
++        named: Option<Named>,
++        eos: u32,
++    ) {
++        if let (Some(mut lookup), Some(receipt)) = (
++            lookup,
++            self.post_home_receipt.as_mut().and_then(|post_home| post_home.third_job_action.as_mut()),
++        ) {
++            lookup.finish(named.zip(self.steps.last()), eos);
++            receipt.next_lookup = Some(lookup);
++        }
++    }
++
+     pub(super) fn measures_job_value_lookup(&self, index: usize) -> bool {
+         self.post_home_receipt.as_ref().and_then(|receipt| receipt.job_value_entry.as_ref())
+             .is_some_and(|receipt| receipt.index == index || self.steps.last()
+--- a/crates/uor-r4-discrete/src/post_home_release.rs
++++ b/crates/uor-r4-discrete/src/post_home_release.rs
+@@ -1,6 +1,7 @@
+ use super::fact_source::{BoundFact, FactRole};
+ use super::job_successor::{JobSuccessorArm, JobSuccessorReceipt};
+ use super::job_value_entry::{JobValueEntryArm, JobValueEntryReceipt};
++use super::third_job_action::{ThirdJobActionArm, ThirdJobActionReceipt};
+ use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep, JOB_OPENER, NEWLINE};
+ use super::statement_release::{copied_first_period, Pending, ReleaseReceipt, SelectedRow};
+ use super::{job_relation, saved, window_at, Asked, Entry, History, Ladder, Named, Place, MAX_ORDER, NO_WORD};
+@@ -42,26 +43,44 @@
+         decoy: usize,
+         rival: usize,
+     },
++    ThirdJobAction {
++        pending: PostHomePending,
++        arm: ThirdJobActionArm,
++        decoy: usize,
++        rival: usize,
++    },
+ }
+ 
+ impl PostHomeMode {
+     pub fn measures_job_opener(self) -> bool {
+-        matches!(self, Self::JobOpener { .. } | Self::JobSuccessor { .. } | Self::JobValueEntry { .. })
++        matches!(self, Self::JobOpener { .. }) || self.measures_job_successor()
+     }
+ 
+     pub fn measures_job_successor(self) -> bool {
+-        matches!(self, Self::JobSuccessor { .. } | Self::JobValueEntry { .. })
++        matches!(self, Self::JobSuccessor { .. }) || self.measures_job_value_entry()
+     }
+ 
+     pub fn measures_job_value_entry(self) -> bool {
+-        matches!(self, Self::JobValueEntry { .. })
++        matches!(self, Self::JobValueEntry { .. }) || self.measures_third_job_action()
++    }
++
++    pub fn measures_third_job_action(self) -> bool {
++        matches!(self, Self::ThirdJobAction { .. })
++    }
++
++    pub(super) fn third_job_action(self) -> Option<ThirdJobActionArm> {
++        match self {
++            Self::ThirdJobAction { pending: PostHomePending::Job, arm, .. } => Some(arm),
++            _ => None,
++        }
+     }
+ 
+     pub(super) fn job_opener(self) -> Option<(JobOpenerArm, usize)> {
+         match self {
+             Self::JobOpener { pending: PostHomePending::Job, arm, decoy } => Some((arm, decoy)),
+             Self::JobSuccessor { pending: PostHomePending::Job, decoy, .. }
+-            | Self::JobValueEntry { pending: PostHomePending::Job, decoy, .. } => {
++            | Self::JobValueEntry { pending: PostHomePending::Job, decoy, .. }
++            | Self::ThirdJobAction { pending: PostHomePending::Job, decoy, .. } => {
+                 Some((JobOpenerArm::Authenticated, decoy))
+             }
+             _ => None,
+@@ -71,7 +90,8 @@
+     pub(super) fn job_successor(self) -> Option<(JobSuccessorArm, usize)> {
+         match self {
+             Self::JobSuccessor { pending: PostHomePending::Job, arm, rival, .. } => Some((arm, rival)),
+-            Self::JobValueEntry { pending: PostHomePending::Job, rival, .. } => {
++            Self::JobValueEntry { pending: PostHomePending::Job, rival, .. }
++            | Self::ThirdJobAction { pending: PostHomePending::Job, rival, .. } => {
+                 Some((JobSuccessorArm::Authenticated, rival))
+             }
+             _ => None,
+@@ -81,6 +101,7 @@
+     pub(super) fn job_value_entry(self) -> Option<JobValueEntryArm> {
+         match self {
+             Self::JobValueEntry { pending: PostHomePending::Job, arm, .. } => Some(arm),
++            Self::ThirdJobAction { pending: PostHomePending::Job, .. } => Some(JobValueEntryArm::Job),
+             _ => None,
+         }
+     }
+@@ -184,6 +205,8 @@
+     pub job_successor: Option<JobSuccessorReceipt>,
+     #[serde(skip)]
+     pub job_value_entry: Option<JobValueEntryReceipt>,
++    #[serde(skip)]
++    pub third_job_action: Option<ThirdJobActionReceipt>,
+ }
+ 
+ impl PostHomeReceipt {
+@@ -363,7 +386,8 @@
+             PostHomeMode::Controlled(pending)
+             | PostHomeMode::JobOpener { pending, .. }
+             | PostHomeMode::JobSuccessor { pending, .. }
+-            | PostHomeMode::JobValueEntry { pending, .. } => Some(pending),
++            | PostHomeMode::JobValueEntry { pending, .. }
++            | PostHomeMode::ThirdJobAction { pending, .. } => Some(pending),
+         };
+         let live = window_at(at.tokens, at.tokens.len(), self.context, self.bos);
+         let mut receipt = PostHomeReceipt {
+@@ -392,6 +416,7 @@
+             job_opener: None,
+             job_successor: None,
+             job_value_entry: None,
++            third_job_action: None,
+         };
+         if !matches!(pending, Some(PostHomePending::Stop)) {
+             return (receipt, None);
+--- a/crates/uor-r4-discrete/src/third_job_action.rs
++++ b/crates/uor-r4-discrete/src/third_job_action.rs
+@@ -0,0 +1,190 @@
++use super::job_relation::Read;
++use super::job_successor::ConnectorLookup;
++use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep};
++use super::remaining_form::{FormLookup, FormState, HOME_FORM};
++use super::third_period::ThirdPeriodRows;
++use super::{Asked, History, Hit, Named, Place, POST_HOME_JOB_FORM};
++use serde::Serialize;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "lowercase")]
++pub enum ThirdJobActionArm {
++    Native,
++    Stop,
++    Home,
++}
++
++impl ThirdJobActionArm {
++    pub(super) fn focus(self) -> Option<(FormState, &'static [u32])> {
++        match self {
++            Self::Native => None,
++            Self::Stop => Some((FormState::Nothing, &[POST_HOME_JOB_FORM])),
++            Self::Home => Some((FormState::Home, &[HOME_FORM])),
++        }
++    }
++}
++
++#[derive(Serialize)]
++pub struct ThirdJobActionReceipt {
++    pub index: usize,
++    arm: ThirdJobActionArm,
++    entry_index: usize,
++    period_index: usize,
++    job_span: [usize; 2],
++    period_source: usize,
++    decision: CursorDecision,
++    ordinary: ConnectorLookup,
++    ordinary_lookup: FormLookup,
++    ordinary_inventory: FormLookup,
++    ordinary_source_witness: Option<serde_json::Value>,
++    placements: Vec<super::third_period::Placement>,
++    pub(super) selected_lookup: Option<FormLookup>,
++    #[serde(skip)]
++    pub(super) rows: Option<ThirdPeriodRows>,
++    selected: Option<Read>,
++    selected_row_origin: Option<&'static str>,
++    emitted: Option<u32>,
++    source: Option<usize>,
++    raw: Option<[u32; super::STEP_WORDS]>,
++    action: Option<&'static str>,
++    terminal: Option<&'static str>,
++    pub(super) next_lookup: Option<ConnectorLookup>,
++}
++
++impl ThirdJobActionReceipt {
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn observe(
++        asked: &Asked,
++        arm: ThirdJobActionArm,
++        entry_index: usize,
++        job_span: [usize; 2],
++        decision: CursorDecision,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        missed_before: bool,
++        ordinary_missed: bool,
++        mut ordinary_lookup: FormLookup,
++        ordinary_held: Option<(Named, usize, Hit)>,
++        ordinary_ladder: Option<(Named, Option<usize>, &'static str)>,
++    ) -> Self {
++        ordinary_lookup.finish_forms(ordinary_missed);
++        if ordinary_ladder.is_some() {
++            ordinary_lookup.ladder();
++        }
++        let ordinary = ConnectorLookup::observe(
++            decision.index,
++            decision.incoming_cursor,
++            at,
++            forms,
++            ordinary_missed,
++            ordinary_held,
++            ordinary_ladder,
++        );
++        let mut inventory_forms = forms.to_vec();
++        for form in [POST_HOME_JOB_FORM, HOME_FORM] {
++            if !inventory_forms.contains(&form) {
++                inventory_forms.push(form);
++            }
++        }
++        let ordinary_inventory = asked.post_job_inventory(
++            decision,
++            FormState::Baseline,
++            forms,
++            &inventory_forms,
++            history,
++            at,
++            empty,
++            ordinary_missed,
++            None,
++            None,
++        );
++        let ordinary_source_witness = asked.post_job_source(forms, at, ordinary_held, None);
++        let selected_lookup = arm.focus().map(|(state, focus)| {
++            FormLookup::new(
++                decision,
++                state,
++                forms,
++                focus,
++                history,
++                at,
++                empty,
++                missed_before,
++            )
++        });
++        let rows = arm
++            .focus()
++            .map(|_| ThirdPeriodRows::action_pair(asked, history, at, empty));
++        let placements = rows
++            .as_ref()
++            .map_or_else(Vec::new, |rows| rows.placements().to_vec());
++        Self {
++            index: decision.index,
++            arm,
++            entry_index,
++            period_index: decision.index - 1,
++            job_span,
++            period_source: job_span[1],
++            decision,
++            ordinary,
++            ordinary_lookup,
++            ordinary_inventory,
++            ordinary_source_witness,
++            placements,
++            selected_lookup,
++            rows,
++            selected: None,
++            selected_row_origin: None,
++            emitted: None,
++            source: None,
++            raw: None,
++            action: None,
++            terminal: None,
++            next_lookup: None,
++        }
++    }
++
++    pub(super) fn focus(&self) -> Option<&'static [u32]> {
++        self.arm.focus().map(|(_, forms)| forms)
++    }
++
++    pub(super) fn selection(
++        &mut self,
++        forms: &[u32],
++        held: Option<(Named, usize, Hit)>,
++        ladder: Option<(Named, Option<usize>, &'static str)>,
++        missed: bool,
++    ) {
++        if let Some(lookup) = self.selected_lookup.as_mut() {
++            lookup.finish_forms(missed);
++            if ladder.is_some() {
++                lookup.ladder();
++            }
++        }
++        self.selected_row_origin = held.map(|(_, rank, hit)| {
++            if self
++                .rows
++                .as_ref()
++                .is_some_and(|rows| rows.installed_winner(forms[rank], hit))
++            {
++                "diagnostic-overlay"
++            } else {
++                "stored"
++            }
++        });
++        self.selected = Read::native(forms, held, ladder);
++    }
++
++    pub(super) fn finish(&mut self, step: Option<&CursorStep>, eos: u32) {
++        if let Some(step) = step {
++            self.emitted = Some(step.raw[22]);
++            self.source = (step.raw[21] != super::NO_WORD).then_some(step.raw[21] as usize);
++            self.raw = Some(step.raw);
++            self.action = Some(step.action);
++            self.terminal = (step.raw[22] == eos).then_some("eos");
++        } else {
++            self.terminal = Some("exhausted");
++        }
++    }
++}
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -98,8 +98,15 @@
+     overlay: Vec<(HeldKey, HeldRow)>,
+ }
+ 
++#[derive(Clone, Copy)]
++enum PlacementMode {
++    EmptyOnly,
++    PairedOverlay,
++    Stored { right: u32, wrong: u32 },
++}
++
+ #[derive(Clone, serde::Serialize)]
+-struct Placement {
++pub(super) struct Placement {
+     form: Option<u32>,
+     history: [u32; 8],
+     tail: u32,
+@@ -153,6 +160,60 @@
+         at: &Place,
+         empty: bool,
+     ) -> Self {
++        let eos_form = forms.iter().copied().find(|&form| form != HOME_FORM);
++        Self::place(
++            asked,
++            [(eos_form, asked.eos), (Some(HOME_FORM), HOME_OPENER[0])],
++            history,
++            at,
++            empty,
++            PlacementMode::EmptyOnly,
++        )
++    }
++
++    pub(super) fn action_pair(asked: &Asked, history: &History, at: &Place, empty: bool) -> Self {
++        let actions = [
++            (Some(super::POST_HOME_JOB_FORM), asked.eos),
++            (Some(HOME_FORM), HOME_OPENER[0]),
++        ];
++        let (tail, _) = history.tails(at.ahead());
++        let stored = actions.map(|(form, token)| {
++            let row = asked.rows.get(&HeldKey {
++                form: form?,
++                history: history.address(),
++                tail,
++                empty,
++            })?;
++            let mut nonempty = row
++                .count
++                .iter()
++                .enumerate()
++                .filter(|&(_, &count)| count != 0);
++            let (slot, &right) = nonempty.next()?;
++            (right >= ROW_RIGHT
++                && nonempty.next().is_none()
++                && row.entry[slot] == Entry::Token(token))
++            .then_some((right, row.wrong[slot]))
++        });
++        let mode = match stored[0].filter(|support| Some(*support) == stored[1]) {
++            Some((right, wrong)) => PlacementMode::Stored { right, wrong },
++            None => PlacementMode::PairedOverlay,
++        };
++        Self::place(asked, actions, history, at, empty, mode)
++    }
++
++    pub(super) fn placements(&self) -> &[Placement] {
++        &self.placements
++    }
++
++    fn place(
++        asked: &Asked,
++        actions: [(Option<u32>, u32); 2],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        mode: PlacementMode,
++    ) -> Self {
+         let mut rows = Self {
+             placements: Vec::with_capacity(2),
+             overlay: Vec::with_capacity(2),
+@@ -160,8 +221,11 @@
+         let history_words = history.address();
+         let history_address = address(history);
+         let (tail, _) = history.tails(at.ahead());
+-        let eos_form = forms.iter().copied().find(|&form| form != HOME_FORM);
+-        for (form, token) in [(eos_form, asked.eos), (Some(HOME_FORM), HOME_OPENER[0])] {
++        let (right, wrong) = match mode {
++            PlacementMode::Stored { right, wrong } => (right, wrong),
++            _ => (ROW_RIGHT, 0),
++        };
++        for (form, token) in actions {
+             let entry = Entry::Token(token);
+             let status = match form.map(|form| HeldKey {
+                 form,
+@@ -170,13 +234,24 @@
+                 empty,
+             }) {
+                 None => "form_absent",
+-                Some(key) if asked.rows.contains_key(&key) => "collision",
++                Some(_) if matches!(mode, PlacementMode::Stored { .. }) => "stored",
++                Some(key)
++                    if matches!(mode, PlacementMode::EmptyOnly)
++                        && asked.rows.contains_key(&key) =>
++                {
++                    "collision"
++                }
+                 Some(key) => {
++                    let occupied = asked.rows.contains_key(&key);
+                     let mut row = HeldRow::default();
+                     row.entry[0] = entry;
+-                    row.count[0] = ROW_RIGHT;
++                    row.count[0] = right;
+                     rows.overlay.push((key, row));
+-                    "installed"
++                    if occupied {
++                        "shadowed"
++                    } else {
++                        "installed"
++                    }
+                 }
+             };
+             rows.placements.push(Placement {
+@@ -185,8 +260,8 @@
+                 tail,
+                 empty,
+                 entry: saved::entry_fields(entry),
+-                right: ROW_RIGHT,
+-                wrong: 0,
++                right,
++                wrong,
+                 status,
+             });
+         }
+--- a/crates/uor-r4-integer/src/bin/statement_release/batch.rs
++++ b/crates/uor-r4-integer/src/bin/statement_release/batch.rs
+@@ -8,7 +8,7 @@
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+     JobOpenerArm, JobSuccessorArm, JobValueEntryArm, Pending, PostHomeMode, PostHomePending,
+-    ReleaseRoute, StoredReleaseKey,
++    ReleaseRoute, StoredReleaseKey, ThirdJobActionArm,
+ };
+ 
+ #[derive(Deserialize)]
+@@ -89,6 +89,12 @@
+     };
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(d11)?)?;
+     serving::validate(&model)?;
++    let third_job_action = match mode.as_str() {
++        "third-action-native" | "finite-third-action-native" => Some(ThirdJobActionArm::Native),
++        "third-action-stop" | "finite-third-action-stop" => Some(ThirdJobActionArm::Stop),
++        "third-action-home" | "finite-third-action-home" => Some(ThirdJobActionArm::Home),
++        _ => None,
++    };
+     let value_arm = match mode.as_str() {
+         "value-native" | "finite-value-native" => Some(JobValueEntryArm::Native),
+         "value-job" | "finite-value-job" => Some(JobValueEntryArm::Job),
+@@ -99,7 +105,7 @@
+         "next-native" => Some(JobSuccessorArm::Native),
+         "next-authenticated" | "finite-next-authenticated" => Some(JobSuccessorArm::Authenticated),
+         "next-wrong-address" => Some(JobSuccessorArm::WrongAddress),
+-        _ if value_arm.is_some() => Some(JobSuccessorArm::Authenticated),
++        _ if value_arm.is_some() || third_job_action.is_some() => Some(JobSuccessorArm::Authenticated),
+         _ => None,
+     };
+     let opener_arm = match mode.as_str() {
+@@ -116,12 +122,14 @@
+             ("job-native" | "job-authenticated" | "job-wrong-address", [b, s, p, q, r]) =>
+                 (b, s, Some(p), None, Some(q), Some(r), 48),
+             ("next-native" | "next-authenticated" | "next-wrong-address"
+-                | "value-native" | "value-job" | "value-home", [b, s, p, q, r, _]) =>
++                | "value-native" | "value-job" | "value-home"
++                | "third-action-native" | "third-action-stop" | "third-action-home", [b, s, p, q, r, _]) =>
+                 (b, s, Some(p), None, Some(q), Some(r), 48),
+             ("finite-cap", [b, s, p, q, raw_limit])
+             | ("finite-job-authenticated", [b, s, p, q, _, raw_limit])
+             | ("finite-next-authenticated" | "finite-value-native" | "finite-value-job"
+-                | "finite-value-home", [b, s, p, q, _, _, raw_limit]) => {
++                | "finite-value-home" | "finite-third-action-native" | "finite-third-action-stop"
++                | "finite-third-action-home", [b, s, p, q, _, _, raw_limit]) => {
+                 let cap = raw_limit.parse::<usize>()?;
+                 if !(1..48).contains(&cap) {
+                     return Err("finite cap must be between 1 and 47".into());
+@@ -230,6 +238,14 @@
+                 if let Some(((arm, successor), opener)) =
+                     successor_arm.zip(successor_rivals.as_ref()).zip(rivals.as_ref())
+                 {
++                    if let Some(arm) = third_job_action {
++                        return PostHomeMode::ThirdJobAction {
++                            pending,
++                            arm,
++                            decoy: opener[&row.id],
++                            rival: successor[&row.id],
++                        };
++                    }
+                     if let Some(arm) = value_arm {
+                         return PostHomeMode::JobValueEntry {
+                             pending,
+--- a/crates/uor-r4-integer/src/bin/factbind/serving.rs
++++ b/crates/uor-r4-integer/src/bin/factbind/serving.rs
+@@ -268,6 +268,15 @@
+         if post_home.is_some_and(PostHomeMode::measures_job_value_entry) {
+             pass["job_value_entry_receipt"] = serde_json::to_value(value_entry)?;
+         }
++        if post_home.is_some_and(PostHomeMode::measures_third_job_action) {
++            let action = p.post_home_receipt.as_ref().and_then(|receipt| receipt.third_job_action.as_ref());
++            let mut observation = serde_json::to_value(action)?;
++            if let Some(action) = action {
++                observation["next_step"] = pass["steps"].get(action.index + 1).cloned().unwrap_or_default();
++                observation["pass_terminal"] = json!(p.terminal);
++            }
++            pass["third_job_action_receipt"] = observation;
++        }
+         result.passes.push(pass);
+     }
+     Ok(result)

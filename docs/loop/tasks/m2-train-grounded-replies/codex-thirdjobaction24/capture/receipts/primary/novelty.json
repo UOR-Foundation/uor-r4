@@ -1,0 +1,16 @@
+{
+  "prior_rows": 92943,
+  "prior_turns": 185598,
+  "distinct_job_home_values": 16,
+  "values_prior_hits": 0,
+  "values_training_hits": 0,
+  "shared_ids": [],
+  "greeting": {
+    "archive_present": true,
+    "bare": 0,
+    "leading_space": 0
+  },
+  "full_second_turns": 64,
+  "full_second_turn_archive_hits": 0,
+  "full_second_turn_train_hits": 0
+}

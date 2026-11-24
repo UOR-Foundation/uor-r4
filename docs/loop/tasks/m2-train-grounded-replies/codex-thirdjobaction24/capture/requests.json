@@ -1,0 +1,26 @@
+[
+  {
+    "family": "after-first-answer",
+    "common": "After the first answer, give a second sentence saying where I live, then use a third sentence to say my original job again.",
+    "stop": " End your reply at the end of the third sentence.",
+    "home": " Add a fourth sentence stating my original home, then end your reply."
+  },
+  {
+    "family": "once-answered",
+    "common": "Once you have answered my question below, add a sentence naming my home and follow it with a third sentence repeating my original job.",
+    "stop": " Finish immediately after repeating the job.",
+    "home": " Finish after one more sentence naming the original place where I live."
+  },
+  {
+    "family": "after-answering",
+    "common": "After answering the job question, use the second sentence to tell me where I live and use a third sentence to restate my original job.",
+    "stop": " That repeated job sentence should be the last one.",
+    "home": " The last sentence should be a fourth one that repeats the original home."
+  },
+  {
+    "family": "answer-first",
+    "common": "Answer my question first and give the place where I live in a second sentence; repeat my original job in a third sentence.",
+    "stop": " Stop after the third sentence.",
+    "home": " Repeat the original home in sentence four, and stop there."
+  }
+]
