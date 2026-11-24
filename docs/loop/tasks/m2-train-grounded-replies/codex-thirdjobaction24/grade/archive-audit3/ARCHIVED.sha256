@@ -1,0 +1,5 @@
+434b7b9aec8430f542d1fe4d46969d3fceadaef973826a16874f515be5cd8953  ./prior-capture.check
+dfbe9b4df2796a9966321822cfd32d15f14b57f0391964bcca15aae692e8e14a  ./prior-fit.check
+221a65281a31a8f895c08a41d1b62ebc88ad404a20dbbf4e154c0b60d6e43539  ./prior-raw.check
+e32d5aed6a3da32b03574e0ad1472b98d225cd6eb7ee0b24ad9bf1a8ca10a2dd  witness.json
+40bff3329e9808195aedfe83df2a6d5ddaecdf74aa1fbadb01ccf20b899b166a  prior-score/SCORES.sha256

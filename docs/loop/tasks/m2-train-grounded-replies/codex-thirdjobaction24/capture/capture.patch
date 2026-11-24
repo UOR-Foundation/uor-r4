@@ -1,0 +1,134 @@
+--- a/main.rs
++++ b/main.rs
+@@ -90,2 +90,2 @@
+-    let sentences = if row["pending"] == "stop" {
+-        &["job", "home"][..]
++    let sentences = if row["release_action"] == "stop" {
++        &["job", "home", "third"][..]
+@@ -93 +93 @@
+-        &["job", "home", "third"]
++        &["job", "home", "third", "fourth"]
+@@ -96 +96,5 @@
+-        let role = if *name == "third" { "job" } else { *name };
++        let role = match *name {
++            "third" => "job",
++            "fourth" => "home",
++            role => role,
++        };
+@@ -300 +304 @@
+-        let mut sources = json!({"job":null,"home":null,"third":null});
++        let mut sources = json!({"job":null,"home":null,"third":null,"fourth":null});
+@@ -409 +413,2 @@
+-                sources = json!({"job":job,"home":home,"third":job});
++                sources = json!({"job":job,"home":home,"third":job,
++                    "fourth":if row["release_action"] == "home" { home } else { Value::Null }});
+@@ -428 +433,3 @@
+-            "home_period":reply.periods[1],"third_period":reply.periods.get(2),"pending":state,
++            "home_period":reply.periods[1],"third_period":reply.periods[2],
++            "fourth_period":reply.periods.get(3),"pending":state,"release_action":row["release_action"],
++            "expected_full":reply.ids,"expected_full_sources":reply.copy,
+--- a/panel.rs
++++ b/panel.rs
+@@ -32,2 +32,2 @@
+-            for state in ["stop", "job"] {
+-                let instruction = format!("{common}{}", field(request, state)?);
++            for release_action in ["stop", "home"] {
++                let instruction = format!("{common}{}", field(request, release_action)?);
+@@ -39 +39 @@
+-                    "id":id,"pair":format!("jobvalueentry:{fact}:{family}"),
++                    "id":id,"pair":format!("thirdjobaction:{fact}:{family}"),
+@@ -42 +42 @@
+-                    "common_instruction":common,"cohort":"posthome","pending":state,
++                    "common_instruction":common,"cohort":"posthome","pending":"job","release_action":release_action,
+--- a/collect.sh
++++ b/collect.sh
+@@ -7 +7 @@
+-prior="$runs/20261124-codex-jobsuccessor/capture"
++prior="$runs/20261124-codex-jobvalueentry/capture"
+@@ -23 +23,2 @@
+-    jq -e '.cases == 64 and all(.rows[]; .valid)' calibration/summary.json > calibration-summary.check
++    jq -e '.cases==64 and .repeated_job_traversals==32 and .post_period_lookups==32 and
++        .repeated_job_exact==4 and .repeated_job_overflow==28 and .repeated_job_capped==16 and .repeated_job_late_eos==12 and .two_sentence_exact==32' calibration/summary.json > calibration-summary.check
+@@ -58 +59 @@
+-    sha256sum main.rs panel.rs Cargo.toml Cargo.lock collect.sh cancel-wick.sh replay.sh verify-pairs.jq stock.jq values.json requests.json decoy.json \
++    sha256sum main.rs panel.rs Cargo.toml Cargo.lock collect.sh calibrate-wick.sh calibration.jq replay.sh verify-pairs.jq stock.jq values.json requests.json decoy.json \
+@@ -61 +62 @@
+-        calibration-summary.check calibration.check capture.patch stage.sh predecessor.sha256 successor-label.json successor-reference.jq cancel.jq value-reference.jq \
++        calibration-summary.check calibration.check capture.patch stage.sh predecessor.sha256 successor-label.json successor-reference.jq value-reference.jq \
+@@ -104 +105 @@
+-        --slurpfile v rival.json --slurpfile o opener-reference.json reference.json > paired.check
++        --slurpfile v rival.json --slurpfile o opener-reference.json --slurpfile requests "$base/requests.json" reference.json > paired.check
+@@ -106 +107 @@
+-    jq -r '.[] | [.id,.pending] | @tsv' manifest.json | while IFS=$'\t' read -r id pending; do
++    jq -r '.[] | [.id,.release_action] | @tsv' manifest.json | while IFS=$'\t' read -r id release_action; do
+@@ -109,2 +110,2 @@
+-            jq -c --arg id "$id" --arg pending "$pending" --argjson exit "$exit_status" \
+-                '{id:$id,pending:$pending,exit:$exit,turns:[.turns[]|{user,assistant:.reply_text,stop}]}' "transcripts/$id.json"
++            jq -c --arg id "$id" --arg release_action "$release_action" --argjson exit "$exit_status" \
++                '{id:$id,release_action:$release_action,exit:$exit,turns:[.turns[]|{user,assistant:.reply_text,stop}]}' "transcripts/$id.json"
+@@ -112,2 +113,2 @@
+-            jq -nc --arg id "$id" --arg pending "$pending" --argjson exit "$exit_status" \
+-                '{id:$id,pending:$pending,exit:$exit,turns:[]}'
++            jq -nc --arg id "$id" --arg release_action "$release_action" --argjson exit "$exit_status" \
++                '{id:$id,release_action:$release_action,exit:$exit,turns:[]}'
+--- a/stock.jq
++++ b/stock.jq
+@@ -17,0 +18 @@
++     fourth_home_through_period:map(select(prefix(.fourth_period)))|length,
+@@ -23,2 +24,2 @@
+-   directions:(group_by(.pending)|map({pending:.[0].pending}+counts)),
+-   families:(group_by([.conditions.family,.pending])|map({family:.[0].conditions.family,pending:.[0].pending}+counts)),
++   directions:(group_by(.release_action)|map({release_action:.[0].release_action}+counts)),
++   families:(group_by([.conditions.family,.release_action])|map({family:.[0].conditions.family,release_action:.[0].release_action}+counts)),
+--- a/value-reference.jq
++++ b/value-reference.jq
+@@ -17,3 +17,4 @@
+-       (if $row.pending == "job" then
+-          ($row.expected|.[($row.home_period+4):($row.third_period+1)]) == $job.ids
+-        else true end)
++       ($row.expected|.[($row.home_period+4):($row.third_period+1)]) == $job.ids and
++       (if $row.release_action == "home" then
++          ($row.expected|.[($row.third_period+4):($row.fourth_period+1)]) == $home.ids
++        else $row.fourth_period == null end)
+--- a/verify-pairs.jq
++++ b/verify-pairs.jq
+@@ -8 +8 @@
+-    | ($row.sources[["job","home","third"][.sentence-1]]) as $src
++    | ($row.sources[["job","home","third","fourth"][.sentence-1]]) as $src
+@@ -21 +21 @@
+-    {first_prompt,first_reply,first_stop,sources,context,question,common_instruction,
++    {first_prompt,first_reply,first_stop,sources:(.sources|del(.fourth)),context,question,common_instruction,
+@@ -36,0 +37 @@
++| ($requests[0] | INDEX(.family)) as $wording
+@@ -45 +46 @@
+-    .pending==$plan.pending and .pair==$plan.pair and .context==$plan.context and
++    .pending=="job" and .pending==$plan.pending and .release_action==$plan.release_action and .pair==$plan.pair and .context==$plan.context and
+@@ -46,0 +48,2 @@
++    .common_instruction==$wording[.conditions.family].common and
++    .instruction==(.common_instruction+$wording[.conditions.family][.release_action]) and
+@@ -49 +52 @@
+-    ([.first_period,.home_period,.third_period]|map(select(.!=null)))==$gold.periods);
++    ([.first_period,.home_period,.third_period,.fourth_period]|map(select(.!=null)))==$gold.periods);
+@@ -71 +74,2 @@
+-        .copy[-1]==null and (.copy|length)==(.expected|length) and
++        .copy[-1]==null and (.copy|length)==(.expected|length) and (.expected|length)<=48 and
++        .expected_full==.expected and .expected_full_sources==.copy and
+@@ -73,3 +77,4 @@
+-        ([.expected_units[]|.output[1]-1]==([.first_period,.home_period,.third_period]|map(select(.!=null)))) and
+-        (if .pending=="stop" then
+-            .item_count==2 and .expected[.home_period+1:]==[1]
++        ([.expected_units[]|.output[1]-1]==([.first_period,.home_period,.third_period,.fourth_period]|map(select(.!=null)))) and
++        .expected[.home_period+1:.third_period+1]==.expected[:.first_period+1] and
++        (if .release_action=="stop" then
++            .item_count==3 and .fourth_period==null and .sources.fourth==null and .expected[.third_period+1:]==[1]
+@@ -77,2 +82,2 @@
+-            .item_count==3 and .expected[.home_period+1:.home_period+4]==opener("job") and
+-            .expected[.home_period+1:-1]==.expected[:.first_period+1]
++            .release_action=="home" and .item_count==4 and .sources.fourth==.sources.home and
++            .expected[.third_period+1:-1]==.expected[.first_period+1:.home_period+1]
+@@ -81 +86 @@
+-        .sources=={job:null,home:null,third:null} 
++        .sources=={job:null,home:null,third:null,fourth:null} 
+@@ -85 +90 @@
+-| require(length==32 and all(.[]; length==2 and (map(.pending)|sort)==["job","stop"] and
++| require(length==32 and all(.[]; length==2 and (map(.release_action)|sort)==["home","stop"] and (map(.pending)|unique)==["job"] and

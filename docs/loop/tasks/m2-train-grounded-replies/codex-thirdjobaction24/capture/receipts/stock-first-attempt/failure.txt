@@ -1,0 +1,1 @@
+The first capture reached packet verification. Its pair checker compared sources.fourth across a STOP/HOME pair even though this field is intentionally populated only for HOME. The failed output and original checker are preserved here.

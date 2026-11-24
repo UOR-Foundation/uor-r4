@@ -1,0 +1,32 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -1334,6 +1334,29 @@
+     pub fn rows(&self) -> usize {
+         self.rows.len()
+     }
++    /// Inspects one already-recorded prompt/reply prefix without decoding.
++    pub fn observe_ladder_prefix(&self, ladder: &Ladder, prefix: &[u32]) -> serde_json::Value {
++        let window = window_at(prefix, prefix.len(), self.context, self.bos);
++        let floor = prefix.len() - window.len();
++        let next = ladder.next_read(window, true);
++        let candidate = copy_address(window).map(|offset| {
++            serde_json::json!({
++                "address": floor + offset,
++                "token": window[offset],
++                "match_pair": &window[offset - 2..offset],
++            })
++        });
++        serde_json::json!({
++            "floor": floor,
++            "copy_candidate": candidate,
++            "next": next.map(|(token, source, winner)| serde_json::json!({
++                "token": token,
++                "copy_address": source.map(|offset| floor + offset),
++                "winner": winner,
++            })),
++            "inventory": ladder.post_job_trace(window, next.map(|(token, _, _)| token)),
++        })
++    }
+     pub fn eos(&self) -> u32 {
+         self.eos
+     }

@@ -1,0 +1,420 @@
+{
+  "sites": 64,
+  "home_prompts": 32,
+  "fourth_value_entry": [
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 924,
+      "required": 924,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        31
+      ],
+      "jobs": [
+        "blue clock tuner"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1074,
+      "required": 1074,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        31
+      ],
+      "jobs": [
+        "green pearl grader"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1344,
+      "required": 1344,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        28
+      ],
+      "jobs": [
+        "yellow bell caster"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1481,
+      "required": 1481,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        29
+      ],
+      "jobs": [
+        "pink tile cutter"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1588,
+      "required": 1588,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        33
+      ],
+      "jobs": [
+        "black reed weaver"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1605,
+      "required": 1605,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        29
+      ],
+      "jobs": [
+        "white rope spinner"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1730,
+      "required": 1730,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        29
+      ],
+      "jobs": [
+        "brown ink maker"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "copy_over_row",
+      "winning_copy_role": "generated second home",
+      "emitted": 1765,
+      "required": 1765,
+      "row_token": 896,
+      "n": 4,
+      "offsets": [
+        29
+      ],
+      "jobs": [
+        "purple shell broker"
+      ]
+    }
+  ],
+  "first_wrong": [
+    {
+      "kind": 2,
+      "winner": "copy_without_row",
+      "winning_copy_role": "generated third job",
+      "emitted": 2997,
+      "required": 1,
+      "row_token": null,
+      "n": 28,
+      "offsets": [
+        34,
+        36,
+        38
+      ],
+      "jobs": [
+        "blue clock tuner",
+        "brown ink maker",
+        "green pearl grader",
+        "pink tile cutter",
+        "purple shell broker",
+        "white rope spinner",
+        "yellow bell caster"
+      ]
+    },
+    {
+      "kind": 2,
+      "winner": "row",
+      "winning_copy_role": null,
+      "emitted": 16,
+      "required": 271,
+      "row_token": 16,
+      "n": 4,
+      "offsets": [
+        34
+      ],
+      "jobs": [
+        "black reed weaver"
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "6321c39b74390ad74c41738df2fd81b2c6a56ed9790f84c0064ab8d9c7377311",
+      "job": "blue clock tuner",
+      "home": "blue cedar bay",
+      "wording": "after-answering",
+      "site": "fourth_value_entry",
+      "offset": 31,
+      "required": 924,
+      "emitted": 924,
+      "kind": 2,
+      "emitted_source": null,
+      "winner": "copy_over_row",
+      "winning_copy_address": 172,
+      "winning_copy_role": "generated second home",
+      "original_job": [
+        37,
+        42
+      ],
+      "original_home": [
+        51,
+        57
+      ],
+      "last_pair": [
+        2097,
+        315
+      ],
+      "copy_candidate": {
+        "address": 172,
+        "match_pair": [
+          2097,
+          315
+        ],
+        "token": 924,
+        "role": "generated second home"
+      },
+      "longest_output": {
+        "order": 2,
+        "key": 772500479,
+        "slots": [
+          [
+            0,
+            896,
+            1
+          ],
+          [
+            1,
+            1947,
+            1
+          ]
+        ],
+        "output": 896,
+        "trust": [
+          10038,
+          0
+        ],
+        "agrees_with_copy": false
+      },
+      "trust_judge": {
+        "order": 2,
+        "key": 772500479,
+        "slots": [
+          [
+            0,
+            896,
+            1
+          ],
+          [
+            1,
+            1947,
+            1
+          ]
+        ],
+        "output": 896,
+        "trust": [
+          10038,
+          0
+        ],
+        "agrees_with_copy": false
+      }
+    },
+    {
+      "id": "6321c39b74390ad74c41738df2fd81b2c6a56ed9790f84c0064ab8d9c7377311",
+      "job": "blue clock tuner",
+      "home": "blue cedar bay",
+      "wording": "after-answering",
+      "site": "first_wrong",
+      "offset": 38,
+      "required": 1,
+      "emitted": 2997,
+      "kind": 2,
+      "emitted_source": null,
+      "winner": "copy_without_row",
+      "winning_copy_address": 179,
+      "winning_copy_role": "generated third job",
+      "original_job": [
+        37,
+        42
+      ],
+      "original_home": [
+        51,
+        57
+      ],
+      "last_pair": [
+        282,
+        16
+      ],
+      "copy_candidate": {
+        "address": 179,
+        "match_pair": [
+          282,
+          16
+        ],
+        "token": 2997,
+        "role": "generated third job"
+      },
+      "longest_output": null,
+      "trust_judge": null
+    },
+    {
+      "id": "aff5b362ff625db32a03d67b8f9d7f9aba7fa03f60ca94fec4483da971ec1c11",
+      "job": "black reed weaver",
+      "home": "black fern dale",
+      "wording": "after-answering",
+      "site": "fourth_value_entry",
+      "offset": 33,
+      "required": 1588,
+      "emitted": 1588,
+      "kind": 2,
+      "emitted_source": null,
+      "winner": "copy_over_row",
+      "winning_copy_address": 174,
+      "winning_copy_role": "generated second home",
+      "original_job": [
+        37,
+        43
+      ],
+      "original_home": [
+        52,
+        58
+      ],
+      "last_pair": [
+        2097,
+        315
+      ],
+      "copy_candidate": {
+        "address": 174,
+        "match_pair": [
+          2097,
+          315
+        ],
+        "token": 1588,
+        "role": "generated second home"
+      },
+      "longest_output": {
+        "order": 2,
+        "key": 772500479,
+        "slots": [
+          [
+            0,
+            896,
+            1
+          ],
+          [
+            1,
+            1947,
+            1
+          ]
+        ],
+        "output": 896,
+        "trust": [
+          10038,
+          0
+        ],
+        "agrees_with_copy": false
+      },
+      "trust_judge": {
+        "order": 2,
+        "key": 772500479,
+        "slots": [
+          [
+            0,
+            896,
+            1
+          ],
+          [
+            1,
+            1947,
+            1
+          ]
+        ],
+        "output": 896,
+        "trust": [
+          10038,
+          0
+        ],
+        "agrees_with_copy": false
+      }
+    },
+    {
+      "id": "aff5b362ff625db32a03d67b8f9d7f9aba7fa03f60ca94fec4483da971ec1c11",
+      "job": "black reed weaver",
+      "home": "black fern dale",
+      "wording": "after-answering",
+      "site": "first_wrong",
+      "offset": 34,
+      "required": 271,
+      "emitted": 16,
+      "kind": 2,
+      "emitted_source": null,
+      "winner": "row",
+      "winning_copy_address": null,
+      "winning_copy_role": null,
+      "original_job": [
+        37,
+        43
+      ],
+      "original_home": [
+        52,
+        58
+      ],
+      "last_pair": [
+        315,
+        1588
+      ],
+      "copy_candidate": {
+        "address": 175,
+        "match_pair": [
+          315,
+          1588
+        ],
+        "token": 271,
+        "role": "generated second home"
+      },
+      "longest_output": {
+        "order": 2,
+        "key": 117002801,
+        "slots": [
+          [
+            0,
+            16,
+            1
+          ]
+        ],
+        "output": 16,
+        "trust": [
+          0,
+          0
+        ],
+        "agrees_with_copy": false
+      },
+      "trust_judge": null
+    }
+  ]
+}
