@@ -87,7 +87,7 @@ Byte-identical to Runs 1–8 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 
 ## Fitness review
 
-TEST FITNESS: FIT — reviewed at 5fe3efae490a5a585a78ae5338098c94a6ca6814 by fresh-context research subagent bc382ed2-c24c-4002-9fb0-5d62abb31577.
+TEST FITNESS: FIT — reviewed at 1c93d96655c50676f4ce00d11a1e531bdfac301f by fresh-context research subagent bc382ed2-c24c-4002-9fb0-5d62abb31577.
 
 Non-blocking execution notes from FIT review (no change to Run 9 spec or bars):
 - Keep the 6 uploaded scripts colocated in `/workspace/d91-scripts/` so `train_foundry_lora_v3_5.py`'s relative import of `eval_foundry_v13_v3` resolves directly.

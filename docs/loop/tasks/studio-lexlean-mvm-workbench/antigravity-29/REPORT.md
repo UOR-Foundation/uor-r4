@@ -18,7 +18,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
   - Left `train_foundry_lora_v3.py`..`v3_5.py`, `generate_foundry_sft_v3.py`, `eval_foundry_v13_v3.py`, `foundry_schemas_v2.json`, `foundry_v13_eval_pack_v2.rs`, `patch_recompile.py`, and held-out `val.jsonl` (`06814bd9...`, `N = 440`) 100% unchanged.
 - **Pre-registered final D91 configuration Run 9 (`d91-foundry-17b-v9`) under Charter §4.5 (`docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-29/`):**
   - [`ORDER.md`](ORDER.md) (`4,027 B <= 4,096 B`, committed alone first at `9418a1753`).
-  - [`PREP.md`](PREP.md): Restores Run 6's strong KL/weight-decay/smoothing settings (`--kl-anchor-weight 1.0 --weight-decay 0.015 --label-smoothing 0.02`) and raises SFT budget to `--epochs 2.5 --lr 1.4e-4 --skip-baseline` (`T = 375`, `W = 30`, exact `∫lr = 0.026250000` = `1.7949×` Run 6's `0.014625000`), keeps unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` fallback (`< $0.55`), `2.0h / <= $1.00` ceiling inside `$1.1887` remaining D91 headroom, explicit finality rule (no Run 10 absent an instrument defect; close D91 via §5.1 / D68 review and return to core native M2+ if Run 9 hits any Stop Gate), and non-author `TEST FITNESS: FIT` signoff (`5fe3efae4` by `bc382ed2-c24c-4002-9fb0-5d62abb31577`).
+  - [`PREP.md`](PREP.md): Restores Run 6's strong KL/weight-decay/smoothing settings (`--kl-anchor-weight 1.0 --weight-decay 0.015 --label-smoothing 0.02`) and raises SFT budget to `--epochs 2.5 --lr 1.4e-4 --skip-baseline` (`T = 375`, `W = 30`, exact `∫lr = 0.026250000` = `1.7949×` Run 6's `0.014625000`), keeps unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` fallback (`< $0.55`), `2.0h / <= $1.00` ceiling inside `$1.1887` remaining D91 headroom, explicit finality rule (no Run 10 absent an instrument defect; close D91 via §5.1 / D68 review and return to core native M2+ if Run 9 hits any Stop Gate), and non-author `TEST FITNESS: FIT` signoff (`1c93d9665` by `bc382ed2-c24c-4002-9fb0-5d62abb31577`).
 
 ## Measurements
 
@@ -37,7 +37,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 - `python3 -B -m py_compile local/antigravity/d90-foundry-lora/v3/train_foundry_lora_v3_5.py` — PASS (`0` errors).
 - `python3 -B local/antigravity/d90-foundry-lora/v3/eval_foundry_v13_v3.py --self-test` — PASS (`2400/440`, `0` overlap, `100.0%` gold).
 - `/Users/casey.allard/uor-r4/scripts/pod/uor-pod status` (from main checkout) — `Running: 0 pod(s) ($0/h of $8.00/h)`.
-- `bc382ed2-c24c-4002-9fb0-5d62abb31577` (`pro` non-author FIT review at `5fe3efae490a5a585a78ae5338098c94a6ca6814`) — `TEST FITNESS: FIT`.
+- `bc382ed2-c24c-4002-9fb0-5d62abb31577` (`pro` non-author FIT review at `1c93d96655c50676f4ce00d11a1e531bdfac301f`) — `TEST FITNESS: FIT`.
 - `uor-harness check --staged`, `uor-harness check --only prep arena briefing budget harness mistakes prlint receipts`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --base origin/main --head HEAD --local`, and `cargo run -q --locked -p uor-r4-claim-wording -- .` inside `.worktrees/antigravity-studio-phase5-d91-r9-prep`.
 
 ## Skills used
@@ -46,7 +46,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 
 ## Still open
 
-- Earn refreshed `TEST FITNESS: FIT` on updated `PREP.md`, push exact head, obtain fresh-context `pro` exact-head `VERDICT: APPROVE` on PR #4235, post compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr 4235` & GitHub CI green, enqueue via `gh pr merge 4235 --squash`, pull fresh `main`, clean worktree/branch, and hand back via `enter_plan_mode` for final Run 9 (`d91-foundry-17b-v9`) GPU execution.
+- Obtain fresh-context `pro` exact-head `VERDICT: APPROVE` on PR #4235, post compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr 4235` & GitHub CI green, enqueue via `gh pr merge 4235 --squash`, pull fresh `main`, clean worktree/branch, and hand back via `enter_plan_mode` for final Run 9 (`d91-foundry-17b-v9`) GPU execution.
 
 ## Plain summary
 
