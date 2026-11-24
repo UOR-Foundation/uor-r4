@@ -243,7 +243,7 @@ test('transformProjectSource preserves multi-line imports/destructuring, adds mi
   assert.match(runtimeSrc, /let defaultSpeculative = true;/);
   assert.match(hostSrc, /async function buildPortable[\s\S]*transformProjectSource\(args\.path,\s*src\)/);
   assert.match(hostSrc, /handlers\.set\("chat:cancel",\s*async chatId\s*=>\s*Boolean\(await chatQueue\.cancelCurrent\(chatId\)\)\)/);
-  assert.match(hostSrc, /handlers\.set\("uor-r4:prewarm"/);
+  assert.match(hostSrc, /handlers\.set\("uor-r4:status",[\s\S]*prewarmMode/);
   const queueCtrlSrc = fs.readFileSync(join(shellDir, 'chat-queue-controller.mjs'), 'utf8');
   assert.match(queueCtrlSrc, /j\.pauseReason==='stop'\?\[/);
   assert.match(queueCtrlSrc, /return true;/);
@@ -289,6 +289,9 @@ test('parsePrismTags supports <prism-search-replace> XML/git-style hunks, blocks
   assert.equal(unmatchedFence.writes[0].content, 'export default function App() { return <div/>; }');
 
   assert.match(hostSrc, /are\\s\+you\\s\+a\?\\s\*transformer/);
+  const screensSrc = fs.readFileSync(resolve(__dirname, '../vendor/prism/hologram.screens.mjs'), 'utf8');
+  assert.equal(screensSrc.split('withdrawPendingPrompt();').length - 1, 2, 'hologram.screens.mjs must preserve 2 withdrawPendingPrompt(); occurrences across from/to');
+  assert.match(screensSrc, /"uor-r4:status",\s*\{\s*prewarmMode:\s*"build"\s*\}/);
   const stdSrc = fs.readFileSync(join(repoRoot, 'scripts/studio/build-standards-index.mjs'), 'utf8');
   assert.match(stdSrc, /uor-r4-self-identity/);
 });

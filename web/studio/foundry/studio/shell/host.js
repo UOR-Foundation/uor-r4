@@ -1463,11 +1463,12 @@ function parsePrismTags(text) {
 }
 async function applyPrismTags(appId, tags, options = {}) {
   const { signal, onCommit } = options;
+  const copied = copyGenerationInput(tags, options.source);
   await coreReady;
   assertGenerationActive(signal);
-  const resolvedSource = options.source || await captureProjectSource(await dbReady, appId);
-  const rawPatches = Array.isArray(tags?.patches) ? tags.patches : [];
-  const rawWrites = Array.isArray(tags?.writes) ? [...tags.writes] : [];
+  const resolvedSource = copied.source || await captureProjectSource(await dbReady, appId);
+  const rawPatches = Array.isArray(copied.tags?.patches) ? copied.tags.patches : [];
+  const rawWrites = Array.isArray(copied.tags?.writes) ? [...copied.tags.writes] : [];
   if (rawPatches.length) {
     const fileMap = new Map(resolvedSource.files);
     const writeMap = new Map(rawWrites.map((w) => [w.path, w]));
@@ -1489,13 +1490,12 @@ async function applyPrismTags(appId, tags, options = {}) {
   }
   const normalizedTags = {
     writes: rawWrites,
-    deletes: Array.isArray(tags?.deletes) ? tags.deletes : [],
-    renames: Array.isArray(tags?.renames) ? tags.renames : [],
-    deps: Array.isArray(tags?.deps) ? tags.deps : [],
+    deletes: copied.tags?.deletes,
+    renames: copied.tags?.renames,
+    deps: copied.tags?.deps,
   };
-  const copied = copyGenerationInput(normalizedTags, resolvedSource);
-  assertCanonicalGeneration(resolvedSource, copied.tags, lexlean);
-  return applyStoredProjectPatch(await dbReady, appId, copied.tags, { core, derive: kappa, source: resolvedSource, signal, onCommit });
+  assertCanonicalGeneration(resolvedSource, normalizedTags, lexlean);
+  return applyStoredProjectPatch(await dbReady, appId, normalizedTags, { core, derive: kappa, source: resolvedSource, signal, onCommit });
 }
 window.__chat = { parsePrismTags, applyPrismTags };
 
@@ -3332,7 +3332,13 @@ inference.onWorkspaceWrite((store, key) => {
 });
 uorR4.onProgress((progress) => emit("uor-r4:progress", progress));
 handlers.set("standards:lookup", ({ query, limit } = {}) => lookupStandards(query, limit));
-handlers.set("uor-r4:status", () => uorR4.getCatalog({ refresh: true }));
+handlers.set("uor-r4:status", (opts) => {
+  if (opts && (opts.prewarmMode === "build" || opts.prewarmMode === "chat")) {
+    const sys = opts.prewarmMode === "build" ? FOUNDRY_BUILD_SYSTEM_PROMPT : FOUNDRY_CHAT_SYSTEM_PROMPT;
+    void uorR4.prewarmIfCached({ systemPrompt: sys }).catch(() => {});
+  }
+  return uorR4.getCatalog({ refresh: true });
+});
 handlers.set("uor-r4:test-stitch-recover", ({ groupIndex = 0, dropped = 2 } = {}) => uorR4.testStitchRecover({ groupIndex, dropped }));
 handlers.set("uor-r4:select-model", ({ modelId }) => uorR4.ensureModelLoaded(modelId));
 handlers.set("custom-api:list", () => customApiClient.listEndpoints());
@@ -3723,10 +3729,6 @@ handlers.set("home-chat:clear", async () => {
   emit("home-chat:end", { outcome: "cancelled", messages: [] });
   reloadIfIdle();
   return { messages: [] };
-});
-handlers.set("uor-r4:prewarm", async ({ mode = "chat" } = {}) => {
-  const sys = mode === "build" ? FOUNDRY_BUILD_SYSTEM_PROMPT : FOUNDRY_CHAT_SYSTEM_PROMPT;
-  return uorR4.prewarmIfCached({ systemPrompt: sys }).catch((err) => ({ ok: false, error: String(err?.message || err) }));
 });
 handlers.set("home-chat:cancel", async () => {
   if (homeChatAbort) {

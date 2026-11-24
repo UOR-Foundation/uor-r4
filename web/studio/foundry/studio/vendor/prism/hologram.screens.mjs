@@ -376,7 +376,7 @@ import { MobileBuild } from "../../hologram.screens/MobileBuild";`,
   }, [chatId, setSelectedChatId]);
 
   useEffect(() => {
-    void (window as unknown as { electron?: { ipcRenderer?: { invoke?: (ch: string, arg?: unknown) => Promise<unknown> } } }).electron?.ipcRenderer?.invoke?.("uor-r4:prewarm", { mode: "build" })?.catch(() => {});
+    void (window as unknown as { electron?: { ipcRenderer?: { invoke?: (ch: string, arg?: unknown) => Promise<unknown> } } }).electron?.ipcRenderer?.invoke?.("uor-r4:status", { prewarmMode: "build" })?.catch(() => {});
   }, [chatId]);`,
   },
   {
@@ -429,7 +429,8 @@ import { MobileBuild } from "../../hologram.screens/MobileBuild";`,
   {
     file: "src/components/chat/ChatInput.tsx",
     from: `    await streamMessage({`,
-    to: `    try {
+    to: `    let streamFailedBeforeAccept = false;
+    try {
       await streamMessage({`,
   },
   {
@@ -460,8 +461,12 @@ import { MobileBuild } from "../../hologram.screens/MobileBuild";`,
     });
     } catch {
       isAwaitingTurnAcceptanceRef.current = false;
+      streamFailedBeforeAccept = !wasAccepted;
+    }
+    if (streamFailedBeforeAccept) {
       restoreSubmittedAnnotations();
-      withdrawPendingPrompt();
+      const rollbackPending = withdrawPendingPrompt;
+      rollbackPending();
     }`,
   },
   // Home's one entry point is the composer: importing an app is an item in its + menu, not a button above it.
@@ -605,7 +610,7 @@ import { HomeChatThread, HomeModeToggle, useHomeChat, type HomeMode } from "../.
       setHomeMode(nextMode);
       if (nextMode === "build") {
         void updateSettings({ selectedChatMode: "build" }).catch(() => {});
-        void (window as unknown as { electron?: { ipcRenderer?: { invoke?: (ch: string, arg?: unknown) => Promise<unknown> } } }).electron?.ipcRenderer?.invoke?.("uor-r4:prewarm", { mode: "build" })?.catch(() => {});
+        void (window as unknown as { electron?: { ipcRenderer?: { invoke?: (ch: string, arg?: unknown) => Promise<unknown> } } }).electron?.ipcRenderer?.invoke?.("uor-r4:status", { prewarmMode: "build" })?.catch(() => {});
       }
     },
     [updateSettings],

@@ -199,7 +199,7 @@ async function cdpConnect(wsUrl) {
   const pending = new Map();
   let nextId = 1;
   const events = [];
-  const send = (method, params = {}, sessionId) =>
+  const send = (method, params = {}, sessionId, rpcTimeoutMs = 90000) =>
     new Promise((resolveSend, rejectSend) => {
       const id = nextId++;
       const timer = setTimeout(() => {
@@ -207,7 +207,7 @@ async function cdpConnect(wsUrl) {
           pending.delete(id);
           rejectSend(new Error(`CDP timeout calling ${method}`));
         }
-      }, 90000);
+      }, rpcTimeoutMs);
       pending.set(id, {
         resolve: (res) => {
           clearTimeout(timer);
@@ -281,6 +281,7 @@ async function evalAsync(cdp, sessionId, fnBody, timeoutMs = 60000, label = 'eva
       'Runtime.evaluate',
       { expression: `(async () => { ${fnBody} })()`, awaitPromise: true, returnByValue: true },
       sessionId,
+      Math.max(90000, timeoutMs),
     ),
     timeoutMs,
     label,
@@ -1221,7 +1222,15 @@ async function verifyOriginPath(cdp, origin, basePath, mirrors, mockGitHub, mock
     `Todo Turn 2 follow-up preview failed: ${JSON.stringify(todoPreview2)}`,
   );
 
-  // 5a2. Verify real UI typing on #/chat build screen, StudioModelStatusBar, cancel contract, post-cancel re-send, and UOR self-identity grounding.
+  // 5a2. Verify real UI typing on #/chat build screen, canonical uor-r4:status prewarm, StudioModelStatusBar, cancel contract, post-cancel re-send, and UOR self-identity grounding.
+  const prewarmStatus = await evalAsync(
+    cdp,
+    sessionId,
+    `return await window.electron.ipcRenderer.invoke('uor-r4:status', { prewarmMode: 'build' });`,
+    10000,
+    'canonical uor-r4:status prewarm check',
+  );
+  assert(Array.isArray(prewarmStatus?.models) && prewarmStatus.models.length >= 2, `uor-r4:status prewarm failed: ${JSON.stringify(prewarmStatus)}`);
   const identityGrounding = await evalAsync(
     cdp,
     sessionId,
