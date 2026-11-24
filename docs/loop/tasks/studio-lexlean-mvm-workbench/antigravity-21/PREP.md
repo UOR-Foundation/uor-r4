@@ -72,3 +72,7 @@ Unchanged strict verification gates evaluated on deterministic **held-out `val.j
 ## Minimum test power
 
 - Held-out `val.jsonl` (`440` unseen prompts: `340` tool/build `95% CI <= 2.9 pp`; `100` Chat across `20` disjoint topics × `5` phrasings `95% CI <= 4.3 pp`) plus `576 >= 512` `DenseExact` parity positions (`16 × 36`) and `12` OOD general prompts inside `recompile_holo_v13`.
+
+## Fitness review
+
+TEST FITNESS: FIT — reviewed at 02bb184873b98fc655a351aeae627b7a208f6d82 by fresh-context research subagent 35f1e7c6-fc5d-46c3-be08-7b27cfcd5abd.
