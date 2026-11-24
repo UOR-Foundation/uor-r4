@@ -79,6 +79,16 @@
 //! was before the rule. [`Told::past_one_word`] still says where the rule
 //! would cut; no reader calls it.
 //!
+//! **A frame of the wording alone.** A frame whose head is words of the
+//! wording alone ("For work I ▢") tells no name and is met by its last
+//! word, so it met every statement that holds ` I` and cut it there: "For
+//! the past few years I have worked as ▢" was read as "For work I" and
+//! "have worked as ▢", before the table was asked. With a table such a
+//! frame does not take a turn the table reads
+//! ([`super::route::Frames::route_by`]): the table's read stands, and the
+//! frame's where the table reads nothing. A frame that tells names reads
+//! its turn before the table, as before.
+//!
 //! **A link that takes the anchor.** The value is looked for after a run
 //! of linking words at or after the anchor, and "The neighbours on my
 //! street all call home ▢" ends in its anchor: ` call` links, the word it
@@ -1065,6 +1075,43 @@ mod tests {
         assert_eq!(
             frames.route_by(&prompt, Some(&table)),
             (vec![10, 11, 12, 60, 80, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
+    }
+
+    #[test]
+    fn a_frame_of_the_wording_alone_does_not_take_a_turn_the_table_reads() {
+        let heads = || {
+            [
+                (vec![10, 11, 12], vec![20, 21]),
+                (vec![10, 13, 40], vec![20, 21]),
+            ]
+            .into_iter()
+        };
+        let table = table();
+        // The first head is of the wording alone and tells no name: 12
+        // meets it. 71 stands near 40, the word of the second head, and 80
+        // links.
+        let bare = Frames::of(heads(), 1).telling(vec![10, 11, 12]);
+        let prompt = [10, 12, 71, 80, 5, 6, 20, 21, 1, 30, 31];
+        assert_eq!(
+            bare.route(&prompt),
+            (vec![10, 11, 12, 71, 80, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
+        assert_eq!(
+            bare.route_by(&prompt, Some(&table)),
+            (vec![10, 13, 40, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
+        // Where the table reads nothing the frame reads the turn.
+        let unread = [10, 12, 90, 80, 5, 6, 20, 21, 1, 30, 31];
+        assert_eq!(
+            bare.route_by(&unread, Some(&table)),
+            (vec![10, 11, 12, 90, 80, 5, 6, 20, 21, 1, 30, 31], 1)
+        );
+        // A head that tells a name (12) reads its turn before the table.
+        let named = Frames::of(heads(), 1).telling(vec![10, 11]);
+        assert_eq!(
+            named.route_by(&prompt, Some(&table)),
+            (vec![10, 11, 12, 71, 80, 5, 6, 20, 21, 1, 30, 31], 1)
         );
     }
 

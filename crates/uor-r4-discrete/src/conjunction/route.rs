@@ -508,6 +508,12 @@ impl Frames {
     /// With a table a frame reads a turn by the table's marks
     /// ([`Frames::told_by`]): a turn a frame would cut inside a word is no
     /// turn that frame reads, and the table reads it ([`Frames::told_with`]).
+    ///
+    /// A frame whose head is of the wording alone tells no name and is met
+    /// by its last word alone ("For work I ▢" by any ` I`). With a table
+    /// such a frame does not take a turn the table reads: the table's read
+    /// stands, and the frame's where the table reads nothing. A frame that
+    /// tells names reads its turn before the table, as before.
     pub fn route_by(&self, prompt: &[u32], table: Option<&super::told::Told>) -> (Vec<u32>, u32) {
         // Each told turn: where it stands, how a frame reads it, and the
         // names it then tells.
@@ -525,12 +531,26 @@ impl Frames {
                 Some(table) => self.told_with(turn, table),
                 None => self.told(turn),
             };
-            let read = framed.or_else(|| {
-                let table = table.filter(|_| self.tells(turn).is_none())?;
-                let (read, how, by) = self.placed(turn, table, &[])?;
-                near = Some(by);
-                Some((read, how))
-            });
+            // A frame that tells no name is met by a word of the wording
+            // alone: the table reads such a turn first, and the frame reads
+            // it where the table does not.
+            let named = framed
+                .as_ref()
+                .is_some_and(|(_, how)| !self.names_of(how.frame).is_empty());
+            let read = if named {
+                framed
+            } else {
+                let by_table = table
+                    .filter(|_| self.tells(turn).is_none())
+                    .and_then(|table| self.placed(turn, table, &[]));
+                match by_table {
+                    Some((read, how, by)) => {
+                        near = Some(by);
+                        Some((read, how))
+                    }
+                    None => framed,
+                }
+            };
             let names = match &read {
                 Some((read, _)) => self.tells(read),
                 None => self.tells(turn),
