@@ -1,0 +1,47 @@
+{
+  "overall": {
+    "rows": 128,
+    "same_matching_and_internal_result": 128,
+    "identical_first_pass": 128,
+    "both_fallback_prefixes_unchanged": 128,
+    "wrong_offer_equals_mates_own_witness": 128,
+    "matching_offer_same_as_live": 128,
+    "checked_prompt_bytes_and_roles": 128,
+    "persistent_actions_held": 128,
+    "live_choice_written": 128,
+    "opposing_offer_refused_before_emission": 128
+  },
+  "by_site": [
+    {
+      "site": "restore",
+      "counts": {
+        "rows": 64,
+        "same_matching_and_internal_result": 64,
+        "identical_first_pass": 64,
+        "both_fallback_prefixes_unchanged": 64,
+        "wrong_offer_equals_mates_own_witness": 64,
+        "matching_offer_same_as_live": 64,
+        "checked_prompt_bytes_and_roles": 64,
+        "persistent_actions_held": 64,
+        "live_choice_written": 64,
+        "opposing_offer_refused_before_emission": 64
+      }
+    },
+    {
+      "site": "successor",
+      "counts": {
+        "rows": 64,
+        "same_matching_and_internal_result": 64,
+        "identical_first_pass": 64,
+        "both_fallback_prefixes_unchanged": 64,
+        "wrong_offer_equals_mates_own_witness": 64,
+        "matching_offer_same_as_live": 64,
+        "checked_prompt_bytes_and_roles": 64,
+        "persistent_actions_held": 64,
+        "live_choice_written": 64,
+        "opposing_offer_refused_before_emission": 64
+      }
+    }
+  ],
+  "exceptions": []
+}
