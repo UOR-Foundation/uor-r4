@@ -42,7 +42,8 @@
 //!
 //! `kin-probe held READER_FILE LIMIT IDS [MARKS]` prints which of the tokens
 //! `IDS` the reader holds (no gram may hold them) and the words its table is
-//! counted for; with `MARKS`, the words of its kept turns too.
+//! counted for; with `MARKS`, the words of its kept turns too. `placed` is
+//! every token it holds in a frame or a kept turn (`Asked::kin_held_told`).
 //!
 //! `kin-probe frames READER_FILE LIMIT` prints the head and tail of each of the
 //! reader's frames and the kept turns that read it.
@@ -329,7 +330,12 @@ fn main() -> Result<(), Box<dyn Error>> {
             .collect();
         println!(
             "{}",
-            json!({ "held": of, "words": reader.asked.kin_words(&reads), "asked": asked })
+            json!({
+                "held": of,
+                "placed": reader.asked.kin_held_told(),
+                "words": reader.asked.kin_words(&reads),
+                "asked": asked
+            })
         );
         return Ok(());
     }
