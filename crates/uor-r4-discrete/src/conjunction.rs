@@ -2049,6 +2049,22 @@ impl Asked {
     pub fn kin_held(&self) -> Vec<u32> {
         self.held_tokens().to_vec()
     }
+    /// The tokens no gram of a kin table counted for this reader's told
+    /// statements may hold: those of [`Asked::kin_held`] that stand in a
+    /// frame or a kept turn. A token the reader holds only as one its rows
+    /// give, a word TRAIN told as a value and nowhere else, places no turn
+    /// and is left out, so such a table may list it.
+    pub fn kin_held_told(&self) -> Vec<u32> {
+        let routes = self.routes();
+        let mut held = self.scanned().frames.tokens();
+        for kept in 0..routes.len() {
+            held.extend(routes.turn(kept));
+        }
+        held.extend([self.eos, self.bos]);
+        held.sort_unstable();
+        held.dedup();
+        held
+    }
     /// Every token a read of a kept turn holds as itself
     /// ([`Asked::told_key`]), in token order.
     fn held_tokens(&self) -> &[u32] {

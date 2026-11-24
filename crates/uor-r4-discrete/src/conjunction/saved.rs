@@ -1215,6 +1215,13 @@ mod tests {
             wider.extend([100 + round, 101, 102, 103, 104, 105, 106, 107]);
         }
         let held = reader.asked.kin_held();
+        // A token TRAIN told only as a value (60) is held, and is free in a
+        // count made for told statements; a token of a frame (12, 40) is
+        // free in neither.
+        let placed = reader.asked.kin_held_told();
+        assert!(held.contains(&60) && !placed.contains(&60));
+        assert!(placed.contains(&12) && placed.contains(&40));
+        assert!(placed.iter().all(|token| held.contains(token)));
         let count = |words: &[u32]| {
             let holds = Holds {
                 marks: &marks,

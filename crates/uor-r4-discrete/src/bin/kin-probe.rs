@@ -11,7 +11,7 @@
 //! once a word. No count is scaled: the reader of the report compares
 //! `near * stands(other word)` with `near(other) * stands(word)`.
 //!
-//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS VALUES OUT_KIN OUT_JSON [asked|asked:MARKS]`
+//! `kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS VALUES OUT_KIN OUT_JSON [asked|asked:MARKS|told|told:asked]`
 //!
 //! counts the kin table of one reader (`conjunction::kin`): the grams are
 //! runs of whole words the reader does not hold, of at most `LONGEST` tokens
@@ -28,7 +28,9 @@
 //! is written to `OUT_KIN` and what the count saw to `OUT_JSON`. With
 //! `asked` the table is counted for the words of the reader's kept turns
 //! too (`Asked::kin_asked`), cut by the table's marks or by `MARKS`; a gram
-//! is kin to one only where it is kin to no word of a frame.
+//! is kin to one only where it is kin to no word of a frame. With `told` or
+//! `told:asked` the table is counted for told statements: a word the reader
+//! holds only as a value TRAIN told (`Asked::kin_held_told`) may be a gram.
 //!
 //! `kin-probe join KIN_FILE KIN_FILE all|bare OUT_KIN` writes the first table
 //! with the grams of the second it does not hold (`Kin::joined`), read a token
@@ -87,9 +89,18 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         kin::{Holds, Kin, Marks},
         saved::Reader,
     };
-    if args.len() != 14 && !(args.len() == 15 && args[14].starts_with("asked")) {
+    // `told` and `told:asked` free the words TRAIN told only as values.
+    let told = args
+        .get(14)
+        .is_some_and(|mode| mode == "told" || mode == "told:asked");
+    let mode = match args.get(14).map(String::as_str) {
+        Some("told") => None,
+        Some("told:asked") => Some("asked"),
+        other => other,
+    };
+    if args.len() != 14 && !(args.len() == 15 && (told || args[14].starts_with("asked"))) {
         return Err(
-            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS VALUES OUT_KIN OUT_JSON [asked|asked:MARKS]"
+            "usage: kin-probe build READER_FILE TOKENS_U16 LIMIT WINDOW LEAST LONGEST TIMES STEPS MARKS VALUES OUT_KIN OUT_JSON [asked|asked:MARKS|told|told:asked]"
                 .into(),
         );
     }
@@ -104,7 +115,11 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
     let limit: usize = args[4].parse()?;
     let reads = reader.asked.binding_reads(&reader.ladder, limit);
     let mut words = reader.asked.kin_words(&reads);
-    let held = reader.asked.kin_held();
+    let held = if told {
+        reader.asked.kin_held_told()
+    } else {
+        reader.asked.kin_held()
+    };
     let (marks, marks_sha) = match args[10].as_str() {
         "-" => (Marks::default(), None),
         path => {
@@ -114,7 +129,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         }
     };
     let whole = reader.asked.kin_whole(&marks);
-    let asked = match args.get(14).map(|asked| asked.strip_prefix("asked:")) {
+    let asked = match mode.map(|asked| asked.strip_prefix("asked:")) {
         Some(Some(path)) => {
             let cut: Vec<u8> = serde_json::from_slice(&std::fs::read(path)?)?;
             reader.asked.kin_asked(&reads, &Marks::of(cut)?)
@@ -170,6 +185,7 @@ fn build(args: &[String]) -> Result<(), Box<dyn Error>> {
         "kin_grams_by_step_by_word": counted.kin_by_step,
         "family_stands_by_step_by_word": counted.family_stands,
         "held_tokens": held.len(),
+        "value_words_free": told,
         "marks_sha256": marks_sha,
         "marks": marks.len(),
         "held_whole_words": whole,
