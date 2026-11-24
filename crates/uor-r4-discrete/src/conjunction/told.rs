@@ -71,6 +71,19 @@
 //! from a value whose second word links ("head of ▢"): such a value loses
 //! its first two words. [`Told::place`] is not changed by this.
 //!
+//! **A link that takes the anchor.** The value is looked for after a run
+//! of linking words at or after the anchor, and "The neighbours on my
+//! street all call home ▢" ends in its anchor: ` call` links, the word it
+//! is taken with is ` home`, a word that names itself, and no link stands
+//! after it. The first link past the anchor was then one inside the value,
+//! which was cut there, and a value that holds no link left the turn
+//! unread. Where a linking word ends at the anchor and the anchor names
+//! itself, the value begins after the anchor and the run of linking words
+//! that follows it, if any ([`Told::place_by`]). An anchor that does not
+//! name itself, or one no link ends at, is read as before. Nothing in the
+//! counts tells "call home ▢" from "call home these days ▢": words between
+//! the anchor and the value are read as the value's.
+//!
 //! The words are the reader's own ([`super::Asked::told_words`]): no word,
 //! link or pair is listed by hand, and nothing is scaled, squashed or
 //! normalised. The table is counted for one reader and kept in a file
@@ -381,7 +394,8 @@ impl Told {
     }
     /// Where the value of a told turn's body begins and the word it tells
     /// (module doc). `None` where no run of linking words begins at or
-    /// after the anchor with a word after it, where no gram before the
+    /// after the anchor with a word after it and no link takes an
+    /// anchor that names itself, where no gram before the
     /// start stands near a word, and where two pairs as near as each other
     /// name two words.
     pub fn place(&self, body: &[u32]) -> Option<Placed<'_>> {
@@ -396,10 +410,10 @@ impl Told {
     ) -> Option<Placed<'_>> {
         let lengths = self.marks.lengths(body.len(), |place| body[place]);
         let length = |place: usize| usize::from(lengths[place]);
-        let anchor = (0..body.len())
+        let held = (0..body.len())
             .rev()
-            .find(|&place| length(place) == 1 && self.held.binary_search(&body[place]).is_ok())
-            .unwrap_or(0);
+            .find(|&place| length(place) == 1 && self.held.binary_search(&body[place]).is_ok());
+        let anchor = held.unwrap_or(0);
         // A linking word, taken only with a word after it.
         let takes = |place: usize| {
             let end = place + length(place);
@@ -410,8 +424,23 @@ impl Told {
                     .binary_search_by(|link| link.as_slice().cmp(&body[place..end]))
                     .is_ok()
         };
-        let first = (anchor..body.len()).find(|&place| takes(place))?;
-        let mut cut = first + length(first);
+        // A link that takes the anchor, a word that names itself (module
+        // doc): the value begins after the anchor.
+        let own = held.is_some_and(|anchor| {
+            let word = &body[anchor..anchor + 1];
+            anchor + 1 < body.len()
+                && (0..anchor).any(|place| place + length(place) == anchor && takes(place))
+                && self
+                    .pairs(word)
+                    .iter()
+                    .any(|pair| self.words[pair.word as usize].word == word)
+        });
+        let mut cut = if own {
+            anchor + 1
+        } else {
+            let first = (anchor..body.len()).find(|&place| takes(place))?;
+            first + length(first)
+        };
         while cut < body.len() && takes(cut) {
             cut += length(cut);
         }
@@ -1031,6 +1060,30 @@ mod tests {
             frames.route(&prompt),
             (vec![10, 11, 12, 60, 80, 5, 6, 20, 21, 1, 30, 31], 1)
         );
+    }
+
+    #[test]
+    fn a_link_that_takes_an_anchor_that_names_itself_ends_before_the_value() {
+        let (plain, table) = (table(), table_own());
+        // 80 links and ends at 11, the anchor, which names itself: the
+        // value 5 6 begins after it, with no link past the anchor.
+        let placed = table.place(&[10, 80, 11, 5, 6]).unwrap();
+        assert_eq!((placed.cut, placed.word.word.as_slice()), (3, &[11][..]));
+        // A link in the value is the value's.
+        let placed = table.place(&[10, 80, 11, 5, 81, 6]).unwrap();
+        assert_eq!((placed.cut, placed.word.word.as_slice()), (3, &[11][..]));
+        // A run of links after the anchor is passed as before.
+        let placed = table.place(&[10, 80, 11, 81, 5, 6]).unwrap();
+        assert_eq!((placed.cut, placed.word.word.as_slice()), (4, &[11][..]));
+        // No link ends at the anchor: read as before, by the link after it
+        // or not at all.
+        assert_eq!(table.place(&[80, 10, 11, 5, 6]), None);
+        let placed = table.place(&[80, 10, 11, 5, 81, 6]).unwrap();
+        assert_eq!(placed.cut, 5);
+        // An anchor that ends the body has no value after it.
+        assert_eq!(table.place(&[10, 80, 11]), None);
+        // An anchor that does not name itself is read as before.
+        assert_eq!(plain.place(&[10, 80, 11, 5, 6]), None);
     }
 
     #[test]
