@@ -291,7 +291,14 @@ fn told(args: &[String]) -> Result<(), Box<dyn Error>> {
         bars.times,
     )?;
     let links = follows.over(over, under);
-    let table = Told::count(&tokens, &marks, held, links, words, bars)?;
+    // The words the questions ask by name themselves (`told` module doc).
+    let own: Vec<Vec<u32>> = reader
+        .asked
+        .kin_asked(&reads, &marks)
+        .into_iter()
+        .map(|token| vec![token])
+        .collect();
+    let table = Told::count(&tokens, &marks, held, links, words, &own, bars)?;
     let bytes = table.to_bytes();
     std::fs::write(&args[12], &bytes)?;
     let each: Vec<_> = table
@@ -321,6 +328,7 @@ fn told(args: &[String]) -> Result<(), Box<dyn Error>> {
         "pairs_of_the_follows_count": follows.pairs,
         "links": table.links().len(),
         "held": table.held().len(),
+        "own": own,
         "words": each,
         "near_pairs": table.near().len(),
         "told_sha256": hex(&bytes),
@@ -521,7 +529,25 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "word_stands": placed.word.stands,
             }),
         };
-        println!("{read}");
+        // Each word of the body: whether the reader holds a token of it,
+        // whether it links, and every pair the table keeps for it.
+        let each: Vec<serde_json::Value> = table
+            .marks()
+            .words(&body)
+            .into_iter()
+            .map(|word| {
+                json!({
+                    "word": word,
+                    "held": word.iter().any(|token| table.held().binary_search(token).is_ok()),
+                    "links": table.links().binary_search_by(|link| link.as_slice().cmp(word)).is_ok(),
+                    "pairs": table.pairs(word).iter().map(|pair| json!([
+                        table.words()[pair.word as usize].word, pair.near, pair.stands,
+                        table.words()[pair.word as usize].stands
+                    ])).collect::<Vec<_>>(),
+                })
+            })
+            .collect();
+        println!("{}", json!({"read": read, "each": each}));
         return Ok(());
     }
     if args.len() != 7 || args[1] != "count" {

@@ -30,6 +30,19 @@
 //! listed for that word that begins as the turn begins. Two pairs as near
 //! as each other that name two words, and the turn is not read.
 //!
+//! **A word that names itself.** A word the questions ask by
+//! ([`super::Asked::kin_asked`]) is held by the reader, so it is no gram
+//! and no count places a statement that holds it: "The place we call home
+//! became ▢." holds `home`. Such a word is listed with itself as a pair:
+//! it stands with itself wherever it stands, `near = stands`, and is
+//! weighed by the same measure, `1 / stands(w)`, so a common one weighs
+//! little.
+//!
+//! **Two turns of one fact.** Of two turns of a prompt the table reads as
+//! telling the same names, the one whose pair stands nearer keeps them and
+//! the other is read again by its nearest pair that tells other names
+//! ([`Told::place_by`], [`super::route::Frames::route_by`]).
+//!
 //! The words are the reader's own ([`super::Asked::told_words`]): no word,
 //! link or pair is listed by hand, and nothing is scaled, squashed or
 //! normalised. The table is counted for one reader and kept in a file
@@ -97,6 +110,31 @@ pub struct Placed<'a> {
     pub word: &'a Word,
 }
 
+impl Placed<'_> {
+    /// How near the pair stands that names the word.
+    pub fn nearness(&self) -> Nearness {
+        Nearness {
+            near: self.by.near,
+            under: u128::from(self.by.stands) * u128::from(self.word.stands),
+        }
+    }
+}
+
+/// How near a pair stands: `near / (stands(gram) * stands(word))`, kept as
+/// its two whole numbers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Nearness {
+    near: u64,
+    under: u128,
+}
+
+impl Nearness {
+    /// Whether this pair stands nearer than `other`, cross-multiplied.
+    pub fn than(&self, other: &Nearness) -> std::cmp::Ordering {
+        (u128::from(self.near) * other.under).cmp(&(u128::from(other.near) * self.under))
+    }
+}
+
 /// The table: the reader's held tokens, the linking words, the words and
 /// the pairs that stand near (module doc).
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -121,6 +159,7 @@ impl Told {
         mut held: Vec<u32>,
         mut links: Vec<Vec<u32>>,
         words: Vec<(Vec<u32>, Vec<Vec<u32>>)>,
+        own: &[Vec<u32>],
         bars: Bars,
     ) -> Result<Self, String> {
         let longest = bars.longest as usize;
@@ -250,6 +289,18 @@ impl Told {
                 }
             }
         }
+        // A word that names itself stands with itself wherever it stands.
+        for (index, word) in words.iter().enumerate() {
+            if own.contains(&word.word) && word.stands >= u64::from(bars.least) {
+                kept.retain(|pair| !(pair.word as usize == index && pair.gram == word.word));
+                kept.push(Near {
+                    gram: word.word.clone(),
+                    word: index as u32,
+                    near: word.stands,
+                    stands: word.stands,
+                });
+            }
+        }
         kept.sort_unstable();
         Ok(Self {
             bars,
@@ -277,6 +328,21 @@ impl Told {
     pub fn held(&self) -> &[u32] {
         &self.held
     }
+    /// The kept pairs of one gram, in word order.
+    pub fn pairs(&self, gram: &[u32]) -> &[Near] {
+        let from = self
+            .near
+            .partition_point(|pair| pair.gram.as_slice() < gram);
+        let many = self.near[from..]
+            .iter()
+            .take_while(|pair| pair.gram.as_slice() == gram)
+            .count();
+        &self.near[from..from + many]
+    }
+    /// The marks the table cuts a body into words by.
+    pub fn marks(&self) -> &Marks {
+        &self.marks
+    }
     /// Whether the first pair stands nearer than the second: the greater
     /// `near / (stands(gram) * stands(word))`, cross-multiplied.
     fn nearer(&self, first: &Near, second: &Near) -> std::cmp::Ordering {
@@ -291,6 +357,15 @@ impl Told {
     /// start stands near a word, and where two pairs as near as each other
     /// name two words.
     pub fn place(&self, body: &[u32]) -> Option<Placed<'_>> {
+        self.place_by(body, &|_, _| true)
+    }
+    /// [`Told::place`] among the pairs whose word `allow` takes, given
+    /// where the value begins.
+    pub fn place_by(
+        &self,
+        body: &[u32],
+        allow: &dyn Fn(usize, &Word) -> bool,
+    ) -> Option<Placed<'_>> {
         let lengths = self.marks.lengths(body.len(), |place| body[place]);
         let length = |place: usize| usize::from(lengths[place]);
         let anchor = (0..body.len())
@@ -322,6 +397,7 @@ impl Told {
             for pair in self.near[from..]
                 .iter()
                 .take_while(|pair| pair.gram.as_slice() == gram)
+                .filter(|pair| allow(cut, &self.words[pair.word as usize]))
             {
                 match best.map(|held| (held, self.nearer(pair, held))) {
                     Some((_, std::cmp::Ordering::Less)) => {}
@@ -619,6 +695,7 @@ mod tests {
                 (vec![12], vec![vec![10, 11, 12]]),
                 (vec![40], vec![vec![10, 13, 40]]),
             ],
+            &[],
             bars(),
         )
         .unwrap()
@@ -633,6 +710,100 @@ mod tests {
             .into_iter(),
             1,
         )
+    }
+
+    /// [`stream`], then 11 alone ten times, then 72 beside 12 twelve times
+    /// and beside 40 eight times.
+    fn stream_own() -> Vec<u16> {
+        let mut tokens = stream();
+        let mut filler = 3000u16;
+        let rounds = std::iter::repeat_n(&[11u16][..], 10)
+            .chain(std::iter::repeat_n(&[72, 12][..], 12))
+            .chain(std::iter::repeat_n(&[72, 40][..], 8));
+        for run in rounds {
+            tokens.extend(run);
+            for _ in 0..30 {
+                tokens.push(filler);
+                filler += 1;
+            }
+        }
+        tokens
+    }
+
+    /// A table where 11, a word of the first head, names itself.
+    fn table_own() -> Told {
+        Told::count(
+            &stream_own(),
+            &Marks::default(),
+            vec![1, 10, 11, 12, 13, 40, 20, 21],
+            vec![vec![80], vec![81]],
+            vec![
+                (vec![12], vec![vec![10, 11, 12]]),
+                (vec![40], vec![vec![10, 13, 40]]),
+                (vec![11], vec![vec![10, 11, 12]]),
+            ],
+            &[vec![11]],
+            bars(),
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn a_word_that_names_itself_is_a_pair_with_itself() {
+        let (plain, table) = (table(), table_own());
+        let own: Vec<(u32, u64, u64)> = table
+            .pairs(&[11])
+            .iter()
+            .map(|pair| (pair.word, pair.near, pair.stands))
+            .collect();
+        assert_eq!(own, [(2, 10, 10)]);
+        // 11 is held, 80 links: the body tells the word 11 itself.
+        let placed = table.place(&[10, 11, 80, 5, 6]).unwrap();
+        assert_eq!((placed.cut, placed.word.word.as_slice()), (3, &[11][..]));
+        // No word names itself unless it is given as one.
+        assert!(plain.pairs(&[12]).is_empty());
+    }
+
+    #[test]
+    fn a_body_is_placed_among_the_words_allowed() {
+        let table = table_own();
+        // 72 stands nearer 12 than 40.
+        let word = |placed: Option<Placed<'_>>| placed.map(|placed| placed.word.word.clone());
+        assert_eq!(word(table.place(&[10, 72, 80, 5, 6])), Some(vec![12]));
+        let but_12 = |_: usize, word: &Word| word.word != [12];
+        assert_eq!(
+            word(table.place_by(&[10, 72, 80, 5, 6], &but_12)),
+            Some(vec![40])
+        );
+        assert_eq!(word(table.place_by(&[10, 70, 80, 5, 6], &but_12)), None);
+    }
+
+    #[test]
+    fn of_two_turns_of_the_same_names_the_nearer_keeps_them() {
+        let (frames, table) = (frames(), table_own());
+        // The first turn holds 11 itself; the second's 72 stands nearest 12,
+        // the same names, and next nearest 40.
+        let prompt = [
+            10, 11, 80, 5, 6, 20, 21, 1, 10, 72, 80, 7, 8, 20, 21, 1, 30, 31,
+        ];
+        assert_eq!(
+            frames.route_by(&prompt, Some(&table)),
+            (
+                vec![10, 11, 12, 5, 6, 20, 21, 1, 10, 13, 40, 7, 8, 20, 21, 1, 30, 31],
+                2
+            )
+        );
+        // 70 stands near 12 alone: the nearer turn is read, the other left.
+        let alone = [
+            10, 70, 80, 7, 8, 20, 21, 1, 10, 11, 80, 5, 6, 20, 21, 1, 30, 31,
+        ];
+        assert_eq!(
+            frames.route_by(&alone, Some(&table)),
+            (
+                vec![10, 70, 80, 7, 8, 20, 21, 1, 10, 11, 12, 5, 6, 20, 21, 1, 30, 31],
+                1
+            )
+        );
     }
 
     #[test]

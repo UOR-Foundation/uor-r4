@@ -389,52 +389,92 @@ impl Frames {
     /// The body the table reads is the turn short of the longest tail it
     /// ends in. Such a read shares nothing with its frame and stands at the
     /// greatest distance: a turn a frame reads tells its names before it,
-    /// and two such reads of the same names are both left
-    /// ([`Frames::route`]).
-    fn placed(&self, turn: &[u32], table: &super::told::Told) -> Option<(Vec<u32>, Framed)> {
+    /// and of two such reads of the same names the nearer keeps them
+    /// ([`Frames::route_by`]).
+    ///
+    /// With `barred` names the turn is read by its nearest pair whose word
+    /// has such a head and whose read tells names that neither hold nor are
+    /// held in a barred set: how a turn is read again when a nearer turn
+    /// keeps the names its nearest pair tells.
+    fn placed(
+        &self,
+        turn: &[u32],
+        table: &super::told::Told,
+        barred: &[Vec<u32>],
+    ) -> Option<(Vec<u32>, Framed, super::told::Nearness)> {
         let tail = self
             .frames
             .iter()
             .filter(|frame| turn.len() > frame.tail.len() && turn.ends_with(&frame.tail))
             .map(|frame| frame.tail.len())
             .max()?;
-        let placed = table.place(&turn[..turn.len() - tail])?;
-        let frame = placed
-            .word
-            .heads
-            .iter()
-            .filter(|head| head.first() == turn.first())
-            .find_map(|head| {
-                self.frames
-                    .iter()
-                    .position(|frame| frame.head == *head && turn.ends_with(&frame.tail))
-            })?;
-        let mut read = self.frames[frame].head.clone();
-        read.extend(&turn[placed.cut..]);
+        let frame_of = |word: &super::told::Word| {
+            word.heads
+                .iter()
+                .filter(|head| head.first() == turn.first())
+                .find_map(|head| {
+                    self.frames
+                        .iter()
+                        .position(|frame| frame.head == *head && turn.ends_with(&frame.tail))
+                })
+        };
+        let read_of = |frame: usize, cut: usize| {
+            let mut read = self.frames[frame].head.clone();
+            read.extend(&turn[cut..]);
+            read
+        };
+        let body = &turn[..turn.len() - tail];
+        let placed = if barred.is_empty() {
+            table.place(body)?
+        } else {
+            table.place_by(body, &|cut, word| {
+                frame_of(word).is_some_and(|frame| {
+                    let names = self
+                        .tells(&read_of(frame, cut))
+                        .map_or(Vec::new(), |(names, _)| names);
+                    !names.is_empty()
+                        && !barred
+                            .iter()
+                            .any(|held| within(&names, held) || within(held, &names))
+                })
+            })?
+        };
+        let frame = frame_of(placed.word)?;
         let how = Framed {
             frame,
             shared: 0,
             distance: u32::MAX,
             cut: placed.cut,
         };
-        Some((read, how))
+        Some((read_of(frame, placed.cut), how, placed.nearness()))
     }
     /// [`Frames::route`] with a told turn no frame reads, and that is no
     /// frame as it stands, read by the counts of `table` where one is given
     /// ([`super::told`]).
+    ///
+    /// Of two turns the table reads as telling names one of which holds the
+    /// other's, the one whose pair stands nearer keeps them, and the other
+    /// is read again by its nearest pair that tells other names; with no
+    /// such pair it is left as written. The nearest turn is settled first.
+    /// Two as near as each other are both left.
     pub fn route_by(&self, prompt: &[u32], table: Option<&super::told::Told>) -> (Vec<u32>, u32) {
         // Each told turn: where it stands, how a frame reads it, and the
         // names it then tells.
         let mut turns: Vec<(usize, usize, Option<(Vec<u32>, Framed)>, Vec<u32>)> = Vec::new();
+        // How near the pair stands that names a turn the table reads.
+        let mut nears: Vec<Option<super::told::Nearness>> = Vec::new();
         let mut first = 0;
         for (place, &token) in prompt.iter().enumerate() {
             if token != self.eos {
                 continue;
             }
             let turn = &prompt[first..place];
+            let mut near = None;
             let read = self.told(turn).or_else(|| {
                 let table = table.filter(|_| self.tells(turn).is_none())?;
-                self.placed(turn, table)
+                let (read, how, by) = self.placed(turn, table, &[])?;
+                near = Some(by);
+                Some((read, how))
             });
             let names = match &read {
                 Some((read, _)) => self.tells(read),
@@ -442,11 +482,55 @@ impl Frames {
             }
             .map_or(Vec::new(), |(names, _)| names);
             turns.push((first, place, read, names));
+            nears.push(near);
             first = place + 1;
         }
-        let within = |left: &[u32], right: &[u32]| {
-            !left.is_empty() && left.iter().all(|name| right.binary_search(name).is_ok())
-        };
+        if let Some(table) = table {
+            use std::cmp::Ordering;
+            let mut order: Vec<usize> = (0..turns.len())
+                .filter(|&index| nears[index].is_some())
+                .collect();
+            order.sort_by(|&left, &right| match (&nears[left], &nears[right]) {
+                (Some(left), Some(right)) => right.than(left),
+                _ => Ordering::Equal,
+            });
+            let mut settled: Vec<usize> = Vec::new();
+            for index in order {
+                let Some(near) = nears[index] else { continue };
+                let meets = |other: &usize| {
+                    let (_, _, _, names) = &turns[index];
+                    let (_, _, _, held) = &turns[*other];
+                    within(names, held) || within(held, names)
+                };
+                let met: Vec<usize> = settled.iter().copied().filter(meets).collect();
+                let as_near = met
+                    .iter()
+                    .any(|&other| nears[other].is_some_and(|held| held.than(&near).is_eq()));
+                if !met.is_empty() && !as_near {
+                    let barred: Vec<Vec<u32>> = settled
+                        .iter()
+                        .map(|&other| {
+                            let (_, _, _, names) = &turns[other];
+                            names.clone()
+                        })
+                        .collect();
+                    let (from, to, _, _) = turns[index];
+                    match self.placed(&prompt[from..to], table, &barred) {
+                        Some((read, how, by)) => {
+                            let names = self.tells(&read).map_or(Vec::new(), |(names, _)| names);
+                            turns[index] = (from, to, Some((read, how)), names);
+                            nears[index] = Some(by);
+                        }
+                        None => {
+                            turns[index] = (from, to, None, Vec::new());
+                            nears[index] = None;
+                            continue;
+                        }
+                    }
+                }
+                settled.push(index);
+            }
+        }
         let left_out: Vec<bool> = (0..turns.len())
             .map(|index| {
                 let (_, _, Some((read, how)), names) = &turns[index] else {
@@ -486,6 +570,11 @@ impl Frames {
         tokens.extend(&prompt[first..]);
         (tokens, told)
     }
+}
+
+/// Whether every name of `left`, which holds one, is a name of `right`.
+fn within(left: &[u32], right: &[u32]) -> bool {
+    !left.is_empty() && left.iter().all(|name| right.binary_search(name).is_ok())
 }
 
 /// Tokens two sorted turns do not share.
