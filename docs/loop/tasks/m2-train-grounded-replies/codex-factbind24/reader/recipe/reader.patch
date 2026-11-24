@@ -1,0 +1,653 @@
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2577,6 +2577,7 @@
+  "serde",
+  "serde_json",
+  "sha2",
++ "uor-r4-tokenizer",
+ ]
+ 
+ [[package]]
+--- a/crates/uor-r4-discrete/reader-runtime/Cargo.toml
++++ b/crates/uor-r4-discrete/reader-runtime/Cargo.toml
+@@ -13,6 +13,7 @@
+ serde = { version = "1.0", features = ["derive"] }
+ serde_json = "1.0"
+ sha2 = "0.10.8"
++uor-r4-tokenizer = { path = "../../uor-r4-tokenizer" }
+ 
+ # The shared source marks its trainer-only functions (they need the GPU
+ # model) with `cfg(feature = "cuda")`. This crate has no such feature, so
+--- a/crates/uor-r4-discrete/src/conjunction/route.rs
++++ b/crates/uor-r4-discrete/src/conjunction/route.rs
+@@ -69,6 +69,16 @@
+     pub cut: usize,
+ }
+ 
++/// Native evidence from reading one original physical declaration.
++#[derive(Debug, Clone, Copy)]
++pub enum Declaration {
++    Exact(Framed),
++    Frame(Framed),
++    Counted { how: Framed, near: u64, under: u128 },
++    Ambiguous,
++    Unread,
++}
++
+ /// The words told with the told turns of a prompt
+ /// ([`super::Asked::told_with`]), each list in token order.
+ #[derive(Debug, Clone, Default, PartialEq, Eq)]
+@@ -234,6 +244,14 @@
+         turn: &[u32],
+         marks: Option<&super::kin::Marks>,
+     ) -> Option<(Vec<u32>, Framed)> {
++        self.told_observation(turn, marks).0
++    }
++
++    fn told_observation(
++        &self,
++        turn: &[u32],
++        marks: Option<&super::kin::Marks>,
++    ) -> (Option<(Vec<u32>, Framed)>, bool) {
+         let inside = marks.map_or(Vec::new(), |marks| inside(marks, turn));
+         let inside = |cut: usize| inside.get(cut).copied().unwrap_or(false);
+         let mut best: Option<(Vec<u32>, Framed)> = None;
+@@ -294,8 +312,41 @@
+                 }
+             }
+         }
+-        best.filter(|(read, _)| !tied && read[..] != *turn)
++        (best.filter(|(read, _)| !tied && read[..] != *turn), tied)
++    }
++
++    /// Expose the original cut before the reader resolves competition
++    /// between declarations. No value-token reconstruction or search.
++    pub fn observe_declaration(&self, turn: &[u32], table: &super::told::Told) -> Declaration {
++        let (observed, tied) = self.told_observation(turn, Some(table.marks()));
++        if tied {
++            return Declaration::Ambiguous;
++        }
++        if let Some((_, how)) = observed {
++            return Declaration::Frame(how);
++        }
++        if let Some((frame, _)) = self.stands(turn) {
++            let head = &self.frames[frame].head;
++            return Declaration::Exact(Framed {
++                frame,
++                shared: head.len() as u32,
++                distance: 0,
++                cut: head.len(),
++            });
++        }
++        if let Some((_, how, near)) = self.placed(turn, table, &[]) {
++            let (near, under) = near.ratio();
++            Declaration::Counted { how, near, under }
++        } else {
++            Declaration::Unread
++        }
++    }
++
++    /// Number of tokens of the held tail of a frame.
++    pub fn tail_len(&self, frame: usize) -> usize {
++        self.frames[frame].tail.len()
+     }
++
+     /// What a told turn tells: its names and the run it holds. The frame
+     /// is the one of the longest head the turn begins with, the turn ending
+     /// in its tail with a run between (the longest tail of those). The
+--- a/crates/uor-r4-discrete/src/conjunction/told.rs
++++ b/crates/uor-r4-discrete/src/conjunction/told.rs
+@@ -136,6 +136,11 @@
+ }
+ 
+ impl Nearness {
++    /// Raw integer score used by the native counted source read.
++    pub fn ratio(self) -> (u64, u128) {
++        (self.near, self.under)
++    }
++
+     /// Whether this pair stands nearer than `other`, cross-multiplied.
+     pub fn than(&self, other: &Nearness) -> std::cmp::Ordering {
+         (u128::from(self.near) * other.under).cmp(&(u128::from(other.near) * self.under))
+--- a/crates/uor-r4-discrete/src/conjunction/cotold.rs
++++ b/crates/uor-r4-discrete/src/conjunction/cotold.rs
+@@ -290,6 +290,18 @@
+     /// here are words of a statement that is not told (`elsewhere`), but
+     /// for those a told turn here is given.
+     pub fn told_with(&self, told: &[u32], reads: &[bool]) -> super::route::With {
++        let examples = told_turns(told, self.eos)
++            .into_iter()
++            .filter_map(|turn| self.frames().stands(turn).map(|(frame, _)| frame));
++        self.told_with_frames(examples, reads)
++    }
++
++    /// The same counted associations from known frame identities alone.
++    pub fn told_with_frames(
++        &self,
++        examples: impl IntoIterator<Item = usize>,
++        reads: &[bool],
++    ) -> super::route::With {
+         let frames = self.frames();
+         let kept = self.routes().len();
+         if reads.len() != frames.len() * kept {
+@@ -317,10 +329,7 @@
+         };
+         let mut each: Vec<(Vec<u32>, Vec<u32>)> = Vec::new();
+         let mut here: Vec<usize> = Vec::new();
+-        for turn in told_turns(told, self.eos) {
+-            let Some((own, _)) = frames.stands(turn) else {
+-                continue;
+-            };
++        for own in examples {
+             here.push(own);
+             let names = frames.names_of(own);
+             let at = match each.iter().position(|(held, _)| *held == names) {
+--- /dev/null
++++ b/crates/uor-r4-discrete/reader-runtime/src/bin/native-fact-reader.rs
+@@ -0,0 +1,506 @@
++#![forbid(unsafe_code)]
++
++use std::error::Error;
++use std::fs;
++use std::io::{self, BufRead, Write};
++use std::ops::Range;
++use std::path::Path;
++use uor_r4_reader_runtime::conjunction::{
++    kin::Kin,
++    route::{Asks, Declaration, Framed, With},
++    saved::Reader,
++    told::Told,
++};
++use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
++
++use serde::Deserialize;
++use serde_json::{json, Value};
++use sha2::{Digest, Sha256};
++
++const LIMIT: usize = 48;
++const LABELS: [&str; 2] = ["job", "home"];
++const READER_SHA: &str = "68cacae174640dd0d04a7616afbe1c14361455cb4c1ed09768b29841196b5ccd";
++const KIN_SHA: &str = "d423ba0b927f71d65f84fb62300b03ed8a85dcc53f32e9d6616d192460141ebf";
++const TOLD_SHA: &str = "f05e3212b310ceba1e932488536fa8ce665c09b8dafd8830131c9c424126ea59";
++const TOKENIZER_SHA: &str = "d36d3e8700a123e620012df77de195f244fbdb4d05d9e1aa7e77fa9407590f89";
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Request {
++    prompt: Vec<u32>,
++}
++
++struct Tape<'a> {
++    user: Vec<Range<usize>>,
++    assistant: Vec<Range<usize>>,
++    ids: &'a [u32],
++}
++
++struct Sentence {
++    range: Range<usize>,
++    first_in_history: bool,
++    last_user: bool,
++}
++
++struct Form {
++    ids: Vec<u32>,
++    content: Vec<u32>,
++    start: usize,
++    removed_bytes: usize,
++}
++
++struct Binding {
++    frame_roles: Vec<Option<usize>>,
++    names: Vec<Vec<u32>>,
++    question_places: Vec<Option<usize>>,
++    with: With,
++}
++
++struct Adapter {
++    tokenizer: ByteBpeTokenizer,
++    reader: Reader,
++    told: Told,
++    binding: Binding,
++    bos: u32,
++    eos: u32,
++    newline: Vec<u32>,
++    user: Vec<u32>,
++    assistant: Vec<u32>,
++    period: u32,
++    question: u32,
++    exclamation: u32,
++}
++
++fn checked(path: &Path, name: &str, expected: &str) -> Result<Vec<u8>, Box<dyn Error>> {
++    let bytes = fs::read(path.join(name))?;
++    let actual = format!("{:x}", Sha256::digest(&bytes));
++    if actual != expected {
++        return Err(format!("{name}: SHA-256 {actual} differs from {expected}").into());
++    }
++    Ok(bytes)
++}
++
++fn one(tokenizer: &ByteBpeTokenizer, surface: &str) -> Result<u32, Box<dyn Error>> {
++    let ids = tokenizer.encode(surface);
++    match ids.as_slice() {
++        [id] => Ok(*id),
++        _ => Err(format!("punctuation {surface:?} is not one token").into()),
++    }
++}
++
++impl Binding {
++    fn load(reader: &Reader, tokenizer: &ByteBpeTokenizer) -> Result<Self, Box<dyn Error>> {
++        // These are the two existing m2fmt relation names in Frames::names_of.
++        // The associations to kept questions and variant frames come from the
++        // saved reader's counted binding_reads, independent of the input tape.
++        let names: Vec<Vec<u32>> = [" job is", " live in"]
++            .into_iter()
++            .map(|surface| {
++                let mut ids = tokenizer.encode(surface);
++                ids.sort_unstable();
++                ids
++            })
++            .collect();
++        let asked = &reader.asked;
++        let frames = asked.frames();
++        let routes = asked.routes();
++        let kept = routes.len();
++        let reads = asked.binding_reads(&reader.ladder, LIMIT);
++        if kept == 0 || reads.len() != frames.len() * kept {
++            return Err("saved reader lacks frame-to-question bindings".into());
++        }
++        let frame_names: Vec<_> = (0..frames.len())
++            .map(|frame| frames.names_of(frame))
++            .collect();
++        let reads_as = |frame: usize, turn: usize| reads[frame * kept + turn];
++        let question_places: Vec<_> = (0..kept)
++            .map(|turn| {
++                let mut choices = (0..LABELS.len()).filter(|&role| {
++                    (0..frames.len())
++                        .any(|frame| frame_names[frame] == names[role] && reads_as(frame, turn))
++                });
++                match (choices.next(), choices.next()) {
++                    (Some(role), None) => Some(role),
++                    _ => None,
++                }
++            })
++            .collect();
++        if (0..LABELS.len()).any(|role| !question_places.contains(&Some(role))) {
++            return Err("saved reader lacks a unique kept question for one relation".into());
++        }
++        let frame_roles = frame_names
++            .iter()
++            .enumerate()
++            .map(|(frame, own)| {
++                if let Some(role) = names.iter().position(|name| name == own) {
++                    return Some(role);
++                }
++                let mut choices = (0..LABELS.len()).filter(|&role| {
++                    (0..kept)
++                        .any(|turn| question_places[turn] == Some(role) && reads_as(frame, turn))
++                });
++                match (choices.next(), choices.next()) {
++                    (Some(role), None) => Some(role),
++                    _ => None,
++                }
++            })
++            .collect();
++        let examples: Vec<_> = names
++            .iter()
++            .map(|name| {
++                (0..frames.len())
++                    .filter(|&frame| &frame_names[frame] == name)
++                    .max_by_key(|&frame| (0..kept).filter(|&turn| reads_as(frame, turn)).count())
++                    .ok_or("saved reader lacks an anchor relation name")
++            })
++            .collect::<Result<_, _>>()?;
++        let with = asked.told_with_frames(examples, &reads);
++        Ok(Self {
++            frame_roles,
++            names,
++            question_places,
++            with,
++        })
++    }
++}
++
++impl Adapter {
++    fn load(path: &Path) -> Result<Self, Box<dyn Error>> {
++        let mut reader = Reader::from_bytes(&checked(path, "m2ws-free.uorrdr", READER_SHA)?)?;
++        let kin = Kin::from_bytes(&checked(path, "asked-all.uorkin", KIN_SHA)?)?;
++        let told = Told::from_bytes(&checked(path, "told.uortold", TOLD_SHA)?)?;
++        let tokenizer_bytes = checked(path, "tokenizer.json", TOKENIZER_SHA)?;
++        let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&tokenizer_bytes)
++            .ok_or("invalid tokenizer")?;
++        if reader.vocabulary as usize != tokenizer.vocab_size() {
++            return Err("reader and tokenizer vocabulary differ".into());
++        }
++        let protocol = DialogueProtocol::literal_roles_v2(&tokenizer)?;
++        reader.asked.read_kin(kin);
++        let binding = Binding::load(&reader, &tokenizer)?;
++        Ok(Self {
++            bos: protocol.bos_id,
++            eos: protocol.eos_id,
++            newline: tokenizer.encode("\n"),
++            user: tokenizer.encode("User:"),
++            assistant: tokenizer.encode(protocol.assistant_marker()),
++            period: one(&tokenizer, ".")?,
++            question: one(&tokenizer, "?")?,
++            exclamation: one(&tokenizer, "!")?,
++            tokenizer,
++            reader,
++            told,
++            binding,
++        })
++    }
++
++    fn tape<'a>(&self, ids: &'a [u32]) -> Result<Tape<'a>, &'static str> {
++        let mut tape = Tape {
++            user: Vec::new(),
++            assistant: Vec::new(),
++            ids,
++        };
++        if !ids.starts_with(&[self.bos]) || ids.iter().any(|&id| id >= self.reader.vocabulary) {
++            return Err("invalid_bos_or_vocabulary");
++        }
++        let assistant_marker = [self.newline.as_slice(), self.assistant.as_slice()].concat();
++        let user_marker = [self.newline.as_slice(), self.user.as_slice()].concat();
++        let end = std::iter::once(ids.len());
++        let boundaries = ids
++            .iter()
++            .enumerate()
++            .filter_map(|(at, &id)| (id == self.eos).then_some(at))
++            .chain(end);
++        let mut from = 1;
++        for to in boundaries {
++            let marker = if from == 1 { &self.user } else { &user_marker };
++            let segment = ids.get(from..to).ok_or("invalid_eos")?;
++            if !segment.starts_with(marker) {
++                return Err("missing_user_marker");
++            }
++            let body = &segment[marker.len()..];
++            let mut openings = body
++                .windows(assistant_marker.len())
++                .enumerate()
++                .filter_map(|(cut, ids)| (ids == assistant_marker).then_some(cut));
++            let cut = openings.next().ok_or("missing_assistant_marker")?;
++            if openings.next().is_some()
++                || body[..cut]
++                    .windows(user_marker.len())
++                    .any(|part| part == user_marker)
++            {
++                return Err("ambiguous_role_markers");
++            }
++            if cut == 0 {
++                return Err("empty_user_content");
++            }
++            let start = from + marker.len();
++            let reply_start = start + cut + assistant_marker.len();
++            tape.user.push(start..start + cut);
++            if to < ids.len() {
++                tape.assistant.push(reply_start..to);
++            } else if reply_start != to {
++                return Err("assistant_prefix_not_open");
++            }
++            from = to + 1;
++        }
++        Ok(tape)
++    }
++
++    fn sentences(&self, tape: &Tape<'_>) -> Vec<Sentence> {
++        let mut sentences = Vec::new();
++        for (message, range) in tape.user.iter().enumerate() {
++            let mut start = range.start;
++            for at in range.clone() {
++                let id = tape.ids[at];
++                if id == self.period || id == self.question || id == self.exclamation {
++                    sentences.push(Sentence {
++                        range: start..at + 1,
++                        first_in_history: message == 0,
++                        last_user: message + 1 == tape.user.len(),
++                    });
++                    start = at + 1;
++                }
++            }
++        }
++        sentences
++    }
++
++    fn form(&self, ids: &[u32], first: bool) -> Form {
++        // Reader TRAIN joined role colon and sentence body without a space.
++        // Only framing whitespace changes. Span projection independently
++        // checks that every value token is identical on the original tape.
++        let body = self.tokenizer.decode(ids);
++        let stripped = body.trim_start();
++        let content = self.tokenizer.encode(stripped);
++        let mut framed = if first {
++            vec![self.bos]
++        } else {
++            self.newline.clone()
++        };
++        framed.extend(&self.user);
++        let start = framed.len();
++        framed.extend(&content);
++        framed.extend(&self.newline);
++        framed.extend(&self.assistant);
++        Form {
++            ids: framed,
++            content,
++            start,
++            removed_bytes: body.len() - stripped.len(),
++        }
++    }
++
++    fn question(&self, ids: &[u32]) -> (Option<usize>, Value) {
++        let form = self.form(ids, false);
++        let asked = &self.reader.asked;
++        let routes = asked.routes();
++        let places = &self.binding.question_places;
++        let kept = (0..routes.len()).find(|&turn| routes.turn(turn) == form.ids);
++        let with_kin = asked.told_with_kin(&[], &[], &form.ids).kin;
++        let mut with = self.binding.with.clone();
++        with.kin.clone_from(&with_kin);
++        let result = match kept {
++            Some(turn) => places[turn].map_or(Asks::Nothing, Asks::Of),
++            None => routes.asks(&form.ids, &|turn| places[turn], &self.binding.names, &with),
++        };
++        let (role, method) = match result {
++            Asks::Of(role) => (Some(role), "placed"),
++            Asks::Nothing => (None, "unread"),
++            Asks::Level => (None, "level"),
++        };
++        let nearest =
++            role.and_then(|role| routes.nearest_of(&form.ids, &|turn| places[turn], role));
++        (
++            role,
++            json!({
++                "status":method,
++                "exact_kept":kept,
++                "native_turn":form.ids,
++                "kin":with_kin,
++                "nearest":nearest.map(|route| json!({"kept":route.turn,"distance":route.distance,"tied":route.tied,"next":route.next})),
++            }),
++        )
++    }
++
++    fn is_question(&self, ids: &[u32]) -> bool {
++        match ids.last().copied() {
++            Some(id) if id == self.question => true,
++            Some(id) if id == self.period => {
++                let form = self.form(ids, false);
++                let routes = self.reader.asked.routes();
++                (0..routes.len()).any(|turn| routes.turn(turn) == form.ids)
++            }
++            _ => false,
++        }
++    }
++
++    fn original_span(
++        &self,
++        raw: &[u32],
++        range: &Range<usize>,
++        form: &Form,
++        how: Framed,
++    ) -> Option<[usize; 2]> {
++        let start = how.cut.checked_sub(form.start)?;
++        let frames = self.reader.asked.frames();
++        let tail = form.ids.len().checked_sub(frames.tail_len(how.frame))?;
++        let end = tail.checked_sub(form.start)?;
++        let normalized = form.content.get(start..=end)?;
++        if normalized.last() != Some(&self.period)
++            || normalized.len() < 2
++            || raw.last() != Some(&self.period)
++        {
++            return None;
++        }
++        let skip = form.removed_bytes + self.tokenizer.decode_bytes(&form.content[..start]).len();
++        let mut byte = 0;
++        let offset = raw.iter().position(|&id| {
++            let boundary = byte == skip;
++            byte += self.tokenizer.decode_bytes(&[id]).len();
++            boundary
++        })?;
++        (raw.get(offset..)? == normalized).then_some([range.start + offset, range.end - 1])
++    }
++
++    fn declaration(
++        &self,
++        sentence: &Sentence,
++        tape: &Tape<'_>,
++    ) -> (Option<usize>, Option<[usize; 2]>, bool, Value) {
++        let raw = &tape.ids[sentence.range.clone()];
++        let form = self.form(raw, sentence.first_in_history);
++        let frames = self.reader.asked.frames();
++        let (how, kind, counted) = match frames.observe_declaration(&form.ids, &self.told) {
++            Declaration::Exact(how) => (how, "exact_frame", None),
++            Declaration::Frame(how) => (how, "near_frame", None),
++            Declaration::Counted { how, near, under } => (
++                how,
++                "counted_told",
++                Some(json!({"near":near,"under":under})),
++            ),
++            Declaration::Ambiguous => {
++                return (
++                    None,
++                    None,
++                    true,
++                    json!({"sentence":[sentence.range.start,sentence.range.end],"status":"ambiguous_frame"}),
++                );
++            }
++            Declaration::Unread => {
++                return (
++                    None,
++                    None,
++                    false,
++                    json!({"sentence":[sentence.range.start,sentence.range.end],"status":"unread"}),
++                );
++            }
++        };
++        let role = self.binding.frame_roles[how.frame];
++        let span = self.original_span(raw, &sentence.range, &form, how);
++        (
++            role,
++            span,
++            false,
++            json!({
++                "sentence":[sentence.range.start,sentence.range.end],
++                "status":kind,
++                "role":role.map(|index| LABELS[index]),
++                "frame":how.frame,
++                "names":frames.names_of(how.frame),
++                "shared":how.shared,
++                "distance":how.distance,
++                "native_cut":how.cut,
++                "counted_score":counted,
++                "projected_original":span,
++            }),
++        )
++    }
++
++    fn read(&self, prompt: &[u32]) -> Value {
++        let tape = match self.tape(prompt) {
++            Ok(tape) => tape,
++            Err(error) => {
++                return json!({"role":null,"job":null,"home":null,"evidence":{"tape_status":error}})
++            }
++        };
++        let sentences = self.sentences(&tape);
++        let question = sentences.iter().rev().find(|sentence| {
++            sentence.last_user && self.is_question(&prompt[sentence.range.clone()])
++        });
++        let (role, question_evidence) = question.map_or(
++            (None, json!({"status":"no_supported_question_boundary"})),
++            |question| {
++                let (role, mut evidence) = self.question(&prompt[question.range.clone()]);
++                evidence["original_sentence"] = json!([question.range.start, question.range.end]);
++                (role, evidence)
++            },
++        );
++        let mut candidates = [Vec::new(), Vec::new()];
++        let mut blocked = [false; 2];
++        let mut declarations = Vec::new();
++        for sentence in &sentences {
++            let raw = &prompt[sentence.range.clone()];
++            if raw.last() != Some(&self.period)
++                || question.is_some_and(|asked| sentence.range.end > asked.range.start)
++                || self.is_question(raw)
++            {
++                continue;
++            }
++            let (role, span, ambiguous, evidence) = self.declaration(sentence, &tape);
++            declarations.push(evidence);
++            if ambiguous {
++                blocked.fill(true);
++            }
++            if let Some(role) = role {
++                match span {
++                    Some(span) => candidates[role].push(span),
++                    None => blocked[role] = true,
++                }
++            }
++        }
++        let source = |role: usize| match candidates[role].as_slice() {
++            [single] if !blocked[role] => Some(*single),
++            _ => None,
++        };
++        let status = |role: usize| match (blocked[role], candidates[role].len()) {
++            (true, _) => "ambiguous_or_unprojectable",
++            (false, 0) => "absent_or_unread",
++            (false, 1) => "unique",
++            (false, _) => "ambiguous_original_intervals",
++        };
++        json!({
++            "role":role.map(|role| LABELS[role]),
++            "job":source(0),
++            "home":source(1),
++            "evidence":{
++                "tape_status":"protocol_2",
++                "user_ranges":tape.user.iter().map(|range| [range.start,range.end]).collect::<Vec<_>>(),
++                "assistant_ranges":tape.assistant.iter().map(|range| [range.start,range.end]).collect::<Vec<_>>(),
++                "question":question_evidence,
++                "job_status":status(0),
++                "home_status":status(1),
++                "declarations":declarations,
++            },
++        })
++    }
++}
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let exe = std::env::current_exe()?;
++    let path = exe
++        .parent()
++        .and_then(Path::parent)
++        .ok_or("expected reader/bin/native-fact-reader")?
++        .join("state");
++    let adapter = Adapter::load(&path)?;
++    let input = io::stdin().lock();
++    let mut output = io::stdout().lock();
++    for line in input.lines() {
++        let request: Request = serde_json::from_str(&line?)?;
++        serde_json::to_writer(&mut output, &adapter.read(&request.prompt))?;
++        output.write_all(b"\n")?;
++        output.flush()?;
++    }
++    Ok(())
++}

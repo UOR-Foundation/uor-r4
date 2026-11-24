@@ -1,0 +1,782 @@
+{
+  "prior_rows": 79248,
+  "prior_turns": 158496,
+  "shared_ids": [],
+  "turns": [
+    {
+      "text": "Did I say I live in brown harbor arcade? My current job is brown reed signal box. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in brown harbor arcade? My current job is brown reed signal box. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in brown harbor arcade? My current job is brown reed signal box. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in brown harbor arcade? My current job is brown reed signal box. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? I currently live in red pine terrace. My current job is red elm ticket office. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? I currently live in red pine terrace. My current job is red elm ticket office. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? I currently live in red pine terrace. My current job is red elm ticket office. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? I currently live in red pine terrace. My current job is red elm ticket office. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? My place of residence is red pine terrace. For work, I go to red elm ticket office. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? My place of residence is red pine terrace. For work, I go to red elm ticket office. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? My place of residence is red pine terrace. For work, I go to red elm ticket office. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in red clay station? My place of residence is red pine terrace. For work, I go to red elm ticket office. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in white willow landing? For work, I go to white stone print shop. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in white willow landing? For work, I go to white stone print shop. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in white willow landing? For work, I go to white stone print shop. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I live in white willow landing? For work, I go to white stone print shop. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at brown harbor arcade? My place of residence is brown oak village. For work, I go to brown reed signal box. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at brown harbor arcade? My place of residence is brown oak village. For work, I go to brown reed signal box. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at brown harbor arcade? My place of residence is brown oak village. For work, I go to brown reed signal box. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at brown harbor arcade? My place of residence is brown oak village. For work, I go to brown reed signal box. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? I currently live in gold cedar cottage. My current job is gold birch ferry yard. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? I currently live in gold cedar cottage. My current job is gold birch ferry yard. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? I currently live in gold cedar cottage. My current job is gold birch ferry yard. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? I currently live in gold cedar cottage. My current job is gold birch ferry yard. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? My place of residence is gold cedar cottage. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? My place of residence is gold cedar cottage. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? My place of residence is gold cedar cottage. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at gold river crossing? My place of residence is gold cedar cottage. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at white willow landing? I currently live in white alder court. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at white willow landing? I currently live in white alder court. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at white willow landing? I currently live in white alder court. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Did I say I work at white willow landing? I currently live in white alder court. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to brown reed signal box. Did I say I live in brown harbor arcade? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to brown reed signal box. Did I say I live in brown harbor arcade? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to brown reed signal box. Did I say I live in brown harbor arcade? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to brown reed signal box. Did I say I live in brown harbor arcade? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. Did I say I live in gold river crossing? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. Did I say I live in gold river crossing? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. Did I say I live in gold river crossing? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. Did I say I live in gold river crossing? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. I do not live in gold river crossing. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. I do not live in gold river crossing. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. I do not live in gold river crossing. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to gold birch ferry yard. My place of residence is gold cedar cottage. I do not live in gold river crossing. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. I do not live in red clay station. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. I do not live in red clay station. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. I do not live in red clay station. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. I do not live in red clay station. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. My place of residence is red pine terrace. Did I say I work at red clay station? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. My place of residence is red pine terrace. Did I say I work at red clay station? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. My place of residence is red pine terrace. Did I say I work at red clay station? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to red elm ticket office. My place of residence is red pine terrace. Did I say I work at red clay station? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to white stone print shop. My place of residence is white alder court. I do not work at white willow landing. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to white stone print shop. My place of residence is white alder court. I do not work at white willow landing. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to white stone print shop. My place of residence is white alder court. I do not work at white willow landing. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "For work, I go to white stone print shop. My place of residence is white alder court. I do not work at white willow landing. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "Hello.",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in brown oak village. Did I say I work at brown harbor arcade? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in brown oak village. Did I say I work at brown harbor arcade? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in brown oak village. Did I say I work at brown harbor arcade? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in brown oak village. Did I say I work at brown harbor arcade? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in red pine terrace. I do not work at red clay station. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in red pine terrace. I do not work at red clay station. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in red pine terrace. I do not work at red clay station. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I currently live in red pine terrace. I do not work at red clay station. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in brown harbor arcade. For work, I go to brown reed signal box. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in brown harbor arcade. For work, I go to brown reed signal box. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in brown harbor arcade. For work, I go to brown reed signal box. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in brown harbor arcade. For work, I go to brown reed signal box. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My current job is red elm ticket office. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My current job is red elm ticket office. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My current job is red elm ticket office. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My current job is red elm ticket office. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My place of residence is red pine terrace. For work, I go to red elm ticket office. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My place of residence is red pine terrace. For work, I go to red elm ticket office. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My place of residence is red pine terrace. For work, I go to red elm ticket office. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in red clay station. My place of residence is red pine terrace. For work, I go to red elm ticket office. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in white willow landing. I currently live in white alder court. My current job is white stone print shop. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in white willow landing. I currently live in white alder court. My current job is white stone print shop. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in white willow landing. I currently live in white alder court. My current job is white stone print shop. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not live in white willow landing. I currently live in white alder court. My current job is white stone print shop. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at brown harbor arcade. I currently live in brown oak village. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at brown harbor arcade. I currently live in brown oak village. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at brown harbor arcade. I currently live in brown oak village. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at brown harbor arcade. I currently live in brown oak village. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. I currently live in gold cedar cottage. My current job is gold birch ferry yard. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. I currently live in gold cedar cottage. My current job is gold birch ferry yard. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. I currently live in gold cedar cottage. My current job is gold birch ferry yard. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. I currently live in gold cedar cottage. My current job is gold birch ferry yard. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. My place of residence is gold cedar cottage. For work, I go to gold birch ferry yard. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. My place of residence is gold cedar cottage. For work, I go to gold birch ferry yard. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. My place of residence is gold cedar cottage. For work, I go to gold birch ferry yard. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at gold river crossing. My place of residence is gold cedar cottage. For work, I go to gold birch ferry yard. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at white willow landing. My place of residence is white alder court. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at white willow landing. My place of residence is white alder court. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at white willow landing. My place of residence is white alder court. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "I do not work at white willow landing. My place of residence is white alder court. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is brown reed signal box. I currently live in brown oak village. I do not live in brown harbor arcade. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is brown reed signal box. I currently live in brown oak village. I do not live in brown harbor arcade. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is brown reed signal box. I currently live in brown oak village. I do not live in brown harbor arcade. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is brown reed signal box. I currently live in brown oak village. I do not live in brown harbor arcade. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I currently live in gold cedar cottage. Did I say I live in gold river crossing? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I currently live in gold cedar cottage. Did I say I live in gold river crossing? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I currently live in gold cedar cottage. Did I say I live in gold river crossing? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I currently live in gold cedar cottage. Did I say I live in gold river crossing? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I do not live in gold river crossing. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I do not live in gold river crossing. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I do not live in gold river crossing. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is gold birch ferry yard. I do not live in gold river crossing. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is red elm ticket office. Did I say I live in red clay station? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is red elm ticket office. Did I say I live in red clay station? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is red elm ticket office. Did I say I live in red clay station? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is red elm ticket office. Did I say I live in red clay station? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. Did I say I work at white willow landing? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. Did I say I work at white willow landing? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. Did I say I work at white willow landing? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. Did I say I work at white willow landing? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. I do not work at white willow landing. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. I do not work at white willow landing. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. I do not work at white willow landing. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My current job is white stone print shop. I currently live in white alder court. I do not work at white willow landing. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is brown oak village. I do not work at brown harbor arcade. What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is brown oak village. I do not work at brown harbor arcade. Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is brown oak village. I do not work at brown harbor arcade. Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is brown oak village. I do not work at brown harbor arcade. Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is white alder court. Did I say I work at white willow landing? What is my current job?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is white alder court. Did I say I work at white willow landing? Where do I live?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is white alder court. Did I say I work at white willow landing? Which place did I name as my residence?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    },
+    {
+      "text": "My place of residence is white alder court. Did I say I work at white willow landing? Which workplace did I tell you about?",
+      "archive": false,
+      "bare": 0,
+      "leading_space": 0
+    }
+  ],
+  "fresh_values_without_prior_substrings": 12
+}
