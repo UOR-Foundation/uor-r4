@@ -1,0 +1,230 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_exact": 128,
+    "returned_exact": 128,
+    "retries": 32,
+    "first_steps": 3392,
+    "retry_steps": 848,
+    "total_steps": 4240,
+    "discarded_exact": 32,
+    "retained_inexact": 0,
+    "first_wrong": [
+      {
+        "value": null,
+        "rows": 128
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "rows": 128
+      }
+    ],
+    "first_emitted_eos": 128,
+    "returned_emitted_eos": 128
+  },
+  "targeted": {
+    "rows": 32,
+    "first_exact": 32,
+    "returned_exact": 32,
+    "retries": 32,
+    "first_steps": 848,
+    "retry_steps": 848,
+    "total_steps": 1696,
+    "discarded_exact": 32,
+    "retained_inexact": 0,
+    "first_wrong": [
+      {
+        "value": null,
+        "rows": 32
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "rows": 32
+      }
+    ],
+    "first_emitted_eos": 32,
+    "returned_emitted_eos": 32
+  },
+  "untouched": {
+    "rows": 96,
+    "first_exact": 96,
+    "returned_exact": 96,
+    "retries": 0,
+    "first_steps": 2544,
+    "retry_steps": 0,
+    "total_steps": 2544,
+    "discarded_exact": 0,
+    "retained_inexact": 0,
+    "first_wrong": [
+      {
+        "value": null,
+        "rows": 96
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "rows": 96
+      }
+    ],
+    "first_emitted_eos": 96,
+    "returned_emitted_eos": 96
+  },
+  "both_pair_exact": {
+    "pairs": 64,
+    "first": 64,
+    "returned": 64
+  },
+  "targets": {
+    "rows": 32,
+    "opener": [
+      {
+        "value": "latched",
+        "rows": 32
+      }
+    ],
+    "copy_through_period": 32,
+    "events": [
+      {
+        "value": [
+          [
+            1,
+            2,
+            3
+          ],
+          [],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "rows": 32
+      }
+    ],
+    "job_evidence": [
+      {
+        "value": null,
+        "rows": 32
+      }
+    ],
+    "period_evidence": [
+      {
+        "value": "wrong_period_address",
+        "rows": 32
+      }
+    ],
+    "question": [
+      {
+        "value": 1,
+        "rows": 32
+      }
+    ],
+    "addresses": [
+      {
+        "value": [
+          24,
+          69,
+          73,
+          15
+        ],
+        "rows": 16
+      },
+      {
+        "value": [
+          25,
+          70,
+          74,
+          16
+        ],
+        "rows": 8
+      },
+      {
+        "value": [
+          27,
+          72,
+          76,
+          18
+        ],
+        "rows": 8
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "id": "086a2bcd3d00b8eae5deaf340d2ff09c3dc6622a21cf304c4f3f02416e8afc66",
+      "first": true,
+      "ret": true,
+      "retry": true,
+      "steps": [
+        26,
+        26
+      ],
+      "first_wrong": null,
+      "returned_wrong": null,
+      "first_eos": true,
+      "last_eos": true,
+      "first_untouched": true,
+      "fallback_same": true,
+      "correct_select": true,
+      "same_misses": true,
+      "targeted": true,
+      "ep": "latched",
+      "ep_index": 11,
+      "ep_address": 25,
+      "first_home": 70,
+      "end": 74,
+      "period_index": 16,
+      "verified_copy": true,
+      "events": [
+        [
+          1,
+          2,
+          3
+        ],
+        [],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "event_diff": [],
+      "eligible_events": true,
+      "job_receipt": null,
+      "gate": "wrong_period_address",
+      "condition": "home",
+      "question": 1,
+      "pair": "3:1:negation:1",
+      "gate_receipt": {
+        "endpoint_source": 25,
+        "evaluation_phase": "before_retry",
+        "expected_home_token": 1730,
+        "expected_token": 16,
+        "home_source": 70,
+        "offered_home_source": 70,
+        "offered_home_token": 1730,
+        "offered_period_cursor": 73,
+        "offered_source": 16,
+        "offered_token": 16,
+        "opener_index": 9,
+        "outstanding_ordinals": [
+          1,
+          2,
+          3
+        ],
+        "period_incoming_cursor": 73,
+        "period_index": 16,
+        "period_source": 74,
+        "resolved_ordinals": [],
+        "status": "wrong_period_address",
+        "verified_steps": 5,
+        "verified_through_index": 16
+      }
+    }
+  ]
+}

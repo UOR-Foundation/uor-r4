@@ -1,0 +1,424 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_exact": 96,
+    "returned_exact": 96,
+    "retries": 0,
+    "first_steps": 3312,
+    "retry_steps": 0,
+    "total_steps": 3312,
+    "discarded_exact": 0,
+    "retained_inexact": 32,
+    "first_wrong": [
+      {
+        "value": null,
+        "rows": 96
+      },
+      {
+        "value": {
+          "offset": 10,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 16
+      },
+      {
+        "value": {
+          "offset": 11,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      },
+      {
+        "value": {
+          "offset": 13,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "rows": 96
+      },
+      {
+        "value": {
+          "offset": 10,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 16
+      },
+      {
+        "value": {
+          "offset": 11,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      },
+      {
+        "value": {
+          "offset": 13,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      }
+    ],
+    "first_emitted_eos": 128,
+    "returned_emitted_eos": 128
+  },
+  "targeted": {
+    "rows": 32,
+    "first_exact": 0,
+    "returned_exact": 0,
+    "retries": 0,
+    "first_steps": 768,
+    "retry_steps": 0,
+    "total_steps": 768,
+    "discarded_exact": 0,
+    "retained_inexact": 32,
+    "first_wrong": [
+      {
+        "value": {
+          "offset": 10,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 16
+      },
+      {
+        "value": {
+          "offset": 11,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      },
+      {
+        "value": {
+          "offset": 13,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": {
+          "offset": 10,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 16
+      },
+      {
+        "value": {
+          "offset": 11,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      },
+      {
+        "value": {
+          "offset": 13,
+          "expected": " in",
+          "actual": " You"
+        },
+        "rows": 8
+      }
+    ],
+    "first_emitted_eos": 32,
+    "returned_emitted_eos": 32
+  },
+  "untouched": {
+    "rows": 96,
+    "first_exact": 96,
+    "returned_exact": 96,
+    "retries": 0,
+    "first_steps": 2544,
+    "retry_steps": 0,
+    "total_steps": 2544,
+    "discarded_exact": 0,
+    "retained_inexact": 0,
+    "first_wrong": [
+      {
+        "value": null,
+        "rows": 96
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "rows": 96
+      }
+    ],
+    "first_emitted_eos": 96,
+    "returned_emitted_eos": 96
+  },
+  "both_pair_exact": {
+    "pairs": 64,
+    "first": 48,
+    "returned": 48
+  },
+  "targets": {
+    "rows": 32,
+    "opener": [
+      {
+        "value": "wrong_address",
+        "rows": 32
+      }
+    ],
+    "copy_through_period": 0,
+    "events": [
+      {
+        "value": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          []
+        ],
+        "rows": 32
+      }
+    ],
+    "job_evidence": [
+      {
+        "value": "accepted",
+        "rows": 32
+      }
+    ],
+    "period_evidence": [
+      {
+        "value": null,
+        "rows": 32
+      }
+    ],
+    "question": [
+      {
+        "value": 1,
+        "rows": 32
+      }
+    ],
+    "addresses": [
+      {
+        "value": [
+          68,
+          null,
+          73,
+          null
+        ],
+        "rows": 16
+      },
+      {
+        "value": [
+          69,
+          null,
+          74,
+          null
+        ],
+        "rows": 8
+      },
+      {
+        "value": [
+          71,
+          null,
+          76,
+          null
+        ],
+        "rows": 8
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "id": "0ec7743521c1a5a6f243688b022e24c21fcf64e0b35196a6537aafbc310e34c0",
+      "first": false,
+      "ret": false,
+      "retry": false,
+      "steps": [
+        23,
+        0
+      ],
+      "first_wrong": {
+        "offset": 10,
+        "expected": " in",
+        "actual": " You"
+      },
+      "returned_wrong": {
+        "offset": 10,
+        "expected": " in",
+        "actual": " You"
+      },
+      "first_eos": true,
+      "last_eos": true,
+      "first_untouched": true,
+      "fallback_same": null,
+      "correct_select": true,
+      "same_misses": true,
+      "targeted": true,
+      "ep": "wrong_address",
+      "ep_index": 10,
+      "ep_address": 68,
+      "first_home": null,
+      "end": 73,
+      "period_index": null,
+      "verified_copy": false,
+      "events": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "event_diff": [
+        1,
+        2,
+        3
+      ],
+      "eligible_events": true,
+      "job_receipt": "accepted",
+      "gate": null,
+      "condition": "home",
+      "question": 1,
+      "pair": "0:1:negation:1",
+      "gate_receipt": null
+    },
+    {
+      "id": "086a2bcd3d00b8eae5deaf340d2ff09c3dc6622a21cf304c4f3f02416e8afc66",
+      "first": false,
+      "ret": false,
+      "retry": false,
+      "steps": [
+        24,
+        0
+      ],
+      "first_wrong": {
+        "offset": 11,
+        "expected": " in",
+        "actual": " You"
+      },
+      "returned_wrong": {
+        "offset": 11,
+        "expected": " in",
+        "actual": " You"
+      },
+      "first_eos": true,
+      "last_eos": true,
+      "first_untouched": true,
+      "fallback_same": null,
+      "correct_select": true,
+      "same_misses": true,
+      "targeted": true,
+      "ep": "wrong_address",
+      "ep_index": 11,
+      "ep_address": 69,
+      "first_home": null,
+      "end": 74,
+      "period_index": null,
+      "verified_copy": false,
+      "events": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "event_diff": [
+        1,
+        2,
+        3
+      ],
+      "eligible_events": true,
+      "job_receipt": "accepted",
+      "gate": null,
+      "condition": "home",
+      "question": 1,
+      "pair": "3:1:negation:1",
+      "gate_receipt": null
+    },
+    {
+      "id": "37339d737d40826933f00984bdb91047a0576306382d47a37d3b4ac33708c0e2",
+      "first": false,
+      "ret": false,
+      "retry": false,
+      "steps": [
+        26,
+        0
+      ],
+      "first_wrong": {
+        "offset": 13,
+        "expected": " in",
+        "actual": " You"
+      },
+      "returned_wrong": {
+        "offset": 13,
+        "expected": " in",
+        "actual": " You"
+      },
+      "first_eos": true,
+      "last_eos": true,
+      "first_untouched": true,
+      "fallback_same": null,
+      "correct_select": true,
+      "same_misses": true,
+      "targeted": true,
+      "ep": "wrong_address",
+      "ep_index": 13,
+      "ep_address": 71,
+      "first_home": null,
+      "end": 76,
+      "period_index": null,
+      "verified_copy": false,
+      "events": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "event_diff": [
+        1,
+        2,
+        3
+      ],
+      "eligible_events": true,
+      "job_receipt": "accepted",
+      "gate": null,
+      "condition": "stop",
+      "question": 1,
+      "pair": "1:1:negation:1",
+      "gate_receipt": null
+    }
+  ]
+}
