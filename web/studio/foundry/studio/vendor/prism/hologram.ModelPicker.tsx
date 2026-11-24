@@ -125,12 +125,13 @@ export function ModelPicker() {
     options.find(({ provider, model }) => isSelected(provider, model)) ??
     options.find(({ provider }) => provider === "uor-r4");
   const label = current ? current.model.displayName : selected.name;
+  const isHydratingCurrent = !hydration?.modelId || hydration.modelId === current?.model.apiName;
   const where =
     current?.provider === "custom-api"
       ? "API"
-      : hydration?.phase === "downloading"
+      : isHydratingCurrent && (hydration?.phase === "downloading" || hydration?.phase === "hydrating")
         ? `${hydration.percent ?? 0}%`
-        : hydration?.phase === "ready" && hydration?.cached
+        : isHydratingCurrent && hydration?.phase === "ready" && hydration?.cached
           ? "Cached"
           : current
             ? WHERE[current.provider]

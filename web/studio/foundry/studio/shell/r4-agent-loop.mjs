@@ -267,7 +267,7 @@ export async function runUorR4AgentTurn({
   const isV13 = /^((uor-r4:)?qwen3-)/i.test(String(modelId || ''));
   const hasCustomGenerate = typeof generateFn === 'function';
   const useFoundryPrompt = isV13 || hasCustomGenerate;
-  const wantsToolPrompt = chatMode === 'local-agent' || (chatMode === 'build' && BUILD_TOOL_INTENT_RE.test(round0Prompt));
+  const wantsToolPrompt = chatMode === 'local-agent' || (chatMode === 'build' && BUILD_TOOL_INTENT_RE.test(prompt));
   const activeSystemPrompt = wantsToolPrompt
     ? FOUNDRY_SYSTEM_PROMPT
     : chatMode === 'build'

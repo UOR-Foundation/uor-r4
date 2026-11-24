@@ -179,6 +179,15 @@ async function handleLoadV13(id, payload) {
     if (status.mounted) {
       self.postMessage({
         id,
+        action: 'v13_progress',
+        phase: 'ready',
+        percent: 100,
+        cached: true,
+        cacheBackend: payload.lastBackend || 'memory',
+        recoveredPieces: [],
+      });
+      self.postMessage({
+        id,
         action: 'v13_loaded',
         modelId,
         status,
@@ -283,6 +292,7 @@ async function handleLoadV13(id, payload) {
     let piecesDone = 0;
     let bytesLoaded = 0;
     let cacheBackend = 'network';
+    let anyMemoryPack = false;
     let allFromCache = true;
 
     const emitProgress = (phase) => {
@@ -330,10 +340,12 @@ async function handleLoadV13(id, payload) {
           packBytes = fetched.bytes;
           packVerified = true;
           const writtenBackend = await cacheWrite(containerSha, pack.file, packBytes);
-          cacheBackend = writtenBackend;
           if (writtenBackend === 'memory') {
+            anyMemoryPack = true;
+            cacheBackend = 'memory';
             memoryPacks.set(pack.file, packBytes);
           } else {
+            if (!anyMemoryPack) cacheBackend = writtenBackend;
             packCached.add(pack.file);
           }
         } catch (err) {
@@ -427,6 +439,9 @@ async function handleLoadV13(id, payload) {
 
     throwIfCancelled();
     emitProgress('mounting');
+    // Reset JS mount tracking before v13_begin_mount clears the WASM engine state.
+    mountedContainerSha = null;
+    mountedModelId = null;
     const beginMount = JSON.parse(wasm.v13_begin_mount(modelId, piecesTotal, containerSha, true));
     if (!beginMount.ok) {
       throw new Error(beginMount.message || 'v13_begin_mount failed');

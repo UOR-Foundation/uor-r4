@@ -183,7 +183,7 @@ export function buildStandardsIndex(outPath = defaultOut) {
     },
     {
       id: 'foundry-tools-and-holo',
-      title: 'Foundry 16 Native Tools & PrismPM .holo Capsule Publishing',
+      title: 'Foundry 18 Native Tools & PrismPM .holo Capsule Publishing',
       topic: 'tools',
       tags: ['tools', 'workspace', 'holo', 'publish', 'inspect', 'lexlean', 'prism', 'github', 'standards'],
       summary: 'Complete reference for Studio native browser tools, <prism-write> tags, and .holo v4 portable build/inspect.',

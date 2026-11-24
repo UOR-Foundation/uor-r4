@@ -175,27 +175,66 @@ test('runUorR4AgentTurn uses FOUNDRY_CHAT_SYSTEM_PROMPT in chat mode, FOUNDRY_BU
       tools: {},
       onText: async () => {},
     });
+    await runUorR4AgentTurn({
+      appId: 9,
+      chatId: `build-mode-grounded-${modelId}`,
+      modelId,
+      messages: [],
+      userPrompt: 'Build a UOR standards dashboard app',
+      groundingContext: '[Foundry Context]\n- tool docs mention workspace_write and lexlean_check',
+      chatMode: 'build',
+      generateFn: async (req) => {
+        seen.push(req.systemPrompt);
+        return { fullText: '<prism-write path="src/App.tsx" description="uor">export default function App(){return <div/>;}</prism-write>', weightsMatched: true };
+      },
+      tools: {},
+      onText: async () => {},
+    });
     assert.equal(seen[0], FOUNDRY_CHAT_SYSTEM_PROMPT, `${modelId} chat mode must use FOUNDRY_CHAT_SYSTEM_PROMPT`);
     assert.equal(seen[1], FOUNDRY_BUILD_SYSTEM_PROMPT, `${modelId} build authoring must use FOUNDRY_BUILD_SYSTEM_PROMPT`);
     assert.equal(seen[2], FOUNDRY_SYSTEM_PROMPT, `${modelId} build tool request must use FOUNDRY_SYSTEM_PROMPT`);
+    assert.equal(seen[3], FOUNDRY_BUILD_SYSTEM_PROMPT, `${modelId} groundingContext keywords must not hijack BUILD_TOOL_INTENT_RE`);
   }
 });
 
-test('extractFallbackCodeWrites recovers unclosed <prism-write> ending in ``` even with JSX apostrophes', async () => {
+test('transformProjectSource preserves multi-line imports/destructuring, adds missing hooks, and extractFallbackCodeWrites blocks path traversal', async () => {
   const vm = await import('node:vm');
   const hostSrc = fs.readFileSync(join(shellDir, 'host.js'), 'utf8');
   const cleanStart = hostSrc.indexOf('function cleanWorkspacePath(');
   const cleanEnd = hostSrc.indexOf('\nfunction createFoundryTools(', cleanStart);
   const fbStart = hostSrc.indexOf('function looksLikeCompleteComponent(');
   const fbEnd = hostSrc.indexOf('\nfunction compactBuildHistory(', fbStart);
-  const { extractFallbackCodeWrites } = vm.runInNewContext(
-    hostSrc.slice(cleanStart, cleanEnd) + '\n' + hostSrc.slice(fbStart, fbEnd) + '\n({ extractFallbackCodeWrites })',
+  const trStart = hostSrc.indexOf('function transformProjectSource(');
+  const trEnd = hostSrc.indexOf('\nfunction createProjectResolverPlugin(', trStart);
+  const { extractFallbackCodeWrites, transformProjectSource } = vm.runInNewContext(
+    hostSrc.slice(cleanStart, cleanEnd) +
+      '\n' +
+      hostSrc.slice(fbStart, fbEnd) +
+      '\n' +
+      hostSrc.slice(trStart, trEnd) +
+      '\n({ extractFallbackCodeWrites, transformProjectSource })',
     {},
   );
   const recovered = extractFallbackCodeWrites(
-    '<prism-write path="src/App.tsx" description="todo">\nexport default function App() {\n  return <div>Don\'t fail</div>;\n}\n```',
+    '<prism-write path="src/App.tsx" description="todo">\nexport default function App() {\n  return <><div>Don\'t fail</div></>;\n}\n```\nAll done!',
   );
   assert.equal(recovered.length, 1);
   assert.equal(recovered[0].path, 'src/App.tsx');
   assert.match(recovered[0].content, /Don't fail/);
+
+  const traversal = extractFallbackCodeWrites(
+    '<prism-write path="../evil.tsx">\nexport default function App() { return <div/>; }\n```',
+  );
+  assert.equal(traversal.length, 0, 'invalid/traversal path must be refused instead of falling back to src/App.tsx');
+
+  const multiLine = 'import {\n  useState,\n  useEffect,\n} from "react";\nexport default function App() { const [x] = useState(0); useEffect(() => {}, []); return <div>{x}</div>; }';
+  assert.equal((transformProjectSource('src/App.tsx', multiLine).match(/useState/g) || []).length, 2, 'multi-line import must not inject duplicate useState import');
+  const destructured = 'import * as React from "react";\nconst { useState } = React;\nexport default function App() { const [x] = useState(0); return <div>{x}</div>; }';
+  assert.ok(!transformProjectSource('src/App.tsx', destructured).includes('import { useState }'), 'destructured hook must not inject duplicate import');
+
+  const workerSrc = fs.readFileSync(join(shellDir, 'uor-v13-worker.mjs'), 'utf8');
+  assert.match(workerSrc, /mountedContainerSha = null;\s*mountedModelId = null;\s*const beginMount/);
+  const runtimeSrc = fs.readFileSync(join(shellDir, 'uor-r4-runtime.mjs'), 'utf8');
+  assert.match(runtimeSrc, /export async function generate[\s\S]*serializeOp\(async \(\) => \{\s*await ensureModelLoadedQueued\(/);
+  assert.match(hostSrc, /async function buildPortable[\s\S]*transformProjectSource\(args\.path,\s*src\)/);
 });

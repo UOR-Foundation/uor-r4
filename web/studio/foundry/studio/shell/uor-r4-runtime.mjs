@@ -384,8 +384,11 @@ export function getStatus() {
 
 async function loadV13Entry(entry, { signal } = {}) {
   const mirrorBaseUrl = getV13MirrorBase(entry.id);
+  const fullModelId = toFullModelId(entry.id);
+  loadedModelId = null;
+  loadedCapabilities = null;
   notifyProgress({
-    modelId: toFullModelId(entry.id),
+    modelId: fullModelId,
     phase: 'hydrating',
     percent: 0,
     packsDone: 0,
@@ -403,7 +406,7 @@ async function loadV13Entry(entry, { signal } = {}) {
     const resp = await callV13Worker(
       'load_v13',
       {
-        modelId: toFullModelId(entry.id),
+        modelId: fullModelId,
         manifestUrl: entry.manifest_url,
         stitchManifestUrl: entry.stitch_manifest_url,
         manifestSha256: entry.manifest_sha256,
@@ -436,17 +439,30 @@ async function loadV13Entry(entry, { signal } = {}) {
       cacheBackend: resp.cacheBackend,
       recoveredPieces: resp.recoveredPieces || [],
     };
+    const isCached = Boolean(resp.reusedMount || resp.cacheBackend === 'opfs' || resp.cacheBackend === 'indexeddb');
+    notifyProgress({
+      modelId: fullModelId,
+      phase: 'ready',
+      percent: 100,
+      cached: isCached,
+      cacheBackend: resp.cacheBackend,
+      recoveredPieces: resp.recoveredPieces || [],
+      error: null,
+    });
     return {
-      modelId: toFullModelId(entry.id),
+      modelId: fullModelId,
       capabilities: loadedCapabilities,
       sha256: loadedCapabilities.artifact_sha256,
       bytes: entry.size_bytes,
       cacheBackend: resp.cacheBackend,
       recoveredPieces: resp.recoveredPieces || [],
-      cached: Boolean(resp.reusedMount || resp.cacheBackend === 'opfs' || resp.cacheBackend === 'indexeddb'),
+      cached: isCached,
     };
   } catch (err) {
+    loadedModelId = null;
+    loadedCapabilities = null;
     notifyProgress({
+      modelId: fullModelId,
       phase: 'error',
       error: String(err?.message || err),
     });
@@ -454,8 +470,7 @@ async function loadV13Entry(entry, { signal } = {}) {
   }
 }
 
-export async function ensureModelLoaded(modelId, { signal } = {}) {
-  const shortId = normalizeModelId(modelId);
+async function ensureModelLoadedQueued(shortId, { signal } = {}) {
   if (loadedModelId === shortId && loadedCapabilities) {
     return {
       modelId: toFullModelId(shortId),
@@ -464,22 +479,17 @@ export async function ensureModelLoaded(modelId, { signal } = {}) {
       cached: true,
     };
   }
-  return serializeOp(async () => {
-    if (loadedModelId === shortId && loadedCapabilities) {
-      return {
-        modelId: toFullModelId(shortId),
-        capabilities: loadedCapabilities,
-        sha256: loadedCapabilities.artifact_sha256,
-        cached: true,
-      };
-    }
-    const cat = await getCatalog();
-    const entry = cat.models.find((m) => m.id === shortId);
-    if (!entry) {
-      throw new Error(`Unknown UOR-R4 model id: ${shortId}`);
-    }
-    return loadV13Entry(entry, { signal });
-  });
+  const cat = await getCatalog();
+  const entry = cat.models.find((m) => m.id === shortId);
+  if (!entry) {
+    throw new Error(`Unknown UOR-R4 model id: ${shortId}`);
+  }
+  return loadV13Entry(entry, { signal });
+}
+
+export async function ensureModelLoaded(modelId, { signal } = {}) {
+  const shortId = normalizeModelId(modelId);
+  return serializeOp(() => ensureModelLoadedQueued(shortId, { signal }));
 }
 
 export async function generate({
@@ -495,8 +505,9 @@ export async function generate({
   signal,
   onToken,
 } = {}) {
-  await ensureModelLoaded(modelId, { signal });
+  const shortId = normalizeModelId(modelId);
   return serializeOp(async () => {
+    await ensureModelLoadedQueued(shortId, { signal });
     const effectiveSpec = typeof speculative === 'boolean' ? speculative : defaultSpeculative;
     const result = await callV13Worker(
       'generate_v13',

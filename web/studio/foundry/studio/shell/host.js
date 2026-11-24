@@ -225,7 +225,7 @@ async function getUorR4Models() {
     apiName: m.apiName,
     displayName: m.label || m.id,
     description: m.note || "In-browser UOR-R4 integer WASM model",
-    contextWindow: 4096,
+    contextWindow: m.context_window || 2048,
   }));
 }
 async function getCustomApiModels() {
@@ -748,6 +748,37 @@ async function appEnvDefine(appId) {
   }
   return out;
 }
+function transformProjectSource(path, src) {
+  if ((path !== "src/App.tsx" && path !== "src/App.jsx") || typeof src !== "string") return src;
+  const stripped = src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "");
+  const importDecls = [...stripped.matchAll(/\bimport\b[\s\S]*?(?:from\s+["'][^"']+["']|["'][^"']+["'])/g)]
+    .map((m) => m[0])
+    .join(" ");
+  const REACT_HOOKS = ["useState", "useEffect", "useRef", "useMemo", "useCallback", "useReducer", "useContext", "createContext", "Fragment"];
+  const missingHooks = REACT_HOOKS.filter((h) => {
+    const used = new RegExp(`(?<!\\.)\\b${h}\\b`).test(stripped);
+    if (!used) return false;
+    const imported = new RegExp(`\\b${h}\\b`).test(importDecls);
+    const declared = new RegExp(`(?:\\bfunction\\s+${h}\\b|\\b(?:const|let|var)\\s+(?:\\{[^}]*\\b)?${h}\\b)`).test(stripped);
+    return !imported && !declared;
+  });
+  let out = src;
+  if (missingHooks.length) {
+    out = `import { ${missingHooks.join(", ")} } from "react";\n${out}`;
+  }
+  if (/\bReact\./.test(stripped) && !/\bReact\b/.test(importDecls) && !/\b(?:const|let|var)\s+React\b/.test(stripped)) {
+    out = `import * as React from "react";\n${out}`;
+  }
+  if (!/\bexport\s+default\b/.test(stripped)) {
+    if (/\b(?:function|const|class)\s+App\b/.test(stripped)) {
+      out = `${out}\nexport default App;\n`;
+    } else {
+      const named = stripped.match(/\bexport\s+(?:function|const|class)\s+([A-Z]\w*)/);
+      if (named) out = `${out}\nexport default ${named[1]};\n`;
+    }
+  }
+  return out;
+}
 function createProjectResolverPlugin(files, { name = "project", externalBare = true } = {}) {
   const exts = ["", ".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts"];
   const resolveFile = (p) => { for (const e of exts) if (files.has(p + e)) return p + e; return null; };
@@ -766,33 +797,9 @@ function createProjectResolverPlugin(files, { name = "project", externalBare = t
         return externalBare ? { path: args.path, external: true } : undefined;
       });
       b.onLoad({ filter: /.*/, namespace: "project" }, (args) => {
-        let src = files.get(args.path);
-        if (args.path.endsWith(".css")) return { contents: src.replace(/@tailwind[^;]*;/g, ""), loader: "css" };
-        if ((args.path === "src/App.tsx" || args.path === "src/App.jsx") && typeof src === "string") {
-          const REACT_HOOKS = ["useState", "useEffect", "useRef", "useMemo", "useCallback", "useReducer", "useContext", "createContext", "Fragment"];
-          const missingHooks = REACT_HOOKS.filter((h) => {
-            const used = new RegExp(`(?<!\\.)\\b${h}\\b`).test(src);
-            if (!used) return false;
-            const imported = new RegExp(`\\bimport\\b[^;\\n]*\\b${h}\\b`).test(src);
-            const declared = new RegExp(`\\b(?:function|const|let|var)\\s+${h}\\b`).test(src);
-            return !imported && !declared;
-          });
-          if (missingHooks.length) {
-            src = `import { ${missingHooks.join(", ")} } from "react";\n${src}`;
-          }
-          if (/\bReact\./.test(src) && !/\bimport\b[^;\n]*\bReact\b/.test(src)) {
-            src = `import * as React from "react";\n${src}`;
-          }
-          if (!/\bexport\s+default\b/.test(src)) {
-            if (/\b(?:function|const|class)\s+App\b/.test(src)) {
-              src = `${src}\nexport default App;\n`;
-            } else {
-              const named = src.match(/\bexport\s+(?:function|const|class)\s+([A-Z]\w*)/);
-              if (named) src = `${src}\nexport default ${named[1]};\n`;
-            }
-          }
-        }
-        return { contents: src, loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
+        const raw = files.get(args.path);
+        if (args.path.endsWith(".css")) return { contents: raw.replace(/@tailwind[^;]*;/g, ""), loader: "css" };
+        return { contents: transformProjectSource(args.path, raw), loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
       });
     },
   };
@@ -1421,7 +1428,7 @@ async function loadStandardsIndex() {
   }
   return standardsCache;
 }
-const FOUNDRY_DOMAIN_RE = /\b(uor|uor-r4|r4|foundry|prism|prismpm|holo|\.holo|lexlean|mvm|rv64|linux|v86|wasm|opfs|indexeddb|stitch|spiralcore|github|workspace|standards|charter|esbuild|tailwind|v13|qwen|service\s*worker|manifest|container_sha256|tool_call|prism-write)\b/i;
+const FOUNDRY_DOMAIN_RE = /\b(uor|uor-r4|r4|foundry|prism|prismpm|holo|lexlean|mvm|rv64|v86|wasm|opfs|indexeddb|stitch|spiralcore|esbuild|v13|qwen|service\s*worker|container_sha256|tool_call|prism-write)\b|\.(holo|lex\.tex)\b|\buor\s+(charter|standards)\b/i;
 const STANDARDS_STOP_WORDS = new Set([
   "the", "and", "for", "are", "but", "not", "you", "all", "can", "her", "was", "one", "our", "out",
   "day", "get", "has", "him", "his", "how", "man", "new", "now", "old", "see", "two", "way", "who",
@@ -1435,7 +1442,7 @@ function looksLikeCompleteComponent(code) {
   const s = String(code || "").trimEnd();
   if (s.trim().length < 40) return false;
   const hasComponent = /\b(?:export\s+default\s+|function\s+[A-Z]\w*|const\s+[A-Z]\w*\s*=|import\s+[^;\n]*\bfrom\s+['"]react['"])/.test(s);
-  const hasJsx = /\breturn\s*(?:\(|<)/.test(s) && /<\/\w+>|\/>/.test(s);
+  const hasJsx = /\breturn\s*(?:\(|<)/.test(s) && /(?:<\/\w+>|<\/>|\/>)/.test(s);
   const hasTopLevelClosure = /(?:^|\n)(?:export\s+default\s+[A-Za-z_]\w*;?|\}\s*;?)\s*$/.test(s);
   return hasComponent && hasJsx && hasTopLevelClosure;
 }
@@ -1449,14 +1456,15 @@ function extractFallbackCodeWrites(rawText) {
     const descAttr = openTag[1].match(/description=["']([^"']+)["']/);
     let path = "src/App.tsx";
     if (pathAttr) {
-      try { path = cleanWorkspacePath(pathAttr[1], false); } catch { path = "src/App.tsx"; }
+      try { path = cleanWorkspacePath(pathAttr[1], false); } catch { return []; }
     }
     let body = openTag[2];
     const closedInner = body.match(/```(?:tsx|typescriptreact|jsx|ts|js)?\n([\s\S]+?)\n```/);
     if (closedInner) {
       body = closedInner[1];
     } else {
-      body = body.replace(/^\s*```[\w-]*\n/, "").replace(/\n```\s*$/, "");
+      const bareBeforeFence = body.match(/^([\s\S]+?)\n```\s*(?:\n[\s\S]*)?$/);
+      body = bareBeforeFence ? bareBeforeFence[1] : body.replace(/^\s*```[\w-]*\n/, "");
     }
     if (looksLikeCompleteComponent(body)) {
       return [{ path, description: descAttr ? descAttr[1] : "Recovered component write", content: body.trimEnd() + "\n" }];
@@ -1488,7 +1496,7 @@ function compactBuildHistory(history) {
   });
 }
 
-async function lookupStandards(query, limit = 5) {
+async function lookupStandards(query, limit = 5, { filterStopWords = false } = {}) {
   const index = await loadStandardsIndex();
   const sections = Array.isArray(index?.sections) ? index.sections : [];
   const q = String(query || "").trim().toLowerCase();
@@ -1496,7 +1504,8 @@ async function lookupStandards(query, limit = 5) {
   const terms = [...new Set(
     q.replace(/[^a-z0-9._-]+/g, " ")
       .split(/\s+/)
-      .filter((w) => w.length >= 3 && !STANDARDS_STOP_WORDS.has(w)),
+      .map((w) => w.replace(/^\.+|\.+$/g, ""))
+      .filter((w) => w.length >= 3 && (!filterStopWords || !STANDARDS_STOP_WORDS.has(w))),
   )];
   if (!terms.length) return { ok: true, query, matches: [] };
   const scored = sections
@@ -1507,7 +1516,7 @@ async function lookupStandards(query, limit = 5) {
       const hay = `${id} ${title} ${sec.topic || ""} ${tags} ${sec.source || ""} ${sec.summary || ""} ${sec.content || sec.body || ""}`.toLowerCase();
       let score = 0;
       for (const term of terms) {
-        const re = new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+        const re = new RegExp(`(?:^|[^a-z0-9_])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^a-z0-9_])`, "i");
         if (re.test(id)) score += 6;
         if (re.test(title)) score += 4;
         if (re.test(tags)) score += 4;
@@ -1580,7 +1589,7 @@ async function buildTurnGroundingContext({ appId = null, chatMode = "build", pro
   const ragTerms = q.replace(/[^a-z0-9._-]+/gi, " ").split(/\s+/).filter((w) => w.length >= 3 && !STANDARDS_STOP_WORDS.has(w.toLowerCase()));
   if (FOUNDRY_DOMAIN_RE.test(q) && (q.length >= 12 || ragTerms.length >= 2)) {
     try {
-      const rag = await lookupStandards(q, 2);
+      const rag = await lookupStandards(q, 2, { filterStopWords: true });
       const matches = Array.isArray(rag?.matches) ? rag.matches : [];
       if (matches.length) {
         let stdText = "[Standards]";
@@ -2750,7 +2759,7 @@ async function buildPortable(appId, captured) {
     b.onLoad({ filter: /.*/, namespace: "project" }, (args) => {
       const src = files.get(args.path);
       if (args.path.endsWith(".css")) return { contents: src.replace(/@tailwind[^;]*;/g, ""), loader: "css" };
-      return { contents: src, loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
+      return { contents: transformProjectSource(args.path, src), loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
     });
   } };
   const envDefine = await appEnvDefine(appId);
