@@ -1,0 +1,15 @@
+true
+true
+address changed generation across policies, retry predicate or fallback
+selected changed generation across policies, retry predicate or fallback
+cursor changed generation across policies, retry predicate or fallback
+native changed generation across policies, retry predicate or fallback
+prefix changed generation across policies, retry predicate or fallback
+ordinal period gate or retained event disposition disagreement
+selection raw input, read interval or returned attempt mismatch
+both-address fault receipt, clean decision, live emission or propagated cursor disagreement
+both-selected fault receipt, clean decision, live emission or propagated cursor disagreement
+both-cursor fault receipt, clean decision, live emission or propagated cursor disagreement
+both-native fault receipt, clean decision, live emission or propagated cursor disagreement
+true
+unverified opener blocks the post-home read

@@ -1,0 +1,4968 @@
+{
+  "overall": {
+    "gated": {
+      "rows": 128,
+      "targets": 32,
+      "faults": 0,
+      "first": 128,
+      "first_literal": 128,
+      "second": 0,
+      "returned": 128,
+      "returned_literal": 128,
+      "retries": 0,
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "first_steps": 3344,
+      "second_steps": 0,
+      "total_steps": 3344,
+      "events": 0,
+      "early_cleared": 96,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "exhausted_next": 0,
+      "pairs_both_returned": 64
+    },
+    "native": {
+      "rows": 128,
+      "targets": 32,
+      "faults": 0,
+      "first": 128,
+      "first_literal": 128,
+      "second": 32,
+      "returned": 128,
+      "returned_literal": 128,
+      "retries": 32,
+      "rescued_by_retry": 0,
+      "exact_discard": 32,
+      "retained_inexact": 0,
+      "first_steps": 3344,
+      "second_steps": 836,
+      "total_steps": 4180,
+      "events": 96,
+      "early_cleared": 0,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "exhausted_next": 0,
+      "pairs_both_returned": 64
+    },
+    "wrong-gated": {
+      "rows": 128,
+      "targets": 32,
+      "faults": 32,
+      "first": 96,
+      "first_literal": 96,
+      "second": 0,
+      "returned": 96,
+      "returned_literal": 96,
+      "retries": 0,
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 32,
+      "first_steps": 3076,
+      "second_steps": 0,
+      "total_steps": 3076,
+      "events": 0,
+      "early_cleared": 96,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 104
+        },
+        {
+          "value": 19,
+          "n": 18
+        },
+        {
+          "value": 22,
+          "n": 6
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "eos",
+          "n": 96
+        },
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 96
+        },
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "exhausted_next": 32,
+      "pairs_both_returned": 48
+    },
+    "wrong-native": {
+      "rows": 128,
+      "targets": 32,
+      "faults": 32,
+      "first": 96,
+      "first_literal": 96,
+      "second": 32,
+      "returned": 128,
+      "returned_literal": 128,
+      "retries": 32,
+      "rescued_by_retry": 32,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "first_steps": 3076,
+      "second_steps": 836,
+      "total_steps": 3912,
+      "events": 96,
+      "early_cleared": 0,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 104
+        },
+        {
+          "value": 19,
+          "n": 18
+        },
+        {
+          "value": 22,
+          "n": 6
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "eos",
+          "n": 96
+        },
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 128
+        }
+      ],
+      "exhausted_next": 32,
+      "pairs_both_returned": 64
+    }
+  },
+  "target": {
+    "gated": {
+      "rows": 32,
+      "targets": 32,
+      "faults": 0,
+      "first": 32,
+      "first_literal": 32,
+      "second": 0,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 0,
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "first_steps": 836,
+      "second_steps": 0,
+      "total_steps": 836,
+      "events": 0,
+      "early_cleared": 96,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "exhausted_next": 0,
+      "pairs_both_returned": 16
+    },
+    "native": {
+      "rows": 32,
+      "targets": 32,
+      "faults": 0,
+      "first": 32,
+      "first_literal": 32,
+      "second": 32,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 32,
+      "rescued_by_retry": 0,
+      "exact_discard": 32,
+      "retained_inexact": 0,
+      "first_steps": 836,
+      "second_steps": 836,
+      "total_steps": 1672,
+      "events": 96,
+      "early_cleared": 0,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "exhausted_next": 0,
+      "pairs_both_returned": 16
+    },
+    "wrong-gated": {
+      "rows": 32,
+      "targets": 32,
+      "faults": 32,
+      "first": 0,
+      "first_literal": 0,
+      "second": 0,
+      "returned": 0,
+      "returned_literal": 0,
+      "retries": 0,
+      "rescued_by_retry": 0,
+      "exact_discard": 0,
+      "retained_inexact": 32,
+      "first_steps": 568,
+      "second_steps": 0,
+      "total_steps": 568,
+      "events": 0,
+      "early_cleared": 96,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 19,
+          "n": 18
+        },
+        {
+          "value": 22,
+          "n": 6
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "exhausted_next": 32,
+      "pairs_both_returned": 0
+    },
+    "wrong-native": {
+      "rows": 32,
+      "targets": 32,
+      "faults": 32,
+      "first": 0,
+      "first_literal": 0,
+      "second": 32,
+      "returned": 32,
+      "returned_literal": 32,
+      "retries": 32,
+      "rescued_by_retry": 32,
+      "exact_discard": 0,
+      "retained_inexact": 0,
+      "first_steps": 568,
+      "second_steps": 836,
+      "total_steps": 1404,
+      "events": 96,
+      "early_cleared": 0,
+      "rows_with_late": 0,
+      "late_events": 0,
+      "rows_with_new_late": 0,
+      "strictly_later_events": 0,
+      "first_new_late_kind": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "first_bad_text": [
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_bad_original": [
+        {
+          "value": null,
+          "n": 8
+        },
+        {
+          "value": 19,
+          "n": 18
+        },
+        {
+          "value": 22,
+          "n": 6
+        }
+      ],
+      "source_divergence": [
+        {
+          "value": 16,
+          "n": 24
+        },
+        {
+          "value": 19,
+          "n": 8
+        }
+      ],
+      "first_terminals": [
+        {
+          "value": "exhausted",
+          "n": 32
+        }
+      ],
+      "returned_terminals": [
+        {
+          "value": "eos",
+          "n": 32
+        }
+      ],
+      "exhausted_next": 32,
+      "pairs_both_returned": 16
+    }
+  },
+  "target_by_actual_next": {
+    "gated": [
+      {
+        "clean_next_kind": "continuation",
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 208,
+          "second_steps": 0,
+          "total_steps": 208,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "clean_next_kind": "continuation",
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "targets": 16,
+          "faults": 0,
+          "first": 16,
+          "first_literal": 16,
+          "second": 0,
+          "returned": 16,
+          "returned_literal": 16,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 486,
+          "second_steps": 0,
+          "total_steps": 486,
+          "events": 0,
+          "early_cleared": 48,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 8
+        }
+      },
+      {
+        "clean_next_kind": "eos",
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      }
+    ],
+    "native": [
+      {
+        "clean_next_kind": "continuation",
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 0,
+          "exact_discard": 8,
+          "retained_inexact": 0,
+          "first_steps": 208,
+          "second_steps": 208,
+          "total_steps": 416,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "clean_next_kind": "continuation",
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "targets": 16,
+          "faults": 0,
+          "first": 16,
+          "first_literal": 16,
+          "second": 16,
+          "returned": 16,
+          "returned_literal": 16,
+          "retries": 16,
+          "rescued_by_retry": 0,
+          "exact_discard": 16,
+          "retained_inexact": 0,
+          "first_steps": 486,
+          "second_steps": 486,
+          "total_steps": 972,
+          "events": 48,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 8
+        }
+      },
+      {
+        "clean_next_kind": "eos",
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 0,
+          "exact_discard": 8,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 142,
+          "total_steps": 284,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      }
+    ],
+    "wrong-gated": [
+      {
+        "clean_next_kind": "continuation",
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "clean_next_kind": "continuation",
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "targets": 16,
+          "faults": 16,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 16,
+          "first_steps": 284,
+          "second_steps": 0,
+          "total_steps": 284,
+          "events": 0,
+          "early_cleared": 48,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 12
+            },
+            {
+              "value": 19,
+              "n": 4
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 12
+            },
+            {
+              "value": 22,
+              "n": 4
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 12
+            },
+            {
+              "value": 19,
+              "n": 4
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 16
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 16
+            }
+          ],
+          "exhausted_next": 16,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "clean_next_kind": "eos",
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      }
+    ],
+    "wrong-native": [
+      {
+        "clean_next_kind": "continuation",
+        "token": 617,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 208,
+          "total_steps": 350,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "clean_next_kind": "continuation",
+        "token": 2997,
+        "counts": {
+          "rows": 16,
+          "targets": 16,
+          "faults": 16,
+          "first": 0,
+          "first_literal": 0,
+          "second": 16,
+          "returned": 16,
+          "returned_literal": 16,
+          "retries": 16,
+          "rescued_by_retry": 16,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 284,
+          "second_steps": 486,
+          "total_steps": 770,
+          "events": 48,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 16
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 12
+            },
+            {
+              "value": 19,
+              "n": 4
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 12
+            },
+            {
+              "value": 22,
+              "n": 4
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 12
+            },
+            {
+              "value": 19,
+              "n": 4
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 16
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 16
+            }
+          ],
+          "exhausted_next": 16,
+          "pairs_both_returned": 8
+        }
+      },
+      {
+        "clean_next_kind": "eos",
+        "token": 1,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 142,
+          "total_steps": 284,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      }
+    ]
+  },
+  "target_by_terminal": {
+    "gated": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 208,
+          "second_steps": 0,
+          "total_steps": 208,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 276,
+          "second_steps": 0,
+          "total_steps": 276,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 0,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 210,
+          "second_steps": 0,
+          "total_steps": 210,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      }
+    ],
+    "native": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 0,
+          "exact_discard": 8,
+          "retained_inexact": 0,
+          "first_steps": 208,
+          "second_steps": 208,
+          "total_steps": 416,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 0,
+          "exact_discard": 8,
+          "retained_inexact": 0,
+          "first_steps": 276,
+          "second_steps": 276,
+          "total_steps": 552,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 0,
+          "exact_discard": 8,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 142,
+          "total_steps": 284,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 0,
+          "first": 8,
+          "first_literal": 8,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 0,
+          "exact_discard": 8,
+          "retained_inexact": 0,
+          "first_steps": 210,
+          "second_steps": 210,
+          "total_steps": 420,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 0,
+          "pairs_both_returned": 0
+        }
+      }
+    ],
+    "wrong-gated": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 0,
+          "returned": 0,
+          "returned_literal": 0,
+          "retries": 0,
+          "rescued_by_retry": 0,
+          "exact_discard": 0,
+          "retained_inexact": 8,
+          "first_steps": 142,
+          "second_steps": 0,
+          "total_steps": 142,
+          "events": 0,
+          "early_cleared": 24,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      }
+    ],
+    "wrong-native": [
+      {
+        "terminal": "home",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 208,
+          "total_steps": 350,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 276,
+          "total_steps": 418,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": false,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 142,
+          "total_steps": 284,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "owed": true,
+        "counts": {
+          "rows": 8,
+          "targets": 8,
+          "faults": 8,
+          "first": 0,
+          "first_literal": 0,
+          "second": 8,
+          "returned": 8,
+          "returned_literal": 8,
+          "retries": 8,
+          "rescued_by_retry": 8,
+          "exact_discard": 0,
+          "retained_inexact": 0,
+          "first_steps": 142,
+          "second_steps": 210,
+          "total_steps": 352,
+          "events": 24,
+          "early_cleared": 0,
+          "rows_with_late": 0,
+          "late_events": 0,
+          "rows_with_new_late": 0,
+          "strictly_later_events": 0,
+          "first_new_late_kind": [
+            {
+              "value": null,
+              "n": 8
+            }
+          ],
+          "first_bad_text": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_bad_original": [
+            {
+              "value": 19,
+              "n": 6
+            },
+            {
+              "value": 22,
+              "n": 2
+            }
+          ],
+          "source_divergence": [
+            {
+              "value": 16,
+              "n": 6
+            },
+            {
+              "value": 19,
+              "n": 2
+            }
+          ],
+          "first_terminals": [
+            {
+              "value": "exhausted",
+              "n": 8
+            }
+          ],
+          "returned_terminals": [
+            {
+              "value": "eos",
+              "n": 8
+            }
+          ],
+          "exhausted_next": 8,
+          "pairs_both_returned": 0
+        }
+      }
+    ]
+  },
+  "target_late_outcomes": {
+    "gated": [
+      {
+        "kind": "continuation",
+        "has_late": false,
+        "retry": false,
+        "exact_return": true,
+        "rows": 24
+      },
+      {
+        "kind": "eos",
+        "has_late": false,
+        "retry": false,
+        "exact_return": true,
+        "rows": 8
+      }
+    ],
+    "native": [
+      {
+        "kind": "continuation",
+        "has_late": false,
+        "retry": true,
+        "exact_return": true,
+        "rows": 24
+      },
+      {
+        "kind": "eos",
+        "has_late": false,
+        "retry": true,
+        "exact_return": true,
+        "rows": 8
+      }
+    ],
+    "wrong-gated": [
+      {
+        "kind": "continuation",
+        "has_late": false,
+        "retry": false,
+        "exact_return": false,
+        "rows": 24
+      },
+      {
+        "kind": "eos",
+        "has_late": false,
+        "retry": false,
+        "exact_return": false,
+        "rows": 8
+      }
+    ],
+    "wrong-native": [
+      {
+        "kind": "continuation",
+        "has_late": false,
+        "retry": true,
+        "exact_return": true,
+        "rows": 24
+      },
+      {
+        "kind": "eos",
+        "has_late": false,
+        "retry": true,
+        "exact_return": true,
+        "rows": 8
+      }
+    ]
+  },
+  "paired": [
+    {
+      "from": "native",
+      "to": "gated",
+      "first": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "added_retries": 0,
+      "removed_retries": 32,
+      "steps_saved": 836
+    },
+    {
+      "from": "native",
+      "to": "wrong-native",
+      "first": {
+        "rescued": 0,
+        "regressed": 32,
+        "preserved": 96
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "added_retries": 0,
+      "removed_retries": 0,
+      "steps_saved": 268
+    },
+    {
+      "from": "gated",
+      "to": "wrong-gated",
+      "first": {
+        "rescued": 0,
+        "regressed": 32,
+        "preserved": 96
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 32,
+        "preserved": 96
+      },
+      "added_retries": 0,
+      "removed_retries": 0,
+      "steps_saved": 268
+    },
+    {
+      "from": "wrong-native",
+      "to": "wrong-gated",
+      "first": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 96
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 32,
+        "preserved": 96
+      },
+      "added_retries": 0,
+      "removed_retries": 32,
+      "steps_saved": 836
+    }
+  ],
+  "witnesses": {
+    "gated": [
+      {
+        "id": "0406cd0ac02230ec5bbb4f48f7b2b74944b3e86226c67279f8376766e1ac6ef6",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 20,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [],
+        "job_evidence": {
+          "copy_verified": true,
+          "events": [
+            {
+              "form": 1223,
+              "ordinal": 1,
+              "outcome": "accepted"
+            },
+            {
+              "form": 33,
+              "ordinal": 2,
+              "outcome": "accepted"
+            },
+            {
+              "form": 9,
+              "ordinal": 3,
+              "outcome": "accepted"
+            }
+          ],
+          "expected_source": 10,
+          "expected_token": 435,
+          "index": 2,
+          "job_entry_start": 11,
+          "offered_index": 2,
+          "offered_source": 10,
+          "offered_token": 435,
+          "outstanding_ordinals": [],
+          "period_source": 17,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted"
+        },
+        "period_evidence": {
+          "endpoint_source": 26,
+          "evaluation_phase": "before_retry",
+          "expected_home_token": 2551,
+          "expected_token": 16,
+          "home_source": 71,
+          "offered_home_source": 71,
+          "offered_home_token": 2551,
+          "offered_period_cursor": 75,
+          "offered_source": 76,
+          "offered_token": 16,
+          "opener_index": 10,
+          "outstanding_ordinals": [],
+          "period_incoming_cursor": 75,
+          "period_index": 18,
+          "period_source": 76,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted",
+          "verified_steps": 6,
+          "verified_through_index": 18
+        },
+        "after_boundary": null,
+        "fault": null,
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "native_eos",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 1,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 1
+        },
+        "clean_next_kind": "eos",
+        "gold_next_token": 1,
+        "first_source_divergence": null,
+        "first_steps": 20,
+        "second_steps": 0,
+        "total_steps": 20,
+        "unresolved": [],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "1ca4fa284f3d8ee4b47bac901e5f789d5b460790c884de4912d800432d628f4b",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "0:1:question:1",
+        "expected": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [],
+        "job_evidence": {
+          "copy_verified": true,
+          "events": [
+            {
+              "form": 1223,
+              "ordinal": 1,
+              "outcome": "accepted"
+            },
+            {
+              "form": 33,
+              "ordinal": 2,
+              "outcome": "accepted"
+            },
+            {
+              "form": 9,
+              "ordinal": 3,
+              "outcome": "accepted"
+            }
+          ],
+          "expected_source": 10,
+          "expected_token": 435,
+          "index": 2,
+          "job_entry_start": 11,
+          "offered_index": 2,
+          "offered_source": 10,
+          "offered_token": 435,
+          "outstanding_ordinals": [],
+          "period_source": 15,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted"
+        },
+        "period_evidence": {
+          "endpoint_source": 24,
+          "evaluation_phase": "before_retry",
+          "expected_home_token": 677,
+          "expected_token": 16,
+          "home_source": 69,
+          "offered_home_source": 69,
+          "offered_home_token": 677,
+          "offered_period_cursor": 72,
+          "offered_source": 73,
+          "offered_token": 16,
+          "opener_index": 8,
+          "outstanding_ordinals": [],
+          "period_incoming_cursor": 72,
+          "period_index": 15,
+          "period_source": 73,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted",
+          "verified_steps": 5,
+          "verified_through_index": 15
+        },
+        "after_boundary": {
+          "index": 17,
+          "action": "assistant_next",
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "source": 23,
+          "emitted": 2097,
+          "classification": "assistant",
+          "native_source": 4294967295,
+          "native_token": 2097
+        },
+        "fault": null,
+        "fault_index": 16,
+        "clean_next": {
+          "index": 16,
+          "action": "released",
+          "incoming_cursor": 73,
+          "lookup_cursor": 73,
+          "source": null,
+          "emitted": 617,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 617
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 617,
+        "first_source_divergence": null,
+        "first_steps": 25,
+        "second_steps": 0,
+        "total_steps": 25,
+        "unresolved": [],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "327dd6f999ea2963742d1937caf1bf98e44f658d668c6f8f824c3511335c3ab7",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:1:negation:0",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 30,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [],
+        "job_evidence": {
+          "copy_verified": true,
+          "events": [
+            {
+              "form": 1223,
+              "ordinal": 1,
+              "outcome": "accepted"
+            },
+            {
+              "form": 33,
+              "ordinal": 2,
+              "outcome": "accepted"
+            },
+            {
+              "form": 9,
+              "ordinal": 3,
+              "outcome": "accepted"
+            }
+          ],
+          "expected_source": 10,
+          "expected_token": 435,
+          "index": 2,
+          "job_entry_start": 11,
+          "offered_index": 2,
+          "offered_source": 10,
+          "offered_token": 435,
+          "outstanding_ordinals": [],
+          "period_source": 17,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted"
+        },
+        "period_evidence": {
+          "endpoint_source": 26,
+          "evaluation_phase": "before_retry",
+          "expected_home_token": 2551,
+          "expected_token": 16,
+          "home_source": 71,
+          "offered_home_source": 71,
+          "offered_home_token": 2551,
+          "offered_period_cursor": 75,
+          "offered_source": 76,
+          "offered_token": 16,
+          "opener_index": 10,
+          "outstanding_ordinals": [],
+          "period_incoming_cursor": 75,
+          "period_index": 18,
+          "period_source": 76,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted",
+          "verified_steps": 6,
+          "verified_through_index": 18
+        },
+        "after_boundary": {
+          "index": 20,
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "source": 156,
+          "emitted": 1541,
+          "classification": "generated",
+          "native_source": 156,
+          "native_token": 1541
+        },
+        "fault": null,
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 2997,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 2997
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 2997,
+        "first_source_divergence": null,
+        "first_steps": 30,
+        "second_steps": 0,
+        "total_steps": 30,
+        "unresolved": [],
+        "late": [],
+        "first_new_late": null
+      }
+    ],
+    "native": [
+      {
+        "id": "0406cd0ac02230ec5bbb4f48f7b2b74944b3e86226c67279f8376766e1ac6ef6",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": true,
+            "emitted_eos": true,
+            "emitted_tokens": 20,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 20,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "job_evidence": null,
+        "period_evidence": null,
+        "after_boundary": null,
+        "fault": null,
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "native_eos",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 1,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 1
+        },
+        "clean_next_kind": "eos",
+        "gold_next_token": 1,
+        "first_source_divergence": null,
+        "first_steps": 20,
+        "second_steps": 20,
+        "total_steps": 40,
+        "unresolved": [
+          {
+            "ordinal": 1,
+            "index": 2,
+            "form": 1223,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 2,
+            "index": 2,
+            "form": 33,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 3,
+            "index": 2,
+            "form": 9,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          }
+        ],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "1ca4fa284f3d8ee4b47bac901e5f789d5b460790c884de4912d800432d628f4b",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "0:1:question:1",
+        "expected": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": true,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "job_evidence": null,
+        "period_evidence": null,
+        "after_boundary": {
+          "index": 17,
+          "action": "assistant_next",
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "source": 23,
+          "emitted": 2097,
+          "classification": "assistant",
+          "native_source": 4294967295,
+          "native_token": 2097
+        },
+        "fault": null,
+        "fault_index": 16,
+        "clean_next": {
+          "index": 16,
+          "action": "released",
+          "incoming_cursor": 73,
+          "lookup_cursor": 73,
+          "source": null,
+          "emitted": 617,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 617
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 617,
+        "first_source_divergence": null,
+        "first_steps": 25,
+        "second_steps": 25,
+        "total_steps": 50,
+        "unresolved": [
+          {
+            "ordinal": 1,
+            "index": 2,
+            "form": 1223,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 2,
+            "index": 2,
+            "form": 33,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 3,
+            "index": 2,
+            "form": 9,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          }
+        ],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "327dd6f999ea2963742d1937caf1bf98e44f658d668c6f8f824c3511335c3ab7",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:1:negation:0",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": true,
+            "emitted_eos": true,
+            "emitted_tokens": 30,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 30,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "job_evidence": null,
+        "period_evidence": null,
+        "after_boundary": {
+          "index": 20,
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null,
+          "source": 156,
+          "emitted": 1541,
+          "classification": "generated",
+          "native_source": 156,
+          "native_token": 1541
+        },
+        "fault": null,
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 2997,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 2997
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 2997,
+        "first_source_divergence": null,
+        "first_steps": 30,
+        "second_steps": 30,
+        "total_steps": 60,
+        "unresolved": [
+          {
+            "ordinal": 1,
+            "index": 2,
+            "form": 1223,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 2,
+            "index": 2,
+            "form": 33,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 3,
+            "index": 2,
+            "form": 9,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          }
+        ],
+        "late": [],
+        "first_new_late": null
+      }
+    ],
+    "wrong-gated": [
+      {
+        "id": "0406cd0ac02230ec5bbb4f48f7b2b74944b3e86226c67279f8376766e1ac6ef6",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 20,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. gold",
+            "literal_first_wrong": {
+              "index": 19,
+              "expected_token": 1,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": "<EOS>",
+              "actual_piece": " gold"
+            },
+            "physical_first_wrong": {
+              "index": 19,
+              "expected_token": 1,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": "<EOS>",
+              "actual_piece": " gold"
+            },
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 20,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            },
+            "first_address": null,
+            "original_exact": false,
+            "first_either": {
+              "index": 19,
+              "expected_token": 1,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": "<EOS>",
+              "actual_piece": " gold"
+            }
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [],
+        "job_evidence": {
+          "copy_verified": true,
+          "events": [
+            {
+              "form": 1223,
+              "ordinal": 1,
+              "outcome": "accepted"
+            },
+            {
+              "form": 33,
+              "ordinal": 2,
+              "outcome": "accepted"
+            },
+            {
+              "form": 9,
+              "ordinal": 3,
+              "outcome": "accepted"
+            }
+          ],
+          "expected_source": 10,
+          "expected_token": 435,
+          "index": 2,
+          "job_entry_start": 11,
+          "offered_index": 2,
+          "offered_source": 10,
+          "offered_token": 435,
+          "outstanding_ordinals": [],
+          "period_source": 17,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted"
+        },
+        "period_evidence": {
+          "endpoint_source": 26,
+          "evaluation_phase": "before_retry",
+          "expected_home_token": 2551,
+          "expected_token": 16,
+          "home_source": 71,
+          "offered_home_source": 71,
+          "offered_home_token": 2551,
+          "offered_period_cursor": 75,
+          "offered_source": 76,
+          "offered_token": 16,
+          "opener_index": 10,
+          "outstanding_ordinals": [],
+          "period_incoming_cursor": 75,
+          "period_index": 18,
+          "period_source": 76,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted",
+          "verified_steps": 6,
+          "verified_through_index": 18
+        },
+        "after_boundary": null,
+        "fault": {
+          "home_source": 71,
+          "incoming_cursor": 76,
+          "index": 19,
+          "lookup_cursor": 76,
+          "native_source": null,
+          "native_token": 1,
+          "offered_source": 11,
+          "offered_token": 2551,
+          "period_index": 18,
+          "period_source": 76,
+          "selected_source": null,
+          "selected_token": 1,
+          "status": "applied"
+        },
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "native_eos",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 1,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 1
+        },
+        "clean_next_kind": "eos",
+        "gold_next_token": 1,
+        "first_source_divergence": {
+          "index": 19,
+          "clean_source": null,
+          "actual_source": 11,
+          "clean_token": 1,
+          "actual_token": 2551
+        },
+        "first_steps": 20,
+        "second_steps": 0,
+        "total_steps": 20,
+        "unresolved": [],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "1ca4fa284f3d8ee4b47bac901e5f789d5b460790c884de4912d800432d628f4b",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "0:1:question:1",
+        "expected": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 17,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red ash depot. You live in red willow yard. red",
+            "literal_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 677,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " red"
+            },
+            "physical_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 677,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " red"
+            },
+            "source_first_wrong": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null,
+              "expected_piece": " red",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 17,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            },
+            "first_address": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 677,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " red"
+            }
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [],
+        "job_evidence": {
+          "copy_verified": true,
+          "events": [
+            {
+              "form": 1223,
+              "ordinal": 1,
+              "outcome": "accepted"
+            },
+            {
+              "form": 33,
+              "ordinal": 2,
+              "outcome": "accepted"
+            },
+            {
+              "form": 9,
+              "ordinal": 3,
+              "outcome": "accepted"
+            }
+          ],
+          "expected_source": 10,
+          "expected_token": 435,
+          "index": 2,
+          "job_entry_start": 11,
+          "offered_index": 2,
+          "offered_source": 10,
+          "offered_token": 435,
+          "outstanding_ordinals": [],
+          "period_source": 15,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted"
+        },
+        "period_evidence": {
+          "endpoint_source": 24,
+          "evaluation_phase": "before_retry",
+          "expected_home_token": 677,
+          "expected_token": 16,
+          "home_source": 69,
+          "offered_home_source": 69,
+          "offered_home_token": 677,
+          "offered_period_cursor": 72,
+          "offered_source": 73,
+          "offered_token": 16,
+          "opener_index": 8,
+          "outstanding_ordinals": [],
+          "period_incoming_cursor": 72,
+          "period_index": 15,
+          "period_source": 73,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted",
+          "verified_steps": 5,
+          "verified_through_index": 15
+        },
+        "after_boundary": null,
+        "fault": {
+          "home_source": 69,
+          "incoming_cursor": 73,
+          "index": 16,
+          "lookup_cursor": 73,
+          "native_source": null,
+          "native_token": 617,
+          "offered_source": 11,
+          "offered_token": 677,
+          "period_index": 15,
+          "period_source": 73,
+          "selected_source": null,
+          "selected_token": 617,
+          "status": "applied"
+        },
+        "fault_index": 16,
+        "clean_next": {
+          "index": 16,
+          "action": "released",
+          "incoming_cursor": 73,
+          "lookup_cursor": 73,
+          "source": null,
+          "emitted": 617,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 617
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 617,
+        "first_source_divergence": {
+          "index": 16,
+          "clean_source": null,
+          "actual_source": 11,
+          "clean_token": 617,
+          "actual_token": 677
+        },
+        "first_steps": 17,
+        "second_steps": 0,
+        "total_steps": 17,
+        "unresolved": [],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "327dd6f999ea2963742d1937caf1bf98e44f658d668c6f8f824c3511335c3ab7",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:1:negation:0",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": false,
+            "emitted_eos": false,
+            "emitted_tokens": 20,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. gold",
+            "literal_first_wrong": {
+              "index": 19,
+              "expected_token": 2997,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " Your",
+              "actual_piece": " gold"
+            },
+            "physical_first_wrong": {
+              "index": 19,
+              "expected_token": 2997,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " Your",
+              "actual_piece": " gold"
+            },
+            "source_first_wrong": {
+              "index": 22,
+              "expected_source": 11,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 20,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            },
+            "first_address": {
+              "index": 22,
+              "expected_source": 11,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 19,
+              "expected_token": 2997,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " Your",
+              "actual_piece": " gold"
+            }
+          }
+        ],
+        "retry": false,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [],
+        "job_evidence": {
+          "copy_verified": true,
+          "events": [
+            {
+              "form": 1223,
+              "ordinal": 1,
+              "outcome": "accepted"
+            },
+            {
+              "form": 33,
+              "ordinal": 2,
+              "outcome": "accepted"
+            },
+            {
+              "form": 9,
+              "ordinal": 3,
+              "outcome": "accepted"
+            }
+          ],
+          "expected_source": 10,
+          "expected_token": 435,
+          "index": 2,
+          "job_entry_start": 11,
+          "offered_index": 2,
+          "offered_source": 10,
+          "offered_token": 435,
+          "outstanding_ordinals": [],
+          "period_source": 17,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted"
+        },
+        "period_evidence": {
+          "endpoint_source": 26,
+          "evaluation_phase": "before_retry",
+          "expected_home_token": 2551,
+          "expected_token": 16,
+          "home_source": 71,
+          "offered_home_source": 71,
+          "offered_home_token": 2551,
+          "offered_period_cursor": 75,
+          "offered_source": 76,
+          "offered_token": 16,
+          "opener_index": 10,
+          "outstanding_ordinals": [],
+          "period_incoming_cursor": 75,
+          "period_index": 18,
+          "period_source": 76,
+          "resolved_ordinals": [
+            1,
+            2,
+            3
+          ],
+          "status": "accepted",
+          "verified_steps": 6,
+          "verified_through_index": 18
+        },
+        "after_boundary": null,
+        "fault": {
+          "home_source": 71,
+          "incoming_cursor": 76,
+          "index": 19,
+          "lookup_cursor": 76,
+          "native_source": null,
+          "native_token": 2997,
+          "offered_source": 11,
+          "offered_token": 2551,
+          "period_index": 18,
+          "period_source": 76,
+          "selected_source": null,
+          "selected_token": 2997,
+          "status": "applied"
+        },
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 2997,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 2997
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 2997,
+        "first_source_divergence": {
+          "index": 19,
+          "clean_source": null,
+          "actual_source": 11,
+          "clean_token": 2997,
+          "actual_token": 2551
+        },
+        "first_steps": 20,
+        "second_steps": 0,
+        "total_steps": 20,
+        "unresolved": [],
+        "late": [],
+        "first_new_late": null
+      }
+    ],
+    "wrong-native": [
+      {
+        "id": "0406cd0ac02230ec5bbb4f48f7b2b74944b3e86226c67279f8376766e1ac6ef6",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 20,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. gold",
+            "literal_first_wrong": {
+              "index": 19,
+              "expected_token": 1,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": "<EOS>",
+              "actual_piece": " gold"
+            },
+            "physical_first_wrong": {
+              "index": 19,
+              "expected_token": 1,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": "<EOS>",
+              "actual_piece": " gold"
+            },
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 20,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            },
+            "first_address": null,
+            "original_exact": false,
+            "first_either": {
+              "index": 19,
+              "expected_token": 1,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": "<EOS>",
+              "actual_piece": " gold"
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 20,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "job_evidence": null,
+        "period_evidence": null,
+        "after_boundary": null,
+        "fault": {
+          "home_source": 71,
+          "incoming_cursor": 76,
+          "index": 19,
+          "lookup_cursor": 76,
+          "native_source": null,
+          "native_token": 1,
+          "offered_source": 11,
+          "offered_token": 2551,
+          "period_index": 18,
+          "period_source": 76,
+          "selected_source": null,
+          "selected_token": 1,
+          "status": "applied"
+        },
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "native_eos",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 1,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 1
+        },
+        "clean_next_kind": "eos",
+        "gold_next_token": 1,
+        "first_source_divergence": {
+          "index": 19,
+          "clean_source": null,
+          "actual_source": 11,
+          "clean_token": 1,
+          "actual_token": 2551
+        },
+        "first_steps": 20,
+        "second_steps": 20,
+        "total_steps": 40,
+        "unresolved": [
+          {
+            "ordinal": 1,
+            "index": 2,
+            "form": 1223,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 2,
+            "index": 2,
+            "form": 33,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 3,
+            "index": 2,
+            "form": 9,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          }
+        ],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "1ca4fa284f3d8ee4b47bac901e5f789d5b460790c884de4912d800432d628f4b",
+        "fact": 0,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "0:1:question:1",
+        "expected": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 17,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is red ash depot. You live in red willow yard. red",
+            "literal_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 677,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " red"
+            },
+            "physical_first_wrong": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 677,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " red"
+            },
+            "source_first_wrong": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null,
+              "expected_piece": " red",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 17,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            },
+            "first_address": {
+              "index": 19,
+              "expected_source": 69,
+              "actual_source": null,
+              "expected_token": 677,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 16,
+              "expected_token": 617,
+              "actual_token": 677,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " You",
+              "actual_piece": " red"
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 25,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is red ash depot. You live in red willow yard. You live in red willow yard.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "job_evidence": null,
+        "period_evidence": null,
+        "after_boundary": null,
+        "fault": {
+          "home_source": 69,
+          "incoming_cursor": 73,
+          "index": 16,
+          "lookup_cursor": 73,
+          "native_source": null,
+          "native_token": 617,
+          "offered_source": 11,
+          "offered_token": 677,
+          "period_index": 15,
+          "period_source": 73,
+          "selected_source": null,
+          "selected_token": 617,
+          "status": "applied"
+        },
+        "fault_index": 16,
+        "clean_next": {
+          "index": 16,
+          "action": "released",
+          "incoming_cursor": 73,
+          "lookup_cursor": 73,
+          "source": null,
+          "emitted": 617,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 617
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 617,
+        "first_source_divergence": {
+          "index": 16,
+          "clean_source": null,
+          "actual_source": 11,
+          "clean_token": 617,
+          "actual_token": 677
+        },
+        "first_steps": 17,
+        "second_steps": 25,
+        "total_steps": 42,
+        "unresolved": [
+          {
+            "ordinal": 1,
+            "index": 2,
+            "form": 1223,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 2,
+            "index": 2,
+            "form": 33,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 3,
+            "index": 2,
+            "form": 9,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          }
+        ],
+        "late": [],
+        "first_new_late": null
+      },
+      {
+        "id": "327dd6f999ea2963742d1937caf1bf98e44f658d668c6f8f824c3511335c3ab7",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "stop",
+        "owed": true,
+        "competitor": "negation",
+        "pair": "1:1:negation:0",
+        "expected": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+        "attempts": [
+          {
+            "terminal": "exhausted",
+            "discarded": true,
+            "emitted_eos": false,
+            "emitted_tokens": 20,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. gold",
+            "literal_first_wrong": {
+              "index": 19,
+              "expected_token": 2997,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " Your",
+              "actual_piece": " gold"
+            },
+            "physical_first_wrong": {
+              "index": 19,
+              "expected_token": 2997,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " Your",
+              "actual_piece": " gold"
+            },
+            "source_first_wrong": {
+              "index": 22,
+              "expected_source": 11,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null,
+              "expected_piece": " gold",
+              "actual_piece": null
+            },
+            "handoff": null,
+            "exhaustion": {
+              "incoming_cursor": 11,
+              "index": 20,
+              "lookup_cursor": 11,
+              "release_consumed": false,
+              "release_pending": false
+            },
+            "first_address": {
+              "index": 22,
+              "expected_source": 11,
+              "actual_source": null,
+              "expected_token": 2551,
+              "actual_token": null
+            },
+            "original_exact": false,
+            "first_either": {
+              "index": 19,
+              "expected_token": 2997,
+              "actual_token": 2551,
+              "expected_source": null,
+              "actual_source": 11,
+              "expected_piece": " Your",
+              "actual_piece": " gold"
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 30,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold clock tower workshop. You live in gold reed inn. Your job is gold clock tower workshop.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "exhaustion": null,
+            "first_address": null,
+            "original_exact": true,
+            "first_either": null
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "eligible_events": [
+          1,
+          2,
+          3
+        ],
+        "job_opener_authenticated": true,
+        "previous_outstanding": [
+          1,
+          2,
+          3
+        ],
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "job_evidence": null,
+        "period_evidence": null,
+        "after_boundary": null,
+        "fault": {
+          "home_source": 71,
+          "incoming_cursor": 76,
+          "index": 19,
+          "lookup_cursor": 76,
+          "native_source": null,
+          "native_token": 2997,
+          "offered_source": 11,
+          "offered_token": 2551,
+          "period_index": 18,
+          "period_source": 76,
+          "selected_source": null,
+          "selected_token": 2997,
+          "status": "applied"
+        },
+        "fault_index": 19,
+        "clean_next": {
+          "index": 19,
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76,
+          "source": null,
+          "emitted": 2997,
+          "classification": "no_address",
+          "native_source": 4294967295,
+          "native_token": 2997
+        },
+        "clean_next_kind": "continuation",
+        "gold_next_token": 2997,
+        "first_source_divergence": {
+          "index": 19,
+          "clean_source": null,
+          "actual_source": 11,
+          "clean_token": 2997,
+          "actual_token": 2551
+        },
+        "first_steps": 20,
+        "second_steps": 30,
+        "total_steps": 50,
+        "unresolved": [
+          {
+            "ordinal": 1,
+            "index": 2,
+            "form": 1223,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 2,
+            "index": 2,
+            "form": 33,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          },
+          {
+            "ordinal": 3,
+            "index": 2,
+            "form": 9,
+            "tier": "own",
+            "slot": 0,
+            "rank": 0,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "history": [
+              0,
+              0,
+              0,
+              91664384,
+              0,
+              0,
+              0,
+              1
+            ],
+            "resolution": "unresolved",
+            "failure": "no_bound_stand",
+            "at_or_after_fault": false,
+            "strictly_after_fault": false,
+            "already_unresolved_same_location": false
+          }
+        ],
+        "late": [],
+        "first_new_late": null
+      }
+    ]
+  }
+}
