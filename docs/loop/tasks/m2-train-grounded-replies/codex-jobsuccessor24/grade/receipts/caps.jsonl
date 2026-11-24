@@ -1,0 +1,92 @@
+{
+  "boundary": "before-home",
+  "rows": [
+    {
+      "id": "03389150ef68e2e91afc4be6ac392838417bdd91b289bbaa9ba01574beaa949e",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 23,
+      "last": 272,
+      "opener": null,
+      "successor": null
+    },
+    {
+      "id": "9ed35e01e35973678bf9a3b02927a09ad3ff7b2a5cd504d570e5c5ed6e69a0be",
+      "pending": "stop",
+      "terminal": "cap",
+      "steps": 23,
+      "last": 272,
+      "opener": null,
+      "successor": null
+    }
+  ]
+}
+{
+  "boundary": "at-home",
+  "rows": [
+    {
+      "id": "03389150ef68e2e91afc4be6ac392838417bdd91b289bbaa9ba01574beaa949e",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 24,
+      "last": 16,
+      "opener": null,
+      "successor": null
+    },
+    {
+      "id": "9ed35e01e35973678bf9a3b02927a09ad3ff7b2a5cd504d570e5c5ed6e69a0be",
+      "pending": "stop",
+      "terminal": "cap",
+      "steps": 24,
+      "last": 16,
+      "opener": null,
+      "successor": null
+    }
+  ]
+}
+{
+  "boundary": "at-opener",
+  "rows": [
+    {
+      "id": "03389150ef68e2e91afc4be6ac392838417bdd91b289bbaa9ba01574beaa949e",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 25,
+      "last": 2997,
+      "opener": "selected",
+      "successor": null
+    },
+    {
+      "id": "9ed35e01e35973678bf9a3b02927a09ad3ff7b2a5cd504d570e5c5ed6e69a0be",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 25,
+      "last": 1,
+      "opener": null,
+      "successor": null
+    }
+  ]
+}
+{
+  "boundary": "at-job",
+  "rows": [
+    {
+      "id": "03389150ef68e2e91afc4be6ac392838417bdd91b289bbaa9ba01574beaa949e",
+      "pending": "job",
+      "terminal": "cap",
+      "steps": 26,
+      "last": 1541,
+      "opener": "selected",
+      "successor": "selected"
+    },
+    {
+      "id": "9ed35e01e35973678bf9a3b02927a09ad3ff7b2a5cd504d570e5c5ed6e69a0be",
+      "pending": "stop",
+      "terminal": "eos",
+      "steps": 25,
+      "last": 1,
+      "opener": null,
+      "successor": null
+    }
+  ]
+}

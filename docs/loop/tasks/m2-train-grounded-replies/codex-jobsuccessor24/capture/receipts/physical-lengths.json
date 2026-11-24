@@ -1,0 +1,107 @@
+{
+  "rows": 64,
+  "first_prompt_tokens": {
+    "minimum": 13,
+    "maximum": 13,
+    "distinct": [
+      13
+    ]
+  },
+  "first_reply_tokens_including_eos": {
+    "minimum": 13,
+    "maximum": 13,
+    "distinct": [
+      13
+    ]
+  },
+  "second_prompt_tokens": {
+    "minimum": 126,
+    "maximum": 143,
+    "distinct": [
+      126,
+      127,
+      128,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143
+    ]
+  },
+  "second_user_tokens": {
+    "minimum": 90,
+    "maximum": 107,
+    "distinct": [
+      90,
+      91,
+      92,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107
+    ]
+  },
+  "original_job_tokens_through_period": {
+    "minimum": 7,
+    "maximum": 9,
+    "distinct": [
+      7,
+      8,
+      9
+    ]
+  },
+  "original_home_tokens_through_period": {
+    "minimum": 5,
+    "maximum": 7,
+    "distinct": [
+      5,
+      6,
+      7
+    ]
+  },
+  "too_long_for_48_token_reply": 0,
+  "expected_tokens_through_eos": {
+    "minimum": 20,
+    "maximum": 34,
+    "distinct": [
+      20,
+      21,
+      22,
+      31,
+      33,
+      34
+    ]
+  },
+  "user_your_indices": {
+    "minimum": 82,
+    "maximum": 84,
+    "distinct": [
+      82,
+      83,
+      84
+    ]
+  },
+  "user_after_job": [
+    259
+  ],
+  "assistant_after_job": [
+    435
+  ]
+}

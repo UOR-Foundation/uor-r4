@@ -1,0 +1,5 @@
+evidence.tar.zst: OK
+7131863 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-jobsuccessor-archive/evidence.tar.zst
+1520 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-jobsuccessor-archive/files.txt
+20ce3a970d8717a5f3295fc95012a566ac54624b93f7044b153e12af1677ca7a  evidence.tar.zst
+Every member matched Wick. Both scoring paths and each per-arm agreement reproduced on extracted files.

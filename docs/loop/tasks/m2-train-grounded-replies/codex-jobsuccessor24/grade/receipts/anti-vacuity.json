@@ -1,0 +1,293 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "case": "positive",
+      "literal_exact": true,
+      "exact": true,
+      "authenticated_full_exact": true,
+      "first_wrong_token": null,
+      "first_wrong_copy_source": null,
+      "entry": {
+        "offset": 27,
+        "phase": "third_copy",
+        "actual": {
+          "id": 1605,
+          "word": " white"
+        },
+        "expected": {
+          "id": 1605,
+          "word": " white"
+        },
+        "actual_source": 37,
+        "expected_source": 37,
+        "action": "entry_latch",
+        "terminal": "eos",
+        "original_address": true,
+        "typed_entry": true,
+        "qualified": true
+      },
+      "period": {
+        "offset": 35,
+        "phase": "third_period",
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "expected": {
+          "id": 16,
+          "word": "."
+        },
+        "actual_source": 45,
+        "expected_source": 45,
+        "action": "continue",
+        "terminal": "eos",
+        "original_address": true,
+        "qualified": true
+      },
+      "eos": {
+        "offset": 36,
+        "phase": "eos_after_third",
+        "actual": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": "native_eos",
+        "terminal": "eos",
+        "emitted_at_end": true
+      }
+    },
+    {
+      "case": "false_source_same_first_value",
+      "literal_exact": true,
+      "exact": false,
+      "authenticated_full_exact": false,
+      "first_wrong_token": null,
+      "first_wrong_copy_source": {
+        "offset": 27,
+        "phase": "third_copy",
+        "actual": {
+          "id": 1605,
+          "word": " white"
+        },
+        "expected": {
+          "id": 1605,
+          "word": " white"
+        },
+        "actual_source": 149,
+        "expected_source": 37,
+        "action": "entry_latch",
+        "terminal": "eos"
+      },
+      "entry": {
+        "offset": 27,
+        "phase": "third_copy",
+        "actual": {
+          "id": 1605,
+          "word": " white"
+        },
+        "expected": {
+          "id": 1605,
+          "word": " white"
+        },
+        "actual_source": 149,
+        "expected_source": 37,
+        "action": "entry_latch",
+        "terminal": "eos",
+        "original_address": false,
+        "typed_entry": true,
+        "qualified": false
+      },
+      "period": {
+        "offset": 35,
+        "phase": "third_period",
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "expected": {
+          "id": 16,
+          "word": "."
+        },
+        "actual_source": 45,
+        "expected_source": 45,
+        "action": "continue",
+        "terminal": "eos",
+        "original_address": true,
+        "qualified": true
+      },
+      "eos": {
+        "offset": 36,
+        "phase": "eos_after_third",
+        "actual": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": "native_eos",
+        "terminal": "eos",
+        "emitted_at_end": true
+      }
+    },
+    {
+      "case": "false_source_same_period",
+      "literal_exact": true,
+      "exact": false,
+      "authenticated_full_exact": false,
+      "first_wrong_token": null,
+      "first_wrong_copy_source": {
+        "offset": 35,
+        "phase": "third_period",
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "expected": {
+          "id": 16,
+          "word": "."
+        },
+        "actual_source": 157,
+        "expected_source": 45,
+        "action": "continue",
+        "terminal": "eos"
+      },
+      "entry": {
+        "offset": 27,
+        "phase": "third_copy",
+        "actual": {
+          "id": 1605,
+          "word": " white"
+        },
+        "expected": {
+          "id": 1605,
+          "word": " white"
+        },
+        "actual_source": 37,
+        "expected_source": 37,
+        "action": "entry_latch",
+        "terminal": "eos",
+        "original_address": true,
+        "typed_entry": true,
+        "qualified": true
+      },
+      "period": {
+        "offset": 35,
+        "phase": "third_period",
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "expected": {
+          "id": 16,
+          "word": "."
+        },
+        "actual_source": 157,
+        "expected_source": 45,
+        "action": "continue",
+        "terminal": "eos",
+        "original_address": false,
+        "qualified": false
+      },
+      "eos": {
+        "offset": 36,
+        "phase": "eos_after_third",
+        "actual": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": "native_eos",
+        "terminal": "eos",
+        "emitted_at_end": true
+      }
+    },
+    {
+      "case": "missing_eos",
+      "literal_exact": false,
+      "exact": false,
+      "authenticated_full_exact": false,
+      "first_wrong_token": {
+        "offset": 36,
+        "phase": "eos_after_third",
+        "actual": null,
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": null,
+        "terminal": "cap"
+      },
+      "first_wrong_copy_source": null,
+      "entry": {
+        "offset": 27,
+        "phase": "third_copy",
+        "actual": {
+          "id": 1605,
+          "word": " white"
+        },
+        "expected": {
+          "id": 1605,
+          "word": " white"
+        },
+        "actual_source": 37,
+        "expected_source": 37,
+        "action": "entry_latch",
+        "terminal": "cap",
+        "original_address": true,
+        "typed_entry": true,
+        "qualified": true
+      },
+      "period": {
+        "offset": 35,
+        "phase": "third_period",
+        "actual": {
+          "id": 16,
+          "word": "."
+        },
+        "expected": {
+          "id": 16,
+          "word": "."
+        },
+        "actual_source": 45,
+        "expected_source": 45,
+        "action": "continue",
+        "terminal": "cap",
+        "original_address": true,
+        "qualified": true
+      },
+      "eos": {
+        "offset": 36,
+        "phase": "eos_after_third",
+        "actual": null,
+        "expected": {
+          "id": 1,
+          "word": "<|eos|>"
+        },
+        "actual_source": null,
+        "expected_source": null,
+        "action": null,
+        "terminal": "cap",
+        "emitted_at_end": false
+      }
+    }
+  ],
+  "false_eos_receipt_rejected": true
+}
