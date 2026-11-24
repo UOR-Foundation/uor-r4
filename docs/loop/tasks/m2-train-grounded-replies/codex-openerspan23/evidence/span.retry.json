@@ -1,0 +1,76 @@
+{
+  "rows": 128,
+  "first_steps": 3488,
+  "extra_steps": 872,
+  "retry": {
+    "rows": 32,
+    "miss_patterns": [
+      {
+        "value": [
+          [
+            2,
+            1223,
+            "no_bound_stand"
+          ],
+          [
+            2,
+            33,
+            "no_bound_stand"
+          ],
+          [
+            2,
+            9,
+            "no_bound_stand"
+          ]
+        ],
+        "n": 32
+      }
+    ],
+    "entry_patterns": [
+      {
+        "value": [
+          "rebased",
+          24,
+          25,
+          896,
+          69,
+          677
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "rebased",
+          24,
+          25,
+          896,
+          69,
+          1605
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "rebased",
+          24,
+          25,
+          896,
+          69,
+          1730
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          "rebased",
+          24,
+          25,
+          896,
+          69,
+          2551
+        ],
+        "n": 8
+      }
+    ]
+  }
+}
