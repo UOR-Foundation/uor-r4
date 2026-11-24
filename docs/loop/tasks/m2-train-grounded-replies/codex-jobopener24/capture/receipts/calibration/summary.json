@@ -1,0 +1,34 @@
+[
+  {
+    "pending": "job",
+    "attempted": 32,
+    "valid_decoy": 32,
+    "decoy_successors": [
+      [
+        1589
+      ]
+    ],
+    "unchanged_history": 32,
+    "unchanged_source_prefix": 32,
+    "original_periods": 32,
+    "live_home_selected": 32,
+    "authenticated_first_job_prefix": 32,
+    "verified_stop_eos": 0
+  },
+  {
+    "pending": "stop",
+    "attempted": 32,
+    "valid_decoy": 32,
+    "decoy_successors": [
+      [
+        1589
+      ]
+    ],
+    "unchanged_history": 32,
+    "unchanged_source_prefix": 32,
+    "original_periods": 32,
+    "live_home_selected": 32,
+    "authenticated_first_job_prefix": 32,
+    "verified_stop_eos": 32
+  }
+]

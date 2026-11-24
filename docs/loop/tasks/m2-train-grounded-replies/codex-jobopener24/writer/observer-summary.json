@@ -1,0 +1,44 @@
+[
+  {
+    "observation": {
+      "arm": "authenticated",
+      "native_ahead": null,
+      "source_before_native_ceiling": false,
+      "effective_forms": [
+        1553,
+        1223,
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "native_next_reachable": false,
+      "native_held_winner": null,
+      "native_ladder_winner": null
+    },
+    "count": 32
+  },
+  {
+    "observation": {
+      "arm": "wrong-address",
+      "native_ahead": 1589,
+      "source_before_native_ceiling": true,
+      "effective_forms": [
+        1553,
+        1223,
+        907,
+        178,
+        123,
+        67,
+        33,
+        9
+      ],
+      "native_next_reachable": true,
+      "native_held_winner": null,
+      "native_ladder_winner": null
+    },
+    "count": 32
+  }
+]
