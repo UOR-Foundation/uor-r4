@@ -1,0 +1,36 @@
+{
+  "rows": 128,
+  "same_tape_reader": 128,
+  "evidence_only_same_steps": 128,
+  "combined_vs_next_same_steps": 128,
+  "wrong_next_native_without_receipt": 128,
+  "wrong_evidence_native_without_receipt": 128,
+  "untargeted_rows": 96,
+  "untargeted_all_identical": 96,
+  "no_offer_on_retry": 128,
+  "fixed_retry_predicate": 128,
+  "attempt_counts": [
+    {
+      "value": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rows": 96
+    },
+    {
+      "value": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "rows": 32
+    }
+  ]
+}
