@@ -1,0 +1,147 @@
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -138,14 +138,27 @@
+     TerminalSwap,
+     TerminalCheck,
+     TerminalSwapCheck,
++    MismatchClean,
++    MismatchTransient,
++    MismatchPersistent,
++    MismatchPersistentObserve,
++    MismatchExhaust,
+     ExhaustWrong,
+     EvidenceRival,
+     EvidenceStale,
+ }
+ 
+ impl OpeningProbe {
++    fn mismatch_policy(self) -> Option<bool> {
++        match self {
++            Self::MismatchClean | Self::MismatchTransient | Self::MismatchPersistent | Self::MismatchExhaust => Some(true),
++            Self::MismatchPersistentObserve => Some(false),
++            _ => None,
++        }
++    }
++
+     fn gated(self) -> bool {
+-        matches!(self, Self::TerminalSwap | Self::TerminalCheck | Self::TerminalSwapCheck | Self::ExhaustClean | Self::ExhaustWrong | Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
++        self.mismatch_policy().is_some() || matches!(self, Self::TerminalSwap | Self::TerminalCheck | Self::TerminalSwapCheck | Self::ExhaustClean | Self::ExhaustWrong | Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
+             | Self::SuffixGated | Self::PeriodValueRival | Self::PeriodIncomplete | Self::PeriodStale | Self::PeriodUnrelated)
+     }
+ 
+@@ -198,6 +211,7 @@
+     pub exhaustion_retry: Option<serde_json::Value>,
+     pub terminal_swap: Option<serde_json::Value>,
+     pub terminal_check: Option<serde_json::Value>,
++    pub mismatch_retry: Option<serde_json::Value>,
+     pub empty_read: bool,
+     pub missed: bool,
+     pub reply: Vec<u32>,
+@@ -1106,6 +1120,10 @@
+         evidence: Option<PassEvidence>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
++        let mismatch_policy = match evidence {
++            Some(PassEvidence::DirectRetry(_, _, _, _, probe)) => probe.mismatch_policy(),
++            _ => None,
++        };
+         for empty_read in [false, true] {
+             let mut trace = CursorTrace::new(arm);
+             trace.entry_cursor = match evidence {
+@@ -1160,11 +1178,12 @@
+                 .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
+             if let Some(PassEvidence::DirectRetry(_, _, _, mode, probe)) = evidence {
++                trace.swap_enabled = matches!(probe, OpeningProbe::MismatchPersistent | OpeningProbe::MismatchPersistentObserve);
+                 if !empty_read {
+                     trace.job_open_rival = mode;
+                     trace.opening_probe = probe.opener();
+-                    trace.swap_enabled = matches!(probe, OpeningProbe::TerminalSwap | OpeningProbe::TerminalSwapCheck);
+-                    trace.suffix_enabled = matches!(probe, OpeningProbe::ExhaustWrong | OpeningProbe::SuffixNative | OpeningProbe::SuffixGated | OpeningProbe::SuffixUnverified);
++                    trace.swap_enabled |= matches!(probe, OpeningProbe::TerminalSwap | OpeningProbe::TerminalSwapCheck | OpeningProbe::MismatchTransient);
++                    trace.suffix_enabled = matches!(probe, OpeningProbe::MismatchExhaust | OpeningProbe::ExhaustWrong | OpeningProbe::SuffixNative | OpeningProbe::SuffixGated | OpeningProbe::SuffixUnverified);
+                 }
+             }
+             if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, ..))) =
+@@ -1279,22 +1298,37 @@
+             };
+             let terminal = trace.decode_end.label();
+             let check_exhaustion = passes.is_empty()
+-                && matches!(first_probe, OpeningProbe::ExhaustClean | OpeningProbe::ExhaustWrong | OpeningProbe::TerminalSwap | OpeningProbe::TerminalCheck | OpeningProbe::TerminalSwapCheck);
+-            let exhausted_before_eos = check_exhaustion && trace.decode_end == DecodeEnd::Exhausted
++                && (mismatch_policy.is_some() || matches!(first_probe, OpeningProbe::ExhaustClean | OpeningProbe::ExhaustWrong | OpeningProbe::TerminalSwap | OpeningProbe::TerminalCheck | OpeningProbe::TerminalSwapCheck));
++            let exhausted = trace.decode_end == DecodeEnd::Exhausted
+                 && trace.exhaustion.is_some_and(|decision| decision.index == trace.steps.len());
+-            let discarded = passes.is_empty() && (retry || exhausted_before_eos);
++            let exhausted_before_eos = check_exhaustion && exhausted;
++            let legacy_retry = passes.is_empty() && (retry || exhausted_before_eos);
+             let exhaustion_retry = check_exhaustion.then(|| serde_json::json!({
+                 "decode_end":terminal, "limit":limit,
+                 "exhaustion_index":trace.exhaustion.map(|decision| decision.index),
+                 "unresolved_miss":retry, "exhausted_before_eos":exhausted_before_eos,
+-                "retry":discarded, "reason":match (retry, exhausted_before_eos) {
++                "retry":legacy_retry, "reason":match (retry, exhausted_before_eos) {
+                     (true, true) => "both", (true, false) => "unresolved",
+                     (false, true) => "exhaustion", (false, false) => "none",
+                 }
+             }));
+-            let terminal_check = matches!(first_probe, OpeningProbe::TerminalCheck | OpeningProbe::TerminalSwapCheck)
++            let terminal_check = (mismatch_policy.is_some() || matches!(first_probe, OpeningProbe::TerminalCheck | OpeningProbe::TerminalSwapCheck))
+                 .then(|| self.terminal_context(&trace, prompt).map(|(index, site, home, period)|
+                     SourceFinish::check_terminal(prompt, self.bos, self.eos, &trace.steps, index, site, home, period))).flatten();
++            let status = terminal_check.as_ref().and_then(|read| read["status"].as_str()).unwrap_or("unavailable");
++            let verified_mismatch = trace.decode_end == DecodeEnd::Eos && status == "mismatch"
++                && terminal_check.as_ref().is_some_and(|read| read["complete"] == true);
++            let mismatch_reason = mismatch_policy == Some(true) && verified_mismatch;
++            let discarded = legacy_retry || (passes.is_empty() && mismatch_reason);
++            let mismatch_retry = mismatch_policy.map(|enabled| {
++                let mut causes = Vec::new();
++                if retry { causes.push("unresolved"); }
++                if exhausted { causes.push("exhaustion"); }
++                if mismatch_reason { causes.push("mismatch"); }
++                serde_json::json!({"attempt":passes.len()+1,"enabled":enabled,"check_status":status,
++                    "verified_mismatch":verified_mismatch,"unresolved_miss":retry,"exhausted_before_eos":exhausted,
++                    "budget_available":passes.is_empty(),"retry":discarded,"causes":causes})
++            });
+             if let Some(carry) = trace.job_carry.as_mut() {
+                 carry.finish_pass(terminal, reply.len());
+             }
+@@ -1317,6 +1351,7 @@
+                 discarded,
+                 exhaustion_retry,
+                 terminal_check,
++                mismatch_retry,
+                 terminal_swap: trace.terminal_swap,
+                 empty_read,
+                 missed,
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -381,6 +381,7 @@
+             value["assistant_span"] = event;
+         }
+         if let Some(event) = pass.terminal_swap { value["terminal_swap"] = event; }
++        if let Some(event) = pass.mismatch_retry { value["mismatch_retry"] = event; }
+         if let Some(event) = pass.terminal_check { value["terminal_check"] = event; }
+         if let Some(event) = pass.exhaustion_retry {
+             value["exhaustion_retry"] = event;
+@@ -541,6 +542,11 @@
+     }
+     let (probe, base_mode) = match args[2].as_str() {
+         "exhaust-clean" | "cap21-exhaust" => (OpeningProbe::ExhaustClean, "pending-job-open-seed"),
++        "mismatch-clean" | "mismatch-cap21" => (OpeningProbe::MismatchClean, "pending-job-open-seed"),
++        "mismatch-transient" => (OpeningProbe::MismatchTransient, "pending-job-open-seed"),
++        "mismatch-persistent" => (OpeningProbe::MismatchPersistent, "pending-job-open-seed"),
++        "mismatch-persistent-observe" => (OpeningProbe::MismatchPersistentObserve, "pending-job-open-seed"),
++        "mismatch-exhaust" => (OpeningProbe::MismatchExhaust, "pending-job-open-seed"),
+         "terminal-swap" => (OpeningProbe::TerminalSwap, "pending-job-open-seed"),
+         "terminal-check" => (OpeningProbe::TerminalCheck, "pending-job-open-seed"),
+         "terminal-swap-check" => (OpeningProbe::TerminalSwapCheck, "pending-job-open-seed"),
+@@ -569,7 +575,7 @@
+         "pending-job-evidence-stale" => (OpeningProbe::EvidenceStale, "pending-job-open-seed"),
+         other => (OpeningProbe::Off, other),
+     };
+-    let limit = if matches!(args[2].as_str(), "cap21-gated" | "cap21-exhaust") { 21 } else { LIMIT };
++    let limit = if matches!(args[2].as_str(), "cap21-gated" | "cap21-exhaust" | "mismatch-cap21") { 21 } else { LIMIT };
+     let policy = match base_mode {
+         "carry" => ThirdPeriodPolicy::Carry,
+         "clause" => ThirdPeriodPolicy::Clause,
