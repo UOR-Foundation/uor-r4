@@ -107,8 +107,8 @@
     },
     {
       "path": "chat-queue-controller.mjs",
-      "sha256": "c0dc44f91f953bb7c61a79e49dd1e49b456761a74d397f8edd331e55ae3cfc45",
-      "bytes": 7252
+      "sha256": "7fb2f691f22d7869abb4df8475ade256f4cb47a9e2b3c8f0b24f026bd60c41e1",
+      "bytes": 7441
     },
     {
       "path": "chat-queue-store.mjs",
@@ -197,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "a5bf49040a78151e25368e171a7354022795320bef65191c1d0263c6cd753030",
-      "bytes": 264955
+      "sha256": "f10f362fb3bf3966b183560cb6e412306dc112ef48337f0921484bc1fca7b1b7",
+      "bytes": 272651
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -312,8 +312,8 @@
     },
     {
       "path": "preview-permissions.mjs",
-      "sha256": "d0f44ee4c29d767acd3a3ec2e02c5ee01c8848ae0e14797047b9b40d9bee1994",
-      "bytes": 9749
+      "sha256": "31500ad9c9c3b42a1332ac4b08e3c21b0663b9d37c9fb8e05511c8bdf807ca06",
+      "bytes": 9961
     },
     {
       "path": "prism-code/src/blake3.mjs",
@@ -407,8 +407,8 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "3d2995196f357e3cf30143d0e5c34bf2d1556203b6844ce7f914f0b1cf5c5acf",
-      "bytes": 15828
+      "sha256": "cc534a3516f31f17d0f66fdf3c671e6ee7bfde88100df936f19e30a9b47799e2",
+      "bytes": 16117
     },
     {
       "path": "r4.mjs",
@@ -482,8 +482,8 @@
     },
     {
       "path": "uor-r4-runtime.mjs",
-      "sha256": "891af292172bc08ec122fe824677d4131398b249fe3c4b8857f40ec413b7869b",
-      "bytes": 19823
+      "sha256": "e0e8a92e2d9e732fd8dbd6af4efd02462d9f1c9bc45e1eeeaa5c7c900e9909e0",
+      "bytes": 20043
     },
     {
       "path": "version-history.mjs",
@@ -537,7 +537,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "346d64eefafe154f15c37e04ebf04c946ccaa0eab968b35dab5f828f73bee649",
-    "bytes": 1041082
+    "sha256": "e2fe27fc4978b113543d454a3a9675255b35c200d17e9bed833c1a0ea9e99747",
+    "bytes": 1045734
   }
 }
