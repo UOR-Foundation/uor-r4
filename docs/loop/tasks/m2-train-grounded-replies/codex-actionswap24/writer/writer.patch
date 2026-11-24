@@ -1,0 +1,339 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2234,6 +2234,7 @@
+                         }
+                     }
+                 }
++                self.apply_terminal_swap(trace, prompt, index, cursor);
+             }
+             let pending = diagnostic
+                 .as_deref()
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -481,6 +481,8 @@
+ 
+ #[derive(Serialize)]
+ pub struct SourceFinish {
++    #[serde(skip)]
++    terminal_override: Option<State>,
+     policy: ThirdPeriodPolicy,
+     plan: Option<Plan>,
+     inventory: Vec<Sentence>,
+@@ -502,7 +504,10 @@
+ 
+ impl SourceFinish {
+     pub(in crate::conjunction) fn release_destination(&self) -> Option<State> {
+-        let plan = self.plan.as_ref()?;
++        self.terminal_override.or_else(|| Self::plan_destination(self.plan.as_ref()?))
++    }
++
++    fn plan_destination(plan: &Plan) -> Option<State> {
+         match plan.order {
+             "finish_only" | "finish_then_copy" => Some(State::Stop),
+             "copy_only" | "copy_then_finish"
+@@ -515,6 +520,51 @@
+             }
+             _ => None,
+         }
++    }
++
++    pub(in crate::conjunction) fn swap_destination(&mut self) -> Option<(State, State)> {
++        if self.terminal_override.is_some() { return None; }
++        let original = self.release_destination()?;
++        let effective = match original {
++            State::Home => State::Stop,
++            State::Stop => State::Home,
++            State::Abstain => return None,
++        };
++        self.terminal_override = Some(effective);
++        Some((original, effective))
++    }
++
++    pub(in crate::conjunction) fn check_terminal(prompt: &[u32], bos: u32, eos: u32,
++        steps: &[CursorStep], index: usize, site: &str, home: usize, period: usize) -> serde_json::Value {
++        let plan = Plan::parse(prompt, bos, eos);
++        let requested = plan.as_ref().and_then(Self::plan_destination);
++        let row = steps.get(index);
++        let form = row.and_then(|step| (step.raw[2] != NO_WORD).then_some(step.raw[2]));
++        let token = row.map(|step| step.raw[22]);
++        let source = row.and_then(|step| (step.raw[21] != NO_WORD).then_some(step.raw[21]));
++        let executed = row.and_then(|step| {
++            let literal = step.raw[16..21] == saved::entry_fields(Entry::Token(step.raw[22]));
++            if !literal || source.is_some() { return None; }
++            if token == Some(eos) && (form == Some(super::super::post_home::EOS_FORM)
++                || form == Some(super::super::post_home::JOB_FORM)) { Some(State::Stop) }
++            else if token == Some(HOME_OPENER[0]) && form == Some(super::super::remaining_form::HOME_FORM) { Some(State::Home) }
++            else { None }
++        });
++        let suffix = steps.get(index..).unwrap_or_default();
++        let complete = match executed {
++            Some(State::Stop) => suffix.len() == 1,
++            Some(State::Home) => suffix.split_last().is_some_and(|(end, sentence)| {
++                end.raw[22] == eos && sentence.iter().take(3).map(|step| step.raw[22]).eq(HOME_OPENER)
++                    && copied_sentence(prompt, sentence, Role::Home)
++                        .is_some_and(|src| src.first_source == home && src.period_source == period)
++            }),
++            _ => false,
++        };
++        let status = if requested.is_none() || !complete { "unverified" }
++            else if requested == executed { "match" } else { "mismatch" };
++        serde_json::json!({"index":index,"site":site,"requested":requested,"executed":executed,
++            "row_form":form,"row_token":token,"row_source":source,"home_source":home,"period_source":period,
++            "complete":complete,"status":status,"reread_plan":plan})
+     }
+ 
+     pub(in crate::conjunction) fn new(
+@@ -525,6 +575,7 @@
+     ) -> Self {
+         Self {
+             policy,
++            terminal_override: None,
+             plan: Plan::parse(prompt, bos, eos),
+             inventory: Vec::new(),
+             operator_only: None,
+@@ -556,17 +607,22 @@
+         let Some(plan) = &self.plan else {
+             return frozen_state;
+         };
+-        let Some(copy) = &plan.copy else {
+-            return frozen_state;
++        let (reference, negated, order) = match self.terminal_override {
++            Some(State::Stop) => return State::Stop,
++            Some(State::Home) => (Object::Home, false, "copy_then_finish"),
++            _ => {
++                let Some(copy) = &plan.copy else { return frozen_state };
++                (copy.reference, copy.negated, plan.order)
++            }
+         };
+         let slots = std::array::from_fn(|slot| self.inventory.get(slot).and_then(|s| s.physical));
+-        let native = resolve(copy.reference, slots);
++        let native = resolve(reference, slots);
+         let reversed = [slots[1], slots[0]];
+         self.operator_only = Some(OperatorOnly {
+             native_slots: slots,
+             reversed_slots: reversed,
+             native_resolved: native,
+-            reversed_resolved: resolve(copy.reference, reversed),
++            reversed_resolved: resolve(reference, reversed),
+         });
+         self.selected = native;
+         self.effective = match self.policy {
+@@ -576,18 +632,18 @@
+             }
+             _ => native,
+         };
+-        if copy.negated {
++        if negated {
+             if self.policy != ThirdPeriodPolicy::DeferFinish && native.is_some() {
+                 self.status = "bound_copy_negator_stop";
+                 return State::Stop;
+             }
+             return frozen_state;
+         }
+-        if plan.order == "copy_then_finish" && self.policy == ThirdPeriodPolicy::EarlyFinish {
++        if order == "copy_then_finish" && self.policy == ThirdPeriodPolicy::EarlyFinish {
+             self.status = "finish_at_restore";
+             return State::Stop;
+         }
+-        let copy_enabled = match plan.order {
++        let copy_enabled = match order {
+             "copy_only" => self.policy != ThirdPeriodPolicy::DeferFinish,
+             "copy_then_finish" => self.policy != ThirdPeriodPolicy::ResolveSource,
+             _ => false,
+@@ -599,7 +655,7 @@
+             self.status = "source_unverified";
+             return frozen_state;
+         };
+-        if plan.order == "copy_then_finish" {
++        if order == "copy_then_finish" {
+             self.finish_queued_at = Some(index);
+         }
+         self.status = "awaiting_copy_row";
+@@ -779,6 +835,30 @@
+             }
+         }
+         (prompt, emitted, [job, home])
++    }
++
++    #[test]
++    fn terminal_readback_rereads_request_and_refuses_a_partial_or_misaddressed_home() {
++        let (prompt, mut steps, [job, home]) = input("Copy the home sentence and finish");
++        let index = steps.len();
++        for token in HOME_OPENER {
++            steps.push(step(steps.len(), token, None, None));
++        }
++        steps[index].raw[2] = super::super::super::remaining_form::HOME_FORM;
++        steps[index].raw[16..21].copy_from_slice(&saved::entry_fields(Entry::Token(HOME_OPENER[0])));
++        for source in home..=home + 2 {
++            steps.push(step(steps.len(), prompt[source], Some(source), Some(source - 1)));
++        }
++        let check = |steps: &[CursorStep]| SourceFinish::check_terminal(&prompt, 0, 1, steps, index, "restore", home, home + 2);
++        assert_eq!(check(&steps)["status"], "unverified");
++        steps.push(step(steps.len(), 1, None, None));
++        assert_eq!(check(&steps)["status"], "match");
++        steps[index + 3].raw[21] = job as u32; // same token, wrong original value
++        assert_eq!(check(&steps)["status"], "unverified");
++        let mut finish = SourceFinish::new(ThirdPeriodPolicy::SourceFinish, &prompt, 0, 1);
++        assert_eq!(finish.swap_destination(), Some((State::Home, State::Stop)));
++        assert_eq!(finish.swap_destination(), None);
++        assert_eq!(check(&steps)["requested"], "home");
+     }
+ 
+     #[test]
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -125,6 +125,20 @@
+ }
+ 
+ impl PendingAction {
++    // Both sites have a verified job/home pair. An owed job advances the
++    // terminal choice only once its own original period has been copied.
++    pub(super) fn terminal_site(&self) -> Option<(usize, &'static str, usize)> {
++        let pair = self.opportunity.as_ref()?;
++        if pair.order != PairOrder::JobFirst { return None; }
++        let decision = self.reader_inference.as_ref()?.release_decision(pair.index);
++        let (index, site) = match decision {
++            ReleaseDecision::SignedOmit | ReleaseDecision::VerifiedFalse => (pair.index, "successor"),
++            ReleaseDecision::Repeat => (self.repeated_period?.index.checked_add(1)?, "restore"),
++            ReleaseDecision::Unresolved => return None,
++        };
++        Some((index, site, pair.second_period.source))
++    }
++
+     pub(super) fn new(mode: Mode, prompt: &[u32], bos: u32, eos: u32) -> Self {
+         let inference = (mode == Mode::Inferred).then(|| PendingInference::read(prompt, bos, eos));
+         let bit = match mode {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -135,6 +135,9 @@
+     SuffixGated,
+     SuffixUnverified,
+     ExhaustClean,
++    TerminalSwap,
++    TerminalCheck,
++    TerminalSwapCheck,
+     ExhaustWrong,
+     EvidenceRival,
+     EvidenceStale,
+@@ -142,7 +145,7 @@
+ 
+ impl OpeningProbe {
+     fn gated(self) -> bool {
+-        matches!(self, Self::ExhaustClean | Self::ExhaustWrong | Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
++        matches!(self, Self::TerminalSwap | Self::TerminalCheck | Self::TerminalSwapCheck | Self::ExhaustClean | Self::ExhaustWrong | Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
+             | Self::SuffixGated | Self::PeriodValueRival | Self::PeriodIncomplete | Self::PeriodStale | Self::PeriodUnrelated)
+     }
+ 
+@@ -193,6 +196,8 @@
+ pub struct CursorPass {
+     pub discarded: bool,
+     pub exhaustion_retry: Option<serde_json::Value>,
++    pub terminal_swap: Option<serde_json::Value>,
++    pub terminal_check: Option<serde_json::Value>,
+     pub empty_read: bool,
+     pub missed: bool,
+     pub reply: Vec<u32>,
+@@ -305,6 +310,8 @@
+     assistant_next: Vec<AssistantNextDecision>,
+     opening_probe: OpeningProbe,
+     suffix_enabled: bool,
++    swap_enabled: bool,
++    terminal_swap: Option<serde_json::Value>,
+     suffix_read: Option<serde_json::Value>,
+     verified_open: Option<(usize, Named)>,
+     assistant_successor: Option<serde_json::Value>,
+@@ -326,6 +333,28 @@
+ }
+ 
+ impl Asked {
++    fn terminal_context(&self, trace: &CursorTrace, prompt: &[u32]) -> Option<(usize, &'static str, usize, usize)> {
++        let handoff = trace.role_handoff.as_ref()?;
++        let (job, home) = handoff.pending_sources()?;
++        let (index, site, period) = handoff.pending_action.as_ref()?.terminal_site()?;
++        let location = self.locate_home_relation(prompt);
++        let found = location.candidate?;
++        (location.candidate_count == 1 && found.value_start == home && found.value_end == period
++            && self.valid_original_job_entry(prompt, job)).then_some((index, site, home, period))
++    }
++
++    pub(super) fn apply_terminal_swap(&self, trace: &mut CursorTrace, prompt: &[u32], index: usize, cursor: Option<usize>) {
++        if !trace.swap_enabled || trace.terminal_swap.is_some() || trace.steps.last().is_none_or(|last|
++            last.raw[22] != PERIOD || last.raw[21] == NO_WORD || Some(last.raw[21] as usize) != cursor)
++        { return; }
++        let Some((at, site, home, period)) = self.terminal_context(trace, prompt) else { return };
++        if at != index { return; }
++        if let Some((original, effective)) = trace.source_finish.as_mut().and_then(SourceFinish::swap_destination) {
++            trace.terminal_swap = Some(serde_json::json!({"index":index,"site":site,"original":original,
++                "effective":effective,"home_source":home,"period_source":period}));
++        }
++    }
++
+     pub(super) fn post_home_read(&self, trace: &CursorTrace, decision: CursorDecision, at: &Place,
+         had_choice: bool) -> Option<PostHomeRead> {
+         if !trace.suffix_enabled || trace.suffix_read.is_some() || trace.verified_open.is_none()
+@@ -1134,6 +1163,7 @@
+                 if !empty_read {
+                     trace.job_open_rival = mode;
+                     trace.opening_probe = probe.opener();
++                    trace.swap_enabled = matches!(probe, OpeningProbe::TerminalSwap | OpeningProbe::TerminalSwapCheck);
+                     trace.suffix_enabled = matches!(probe, OpeningProbe::ExhaustWrong | OpeningProbe::SuffixNative | OpeningProbe::SuffixGated | OpeningProbe::SuffixUnverified);
+                 }
+             }
+@@ -1249,7 +1279,7 @@
+             };
+             let terminal = trace.decode_end.label();
+             let check_exhaustion = passes.is_empty()
+-                && matches!(first_probe, OpeningProbe::ExhaustClean | OpeningProbe::ExhaustWrong);
++                && matches!(first_probe, OpeningProbe::ExhaustClean | OpeningProbe::ExhaustWrong | OpeningProbe::TerminalSwap | OpeningProbe::TerminalCheck | OpeningProbe::TerminalSwapCheck);
+             let exhausted_before_eos = check_exhaustion && trace.decode_end == DecodeEnd::Exhausted
+                 && trace.exhaustion.is_some_and(|decision| decision.index == trace.steps.len());
+             let discarded = passes.is_empty() && (retry || exhausted_before_eos);
+@@ -1262,6 +1292,9 @@
+                     (false, true) => "exhaustion", (false, false) => "none",
+                 }
+             }));
++            let terminal_check = matches!(first_probe, OpeningProbe::TerminalCheck | OpeningProbe::TerminalSwapCheck)
++                .then(|| self.terminal_context(&trace, prompt).map(|(index, site, home, period)|
++                    SourceFinish::check_terminal(prompt, self.bos, self.eos, &trace.steps, index, site, home, period))).flatten();
+             if let Some(carry) = trace.job_carry.as_mut() {
+                 carry.finish_pass(terminal, reply.len());
+             }
+@@ -1283,6 +1316,8 @@
+             passes.push(CursorPass {
+                 discarded,
+                 exhaustion_retry,
++                terminal_check,
++                terminal_swap: trace.terminal_swap,
+                 empty_read,
+                 missed,
+                 reply,
+@@ -1383,6 +1418,8 @@
+             assistant_next: Vec::new(),
+             opening_probe: OpeningProbe::Off,
+             suffix_enabled: false,
++            swap_enabled: false,
++            terminal_swap: None,
+             suffix_read: None,
+             verified_open: None,
+             assistant_successor: None,
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -380,6 +380,8 @@
+         if let Some(event) = pass.assistant_span {
+             value["assistant_span"] = event;
+         }
++        if let Some(event) = pass.terminal_swap { value["terminal_swap"] = event; }
++        if let Some(event) = pass.terminal_check { value["terminal_check"] = event; }
+         if let Some(event) = pass.exhaustion_retry {
+             value["exhaustion_retry"] = event;
+         }
+@@ -539,6 +541,9 @@
+     }
+     let (probe, base_mode) = match args[2].as_str() {
+         "exhaust-clean" | "cap21-exhaust" => (OpeningProbe::ExhaustClean, "pending-job-open-seed"),
++        "terminal-swap" => (OpeningProbe::TerminalSwap, "pending-job-open-seed"),
++        "terminal-check" => (OpeningProbe::TerminalCheck, "pending-job-open-seed"),
++        "terminal-swap-check" => (OpeningProbe::TerminalSwapCheck, "pending-job-open-seed"),
+         "exhaust-wrong" => (OpeningProbe::ExhaustWrong, "pending-job-open-seed"),
+         "cap21-gated" => (OpeningProbe::PeriodGated, "pending-job-open-seed"),
+         "suffix-wrong-native" => (OpeningProbe::SuffixNative, "pending-job-open-seed"),

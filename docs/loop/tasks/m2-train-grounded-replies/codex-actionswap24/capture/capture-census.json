@@ -1,0 +1,98 @@
+{
+  "rows": 128,
+  "supplied_roles": [
+    "job"
+  ],
+  "supplied_job_entries": [
+    11
+  ],
+  "empty_or_eos_only": 0,
+  "witnessed_original_sources": 128,
+  "distinct_assistant_starts": [
+    22,
+    24,
+    25
+  ],
+  "source_addresses_by_fact": [
+    {
+      "fact": 0,
+      "rows": 32,
+      "assistant_opener": [
+        [
+          22,
+          23,
+          24
+        ]
+      ],
+      "user_in": [
+        68
+      ],
+      "home_start_period": [
+        [
+          69,
+          73
+        ]
+      ]
+    },
+    {
+      "fact": 1,
+      "rows": 32,
+      "assistant_opener": [
+        [
+          24,
+          25,
+          26
+        ]
+      ],
+      "user_in": [
+        70
+      ],
+      "home_start_period": [
+        [
+          71,
+          75
+        ]
+      ]
+    },
+    {
+      "fact": 2,
+      "rows": 32,
+      "assistant_opener": [
+        [
+          25,
+          26,
+          27
+        ]
+      ],
+      "user_in": [
+        71
+      ],
+      "home_start_period": [
+        [
+          72,
+          75
+        ]
+      ]
+    },
+    {
+      "fact": 3,
+      "rows": 32,
+      "assistant_opener": [
+        [
+          24,
+          25,
+          26
+        ]
+      ],
+      "user_in": [
+        70
+      ],
+      "home_start_period": [
+        [
+          71,
+          74
+        ]
+      ]
+    }
+  ]
+}
