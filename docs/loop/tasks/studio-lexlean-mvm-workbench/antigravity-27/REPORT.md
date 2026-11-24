@@ -17,7 +17,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
   - Left `train_foundry_lora_v3.py`..`v3_5.py`, `generate_foundry_sft_v3.py`, `eval_foundry_v13_v3.py`, `foundry_schemas_v2.json`, `foundry_v13_eval_pack_v2.rs`, `patch_recompile.py`, and held-out `val.jsonl` (`06814bd9...`, `N = 440`) 100% unchanged.
 - **Pre-registered Run 7 (`d91-foundry-17b-v7`) under Charter §4.5 (`docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-27/`):**
   - [`ORDER.md`](ORDER.md) (`3,772 B <= 4,096 B`, committed alone first at `ebadf3b6f`).
-  - [`PREP.md`](PREP.md): Pinned controlled 4-knob CLI tuning for `train_foundry_lora_v3_5.py` (`--kl-anchor-weight 0.25` for `4:1` SFT dominance to clear `>= 95.0%` Chat, `--label-smoothing 0.05` guided by the matched `0.6B` `diag_v3_i8` [`0.0`] vs `diag_v5` [`0.05`] comparison in [`antigravity-10/DECISION.md`](../antigravity-10/DECISION.md) where `0.05` cut `UORR4V13` Bar #4a KL `-38.8%` [`0.075072 -> 0.045925`] and lifted compiled tool `90.62% -> 97.19%` [hypothesis on `1.7B` `0.02 -> 0.05`], `--weight-decay 0.025`, `--lr 1.4e-4` with exact `∫lr = 0.015750000`, and `--skip-baseline` reusing verified baseline `a1ba2937...`), fixed Run 7 parity logits path `--logits /workspace/d91-out/teacher_parity_logits.bin` and explicit `--mode eval`, unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` compile, `2.0h / <= $1.00` ceiling inside `$1.5458` remaining D91 headroom, and `PENDING` non-author FIT review.
+  - [`PREP.md`](PREP.md): Pinned controlled 4-knob CLI tuning for `train_foundry_lora_v3_5.py` (`--kl-anchor-weight 0.25` for `4:1` SFT dominance to clear `>= 95.0%` Chat, `--label-smoothing 0.05` guided by the matched `0.6B` `diag_v3_i8` [`0.0`] vs `diag_v5` [`0.05`] comparison in [`antigravity-10/DECISION.md`](../antigravity-10/DECISION.md) where `0.05` cut `UORR4V13` Bar #4a KL `-38.8%` [`0.075072 -> 0.045925`] and lifted compiled tool `90.62% -> 97.19%` [hypothesis on `1.7B` `0.02 -> 0.05`], `--weight-decay 0.025`, `--lr 1.4e-4` with exact `∫lr = 0.015750000`, and `--skip-baseline` reusing verified baseline `a1ba2937...`), fixed Run 7 parity logits path `--logits /workspace/d91-out/teacher_parity_logits.bin` and explicit `--mode eval`, unchanged Bars #1–#5, primary no-`--calib-file` + bounded `--calib-file` compile, `2.0h / <= $1.00` ceiling inside `$1.5458` remaining D91 headroom, and non-author `TEST FITNESS: FIT` signoff (`13d31c562` by `731395cd-7c69-4122-b0f3-458a15299c63`).
 
 ## Measurements
 
@@ -35,7 +35,8 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 - Offline pinned script `shasum -a 256` verification (`6/6` matching `PREP.md`) — PASS.
 - `python3 -B -m py_compile local/antigravity/d90-foundry-lora/v3/train_foundry_lora_v3_5.py` — PASS (`0` errors).
 - `python3 -B local/antigravity/d90-foundry-lora/v3/eval_foundry_v13_v3.py --self-test` — PASS (`2400/440`, `0` overlap, `100.0%` gold).
-- `./scripts/pod/uor-pod status` — `Running: 0 pod(s) ($0/h of $8.00/h)`.
+- `/Users/casey.allard/uor-r4/scripts/pod/uor-pod status` (from main checkout) — `Running: 0 pod(s) ($0/h of $8.00/h)`.
+- `731395cd-7c69-4122-b0f3-458a15299c63` (`pro` non-author FIT review at `13d31c562466737bb590881a5ebec74567f5796f`) — `TEST FITNESS: FIT`.
 - `uor-harness check --staged`, `uor-harness check --only prep arena briefing budget harness mistakes prlint receipts`, `uor-harness ratchet d23/d25/d32`, `uor-harness loop report --check`, `uor-harness loop pr-check --base origin/main --head HEAD --local` inside `.worktrees/antigravity-studio-phase5-d91-r7-prep`.
 
 ## Skills used

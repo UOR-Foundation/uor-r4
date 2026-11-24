@@ -88,4 +88,8 @@ Byte-identical to Runs 1–6 (`DATA_SEED = 20261127`, `train_val_overlap_hashes 
 
 ## Fitness review
 
-PENDING — awaiting fresh-context non-author `pro` FIT review.
+TEST FITNESS: FIT — reviewed at 13d31c562466737bb590881a5ebec74567f5796f by fresh-context research subagent 731395cd-7c69-4122-b0f3-458a15299c63.
+
+Non-blocking execution notes from FIT review (no change to Run 7 spec or bars):
+- Pass `--mode eval` explicitly on the Bar #4b `foundry_v13_eval_pack_v2_native` invocation (`--mode` defaults to `"all"`).
+- Run `./scripts/pod/uor-pod` from main checkout `/Users/casey.allard/uor-r4` (where `local/pod-provider-target` resides).
