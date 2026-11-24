@@ -69,4 +69,5 @@ Every run below was trained from `Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ec
 
 ## 5. Fresh-Context D68 Decision Review
 
-PENDING — awaiting fresh-context `pro` D68 decision review across Runs 1–9 before merge and M2+ transition.
+- **D68 Decision Review (`d24e93157e9980fad3a62fc241fd273a119666c2`):** `D68 DECISION REVIEW: APPROVE` returned by fresh-context `research` (`pro`) reviewer `deaae69f-a90c-43bf-b19d-c202a9ad8f8e`, confirming all Runs 1–9 telemetry/costs (`$2.0104 / +$3.00`, `$0.9896` unspent, `Running: 0 pod(s)`), Run 9 archive `e2ecfe59...`, `uor-harness loop pr-check --local` (`PASS`), `uor-r4-claim-wording`, `ratchet d23/d25/d32`, and Charter §3 / §4.1–§4.2 / §5.1 / D68–D69 / D91 conformance.
+- **Live Studio Status (`gh-pages`):** Unchanged at **PR `#4213`** (`weights-v13-qwen3-0.6b-foundry`, pure-integer `UORR4V13`, all 5 D68/D90 bars passed + `Custom AI API Endpoint`); `0` unverified `1.7B` weights published; lab focus returns to core native UOR-R4 M2+ milestones per D91.

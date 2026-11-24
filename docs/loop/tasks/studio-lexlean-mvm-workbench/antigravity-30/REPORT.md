@@ -17,7 +17,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
   - `crates/**`, `src-tauri/**`, `.github/**`, `web/studio/**`, `local/**`, `CHARTER.md`, `DECISIONS.md`, `PLAN.md`, and live `gh-pages` Studio (`PR #4213`, verified pure-integer `Qwen3-0.6B`) remain completely untouched. `0` unverified `1.7B` weights were published.
 - **D91 Run 9 Closeout & Charter §5.1 / D68 Decision Review (`docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-30/`):**
   - [`ORDER.md`](ORDER.md) (`3,819 B <= 4,096 B`, committed alone first at `c4ddfec9a`).
-  - [`DECISION.md`](DECISION.md): Synthesizes complete Runs 1–9 (`v1..v9`) telemetry and receipts (`$2.0104 / +$3.00`, `$0.9896` unspent), preserves live `0.6B` Studio (`PR #4213`), closes D91's `v3`–`v3.5` `1.7B` LoRA configuration sweep (§4.1–§4.2) with zero unverified publication, transitions lab focus immediately back to core native UOR-R4 M2+ milestones per [D91](../../../../integration/DECISIONS.md#decisions-after-the-charter-from-d43), and holds `PENDING` D68 review slot until fresh-context `pro` signoff.
+  - [`DECISION.md`](DECISION.md): Synthesizes complete Runs 1–9 (`v1..v9`) telemetry and receipts (`$2.0104 / +$3.00`, `$0.9896` unspent), preserves live `0.6B` Studio (`PR #4213`), closes D91's `v3`–`v3.5` `1.7B` LoRA configuration sweep (§4.1–§4.2) with zero unverified publication, transitions lab focus immediately back to core native UOR-R4 M2+ milestones per [D91](../../../../integration/DECISIONS.md#decisions-after-the-charter-from-d43), and carries `D68 DECISION REVIEW: APPROVE` (`d24e93157` by `deaae69f-a90c-43bf-b19d-c202a9ad8f8e`).
 
 ## Measurements
 
@@ -32,8 +32,12 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 ## Checks run at the head
 
 - Verified unpacked `results_v3_run1..9/d91-out/` metrics, `lora_predictions.jsonl` `\ufffd`/CJK counts, `results_v3_run9.tar.gz` digest (`e2ecfe59...`), and cumulative `ledger.jsonl` totals (`$2.0104 / +$3.00`) directly on disk — PASS.
-- `/Users/casey.allard/uor-r4/scripts/pod/uor-pod status` — `Running: 0 pod(s) ($0/h of $8.00/h)`.
-- `uor-harness check --staged`, `loop report --check`, `loop pr-check --local`, `ratchet d23/d25/d32`, `claim-wording`, and fresh-context `pro` D68 decision review — pending at this commit before finalization.
+- Fresh-context `pro` D68 decision review (`deaae69f-a90c-43bf-b19d-c202a9ad8f8e`) at `d24e93157e9980fad3a62fc241fd273a119666c2` — `D68 DECISION REVIEW: APPROVE` (PASS).
+- `/Users/casey.allard/uor-r4/scripts/pod/uor-pod status` — `Running: 0 pod(s) ($0/h of $8.00/h)` (PASS).
+- `uor-harness check --staged` and `uor-harness check --only prep arena briefing budget harness mistakes prlint receipts` — PASS.
+- `uor-harness ratchet d23`, `uor-harness ratchet d25`, `uor-harness ratchet d32` — PASS.
+- `uor-harness loop report --check --order docs/loop/tasks/studio-lexlean-mvm-workbench/antigravity-30/ORDER.md` and `uor-harness loop pr-check --base origin/main --head HEAD --local` — PASS.
+- `cargo run -q --locked -p uor-r4-claim-wording -- .` — PASS.
 
 ## Skills used
 
@@ -41,7 +45,7 @@ Lab: `antigravity`. Item: [studio-lexlean-mvm-workbench](../../../../roadmap/ite
 
 ## Still open
 
-- Complete fresh-context `pro` D68 decision review on `DECISION.md`, record signoff, pass all `uor-harness` + `claim-wording` gates, open PR, pass fresh-context `pro` exact-head adversarial review (`VERDICT: APPROVE`) + compliant `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr <N>` & CI green, merge via squash queue, pull fresh `main`, clean worktree/branch, log closeout on `#3939`, and hand back via `enter_plan_mode` for core native UOR-R4 M2+ work.
+- Open PR, pass fresh-context `pro` exact-head adversarial review (`VERDICT: APPROVE`) + `[antigravity] uor-review v1`, confirm `uor-harness loop pr-check --pr <N>` & CI green, merge via squash queue, pull fresh `main`, clean worktree/branch, post `[antigravity] owner log:` closeout on `#3939`, and hand back via `enter_plan_mode` for core native UOR-R4 M2+ work.
 
 ## Plain summary
 
