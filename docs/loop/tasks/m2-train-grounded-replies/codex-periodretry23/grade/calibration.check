@@ -1,0 +1,13 @@
+true
+true
+address invalid period gate, offer or physical consumption
+period invalid period gate, offer or physical consumption
+ordinal unrelated changed miss or invalid job evidence
+blanket unrelated changed miss or invalid job evidence
+prefix first-pass isolation, endpoint, retry or fallback disagreement
+selection raw input, read interval or returned attempt mismatch
+control invalid period gate, offer or physical consumption
+invalid period gate, offer or physical consumption
+rejected accepted evidence when generated first pass read equal period from the earlier job instead of original home
+true
+withheld earlier direct-anchor event survives accepted period evidence and triggers identical fallback

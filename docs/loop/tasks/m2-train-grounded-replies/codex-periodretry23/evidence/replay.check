@@ -1,0 +1,10 @@
+prior-native.json: OK
+prior-wrong.json: OK
+native.json: OK
+native-wrong.json: OK
+job.json: OK
+job-wrong.json: OK
+gated.json: OK
+gated-wrong.json: OK
+gated-home-rival.json: OK
+Nine raw arrays, per-attempt grades and paired comparison replayed byte for byte.
