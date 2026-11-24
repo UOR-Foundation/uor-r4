@@ -50,6 +50,15 @@
 //! ([`super::route::Frames::told_by`]): a cut inside a word of the turn is
 //! no cut, the frame does not read the turn, and the table does.
 //!
+//! **A frame met by its wording alone.** A frame meets a turn where its
+//! head's last word stands in it, and the last word of "My current job has
+//! changed to" is ` to`: a statement of a home that ends in ` to`, or holds
+//! it, was read as a job. With a table a head that tells names is
+//! met only where the turn holds one of them at or before that word
+//! ([`super::route::Frames::told_by`]); the frame does not read the turn,
+//! and the table does. A head of the wording alone (` I am`) tells no name
+//! and is met as before.
+//!
 //! The words are the reader's own ([`super::Asked::told_words`]): no word,
 //! link or pair is listed by hand, and nothing is scaled, squashed or
 //! normalised. The table is counted for one reader and kept in a file
@@ -922,6 +931,32 @@ mod tests {
             frames.route_by(&prompt, Some(&table())),
             frames.route(&prompt)
         );
+    }
+
+    #[test]
+    fn a_frame_that_tells_a_name_is_not_met_by_its_wording_alone() {
+        // 10 and 12 are of the wording alone: the first head tells 11.
+        let frames = frames().telling(vec![10, 12, 20, 21]);
+        let marks = Marks::default();
+        // The turn holds the head's last word and not its name.
+        let turn = [10, 70, 80, 12, 5, 6, 20, 21];
+        let met = frames.told(&turn).map(|(read, _)| read);
+        assert_eq!(met, Some(vec![10, 11, 12, 5, 6, 20, 21]));
+        assert_eq!(frames.told_by(&turn, Some(&marks)), None);
+        // Where the turn holds the name before the cut the frame meets it.
+        let named = [10, 70, 11, 80, 12, 5, 6, 20, 21];
+        assert!(frames.told(&named).is_some());
+        assert_eq!(frames.told_by(&named, Some(&marks)), frames.told(&named));
+        // A head of the wording alone tells no name and is met as before.
+        let bare = self::frames().telling(vec![10, 11, 12, 20, 21]);
+        assert!(bare.told(&turn).is_some());
+        assert_eq!(bare.told_by(&turn, Some(&marks)), bare.told(&turn));
+        // With a table the frame's read of the turn is not the routed read.
+        let prompt = [10, 70, 80, 12, 5, 6, 20, 21, 1, 30, 31];
+        let (alone, _) = frames.route(&prompt);
+        assert_eq!(alone[..7], [10, 11, 12, 5, 6, 20, 21]);
+        let (routed, _) = frames.route_by(&prompt, Some(&table()));
+        assert_ne!(routed[..7], [10, 11, 12, 5, 6, 20, 21]);
     }
 
     #[test]

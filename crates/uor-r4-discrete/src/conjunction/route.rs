@@ -229,6 +229,12 @@ impl Frames {
     /// piece of a longer word (` in` of ` instructor`) is not that word, and
     /// a run does not begin inside a word. With no marks every token is a
     /// word of its own and every cut is taken as before.
+    ///
+    /// With marks a head that tells names ([`Frames::names_of`]) meets the
+    /// turn only where the turn holds one of them at or before the head's
+    /// last word: a word of the wording alone (` to`, ` has`) names nothing,
+    /// and a turn met by it alone would be read as telling a name it does
+    /// not say. A head of the wording alone is met as before.
     pub fn told_by(
         &self,
         turn: &[u32],
@@ -246,6 +252,7 @@ impl Frames {
                 continue;
             }
             let last = frame.head[frame.head.len() - 1];
+            let names = marks.map(|_| self.names_of(index));
             let mut before: Vec<u32> = Vec::with_capacity(body);
             for place in 0..body.saturating_sub(1) {
                 let token = turn[place];
@@ -253,6 +260,14 @@ impl Frames {
                 before.insert(at, token);
                 if token != last {
                     continue;
+                }
+                // A head that tells names is met by one of them, not by a
+                // word of its wording alone.
+                if let Some(names) = &names {
+                    let named = |held: &u32| names.binary_search(held).is_ok();
+                    if !names.is_empty() && !before.iter().any(named) {
+                        continue;
+                    }
                 }
                 // The run begins after the tokens of the wording alone that
                 // follow the head's last word; its last token is never
