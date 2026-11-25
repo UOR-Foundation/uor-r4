@@ -1523,3 +1523,42 @@ split by word before the value and wide; why a pointer names nothing (no
 stand or no matching word); third panels, s panels; `pointers_held` has
 no unit test; one seed. Development panels read many times; no count here
 is a milestone number.
+
+## What the pointers anchor on: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace the anchors". Row 123 left open which question
+token each held and each searched pointer anchors on, and whether both
+facts share it.
+
+What is added (a trace only): each `pointers_held` slot and each
+searched pointer carries `anchor`: the question token's id, the earlier
+places in the window it stands at (as the reader's stand codes it, with
+the token before it for a wide pointer), how many of those stands have
+the pointer's word just before the value, and which stand the pointer
+reads from, counted from the latest (0).
+
+Reads (wick host, `slot-trace`, limit 48, control place 3, no train, no
+GPU): `base` of `runs/c447/beside1` (the candidate's bytes) on blind
+swapped and blind same. Check: row 123's counts for `base` come out
+again (holds none 18, reply's id 420, another 74; searched 326).
+
+Expectations, written before any read:
+
+1. On blind swapped, of the held pointers of the answering row that name
+   the id the reply named, more than three in four anchor on a token that
+   stands at two or more earlier places — seven in ten: both facts share
+   the anchor and the pointer takes the latest.
+2. Of those, more than three in four read from the latest stand (0) —
+   seven in ten.
+3. The first searched pointer for the right id (326) anchors on a token
+   with two or more stands and reads a stand that is not the latest on
+   more than 250 — six in ten: the word before the value, not the anchor,
+   tells the facts apart.
+4. A searched pointer whose anchor stands at exactly one earlier place
+   (an anchor only the asked fact holds) exists on fewer than 50 of 326 —
+   five in ten.
+
+Not covered: what the anchor tokens are as text (ids only); the held
+pointers that name nothing; third and s panels; `anchor_of` has no unit
+test; the word match is counted as the pair stand reads it; development
+panels read many times, no count is a milestone number.

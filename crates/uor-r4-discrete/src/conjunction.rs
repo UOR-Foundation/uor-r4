@@ -1327,6 +1327,8 @@ pub struct SlotTrace {
     /// The first pointers TRAIN's search would write there for the wanted
     /// id: tokens back, places ahead, wide (1) or not.
     pub pointers_searched: Vec<[u32; 3]>,
+    /// What each of them anchors on.
+    pub anchors_searched: Vec<AnchorSeen>,
     /// The pointer slots of the rows the control place reads.
     pub control_pointers_held: Vec<PointerSeen>,
 }
@@ -1347,6 +1349,64 @@ pub struct PointerSeen {
     pub wrong: u32,
     /// `nothing`, `the wanted id`, `the id the reply named` or `another id`.
     pub names: &'static str,
+    pub anchor: Option<AnchorSeen>,
+}
+
+/// What a pointer anchors on at a place ([`Asked::slot_trace`]): the
+/// question token `back` places before the reply and its earlier stands.
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct AnchorSeen {
+    /// The question token's id.
+    pub token: u32,
+    /// Earlier places in the window the token stands at, as the reader's
+    /// stand codes it (and, for a wide pointer, the token before it too).
+    pub stands: usize,
+    /// Of those, the stands with the pointer's word just before the value
+    /// and the value before the anchor.
+    pub stands_with_the_word: usize,
+    /// The stand the pointer reads from, counted from the latest (0).
+    pub read_from_latest: Option<usize>,
+}
+
+fn anchor_of(at: &Place, entry: Entry) -> Option<AnchorSeen> {
+    let Entry::Pointer {
+        back,
+        ahead,
+        wide,
+        before,
+    } = entry
+    else {
+        return None;
+    };
+    let tokens = at.tokens;
+    let anchor = at.start.checked_sub(1 + usize::from(back))?;
+    let low = at.floor + usize::from(wide);
+    if anchor < low {
+        return None;
+    }
+    let reach = usize::from(ahead);
+    let coded = |place: usize| at.stand.one(tokens[place], KEY_STAND);
+    let stood = |place: usize| {
+        coded(place) == coded(anchor) && (!wide || coded(place - 1) == coded(anchor - 1))
+    };
+    let stands: Vec<usize> = (low..anchor).filter(|&place| stood(place)).collect();
+    let source = pointer_source(at, back, ahead, wide, (ahead > 0).then_some(before));
+    Some(AnchorSeen {
+        token: tokens[anchor],
+        stands: stands.len(),
+        stands_with_the_word: stands
+            .iter()
+            .filter(|&&place| {
+                reach > 0
+                    && place + reach < anchor
+                    && at.stand.one(tokens[place + reach - 1], KEY_WORD) == u32::from(before)
+            })
+            .count(),
+        read_from_latest: source
+            .filter(|_| reach > 0)
+            .and_then(|source| source.checked_sub(reach))
+            .map(|stand| stands.iter().filter(|&&place| place > stand).count()),
+    })
 }
 
 /// Where an id stands against the pointers of a place: a pointer anchors on
@@ -2180,6 +2240,7 @@ impl Asked {
                                 Some(token) if token == named => "the id the reply named",
                                 Some(_) => "another id",
                             },
+                            anchor: anchor_of(at, entry),
                         });
                     }
                 }
@@ -2267,7 +2328,7 @@ impl Asked {
             out.next_names_it = names(Entry::Next);
             out.copy_names_it = names(Entry::Copy);
             let reach = at.stand.pointer_ahead();
-            out.pointers_searched = (0..at.stand.pointer_back())
+            let searched: Vec<Entry> = (0..at.stand.pointer_back())
                 .flat_map(|back| {
                     (0..=reach).flat_map(move |ahead| {
                         [true, false].map(move |wide| (back as u8, ahead as u8, wide))
@@ -2277,6 +2338,13 @@ impl Asked {
                 .filter_map(|(back, ahead, wide)| Entry::pointer(&at, back, ahead, wide, wanted))
                 .filter(|&entry| names(entry))
                 .take(POINTERS_ADDED)
+                .collect();
+            out.anchors_searched = searched
+                .iter()
+                .filter_map(|&entry| anchor_of(&at, entry))
+                .collect();
+            out.pointers_searched = searched
+                .into_iter()
                 .filter_map(|entry| match entry {
                     Entry::Pointer {
                         back, ahead, wide, ..
