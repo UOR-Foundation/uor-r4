@@ -171,3 +171,36 @@ What did not hold, and limits:
   the start, under the 6 GB I wait at). My reads are kernels of a few
   milliseconds; I did not measure whether theirs slowed.
 - No source change, no new test, the 94 tests were not run again.
+
+## The kernel reads a prompt no kept form meets (after the owner's "Read no-form prompts")
+
+Written before any build or run on wick. Row 109 left 256 prompts on each q
+and qs panel that the kernel did not read. The host reads them from the
+ladder alone (`Ladder::reply`), one step the words `3`, 34 times none, the
+token.
+
+Source: `reader_read.cu` reads such a prompt from the pair row and the copy
+read, the `ladder_next` it already uses under a kept form, on the same
+window, and writes those words. The status stays "no form" and a bit of the
+fourth meta word marks the read (`Read::ladder_alone`). A reader whose
+ladder has a suffix order above the pair still stops there with nothing
+read. `reader-gpu` counts such prompts read, left unread and differing, the
+no-form steps on both sides, and the pair-trust control over them; `equal`
+now needs every no-form prompt read and equal. The routed batch reads the
+status only and leaves such a reply unread as before.
+
+Reads: the twelve panels of row 109 and `m2-reply512`, four readers, the
+new binary.
+
+What I expect:
+
+- The 16 reads of the q and qs panels: 256 prompts read from the ladder
+  alone, 0 differing from the host, `equal` true; in all 48 reads `equal`
+  true and the no-form steps 103,193 on both sides (about seven in ten; the
+  change passed only a type-check against a stub compiler, and no host code
+  mirrors the kernel's loop, so a first build or run that fails is
+  possible).
+- The other 32 reads and `m2-reply512` give the words hashes of rows 109
+  and 108; anything else is a fault of this change.
+- The pair-trust control changes some no-form prompts on every q and qs
+  read (about three in five).

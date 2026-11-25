@@ -19,7 +19,9 @@ pub const STATUS_READ: u32 = 0;
 /// A place no held row answers, in a reader whose ladder has a suffix order
 /// above the pair: the host reads its suffix ladder there.
 pub const STATUS_LADDER: u32 = 1;
-/// The asked turn has no kept form.
+/// The asked turn has no kept form. Where the ladder is the pair row and the
+/// copy read, the reply is read from the ladder alone
+/// ([`Read::ladder_alone`]); elsewhere the kernel stops with nothing read.
 pub const STATUS_NO_FORM: u32 = 2;
 
 /// One prompt's read.
@@ -34,6 +36,9 @@ pub struct Read {
     /// A held row answers the reply's first place in the first pass, which
     /// reads no row kept for an empty read.
     pub first_row: bool,
+    /// No kept form meets the asked turn and the kernel read the reply from
+    /// the ladder alone.
+    pub ladder_alone: bool,
 }
 
 fn invalid(message: impl Into<String>) -> Error {
@@ -235,12 +240,18 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
             status,
             empty: empty == 1,
             first_row: marks & 2 == 2,
+            ladder_alone: status == STATUS_NO_FORM && marks & 4 == 4,
         });
     }
     Ok((reads, kernel_micros))
 }
 
 impl Read {
+    /// The kernel read the whole reply: from held rows and the ladder under
+    /// a kept form, or from the ladder alone where no form is kept.
+    pub fn replied(&self) -> bool {
+        self.status == STATUS_READ || self.ladder_alone
+    }
     /// What the read tells a routed batch
     /// ([`crate::conjunction::batch::routed`]): the kernel marks whether a
     /// held row answers the first place in the first pass.

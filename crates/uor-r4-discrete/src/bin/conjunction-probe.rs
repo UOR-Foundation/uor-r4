@@ -1822,6 +1822,12 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         .zip(&control)
         .filter(|((_, words, _), read)| *words != read.words)
         .count();
+    // The same control over the prompts no kept form meets alone.
+    let swapped_no_form_differs = gpu
+        .iter()
+        .zip(&control)
+        .filter(|(read, other)| read.ladder_alone && read.words != other.words)
+        .count();
     // A control for a reader keyed by a trunk beyond a code a kept id: the
     // same kernel over trunk tables turned by one id, so each id is stepped
     // and coded as its neighbour is. None where the reader has no such table.
@@ -1886,14 +1892,11 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         })
         .collect();
     let (ladder_gpu, _) = device::read(&bare, &prompts, limit).map_err(|e| e.to_string())?;
-    let ladder_read = ladder_gpu
-        .iter()
-        .filter(|read| read.status == device::STATUS_READ)
-        .count();
+    let ladder_read = ladder_gpu.iter().filter(|read| read.replied()).count();
     let ladder_differs = ladder_host
         .iter()
         .zip(&ladder_gpu)
-        .filter(|(host, read)| read.status == device::STATUS_READ && **host != read.reply)
+        .filter(|(host, read)| read.replied() && **host != read.reply)
         .count();
     let ladder_ids: usize = ladder_gpu.iter().map(|read| read.reply.len()).sum();
     let mut bare_swapped = bare.clone();
@@ -1922,15 +1925,35 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
             .count();
         Some(differs)
     };
-    // Steps read from the ladder (kind 2), on the host and on the GPU.
-    let ladder_steps = |words: &[u32]| {
+    // Steps read from the ladder under a kept form (kind 2) and steps of a
+    // prompt no kept form meets (kind 3), on the host and on the GPU.
+    let steps_of = |words: &[u32], kind: u32| {
         words
             .chunks_exact(device::STEP_WORDS)
-            .filter(|step| step[0] == 2)
+            .filter(|step| step[0] == kind)
             .count() as u64
     };
-    let host_ladder_steps: u64 = host.iter().map(|(_, words, _)| ladder_steps(words)).sum();
-    let gpu_ladder_steps: u64 = gpu.iter().map(|read| ladder_steps(&read.words)).sum();
+    let host_steps =
+        |kind: u32| -> u64 { host.iter().map(|(_, words, _)| steps_of(words, kind)).sum() };
+    let gpu_steps = |kind: u32| -> u64 { gpu.iter().map(|read| steps_of(&read.words, kind)).sum() };
+    let host_ladder_steps = host_steps(2);
+    let gpu_ladder_steps = gpu_steps(2);
+    // Prompts no kept form meets: read from the ladder alone by the kernel,
+    // or left with nothing read (a ladder with a suffix order above the pair).
+    let no_form_read = gpu.iter().filter(|read| read.ladder_alone).count() as u64;
+    let no_form_unread = gpu
+        .iter()
+        .filter(|read| read.status == device::STATUS_NO_FORM && !read.ladder_alone)
+        .count() as u64;
+    // Of the prompts the kernel read from the ladder alone, those whose
+    // words or ids are not the host's.
+    let no_form_differ = host
+        .iter()
+        .zip(&gpu)
+        .filter(|((reply, words, _), read)| {
+            read.ladder_alone && (*words != read.words || *reply != read.reply)
+        })
+        .count() as u64;
 
     let mut hashes = [Sha256::new(), Sha256::new(), Sha256::new(), Sha256::new()];
     let mut status = [0u64; 3];
@@ -1951,7 +1974,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         differ[1] += u64::from(*reply != read.reply);
         differ[2] += u64::from(*empty != read.empty);
         read_differ += u64::from(
-            read.status == device::STATUS_READ
+            read.replied()
                 && (*words != read.words || *reply != read.reply || *empty != read.empty),
         );
         if first.is_none() && *words != read.words {
@@ -1993,7 +2016,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
     shifted.rotate_left(turn);
     let shifted_count = counted(gpu.iter().map(|read| &read.reply).collect(), &shifted);
     let [host_words, gpu_words, host_ids, gpu_ids] = hashes;
-    let equal = differ == [0; 3] && status[1] == 0 && status[2] == 0;
+    let equal = differ == [0; 3] && status[1] == 0 && no_form_unread == 0;
     // What of the trunk the tables hold, and the control over them.
     let trunk_keys = serde_json::json!({
         "forms_keyed_by_one_trunk_frame": flat.frame,
@@ -2007,6 +2030,15 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "control_prompts_differ_with_one_stand_code_for_every_id": stand_merged_differs,
         "trunk_tables_turned_in_the_control": turned_tables,
         "control_prompts_differ_with_trunk_tables_turned": turned_differs,
+    });
+    // The prompts no kept form meets, read from the ladder alone.
+    let no_form = serde_json::json!({
+        "gpu_prompts_read_from_the_ladder": no_form_read,
+        "gpu_prompts_left_unread": no_form_unread,
+        "prompts_read_on_the_gpu_that_differ": no_form_differ,
+        "host_steps": host_steps(3),
+        "gpu_steps": gpu_steps(3),
+        "control_prompts_differ_with_pair_trust_swapped": swapped_no_form_differs,
     });
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-read/1",
@@ -2024,6 +2056,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "gpu_prompts_read": status[0],
         "gpu_prompts_stopped_at_the_ladder": status[1],
         "gpu_prompts_with_no_form": status[2],
+        "no_form": no_form,
         "prompts_words_differ": differ[0],
         "prompts_reply_ids_differ": differ[1],
         "prompts_empty_mark_differs": differ[2],
@@ -2184,9 +2217,9 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         host.iter().zip(&replied).enumerate()
     {
         let seen = &gpu.reads[index];
-        // No kept form meets the prompt on either side: the kernel stops,
-        // the host's replay reads on from the ladder alone, and the routed
-        // read leaves the reply unread on both. The steps are not compared.
+        // No kept form meets the prompt on either side: the routed read
+        // leaves the reply unread on both. The steps of the ladder alone
+        // are not compared here; `reader-gpu` compares them.
         let no_form = seen.status == device::STATUS_NO_FORM
             && !reader.asked.reply(&reader.ladder, read, limit).1;
         formless += u64::from(no_form);

@@ -7,12 +7,15 @@
 // Laid out for the read choices of the saved M2 readers alone: the pair
 // stand, slots ranked precise, a place answered across its forms. A place no
 // held row answers is read from the ladder's pair row and the copy read
-// (Ladder::next) when the ladder has no suffix order above the pair; with
-// such an order, and for a prompt with no kept form, the thread stops and
-// marks its status.
+// (Ladder::next) when the ladder has no suffix order above the pair, and so
+// is every place of a prompt with no kept form (Ladder::reply; the status
+// stays STATUS_NO_FORM and the read is marked). With a suffix order above
+// the pair the thread stops at either and marks its status.
 #include "reader_common.cuh"
 
 #define PAIR_READ_WORDS 3u
+// In the fourth meta word: a prompt with no kept form, read from the ladder.
+#define NO_FORM_READ 4u
 
 // The ladder's next id after tok[floor..len] (Ladder::next with no suffix
 // order, Flat::ladder_next): the pair row's output, against the copy read
@@ -102,7 +105,8 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
 // answers the reply's first place in the first pass, which reads no row kept
-// for an empty read (2).
+// for an empty read (2); and a prompt with no kept form was read from the
+// ladder alone (4).
 extern "C" __global__ void reader_read(const u32* params, const u32* forms, const u32* row_keys,
                                        const u32* row_slots, const u32* codes,
                                        const u32* pair_keys, const u32* pair_reads,
@@ -199,6 +203,33 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
         }
     }
     if (held_count == 0u) {
+        // No kept form meets the asked turn: the reply is the ladder's alone
+        // (Ladder::reply), each step the words of no_form_words. Read only
+        // where the ladder is the pair row and the copy read.
+        if (params[12] == 0u) {
+            return;
+        }
+        u32 len = start;
+        while (len - start < limit) {
+            u32 floor = window_floor(tok, len, context, bos);
+            u32 token =
+                ladder_next(tok, floor, len, pair_keys, pair_reads, params[11], pair_codes);
+            if (token == NONE) {
+                break;
+            }
+            u32* step = words + (u64)(len - start) * STEP_WORDS;
+            step[0] = 3u;
+            for (u32 word = 1u; word < STEP_WORDS - 1u; ++word) {
+                step[word] = NONE;
+            }
+            step[STEP_WORDS - 1u] = token;
+            tok[len++] = token;
+            if (token == eos) {
+                break;
+            }
+        }
+        meta[0] = len - start;
+        meta[3] = NO_FORM_READ;
         return;
     }
 
