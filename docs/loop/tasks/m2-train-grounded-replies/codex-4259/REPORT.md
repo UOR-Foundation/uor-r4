@@ -2,11 +2,11 @@
 
 ## What did not work, first
 
-The stock D11 client completed zero of the 128 fresh requests. Fixing the source of the repeated job let the writer copy the full third sentence correctly on all 128, but the ordinary next read continued with ` You` on all 64 requests to stop. Even with the correct final action supplied, only 16 of 64 fourth-home requests were exact through EOS. All 64 opened with ` You live in`, and none attached the fourth home value to its original user address. The 16 exact home texts came from a path with no verified fourth-home cursor. [Every first and returned error](evidence/fresh-errors.tsv) · [Source addresses](evidence/fresh-addresses.tsv)
+The configured stock D11 client completed zero of the 128 fresh requests. Fixing the source of the repeated job let the writer copy the full third sentence correctly on all 128, but the ordinary next read continued with ` You` on all 64 requests to stop. Even with the correct final action supplied, only 16 of 64 fourth-home requests were exact through EOS. All 64 opened with ` You live in`, and none attached the fourth home value to its original user address. The 16 exact home texts came from a path with no verified fourth-home cursor. [Every first and returned error](evidence/fresh-errors.tsv) · [Source addresses](evidence/fresh-addresses.tsv)
 
 ## What changed
 
-Codex crossed three repeated-value choices with three third-period action choices. The original and rival choices proposed the current user's job or home span to the same verifier. The two values shared their first token and diverged on their second. An accepted address gave the existing integer copy cursor authority through the original period. At the verified release the action could defer to the ordinary reader, select EOS, or select the witnessed ` You` at the start of the earlier home sentence. The rest of the fourth sentence used ordinary decoding. We held the signed D11, tokenizer, writer, retry and 48-token cap fixed. The recovered baseline kept the terminal-question job anchor, generated successor after the repeated opener and a supplied repeat at the second period. Stock used its ordinary interface. [Registered design](ORDER.md) · [Source and pre-run checks](PRE-RUN.md)
+Codex crossed three repeated-value choices with three third-period action choices. The original and rival choices proposed the current user's job or home span to the same verifier. The two values shared their first token and diverged on their second. An accepted address gave the existing integer copy cursor authority through the original period. At the verified release the action could defer to the ordinary reader, select EOS, or select the witnessed ` You` at the start of the earlier home sentence. The rest of the fourth sentence used ordinary decoding. We held the signed D11, tokenizer, writer, retry and 48-token cap fixed. The recovered baseline kept the terminal-question job anchor, generated successor after the repeated opener and a supplied repeat at the second period. The stock executable used the same five existing reader options for pair agreement, role, cursor, home entry and opening retention. Its action was unsupplied. [Registered design](ORDER.md) · [Source and pre-run checks](PRE-RUN.md)
 
 Each of the 64 opposite-action pairs crossed one of eight new job/home tuples, two declaration orders and four wording families. The client generated the first assistant reply and received that reply in the next prompt. Stop targets occupied 25–31 IDs and fourth-home targets 33–41, including the terminating EOS. The novelty check covered literal values and instructions, the indexed archive, the pinned training stream and selected literal encodings of the artifact. Its coverage does not extend to all ways a model might encode a phrase. [Panel and novelty record](panel/RECEIPT.md)
 
@@ -15,7 +15,7 @@ Every fresh reply retried once, including already-correct replies. Exact counts 
 
 | Repeated-job value entry | Decision after third period | Exact stops / 64 | Exact fourth homes / 64 | Both exact / 64 | Emitted steps, first / returned |
 |---|---|---:|---:|---:|---:|
-| Stock ordinary client | Ordinary | 0 | 0 | 0 | 5,450 / 6,144 |
+| Configured stock client | Unsupplied | 0 | 0 | 0 | 5,450 / 6,144 |
 | Recovered signed baseline | Ordinary | 0 | 16 | 0 | 5,504 / 5,504 |
 | Native | Native, correct, swapped (three separate arms) | 0 | 16 | 0 | 5,504 / 5,504 |
 | Same-first-token home rival | Native, correct, swapped (three separate arms) | 0 | 16 | 0 | 5,504 / 5,504 |
@@ -52,4 +52,4 @@ There is a concrete ambiguity in the current held-row update. It increments ever
 
 ## Plain summary
 
-The original job address fixed the repeated value on every fresh request. It also exposed a clean decision after its period. The supplied instruction state fixed that decision, preserving every stop and giving 16 complete pairs. All 48 remaining first errors are in the fourth home or immediately after it. The ordinary client still scored zero on this panel. The demonstrated address and action choices now give a native student specific targets and wrong-address examples to learn from.
+The original job address fixed the repeated value on every fresh request. It also exposed a clean decision after its period. The supplied instruction state fixed that decision, preserving every stop and giving 16 complete pairs. All 48 remaining first errors are in the fourth home or immediately after it. The configured stock client scored zero on this panel. The demonstrated address and action choices now give a native student specific targets and wrong-address examples to learn from.
