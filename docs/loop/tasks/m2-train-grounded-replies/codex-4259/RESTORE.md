@@ -21,6 +21,12 @@ It also replays the first fact and first wording in both declaration orders and 
 Original paths in historical manifests record what Wick used during the measured run. The verifier checks the same content against files in the extraction, so replay and grading can run with the original experiment and training paths offline. The source snapshot supports a separate rebuild with the pinned Rust toolchain and a populated Cargo registry cache.
 
 
+## Reviewed compact result
+
+Use the packet at dataset revision `2e95f7f4ffc563f7569d2883eeb3d19b4ed70cb0` for the reviewed result. It includes the corrected signed-control address description and identifies the five configured stock reader options. Git revision `7f17a6c42d28ea5cced5b3961845542a060b4b31` supplies the packet contents. The three hosted files total 121,119 bytes. [Reviewed result directory](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/2e95f7f4ffc563f7569d2883eeb3d19b4ed70cb0/results/codex/repeated-value-third-release-20261125-852f51f33)
+
+Wick repeated the three-file pinned download, compared the bytes with the originals, extracted the packet, and checked both result manifests. A recursive comparison found every file under `evidence/` identical to the initial packet. The 118,877-byte `measured.tar.zst` has SHA-256 `8cccc1bab3ad1013c52ea8dc26e2614bc2572bd32233856384aff68178c3a470`. The checksum file has SHA-256 `178e2c9d8395e07713a1ea48bdb5f6bdb3f4a1df908f801fc5b541d397da27df`. [Reviewed checksums](https://huggingface.co/datasets/caseyallard/uor-r4-store/resolve/2e95f7f4ffc563f7569d2883eeb3d19b4ed70cb0/results/codex/repeated-value-third-release-20261125-852f51f33/SHA256SUMS)
+
 ## Initial compact result in the private store
 
 The initial packet retained the original panel-receipt wording. The signed control proposed a generated address and the verifier refused it on all 128 cases in both attempts. The selected fallback emitted the ID with no source. The three-file packet occupies 119,979 bytes in the private dataset. The 118,145-byte compressed packet contains the measured study and its ledgers from Git revision `852f51f3340c7dee1782ae5cabbf0de439f21840`, including the supplemental fourth-source readback and the corrected audit filename controls. The full runnable archive and restored binaries stay on Wick. [Pinned result directory](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/a5b4eb114bfd5118dccf35227a70cbce9bbd2d31/results/codex/repeated-value-third-release-20261125-852f51f33)
