@@ -38,6 +38,8 @@ pub mod occurrence_selector;
 pub mod paired_role;
 pub mod ordered_role;
 pub mod relation_retrieval;
+#[cfg(feature = "reader-serving")]
+pub mod role_action;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod fbs_address;
 #[cfg(not(feature = "serving-wasm"))]

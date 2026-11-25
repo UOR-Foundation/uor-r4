@@ -1,0 +1,2 @@
+name, uuid, driver_version, compute_cap, memory.used [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 4090, GPU-0a9b51c1-263c-10a0-3aa8-597fa20fe47a, 610.57.04, 8.9, 0 MiB, 0 %

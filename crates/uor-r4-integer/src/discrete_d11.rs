@@ -39,6 +39,10 @@ pub use rival_admission::pack_rival_admission;
 mod question_reader;
 #[cfg(feature = "reader-serving")]
 pub use question_reader::pack_question_reader;
+#[cfg(feature = "reader-serving")]
+mod action_reader;
+#[cfg(feature = "reader-serving")]
+pub use action_reader::{pack_role_action, RoleActionBinding};
 
 /// Container magic (`UORLUT01`).
 pub const MAGIC: &[u8; 8] = b"UORLUT01";
@@ -328,6 +332,16 @@ const MAX_CONTEXT: usize = 243;
 const MAX_KEPT: usize = 8;
 const MAX_SWEEPS: u32 = 5;
 const EDGE_TYPES: usize = 5;
+
+#[derive(Clone, Copy)]
+enum ContainerSlot {
+    Artifact,
+    BareBase,
+    #[cfg(feature = "reader-serving")]
+    ActionReaderParent,
+    #[cfg(feature = "reader-serving")]
+    QuestionReaderParent,
+}
 
 const AXES: [u8; 512] = [
     0, 1, 2, 3, 4, 5, 6, 7, 12, 10, 1, 14, 0, 7, 3, 13, 15, 11, 6, 1, 5, 12, 10, 0, 2, 12, 8, 13,
@@ -1231,6 +1245,8 @@ pub struct IntegerDiscreteModel {
     /// The saved question reader (conjunction rows) this artifact carries.
     #[cfg(feature = "reader-serving")]
     question_reader: Option<question_reader::Carried>,
+    #[cfg(feature = "reader-serving")]
+    role_action: Option<action_reader::Carried>,
     assertion_arm: Option<crate::relation_retrieval::Arm>,
     tokenizer_sha256: Option<String>,
     shape: DiscreteLutShape,
@@ -1778,7 +1794,7 @@ fn read_onset_parent(bytes: &[u8]) -> Result<IntegerDiscreteModel> {
             "onset carrier requires its frozen paired-copy/1 parent",
         ));
     }
-    IntegerDiscreteModel::read_container(bytes, true)
+    IntegerDiscreteModel::read_container(bytes, ContainerSlot::Artifact)
 }
 
 fn validate_onset_bank(
@@ -1930,10 +1946,10 @@ impl IntegerDiscreteModel {
 
     /// Parse and validate a `UORLUT01` (`uor-r4.lut-discrete/1` or `uor-r4.lut-discrete-trunk/1`) byte buffer.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
-        Self::read_container(bytes, true)
+        Self::read_container(bytes, ContainerSlot::Artifact)
     }
 
-    fn read_container(bytes: &[u8], allow_role: bool) -> Result<Self> {
+    fn read_container(bytes: &[u8], slot: ContainerSlot) -> Result<Self> {
         if bytes.len() < 16 || &bytes[..8] != MAGIC {
             return Err(invalid("missing UORLUT01 magic"));
         }
@@ -1950,6 +1966,25 @@ impl IntegerDiscreteModel {
             schema: String,
         }
         let schema = serde_json::from_slice::<Schema>(encoded_header)?.schema;
+        // Check the immediate parent before dispatching to another reader.
+        #[cfg(feature = "reader-serving")]
+        match slot {
+            ContainerSlot::ActionReaderParent if schema != question_reader::SCHEMA => {
+                return Err(invalid(
+                    "role action reader needs one ordinary D11 question reader parent",
+                ));
+            }
+            ContainerSlot::QuestionReaderParent
+                if matches!(
+                    schema.as_str(),
+                    action_reader::SCHEMA | question_reader::SCHEMA
+                ) =>
+            {
+                return Err(invalid("nested question reader carrier"));
+            }
+            _ => {}
+        }
+        let allow_role = !matches!(slot, ContainerSlot::BareBase);
         if matches!(
             schema.as_str(),
             pair_rank::SCHEMA | pair_rank::CANDIDATE_SCHEMA
@@ -1958,6 +1993,10 @@ impl IntegerDiscreteModel {
         }
         if schema == rival_admission::SCHEMA {
             return rival_admission::read(bytes, encoded_header, end_header, allow_role);
+        }
+        #[cfg(feature = "reader-serving")]
+        if schema == action_reader::SCHEMA {
+            return action_reader::read(bytes, encoded_header, end_header, allow_role);
         }
         #[cfg(feature = "reader-serving")]
         if schema == question_reader::SCHEMA {
@@ -2041,7 +2080,7 @@ impl IntegerDiscreteModel {
             if hex::encode(Sha256::digest(state)) != env.state_sha256 {
                 return Err(invalid("count mixer digest mismatch"));
             }
-            let mut model = Self::read_container(base, false)?;
+            let mut model = Self::read_container(base, ContainerSlot::BareBase)?;
             if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
                 || model.artifact_sha256() != env.base_sha256
                 || model.tokenizer_sha256() != Some(env.tokenizer_sha256.as_str())
@@ -2140,7 +2179,7 @@ impl IntegerDiscreteModel {
             } else {
                 payload
             };
-            let mut model = Self::read_container(base, false)?;
+            let mut model = Self::read_container(base, ContainerSlot::BareBase)?;
             if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
                 || model.artifact_sha256() != envelope.base_sha256
                 || model.tokenizer_sha256() != Some(&envelope.tokenizer_sha256)
@@ -2550,6 +2589,8 @@ impl IntegerDiscreteModel {
             pair_rank: None,
             #[cfg(feature = "reader-serving")]
             question_reader: None,
+            #[cfg(feature = "reader-serving")]
+            role_action: None,
             assertion_arm: None,
             tokenizer_sha256: header.tokenizer_sha256,
             shape: header.shape,
@@ -2625,6 +2666,10 @@ impl IntegerDiscreteModel {
 
     /// Schema of the artifact loaded by this instance.
     pub fn artifact_schema(&self) -> &'static str {
+        #[cfg(feature = "reader-serving")]
+        if self.role_action.is_some() {
+            return action_reader::SCHEMA;
+        }
         if let Some(bindings) = self.pair_rank_bindings() {
             return bindings.geometry.schema();
         }

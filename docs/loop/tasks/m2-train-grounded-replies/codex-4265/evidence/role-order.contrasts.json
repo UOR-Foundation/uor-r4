@@ -1,0 +1,1392 @@
+{
+  "stock_to_token": {
+    "issued": 128,
+    "counts": {
+      "earlier": 16,
+      "later": 96,
+      "same_offset": 16
+    },
+    "transitions": [
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 2469,
+          "emitted": 261
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 14,
+          "expected": 2654,
+          "emitted": 267
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 14,
+          "expected": 2891,
+          "emitted": 278
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 14,
+          "expected": 796,
+          "emitted": 279
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 3394,
+          "emitted": 288
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 3052,
+          "emitted": 332
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "count": 16
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 279,
+          "emitted": 796
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 13,
+          "expected": 1711,
+          "emitted": 893
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 893,
+          "emitted": 1711
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 1972,
+          "emitted": 1717
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 13,
+          "expected": 1717,
+          "emitted": 1972
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 13,
+          "expected": 261,
+          "emitted": 2469
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 267,
+          "emitted": 2654
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 4,
+          "expected": 278,
+          "emitted": 2891
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 13,
+          "expected": 332,
+          "emitted": 3052
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 14,
+          "expected": 288,
+          "emitted": 3394
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 15,
+          "expected": 2469,
+          "emitted": 261
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 2654,
+          "emitted": 267
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 2891,
+          "emitted": 278
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 796,
+          "emitted": 279
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 12,
+          "expected": 3394,
+          "emitted": 288
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 16,
+          "expected": 3052,
+          "emitted": 332
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 14,
+          "expected": 279,
+          "emitted": 796
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 1711,
+          "emitted": 893
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 13,
+          "expected": 893,
+          "emitted": 1711
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 14,
+          "expected": 1972,
+          "emitted": 1717
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 1717,
+          "emitted": 1972
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 261,
+          "emitted": 2469
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 14,
+          "expected": 267,
+          "emitted": 2654
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 13,
+          "expected": 278,
+          "emitted": 2891
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "count": 16
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 332,
+          "emitted": 3052
+        },
+        "count": 3
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 4,
+          "expected": 288,
+          "emitted": 3394
+        },
+        "count": 3
+      }
+    ]
+  },
+  "stock_to_joint": {
+    "issued": 128,
+    "counts": {
+      "became_exact": 48,
+      "earlier": 16,
+      "later": 48,
+      "same_offset": 16
+    },
+    "transitions": [
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": null,
+        "count": 32
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 6
+      },
+      {
+        "before": {
+          "offset": 2,
+          "expected": 435,
+          "emitted": 259
+        },
+        "after": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "count": 16
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": null,
+        "count": 16
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 26,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 8
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 31,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 33,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 4
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "count": 16
+      }
+    ]
+  },
+  "token_to_joint": {
+    "issued": 128,
+    "counts": {
+      "became_exact": 48,
+      "later": 48,
+      "same_offset": 32
+    },
+    "transitions": [
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2469,
+          "emitted": 261
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2469,
+          "emitted": 261
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 15,
+          "expected": 2469,
+          "emitted": 261
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 15,
+          "expected": 2469,
+          "emitted": 261
+        },
+        "after": {
+          "offset": 31,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2654,
+          "emitted": 267
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2654,
+          "emitted": 267
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 2654,
+          "emitted": 267
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 2654,
+          "emitted": 267
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2891,
+          "emitted": 278
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 2891,
+          "emitted": 278
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 2891,
+          "emitted": 278
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 2891,
+          "emitted": 278
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 796,
+          "emitted": 279
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 796,
+          "emitted": 279
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 796,
+          "emitted": 279
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 796,
+          "emitted": 279
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 3394,
+          "emitted": 288
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 3394,
+          "emitted": 288
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 12,
+          "expected": 3394,
+          "emitted": 288
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 12,
+          "expected": 3394,
+          "emitted": 288
+        },
+        "after": {
+          "offset": 26,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 3052,
+          "emitted": 332
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 3052,
+          "emitted": 332
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 16,
+          "expected": 3052,
+          "emitted": 332
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 16,
+          "expected": 3052,
+          "emitted": 332
+        },
+        "after": {
+          "offset": 33,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "after": {
+          "offset": 0,
+          "expected": 2997,
+          "emitted": 617
+        },
+        "count": 16
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 279,
+          "emitted": 796
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 279,
+          "emitted": 796
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 279,
+          "emitted": 796
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 279,
+          "emitted": 796
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1711,
+          "emitted": 893
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1711,
+          "emitted": 893
+        },
+        "after": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 1711,
+          "emitted": 893
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 1711,
+          "emitted": 893
+        },
+        "after": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 893,
+          "emitted": 1711
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 893,
+          "emitted": 1711
+        },
+        "after": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 893,
+          "emitted": 1711
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 893,
+          "emitted": 1711
+        },
+        "after": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1972,
+          "emitted": 1717
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1972,
+          "emitted": 1717
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 1972,
+          "emitted": 1717
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 1972,
+          "emitted": 1717
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1717,
+          "emitted": 1972
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 1717,
+          "emitted": 1972
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 1717,
+          "emitted": 1972
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 1717,
+          "emitted": 1972
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 261,
+          "emitted": 2469
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 261,
+          "emitted": 2469
+        },
+        "after": {
+          "offset": 31,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 261,
+          "emitted": 2469
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 261,
+          "emitted": 2469
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 267,
+          "emitted": 2654
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 267,
+          "emitted": 2654
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 267,
+          "emitted": 2654
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 267,
+          "emitted": 2654
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 278,
+          "emitted": 2891
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 278,
+          "emitted": 2891
+        },
+        "after": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 278,
+          "emitted": 2891
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 278,
+          "emitted": 2891
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "after": {
+          "offset": 0,
+          "expected": 617,
+          "emitted": 2997
+        },
+        "count": 16
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 332,
+          "emitted": 3052
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 332,
+          "emitted": 3052
+        },
+        "after": {
+          "offset": 33,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 332,
+          "emitted": 3052
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 13,
+          "expected": 332,
+          "emitted": 3052
+        },
+        "after": {
+          "offset": 30,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 288,
+          "emitted": 3394
+        },
+        "after": null,
+        "count": 1
+      },
+      {
+        "before": {
+          "offset": 4,
+          "expected": 288,
+          "emitted": 3394
+        },
+        "after": {
+          "offset": 26,
+          "expected": 1,
+          "emitted": 2997
+        },
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 288,
+          "emitted": 3394
+        },
+        "after": null,
+        "count": 2
+      },
+      {
+        "before": {
+          "offset": 14,
+          "expected": 288,
+          "emitted": 3394
+        },
+        "after": {
+          "offset": 28,
+          "expected": 1,
+          "emitted": 617
+        },
+        "count": 1
+      }
+    ]
+  }
+}

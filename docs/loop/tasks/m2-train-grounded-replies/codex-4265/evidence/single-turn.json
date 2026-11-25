@@ -1,0 +1,25 @@
+{
+  "script_id": "2c1f15f0776c442e5a53edb94af35f02b7e18d5af37b956df439260fbdfa0ffd",
+  "arm": "joint",
+  "entrypoint": "--say with literal final user message on spent script",
+  "exact_ids": true,
+  "plain_identical": true,
+  "uses_learned": true,
+  "stop": "eos",
+  "steps": 45,
+  "value_sources": [
+    11,
+    27,
+    11,
+    27
+  ],
+  "plain_sha256": "db3dd50efa59eb9b1ab058ec57e532eb986b0ad1f0430b09dd41d785b87627b8",
+  "trace_sha256": "4186fefafb302fb6a06fed3e89cd44cec3920d4d969fa1a624915fdaf8da7593",
+  "same_prompt_raw_ids": {
+    "matched": true,
+    "same_steps": true,
+    "has_learned_trace": false,
+    "selection": "saved",
+    "steps": 27
+  }
+}

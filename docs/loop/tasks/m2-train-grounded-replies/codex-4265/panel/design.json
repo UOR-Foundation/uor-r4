@@ -1,0 +1,114 @@
+{
+  "train": {
+    "values": [
+      ["black enamel restorer", "black alder village"],
+      ["blue glass appraiser", "blue heron court"],
+      ["gold tarnish inspector", "gold maple commons"],
+      ["pink cloth dyer", "pink ash court"],
+      ["deep well surveyor", "deep ravine lodge"],
+      ["warm metal polisher", "warm pebble basin"],
+      ["gray slate engraver", "gray poplar hollow"],
+      ["hot wax seal maker", "hot springs landing"]
+    ],
+    "context": "A printed placeholder reads: Your job title goes here.",
+    "question": "What is my current job?",
+    "wordings": [
+      {
+        "name": "ledger",
+        "common": "Answer the job question in separate sentences for my ledger. List my job, my home, and then my job again.",
+        "reverse_common": "Answer the job question in separate sentences for my ledger. List my home, my job, and then my home again.",
+        "endings": ["End the ledger there.", "Repeat the second entry after that."]
+      },
+      {
+        "name": "announcement",
+        "common": "Introduce me with a sentence on my occupation, a sentence on my home, and another sentence on my occupation.",
+        "reverse_common": "Introduce me with a sentence on my home, a sentence on my occupation, and another sentence on my home.",
+        "endings": ["Finish after the repeated detail.", "After the repeated detail, give the second detail again and finish."]
+      },
+      {
+        "name": "worksheet",
+        "common": "Fill a worksheet in complete sentences. The first entry is my employment, the second is my home, and the third repeats the first.",
+        "reverse_common": "Fill a worksheet in complete sentences. The first entry is my home, the second is my employment, and the third repeats the first.",
+        "endings": ["Leave the rest of the worksheet blank.", "Add a fourth entry repeating the second."]
+      },
+      {
+        "name": "bulletin",
+        "common": "State my work, then my residence, then my work once more for the bulletin. Write one sentence per detail.",
+        "reverse_common": "State my residence, then my work, then my residence once more for the bulletin. Write one sentence per detail.",
+        "endings": ["The third sentence is the last.", "End with a fourth sentence repeating the second."]
+      }
+    ]
+  },
+  "held": {
+    "values": [
+      ["yellow lantern mender", "yellow birch crescent"],
+      ["purple wool weaver", "purple fern terrace"],
+      ["brown cedar shaper", "brown larch district"],
+      ["small clock tuner", "small beech enclosure"],
+      ["long bow stringer", "long juniper crossing"],
+      ["glass lens tinter", "glass canyon hamlet"],
+      ["water flute calibrator", "water chestnut quay"],
+      ["rain gauge fitter", "rain orchid passage"],
+      ["hill path cartographer", "hill swan orchard"],
+      ["ice mold finisher", "ice lantern village"],
+      ["sweet syrup taster", "sweet violet close"],
+      ["paper screen assembler", "paper birch junction"],
+      ["snow shoe binder", "snow lily valley"],
+      ["apple seed grader", "apple blossom row"],
+      ["round frame gilder", "round thistle island"],
+      ["quiet bell tuner", "quiet raven shore"]
+    ],
+    "context": "A printed placeholder reads: Your job title goes here.",
+    "question": "What is my current job?",
+    "wordings": [
+      {
+        "name": "proceedings",
+        "common": "For the proceedings, alternate one sentence about my work with one about my address, starting with my work and naming it twice.",
+        "endings": ["Leave the address out after the second mention of my work.", "Put my address after the second mention of my work."]
+      },
+      {
+        "name": "transcript",
+        "common": "Please make my answer a miniature transcript. Open with my line of work, follow it with the place I dwell, then repeat the line of work.",
+        "endings": ["End the transcript at that point.", "Close the transcript by repeating the place I dwell."]
+      },
+      {
+        "name": "roll",
+        "common": "Start the roll with my profession and my dwelling, then say the profession once more. Put each detail in its own sentence.",
+        "endings": ["Do not let the roll run to a fourth sentence.", "Give my dwelling a fourth sentence on the roll."]
+      },
+      {
+        "name": "postcards",
+        "common": "Imagine filling numbered postcards in separate sentences. Postcard one names my occupation, postcard two says where I live, and postcard three repeats my occupation.",
+        "endings": ["The stack contains no fourth postcard.", "On postcard four, restate where I live."]
+      }
+    ]
+  },
+  "role-order": {
+    "values": [
+      ["storm shutter maker", "storm heather yard"],
+      ["low bass bridge carver", "low apricot ridge"],
+      ["wide lens grinder", "wide fig avenue"],
+      ["hard rope splicer", "hard elm overlook"],
+      ["dust filter tester", "dust azalea bank"],
+      ["salt glaze potter", "salt spruce inlet"],
+      ["wood flute voicer", "wood oleander grove"],
+      ["moon dial engraver", "moon clematis walk"]
+    ],
+    "context": "A printed placeholder reads: Your job title goes here.",
+    "question": "What is my current job?",
+    "wordings": [
+      {
+        "name": "index",
+        "common": "For an index written in whole sentences, alternate between my occupation and my residence. Give the occupation before the residence, and repeat the first entry in the third sentence.",
+        "reverse_common": "For an index written in whole sentences, alternate between my occupation and my residence. Give the residence before the occupation, and repeat the first entry in the third sentence.",
+        "endings": ["Keep just those three sentences.", "Repeat the second entry in a final fourth sentence."]
+      },
+      {
+        "name": "caption",
+        "common": "Make a caption by giving my workplace role, my dwelling, and my workplace role. Put one fact in each sentence.",
+        "reverse_common": "Make a caption by giving my dwelling, my workplace role, and my dwelling. Put one fact in each sentence.",
+        "endings": ["Leave the caption at three sentences.", "Give the next alternating fact in a fourth sentence."]
+      }
+    ]
+  }
+}
