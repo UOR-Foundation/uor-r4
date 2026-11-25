@@ -35,9 +35,11 @@ pub mod bind;
 pub mod flat;
 pub mod free;
 mod ordinary;
+mod ordinary_cursor;
+mod ordinary_role;
 pub mod saved;
 pub mod trained;
-pub use ordinary::{ReaderReply, ReaderSelection};
+pub use ordinary::{ReaderReply, ReaderSelection, ReaderTurn};
 
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(format!("conjunction: {}", message.into()))
@@ -1680,13 +1682,20 @@ impl Asked {
         let mut tokens = prompt.to_vec();
         let mut cursor = None;
         let mut history = History::default();
+        let mut value_cursor = ordinary_cursor::ValueCursor::default();
         while tokens.len() - start < limit {
             let at = self.place(&self.stand, &tokens, start, cursor);
+            let step_forms = if tokens.len() == start {
+                recording.opening_forms.unwrap_or(forms)
+            } else {
+                forms
+            };
             if self.dump {
-                trace.extend(self.rows_at(forms, &history, &at, empty));
+                trace.extend(self.rows_at(step_forms, &history, &at, empty));
             }
-            let held = self.answer(forms, &history, &at, empty, &mut missed);
-            let named = match held {
+            let held = self.answer(step_forms, &history, &at, empty, &mut missed);
+            let mut agreed = false;
+            let proposal = match held {
                 Some((named, index, hit)) => {
                     let row = if hit.own { "own" } else { "shared" };
                     trace.push(format!(
@@ -1694,33 +1703,45 @@ impl Asked {
                         named.by,
                         at.ahead()
                     ));
-                    match recording.selection {
-                        ReaderSelection::Saved => named,
-                        ReaderSelection::PairAgreement => {
-                            ordinary::pair_agreement(ladder, &at, named).unwrap_or(named)
-                        }
-                    }
+                    let resolved = (recording.selection != ReaderSelection::Saved)
+                        .then(|| ordinary::pair_agreement(ladder, &at, named))
+                        .flatten();
+                    agreed = resolved.is_some();
+                    Some(resolved.unwrap_or(named))
                 }
                 None => {
                     let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
-                    let Some(token) = ladder.next(seen, true) else {
-                        break;
-                    };
-                    trace.push("ladder".into());
-                    Named {
+                    ladder.next(seen, true).map(|token| Named {
                         token,
                         source: None,
                         by: Entry::Empty,
-                    }
+                    })
                 }
             };
+            let (named, event) = if let Some(input) = recording.cursor_input {
+                let (read, event) = value_cursor.step(input, &at, proposal, agreed);
+                (read, Some(event))
+            } else {
+                (proposal, None)
+            };
+            let Some(named) = named else { break };
+            if held.is_none() {
+                trace.push("ladder".into());
+            }
             if let Some(words) = recording.words.as_deref_mut() {
-                step_words(words, forms, held, empty, &history, &at, named);
+                step_words(words, step_forms, held, empty, &history, &at, named);
             }
             if let Some(steps) = recording.steps.as_deref_mut() {
-                steps.push(ordinary::observe_step(
-                    self, ladder, forms, held, empty, &history, &at, named,
-                ));
+                let mut step = ordinary::observe_step(
+                    self, ladder, step_forms, held, empty, &history, &at, named,
+                );
+                if let Some(event) = event {
+                    step["agreement"] = serde_json::json!(agreed);
+                    step["ordinary_cursor"] = serde_json::json!(event);
+                    step["before_cursor"] =
+                        serde_json::json!(proposal.map(|read| (read.token, read.source)));
+                }
+                steps.push(step);
             }
             cursor = named.source;
             history.push(named.token, cursor);

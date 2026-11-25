@@ -10,7 +10,7 @@
 use super::*;
 use std::sync::Arc;
 use uor_r4_reader_runtime::conjunction::saved::Reader;
-use uor_r4_reader_runtime::conjunction::{ReaderReply, ReaderSelection};
+use uor_r4_reader_runtime::conjunction::{ReaderReply, ReaderSelection, ReaderTurn};
 
 pub(super) const SCHEMA: &str = "uor-r4.lut-discrete-question-reader/1";
 
@@ -119,13 +119,42 @@ impl IntegerDiscreteModel {
         selection: ReaderSelection,
         observe: bool,
     ) -> Result<ReaderReply> {
+        self.question_reply_on_turn(prompt, limit, selection, observe, None)
+    }
+
+    /// Read the requested turn against its original serialized user range.
+    pub fn question_reply_on_turn(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: ReaderSelection,
+        observe: bool,
+        turn: Option<&ReaderTurn>,
+    ) -> Result<ReaderReply> {
         let reader = self
             .question_reader()
             .ok_or_else(|| invalid("this artifact carries no question reader"))?;
         if prompt.iter().any(|&id| id >= reader.vocabulary) {
             return Err(invalid("a prompt id is past the vocabulary"));
         }
-        Ok(reader.reply_selected(prompt, limit, selection, observe))
+        if selection.needs_turn() {
+            let frame =
+                turn.ok_or_else(|| invalid("this read policy requires a framed user message"))?;
+            if prompt.get(frame.user_content.clone()).is_none()
+                || [
+                    frame.period,
+                    frame.other_sentence_ends[0],
+                    frame.other_sentence_ends[1],
+                ]
+                .iter()
+                .any(|&word| word >= reader.vocabulary)
+                || frame.other_sentence_ends.contains(&frame.period)
+                || frame.other_sentence_ends[0] == frame.other_sentence_ends[1]
+            {
+                return Err(invalid("invalid question reader turn boundaries"));
+            }
+        }
+        Ok(reader.reply_on_turn(prompt, limit, selection, observe, turn))
     }
 }
 

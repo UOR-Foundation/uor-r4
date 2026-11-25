@@ -1,0 +1,34 @@
+{
+  "roles": {
+    "values": [
+      ["red wire braider", "red willow point"],
+      ["orange reed cutter", "orange fern ridge"],
+      ["silver bead sorter", "cedar brook terrace"],
+      ["brass foil stamper", "maple creek meadow"]
+    ],
+    "wordings": [
+      {"name":"current", "style":"acquisition", "facts":["My current job is","I currently live in"], "questions":["What job do I have now?","Where is my home at present?"]},
+      {"name":"specific", "style":"acquisition", "facts":["My current job is","I currently live in"], "questions":["What is my present job?","Where do I live these days?"]},
+      {"name":"short", "style":"paraphrase", "facts":["I work as","My home is"], "questions":["Which occupation?","Which residence?"]},
+      {"name":"recall", "style":"paraphrase", "facts":["My job is","I live in"], "questions":["Remind me what I do for work.","Remind me where I am based."]}
+    ]
+  },
+  "long": {
+    "values": [
+      ["gray rope maker", "gray spruce shore"],
+      ["green lens grinder", "green lake bluff"],
+      ["white cloth folder", "white oak inlet"],
+      ["black dye mixer", "black sand valley"],
+      ["blue bell caster", "green pine island"],
+      ["pink scarf weaver", "brown birch basin"],
+      ["yellow tile cutter", "purple rose field"],
+      ["red key cutter", "silver elm ford"]
+    ],
+    "wordings": [
+      {"name":"ordered-return", "common":"First answer the question below. State my home in the next sentence and repeat my original job in the third sentence.", "stop":"The repeat of my job ends the reply.", "home":"Repeat my first stated home in sentence four and finish."},
+      {"name":"separate-statements", "common":"Write separate sentences for my occupation, my residence, and the occupation I gave at the start, in that order.", "stop":"End immediately after saying my occupation for the second time.", "home":"After mentioning my occupation a second time, give my original home once more in its own sentence and end."},
+      {"name":"sequence", "common":"Put my current job first and my current home second. Make the third sentence a return to my original job.", "stop":"Finish there, at the end of the job restatement.", "home":"Finish with a fourth sentence returning to the first home I gave."},
+      {"name":"recap", "common":"Answer the question about my job, add one sentence about where I live, and use a new sentence to state the original job again.", "stop":"Stop as soon as the second job sentence is complete.", "home":"Follow the second job sentence with one more sentence for the original home and stop."}
+    ]
+  }
+}

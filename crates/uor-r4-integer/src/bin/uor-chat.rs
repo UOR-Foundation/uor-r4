@@ -35,7 +35,7 @@ const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
 use uor_r4_integer::{IntegerError, Result};
 #[cfg(feature = "reader-serving")]
-use uor_r4_reader_runtime::conjunction::ReaderSelection;
+use uor_r4_reader_runtime::conjunction::{ReaderSelection, ReaderTurn};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -396,6 +396,14 @@ fn print_usage() {
     eprintln!("      --question-reader-pair-agreement  experimental pointer agreement for a carried reader");
     #[cfg(feature = "reader-serving")]
     eprintln!(
+        "      --question-reader-role   acquire the opening form from the final user question"
+    );
+    #[cfg(feature = "reader-serving")]
+    eprintln!(
+        "      --question-reader-cursor advance an authenticated physical value through its period"
+    );
+    #[cfg(feature = "reader-serving")]
+    eprintln!(
         "      --question-reader-trace  record initial and retry decode steps for a carried reader"
     );
     #[cfg(feature = "p1-count-serving")]
@@ -657,7 +665,17 @@ fn parse_cli_args() -> CliArgs {
             "--contextual-source-trace" => args.contextual_source_trace = true,
             #[cfg(feature = "reader-serving")]
             "--question-reader-pair-agreement" => {
-                args.question_reader_selection = ReaderSelection::PairAgreement;
+                if args.question_reader_selection == ReaderSelection::Saved {
+                    args.question_reader_selection = ReaderSelection::PairAgreement;
+                }
+            }
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-role" => {
+                args.question_reader_selection = args.question_reader_selection.with_role()
+            }
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-cursor" => {
+                args.question_reader_selection = args.question_reader_selection.with_cursor()
             }
             #[cfg(feature = "reader-serving")]
             "--question-reader-trace" => args.question_reader_trace = true,
@@ -2146,6 +2164,34 @@ mod tests {
 }
 
 #[cfg(feature = "reader-serving")]
+fn question_reader_turn(
+    selection: ReaderSelection,
+    tokenizer: &ByteBpeTokenizer,
+    range: Option<std::ops::Range<usize>>,
+    suffix_start: usize,
+) -> Result<Option<ReaderTurn>> {
+    if !selection.needs_turn() {
+        return Ok(None);
+    }
+    let range = range
+        .ok_or_else(|| IntegerError::Invalid("the reader needs nonempty user content".into()))?;
+    let punctuation = |text: &str| -> Result<u32> {
+        let ids = tokenizer.encode(text);
+        match ids.as_slice() {
+            [id] if tokenizer.decode_bytes(&ids) == text.as_bytes() => Ok(*id),
+            _ => Err(IntegerError::Invalid(format!(
+                "reader delimiter {text:?} is not atomic in the bound tokenizer"
+            ))),
+        }
+    };
+    Ok(Some(ReaderTurn {
+        user_content: (suffix_start + range.start)..(suffix_start + range.end),
+        period: punctuation(".")?,
+        other_sentence_ends: [punctuation("?")?, punctuation("!")?],
+    }))
+}
+
+#[cfg(feature = "reader-serving")]
 fn run_discrete_question_script(
     cli: &CliArgs,
     model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
@@ -2186,17 +2232,25 @@ fn run_discrete_question_script(
     let mut completed_turns = 0;
     for turn in &script.turns {
         let has_history = completed_turns > 0;
-        history.extend(encoder.encode_user_prefix(&turn.user, has_history).tokens);
+        let (suffix, range) = encoder.encode_user_prefix_with_range(&turn.user, has_history);
+        let frame = question_reader_turn(
+            cli.question_reader_selection,
+            &tokenizer,
+            range,
+            history.len(),
+        )?;
+        history.extend(suffix.tokens);
         if history.len() > model.shape().context as usize {
             return Err(IntegerError::Invalid(
                 "discrete script exceeds model context".into(),
             ));
         }
-        let response = model.question_reply_selected(
+        let response = model.question_reply_on_turn(
             &history,
             cli.max_tokens,
             cli.question_reader_selection,
             cli.question_reader_trace,
+            frame.as_ref(),
         )?;
         let reply = response.tokens;
         let visible = reply.strip_suffix(&[protocol.eos_id]);
@@ -2325,6 +2379,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         return Err(IntegerError::Invalid(format!("{} requires reader-serving", path.display())));
     }
     let mut text_mode = None;
+    #[cfg(feature = "reader-serving")]
+    let mut reader_turn = None;
     let encoded;
     let prompt = if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
         let bytes = std::fs::read(path)?;
@@ -2332,14 +2388,19 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         let tokenizer = discrete_text_tokenizer(&model, &bytes, &digest)?;
         let protocol = DialogueProtocol::literal_roles_version(&tokenizer, cli.protocol)
             .map_err(|e| IntegerError::Invalid(e.to_string()))?;
-        encoded = protocol
+        let (suffix, _range) = protocol
             .bind(&tokenizer)
             .map_err(|e| IntegerError::Invalid(e.to_string()))?
-            .encode_assistant_prefix(&[Message {
-                role: "user",
-                content: text,
-            }])
-            .tokens;
+            .encode_user_prefix_with_range(text, false);
+        #[cfg(feature = "reader-serving")]
+        {
+            reader_turn =
+                question_reader_turn(cli.question_reader_selection, &tokenizer, _range, 1)?;
+        }
+        let mut ids = Vec::with_capacity(1 + suffix.tokens.len());
+        ids.push(protocol.bos_id);
+        ids.extend(suffix.tokens);
+        encoded = ids;
         text_mode = Some((tokenizer, protocol, digest));
         encoded.as_slice()
     } else {
@@ -2425,11 +2486,12 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let mut generated_ids = Vec::with_capacity(decode_tokens);
     #[cfg(feature = "reader-serving")]
     let (decode_tokens, mut generated_ids, question_reader_trace) = if carried_question_reply {
-        let response = model.question_reply_selected(
+        let response = model.question_reply_on_turn(
             prompt,
             decode_tokens,
             cli.question_reader_selection,
             cli.question_reader_trace,
+            reader_turn.as_ref(),
         )?;
         (0, response.tokens, response.trace)
     } else {
