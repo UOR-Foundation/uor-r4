@@ -1,0 +1,11 @@
+# TRAIN fold diagnosis
+
+Run `bash fold-pairs.sh COMPLETED_FIT diagnosis-NAME` on Wick. It reads the registered TRAIN teacher, each mode's family-excluded replay and the recorded fit. It checks the train and aggregate report hashes from the fit configuration, joins rows by exact case ID and checks its reconstructed strict and pair counts against the registered report. The output remains under the run root. It does not execute a model or read a fresh split.
+
+[The scorer](../learner/src/fit.rs) groups whole-route opening distances by physical source. The phased opening comparison uses the two role representatives. Both release comparisons use the two horizon distances for the labelled first role. The conditional release counts use the independent teacher witness of the first three physical periods. The operational counts require the selected path to authenticate and keep unreached cases in the full denominator.
+
+For each opposite pair, the diagnosis reports whether the relevant two class distances are identical, whether both labels win, whether the winners swap in the wrong direction, whether both members choose one common class, and whether either member ties. The other axis stays fixed by the panel and its two results are reported separately.
+
+Compile `trajectory.rs` and `projection-support.rs` with Rust edition 2021 to inspect archived [readback words](../learner/src/packet.rs). The former reads the fold-specific `device.words` file at `replay_index` from the join and prints token IDs and physical addresses by emitted offset. The latter reads the fit's `projection.words` at a zero-based TRAIN teacher row and locates all minimum-L1 window offsets for a recorded prototype. A width of zero denotes the whole instruction. Prototype coordinates and selected width are in `fit-words.json`. The serialized projection layout and the [scoring operator](../../../../../../crates/uor-r4-integer/src/role_action/instruction.rs) specify the metric.
+
+`source-ambiguity.jq` independently enumerates period-terminated hits for the two signed copy signatures on the spent TRAIN tapes. It preserves all issued rows and reports duplicated signatures and their physical source/period offsets, using the frozen [declaration resolution rule](../../../../../../crates/uor-r4-integer/src/role_action.rs).
