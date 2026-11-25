@@ -23,3 +23,10 @@ Original paths in historical manifests record what Wick used during the measured
 ## Signed-control readback
 
 The original result was supplemented by a direct recount of the signed recovered controls at the repeated job and fourth-home opening. Both first and retry show 128/128 refused generated job proposals, 128 source-less job entries and 56 home openings with all three words source-less. The source-correct intervention used a genuinely addressed lead on all 64 fourth requests. [Signed raw-word census](evidence/signed-provenance.json) · [Census reader](signed-provenance.jq) · [Controlled fourth-opening census](evidence/fourth-followup.json)
+
+
+## Verified compact result
+
+The private dataset holds three files at revision `baf7a62e28cd3fdebc0d18e104e6493b13238c24`, totaling 121,797 bytes. The 119,401-byte `measured.tar.zst` contains the checked study, raw-word readback code and compact tables from Git revision `3b93d5176789751a5a4ca3e7ba10ddb83abdbe7f`. The full runnable bundle is on Wick. [Pinned result directory](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/baf7a62e28cd3fdebc0d18e104e6493b13238c24/results/codex/repeated-value-third-release-20261125-852f51f33)
+
+Wick downloaded all three pinned files, compared them with their originals, extracted the packet and verified the published manifest and the supplementary filename controls. Every earlier measured evidence file remained byte-identical, and the added signed-control census matched the separate raw-word readback. The measured packet SHA-256 is `50f457ec7b5df6d7463209f34a06956db3949dce0dba1007c80c5faee6f2ae11`. The checksum file SHA-256 is `4afcb3ddc50709ccd2c3f50be6d400acb3fd21a8267a43e858baa9163e681175`. [Pinned checksums](https://huggingface.co/datasets/caseyallard/uor-r4-store/resolve/baf7a62e28cd3fdebc0d18e104e6493b13238c24/results/codex/repeated-value-third-release-20261125-852f51f33/SHA256SUMS) · [Wick archive identity](evidence/archive-identity.sha256)
