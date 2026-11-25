@@ -158,3 +158,12 @@ The candidate as built cannot answer a reworded question from a held row,
 so a fresh draw would measure its pair rows and copy read. A reader that
 writes under the wide-gap forms it keeps would be another candidate, not
 this one, and it would have been shaped on development panels. [claude]
+
+After the owner's "Count empty forms" (row 115), no line above was changed.
+For the approver, not reviewed: 13,695 of the 23,419 forms `hwarq` keeps
+hold no row (12,052 of 16,636 token forms), and 12,882 of those are never
+among the first six kept forms of any TRAIN turn, which is all TRAIN writes
+under. So the empty forms of row 114 are the rule and not six odd ones. This
+is a count on TRAIN and the reader alone; how often a fresh prompt is read
+under an empty form is not measured. 813 empty forms are among some turn's
+first six and the reason is not traced. [claude]

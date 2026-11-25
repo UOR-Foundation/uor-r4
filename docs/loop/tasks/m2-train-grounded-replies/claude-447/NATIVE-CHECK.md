@@ -625,3 +625,52 @@ The four expectations stand as written. The second run is
 an unrelated line of the probe on the laptop; the file was restored from the
 commit and the change made again with the editor, nothing of it reached
 wick.
+
+### Second read of the census: result
+
+Run `runs/c447/census2` on wick (conjunction-probe-v90 `6ec9b08b15c4`, 94
+conjunction tests pass, host only). `hwarq` `d00b5e4a1965` beside trunk
+tables `05df76adf882`, against `data/m2fmt/tokens.u16` `bfbf581256a1` and
+`response_mask.u8` `89e0732b5858`: 1,637,594 tokens, 60,000 replies (20,000
+runs of targets and 40,000 told turns' EOS). Every reply's turn has a kept
+form past its first six.
+
+The census passes its own check: no kept form with a row is absent from
+every turn's first six, and every kept form is met by some turn.
+
+Kept forms 23,419: 16,636 token forms, 6,783 open forms, no class form.
+
+| kind | kept | hold no row | met only past the first six | among some turn's first six, still no row |
+|---|---|---|---|---|
+| token | 16,636 | 12,052 | 11,914 | 138 |
+| open | 6,783 | 1,643 | 968 | 675 |
+| all | 23,419 | 13,695 | 12,882 | 813 |
+
+Token forms by gap (kept, no row): 0: 34, 0; 1: 815, 473; 2: 808, 569;
+3: 860, 510; 4: 895, 653; 5: 975, 677; 6: 1,075, 769; 7: 1,294, 900;
+8: 1,520, 1,109; 9: 1,727, 1,315; 10: 1,989, 1,536; 11: 2,316, 1,750;
+12: 2,328, 1,791. Open forms by tail kept (kept, no row): 0: 1,192, 240;
+1: 1,090, 192; 2: 941, 78; 3: 674, 3; 4: 287, 0; 5: 59, 0; 6: 43, 4;
+7: 35, 4; 8: 2,462, 1,122.
+
+The six forms the reworded `job` turn is read under (5907, 6202, 7120,
+8835, 9306, 11977): 0 rows each, among the first six of 0 TRAIN turns, past
+them in 1,682 TRAIN turns each.
+
+Expectations: 1 held. 2 failed in part: no kept form is met by no turn, but
+813 kept forms (138 token, 675 open) are among some TRAIN turn's first six
+and hold no row. 3 held. 4 held: 12,052 of 16,636 token forms hold no row.
+
+So row 114's inference is confirmed for the six forms and for 12,882 of the
+13,695 kept forms without a row: TRAIN counts every form of a turn in the
+first pass, keeps those seen 8 times, and writes a reply under the first six
+kept forms of its turn only, so a kept form that is never among a turn's
+first six is never written to. Even a gap of one token is mostly empty (473
+of 815).
+
+Not traced: why 813 kept forms are among a turn's first six and hold no
+row (the census counts where TRAIN would list a form, it does not run the
+write; the third pass and the free update were not read). Not measured:
+how often a prompt of any panel is read under a form without a row, beyond
+the `job` turn of row 114. No unit test of `form_census`. One reader, one
+TRAIN stream.
