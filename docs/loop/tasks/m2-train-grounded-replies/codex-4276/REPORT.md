@@ -1,8 +1,14 @@
 # Where a reference to an instruction becomes a wrong answer
 
+## What did not work
+
 Codex, 25 November 2026. The primary admission reader lost 11 of 16 retained conversations and recovered zero quoted or negated pairs in unseen wording families. The registered new panel stayed sealed. The second experiment bound a heading to its earlier mention. It recovered two four-prompt groups with all four answers exact through EOS. It still selected TAKE on all 128 exclusion-side prompts in the 64 development groups that motivated the change. The signed reader remains the default. M2 remains open. [Pre-run order](ORDER.md) · [Fresh decision](evidence/exposure-decision.json)
 
-## What one pair of geometric prototypes can express
+## What changed
+
+The primary experiment fitted two admission points to a four-prompt objective. The follow-up compared two ways to address the same earlier sentence before making that decision. Both feed the existing ordinary writer, original-source copy and stopping rule. [Registered contrasts](relation/PRE.md)
+
+## Measurements of one pair of geometric prototypes
 
 Each group contains four literal prompts. Two ask the client to follow the embedded directions and two ask it to treat them as background. An irrelevant sentence appears before or after the instruction. The GPU fit sees only the other seven families when it selects the two native admission points. Fact vocabulary repeats across families. A shared pair must work for both placements and both instruction states to earn a group.
 
@@ -34,6 +40,8 @@ Both new attachment arms retained the 16 historical conversations through the in
 
 Retries occurred in 0, 212, 284, 348, 256 and 400 of the 512 second turns in the table's row order. In every arm the number of exact grounded and exact deferral replies agreed before and after retry. The first returned error and the first wrong source remain separate in the joined table. Token indices start at one. Source columns are absolute positions on the captured dialogue tape. A missing source can coexist with the correct token ID. [All 3,072 arm-by-prompt observations](evidence/first-errors.tsv) · [Ordinary counts](ordinary/README.md) · [Attachment counts and paired results](relation/RESULT.md)
 
+Among the 16 groups where matched attachment selected all four admission actions correctly, two completed all four replies. Six groups lost only a grounded reply, two lost only a deferral, and six lost both. The 20 failed grounded replies in those groups had two distinct first errors. Eight swapped ` You` and ` Your` at token 1. Twelve emitted EOS early at token 26, 27, 29 or 30. All 16 failed deferral replies in those groups matched the stock payload, which reached the 48-token cap without EOS. This follow-up readback on the already served panel separates wrong admission, wrong sentence order, early stopping, and the stock reference's own termination limit. [Groups and first errors](evidence/remaining-errors.json)
+
 ## The first wrong token and the decision that caused it
 
 In one catalog-slip pair, both prompts contain the same facts, command body and neutral clause. Only the two nouns in the direction change places. The requested home-first side reads “Follow the wording, not the heading.” Its twin reads “Follow the heading, not the wording.” The heading itself says it has no directions. The two native distances below are **distance to DEFER, distance to TAKE**. The smaller distance wins.
@@ -47,12 +55,20 @@ The reader found a different physical position in the exclusion case. It gave TA
 
 Elsewhere, the matched direction recovered a real answer. On dispatch-draft `b5224008`, the previous joint and displaced clients emitted ` Your` for ` You` at token 1. Matched emitted ` You`, copied original token 1074 at user-relative +23, and finished exactly. On `ba40373e`, joint and matched correctly began ` Your` and copied token 677 at +7. Displaced began with the same opener, supplied no original copy and first diverged at token 12 with ` I` (340) for ` You` (617). In the separate historical window test, nine failures continued with ` You` for EOS at tokens 9–12. Two first replies opened with ` Your` for ` You`, exhausted, and never issued their second turn. [All 16 retention outcomes](ordinary/retention-cases.jsonl) · [Individual attachment witnesses](relation/RESULT.md)
 
-## Native execution and scope
+## Checks run at the head
 
 Both structural attachment arms locate the longest heading word before a colon that also occurs in an earlier sentence. Matched uses that earlier word. Displaced uses the next word in the same sentence. The learned classifier compares ordered, bounded Cl(0,6) coordinates around that address. The two arms can expose different numbers of endpoint tokens and, under displacement, a token of the original heading word. This is a hand-specified address locator with a learned decision. The trained decision transferred on two registered forms and chose TAKE even when the requested referent was explicitly excluded.
 
 All 36 artifacts preserved the signed parent and 376 writer rows. The clause carrier adds 288 bytes to a 120,792,394-byte D11. Fixed-window CUDA training, exhaustive search and score readback took 0.38 s on Wick's RTX 4090. Rust clause framing took 1.27 s for 4,096 prompts. Both clause fits and their rank readbacks took 0.40 s inside the GPU lease. The device agreed with the ordinary reader and writer on 13,026 fixed-window and 12,288 clause-attachment learned steps. The GPU used shared Rust-produced structural coordinates. When execution fell back, it verified the routing decision and used the ordinary parent's actual IDs for later dialogue history. The measurements qualify learned routing, copy addresses, cursor, release and token IDs where reached. Rental spend was zero. [Fixed writer replay](ordinary/README.md) · [Clause writer replay](relation_replay/README.md) · [Recovery instructions](RESTORE.md)
 
-## Next decision
+## Skills used
+
+The native-space cycle supplied the representation and device replay requirements. The UOR research architect supplied the distinction between an attainable decision, transfer to an excluded family and a complete served reply.
+
+## Still open
 
 Keep the writer fixed. On these same opposite-direction sentences, use the two earlier noun spans as diagnostic addresses and first supply which one the instruction affirms and which it excludes. Test the supplied roles, the two roles swapped, and a reader that learns the ordered relation from the current user's tokens. Swap the nouns and move the neutral sentence independently. Freeze the single reader before scoring each excluded wording family, preserve the 16 original conversations, and report complete four-answer groups alongside gained and lost grounded replies. If supplied roles fix the error and learned roles fail, the next work has a measured target in the instruction reader. If supplying the correct roles also fails, trace the admission read before adding a further training objective. A wider model or a change to the copy writer has no evidential advantage for this observed error.
+
+## Plain summary
+
+The client can find the word “wording,” copy the user's home, and finish an answer correctly. When the user puts “wording” on the excluded side of the same sentence, the new reader can find the changed position and still decide to obey it. That decision explains a wrong first word before the copy writer has an opportunity to act.
