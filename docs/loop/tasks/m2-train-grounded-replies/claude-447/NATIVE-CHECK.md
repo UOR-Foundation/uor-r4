@@ -1620,3 +1620,38 @@ value" is read from the slots, not from the panel's construction; the
 held pointers that name nothing or another id; third and s panels;
 `anchor_of` has no unit test; one seed. Development panels read many
 times; no count here is a milestone number.
+
+## Where the anchor tokens stand: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Place the tokens". Row 124 left open where tokens
+1541, 2097, 349 and 463 stand in the question and the facts, and how the
+swapped panel differs from the same panel.
+
+No source change: a jq read on wick of the panel files (ids) joined by
+row with `runs/c447/anchor1/base.swapped.json`. Before this plan only the
+shape of a panel row was looked at (an id, a prompt of ids, a reference
+of ids; the first row's lengths 75 and 12).
+
+Reads: blind same and blind swapped, 512 rows each, by row: how the two
+prompts and the two references differ (lengths, places that differ,
+whether one is a reordering of the other); for each of the four tokens
+how often it stands in the prompt, how far its last stand is before the
+reply and how far its earlier stands are; how far before the reply the
+wanted fourth id and the id the reply named stand. Check: the trace is
+row for row the panel (the wanted id of the trace is the reference's id
+at the trace's place on all 512).
+
+Expectations, written before the read:
+
+1. Tokens 1541 and 2097 each stand exactly twice in the prompt (once in
+   the question, once before) on more than 400 of 512 — six in ten.
+2. Token 349 stands three or more times on more than 250 — six in ten.
+3. The swapped prompt is a reordering of the same prompt (the same ids,
+   the same length) on more than 500 — seven in ten; the two references
+   are equal on more than 500 — five in ten.
+4. On swapped the wanted fourth id stands further before the reply than
+   the id the reply named on more than 400 — six in ten.
+
+Not covered: what the tokens are as text; third, s, q and untold panels;
+the TRAIN turns; no reader is read; development panels read many times,
+no count is a milestone number.
