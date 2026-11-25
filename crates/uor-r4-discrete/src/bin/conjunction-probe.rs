@@ -1320,6 +1320,399 @@ fn reader(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// `ends-trace BASE_READER BASE_TRUNK|- OTHER_READER OTHER_TRUNK|- PANEL_JSON
+/// LIMIT OUT_JSON`: a trace on the host, no count of it is a result of the
+/// panel. Two readers of one stream answer every panel prompt, and the trace
+/// says what each read where OTHER's reply leaves BASE's.
+///
+/// `held`: the whole reader. At the first place the two replies differ, each
+/// reader's step (the kind of row, its tail, the token ahead of the copy, the
+/// slot, the token), the ids that share OTHER's tail code with the token
+/// ahead, BASE's rows under the same form and reply so far whose tail is one
+/// of those ids, and OTHER's row.
+///
+/// `ladder`: the pair rows and the copy read alone ([`Ladder::reply`]). Every
+/// step of OTHER's ladder is read by BASE's ladder on the same window; at the
+/// first place the two ladders' replies differ and at the place OTHER's reply
+/// ends, what each ladder read.
+fn ends_trace(args: &[String]) -> Result<(), String> {
+    use std::collections::{BTreeMap, HashMap};
+    use uor_r4_discrete::conjunction::{self, saved::Reader, Ladder, Stepped, NO_WORD, STEP_WORDS};
+
+    if args.len() != 8 {
+        return Err(
+            "usage: conjunction-probe ends-trace BASE_READER BASE_TRUNK|- OTHER_READER OTHER_TRUNK|- PANEL_JSON LIMIT OUT_JSON"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[7]).exists() {
+        return Err(format!("{} already exists", args[7]));
+    }
+    let load = |file: &String, key: &String| -> Result<Reader, String> {
+        let bytes = std::fs::read(file).map_err(|e| format!("{file}: {e}"))?;
+        let trunk = match key.as_str() {
+            "-" => None,
+            path => {
+                let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+                let trunk = serde_json::from_slice::<conjunction::trunk_key::TrunkKey>(&bytes)
+                    .map_err(|e| format!("{path}: {e}"))?
+                    .checked()
+                    .map_err(|e| e.to_string())?;
+                Some(trunk)
+            }
+        };
+        Reader::from_bytes_beside(&bytes, trunk).map_err(|e| format!("{file}: {e}"))
+    };
+    let base = load(&args[1], &args[2])?;
+    let other = load(&args[3], &args[4])?;
+    let panel_bytes = std::fs::read(&args[5]).map_err(|e| format!("{}: {e}", args[5]))?;
+    let panel: Vec<conjunction::PanelRow> =
+        serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
+    let limit: usize = args[6].parse().map_err(|e| format!("LIMIT: {e}"))?;
+    let (eos, bos, context) = (other.asked.eos(), other.asked.bos(), other.asked.context());
+    if (base.asked.eos(), base.asked.bos(), base.asked.context()) != (eos, bos, context)
+        || base.vocabulary != other.vocabulary
+    {
+        return Err("the two readers are not of one stream".into());
+    }
+    let vocabulary = other.vocabulary;
+    let tally = |map: &mut BTreeMap<String, u64>, key: String| {
+        *map.entry(key).or_insert(0) += 1;
+    };
+    let spread = |sizes: &mut Vec<usize>| {
+        sizes.sort_unstable();
+        serde_json::json!({
+            "least": sizes.first(),
+            "middle": sizes.get(sizes.len() / 2),
+            "most": sizes.last(),
+        })
+    };
+
+    // The whole reader: the first place the replies differ.
+    const WORDS: usize = STEP_WORDS + 13;
+    let kind_of = |kind: u32| match kind {
+        0 => "own_row",
+        1 => "shared_row",
+        2 => "ladder",
+        _ => "no_form",
+    };
+    let base_forms = base.asked.forms_by_id();
+    let other_forms = other.asked.forms_by_id();
+    let ids_of = |forms: &HashMap<u32, [u32; 14]>| -> HashMap<[u32; 14], u32> {
+        forms.iter().map(|(&id, &words)| (words, id)).collect()
+    };
+    let (base_ids, other_ids) = (ids_of(&base_forms), ids_of(&other_forms));
+    let step_json = |step: Option<&[u32]>| match step {
+        None => serde_json::Value::Null,
+        Some(step) => serde_json::json!({
+            "kind": kind_of(step[0]),
+            "tail": step[18],
+            "ahead": step[28],
+            "slot": &step[29..34],
+            "token": step[35],
+        }),
+    };
+    let top_names = |row: &conjunction::TailRow| {
+        let mut best: Option<&conjunction::TailSlot> = None;
+        for slot in &row.slots {
+            if best.is_none_or(|held| slot.right > held.right) {
+                best = Some(slot);
+            }
+        }
+        best.map(|slot| slot.names.clone())
+    };
+    let end_slot = format!("Token({eos})");
+    let mut held_differ = Vec::new();
+    let mut held_kinds: BTreeMap<String, u64> = BTreeMap::new();
+    let mut held_ahead: BTreeMap<u32, u64> = BTreeMap::new();
+    let mut held_sizes: Vec<usize> = Vec::new();
+    let mut held_counts = [0u64; 6];
+    for (index, row) in panel.iter().enumerate() {
+        let (base_reply, base_words, _) = base.replay_words(&base_forms, &row.prompt, limit);
+        let (other_reply, other_words, _) = other.replay_words(&other_forms, &row.prompt, limit);
+        if base_reply == other_reply {
+            continue;
+        }
+        let at = base_reply
+            .iter()
+            .zip(&other_reply)
+            .take_while(|(a, b)| a == b)
+            .count();
+        let base_step = base_words.chunks_exact(WORDS).nth(at);
+        let other_step = other_words.chunks_exact(WORDS).nth(at);
+        let kinds = format!(
+            "{} > {}",
+            base_step.map_or("no_step", |step| kind_of(step[0])),
+            other_step.map_or("no_step", |step| kind_of(step[0])),
+        );
+        tally(&mut held_kinds, kinds);
+        let mut entry = serde_json::json!({
+            "prompt": index,
+            "step": at,
+            "reference_token": row.reference.get(at),
+            "base_reply_is_the_reference": base_reply == row.reference,
+            "base": step_json(base_step),
+            "other": step_json(other_step),
+        });
+        held_counts[0] += 1;
+        held_counts[1] += u64::from(other_reply.get(at) == Some(&eos));
+        if let Some(step) = other_step {
+            let word = |parts: &[u32]| {
+                parts
+                    .iter()
+                    .fold(0u128, |word, &part| (word << 32) | u128::from(part))
+            };
+            let history = [word(&step[19..23]), word(&step[23..27])];
+            let mut form = [0u32; 14];
+            form.copy_from_slice(&step[2..16]);
+            let ahead = step[28];
+            entry["same_reply_so_far_address"] =
+                serde_json::json!(base_step.is_some_and(|base| base[19..27] == step[19..27]));
+            let other_row = other_ids.get(&form).and_then(|&id| {
+                other
+                    .asked
+                    .rows_by_tail(id, history)
+                    .into_iter()
+                    .find(|row| row.tail == step[18])
+            });
+            entry["other_row"] = serde_json::json!(other_row);
+            if ahead != NO_WORD && ahead < vocabulary {
+                let code = other.asked.tail_code(ahead);
+                let class: Vec<u32> = (0..vocabulary)
+                    .filter(|&id| other.asked.tail_code(id) == code)
+                    .collect();
+                let rows = base_ids
+                    .get(&form)
+                    .map(|&id| base.asked.rows_by_tail(id, history))
+                    .unwrap_or_default();
+                let of_ahead = rows.iter().any(|row| row.tail == ahead);
+                let in_class: Vec<&conjunction::TailRow> = rows
+                    .iter()
+                    .filter(|row| row.tail < vocabulary && class.contains(&row.tail))
+                    .collect();
+                let ends: Vec<u32> = in_class
+                    .iter()
+                    .filter(|row| top_names(row).as_deref() == Some(end_slot.as_str()))
+                    .map(|row| row.tail)
+                    .collect();
+                *held_ahead.entry(ahead).or_insert(0) += 1;
+                held_sizes.push(class.len());
+                held_counts[2] += u64::from(of_ahead);
+                held_counts[3] += u64::from(!ends.is_empty());
+                held_counts[4] += u64::from(ends.iter().any(|&tail| tail != ahead));
+                held_counts[5] += u64::from(base_ids.contains_key(&form));
+                entry["ahead"] = serde_json::json!(ahead);
+                entry["ahead_tail_code_in_other"] = serde_json::json!(code);
+                entry["ids_sharing_that_code"] = serde_json::json!(class.len());
+                entry["first_ids_sharing_that_code"] =
+                    serde_json::json!(class.iter().take(48).collect::<Vec<_>>());
+                entry["base_has_a_row_whose_tail_is_the_token_ahead"] = serde_json::json!(of_ahead);
+                entry["base_rows_whose_tail_shares_the_code"] = serde_json::json!(in_class);
+                entry["base_tails_sharing_the_code_whose_best_slot_is_the_end"] =
+                    serde_json::json!(ends);
+            }
+        }
+        held_differ.push(entry);
+    }
+    let held = serde_json::json!({
+        "prompts_replies_differ": held_counts[0],
+        "other_token_there_is_the_end": held_counts[1],
+        "kinds_base_then_other": held_kinds,
+        "tokens_ahead_and_prompts": held_ahead,
+        "ids_sharing_the_tail_code_of_the_token_ahead": spread(&mut held_sizes),
+        "base_holds_the_form": held_counts[5],
+        "base_has_a_row_whose_tail_is_the_token_ahead": held_counts[2],
+        "base_has_a_row_of_the_code_whose_best_slot_is_the_end": held_counts[3],
+        "that_row_is_of_another_id_than_the_token_ahead": held_counts[4],
+    });
+
+    // The ladder alone.
+    let by = |step: &Stepped| match (step.output, step.copy, step.next) {
+        (None, None, _) => "nothing",
+        (None, Some(_), _) => "copy_with_no_row",
+        (Some(output), Some(copy), Some(next)) if copy != output && next == copy => {
+            "copy_trusted_over_the_row"
+        }
+        (Some(output), Some(copy), _) if copy != output => "row_over_the_copy",
+        (Some(_), Some(_), _) => "row_and_copy_agree",
+        (Some(_), None, _) => "row_with_no_copy",
+    };
+    let walk = |ladder: &Ladder, prompt: &[u32]| {
+        let mut tokens = prompt.to_vec();
+        let mut steps: Vec<Stepped> = Vec::new();
+        while tokens.len() - prompt.len() < limit {
+            let seen = conjunction::window_at(&tokens, tokens.len(), context, bos);
+            let step = ladder.stepped(seen, true);
+            let Some(next) = step.next else { break };
+            steps.push(step);
+            tokens.push(next);
+            if next == eos {
+                break;
+            }
+        }
+        (tokens.split_off(prompt.len()), steps)
+    };
+    // The shortest run, of at most sixteen tokens, a reply closes on twice.
+    let period = |reply: &[u32]| {
+        (1..=16usize).find(|&p| {
+            reply.len() >= 2 * p
+                && reply[reply.len() - p..] == reply[reply.len() - 2 * p..reply.len() - p]
+        })
+    };
+    let codes = other.ladder.pair_codes();
+    let mut sharing: HashMap<u32, usize> = HashMap::new();
+    for &code in codes {
+        *sharing.entry(code).or_insert(0) += 1;
+    }
+    let shares = |token: u32| match codes.get(token as usize) {
+        None => 1,
+        Some(code) => sharing[code],
+    };
+    let live = |row: &conjunction::Row| -> Vec<[u32; 2]> {
+        (0..conjunction::MAX_SLOTS)
+            .filter(|&slot| row.count[slot] > 0)
+            .map(|slot| [row.pointer[slot], row.count[slot]])
+            .collect()
+    };
+    let mut steps_by: [BTreeMap<String, u64>; 2] = [BTreeMap::new(), BTreeMap::new()];
+    let mut ended = [0u64; 2];
+    let mut closes_on_a_run = [0u64; 2];
+    let mut stopped_with_nothing = [0u64; 2];
+    let mut first_differs: BTreeMap<String, u64> = BTreeMap::new();
+    let mut ended_by: BTreeMap<String, u64> = BTreeMap::new();
+    let mut base_there: BTreeMap<String, u64> = BTreeMap::new();
+    let mut end_counts = [0u64; 4];
+    let mut end_pairs: BTreeMap<String, u64> = BTreeMap::new();
+    let mut sizes: [Vec<usize>; 2] = [Vec::new(), Vec::new()];
+    let mut ends = Vec::new();
+    let mut ladder_differ = 0u64;
+    for (index, row) in panel.iter().enumerate() {
+        let (base_reply, base_steps) = walk(&base.ladder, &row.prompt);
+        let (other_reply, other_steps) = walk(&other.ladder, &row.prompt);
+        for (side, (reply, steps)) in [(&base_reply, &base_steps), (&other_reply, &other_steps)]
+            .into_iter()
+            .enumerate()
+        {
+            for step in steps {
+                tally(&mut steps_by[side], by(step).into());
+            }
+            ended[side] += u64::from(reply.last() == Some(&eos));
+            stopped_with_nothing[side] +=
+                u64::from(reply.last() != Some(&eos) && reply.len() < limit);
+            closes_on_a_run[side] +=
+                u64::from(reply.last() != Some(&eos) && period(reply).is_some());
+        }
+        let same = base_reply
+            .iter()
+            .zip(&other_reply)
+            .take_while(|(a, b)| a == b)
+            .count();
+        if base_reply != other_reply {
+            ladder_differ += 1;
+            // Up to the first differing place both ladders saw one window.
+            let key = format!(
+                "{} > {}",
+                base_steps.get(same).map_or("no_step", |step| by(step)),
+                other_steps.get(same).map_or("no_step", |step| by(step)),
+            );
+            tally(&mut first_differs, key);
+        }
+        if other_reply.last() != Some(&eos) {
+            continue;
+        }
+        // The place OTHER's reply ends, read by BASE's ladder on that window.
+        let mut tokens = row.prompt.clone();
+        tokens.extend(&other_reply[..other_reply.len() - 1]);
+        let seen = conjunction::window_at(&tokens, tokens.len(), context, bos);
+        let there = base.ladder.stepped(seen, true);
+        let Some(last) = other_steps.last() else {
+            continue;
+        };
+        let [.., a, b] = *seen else { continue };
+        let base_holds_end = there
+            .pair
+            .is_some_and(|row| live(&row).iter().any(|slot| slot[0] == eos));
+        tally(&mut ended_by, by(last).into());
+        tally(&mut base_there, by(&there).into());
+        tally(&mut end_pairs, format!("{a} {b}"));
+        end_counts[0] += u64::from(there.pair.is_some());
+        end_counts[1] += u64::from(base_holds_end);
+        end_counts[2] += u64::from(there.next == Some(eos));
+        end_counts[3] += u64::from(same == other_reply.len() - 1);
+        sizes[0].push(shares(a));
+        sizes[1].push(shares(b));
+        ends.push(serde_json::json!({
+            "prompt": index,
+            "step": other_reply.len() - 1,
+            "first_step_the_ladders_differ": same,
+            "pair": [a, b],
+            "ids_sharing_each_code": [shares(a), shares(b)],
+            "other": {
+                "by": by(last),
+                "copy": last.copy,
+                "output": last.output,
+                "trust": last.trust,
+                "pair_row_slots": last.pair.as_ref().map(live),
+            },
+            "base_on_that_window": {
+                "by": by(&there),
+                "copy": there.copy,
+                "output": there.output,
+                "trust": there.trust,
+                "next": there.next,
+                "pair_row_slots": there.pair.as_ref().map(live),
+            },
+        }));
+    }
+    let mut pairs: Vec<(String, u64)> = end_pairs.into_iter().collect();
+    pairs.sort_by(|(a_pair, a_count), (b_pair, b_count)| {
+        b_count.cmp(a_count).then_with(|| a_pair.cmp(b_pair))
+    });
+    let [base_by, other_by] = steps_by;
+    let [first_sizes, second_sizes] = &mut sizes;
+    let ladder = serde_json::json!({
+        "other_pair_codes": codes.iter().collect::<std::collections::BTreeSet<_>>().len(),
+        "prompts_ladder_replies_differ": ladder_differ,
+        "base": {
+            "replies_ended": ended[0],
+            "replies_stopped_with_nothing_read": stopped_with_nothing[0],
+            "replies_not_ended_that_close_on_a_run_said_twice": closes_on_a_run[0],
+            "steps_by": base_by,
+        },
+        "other": {
+            "replies_ended": ended[1],
+            "replies_stopped_with_nothing_read": stopped_with_nothing[1],
+            "replies_not_ended_that_close_on_a_run_said_twice": closes_on_a_run[1],
+            "steps_by": other_by,
+        },
+        "first_differing_step_base_then_other": first_differs,
+        "other_end_read_by": ended_by,
+        "base_on_the_window_of_the_end_read_by": base_there,
+        "ends_where_base_has_a_pair_row": end_counts[0],
+        "ends_where_base_pair_row_holds_the_end_in_a_slot": end_counts[1],
+        "ends_where_base_also_ends": end_counts[2],
+        "ends_at_the_first_differing_step": end_counts[3],
+        "distinct_pairs_at_the_end": pairs.len(),
+        "most_frequent_pairs_at_the_end": pairs.iter().take(12).collect::<Vec<_>>(),
+        "ids_sharing_the_code_of_the_farther_token": spread(first_sizes),
+        "ids_sharing_the_code_of_the_nearer_token": spread(second_sizes),
+    });
+    let summary = serde_json::json!({
+        "schema": "uor-r4.discrete-reader-ends-trace/1",
+        "prompts": panel.len(),
+        "limit": limit,
+        "end_token": eos,
+        "held": held,
+        "ladder": ladder,
+    });
+    let mut report = summary.clone();
+    report["held_prompts"] = serde_json::json!(held_differ);
+    report["ladder_ends"] = serde_json::json!(ends);
+    std::fs::write(&args[7], report.to_string()).map_err(|e| format!("{}: {e}", args[7]))?;
+    println!("{summary}");
+    Ok(())
+}
+
 #[cfg(not(feature = "cuda"))]
 fn reader_gpu(_: &[String]) -> Result<(), String> {
     Err("reader-gpu needs the cuda feature".into())
@@ -2190,6 +2583,8 @@ fn main() -> ExitCode {
         reader_route(&args)
     } else if args.first().map(String::as_str) == Some("reader-told") {
         reader_told(&args)
+    } else if args.first().map(String::as_str) == Some("ends-trace") {
+        ends_trace(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu") {
         reader_gpu(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu-routed") {

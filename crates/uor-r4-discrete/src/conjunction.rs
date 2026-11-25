@@ -453,19 +453,38 @@ impl Ladder {
     /// any trust count decides (the output on a tie or with no count at all).
     /// With no row the copy read answers. `use_copy` off reads the rows alone.
     pub fn next(&self, window: &[u32], use_copy: bool) -> Option<u32> {
+        self.stepped(window, use_copy).next
+    }
+    /// One step as [`Ladder::next`] takes it, with what it read: the copy
+    /// read, the output of the longest suffix with a row, the trust counts
+    /// of the longest row with any, and every live slot of the pair row.
+    pub fn stepped(&self, window: &[u32], use_copy: bool) -> Stepped {
         let copy = if use_copy { self.copy(window) } else { None };
         let held = self.held(window);
-        let Some(output) = held.iter().find_map(Row::output) else {
-            return copy;
+        let output = held.iter().find_map(Row::output);
+        let trust = held
+            .iter()
+            .find(|row| row.trust != [0, 0])
+            .map(|row| row.trust);
+        let next = match (output, copy) {
+            (None, copy) => copy,
+            (Some(output), Some(copy)) if copy != output => Some(match trust {
+                Some([copied, named]) if copied > named => copy,
+                _ => output,
+            }),
+            (Some(output), _) => Some(output),
         };
-        let Some(copy) = copy.filter(|&copy| copy != output) else {
-            return Some(output);
+        let pair = match *window {
+            [.., a, b] => self.pair.read(a, b),
+            _ => None,
         };
-        let judge = held.iter().find(|row| row.trust != [0, 0]);
-        Some(match judge {
-            Some(row) if row.trust[0] > row.trust[1] => copy,
-            _ => output,
-        })
+        Stepped {
+            copy,
+            output,
+            trust,
+            next,
+            pair,
+        }
     }
     /// The greedy reply to `prompt`, as [`reply`].
     pub fn reply(
@@ -491,6 +510,20 @@ impl Ladder {
         }
         tokens.split_off(start)
     }
+}
+
+/// What one ladder step read ([`Ladder::stepped`]), for a trace.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Stepped {
+    pub copy: Option<u32>,
+    pub output: Option<u32>,
+    /// Times the copy read and the row output were each right where they
+    /// differed, on the longest row with any count.
+    pub trust: Option<[u32; 2]>,
+    /// The token the step takes.
+    pub next: Option<u32>,
+    /// The pair row of the window's last two tokens.
+    pub pair: Option<Row>,
 }
 
 /// Longest asked turn a question form holds, and the longest gap in it.
@@ -1199,6 +1232,22 @@ struct HeldKey {
     empty: bool,
 }
 
+/// One held row as [`Asked::rows_by_tail`] lists it: its tail and each live
+/// slot as what it names, its times right and its times wrong.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct TailRow {
+    pub tail: u32,
+    pub slots: Vec<TailSlot>,
+}
+
+/// One live slot of a [`TailRow`].
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+pub struct TailSlot {
+    pub names: String,
+    pub right: u32,
+    pub wrong: u32,
+}
+
 /// The reply so far as a held row sees it: each token, with a run of copied
 /// tokens read in a row as one symbol, so a three-piece name and a one-piece number leave
 /// the same history.
@@ -1481,6 +1530,13 @@ impl Asked {
     pub fn eos(&self) -> u32 {
         self.eos
     }
+    pub fn bos(&self) -> u32 {
+        self.bos
+    }
+    /// Tokens of context a window holds at most.
+    pub fn context(&self) -> usize {
+        self.context
+    }
     /// Sets one class code per token, before the first pass. Codes must be
     /// below 4096 (a form holds twelve bits a place).
     pub fn with_codes(mut self, codes: Vec<u16>) -> Result<Self> {
@@ -1677,6 +1733,33 @@ impl Asked {
     }
     pub fn read_sharper_classes(&mut self, on: bool) {
         self.sharper = on;
+    }
+    /// A token as the tail of a held row holds it (for a trace).
+    pub fn tail_code(&self, token: u32) -> u32 {
+        self.stand.one(token, KEY_TAIL)
+    }
+    /// Every ordinary row held under the form `form` at the reply-so-far
+    /// address `history`, by its tail in rising order: each live slot with
+    /// its times right and wrong (for a trace).
+    pub fn rows_by_tail(&self, form: u32, history: [u128; 2]) -> Vec<TailRow> {
+        let mut rows: Vec<TailRow> = self
+            .rows
+            .iter()
+            .filter(|(key, _)| key.form == form && key.history == history && !key.empty)
+            .map(|(key, row)| TailRow {
+                tail: key.tail,
+                slots: (0..MAX_SLOTS)
+                    .filter(|&slot| row.entry[slot] != Entry::Empty)
+                    .map(|slot| TailSlot {
+                        names: format!("{:?}", row.entry[slot]),
+                        right: row.count[slot],
+                        wrong: row.wrong[slot],
+                    })
+                    .collect(),
+            })
+            .collect();
+        rows.sort_by_key(|row| row.tail);
+        rows
     }
     pub fn codes(&self) -> &[u16] {
         &self.codes

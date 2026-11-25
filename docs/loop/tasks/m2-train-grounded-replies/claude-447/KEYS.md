@@ -407,3 +407,65 @@ Against the table above: tests missed on the first run (93 and one failed),
 94 after the test fix; the `hwar` file, the replies, the pair-row counts, GPU
 against host on the ladder alone, the exact range 0 to 64, both controls and
 both GPU trains held; the two guesses named above did not.
+
+## The early ends traced (after the owner's "Trace early ends")
+
+Written before any build, test or read on wick. A trace on the host of
+readers already saved (rows 100, 101 and 106): it changes no reader, counts
+nothing new of the panel, and no number of it is a milestone number. The GPU
+is not used: row 106 showed the GPU ladder is the host ladder on every file,
+and row 103 the same of the held read.
+
+### Source
+
+- `Ladder::stepped` gives one step as `Ladder::next` takes it with what it
+  read (the copy read, the row output, the trust counts, the pair row);
+  `next` is now `stepped(..).next`, the same rule in one place.
+- `Asked::tail_code`, `Asked::rows_by_tail`, `Asked::bos`, `Asked::context`:
+  read-only views for a trace (the tail code of a token; every ordinary row
+  under one form and one reply so far, by tail, slot by slot).
+- `conjunction-probe ends-trace BASE BASE_TRUNK|- OTHER OTHER_TRUNK|- PANEL
+  LIMIT OUT`: two readers answer every prompt. `held`: at the first place the
+  whole readers' replies differ, each one's step, the ids sharing OTHER's
+  tail code with the token ahead of the copy, and BASE's rows under the same
+  form and reply so far whose tail is one of those ids. `ladder`: each
+  ladder's steps by what read them; the first place the two ladders differ;
+  and at the place OTHER's ladder ends, what OTHER read and what BASE's
+  ladder reads on that same window.
+- No new test: `next` runs through `stepped`, so the 94 conjunction tests
+  cover the one changed rule; the views and the command are read-only.
+
+One fault of mine while writing: a text replace with an unescaped bar hit a
+line of the module's opening comment in `conjunction.rs` (the same slip as in
+row 106). I restored the line by hand and checked that the only lines removed
+from the file are the old body of `next`.
+
+### Reads and what I expect
+
+| read | BASE | OTHER |
+|---|---|---|
+| tail | `arms1/forms.uorrdr` (forms by one frame, every other key a token id; 512) | `keys1/t.uorrdr` (the same with the tail read from the frame; 400) |
+| ladder q | `arms1/token.uorrdr` | `pair1/q.uorrdr` |
+| ladder p | `arms1/token.uorrdr` | `pair1/p.uorrdr` |
+
+Known already and must come out again, else the trace is at fault: tail, 112
+prompts differ; ladder, BASE ends 0 replies, `q` 72, `p` 508.
+
+Guesses, each rated about three in five:
+
+1. Tail: on at least 90 of the 112 the frame reader's token is the end,
+   read from the place's own row, where the token reader reads the shared
+   row; the token reader holds no row whose tail is the token ahead; and it
+   holds a row whose tail is another id of the same frame code and whose best
+   slot is the end. That would say the frame code of the token ahead (a token
+   of the value still to copy) is also the code of a token that TRAIN saw
+   after a finished value, so the copy is stopped by a row written for that
+   other token.
+2. Ladder: at least nine in ten of the coded ladders' ends are read from a
+   row output, not from the copy read; for `p` the token ladder has no pair
+   row on the window of the end in more than half of the ends (the coded row
+   is a row of other tokens of the same two codes), for `q` in fewer than
+   half.
+3. Ladder: of the token ladder's 512 unended replies at least 400 close on a
+   run of at most sixteen tokens said twice (the reply loops), and that is
+   why none ends.
