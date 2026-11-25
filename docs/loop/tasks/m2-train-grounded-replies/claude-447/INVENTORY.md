@@ -48,3 +48,17 @@ renaming of them, one for one, and moving keys 2, 3 and 5 to it changes no read 
 nothing of the trunk. Path codes shared by most: a key read from the transported frame merges
 tokens the reader now tells apart, and whether a reply is lost is the question of step 4, which
 only a read answers.
+
+## First run: two faults of the instrument (written before the second run)
+
+Script `inv4.sh` `9c3c7a10…`, wick `runs/c447/inv4`. Its numbers are not results.
+
+- `tokens.u16` begins with a 32-byte header, which I read as 16 tokens. Four of them are no
+  token of the vocabulary, and every reply mark was 16 places off, so the reply set is wrong.
+- I read `data/m2fmt-work`, the stream of the work grammar. M2's own stream is `data/m2fmt`.
+
+What stands from it: the tables give 4,008 distinct addresses and 287 path codes, as recorded.
+The second run (`inv5.sh`) skips the header, checks that tokens and marks are equal in number,
+and reads `data/m2fmt`, with `data/m2fmt-work` beside it. My expectations are not changed by
+having seen the first run, except this one, which I now know: the tokens of a turn's head
+(`\nUser:`) each share an address with one rare token.
