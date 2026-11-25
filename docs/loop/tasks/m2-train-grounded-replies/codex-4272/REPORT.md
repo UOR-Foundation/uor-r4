@@ -2,7 +2,17 @@
 
 Codex · 25 November 2026 · [M2](https://github.com/UOR-Foundation/uor-r4/issues/2030) · [grounded replies](https://github.com/UOR-Foundation/uor-r4/issues/2853). The [preregistration](../../../../harness/prep/m2-train-grounded-replies-codex-4272.md) required all 16 retained replies plus two-sided transfer in quoted requests, negated requests, opening order and ending before opening fresh conversations.
 
-## Fitted and excluded families
+## What did not work
+
+The joint reader scored zero two-sided quoted and negated admission flips on excluded wording families. Its 52 exact grounded replies fell below the signed reader's 60. The full joint reader passed the separate 16-conversation retention gate. The fresh panel remained sealed.
+
+## What changed
+
+Only the trainable reader points and their fit binding vary between the two matched arms. The reader passes its selected native action to the existing D11 writer, copy cursor and release rules.
+
+## Measurements
+
+### Fitted and excluded families
 
 Each pair contributes one success only when both prompts strictly select opposite, correct labels. The comparison used identical candidate pools and the same nearest-integer-distance read. The joint fit maximized double wins, then the sum of clipped minimum margins. The independent control selected each point separately. Candidate and optimization support exclude both positions and every fact from the wording family being scored. On the full panel every admitted job/home release pair had both third periods witnessed by the teacher with original source tokens, addresses and cursor releases. Serving receives a single literal conversation.
 
@@ -32,7 +42,8 @@ All 512 second turns were reached in each arm on Wick. The returned outcomes bel
 | Physical stop/continue flips after both genuine third periods | 128 pairs | 2 | 8 | 14 |
 | Both complete grounded answers in ending pairs | 128 pairs | 2 | 8 | 14 |
 | Requested grounded replies exact through EOS | 256 replies | 60 | 32 | 52 |
-| Deferrals exactly matching the stock parent's reply through EOS | 256 replies | 0 | 72 | 56 |
+| Replies on prompts requiring deferral that matched the stock parent through EOS | 256 replies | 0 | 72 | 56 |
+| Of those matches, explicit DEFER through EOS | 256 replies | 0 | 48 | 24 |
 | All replies exact through EOS | 512 replies | 60 | 104 | 108 |
 
 Against the matched independent fit, joint gained 38 previously inexact grounded replies and lost 18. Against the signed baseline it gained 34 and lost 42. The 52 joint grounded successes include complete original-address chains on all required sentences. First-attempt and returned exact counts are equal in each arm. The 100 joint deferrals with exactly the stock payload include 56 ending in EOS. Ties and replies cut off at the cap retain their distinct outcomes. [Ordinary scores by family and position](eval/oof-summary.json)
@@ -49,12 +60,20 @@ On the 256 requested grounded replies, 14 stayed exact under both fits. Joint re
 
 The signed reader retained 16/16, the previous ordered reader 3/16, the matched independent fit 15/16 and the joint fit 16/16, measured through EOS on both the first attempt and the returned output. The previous ordered reader failed to issue two second turns. In retained case `current-fbcae083` the matched independent reader emitted “ You” (617) at position 1 where the signed answer began with “ Your” (2997). The joint reader explicitly deferred and returned the signed answer through EOS. The other 15 cases stayed exact under both fitted arms. The retained targets carry token/EOS references; this gate measures preserved conversational behavior. Grounding is measured against the original user's physical addresses on the separately served take cases. [Retention by ID](eval/retention-compact.jsonl)
 
-## Instrument and scope
+## Checks run at the head
 
 The two full treatment artifacts and all 16 excluded-family artifacts are each 120,792,394 bytes with identical writer rows, signatures and parent. A separate portable audit verified 7,554 candidate entries, all 144 selected origins and their exact words, and all 72 achieved objective totals. A deliberately changed objective count failed the audit. The two fits were tested against the signed admission baseline, with a separate stock-parent execution on each script for the deferral reference. Eight families contribute this transfer measurement. The registered fresh protocol specifies four further wording families and two new fact groups. Native out-of-family scores matched all 1,112 joint and 960 independent reached ordinary read checks. [Native fit](joint/README.md) · [Panel and seals](panel/README.md) · [Independent FIT](eval/FIT.md)
 
 Wick served and graded the literal conversations. While its physical 4090 was occupied, an owner-authorized leased RTX 4090 fit all nine banks per head in 0.888 seconds after 4.612 seconds of framing and teacher replay. A first rental passed finite checks and exited before TRAIN because the image lacked the external timing program. Both its evidence and the successful rerun with the shell clock are preserved. A separate short lease on the same remote GPU replayed all 18 fitted ordinary cohorts. All 17,237 learned-writer steps matched across 2,112 reached turns, including source/cursor transitions, token IDs and reader slots. All 32 turns from the 16 joint retention conversations used the signed fallback. At the archive seal the primary physical Wick fit and replay were queued behind another lab's run. The Wick collector verifies the selected points, scores and ordinary writer after the queue clears. [Writer replay](evidence/supplemental-writer-replay.json) · [Archive and recovery](RESTORE.md)
 
-## Next experiment
+## Skills used
+
+The native-space cycle guided the shared integer score and restored-writer check. The UOR research architect guided the preregistered comparison, physical request tracing and fresh exposure decision.
+
+## Still open
 
 Keep the signed writer. On TRAIN-only families, measure an upper bound for one pair of admission prototypes across both clause positions. Enumerate the same in-family candidate pairs on the GPU and report whether a single pair can separate the held family's affirmation and exclusion at both positions when given held labels for diagnosis. Never pass these labels to the client. If the bound is high and the normal selector fails, test a geometric instruction-to-clause binding that preserves the governing clause across the neutral move. If the bound is low, change the admission representation before increasing training size. Keep the 16-conversation gate and compare actual ordinary outcomes on a newly registered family split. M2 remains open.
+
+## Plain summary
+
+The paired fit protects the old conversations but cannot reliably tell when quoted or negated language asks it to do something. That decision can already change the very first word it writes.
