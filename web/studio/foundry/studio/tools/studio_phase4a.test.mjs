@@ -1186,6 +1186,17 @@ test('Stage A5 detectWasmCapabilities probes pure-integer WASM SIMD128 safely an
   });
   assert.equal(throwingWasm.wasmSupported, true);
   assert.equal(throwingWasm.simd128IntegerSupported, false);
+
+  const partialWasm = uorR4.detectWasmCapabilities({
+    webAssembly: { validate: () => true },
+    globalScope: {},
+  });
+  assert.equal(partialWasm.wasmSupported, false);
+  assert.equal(partialWasm.simd128IntegerSupported, false);
+
+  const primitiveOpts = uorR4.detectWasmCapabilities(1);
+  assert.equal(primitiveOpts.wasmSupported, true);
+  assert.equal(primitiveOpts.simd128IntegerSupported, true);
   assert.notEqual(uorR4.detectWasmCapabilities(), throwingWasm);
 });
 

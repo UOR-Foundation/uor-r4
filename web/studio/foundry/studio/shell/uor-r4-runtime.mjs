@@ -84,15 +84,16 @@ export function detectWasmCapabilities(opts) {
   if (useDefaultCache && cachedWasmCapabilities) {
     return cachedWasmCapabilities;
   }
-  const scope = opts?.globalScope !== undefined ? opts.globalScope : globalThis;
-  const wasmApi = opts && 'webAssembly' in opts ? opts.webAssembly : scope?.WebAssembly;
+  const optObj = opts && typeof opts === 'object' ? opts : null;
+  const scope = optObj && optObj.globalScope !== undefined ? optObj.globalScope : globalThis;
+  const wasmApi = optObj && 'webAssembly' in optObj ? optObj.webAssembly : scope?.WebAssembly;
   const wasmSupported = Boolean(
     wasmApi && typeof wasmApi.validate === 'function' && typeof wasmApi.instantiate === 'function',
   );
   let simd128IntegerSupported = false;
-  if (wasmApi && typeof wasmApi.validate === 'function') {
+  if (wasmSupported) {
     try {
-      simd128IntegerSupported = wasmApi.validate(WASM_INT_SIMD128_PROBE) === true;
+      simd128IntegerSupported = wasmApi.validate(WASM_INT_SIMD128_PROBE.slice()) === true;
     } catch {
       simd128IntegerSupported = false;
     }

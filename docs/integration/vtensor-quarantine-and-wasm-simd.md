@@ -26,6 +26,7 @@ Recorded under [`studio-lexlean-mvm-workbench`](../loop/tasks/studio-lexlean-mvm
 
 - `afflom/vTensor` and `verdant-tensor` MUST NEVER be added to workspace `Cargo.toml`, `Cargo.lock`, `crates/uor-r4-*`, `web/studio/foundry/studio/core/**`, `uor-foundry-v13-wasm`, or Studio runtime bundles.
 - No `vTensor` FFI bridge, GGML backend wrapper, or float tensor op may enter M1–M8 training or browser serving paths.
+- Note on pre-existing locked WASM assets: `web/studio/foundry/studio/shell/uor_foundry_v13_wasm_bg.wasm` (pinned by SHA-256 in `foundry-assets.lock.json` from `Casey-allard/lexlean-r4@0b5b6d30a`) contains an unused internal pure-integer Q15/Q16 module `lexlean_r4_wasm::vtensor_semiring_3d` (`studio_vtensor_3d_self_check_json`, never invoked by `uor-v13-worker.mjs`); it links zero `afflom/vTensor` or `verdant-tensor` crates and executes no GGML/float ops.
 
 ## 3. Pure-Integer Browser WASM SIMD128 Plan (Target: Stage B4)
 
@@ -33,13 +34,13 @@ Instead of importing `vTensor`, browser acceleration for Studio serving (`uor-fo
 
 ### 3.1 Prerequisite: Zero-Matmul Auditor Opcode Classification
 
-[`scripts/audit_zero_matmul_wasm.py`](../../scripts/audit_zero_matmul_wasm.py) (lines `238-240` and `751-757`) currently skips immediates for `0xFD` WASM SIMD128 prefix instructions and marks **every** `0xFD` instruction as `unclassified`, which fails `--serving` checks if any `+simd128` module is built today.
+[`scripts/audit_zero_matmul_wasm.py`](../../scripts/audit_zero_matmul_wasm.py) (decoder `0xFD` branches at lines `236-247`, `unclassified` recording at lines `270-271`, and unit checks at lines `751-757`) currently skips immediates for `0xFD` WASM SIMD128 prefix instructions and marks **every** `0xFD` instruction as `unclassified`, which fails `--serving` checks if any `+simd128` module is built today.
 
 Before Stage B4 ships any SIMD128 WASM binary, Stage B4 MUST update the auditor (and any Rust port of it):
 
 - Decode the unsigned LEB128 sub-opcode after `0xFD`.
 - **Allowlist strictly pure-integer `0xFD` SIMD128 sub-opcodes** (`v128` loads/stores, lane load/store/splat/shuffle/extract/replace, bitwise `and`/`or`/`xor`/`not`/`bitselect`/`any_true`, and `i8x16`/`i16x8`/`i32x4`/`i64x2` add/sub/mul/shift/neg/abs/min/max/extend/narrow/`i32x4.dot_i16x8_s`).
-- **Classify every float SIMD lane sub-opcode as `float > 0`** (hard failure): `f32x4.*`, `f64x2.*`, SIMD float comparisons, `f32x4.convert_i32x4_*`, `i32x4.trunc_sat_f32x4_*`, `f64x2.*`, and relaxed-SIMD FMA/float opcodes.
+- **Classify every float SIMD lane sub-opcode as `float > 0`** (hard failure): `f32x4.*`, `f64x2.*`, SIMD float comparisons, `f32x4.convert_i32x4_*`, `i32x4.trunc_sat_f32x4_*`, `i32x4.trunc_sat_f64x2_*_zero`, and relaxed-SIMD FMA/float opcodes.
 - Preserve fail-closed behavior for unknown `0xFD` sub-opcodes (`unclassified > 0`).
 
 ### 3.2 Pure-Integer Kernel Targets (Stage B4)
