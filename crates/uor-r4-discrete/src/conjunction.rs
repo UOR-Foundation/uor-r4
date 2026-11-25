@@ -675,6 +675,8 @@ pub struct Stand {
     /// Which of the three are read so ([`KEY_HISTORY`], [`KEY_TAIL`],
     /// [`KEY_WORD`]); the others stay token ids.
     keys: u8,
+    /// A token's address code, for a tail under [`KEY_TAIL_ADDRESS`].
+    tails: Vec<u16>,
 }
 
 /// The reply so far, the tail and a pointer's word, as marks of
@@ -683,6 +685,11 @@ pub const KEY_HISTORY: u8 = 1;
 pub const KEY_TAIL: u8 = 2;
 pub const KEY_WORD: u8 = 4;
 pub const KEYS_ALL: u8 = KEY_HISTORY | KEY_TAIL | KEY_WORD;
+/// The tail read from the trunk address of its token, whatever `rest` is; not
+/// with [`KEY_TAIL`].
+pub const KEY_TAIL_ADDRESS: u8 = 8;
+/// Every mark [`Asked::with_rest_keys`] takes.
+pub const KEYS_ANY: u8 = KEYS_ALL | KEY_TAIL_ADDRESS;
 
 impl Stand {
     /// The key the reply so far is read from, where it is read from the
@@ -694,6 +701,9 @@ impl Stand {
     /// its trunk code under `rest`, else itself. A token past the table has
     /// the code of token zero.
     fn one(&self, token: u32, key: u8) -> u32 {
+        if let (KEY_TAIL, Some(first)) = (key, self.tails.first()) {
+            return u32::from(*self.tails.get(token as usize).unwrap_or(first));
+        }
         match self.ones.first() {
             None => token,
             Some(_) if self.keys & key == 0 => token,
@@ -1406,7 +1416,8 @@ impl Asked {
     }
     /// As [`Asked::with_rest`], for those of the three keys `keys` marks.
     pub fn with_rest_keys(mut self, rest: Option<trunk_key::Keyed>, keys: u8) -> Result<Self> {
-        if keys == 0 || keys & !KEYS_ALL != 0 {
+        let both = KEY_TAIL | KEY_TAIL_ADDRESS;
+        if keys == 0 || keys & !KEYS_ANY != 0 || keys & both == both {
             return Err(invalid(
                 "the keys read from the trunk are one to three of three",
             ));
@@ -1420,6 +1431,10 @@ impl Asked {
             }
             (Some(by), Some(trunk)) => (trunk.ones(by)?, Some(std::sync::Arc::clone(trunk))),
         };
+        let tails = match trunk.as_deref() {
+            Some(trunk) if keys & KEY_TAIL_ADDRESS != 0 => trunk.ones(trunk_key::Keyed::Address)?,
+            _ => Vec::new(),
+        };
         if rest.is_some() && self.stand.by == StandBy::Octonion {
             return Err(invalid("the octonion stand binds tokens, not trunk codes"));
         }
@@ -1428,6 +1443,7 @@ impl Asked {
             ones,
             trunk,
             keys: if rest.is_some() { keys } else { 0 },
+            tails,
             ..(*self.stand).clone()
         });
         Ok(self)

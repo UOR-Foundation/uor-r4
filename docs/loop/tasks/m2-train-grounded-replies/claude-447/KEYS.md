@@ -41,3 +41,24 @@ gives arm F's replies row for row. All 112 lost replies are the reference ended 
 Which key loses replies is not why it does: a lost reply is not traced to its
 place by this read. A pointer's stand and the pair rows stay token ids in every
 arm. One development panel, host only, same-lab work.
+
+## The tail by the trunk address (owner: "Tail by address")
+
+Written and committed before any test or read. A new mark `a` reads the tail
+from the trunk address of its token (4,008 distinct of 4,096) whatever the
+other keys are read from; it is refused together with `t`.
+
+| Arm | Probe argument | Reads |
+|---|---|---|
+| a | `frame+frame/a:KEY` | the tail by address; the rest token ids |
+| hwa | `frame+frame/hwa:KEY` | reply so far and pointer's word from the frame, tail by address |
+| hw | `frame+frame/hw:KEY` | must give row 101's file (`b0ba10c626e7`) and 512 |
+
+Written before any read: `a` gives 512 of 512 (no two of the panel's 123 tokens
+share an address, and arm A gave 512); `hwa` gives 504 to 512, since each part
+alone loses none but the parts need not add up. If `hw` does not give row 101's
+file the source is faulty and neither arm is a result.
+
+Not shown by this either way: a pointer's stand and the pair rows stay token
+ids; 42 tokens of TRAIN share an address with another, so off this panel an
+address tail can still merge rows; host only, one development panel.

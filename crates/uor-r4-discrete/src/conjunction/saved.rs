@@ -803,7 +803,7 @@ impl Reader {
                 let keyed = trunk.clone().keyed(by)?;
                 let tables = keyed.sha256();
                 for rest in [None, Some(Keyed::Frame), Some(Keyed::Address)] {
-                    for keys in 1..=super::KEYS_ALL {
+                    for keys in 1..=super::KEYS_ANY {
                         if Asked::digest_of(tables, rest, keys) == named {
                             found = Some((keyed.clone(), rest, keys));
                         }
@@ -1886,7 +1886,8 @@ mod tests {
         use crate::conjunction::KEYS_ALL;
         let tables = crate::conjunction::trunk_key::tests::toy(64);
         let mut files: Vec<Vec<u8>> = Vec::new();
-        for keys in 1..=KEYS_ALL {
+        let marks = (1..=crate::conjunction::KEYS_ANY).filter(|keys| keys & 10 != 10);
+        for keys in marks {
             let (reader, prompts) = train_keys(Some(tables.clone()), Some(Keyed::Frame), keys)?;
             assert_eq!(reader.asked.rest_keys(), keys);
             let (bytes, _) = reader.to_bytes(1);
@@ -1903,7 +1904,8 @@ mod tests {
             files.push(bytes);
         }
         assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 0).is_err());
-        assert!(train_keys(Some(tables), Some(Keyed::Frame), KEYS_ALL + 1).is_err());
+        assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 10).is_err());
+        assert!(train_keys(Some(tables), Some(Keyed::Frame), 16).is_err());
         Ok(())
     }
 

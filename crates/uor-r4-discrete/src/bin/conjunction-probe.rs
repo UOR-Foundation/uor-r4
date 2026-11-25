@@ -908,6 +908,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 // far, the tail and a pointer's word from the trunk as well.
                 // `/h`, `/t`, `/w` or several of the letters after it read only
                 // the reply so far, the tail or the pointer's word so.
+                // `a` reads the tail from the trunk address of its token.
                 let split = path
                     .split_once(':')
                     .map(|(head, file)| match head.split_once('/') {
@@ -921,7 +922,8 @@ fn reader(args: &[String]) -> Result<(), String> {
                             'h' => conjunction::KEY_HISTORY,
                             't' => conjunction::KEY_TAIL,
                             'w' => conjunction::KEY_WORD,
-                            _ => return Err(format!("{letters}: the keys are h, t and w")),
+                            'a' => conjunction::KEY_TAIL_ADDRESS,
+                            _ => return Err(format!("{letters}: the keys are h, t, w and a")),
                         };
                     }
                 }
