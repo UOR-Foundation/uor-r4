@@ -782,6 +782,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "home-release-dev")]
     fn ordinary_home_release_selects_once_on_the_first_and_returned_attempt() -> Result<()> {
         use super::super::{HomeActionPolicy, HomeWords};
         const STOP_NOTE: u32 = 52;
@@ -958,8 +959,7 @@ mod tests {
     }
 
     #[test]
-    fn home_release_metadata_binds_the_current_turn_and_the_infallible_path_refuses() -> Result<()>
-    {
+    fn home_release_requires_the_feature_and_exact_turn_metadata() -> Result<()> {
         use super::super::{HomeActionPolicy, HomeWords};
         let reader = reader(false)?;
         let turn = user_turn();
@@ -972,6 +972,12 @@ mod tests {
         let stale = words(turn.user_content.start, &changed);
         let moved = words(turn.user_content.start - 1, content);
         let bound = words(turn.user_content.start, content);
+        let development = cfg!(feature = "home-release-dev");
+        let reason = if development {
+            "missing_home_source"
+        } else {
+            "home_release_dev_disabled"
+        };
         let native =
             reader.reply_on_turn(&TAPE, 16, selection(true, true, false), true, Some(&turn));
         for policy in [
@@ -986,11 +992,15 @@ mod tests {
             for invalid in [None, Some(&stale), Some(&moved)] {
                 assert!(run(invalid).is_err());
             }
-            assert!(run(Some(&bound)).is_ok());
+            let with_metadata = run(Some(&bound));
+            assert_eq!(with_metadata.is_ok(), development);
+            if let Err(error) = with_metadata {
+                assert!(error.to_string().contains("home-release-dev"));
+            }
             let refused = reader.reply_on_turn(&TAPE, 16, requested, true, Some(&turn));
             assert!(refused.tokens.is_empty());
             let trace = refused.trace.unwrap();
-            assert_eq!(trace["refusal"], "missing_home_source");
+            assert_eq!(trace["refusal"], reason);
             assert_eq!(trace["requested_selection"], json!(requested));
             assert!(trace.get("selection").is_none());
             let plain = reader.reply_on_turn(&TAPE, 16, requested, false, Some(&turn));

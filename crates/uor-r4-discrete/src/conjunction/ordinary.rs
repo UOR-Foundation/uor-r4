@@ -197,9 +197,13 @@ impl Asked {
         let mut first_end = None;
         let mut retry_end = None;
         let mut handoff = selection.handoff().map(ordinary_handoff::Handoff::new);
-        let home_action = selection
-            .home_action()
-            .map(|policy| ordinary_release::Prepared::new(policy, home_words));
+        let home_action = if cfg!(feature = "home-release-dev") {
+            selection
+                .home_action()
+                .map(|policy| ordinary_release::Prepared::new(policy, home_words))
+        } else {
+            None
+        };
         let (tokens, missed) =
             if forms.is_empty() && opening_forms.is_none_or(|forms| forms.is_empty()) {
                 let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);

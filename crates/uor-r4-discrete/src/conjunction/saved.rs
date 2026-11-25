@@ -413,7 +413,8 @@ impl Reader {
     /// The same read with user-content coordinates from dialogue serialization.
     /// A release-action selection returns an empty refusal here because this
     /// entry point has no tokenizer metadata. The optional trace names the
-    /// refusal. Use [`Self::reply_with_home_source`] for release actions.
+    /// refusal. The `home-release-dev` feature and [`Self::reply_with_home_source`]
+    /// are required for release actions.
     pub fn reply_on_turn(
         &self,
         prompt: &[u32],
@@ -423,12 +424,17 @@ impl Reader {
         turn: Option<&super::ReaderTurn>,
     ) -> super::ReaderReply {
         if selection.home_action().is_some() {
+            let reason = if cfg!(feature = "home-release-dev") {
+                "missing_home_source"
+            } else {
+                "home_release_dev_disabled"
+            };
             return super::ReaderReply {
                 tokens: Vec::new(),
                 trace: observe.then(|| serde_json::json!({
                     "schema": "uor-r4.question-reader-trace/1",
                     "requested_selection": selection,
-                    "refusal": "missing_home_source",
+                    "refusal": reason,
                     "first": [],
                     "retry": null,
                 })),
@@ -445,7 +451,8 @@ impl Reader {
     }
 
     /// Supplies addressed tokenizer metadata for the development release action.
-    /// All action policies require the exact current-user tape and coordinates.
+    /// All action policies require `home-release-dev` and the exact current-user
+    /// tape and coordinates.
     pub fn reply_with_home_source(
         &self,
         prompt: &[u32],
@@ -456,6 +463,11 @@ impl Reader {
         home_words: Option<&super::HomeWords>,
     ) -> Result<super::ReaderReply> {
         if selection.home_action().is_some() {
+            if !cfg!(feature = "home-release-dev") {
+                return Err(invalid(
+                    "home release actions require the home-release-dev Cargo feature",
+                ));
+            }
             let (turn, words) = turn.zip(home_words).ok_or_else(|| {
                 invalid("home release action requires current-user tokenizer metadata")
             })?;

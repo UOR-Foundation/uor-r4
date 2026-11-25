@@ -137,6 +137,7 @@ impl IntegerDiscreteModel {
     }
 
     /// Supplies addressed tokenizer metadata to the opt-in development action.
+    /// Release actions require the `home-release-dev` Cargo feature.
     pub fn question_reply_with_home_source(
         &self,
         prompt: &[u32],
@@ -146,6 +147,11 @@ impl IntegerDiscreteModel {
         turn: Option<&ReaderTurn>,
         home_words: Option<&HomeWords>,
     ) -> Result<ReaderReply> {
+        if selection.home_action().is_some() && !cfg!(feature = "home-release-dev") {
+            return Err(invalid(
+                "home release actions require the home-release-dev Cargo feature",
+            ));
+        }
         let reader = self
             .question_reader()
             .ok_or_else(|| invalid("this artifact carries no question reader"))?;
@@ -266,7 +272,7 @@ mod tests {
     }
 
     #[test]
-    fn the_carried_home_release_requires_exact_metadata_on_every_action_mode() {
+    fn carried_home_release_requires_the_feature_and_exact_metadata_on_every_mode() {
         let packed = pack_question_reader(&route_artifact(64), &reader_file()).unwrap();
         let model = IntegerDiscreteModel::from_bytes(&packed).unwrap();
         let prompt = &told(60, 61)[..10];
@@ -293,9 +299,18 @@ mod tests {
             assert!(model
                 .question_reply_with_home_source(prompt, 8, mode, false, Some(&turn), Some(&stale))
                 .is_err());
-            assert!(model
-                .question_reply_with_home_source(prompt, 8, mode, false, Some(&turn), Some(&exact))
-                .is_ok());
+            let with_metadata = model.question_reply_with_home_source(
+                prompt,
+                8,
+                mode,
+                false,
+                Some(&turn),
+                Some(&exact),
+            );
+            assert_eq!(with_metadata.is_ok(), cfg!(feature = "home-release-dev"));
+            if let Err(error) = with_metadata {
+                assert!(error.to_string().contains("home-release-dev"));
+            }
         }
         assert_eq!(
             model.question_reply(prompt, 8).unwrap(),

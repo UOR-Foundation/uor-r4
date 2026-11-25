@@ -408,7 +408,7 @@ fn print_usage() {
     eprintln!("      --question-reader-keep-opening  retain a witnessed opening at the same release on retry");
     #[cfg(feature = "reader-serving")]
     eprintln!("      --question-reader-home-rival  test entry with a different same-token source");
-    #[cfg(feature = "reader-serving")]
+    #[cfg(feature = "home-release-dev")]
     eprintln!("      --question-reader-home-action wording|stop|repeat  test one action at the verified home release");
     #[cfg(feature = "reader-serving")]
     eprintln!(
@@ -697,6 +697,10 @@ fn parse_cli_args() -> CliArgs {
             "--question-reader-home-rival" => home_rival = true,
             #[cfg(feature = "reader-serving")]
             "--question-reader-home-action" => {
+                if !cfg!(feature = "home-release-dev") {
+                    eprintln!("--question-reader-home-action requires a build with the home-release-dev Cargo feature");
+                    process::exit(2);
+                }
                 idx += 1;
                 let policy = match raw.get(idx).map(String::as_str) {
                     Some("wording") => HomeActionPolicy::Wording,
