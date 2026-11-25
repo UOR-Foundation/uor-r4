@@ -1726,3 +1726,54 @@ should say with the statement left out is not defined by the panel); a
 where the references do follow the statements and the candidate's 60 of
 1,024 and 104 of 2,048 remain real gaps; what the tokens are as text.
 Development panels read many times; no count here is a milestone number.
+
+## Stated-value references for the two controls: plan and expectations (2026-11-25, before any run)
+
+The owner's "Score stated values". Row 125 rebuilt the stated-value reply
+in jq and left 32 replies on each swapped panel unresolved. This writes
+the references with the grammar's own parser and scores the candidate
+against them.
+
+Source change, one command and no reader change: `conjunction-probe
+m2-stated GRAMMAR_JSON PANEL_JSON OUT_JSON` parses each prompt with
+`M2Grammar::parse`, keeps the prompt, and writes the reference
+`reply(asked role, value)` where the value is that of the asked role's
+statement in the prompt (the later one where it stands twice). Where no
+statement of the asked role stands (the untold panels), the value is
+that of the later statement, the only value the prompt holds: that
+reference says what an echo gives and is right about nothing. The
+command refuses to write over a file and prints how many rows have the
+asked role stated, stated twice, and how many references are unchanged.
+It has no unit test; its check is below.
+
+Plan, wick host only, no train, no GPU read, no bar:
+
+1. Build v98 from the tree with this command; the 94 conjunction tests.
+2. Check: `m2-stated` on blind `same.json` and third `same.json` must
+   give references unchanged on 512 of 512 each. If not, stop and report.
+3. `m2-stated` on blind and third `swapped.json` and `untold.json`, into
+   `runs/c447/stated1`.
+4. `reader-replies` of the candidate (`runs/c447/pair1/hwarq.uorrdr`,
+   `d00b5e4a1965`, limit 48, trunk key `05df76adf882`) on the four new
+   panels, and on the two unchanged `same.json` as the check that the
+   binary reads as before (478 and 468 of 512 in row 120's table, to be
+   compared with what was recorded).
+
+Expectations, written before any run:
+
+1. Swapped, references unchanged by `m2-stated`: 0 of 512 on each (nine
+   in ten); asked role stated on 512, twice on 0.
+2. Candidate on swapped with stated references: 480 or more of 512 on
+   each panel (eight in ten); 512 on either (two in ten).
+3. Untold: asked role stated on 0 of 512 on each (nine in ten).
+4. Candidate on untold with the other statement's value: more than 256
+   of 512 on each (four in ten). Rows 118 and 119 read these replies as
+   mostly naming a value from the prompt, but I did not count against
+   this reference.
+
+Not covered: the s, q and qs panels (their references already follow the
+statements); m2-reply512; any trained arm; a second seed. A count
+against a reference written here is a description of what the candidate
+says on a control, not a count of right answers, and for untold no right
+answer is defined by the panel. Development panels read many times; no
+count here is a milestone number.

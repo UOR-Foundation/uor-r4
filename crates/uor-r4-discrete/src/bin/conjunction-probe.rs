@@ -543,6 +543,68 @@ fn m2_reword(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// conjunction-probe m2-stated GRAMMAR_JSON PANEL_JSON OUT_JSON
+///
+/// Writes a panel in the grammar's wording again, prompts unchanged, with
+/// the reference each prompt states: the reply of the asked role with the
+/// value of the asked role's statement (the later one where it stands
+/// twice). Where no statement of the asked role stands, the reference is
+/// the asked role's reply with the value of the later statement, the only
+/// value such a prompt holds; it says what an echo gives and is right about
+/// nothing. For the controls `m2-reword` writes with references unchanged
+/// (`swapped.json`, `untold.json`).
+fn m2_stated(args: &[String]) -> Result<(), String> {
+    if args.len() != 4 {
+        return Err("usage: conjunction-probe m2-stated GRAMMAR_JSON PANEL_JSON OUT_JSON".into());
+    }
+    let read = |path: &String| std::fs::read(path).map_err(|e| format!("{path}: {e}"));
+    let grammar: M2Grammar = serde_json::from_slice(&read(&args[1])?).map_err(|e| e.to_string())?;
+    let panel: Vec<serde_json::Value> =
+        serde_json::from_slice(&read(&args[2])?).map_err(|e| e.to_string())?;
+    let mut rows = Vec::new();
+    let mut stated_rows = 0u64;
+    let mut twice = 0u64;
+    let mut unchanged = 0u64;
+    for row in &panel {
+        let prompt: Vec<u32> = serde_json::from_value(row["prompt"].clone())
+            .map_err(|e| format!("{}: {e}", row["id"]))?;
+        let case = grammar
+            .parse(&prompt)
+            .map_err(|e| format!("{}: {e}", row["id"]))?;
+        let of_the_asked = case
+            .stated
+            .iter()
+            .filter(|stated| stated.role == case.asked)
+            .count();
+        stated_rows += u64::from(of_the_asked > 0);
+        twice += u64::from(of_the_asked == 2);
+        let value = case
+            .stated
+            .iter()
+            .rev()
+            .find(|stated| stated.role == case.asked)
+            .unwrap_or(&case.stated[1]);
+        let reference = serde_json::json!(grammar.reply(case.asked, &value.value));
+        unchanged += u64::from(reference == row["reference"]);
+        rows.push(serde_json::json!({"id": row["id"], "prompt": prompt, "reference": reference}));
+    }
+    let bytes = serde_json::to_vec(&rows).map_err(|e| e.to_string())?;
+    if std::path::Path::new(&args[3]).exists() {
+        return Err(format!("{}: exists", args[3]));
+    }
+    std::fs::write(&args[3], &bytes).map_err(|e| format!("{}: {e}", args[3]))?;
+    println!(
+        "{}",
+        serde_json::json!({
+            "rows": panel.len(),
+            "rows_with_the_asked_role_stated": stated_rows,
+            "rows_with_the_asked_role_stated_twice": twice,
+            "references_unchanged": unchanged,
+        })
+    );
+    Ok(())
+}
+
 /// conjunction-probe reader-route TOKENS_U16 MASK_U8 EOS LEAST REPORT_JSON PANEL_JSON OUT_PANEL_JSON
 ///
 /// A host check of `conjunction::route` in front of a saved reader. The
@@ -2910,6 +2972,8 @@ fn main() -> ExitCode {
         m2_format(&args)
     } else if args.first().map(String::as_str) == Some("m2-reword") {
         m2_reword(&args)
+    } else if args.first().map(String::as_str) == Some("m2-stated") {
+        m2_stated(&args)
     } else if args.first().map(String::as_str) == Some("reader-route") {
         reader_route(&args)
     } else if args.first().map(String::as_str) == Some("reader-told") {
