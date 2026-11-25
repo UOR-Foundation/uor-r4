@@ -1,6 +1,6 @@
 # Stop or repeat at the original home period
 
-This report records the first frozen executable, `c03916be…3612`. Independent review later reproduced false stops for a subordinate sentence and an office visit, and false job repeats for a different requested object. The original measurements and inputs are retained here. The [separately registered confirmation](confirmation/ORDER.md) tests stricter scope on another fresh panel. [Review of the original executable](https://github.com/UOR-Foundation/uor-r4/pull/4256#issuecomment-7153597563)
+This report records the first frozen executable, `c03916be…3612`. Independent review later reproduced false stops for a subordinate sentence and an office visit, and false job repeats for a different requested object. The original measurements and inputs are retained here. The [fresh confirmation and its results](confirmation/REPORT.md) test stricter scope on a separate panel. [Review of the original executable](https://github.com/UOR-Foundation/uor-r4/pull/4256#issuecomment-7153597563)
 
 Wording recovered eight exact stop replies on the fresh Wick panel. All eight remained exact on an actual retry. The same reader chose the requested repeat opener on eight other replies. Each then exhausted at the next token, where the target needed ` job`. Even supplying the correct action gave **0/64 complete distinct stop/repeat pairs** on both attempts. [Wording cases](evidence/measured/fresh-wording.jsonl) · [Matched pairs](evidence/measured/fresh-comparison.json)
 
