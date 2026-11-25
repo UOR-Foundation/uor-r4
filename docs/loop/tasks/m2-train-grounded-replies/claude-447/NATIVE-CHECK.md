@@ -54,3 +54,31 @@ file alone, with no trunk, is refused. No reader code changes.
    differ, GPU-written bytes the host file). Not run again here.
 4. The 94 conjunction tests, among them the refusal beside another trunk and
    `a_replay_compares_raw_step_words`.
+
+## Result (row 108)
+
+Wick, host only, binary `conjunction-probe-v85` (`6ee1c41d49b4`), run
+`runs/c447/native1`; 94 conjunction tests pass. 512 prompts, 6,664 reply ids,
+36 raw `u32` words a step.
+
+| reader | key marks | TRAIN in memory is the file | prompts served ≠ trained | prompts forced ≠ served | refused without the trunk | served words |
+|---|---|---|---|---|---|---|
+| token `3de50f21a01c` | none | yes | 0 | 0 | not a trunk file | `440d7cd0df34` |
+| `hwar` `eb0b7ac9abc8` | 45 | yes | 0 | 0 | yes | `96db1d40a0f8` |
+| `hwarq` `d00b5e4a1965` | 173 | yes | 0 | 0 | yes | `96db1d40a0f8` |
+| `hwarp` `8c815fdecec0` | 109 | yes | 0 | 0 | yes | `96db1d40a0f8` |
+
+The forced TRAIN read left 0 steps unread on every reader. The served words
+are the words the CUDA read kernel wrote in rows 104 and 106 (the same two
+hashes), so the host oracle and the kernel agree through one hash.
+
+What the oracle did not reach: the panel reads no ladder step (2,790 steps a
+place's own row, 3,874 a shared row, 0 the ladder), so the coded pair rows of
+`hwarq` and `hwarp` are in the bytes compared but in no replayed step; their
+only read is row 106's ladder alone, GPU against host. One development panel.
+
+Against the five items: 1 holds with the three token-id fields named above;
+2 holds for the host and the CUDA kernels and is not met for a portable or
+WASM build, which this branch does not have; 3 holds on this panel, less the
+ladder; 4 holds (rows 105 and 106: GPU-written bytes are the host file);
+5 holds as `UORRDR05` with the keyed digest, not as the `UORRDR06` named.
