@@ -295,7 +295,7 @@ export function buildStandardsIndex(outPath = defaultOut) {
       content: [
         '# Verdant 3D Game Engine Template (afflom/verdant-engine)',
         '- Available in `get-templates` as `verdant-3d` (`Verdant 3D Game Engine (WebGL2 + Prism)`) alongside `react`.',
-        '- Selecting `verdant-3d` overlays `src/engine/verdant-engine.ts`, `src/components/VerdantViewport.tsx`, `src/pages/Index.tsx`, and `AI_RULES.md` onto the browser scaffold without network fetches or `verdant-tensor` imports.',
+        '- Selecting `verdant-3d` overlays `src/engine/verdant-engine.ts`, `src/components/VerdantViewport.tsx`, `src/pages/Index.tsx`, and `AI_RULES.md` onto the browser scaffold without network fetches or external tensor crate imports.',
         '- Supports WebGL2 directional-sun PBR triangle rendering with automatic Canvas2D software painter fallback, `chase`/`first-person`/`orbit` camera modes, `WASD`/Arrow/`Space` movement, modal Web Audio chimes `[9,25,49,81,121]/9`, and deterministic FNV-1a integer state hashing.',
       ].join('\n'),
       source: 'web/studio/foundry/studio/shell/verdant-3d-template.mjs',

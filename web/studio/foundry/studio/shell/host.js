@@ -280,7 +280,7 @@ handlers.set("create-app", async ({ name, initialChatMode, firstPromptCreationOp
   await coreReady;
   const settings = await get("settings", "user");
   const capturedMode = browserChatMode(initialChatMode, settings);
-  const resolvedTemplate = templateId || settings?.selectedTemplateId || "react";
+  const resolvedTemplate = (templateId ?? settings?.selectedTemplateId) || "react";
   const baseFiles = await loadScaffold();
   const projectFiles =
     resolvedTemplate === VERDANT_3D_TEMPLATE_ID ? buildVerdant3dProjectFiles(baseFiles) : baseFiles;

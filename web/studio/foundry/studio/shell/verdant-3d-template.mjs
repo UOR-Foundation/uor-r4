@@ -1,6 +1,6 @@
 // Sandboxed afflom/verdant-engine (MIT OR Apache-2.0) 3D game template for Foundry Web Studio.
 // Adapted from site/prism-bridge-meta.mjs, site/scene-renderer.mjs, and templates/browser-3d-starter/game.mjs
-// under strict CHARTER §3 quarantine (zero verdant-tensor/uor-matmul imports, zero external CDN deps).
+// under strict CHARTER §3 quarantine (zero external tensor crates, zero external CDN deps).
 
 export const VERDANT_3D_TEMPLATE_ID = "verdant-3d";
 
@@ -219,15 +219,16 @@ function buildTerrainMesh(gridSpan = 16, halfExtent = 16): MeshGeometry {
 }
 
 function buildOctahedronMesh(radius: number, topH: number, botH: number, rgb: [number, number, number]): MeshGeometry {
+  // CCW outward-facing winding when viewed from outside.
   const faces: Array<[Vec3, Vec3, Vec3]> = [
-    [{ x: 0, y: topH, z: 0 }, { x: radius, y: 0, z: 0 }, { x: 0, y: 0, z: radius }],
-    [{ x: 0, y: topH, z: 0 }, { x: 0, y: 0, z: radius }, { x: -radius, y: 0, z: 0 }],
-    [{ x: 0, y: topH, z: 0 }, { x: -radius, y: 0, z: 0 }, { x: 0, y: 0, z: -radius }],
-    [{ x: 0, y: topH, z: 0 }, { x: 0, y: 0, z: -radius }, { x: radius, y: 0, z: 0 }],
-    [{ x: 0, y: -botH, z: 0 }, { x: 0, y: 0, z: radius }, { x: radius, y: 0, z: 0 }],
-    [{ x: 0, y: -botH, z: 0 }, { x: -radius, y: 0, z: 0 }, { x: 0, y: 0, z: radius }],
-    [{ x: 0, y: -botH, z: 0 }, { x: 0, y: 0, z: -radius }, { x: -radius, y: 0, z: 0 }],
-    [{ x: 0, y: -botH, z: 0 }, { x: radius, y: 0, z: 0 }, { x: 0, y: 0, z: -radius }],
+    [{ x: 0, y: topH, z: 0 }, { x: 0, y: 0, z: radius }, { x: radius, y: 0, z: 0 }],
+    [{ x: 0, y: topH, z: 0 }, { x: -radius, y: 0, z: 0 }, { x: 0, y: 0, z: radius }],
+    [{ x: 0, y: topH, z: 0 }, { x: 0, y: 0, z: -radius }, { x: -radius, y: 0, z: 0 }],
+    [{ x: 0, y: topH, z: 0 }, { x: radius, y: 0, z: 0 }, { x: 0, y: 0, z: -radius }],
+    [{ x: 0, y: -botH, z: 0 }, { x: radius, y: 0, z: 0 }, { x: 0, y: 0, z: radius }],
+    [{ x: 0, y: -botH, z: 0 }, { x: 0, y: 0, z: radius }, { x: -radius, y: 0, z: 0 }],
+    [{ x: 0, y: -botH, z: 0 }, { x: -radius, y: 0, z: 0 }, { x: 0, y: 0, z: -radius }],
+    [{ x: 0, y: -botH, z: 0 }, { x: 0, y: 0, z: -radius }, { x: radius, y: 0, z: 0 }],
   ];
   const positions = new Float32Array(faces.length * 9);
   const normals = new Float32Array(faces.length * 9);
@@ -297,6 +298,7 @@ export class VerdantEngine {
   private drone = { x: 5.5, y: 1.5, z: 0, angle: 0 };
   private beaconsLit = [false, false, false];
   private droneDeflections = 0;
+  private droneCooldown = 0;
   private elapsedSeconds = 0;
   private chronicleStep = 0;
   private dragYaw = 0;
@@ -348,7 +350,8 @@ export class VerdantEngine {
     this.resetWorld('playing');
     this.attachInput(canvas);
     this.lastFrameMs = performance.now();
-    this.loop(this.lastFrameMs);
+    this.renderScene();
+    this.rafId = requestAnimationFrame(this.loop);
     return this.snapshot();
   }
 
@@ -364,7 +367,11 @@ export class VerdantEngine {
       this.backend = 'webgl2';
       return;
     }
+    if (gl) {
+      this.cleanupGlResources(gl);
+    }
     this.gl = null;
+    this.glProgram = null;
     this.ctx2d = canvas.getContext('2d');
     this.backend = 'canvas2d';
   }
@@ -411,9 +418,17 @@ void main() {
     };
     const vs = compile(gl.VERTEX_SHADER, vsSrc);
     const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
-    if (!vs || !fs) return false;
+    if (!vs || !fs) {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+      return false;
+    }
     const prog = gl.createProgram();
-    if (!prog) return false;
+    if (!prog) {
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      return false;
+    }
     gl.attachShader(prog, vs);
     gl.attachShader(prog, fs);
     gl.linkProgram(prog);
@@ -462,7 +477,22 @@ void main() {
   }
 
   private attachInput(canvas: HTMLCanvasElement): void {
+    const clearAllInputs = () => {
+      this.keys.clear();
+      this.virtualInput.forward = false;
+      this.virtualInput.backward = false;
+      this.virtualInput.left = false;
+      this.virtualInput.right = false;
+      this.virtualInput.jump = false;
+      this.jumpQueued = false;
+      this.dragging = false;
+    };
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isText = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA');
+      if (!isText && ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) {
+        e.preventDefault();
+      }
       this.keys.add(e.code);
       if (e.code === 'Space') this.jumpQueued = true;
     };
@@ -488,15 +518,19 @@ void main() {
     };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', clearAllInputs);
     canvas.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
     this.cleanups.push(() => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', clearAllInputs);
       canvas.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
     });
   }
 
@@ -560,8 +594,15 @@ void main() {
     this.drone = { x: 5.5, y: heightAt(5.5, 0) + 1.5, z: 0, angle: 0 };
     this.beaconsLit = [false, false, false];
     this.droneDeflections = 0;
+    this.droneCooldown = 0;
     this.elapsedSeconds = 0;
     this.chronicleStep = 1;
+    this.dragYaw = 0;
+    this.dragPitch = 0.34;
+    this.dragging = false;
+    this.jumpQueued = false;
+    this.keys.clear();
+    this.virtualInput = { forward: false, backward: false, left: false, right: false, jump: false };
     this.phase = nextPhase;
   }
 
@@ -638,17 +679,21 @@ void main() {
     this.drone.x = Math.cos(this.drone.angle) * 5.6;
     this.drone.z = Math.sin(this.drone.angle) * 5.6;
     this.drone.y = heightAt(this.drone.x, this.drone.z) + 1.35 + Math.sin(this.drone.angle * 2) * 0.25;
+    if (this.droneCooldown > 0) {
+      this.droneCooldown = Math.max(0, this.droneCooldown - dt);
+    }
 
     const dxDrone = this.player.x - this.drone.x;
     const dzDrone = this.player.z - this.drone.z;
     const distDrone = Math.hypot(dxDrone, dzDrone);
-    if (distDrone < 1.25 && Math.abs(this.player.y - this.drone.y) < 1.35) {
+    if (this.droneCooldown <= 0 && distDrone < 1.25 && Math.abs(this.player.y - this.drone.y) < 1.35) {
       const push = 9.5 / Math.max(0.25, distDrone);
       this.player.vx = dxDrone * push;
       this.player.vz = dzDrone * push;
       this.player.vy = 4.2;
       this.player.grounded = false;
       this.droneDeflections += 1;
+      this.droneCooldown = 0.35;
       this.playModalChime(4);
     }
 
@@ -781,9 +826,9 @@ void main() {
       ...BEACON_COORDS.map(([bx, bz], i): RenderActor => ({
         mesh: this.crystalMesh,
         tx: bx,
-        ty: heightAt(bx, bz) + 1.15,
+        ty: heightAt(bx, bz) + 1.15 + Math.sin(this.elapsedSeconds * 2.2 + i) * 0.18,
         tz: bz,
-        spin: this.elapsedSeconds * 1.1,
+        spin: this.elapsedSeconds * (this.beaconsLit[i] ? 2.4 : 0.9),
         scale: this.beaconsLit[i] ? 1.18 : 0.95,
         tint: this.beaconsLit[i] ? [0.35, 1.15, 0.72] : [1.0, 0.78, 0.35],
       })),
@@ -919,6 +964,17 @@ void main() {
     this.onTelemetry?.(this.snapshot());
   }
 
+  private cleanupGlResources(gl: WebGL2RenderingContext): void {
+    for (const res of this.glResources) {
+      try {
+        if (res instanceof WebGLProgram) gl.deleteProgram(res);
+        else if (res instanceof WebGLVertexArrayObject) gl.deleteVertexArray(res);
+        else if (res instanceof WebGLBuffer) gl.deleteBuffer(res);
+      } catch {}
+    }
+    this.glResources = [];
+  }
+
   dispose(): void {
     this.destroyed = true;
     if (this.rafId) cancelAnimationFrame(this.rafId);
@@ -929,14 +985,7 @@ void main() {
     }
     this.cleanups = [];
     if (this.gl) {
-      for (const res of this.glResources) {
-        try {
-          if (res instanceof WebGLProgram) this.gl.deleteProgram(res);
-          else if (res instanceof WebGLVertexArrayObject) this.gl.deleteVertexArray(res);
-          else if (res instanceof WebGLBuffer) this.gl.deleteBuffer(res);
-        } catch {}
-      }
-      this.glResources = [];
+      this.cleanupGlResources(this.gl);
     }
     if (this.audioCtx) {
       try {
@@ -1090,6 +1139,7 @@ export function VerdantViewport() {
               onPointerDown={() => hold("forward", true)}
               onPointerUp={() => hold("forward", false)}
               onPointerLeave={() => hold("forward", false)}
+              onPointerCancel={() => hold("forward", false)}
             >
               W
             </Button>
@@ -1099,6 +1149,7 @@ export function VerdantViewport() {
               onPointerDown={() => hold("jump", true)}
               onPointerUp={() => hold("jump", false)}
               onPointerLeave={() => hold("jump", false)}
+              onPointerCancel={() => hold("jump", false)}
             >
               Jump
             </Button>
@@ -1108,6 +1159,7 @@ export function VerdantViewport() {
               onPointerDown={() => hold("left", true)}
               onPointerUp={() => hold("left", false)}
               onPointerLeave={() => hold("left", false)}
+              onPointerCancel={() => hold("left", false)}
             >
               A
             </Button>
@@ -1117,6 +1169,7 @@ export function VerdantViewport() {
               onPointerDown={() => hold("backward", true)}
               onPointerUp={() => hold("backward", false)}
               onPointerLeave={() => hold("backward", false)}
+              onPointerCancel={() => hold("backward", false)}
             >
               S
             </Button>
@@ -1126,6 +1179,7 @@ export function VerdantViewport() {
               onPointerDown={() => hold("right", true)}
               onPointerUp={() => hold("right", false)}
               onPointerLeave={() => hold("right", false)}
+              onPointerCancel={() => hold("right", false)}
             >
               D
             </Button>

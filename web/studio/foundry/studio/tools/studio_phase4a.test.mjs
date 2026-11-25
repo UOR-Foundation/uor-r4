@@ -1094,7 +1094,7 @@ test('Stage A4 buildStandardsIndex and host.js wire verdant-3d template cleanly'
   const hostSrc = fs.readFileSync(join(shellDir, 'host.js'), 'utf8');
   assert.match(hostSrc, /from\s+['"]\.\/verdant-3d-template\.mjs['"]/);
   assert.match(hostSrc, /VERDANT_3D_TEMPLATE_META/);
-  assert.match(hostSrc, /selectedTemplateId\s*\|\|\s*['"]react['"]/);
+  assert.match(hostSrc, /\(templateId\s*\?\?\s*settings\?\.selectedTemplateId\)\s*\|\|\s*['"]react['"]/);
   assert.match(hostSrc, /verdantEngine:\s*Object\.freeze/);
   assert.ok(!FOUNDRY_CHAT_SYSTEM_PROMPT.includes('verdant-3d'));
 });
