@@ -1,0 +1,12 @@
+{
+  "files": 48236,
+  "logical_bytes": 8836053295,
+  "manifest_sha256": "086da80f423458d2ae65e08a45a2b36d742897e3e723eccd382e61d3390d3fcf",
+  "verified": true,
+  "archive": "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-admission-quartets-archive",
+  "path_entries": 103,
+  "listing_sha256": "3092af587003c08c54e1e939bf9a0fadc43ffb177e2315e2b953fee854f76976",
+  "source_verified": true,
+  "relation_source_manifest_sha256": "d9e49541b16760b4475f4cd8eb2fe6ee2fc876848b0ebe3408175b08a6649ee1",
+  "custody_complete_utc": "2026-11-25T23:22:34.315946810Z"
+}

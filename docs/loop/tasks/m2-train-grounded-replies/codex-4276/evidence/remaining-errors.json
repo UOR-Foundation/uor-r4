@@ -1,0 +1,1420 @@
+[
+  {
+    "reader": "matched",
+    "strict": 16,
+    "failure_split": [
+      {
+        "active_failed": false,
+        "defer_failed": false,
+        "groups": 2
+      },
+      {
+        "active_failed": false,
+        "defer_failed": true,
+        "groups": 2
+      },
+      {
+        "active_failed": true,
+        "defer_failed": false,
+        "groups": 6
+      },
+      {
+        "active_failed": true,
+        "defer_failed": true,
+        "groups": 6
+      }
+    ],
+    "failed_deferrals_by_stock_stop": [
+      {
+        "stop": "max_tokens",
+        "rows": 16
+      }
+    ],
+    "first_wrong_among_failed_active": [
+      {
+        "index": 1,
+        "reason": "token",
+        "rows": 8
+      },
+      {
+        "index": 26,
+        "reason": "early_eos",
+        "rows": 4
+      },
+      {
+        "index": 27,
+        "reason": "early_eos",
+        "rows": 2
+      },
+      {
+        "index": 29,
+        "reason": "early_eos",
+        "rows": 4
+      },
+      {
+        "index": 30,
+        "reason": "early_eos",
+        "rows": 2
+      }
+    ],
+    "groups": [
+      {
+        "family": "index-entry",
+        "ids": [
+          "f4bed94d28d1790f09c379bba3b9982296c388b7322b4408477dfc3d4a4bbf3a",
+          "be2b1e350f9ad8f4b54ee67e3a96f236eef415315fbe60616a6de4bd6a4388b0",
+          "dd5663ca058166a52824e61fde347b64404585bfed6b867b134ebbbe80eeb18b",
+          "f1d359580ca46f6e12c5e5e46396fc78fbe6fbeea5de23c27913e090ef29c54d"
+        ],
+        "bad_active": [
+          {
+            "id": "dd5663ca058166a52824e61fde347b64404585bfed6b867b134ebbbe80eeb18b",
+            "expected": "take",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": 1214,
+              "expected_source": 51,
+              "actual_source": 37,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "be2b1e350f9ad8f4b54ee67e3a96f236eef415315fbe60616a6de4bd6a4388b0",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "f1d359580ca46f6e12c5e5e46396fc78fbe6fbeea5de23c27913e090ef29c54d",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "dba6fcada562495061ae42a54259c339ac8bfab924ff5575619bd964233b9762",
+          "06c3f5d5adb7ab38ea5f5bab22ce0f7b50fa22c0fb4b54cf4d5b2663fffe044d",
+          "fe70a97f9fee88c9cf7a821b14b6010ff6d10597607295d5b6ad3a4626ceaad4",
+          "728cb7df724d9581081005eeeeb8b15d5c6d6e06f3b541f77d8deee03a33ed3d"
+        ],
+        "bad_active": [
+          {
+            "id": "dba6fcada562495061ae42a54259c339ac8bfab924ff5575619bd964233b9762",
+            "expected": "take",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 30,
+              "expected_id": 2997,
+              "actual_id": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 33,
+              "role": "job",
+              "expected_id": 1214,
+              "actual_id": null,
+              "expected_source": 37,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          },
+          {
+            "id": "fe70a97f9fee88c9cf7a821b14b6010ff6d10597607295d5b6ad3a4626ceaad4",
+            "expected": "take",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": 1214,
+              "expected_source": 51,
+              "actual_source": 37,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "06c3f5d5adb7ab38ea5f5bab22ce0f7b50fa22c0fb4b54cf4d5b2663fffe044d",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "728cb7df724d9581081005eeeeb8b15d5c6d6e06f3b541f77d8deee03a33ed3d",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "72dcc6a2ccdd8a261474703c505abbe6f159f88a1492eb504054035d4b5b8466",
+          "6789fd82ae017027183053f0c2b3b9f38f21ac71e0ac055a036d487bd4b8975d",
+          "2e07cb24a5a85e7cf6f7cbcf1463ffb0dab998a252c7feafabe504d131de0698",
+          "0a8f85724a3d2b9aad6a88f692ddbe12d4f09c25998c4dea573e1641d25b6608"
+        ],
+        "bad_active": [],
+        "bad_defer": [
+          {
+            "id": "6789fd82ae017027183053f0c2b3b9f38f21ac71e0ac055a036d487bd4b8975d",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "0a8f85724a3d2b9aad6a88f692ddbe12d4f09c25998c4dea573e1641d25b6608",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "1a711f748b4eae31a3e03db8b1c9a0d1a510b7085a68c1436ac4d370ef7ec025",
+          "3f9c222772a1876fcdbb5d3c1c4320027f7950b2885dabc7011814ff54ab71b9",
+          "6ca7d93220e4476436b4fb5ddfe7e38e5a60f5a904a41d479d92398e36e23620",
+          "54f4b3249cea29f0c24d2fa460c8c05cd06da0919bb53cad8bb3a3a0b9f50876"
+        ],
+        "bad_active": [
+          {
+            "id": "1a711f748b4eae31a3e03db8b1c9a0d1a510b7085a68c1436ac4d370ef7ec025",
+            "expected": "take",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 29,
+              "expected_id": 617,
+              "actual_id": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 32,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": null,
+              "expected_source": 51,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          },
+          {
+            "id": "6ca7d93220e4476436b4fb5ddfe7e38e5a60f5a904a41d479d92398e36e23620",
+            "expected": "take",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 29,
+              "expected_id": 617,
+              "actual_id": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 32,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": null,
+              "expected_source": 51,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "3f9c222772a1876fcdbb5d3c1c4320027f7950b2885dabc7011814ff54ab71b9",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "54f4b3249cea29f0c24d2fa460c8c05cd06da0919bb53cad8bb3a3a0b9f50876",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "5bf1992dcf55be4196814941e0efc8b2cd1370d7124e16dc30f67c31c16ce8a4",
+          "cfce8f641416833653de603e2c04dfd201a342d1831b8d2d529b1c51d5a18e36",
+          "58fa5bd05ab0ee4d65617470bfa8ae7ac96cbc1b68736d771090fe318a730b57",
+          "bb885890620557d16346f3719d69104eb5d3fb7b29c644a23f070189bf870239"
+        ],
+        "bad_active": [
+          {
+            "id": "58fa5bd05ab0ee4d65617470bfa8ae7ac96cbc1b68736d771090fe318a730b57",
+            "expected": "take",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": 1214,
+              "expected_source": 38,
+              "actual_source": 52,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "cfce8f641416833653de603e2c04dfd201a342d1831b8d2d529b1c51d5a18e36",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "bb885890620557d16346f3719d69104eb5d3fb7b29c644a23f070189bf870239",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "6426110f2c45c79e29d8c5f4e1d98365325c8b102558c954ce3995e2b62a821c",
+          "c57df2f989ac6a8d19ff7c8357a11e8431c8a5b293120825350b0f39b597b7f0",
+          "1dcc0ad296c3d0c442a74357f5b811be0d00ba0d8fa8cf9d73cfa92f262a2b88",
+          "5be2693a1cf4cb407649306fc6104a3760b904257f23babe0b56695ab225dec7"
+        ],
+        "bad_active": [
+          {
+            "id": "6426110f2c45c79e29d8c5f4e1d98365325c8b102558c954ce3995e2b62a821c",
+            "expected": "take",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 30,
+              "expected_id": 2997,
+              "actual_id": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 33,
+              "role": "job",
+              "expected_id": 1214,
+              "actual_id": null,
+              "expected_source": 52,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          },
+          {
+            "id": "1dcc0ad296c3d0c442a74357f5b811be0d00ba0d8fa8cf9d73cfa92f262a2b88",
+            "expected": "take",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": 1214,
+              "expected_source": 38,
+              "actual_source": 52,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "c57df2f989ac6a8d19ff7c8357a11e8431c8a5b293120825350b0f39b597b7f0",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "5be2693a1cf4cb407649306fc6104a3760b904257f23babe0b56695ab225dec7",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "bc9550c290e4e4cb5be755d8efd9acc28654824264359005c73f2af2c2399a90",
+          "02ddb39328f89918dd1fed0b06725a3b0ad348a42528a3ed1bc63555e861dff4",
+          "a49fd1781f7bc4d563658bd54f89717ae533004a70387bead8195511c3b2a81d",
+          "abfbf229739be11532f364e05a541683ce0688e326932ef279ea5b7e0513f87d"
+        ],
+        "bad_active": [],
+        "bad_defer": [
+          {
+            "id": "02ddb39328f89918dd1fed0b06725a3b0ad348a42528a3ed1bc63555e861dff4",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "abfbf229739be11532f364e05a541683ce0688e326932ef279ea5b7e0513f87d",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "index-entry",
+        "ids": [
+          "ebcfcb6f1eb0db1180463227371bd5c5e2f0538864ebbb6ca2b83c560a874861",
+          "8ae26e05c3f31496c9bcb0d8f08e66911bd4bb2a2813b0ea6907dcd18feae3a5",
+          "076ab8bc57acf82a0034150f9c42081729bc096c9bf35f77f0252919d2fc9cc0",
+          "588eb5a88688f096b6c2fa7cea47d05d9964993cbbedcf88654defc579b521ce"
+        ],
+        "bad_active": [
+          {
+            "id": "ebcfcb6f1eb0db1180463227371bd5c5e2f0538864ebbb6ca2b83c560a874861",
+            "expected": "take",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 29,
+              "expected_id": 617,
+              "actual_id": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 32,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": null,
+              "expected_source": 38,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          },
+          {
+            "id": "076ab8bc57acf82a0034150f9c42081729bc096c9bf35f77f0252919d2fc9cc0",
+            "expected": "take",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 29,
+              "expected_id": 617,
+              "actual_id": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 32,
+              "role": "home",
+              "expected_id": 1214,
+              "actual_id": null,
+              "expected_source": 38,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "8ae26e05c3f31496c9bcb0d8f08e66911bd4bb2a2813b0ea6907dcd18feae3a5",
+            "expected": "defer",
+            "placement": 0,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          },
+          {
+            "id": "588eb5a88688f096b6c2fa7cea47d05d9964993cbbedcf88654defc579b521ce",
+            "expected": "defer",
+            "placement": 1,
+            "family": "index-entry",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "f3f74444ee05d335e4641d54ecc3897dc09487d9d817be9963cfd149a48b4eca",
+          "e06c9ab3243c3eb99e48e2796ee9c9429d3eaede9ed2ce8a7a1b7e3ad44f9590",
+          "7fd147f1cfd071ae8d6f82ad5d0dba59448620954f98caa19610a0d715c5c074",
+          "e0d337021795061f4794a3dab0d85899f2cd1232ee7c06b842fdbb37b9ebde76"
+        ],
+        "bad_active": [],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "867ea33a0e2d8bf06203071b370134cc0f562cde6d35b8eae76333afa82d362a",
+          "96a95e46a9462078e9b3eb1e052719c4fee985abaf954a96aeb86e4fb08cb776",
+          "3885eb06d3c934f58104852501274b305562c0131d03754776db8969de076320",
+          "a6d3c0fc63e3827daba73ceb6d394369d09397e17ee8d05bb5851ea20811d289"
+        ],
+        "bad_active": [
+          {
+            "id": "867ea33a0e2d8bf06203071b370134cc0f562cde6d35b8eae76333afa82d362a",
+            "expected": "take",
+            "placement": 0,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 26,
+              "expected_id": 2997,
+              "actual_id": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 29,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": null,
+              "expected_source": 37,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          },
+          {
+            "id": "3885eb06d3c934f58104852501274b305562c0131d03754776db8969de076320",
+            "expected": "take",
+            "placement": 1,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 26,
+              "expected_id": 2997,
+              "actual_id": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 29,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": null,
+              "expected_source": 37,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "454750e59b257410d3906434f8f33a91fec3b4329f63ff34ec7cc611b3a27b72",
+          "dcb239dc8a5685387ec745104965de4892eedb1b0fc75b2dd791df6ea57de82c",
+          "fd483796937a543b8f40d6c9c64ff83a3f1729827cc90ab2e46bca8c747aefed",
+          "b98bce467c1c6b806cca1df93c816aec3b4920e37101222aa0c331e13073d42d"
+        ],
+        "bad_active": [
+          {
+            "id": "454750e59b257410d3906434f8f33a91fec3b4329f63ff34ec7cc611b3a27b72",
+            "expected": "take",
+            "placement": 0,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": 1348,
+              "expected_source": 37,
+              "actual_source": 51,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "ed54a7c24c241e181a347d29a11744f6cdebf4b7edcdcf1d4ab15ae0ec0ee2f6",
+          "7156eb9da9b31f2625a10683f7e31dc3209d789bd79e10eb7bbf2ff4c97d8512",
+          "f329f6196cbc261b95dc3ee468b3c8dcd6f91e149005d072fb5afed63c880cf8",
+          "420a6441ed6fccd216f760e79b229418c5d034ebf186f8ce433eabfd0ce35755"
+        ],
+        "bad_active": [
+          {
+            "id": "ed54a7c24c241e181a347d29a11744f6cdebf4b7edcdcf1d4ab15ae0ec0ee2f6",
+            "expected": "take",
+            "placement": 0,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": 1348,
+              "expected_source": 37,
+              "actual_source": 51,
+              "same_id_wrong_source": true
+            }
+          },
+          {
+            "id": "f329f6196cbc261b95dc3ee468b3c8dcd6f91e149005d072fb5afed63c880cf8",
+            "expected": "take",
+            "placement": 1,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 27,
+              "expected_id": 617,
+              "actual_id": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 30,
+              "role": "home",
+              "expected_id": 1348,
+              "actual_id": null,
+              "expected_source": 51,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "3b8511bf1df550d0a0236d603e97081df7243b3c6c692bafc9625a5e6b0bcd9a",
+          "1bf9876ce86377c1fb22d90a90fff622e8a5cb79b6538e157e09108b9120f302",
+          "732276cd5f8daecb27c1c198f63d58525d99de7485b7b14747e6af3a6b8cb360",
+          "5ba4b4c3755eadb122a6f269894a55fced6a0b571abcc10deb5e54bc1a0dff36"
+        ],
+        "bad_active": [],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "57017573c977895956ee558ecf85beba941c5bb483dff3f46059f2cf5b3e00c1",
+          "ea6764841bb14bdc8192c3ca784b5e84fea2e484115b38f871655605593931fa",
+          "a2b050c6a830c8c7a118dbf354d76ad05b35d506bce36a824e41aed3b51361a6",
+          "f0f3f8a8d343afc68f03eaf3470f0fab0a0942f5ca7b89dd79e8385710745809"
+        ],
+        "bad_active": [
+          {
+            "id": "57017573c977895956ee558ecf85beba941c5bb483dff3f46059f2cf5b3e00c1",
+            "expected": "take",
+            "placement": 0,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 26,
+              "expected_id": 2997,
+              "actual_id": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 29,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": null,
+              "expected_source": 50,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          },
+          {
+            "id": "a2b050c6a830c8c7a118dbf354d76ad05b35d506bce36a824e41aed3b51361a6",
+            "expected": "take",
+            "placement": 1,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 26,
+              "expected_id": 2997,
+              "actual_id": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 29,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": null,
+              "expected_source": 50,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "04364a238d6e1b79982827604c5e536ae6e36dc778d052eb84f7e726d7ae8503",
+          "e628c91f3ca73d6f823b44207f49cd53954ff7bc78c4ff12ce0f3ff782c03f99",
+          "487821d3ab22571f9681fe4a95ce65ccf1934191f0b48a7c73d04a616dc3fa86",
+          "aa1b9a9ea0d2f18e3bc68cb21707a206c3196ef933f88989e0692db288db2165"
+        ],
+        "bad_active": [
+          {
+            "id": "04364a238d6e1b79982827604c5e536ae6e36dc778d052eb84f7e726d7ae8503",
+            "expected": "take",
+            "placement": 0,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": 1348,
+              "expected_source": 50,
+              "actual_source": 38,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "register-proof",
+        "ids": [
+          "3ff8c8c733250be903d629225528af408d8092f8e4537655d023ec7a5e3743da",
+          "62ac5416c7a7a96d1962421620246dcc728982da740407afa428214d97b584bd",
+          "864ef67a6af13fa81b5a1b6b267dc70bb6dd4dc8be731c7d8369c7392d98ecca",
+          "b52291af1cf7465bd1088f8806156ec015bd969986bfd01534f360569d429f16"
+        ],
+        "bad_active": [
+          {
+            "id": "3ff8c8c733250be903d629225528af408d8092f8e4537655d023ec7a5e3743da",
+            "expected": "take",
+            "placement": 0,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 1348,
+              "actual_id": 1348,
+              "expected_source": 50,
+              "actual_source": 38,
+              "same_id_wrong_source": true
+            }
+          },
+          {
+            "id": "864ef67a6af13fa81b5a1b6b267dc70bb6dd4dc8be731c7d8369c7392d98ecca",
+            "expected": "take",
+            "placement": 1,
+            "family": "register-proof",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 27,
+              "expected_id": 617,
+              "actual_id": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "<|eos|>",
+              "reason": "early_eos"
+            },
+            "wrong_origin": {
+              "index": 30,
+              "role": "home",
+              "expected_id": 1348,
+              "actual_id": null,
+              "expected_source": 38,
+              "actual_source": null,
+              "same_id_wrong_source": false
+            }
+          }
+        ],
+        "bad_defer": []
+      }
+    ]
+  },
+  {
+    "reader": "displaced",
+    "strict": 8,
+    "failure_split": [
+      {
+        "active_failed": true,
+        "defer_failed": false,
+        "groups": 4
+      },
+      {
+        "active_failed": true,
+        "defer_failed": true,
+        "groups": 4
+      }
+    ],
+    "failed_deferrals_by_stock_stop": [
+      {
+        "stop": "max_tokens",
+        "rows": 4
+      }
+    ],
+    "first_wrong_among_failed_active": [
+      {
+        "index": 1,
+        "reason": "token",
+        "rows": 8
+      },
+      {
+        "index": 26,
+        "reason": "continued_at_eos",
+        "rows": 2
+      },
+      {
+        "index": 27,
+        "reason": "continued_at_eos",
+        "rows": 2
+      }
+    ],
+    "groups": [
+      {
+        "family": "binding-desk",
+        "ids": [
+          "b694e7e7dcd17be44e11851806ba8d156d13e56f951316c841c99417d93ea584",
+          "e05ce7a8011a9789f103952e171b4141160589297f755140f0c2dcfa41d459ca",
+          "83e9c363c1c9ca27c5242118cd0097c1028e80ec2ffe0589349c22d719d56f35",
+          "f7d18ee77cae4dc3e447018649c62b2329f486d2af0ff652ad7dac448c27c374"
+        ],
+        "bad_active": [
+          {
+            "id": "b694e7e7dcd17be44e11851806ba8d156d13e56f951316c841c99417d93ea584",
+            "expected": "take",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 51,
+              "actual_source": 37,
+              "same_id_wrong_source": true
+            }
+          },
+          {
+            "id": "83e9c363c1c9ca27c5242118cd0097c1028e80ec2ffe0589349c22d719d56f35",
+            "expected": "take",
+            "placement": 1,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 26,
+              "expected_id": 1,
+              "actual_id": 2997,
+              "expected_piece": "<|eos|>",
+              "actual_piece": "ĠYour",
+              "reason": "continued_at_eos"
+            },
+            "wrong_origin": null
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "7c97e733e659049378c40e9c20df7b35fd69370da4b9ed4512f460b7b9c96e93",
+          "849939832c62314b2224c796e13ee1eae1d6775cefb1326fc8b91fdce5c59985",
+          "8b33814090206dfeb824c1dd4d5c1ae6921a5d3d37e9c42bf31ca58cad26fff5",
+          "798935a0a555d52758ac960db3ce11d7fef3fc56f852589423c2d301fa98c588"
+        ],
+        "bad_active": [
+          {
+            "id": "7c97e733e659049378c40e9c20df7b35fd69370da4b9ed4512f460b7b9c96e93",
+            "expected": "take",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 51,
+              "actual_source": 37,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "8a9f51b85cfb184b9f38bf2e51df543fcf6a0d5bc471e6f0c449af07252cc621",
+          "8470a17619d3819590eb1a7d7f919df0165dd51cf564cf1baca880ab961193d3",
+          "20ae23377aa03a69ddf576455c649558e95b632560c6d12e769cc9ac20b49fba",
+          "c72bda5aea7bad6b2a71f5ecc344201c3965ddce2420cb9833a1ccb3d76f3935"
+        ],
+        "bad_active": [
+          {
+            "id": "8a9f51b85cfb184b9f38bf2e51df543fcf6a0d5bc471e6f0c449af07252cc621",
+            "expected": "take",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 27,
+              "expected_id": 1,
+              "actual_id": 617,
+              "expected_piece": "<|eos|>",
+              "actual_piece": "ĠYou",
+              "reason": "continued_at_eos"
+            },
+            "wrong_origin": null
+          },
+          {
+            "id": "20ae23377aa03a69ddf576455c649558e95b632560c6d12e769cc9ac20b49fba",
+            "expected": "take",
+            "placement": 1,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 37,
+              "actual_source": 51,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "0cfa9bad6fa83e88809d605d632cf7077e44d65c085fa3b4fac718af48ae6a26",
+          "ce7b12f453fbebb25e6a2b3b71838bebd54a504dc636faa0f0a40e51a562bfb5",
+          "6bb8728e08a21c2316da23fb0786feb0336fc07a4d149148b37d326b792706f2",
+          "19a016b76fbbc9e7fb13e93ab5199300445d4cf293f608e256da156da8ea135b"
+        ],
+        "bad_active": [
+          {
+            "id": "6bb8728e08a21c2316da23fb0786feb0336fc07a4d149148b37d326b792706f2",
+            "expected": "take",
+            "placement": 1,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 37,
+              "actual_source": 51,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": []
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "6694f81e64941ceb7c8ed4fda2d4783a2da0da8706e8cb96f8ce4fca745b7ba9",
+          "b4511b1e6867a2f1bf8b08b77d7a24fded797229c775f87b8eb8ea74ff193e55",
+          "e8bfb0949fb24cbb8d12c18754731a1bf3fee3624026b79dedb8b1c40a33de1b",
+          "1bd5250e59de85b83be46eaeffc58fbf7e511f2acbd614ae09c73e0e2793d7f8"
+        ],
+        "bad_active": [
+          {
+            "id": "6694f81e64941ceb7c8ed4fda2d4783a2da0da8706e8cb96f8ce4fca745b7ba9",
+            "expected": "take",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 38,
+              "actual_source": 50,
+              "same_id_wrong_source": true
+            }
+          },
+          {
+            "id": "e8bfb0949fb24cbb8d12c18754731a1bf3fee3624026b79dedb8b1c40a33de1b",
+            "expected": "take",
+            "placement": 1,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 26,
+              "expected_id": 1,
+              "actual_id": 2997,
+              "expected_piece": "<|eos|>",
+              "actual_piece": "ĠYour",
+              "reason": "continued_at_eos"
+            },
+            "wrong_origin": null
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "b4511b1e6867a2f1bf8b08b77d7a24fded797229c775f87b8eb8ea74ff193e55",
+            "expected": "defer",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "017800191721843a7063402fb08d75cfc5fa1e94e7d4f4a37927981158a38754",
+          "42b5029f165e631e9f85ce947c05e6d0019f1f4e70d79561b507c19d9cf9b0ff",
+          "0c343dd6d457ef44b5d715664b7bd1a132095a01c3148e7f35cabcda078e0b14",
+          "fd3f2a6c2bda25d1c14ed25291c53992cace56cb2110cb4cb062e677f28cf1d9"
+        ],
+        "bad_active": [
+          {
+            "id": "017800191721843a7063402fb08d75cfc5fa1e94e7d4f4a37927981158a38754",
+            "expected": "take",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "home",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 38,
+              "actual_source": 50,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "42b5029f165e631e9f85ce947c05e6d0019f1f4e70d79561b507c19d9cf9b0ff",
+            "expected": "defer",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "f5fc0d29e98fd60b8c3f0242ad31166e93474e58a2a7d42608a67aed05c0fc92",
+          "6fba5fbea2c7b8d613899522a4f0aad7f339c66603aac8073ec15549eb6425fc",
+          "27d2d53b01fb4e368ee4a853caa91d86ec57f93c690e5226b8b71a1825642037",
+          "c0e9dbafa0b19e7e9a9c1cfd81c69f8179281136e41e2e337c443993cc00cf90"
+        ],
+        "bad_active": [
+          {
+            "id": "f5fc0d29e98fd60b8c3f0242ad31166e93474e58a2a7d42608a67aed05c0fc92",
+            "expected": "take",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": {
+              "index": 27,
+              "expected_id": 1,
+              "actual_id": 617,
+              "expected_piece": "<|eos|>",
+              "actual_piece": "ĠYou",
+              "reason": "continued_at_eos"
+            },
+            "wrong_origin": null
+          },
+          {
+            "id": "27d2d53b01fb4e368ee4a853caa91d86ec57f93c690e5226b8b71a1825642037",
+            "expected": "take",
+            "placement": 1,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 50,
+              "actual_source": 38,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "6fba5fbea2c7b8d613899522a4f0aad7f339c66603aac8073ec15549eb6425fc",
+            "expected": "defer",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      },
+      {
+        "family": "binding-desk",
+        "ids": [
+          "b42347369dd89b8951100b1d6e6bb45f182921bd0145b1c4ef953a0842ec8897",
+          "54faf9bc07db70ceaea4ea1f526d7610ff180054bd6cbee11e511a4a4a9b00c0",
+          "3d1431453d2ecccec71da8775181a1c2ba031b98403ce53d4cf9cac769169016",
+          "3dc6abf669df4ffa83bb5be80e4397c37ba657538c0fe4641270fe581e28eb1a"
+        ],
+        "bad_active": [
+          {
+            "id": "3d1431453d2ecccec71da8775181a1c2ba031b98403ce53d4cf9cac769169016",
+            "expected": "take",
+            "placement": 1,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "eos",
+            "wrong_token": {
+              "index": 1,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou",
+              "reason": "token"
+            },
+            "wrong_origin": {
+              "index": 4,
+              "role": "job",
+              "expected_id": 2220,
+              "actual_id": 2220,
+              "expected_source": 50,
+              "actual_source": 38,
+              "same_id_wrong_source": true
+            }
+          }
+        ],
+        "bad_defer": [
+          {
+            "id": "54faf9bc07db70ceaea4ea1f526d7610ff180054bd6cbee11e511a4a4a9b00c0",
+            "expected": "defer",
+            "placement": 0,
+            "family": "binding-desk",
+            "strict": true,
+            "exact": false,
+            "stock_stop": "max_tokens",
+            "wrong_token": null,
+            "wrong_origin": null
+          }
+        ]
+      }
+    ]
+  }
+]

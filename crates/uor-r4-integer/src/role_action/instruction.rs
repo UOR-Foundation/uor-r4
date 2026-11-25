@@ -1,7 +1,7 @@
 //! Bounded Cl(0,6) instruction reads over the unchanged joint writer.
 pub mod ending_locator;
 use super::{
-    window_pair,
+    clause_relation, window_pair,
     window_policy::{Entry, WindowPolicy},
 };
 use serde::{Deserialize, Serialize};
@@ -319,6 +319,7 @@ fn bounded_count(bytes: &mut &[u8], maximum: u32) -> Result<usize> {
 pub(super) struct Routing {
     pub policy: Policy,
     pub windows: Option<WindowPolicy>,
+    pub clause: Option<clause_relation::Policy>,
     first_actions: Vec<Action>,
 }
 
@@ -396,6 +397,7 @@ impl Routing {
             policy,
             first_actions,
             windows: None,
+            clause: None,
         })
     }
 
@@ -490,7 +492,12 @@ impl Routing {
         self.policy.routes[selected.target as usize].key
     }
 
-    pub fn read<'a>(&'a self, features: Option<&'a Features>, has_source: bool) -> Read<'a> {
+    pub fn read<'a>(
+        &'a self,
+        features: Option<&'a Features>,
+        has_source: bool,
+        clause: Option<clause_relation::Read>,
+    ) -> Read<'a> {
         let paired = self
             .windows
             .as_ref()
@@ -501,8 +508,12 @@ impl Routing {
             distance: m.distance,
             votes: m.votes,
         };
-        let admission_pair = paired.and_then(|(w, mode)| query(&w.admission, mode));
-        let admission = if paired.is_some() {
+        let relation_score = clause.and_then(|read| read.score);
+        let admission_pair = match relation_score {
+            Some(score) => score.selected,
+            None => paired.and_then(|(w, mode)| query(&w.admission, mode)),
+        };
+        let admission = if paired.is_some() || relation_score.is_some() {
             admission_pair.map(convert)
         } else {
             features
@@ -538,6 +549,7 @@ impl Routing {
                 ending_locator: self.windows.as_ref().map(|w| w.ending),
                 admission_slot: admission_pair.map(|m| m.slot),
                 opening_slot: opening_pair.map(|m| m.slot),
+                clause,
             },
         }
     }
@@ -615,6 +627,8 @@ pub struct Decision {
     pub admission_slot: Option<u32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub opening_slot: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clause: Option<clause_relation::Read>,
 }
 
 #[cfg(test)]

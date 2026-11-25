@@ -2410,7 +2410,7 @@ fn reader_punctuation(tokenizer: &ByteBpeTokenizer) -> Result<(u32, [u32; 2])> {
 
 #[cfg(feature = "reader-serving")]
 struct DiscreteTextFrame<'a> {
-    tokenizer: &'a ByteBpeTokenizer,
+    tokenizer: &'a uor_r4_integer::discrete_d11::BoundDiscreteTokenizer,
     protocol: &'a DialogueProtocol,
     user: std::ops::Range<usize>,
 }
@@ -2432,7 +2432,7 @@ fn discrete_reader_reply(
                 "role action artifacts use ordinary reader selection and literal dialogue protocol 2".into(),
             ));
         }
-        let (period, other_sentence_ends) = reader_punctuation(text.tokenizer)?;
+        let (period, other_sentence_ends) = reader_punctuation(text.tokenizer.codec())?;
         let turn = role_action::Turn {
             prompt,
             user_content: text.user.clone(),
@@ -2440,7 +2440,12 @@ fn discrete_reader_reply(
             other_sentence_ends,
             eos: text.protocol.eos_id,
         };
-        let action = model.role_action_reply(&turn, limit, cli.question_reader_trace)?;
+        let action = model.role_action_reply_on_tape(
+            &turn,
+            limit,
+            cli.question_reader_trace,
+            text.tokenizer,
+        )?;
         action_trace = action.trace;
         if !action.tokens.is_empty() || limit == 0 {
             let reply = ReaderReply {
@@ -2493,12 +2498,11 @@ fn run_discrete_question_script(
         .as_deref()
         .ok_or_else(|| IntegerError::Invalid("missing discrete tokenizer".into()))?;
     let bytes = std::fs::read(tokenizer_path)?;
-    let digest = hex::encode(Sha256::digest(&bytes));
-    let tokenizer = discrete_text_tokenizer(model, &bytes, &digest)?;
-    let protocol = DialogueProtocol::literal_roles_version(&tokenizer, cli.protocol)
+    let tokenizer = model.bind_text_tokenizer(&bytes)?;
+    let protocol = DialogueProtocol::literal_roles_version(tokenizer.codec(), cli.protocol)
         .map_err(|error| IntegerError::Invalid(error.to_string()))?;
     let encoder = protocol
-        .bind(&tokenizer)
+        .bind(tokenizer.codec())
         .map_err(|error| IntegerError::Invalid(error.to_string()))?;
     let script = parse_chat_script(&std::fs::read(path)?, path).map_err(IntegerError::Invalid)?;
     if script
@@ -2521,7 +2525,7 @@ fn run_discrete_question_script(
         });
         let (frame, home_words) = question_reader_turn(
             cli.question_reader_selection,
-            &tokenizer,
+            tokenizer.codec(),
             &suffix.tokens,
             range,
             history.len(),
@@ -2552,7 +2556,7 @@ fn run_discrete_question_script(
             "user": turn.user,
             "prompt_ids": history,
             "reply_ids": reply,
-            "reply_text": tokenizer.decode(visible.unwrap_or(&reply)),
+            "reply_text": tokenizer.codec().decode(visible.unwrap_or(&reply)),
             "stop": stop,
         });
         if let Some(trace) = response.trace {
@@ -2572,7 +2576,7 @@ fn run_discrete_question_script(
         "schema": "uor-r4.uor-chat-discrete-script/1",
         "artifact_sha256": model.artifact_sha256(),
         "question_reader_sha256": reader_sha,
-        "tokenizer_sha256": digest,
+        "tokenizer_sha256": tokenizer.sha256(),
         "protocol": protocol.schema,
         "requested_turns": script.turns.len(),
         "completed_turns": completed_turns,
@@ -2595,26 +2599,6 @@ fn reader_stop(eos: bool, emitted: usize, limit: usize) -> &'static str {
     } else {
         "reader_exhausted"
     }
-}
-
-fn discrete_text_tokenizer(
-    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
-    bytes: &[u8],
-    digest: &str,
-) -> Result<ByteBpeTokenizer> {
-    if model.tokenizer_sha256() != Some(digest) {
-        return Err(IntegerError::Invalid(
-            "discrete artifact does not bind this tokenizer SHA-256".into(),
-        ));
-    }
-    let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(bytes)
-        .ok_or_else(|| IntegerError::Invalid("invalid discrete tokenizer JSON".into()))?;
-    if tokenizer.vocab_size() != model.shape().vocabulary as usize {
-        return Err(IntegerError::Invalid(
-            "discrete tokenizer vocabulary mismatch".into(),
-        ));
-    }
-    Ok(tokenizer)
 }
 
 fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
@@ -2686,12 +2670,11 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let encoded;
     let prompt = if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
         let bytes = std::fs::read(path)?;
-        let digest = hex::encode(Sha256::digest(&bytes));
-        let tokenizer = discrete_text_tokenizer(&model, &bytes, &digest)?;
-        let protocol = DialogueProtocol::literal_roles_version(&tokenizer, cli.protocol)
+        let tokenizer = model.bind_text_tokenizer(&bytes)?;
+        let protocol = DialogueProtocol::literal_roles_version(tokenizer.codec(), cli.protocol)
             .map_err(|e| IntegerError::Invalid(e.to_string()))?;
         let (suffix, _range) = protocol
-            .bind(&tokenizer)
+            .bind(tokenizer.codec())
             .map_err(|e| IntegerError::Invalid(e.to_string()))?
             .encode_user_prefix_with_range(text, false);
         #[cfg(feature = "reader-serving")]
@@ -2701,7 +2684,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             });
             (reader_turn, home_words) = question_reader_turn(
                 cli.question_reader_selection,
-                &tokenizer,
+                tokenizer.codec(),
                 &suffix.tokens,
                 _range,
                 1,
@@ -2711,7 +2694,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         ids.push(protocol.bos_id);
         ids.extend(suffix.tokens);
         encoded = ids;
-        text_mode = Some((tokenizer, protocol, digest));
+        text_mode = Some((tokenizer, protocol));
         encoded.as_slice()
     } else {
         cli.prompt_ids
@@ -2742,8 +2725,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let role_framing = model
         .ordered_role_framing()
         .or_else(|| model.requested_role_framing());
-    if let (Some(framing), Some((tokenizer, _, _))) = (role_framing, &text_mode) {
-        if *framing != uor_r4_integer::ordered_role::RoleFraming::from_tokenizer(tokenizer)? {
+    if let (Some(framing), Some((tokenizer, _))) = (role_framing, &text_mode) {
+        if *framing != uor_r4_integer::ordered_role::RoleFraming::from_tokenizer(tokenizer.codec())? {
             return Err(IntegerError::Invalid(
                 "role artifact does not bind the tokenizer protocol 2 framing".into(),
             ));
@@ -2774,10 +2757,10 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             (Some(decision), Some(trace))
         }
         Some(RoleReplay::Detached) => {
-            let (tokenizer, _, _) = text_mode.as_ref().ok_or_else(|| {
+            let (tokenizer, _) = text_mode.as_ref().ok_or_else(|| {
                 IntegerError::Invalid("detached role replay requires a bound tokenizer".into())
             })?;
-            let sites = DetachedWordSites::from_tokenizer(tokenizer)?;
+            let sites = DetachedWordSites::from_tokenizer(tokenizer.codec())?;
             let (decision, trace) =
                 model.requested_detached_pair_replay(prompt, &sites, cli.pair_replay)?;
             (Some(decision), Some(trace))
@@ -2802,7 +2785,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
                 &model,
                 prompt,
                 decode_tokens,
-                text_mode.as_ref().map(|(tokenizer, protocol, _)| DiscreteTextFrame {
+                text_mode.as_ref().map(|(tokenizer, protocol)| DiscreteTextFrame {
                     tokenizer,
                     protocol,
                     user: action_user,
@@ -2871,7 +2854,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         }
         if text_mode
             .as_ref()
-            .is_some_and(|(_, protocol, _)| prediction == protocol.eos_id)
+            .is_some_and(|(_, protocol)| prediction == protocol.eos_id)
         {
             break;
         }
@@ -3026,7 +3009,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     if let Some(trace) = role_action_trace {
         record["role_action_trace"] = serde_json::to_value(trace)?;
     }
-    if let Some((tokenizer, protocol, digest)) = text_mode {
+    if let Some((tokenizer, protocol)) = text_mode {
         let visible = generated_ids.strip_suffix(&[protocol.eos_id]);
         record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
         record["stop"] = if visible.is_some() {
@@ -3039,8 +3022,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         if carried_question_reply {
             record["stop"] = reader_stop(visible.is_some(), generated_ids.len(), cli.max_tokens).into();
         }
-        record["text"] = tokenizer.decode(visible.unwrap_or(&generated_ids)).into();
-        record["tokenizer_sha256"] = digest.into();
+        record["text"] = tokenizer.codec().decode(visible.unwrap_or(&generated_ids)).into();
+        record["tokenizer_sha256"] = tokenizer.sha256().into();
         record["protocol"] = protocol.schema.into();
     }
     println!("{}", serde_json::to_string_pretty(&record)?);
