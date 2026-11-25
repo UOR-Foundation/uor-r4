@@ -72,6 +72,41 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
     {
         return Err(invalid("the flat tables are not of their stated shape"));
     }
+    // The tables of a reader keyed by a trunk beyond a code a kept id, one
+    // after another in one buffer; a key that holds the id has no table.
+    let vocabulary = flat.vocabulary as usize;
+    let framed = flat.frame || flat.framed_history;
+    let a_code_an_id = [&flat.history_codes, &flat.tail_codes, &flat.word_codes];
+    if (framed && (flat.steps.len() != vocabulary || flat.compose.len() != 64 * 64))
+        || (!framed && !(flat.steps.is_empty() && flat.compose.is_empty()))
+        || flat.steps.iter().any(|&stepped| stepped >= 1 << 24)
+        || flat.compose.iter().any(|&held| held >= 64)
+        || a_code_an_id
+            .iter()
+            .any(|codes| !codes.is_empty() && codes.len() != vocabulary)
+        || flat.history_codes.iter().any(|&code| code >= 4_096)
+        || (flat.frame && flat.trunk)
+        || (flat.framed_history && !flat.history_codes.is_empty())
+    {
+        return Err(invalid(
+            "the trunk tables of the flat reader are not of their stated shape",
+        ));
+    }
+    let mut keyed: Vec<u32> = Vec::new();
+    let mut placed = [u32::MAX; 5];
+    let tables = [
+        &flat.steps,
+        &flat.compose,
+        &flat.history_codes,
+        &flat.tail_codes,
+        &flat.word_codes,
+    ];
+    for (place, table) in placed.iter_mut().zip(tables) {
+        if !table.is_empty() {
+            *place = u32::try_from(keyed.len()).map_err(|_| invalid("a size is past u32"))?;
+            keyed.extend_from_slice(table);
+        }
+    }
     let longest = prompts.iter().map(|prompt| prompt.len()).max().unwrap_or(0);
     let stride = longest + limit;
     let count = prompts.len();
@@ -93,6 +128,13 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
         small(flat.pair_keys.len())?,
         u32::from(flat.ladder),
         u32::from(flat.stay),
+        u32::from(flat.frame),
+        u32::from(flat.framed_history),
+        placed[0],
+        placed[1],
+        placed[2],
+        placed[3],
+        placed[4],
     ];
     let mut work = vec![0u32; count * stride];
     let mut lengths = Vec::with_capacity(count);
@@ -124,6 +166,7 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
     let codes_gpu = put(&flat.codes)?;
     let pair_keys_gpu = put(&flat.pair_keys)?;
     let pair_reads_gpu = put(&flat.pair_reads)?;
+    let keyed_gpu = put(&keyed)?;
     let lengths_gpu = put(&lengths)?;
     let mut work_gpu = stream.clone_htod(&work).map_err(cuda)?;
     let mut words_gpu = stream
@@ -134,7 +177,9 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
     ctx.synchronize().map_err(cuda)?;
     let started = std::time::Instant::now();
     // SAFETY: every prompt id is below the vocabulary, the tables have the
-    // shapes params states, each thread writes only its own work row
+    // shapes params states (each trunk table holds an entry for every id of
+    // the vocabulary, each step frame is below 64 and the composition table
+    // holds 64 * 64 frames below 64, so a stepped frame stays inside it), each thread writes only its own work row
     // (stride ids, prompt + limit within it), its own limit * 36 words and
     // its own four meta words; the kernel checks limit and stride itself.
     unsafe {
@@ -147,6 +192,7 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
             .arg(&codes_gpu)
             .arg(&pair_keys_gpu)
             .arg(&pair_reads_gpu)
+            .arg(&keyed_gpu)
             .arg(&mut work_gpu)
             .arg(&lengths_gpu)
             .arg(&mut words_gpu)

@@ -41,6 +41,9 @@ struct Place {
     u32 cursor;
     // A copy reads on from `cursor` where the last two ids stand there.
     u32 stay;
+    // One code an id for the word a pointer is bound to (Stand::one under
+    // KEY_WORD), or null: the word is the id itself.
+    const u32* words = 0;
 };
 
 struct Named {
@@ -104,11 +107,44 @@ __device__ static u32 window_floor(const u32* tok, u32 position, u32 context, u3
     return start;
 }
 
+// The frames the trunk holds after one more id (TrunkKey::frame): each
+// block's frame stepped by the id's step frame, six bits a block in `stepped`.
+__device__ static void frame_step(u32* held, u32 stepped, const u32* compose) {
+    for (u32 block = 0; block < 4u; ++block) {
+        u32 step = (stepped >> (6u * block)) & 63u;
+        held[block] = compose[step * 64u + held[block]];
+    }
+}
+
+// Four held frames as one word, six bits a block.
+__device__ static u32 frame_word(const u32* held) {
+    return held[0] | (held[1] << 6u) | (held[2] << 12u) | (held[3] << 18u);
+}
+
 // The form that keeps turn[..head] and turn[resume..len] (Form::of, Form::open).
+// With `compose`, `codes` holds the step frames of each id and the form is
+// keyed by the one frame the trunk holds after the kept ids, under their
+// count (Form::framed).
 __device__ static void form_key(const u32* turn, u32 head, u32 resume, u32 len, const u32* codes,
-                                u32 gap_at, u32 gap_len, u32* key) {
+                                u32 gap_at, u32 gap_len, u32* key, const u32* compose = 0) {
     for (u32 word = 0; word < 12u; ++word) {
         key[word] = (word % 4u == 3u) ? 1u : 0u;
+    }
+    if (compose) {
+        u32 held[4] = {0u, 0u, 0u, 0u};
+        u32 count = 0;
+        for (u32 at = 0; at < len; ++at) {
+            if (at >= head && at < resume) {
+                continue;
+            }
+            frame_step(held, codes[turn[at]], compose);
+            ++count;
+        }
+        key[2] = (1u << 8u) | (count >> 8u);
+        key[3] = ((count & 0xFFu) << 24u) | frame_word(held);
+        key[12] = gap_at;
+        key[13] = gap_len;
+        return;
     }
     u32 place = 0;
     for (u32 at = 0; at < len; ++at) {
@@ -125,10 +161,11 @@ __device__ static void form_key(const u32* turn, u32 head, u32 resume, u32 len, 
 
 // Kept forms of the turn, the whole turn first, then shorter gaps before longer.
 __device__ static u32 held_forms(const u32* turn, u32 len, const u32* codes, u32 mark,
-                                 const u32* forms, u32 form_count, u32* held) {
+                                 const u32* forms, u32 form_count, u32* held,
+                                 const u32* compose = 0) {
     u32 key[FORM_WORDS];
     u32 count = 0;
-    form_key(turn, 0u, 0u, len, codes, 0u, mark, key);
+    form_key(turn, 0u, 0u, len, codes, 0u, mark, key, compose);
     u32 id = find(forms, form_count, FORM_WORDS, key);
     if (id != NONE) {
         held[count++] = id;
@@ -136,7 +173,7 @@ __device__ static u32 held_forms(const u32* turn, u32 len, const u32* codes, u32
     u32 longest = len < FORM_GAP ? len : FORM_GAP;
     for (u32 gap = 1; gap <= longest && count < FORMS_HELD; ++gap) {
         for (u32 at = 0; at + gap <= len && count < FORMS_HELD; ++at) {
-            form_key(turn, at, at + gap, len, codes, at, gap | mark, key);
+            form_key(turn, at, at + gap, len, codes, at, gap | mark, key, compose);
             id = find(forms, form_count, FORM_WORDS, key);
             if (id != NONE) {
                 held[count++] = id;
@@ -149,7 +186,8 @@ __device__ static u32 held_forms(const u32* turn, u32 len, const u32* codes, u32
 // Kept open forms of a long turn, those that keep most first, the longer
 // opening on a tie (Form::each_open).
 __device__ static u32 open_forms(const u32* turn, u32 len, const u32* codes, u32 mark,
-                                 const u32* forms, u32 form_count, u32* held) {
+                                 const u32* forms, u32 form_count, u32* held,
+                                 const u32* compose = 0) {
     u32 key[FORM_WORDS];
     u32 count = 0;
     for (int kept = OPEN_HEAD + OPEN_TAIL; kept >= OPEN_HEAD_LEAST && count < FORMS_HELD; --kept) {
@@ -163,7 +201,7 @@ __device__ static u32 open_forms(const u32* turn, u32 len, const u32* codes, u32
                 continue;
             }
             form_key(turn, (u32)head, len - (u32)tail, len, codes, (u32)head,
-                     OPEN_FORM | (u32)tail | mark, key);
+                     OPEN_FORM | (u32)tail | mark, key, compose);
             u32 id = find(forms, form_count, FORM_WORDS, key);
             if (id != NONE) {
                 held[count++] = id;
@@ -213,7 +251,11 @@ __device__ static Named name(const u32* entry, const Place& at) {
                 if (wide && tok[place - 1u] != tok[anchor - 1u]) {
                     continue;
                 }
-                if (tok[place] == key && tok[place + ahead - 1u] == before) {
+                u32 word = tok[place + ahead - 1u];
+                if (at.words) {
+                    word = at.words[word];
+                }
+                if (tok[place] == key && word == before) {
                     stand = place;
                     break;
                 }

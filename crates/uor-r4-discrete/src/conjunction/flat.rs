@@ -9,8 +9,16 @@
 //! Only the read choices of the saved M2 readers are laid out: the pair
 //! stand, slots ranked `precise`, a place answered `across` its forms, and
 //! none of `explain`, `tail`, `agree`. Any other reader is refused.
+//!
+//! A reader keyed by a trunk is laid out with what the kernel needs to read
+//! the same keys: one trunk code a token for forms keyed a token at a time,
+//! or the step frames and the composition table for forms keyed by one
+//! frame; and for the reply so far, the tail and a pointer's word, the frame
+//! tables or one code a token, as the reader's stand codes them. The pair
+//! rows stay keyed by the two token ids.
 use super::saved::{entry_fields, Reader};
-use super::{invalid, Reads, StandBy, MAX_SLOTS, ROW_RIGHT};
+use super::trunk_key::{Keyed, BLOCKS, ROOTS};
+use super::{invalid, Reads, StandBy, KEY_HISTORY, KEY_TAIL, KEY_WORD, MAX_SLOTS, ROW_RIGHT};
 use crate::Result;
 
 /// A form: its three key words as twelve `u32`, the gap's place, its length.
@@ -38,6 +46,24 @@ pub struct Flat {
     pub codes: Vec<u32>,
     /// The forms are keyed by the trunk code of each kept token.
     pub trunk: bool,
+    /// The forms are keyed by the one frame the trunk holds after their kept
+    /// tokens (`steps`, `compose`).
+    pub frame: bool,
+    /// The reply so far is keyed by the frame the trunk holds after its
+    /// tokens that were not copied (`steps`, `compose`).
+    pub framed_history: bool,
+    /// A token's four step frames, six bits a block, where a frame is read;
+    /// else empty.
+    pub steps: Vec<u32>,
+    /// `compose[a * 64 + b]`, the frame `a` after `b`, where a frame is
+    /// read; else empty.
+    pub compose: Vec<u32>,
+    /// One code a token for a token of the reply so far, for the tail and
+    /// for a pointer's word, as the reader's stand codes each; empty where
+    /// the key holds the token id.
+    pub history_codes: Vec<u32>,
+    pub tail_codes: Vec<u32>,
+    pub word_codes: Vec<u32>,
     /// The ladder's pair rows that have an output, `4096 * a + b` for the
     /// pair `a`, `b` (`b` the nearer token), rising.
     pub pair_keys: Vec<u32>,
@@ -74,6 +100,15 @@ pub fn find(table: &[u32], width: usize, key: &[u32]) -> Option<usize> {
     None
 }
 
+/// A token's code in `table`, the code of token zero past its end; the token
+/// itself where the table is empty.
+fn code_of(table: &[u32], token: u32) -> u32 {
+    match table.first() {
+        None => token,
+        Some(first) => *table.get(token as usize).unwrap_or(first),
+    }
+}
+
 fn rises(table: &[u32], width: usize) -> bool {
     table
         .chunks_exact(width)
@@ -98,26 +133,60 @@ impl Flat {
                 "flat tables are laid out for the pair stand read precise,across, with or without stay",
             ));
         }
-        if asked.rest().is_some() {
-            return Err(invalid(
-                "flat tables hold the reply so far, the tail and a pointer's word as token ids",
-            ));
-        }
         // A form keyed a kept token at a time is found by the kernel with the
         // trunk codes in the place of token ids; one keyed by a single frame
-        // is not laid out here.
+        // with the step frames and the composition table.
+        let frame = asked.trunk().is_some_and(|trunk| trunk.codes.is_empty());
         let trunk_codes: Vec<u32> = match asked.trunk() {
-            None => Vec::new(),
-            Some(trunk) if trunk.codes.len() == reader.vocabulary as usize => {
+            Some(trunk) if !frame && trunk.codes.len() == reader.vocabulary as usize => {
                 trunk.codes.iter().map(|&code| u32::from(code)).collect()
             }
-            Some(_) => {
+            Some(_) if !frame => {
                 return Err(invalid(
-                    "flat tables hold forms keyed a token at a time: not a single trunk frame",
+                    "flat tables hold one trunk code for every token of the vocabulary",
                 ))
             }
+            _ => Vec::new(),
         };
         let trunk = !trunk_codes.is_empty();
+        // The reply so far, the tail and a pointer's word, each as the
+        // reader's own stand codes a token, so the kernel reads the key the
+        // host reads. A key that holds the token id has no table.
+        let stand = &asked.stand;
+        let framed_history = stand.framed() == Some(Keyed::Frame) && stand.trunk.is_some();
+        let coded = |key: u8| -> Vec<u32> {
+            let codes: Vec<u32> = (0..reader.vocabulary)
+                .map(|token| stand.one(token, key))
+                .collect();
+            let plain = codes.iter().zip(0u32..).all(|(&code, token)| code == token);
+            if plain {
+                Vec::new()
+            } else {
+                codes
+            }
+        };
+        let history_codes = if framed_history {
+            Vec::new()
+        } else {
+            coded(KEY_HISTORY)
+        };
+        let tail_codes = coded(KEY_TAIL);
+        let word_codes = coded(KEY_WORD);
+        let (steps, compose): (Vec<u32>, Vec<u32>) = match asked.trunk() {
+            Some(trunk) if frame || framed_history => (
+                (0..reader.vocabulary as usize)
+                    .map(|token| {
+                        let roots = trunk.roots.get(token).unwrap_or(&trunk.roots[0]);
+                        (0..BLOCKS).fold(0u32, |word, block| {
+                            let step = trunk.steps[block * ROOTS + usize::from(roots[block])];
+                            word | (u32::from(step) << (6 * block))
+                        })
+                    })
+                    .collect(),
+                trunk.compose.iter().map(|&held| u32::from(held)).collect(),
+            ),
+            _ => (Vec::new(), Vec::new()),
+        };
         let mut by_id: Vec<(u32, [u32; FORM_WORDS])> = asked.forms_by_id().into_iter().collect();
         by_id.sort_by_key(|&(id, _)| id);
         let mut forms = Vec::with_capacity(by_id.len() * FORM_WORDS);
@@ -197,11 +266,85 @@ impl Flat {
                 asked.codes().iter().map(|&code| u32::from(code)).collect()
             },
             trunk,
+            frame,
+            framed_history,
+            steps,
+            compose,
+            history_codes,
+            tail_codes,
+            word_codes,
             pair_keys,
             pair_reads,
             ladder,
             stay: reads.stay,
         })
+    }
+    /// The frames the trunk holds after `kept`, six bits a block, stepped as
+    /// the read kernel steps them (`frame_step` of `reader_common.cuh`):
+    /// [`super::trunk_key::TrunkKey::frame`] over the flat tables. A token
+    /// past the table steps as token zero.
+    pub fn frame_of(&self, kept: impl Iterator<Item = u32>) -> u32 {
+        let mut held = [0u32; BLOCKS];
+        for token in kept {
+            let stepped = *self.steps.get(token as usize).unwrap_or(&self.steps[0]);
+            for (block, frame) in held.iter_mut().enumerate() {
+                let step = (stepped >> (6 * block)) & 63;
+                *frame = self.compose[(step * 64 + *frame) as usize];
+            }
+        }
+        (0..BLOCKS).fold(0, |word, block| word | (held[block] << (6 * block)))
+    }
+    /// The words of the form that keeps `kept`, keyed by one frame, as the
+    /// kernel builds them (`form_key` with a composition table): the frame
+    /// under the count of kept tokens, then the gap's place and its length
+    /// with the form's marks.
+    pub fn frame_form(&self, kept: &[u32], gap_at: u32, gap_len: u32) -> [u32; FORM_WORDS] {
+        let count = kept.len() as u32;
+        let mut words = [0u32; FORM_WORDS];
+        words[2] = (1 << 8) | (count >> 8);
+        words[3] = ((count & 0xff) << 24) | self.frame_of(kept.iter().copied());
+        words[7] = 1;
+        words[11] = 1;
+        words[12] = gap_at;
+        words[13] = gap_len;
+        words
+    }
+    /// The reply so far as the kernel keys it, eight words: `symbols` are the
+    /// reply's tokens with a run of copied ones as the one symbol 4096
+    /// ([`super::History::address`]).
+    pub fn history_words(&self, symbols: &[u32]) -> [u32; 8] {
+        let run = super::History::COPIED;
+        let last = &symbols[symbols.len().saturating_sub(16)..];
+        if self.framed_history {
+            let frame = self.frame_of(symbols.iter().copied().filter(|&symbol| symbol != run));
+            let copied = last.iter().fold(0u32, |marks, &symbol| {
+                (marks << 1) | u32::from(symbol == run)
+            });
+            let count = symbols.len().min(0xffff) as u32;
+            let low = ((copied & 0xff) << 24) | frame;
+            return [0, 1, (count << 8) | (copied >> 8), low, 0, 0, 0, 1];
+        }
+        let mut wide = [1u128; 2];
+        for (place, &symbol) in last.iter().enumerate() {
+            let symbol = if symbol == run {
+                symbol
+            } else {
+                code_of(&self.history_codes, symbol)
+            };
+            wide[place / 8] = (wide[place / 8] << 13) | u128::from(symbol);
+        }
+        let mut words = [0u32; 8];
+        words[..4].copy_from_slice(&quarters(wide[0]));
+        words[4..].copy_from_slice(&quarters(wide[1]));
+        words
+    }
+    /// The tail a copy's own row is keyed by where the token ahead is `ahead`.
+    pub fn tail_of(&self, ahead: u32) -> u32 {
+        code_of(&self.tail_codes, ahead)
+    }
+    /// A token as a pointer's word holds it.
+    pub fn word_of(&self, token: u32) -> u32 {
+        code_of(&self.word_codes, token)
     }
     /// The ladder's next id after `window` from the pair table, as the read
     /// kernel takes it (`ladder_next` of `reader_read.cu`): the pair row's
@@ -233,15 +376,8 @@ mod tests {
     use super::super::bind::BindTable;
     use super::*;
 
-    fn train(reads: Reads, by: StandBy) -> Result<Reader> {
-        train_beside(reads, by, None)
-    }
-
-    fn train_beside(
-        reads: Reads,
-        by: StandBy,
-        trunk: Option<crate::conjunction::trunk_key::TrunkKey>,
-    ) -> Result<Reader> {
+    /// TRAIN: sixteen told values, each asked for by "what name mark".
+    fn stream() -> (Vec<u32>, Vec<usize>) {
         let [bos, eos, name, is, dot, what, mark] = [0u32, 1, 2, 3, 4, 5, 6];
         let mut tokens = Vec::new();
         let mut eligible = Vec::new();
@@ -252,6 +388,52 @@ mod tests {
             tokens.extend([value, dot, eos]);
             eligible.extend(at..at + 3);
         }
+        (tokens, eligible)
+    }
+
+    fn train(reads: Reads, by: StandBy) -> Result<Reader> {
+        train_beside(reads, by, None)
+    }
+
+    /// The TRAIN of [`train_beside`] with the reply so far, the tail and a
+    /// pointer's word read from the trunk as `rest` and `keys` say.
+    fn train_rest(
+        reads: Reads,
+        trunk: crate::conjunction::trunk_key::TrunkKey,
+        rest: Keyed,
+        keys: u8,
+    ) -> Result<Reader> {
+        let (tokens, eligible) = stream();
+        let (reader, _) = Reader::train_rest(
+            &tokens,
+            &eligible,
+            64,
+            192,
+            0,
+            1,
+            2,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            false,
+            reads,
+            crate::conjunction::free::Update::InOrder,
+            Some(trunk),
+            Some(rest),
+            keys,
+        )?;
+        Ok(reader)
+    }
+
+    fn train_beside(
+        reads: Reads,
+        by: StandBy,
+        trunk: Option<crate::conjunction::trunk_key::TrunkKey>,
+    ) -> Result<Reader> {
+        let [bos, eos] = [0u32, 1];
+        let (tokens, eligible) = stream();
         let (reader, _) = Reader::train_by(
             &tokens,
             &eligible,
@@ -314,7 +496,8 @@ mod tests {
 
     /// A reader keyed a kept token at a time by the trunk is laid out with
     /// one trunk code a token and every form marked; one keyed by a single
-    /// frame is refused.
+    /// frame with the step frames and the composition table, and the form
+    /// the kernel builds from them for the asked turn is one of its forms.
     #[test]
     fn a_reader_keyed_by_trunk_codes_is_laid_out_with_them() -> Result<()> {
         use crate::conjunction::trunk_key::{tests::toy, Keyed};
@@ -335,7 +518,110 @@ mod tests {
                 assert_eq!(find(&flat.forms, FORM_WORDS, form), Some(index));
             }
         }
-        assert!(Flat::of(&train_beside(READS, StandBy::Pair, Some(toy(64)))?).is_err());
+        let key = toy(64);
+        let flat = Flat::of(&train_beside(READS, StandBy::Pair, Some(key.clone()))?)?;
+        assert!(flat.frame && !flat.trunk && flat.codes.is_empty());
+        assert!(!flat.framed_history);
+        assert!(flat.history_codes.is_empty() && flat.tail_codes.is_empty());
+        assert!(flat.word_codes.is_empty());
+        assert_eq!((flat.steps.len(), flat.compose.len()), (64, 64 * 64));
+        assert_eq!(flat.form_count(), plain.form_count());
+        for kept in [vec![], vec![5], vec![5, 2, 6], vec![9, 9, 40, 63, 0, 1]] {
+            assert_eq!(
+                flat.frame_of(kept.iter().copied()),
+                key.frame(kept.iter().copied())
+            );
+        }
+        // Every form is a frame under a count, and marked.
+        for form in flat.forms.chunks_exact(FORM_WORDS) {
+            assert_eq!(form[..2], [0, 0]);
+            assert_eq!(form[2] >> 8, 1);
+            assert_eq!(form[4..12], [0, 0, 0, 1, 0, 0, 0, 1]);
+            assert!(form[13] & 0x20 != 0);
+        }
+        // The asked turn of TRAIN is "what name mark"; its whole form and
+        // the form that leaves the name out are kept.
+        let whole = flat.frame_form(&[5, 2, 6], 0, 0x20);
+        assert!(find(&flat.forms, FORM_WORDS, &whole).is_some());
+        let gapped = flat.frame_form(&[5, 6], 1, 1 | 0x20);
+        assert!(find(&flat.forms, FORM_WORDS, &gapped).is_some());
+        // Another count is another form, and is not kept.
+        let longer = flat.frame_form(&[5, 2, 6, 6], 0, 0x20);
+        assert_ne!(longer, whole);
+        assert!(find(&flat.forms, FORM_WORDS, &longer).is_none());
+        Ok(())
+    }
+
+    /// A reader whose reply so far, tail and pointer's word are read from
+    /// the trunk is laid out with the tables of exactly the keys it reads so,
+    /// and the words the kernel builds for the reply so far are the host's
+    /// address of the same reply.
+    #[test]
+    fn the_other_keys_are_laid_out_as_the_stand_codes_them() -> Result<()> {
+        use crate::conjunction::trunk_key::tests::toy;
+        use crate::conjunction::{History, KEYS_ANY, KEY_TAIL_ADDRESS};
+        let run = History::COPIED;
+        let replies: [Vec<u32>; 5] = [
+            vec![],
+            vec![7],
+            vec![7, run, 9],
+            vec![run],
+            (0..20u32)
+                .map(|at| if at % 3 == 0 { run } else { 20 + at })
+                .collect(),
+        ];
+        let arms = Keyed::ALL
+            .into_iter()
+            .flat_map(|rest| (1..=KEYS_ANY).map(move |keys| (rest, keys)))
+            .filter(|&(_, keys)| keys & 10 != 10);
+        for (rest, keys) in arms {
+            let reader = train_rest(READS, toy(64).keyed(rest)?, rest, keys)?;
+            let flat = Flat::of(&reader)?;
+            let stand = &reader.asked.stand;
+            let framed = rest == Keyed::Frame;
+            assert_eq!(flat.frame, framed);
+            assert_eq!(flat.trunk, !framed);
+            assert_eq!(flat.framed_history, framed && keys & KEY_HISTORY != 0);
+            assert_eq!(
+                !flat.history_codes.is_empty(),
+                !framed && keys & KEY_HISTORY != 0
+            );
+            assert_eq!(
+                !flat.tail_codes.is_empty(),
+                keys & (KEY_TAIL | KEY_TAIL_ADDRESS) != 0
+            );
+            assert_eq!(!flat.word_codes.is_empty(), keys & KEY_WORD != 0);
+            assert_eq!(flat.steps.is_empty(), !framed);
+            for token in 0..64 {
+                assert_eq!(flat.tail_of(token), stand.one(token, KEY_TAIL));
+                assert_eq!(flat.word_of(token), stand.one(token, KEY_WORD));
+            }
+            for symbols in &replies {
+                let history = History {
+                    symbols: symbols.clone(),
+                    last: None,
+                };
+                let host: Vec<u32> = history
+                    .address(stand)
+                    .into_iter()
+                    .flat_map(quarters)
+                    .collect();
+                assert_eq!(
+                    flat.history_words(symbols).to_vec(),
+                    host,
+                    "{rest:?} {keys}"
+                );
+            }
+            // Every saved row is still found by its key words.
+            assert!(flat.row_count() > 0);
+            for (index, key) in flat.row_keys.chunks_exact(KEY_WORDS).enumerate() {
+                assert_eq!(find(&flat.row_keys, KEY_WORDS, key), Some(index));
+            }
+        }
+        // The tail by the address is another table than the tail by the frame.
+        let by_frame = Flat::of(&train_rest(READS, toy(64), Keyed::Frame, KEY_TAIL)?)?;
+        let by_address = Flat::of(&train_rest(READS, toy(64), Keyed::Frame, KEY_TAIL_ADDRESS)?)?;
+        assert_ne!(by_frame.tail_codes, by_address.tail_codes);
         Ok(())
     }
 

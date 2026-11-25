@@ -1421,6 +1421,33 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         .zip(&control)
         .filter(|((_, words, _), read)| *words != read.words)
         .count();
+    // A control for a reader keyed by a trunk beyond a code a kept id: the
+    // same kernel over trunk tables turned by one id, so each id is stepped
+    // and coded as its neighbour is. None where the reader has no such table.
+    let mut turned = flat.clone();
+    let mut turned_tables = 0u32;
+    for table in [
+        &mut turned.steps,
+        &mut turned.history_codes,
+        &mut turned.tail_codes,
+        &mut turned.word_codes,
+    ] {
+        if !table.is_empty() {
+            table.rotate_left(1);
+            turned_tables += 1;
+        }
+    }
+    let turned_differs = if turned_tables == 0 {
+        None
+    } else {
+        let (control, _) = device::read(&turned, &prompts, limit).map_err(|e| e.to_string())?;
+        let differs = host
+            .iter()
+            .zip(&control)
+            .filter(|((_, words, _), read)| *words != read.words)
+            .count();
+        Some(differs)
+    };
     // Steps read from the ladder (kind 2), on the host and on the GPU.
     let ladder_steps = |words: &[u32]| {
         words
@@ -1517,6 +1544,14 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "host_ladder_steps": host_ladder_steps,
         "gpu_ladder_steps": gpu_ladder_steps,
         "control_prompts_differ_with_pair_trust_swapped": swapped_differs,
+        "forms_keyed_by_one_trunk_frame": flat.frame,
+        "forms_keyed_by_a_trunk_code_a_kept_id": flat.trunk,
+        "reply_so_far_keyed_by_a_trunk_frame": flat.framed_history,
+        "reply_so_far_coded_an_id": !flat.history_codes.is_empty(),
+        "tail_coded": !flat.tail_codes.is_empty(),
+        "pointer_word_coded": !flat.word_codes.is_empty(),
+        "trunk_tables_turned_in_the_control": turned_tables,
+        "control_prompts_differ_with_trunk_tables_turned": turned_differs,
         "first_difference": first,
         "host_words_sha256": hex(host_words),
         "gpu_words_sha256": hex(gpu_words),

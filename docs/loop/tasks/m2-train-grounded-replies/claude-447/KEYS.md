@@ -68,3 +68,56 @@ address tail can still merge rows; host only, one development panel.
 The first source was faulty in the loader (two older tests failed); corrected in
 `7d592337401ee7cb60dddf614fcb0a81b43672b0` and rerun (`runs/c447/tail2`). `a` 512,
 `hwa` 512, `hw` the same file as row 101's and 512. Both expectations held.
+
+## The GPU tables for these readers (owner: "GPU tables first")
+
+Written and committed before any build, test or read on wick. Until now the flat
+tables the read kernel reads (`conjunction/flat.rs`, `reader_read.cu`) refused a
+reader at two places: forms keyed by one trunk frame, and any of the reply so
+far, the tail or a pointer's word read from the trunk. Both are now laid out.
+
+| Key | Host | Kernel reads it from |
+|---|---|---|
+| form, by one frame | `Form::framed` | the step frames of each id and the composition table: the frame is stepped a kept id at a time |
+| reply so far, by a frame | `History::address` | the same two tables, over the reply's ids that were not copied |
+| reply so far, by a code an id | `Stand::one` | one code an id |
+| tail (by the frame of one id, or by the address) | `Stand::one` | one code an id |
+| pointer's word | `Stand::one` | one code an id |
+
+Each code table is filled by asking the reader's own stand for every id, so the
+kernel is given the host's coding and none is written twice. The pair rows and a
+pointer's stand stay token ids. The train kernel is given none of this: it
+compiles against the same header and writes no such reader.
+
+The check is the one `reader-gpu` already makes: the kernel's 36 words a step
+against the host replay's, every prompt of `m2-reply512`, with the controls it
+has (times-wrong counts zeroed, pair trust swapped) and one new one: the trunk
+tables turned by one id, so each id is stepped and coded as its neighbour.
+
+Written before any read:
+
+| Reader file (wick) | Marks | Expected exact of 512, GPU and host |
+|---|---|---|
+| `tail2/hwa.uorrdr` | 13 | 512 |
+| `tail2/a.uorrdr` | 8 | 512 |
+| `keys1/hw.uorrdr` | 5 | 512 |
+| `keys1/h.uorrdr`, `keys1/w.uorrdr` | 1, 4 | 512 |
+| `keys1/htw.uorrdr`, `keys1/t.uorrdr` | 7, 2 | 400 |
+| forms by one frame alone, arm A, the token reader | none | 512, the token reader's words as before this source |
+
+For every file: `equal` true, 0 prompts whose words differ, the GPU count the
+host count. The new control differs on more than 0 prompts wherever a trunk
+table is laid out, and the two older controls differ as they did. One new test
+and one changed test pass with the 92 (93 in all).
+
+I could not compile the kernel or the tests on the laptop, so a first build that
+fails is likely and is not a result. If any prompt's words differ the kernel is
+faulty and no count from it is recorded. If a file is refused for its read
+choices (the tables are laid out for the pair stand read precise and across
+alone) that file is not read on the GPU and I say so.
+
+Not shown by a pass: these readers were written on the host, and the train
+kernel cannot write them, so a count here is a GPU read of a host-trained
+reader and cannot be a headline; a pointer's stand and the pair rows stay token
+ids; why the tail read from the frame ends replies early is still not traced;
+one development panel; same-lab work.

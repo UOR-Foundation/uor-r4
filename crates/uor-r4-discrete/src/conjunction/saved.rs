@@ -1792,7 +1792,9 @@ mod tests {
         assert!(Reader::from_bytes_beside(&bytes, Some(other.clone())).is_err());
         let (plain_bytes, _) = plain.to_bytes(1);
         assert!(Reader::from_bytes_beside(&plain_bytes, Some(key)).is_err());
-        // The GPU tables hold token forms and refuse this reader.
+        // The GPU tables are laid out for the pair stand read precise and
+        // across alone: this reader, of other read choices, is refused. One
+        // of those choices keyed by a frame is laid out (flat.rs).
         assert!(crate::conjunction::flat::Flat::of(&loaded).is_err());
         // Beside another trunk the same TRAIN keys its forms otherwise.
         let (moved, _) = train_beside(Some(other))?;
@@ -1842,7 +1844,8 @@ mod tests {
     /// With the reply so far, the tail and a pointer's word read from the
     /// trunk as well, the reader replies as the token-keyed one on the toy
     /// TRAIN, its row keys hold no token history, its file names the arm and
-    /// is read only beside its own trunk, and the GPU tables refuse it.
+    /// is read only beside its own trunk, and the GPU tables refuse it for
+    /// its read choices (one of the pair stand is laid out, flat.rs).
     #[test]
     fn the_other_keys_are_read_from_the_trunk_and_the_file_names_the_arm() -> Result<()> {
         use crate::conjunction::trunk_key::Keyed;

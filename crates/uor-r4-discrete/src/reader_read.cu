@@ -86,7 +86,12 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // params: vocabulary, context, bos, eos, forms, rows, codes, limit, stride, prompts,
 // whether the forms are keyed by the trunk code of each kept token, the pair
 // rows, whether the ladder is the pair row and the copy read alone, and
-// whether a copy slot stays on the place the id before was read from.
+// whether a copy slot stays on the place the id before was read from; then,
+// for a reader keyed by a trunk beyond a code a kept id: whether the forms are
+// keyed by one frame, whether the reply so far is, and where in `keyed` stand
+// the step frames of each id, the composition table, and one code an id for
+// an id of the reply so far, for the tail and for a pointer's word (NONE:
+// that key holds the id itself).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -94,8 +99,9 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // for an empty read (2).
 extern "C" __global__ void reader_read(const u32* params, const u32* forms, const u32* row_keys,
                                        const u32* row_slots, const u32* codes,
-                                       const u32* pair_keys, const u32* pair_reads, u32* work,
-                                       const u32* prompt_len, u32* out_words, u32* out_meta) {
+                                       const u32* pair_keys, const u32* pair_reads,
+                                       const u32* keyed, u32* work, const u32* prompt_len,
+                                       u32* out_words, u32* out_meta) {
     u32 prompt = blockIdx.x * blockDim.x + threadIdx.x;
     if (prompt >= params[9]) {
         return;
@@ -138,11 +144,25 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
     u32 held[FORMS_HELD];
     // Keyed by the trunk, every form is over the trunk codes and none over
     // token ids or class codes.
-    bool trunk = params[10] != 0u;
-    const u32* form_codes = trunk ? codes : 0;
+    // Keyed by one frame, a form is the frame the trunk holds after its kept
+    // ids, stepped here from the step frames and the composition table.
+    bool frame = params[14] != 0u;
+    bool framed_history = params[15] != 0u;
+    const u32* steps = params[16] != NONE ? keyed + params[16] : 0;
+    const u32* compose = params[17] != NONE ? keyed + params[17] : 0;
+    const u32* history_codes = params[18] != NONE ? keyed + params[18] : 0;
+    const u32* tail_codes = params[19] != NONE ? keyed + params[19] : 0;
+    const u32* word_codes = params[20] != NONE ? keyed + params[20] : 0;
+    u32 vocabulary = params[0];
+    if ((frame || framed_history) && (!steps || !compose)) {
+        return;
+    }
+    bool trunk = params[10] != 0u || frame;
+    const u32* form_codes = frame ? steps : (trunk ? codes : 0);
+    const u32* form_compose = frame ? compose : 0;
     u32 form_mark = trunk ? TRUNK_FORM : 0u;
-    u32 held_count =
-        held_forms(tok + first, turn_len, form_codes, form_mark, forms, form_count, held);
+    u32 held_count = held_forms(tok + first, turn_len, form_codes, form_mark, forms, form_count,
+                                held, form_compose);
     if (held_count == 0u && code_count > 0u && !trunk) {
         bool coded = true;
         for (u32 place = first; place < start; ++place) {
@@ -167,7 +187,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
         }
         if (start - long_first > (u32)OPEN_HEAD_LEAST + FORM_GAP) {
             held_count = open_forms(tok + long_first, start - long_first, form_codes, form_mark,
-                                    forms, form_count, held);
+                                    forms, form_count, held, form_compose);
         }
     }
     if (held_count == 0u) {
@@ -190,6 +210,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
             at.start = start;
             at.cursor = cursor;
             at.stay = params[13];
+            at.words = word_codes;
             bool has_ahead = cursor != NONE && cursor + 1u < start;
             u32 ahead = has_ahead ? tok[cursor + 1u] : NONE;
             bool copying = symbol_count > 0u && symbols[symbol_count - 1u] == COPIED;
@@ -197,20 +218,46 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
             u32 shared = 0u;
             bool has_shared = false;
             if (copying && has_ahead) {
-                own = ahead;
+                // The tail as the reader's stand codes the id ahead.
+                own = tail_codes ? tail_codes[ahead < vocabulary ? ahead : 0u] : ahead;
                 shared = AFTER_COPY;
                 has_shared = true;
             } else if (copying) {
                 own = AFTER_COPY;
             }
-            // The last sixteen symbols, thirteen bits each under a leading one.
             u32 history[8];
             for (u32 word = 0; word < 8u; ++word) {
                 history[word] = (word % 4u == 3u) ? 1u : 0u;
             }
             u32 from = symbol_count > 16u ? symbol_count - 16u : 0u;
-            for (u32 place = from; place < symbol_count; ++place) {
-                push_bits(history + 4u * ((place - from) / 8u), 13u, symbols[place]);
+            if (framed_history) {
+                // The frame the trunk holds after the reply's ids that were
+                // not copied, under the count of symbols and a mark of which
+                // of the last sixteen were copied runs (History::address).
+                u32 frames[4] = {0u, 0u, 0u, 0u};
+                for (u32 place = 0; place < symbol_count; ++place) {
+                    u32 symbol = symbols[place];
+                    if (symbol != COPIED) {
+                        frame_step(frames, steps[symbol < vocabulary ? symbol : 0u], compose);
+                    }
+                }
+                u32 copied = 0u;
+                for (u32 place = from; place < symbol_count; ++place) {
+                    copied = (copied << 1u) | (symbols[place] == COPIED ? 1u : 0u);
+                }
+                history[1] = 1u;
+                history[2] = (symbol_count << 8u) | (copied >> 8u);
+                history[3] = ((copied & 0xFFu) << 24u) | frame_word(frames);
+            } else {
+                // The last sixteen symbols, thirteen bits each under a
+                // leading one, an id as the reader's stand codes it.
+                for (u32 place = from; place < symbol_count; ++place) {
+                    u32 symbol = symbols[place];
+                    if (history_codes && symbol != COPIED) {
+                        symbol = history_codes[symbol < vocabulary ? symbol : 0u];
+                    }
+                    push_bits(history + 4u * ((place - from) / 8u), 13u, symbol);
+                }
             }
 
             Answer answer;
