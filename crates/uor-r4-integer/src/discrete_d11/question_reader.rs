@@ -147,7 +147,8 @@ impl IntegerDiscreteModel {
         turn: Option<&ReaderTurn>,
         home_words: Option<&HomeWords>,
     ) -> Result<ReaderReply> {
-        if selection.home_action().is_some() && !cfg!(feature = "home-release-dev") {
+        #[cfg(not(feature = "home-release-dev"))]
+        if selection.home_action().is_some() {
             return Err(invalid(
                 "home release actions require the home-release-dev Cargo feature",
             ));
@@ -281,35 +282,55 @@ mod tests {
             period: 3,
             other_sentence_ends: [5, 6],
         };
-        let exact_ids = &prompt[turn.user_content.clone()];
-        let mut stale_ids = exact_ids.to_vec();
-        stale_ids[0] -= 1;
-        let words = |ids| HomeWords::from_tokens(1, ids, |id| vec![b'a' + id as u8 % 26]).unwrap();
-        let exact = words(exact_ids);
-        let stale = words(&stale_ids);
+        #[cfg(feature = "home-release-dev")]
+        let (exact, stale) = {
+            let exact_ids = &prompt[turn.user_content.clone()];
+            let mut stale_ids = exact_ids.to_vec();
+            stale_ids[0] -= 1;
+            let words =
+                |ids| HomeWords::from_tokens(1, ids, |id| vec![b'a' + id as u8 % 26]).unwrap();
+            (words(exact_ids), words(&stale_ids))
+        };
         for action in [
             HomeActionPolicy::Wording,
             HomeActionPolicy::Stop,
             HomeActionPolicy::Repeat,
         ] {
             let mode = ReaderSelection::HomeRelease(action);
-            assert!(model
+            let missing = model
                 .question_reply_on_turn(prompt, 8, mode, false, Some(&turn))
-                .is_err());
-            assert!(model
-                .question_reply_with_home_source(prompt, 8, mode, false, Some(&turn), Some(&stale))
-                .is_err());
-            let with_metadata = model.question_reply_with_home_source(
-                prompt,
-                8,
-                mode,
-                false,
-                Some(&turn),
-                Some(&exact),
-            );
-            assert_eq!(with_metadata.is_ok(), cfg!(feature = "home-release-dev"));
-            if let Err(error) = with_metadata {
-                assert!(error.to_string().contains("home-release-dev"));
+                .unwrap_err();
+            #[cfg(not(feature = "home-release-dev"))]
+            {
+                assert!(missing.to_string().contains("home-release-dev"));
+                let explicit = model
+                    .question_reply_with_home_source(prompt, 8, mode, false, Some(&turn), None)
+                    .unwrap_err();
+                assert!(explicit.to_string().contains("home-release-dev"));
+            }
+            #[cfg(feature = "home-release-dev")]
+            {
+                assert!(missing.to_string().contains("tokenizer metadata"));
+                assert!(model
+                    .question_reply_with_home_source(
+                        prompt,
+                        8,
+                        mode,
+                        false,
+                        Some(&turn),
+                        Some(&stale)
+                    )
+                    .is_err());
+                assert!(model
+                    .question_reply_with_home_source(
+                        prompt,
+                        8,
+                        mode,
+                        false,
+                        Some(&turn),
+                        Some(&exact)
+                    )
+                    .is_ok());
             }
         }
         assert_eq!(

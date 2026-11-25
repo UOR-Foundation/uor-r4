@@ -37,12 +37,18 @@ pub mod free;
 mod ordinary;
 mod ordinary_cursor;
 mod ordinary_handoff;
+#[cfg(feature = "home-release-dev")]
 mod ordinary_release;
+#[cfg(not(feature = "home-release-dev"))]
+mod ordinary_release_disabled;
 mod ordinary_role;
 pub mod saved;
 pub mod trained;
 pub use ordinary::{ReaderReply, ReaderSelection, ReaderTurn};
+#[cfg(feature = "home-release-dev")]
 pub use ordinary_release::{HomeActionPolicy, HomeWords};
+#[cfg(not(feature = "home-release-dev"))]
+pub use ordinary_release_disabled::{HomeActionPolicy, HomeWords};
 
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(format!("conjunction: {}", message.into()))
@@ -555,6 +561,7 @@ pub enum Entry {
     /// The exact copy read ([`copy_at`]).
     Copy,
     /// Development-only read of the authenticated first generated sentence's first token.
+    #[cfg(feature = "home-release-dev")]
     PriorOpening,
 }
 
@@ -772,7 +779,9 @@ impl Entry {
                     tokens[place - 1] == tokens[last - 1] && tokens[place] == tokens[last]
                 })? + 1
             }
+            #[cfg(feature = "home-release-dev")]
             Entry::PriorOpening if at.start >= at.floor && at.start < tokens.len() => at.start,
+            #[cfg(feature = "home-release-dev")]
             Entry::PriorOpening => return None,
         };
         Some(Named {
@@ -1695,6 +1704,7 @@ impl Asked {
         let mut cursor = None;
         let mut history = History::default();
         let mut value_cursor = ordinary_cursor::ValueCursor::default();
+        #[cfg(feature = "home-release-dev")]
         let mut home_action = recording.home_action.map(ordinary_release::Attempt::new);
         while tokens.len() - start < limit {
             let at = self.place(&self.stand, &tokens, start, cursor);
@@ -1758,13 +1768,16 @@ impl Asked {
                 }
                 _ => None,
             };
+            #[cfg(feature = "home-release-dev")]
             let action_step = home_action
                 .as_mut()
                 .and_then(|action| action.select(&at, self.eos, named));
+            #[cfg(feature = "home-release-dev")]
             if let Some(selected) = action_step.as_ref().and_then(|step| step.selected()) {
                 named = Some(selected);
             }
             let Some(named) = named else {
+                #[cfg(feature = "home-release-dev")]
                 if let (Some(action), Some(end)) = (action_step, recording.end.as_deref_mut()) {
                     let mut step = serde_json::json!({});
                     action.observe(&mut step, None);
@@ -1772,6 +1785,7 @@ impl Asked {
                 }
                 break;
             };
+            #[cfg(feature = "home-release-dev")]
             if let (Some(action), Some(input), Some(event)) =
                 (home_action.as_mut(), recording.cursor_input, event)
             {
@@ -1796,6 +1810,7 @@ impl Asked {
                 if let Some(handoff) = handoff_step {
                     handoff.observe(&mut step);
                 }
+                #[cfg(feature = "home-release-dev")]
                 if let Some(action) = action_step {
                     let copy_source = held
                         .is_none()

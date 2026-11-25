@@ -34,8 +34,10 @@ use uor_r4_integer::stack::{
 const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
 use uor_r4_integer::{IntegerError, Result};
+#[cfg(feature = "home-release-dev")]
+use uor_r4_reader_runtime::conjunction::HomeActionPolicy;
 #[cfg(feature = "reader-serving")]
-use uor_r4_reader_runtime::conjunction::{HomeActionPolicy, HomeWords, ReaderSelection, ReaderTurn};
+use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderSelection, ReaderTurn};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -505,7 +507,7 @@ fn parse_cli_args() -> CliArgs {
     let mut args = CliArgs::default();
     #[cfg(feature = "reader-serving")]
     let (mut home_entry, mut keep_opening, mut home_rival) = (false, false, false);
-    #[cfg(feature = "reader-serving")]
+    #[cfg(feature = "home-release-dev")]
     let mut home_action = None;
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut idx = 0;
@@ -695,12 +697,13 @@ fn parse_cli_args() -> CliArgs {
             "--question-reader-keep-opening" => keep_opening = true,
             #[cfg(feature = "reader-serving")]
             "--question-reader-home-rival" => home_rival = true,
-            #[cfg(feature = "reader-serving")]
+            #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
             "--question-reader-home-action" => {
-                if !cfg!(feature = "home-release-dev") {
-                    eprintln!("--question-reader-home-action requires a build with the home-release-dev Cargo feature");
-                    process::exit(2);
-                }
+                eprintln!("--question-reader-home-action requires a build with the home-release-dev Cargo feature");
+                process::exit(2);
+            }
+            #[cfg(feature = "home-release-dev")]
+            "--question-reader-home-action" => {
                 idx += 1;
                 let policy = match raw.get(idx).map(String::as_str) {
                     Some("wording") => HomeActionPolicy::Wording,
@@ -1041,6 +1044,7 @@ fn parse_cli_args() -> CliArgs {
             keep_opening,
             home_rival,
         );
+        #[cfg(feature = "home-release-dev")]
         if let Some(policy) = home_action {
             if args.question_reader_selection != ReaderSelection::VerifiedEntryAndOpening {
                 eprintln!("--question-reader-home-action requires --question-reader-home-entry and --question-reader-keep-opening");
@@ -2235,6 +2239,12 @@ fn question_reader_turn(
     let range = range
         .ok_or_else(|| IntegerError::Invalid("the reader needs nonempty user content".into()))?;
     let start = suffix_start + range.start;
+    #[cfg(not(feature = "home-release-dev"))]
+    let home_words = {
+        let _ = suffix;
+        None
+    };
+    #[cfg(feature = "home-release-dev")]
     let home_words = if selection.home_action().is_some() {
         let ids = suffix
             .get(range.clone())

@@ -963,15 +963,27 @@ mod tests {
         use super::super::{HomeActionPolicy, HomeWords};
         let reader = reader(false)?;
         let turn = user_turn();
-        let content = &TAPE[turn.user_content.clone()];
-        let words = |start, ids: &[u32]| {
-            HomeWords::from_tokens(start, ids, |id| vec![b'a' + id as u8 % 26]).unwrap()
+        #[cfg(not(feature = "home-release-dev"))]
+        assert!(HomeWords::from_tokens(
+            turn.user_content.start,
+            &TAPE[turn.user_content.clone()],
+            |_| { panic!("stock reader must never decode action metadata") }
+        )
+        .is_none());
+        #[cfg(feature = "home-release-dev")]
+        let (stale, moved, bound) = {
+            let content = &TAPE[turn.user_content.clone()];
+            let words = |start, ids: &[u32]| {
+                HomeWords::from_tokens(start, ids, |id| vec![b'a' + id as u8 % 26]).unwrap()
+            };
+            let mut changed = content.to_vec();
+            changed[0] += 1;
+            (
+                words(turn.user_content.start, &changed),
+                words(turn.user_content.start - 1, content),
+                words(turn.user_content.start, content),
+            )
         };
-        let mut changed = content.to_vec();
-        changed[0] += 1;
-        let stale = words(turn.user_content.start, &changed);
-        let moved = words(turn.user_content.start - 1, content);
-        let bound = words(turn.user_content.start, content);
         let development = cfg!(feature = "home-release-dev");
         let reason = if development {
             "missing_home_source"
@@ -989,13 +1001,16 @@ mod tests {
             let run = |words| {
                 reader.reply_with_home_source(&TAPE, 16, requested, true, Some(&turn), words)
             };
-            for invalid in [None, Some(&stale), Some(&moved)] {
-                assert!(run(invalid).is_err());
-            }
-            let with_metadata = run(Some(&bound));
-            assert_eq!(with_metadata.is_ok(), development);
-            if let Err(error) = with_metadata {
-                assert!(error.to_string().contains("home-release-dev"));
+            let missing = run(None).unwrap_err();
+            #[cfg(not(feature = "home-release-dev"))]
+            assert!(missing.to_string().contains("home-release-dev"));
+            #[cfg(feature = "home-release-dev")]
+            {
+                assert!(missing.to_string().contains("tokenizer metadata"));
+                for invalid in [&stale, &moved] {
+                    assert!(run(Some(invalid)).is_err());
+                }
+                assert!(run(Some(&bound)).is_ok());
             }
             let refused = reader.reply_on_turn(&TAPE, 16, requested, true, Some(&turn));
             assert!(refused.tokens.is_empty());

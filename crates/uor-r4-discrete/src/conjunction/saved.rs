@@ -166,6 +166,7 @@ pub(super) fn entry_fields(entry: Entry) -> [u32; 5] {
         Entry::Next => [3, 0, 0, 0, 0],
         Entry::Copy => [4, 0, 0, 0, 0],
         // Runtime trace kind only. entry_of deliberately refuses this as a saved row.
+        #[cfg(feature = "home-release-dev")]
         Entry::PriorOpening => [5, 0, 0, 0, 0],
     }
 }
@@ -462,12 +463,14 @@ impl Reader {
         turn: Option<&super::ReaderTurn>,
         home_words: Option<&super::HomeWords>,
     ) -> Result<super::ReaderReply> {
+        #[cfg(not(feature = "home-release-dev"))]
         if selection.home_action().is_some() {
-            if !cfg!(feature = "home-release-dev") {
-                return Err(invalid(
-                    "home release actions require the home-release-dev Cargo feature",
-                ));
-            }
+            return Err(invalid(
+                "home release actions require the home-release-dev Cargo feature",
+            ));
+        }
+        #[cfg(feature = "home-release-dev")]
+        if selection.home_action().is_some() {
             let (turn, words) = turn.zip(home_words).ok_or_else(|| {
                 invalid("home release action requires current-user tokenizer metadata")
             })?;
