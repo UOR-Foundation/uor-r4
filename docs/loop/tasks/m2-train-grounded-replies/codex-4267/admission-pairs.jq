@@ -25,5 +25,7 @@ map(if length!=2 or (map(.want)|sort)!=["defer","take"] then error("incomplete a
    strict_learned_on:($positive.on.take and $negative.on.defer and $negative.on.strict_defer)} end) as $pairs |
 {issued:($pairs|length),off:([$pairs[]|select(.off)]|length),on:([$pairs[]|select(.on)]|length),
  gained:([$pairs[]|select(.on and (.off|not))]|length),lost:([$pairs[]|select(.off and (.on|not))]|length),
+ learned_gained:([$pairs[]|select(.learned_on and (.off|not))]|length),
+ learned_lost:([$pairs[]|select(.off and (.learned_on|not))]|length),
  learned_on:([$pairs[]|select(.learned_on)]|length),strict_learned_on:([$pairs[]|select(.strict_learned_on)]|length),
  pairs:$pairs}
