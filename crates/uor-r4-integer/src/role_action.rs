@@ -476,7 +476,7 @@ impl Reader {
             .routing
             .as_mut()
             .filter(|routing| routing.windows.is_some())
-            .ok_or_else(|| invalid("clause relation requires the paired instruction carrier"))?;
+            .ok_or_else(|| invalid("clause relation requires a UORACT03 instruction reader"))?;
         if !policy.validate() {
             return Err(invalid("invalid role action clause relation bank"));
         }
@@ -781,7 +781,7 @@ impl Reader {
                 .ok_or_else(|| invalid("truncated clause relation words"))?;
             if !core.starts_with(WINDOW_MAGIC) {
                 return Err(invalid(
-                    "clause relation requires the paired instruction carrier",
+                    "clause relation requires a UORACT03 instruction reader",
                 ));
             }
             return Self::from_bytes(core)?

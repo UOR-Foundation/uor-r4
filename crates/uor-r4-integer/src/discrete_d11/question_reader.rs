@@ -181,7 +181,7 @@ impl IntegerDiscreteModel {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use uor_r4_reader_runtime::conjunction::{bind::BindTable, HomeActionPolicy, Reads, StandBy};
 
@@ -190,7 +190,7 @@ mod tests {
         vec![0, x, 2, v, 3, 1, 4, x, 5, 6, 8, 9, v, 3, 1]
     }
 
-    fn reader_file() -> Vec<u8> {
+    pub(in crate::discrete_d11) fn reader_file() -> Vec<u8> {
         let mut tokens = Vec::new();
         let mut eligible = Vec::new();
         for index in 0..12u32 {

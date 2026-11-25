@@ -63,3 +63,13 @@ Addresses below are token offsets from the start of the current user turn. First
 The ordinary set sampled 32 prompts from eight of the 64 catalog-slip collision quartets. Matched and prior joint agreed on all 32 first-error and exact outcomes. Displacement changed 12 first-error records and lost eight exact replies on these same prompts.
 
 Wick keeps the sealed capture in `relation-ordinary-v1`, the ordinary scoring in `relation-comparison-v1/comparison.sha256` and the per-case score checks, compact metrics and source extracts in `relation-compact-v1/compact.sha256`. The latter binds `ordinary-metrics.json`, `ordinary-quartets.json`, `score-parity-{matched,displaced}.json` and `first-token-*.json`.
+
+## Tokenizer binding at the D11 API
+
+The reviewed UORACT04 loader requires a canonical tokenizer SHA-256 from its ordinary D11 parent. The public text-reader entry accepts a `BoundDiscreteTokenizer` created by hashing the exact JSON bytes, matching the artifact digest, parsing the codec and checking its vocabulary. The reader compares the cached digest against the serving artifact before any clause lookup. Both the ordinary script and one-shot text paths use the same constructor. Token-only legacy readers retain their previous entry point.
+
+Two finite tests exercised the loader and API. A parent with no digest still supported the legacy reader and failed when it carried a relation. A malformed digest also failed. A second valid tokenizer with the same vocabulary size changed the decoded identity of token 0, passed its own artifact's binding and was rejected by the relation artifact. Correctly bound bytes loaded and round-tripped the existing reader words. The release build also passed the 16 native role-action tests.
+
+The rebuilt Wick client matched the sealed JSON and stderr byte for byte on 1,090 ordinary script calls. This covers 16 historical traces each for signed, prior joint, matched and displaced. It also covers all 512 plain held replies in each relation arm and one traced held TAKE with an actual declaration COPY in each arm. Both arms matched the earlier client in the one-shot literal and raw-token parity paths. The literal script and one-shot text paths rejected a valid alternate tokenizer file with a different exact-byte digest.
+
+The separate verification root is `relation-tokenizer-verification-v1`. It preserves the original fixture failures and the passing finite and ordinary results. From that directory verify `verification.sha256`, `source.sha256` and `readback/inputs.sha256`. From its `readback` directory verify `readback.sha256`. This run reused the frozen artifacts and their original receipts.

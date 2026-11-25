@@ -1002,9 +1002,15 @@ mod tests {
             let expected = tokenizer.decode_bytes(&[id]);
             let mut buffer = [0xab; 12];
             let count = expected.len();
-            assert_eq!(tokenizer.decode_token_into(id, &mut buffer[..count - 1]), None);
+            assert_eq!(
+                tokenizer.decode_token_into(id, &mut buffer[..count - 1]),
+                None
+            );
             assert_eq!(buffer, [0xab; 12]);
-            assert_eq!(tokenizer.decode_token_into(id, &mut buffer[..count]), Some(count));
+            assert_eq!(
+                tokenizer.decode_token_into(id, &mut buffer[..count]),
+                Some(count)
+            );
             assert_eq!(&buffer[..count], expected);
             assert!(buffer[count..].iter().all(|&byte| byte == 0xab));
         }

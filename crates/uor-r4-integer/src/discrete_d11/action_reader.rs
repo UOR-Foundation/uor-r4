@@ -88,6 +88,12 @@ pub(super) fn read(
             "role action reader requires matching four-block token roots",
         ));
     }
+    if reader.clause_relation().is_some() {
+        let digest = model
+            .tokenizer_sha256()
+            .ok_or_else(|| invalid("clause relation requires a parent tokenizer SHA-256"))?;
+        read_role_digest(digest)?;
+    }
     model.tokenizer_sha256 = model.tokenizer_sha256().map(str::to_owned);
     model.role_action = Some(Carried {
         reader: Arc::new(reader),
@@ -119,21 +125,38 @@ impl IntegerDiscreteModel {
     /// Run the learned writer from the ordinary text frame. An empty reply
     /// signals that the parent can handle the turn.
     pub fn role_action_reply(&self, turn: &Turn<'_>, limit: usize, observe: bool) -> Result<Reply> {
-        self.role_action_reply_on_tape(turn, limit, observe, None)
+        self.role_action_reply_impl(turn, limit, observe, None)
     }
 
-    /// Run an action reader with the codec already authenticated by its literal text frame.
+    /// Run an action reader with the exact codec bound to its artifact.
     pub fn role_action_reply_on_tape(
         &self,
         turn: &Turn<'_>,
         limit: usize,
         observe: bool,
-        tokenizer: Option<&uor_r4_tokenizer::ByteBpeTokenizer>,
+        tokenizer: &BoundDiscreteTokenizer,
+    ) -> Result<Reply> {
+        self.role_action_reply_impl(turn, limit, observe, Some(tokenizer))
+    }
+
+    fn role_action_reply_impl(
+        &self,
+        turn: &Turn<'_>,
+        limit: usize,
+        observe: bool,
+        tokenizer: Option<&BoundDiscreteTokenizer>,
     ) -> Result<Reply> {
         let carried = self
             .role_action
             .as_ref()
             .ok_or_else(|| invalid("this artifact carries no role action reader"))?;
+        if carried.reader.clause_relation().is_some() {
+            let tokenizer =
+                tokenizer.ok_or_else(|| invalid("bound tokenizer required for clause relation"))?;
+            if self.tokenizer_sha256() != Some(tokenizer.sha256()) {
+                return Err(invalid("clause relation tokenizer SHA-256 mismatch"));
+            }
+        }
         if turn.prompt.len() > self.shape.context as usize
             || turn.user_content.start > turn.user_content.end
             || turn.user_content.end > turn.prompt.len()
@@ -150,8 +173,192 @@ impl IntegerDiscreteModel {
         {
             return Err(invalid("role action turn is outside its D11 prompt bounds"));
         }
-        carried
-            .reader
-            .reply_on_tape(turn, &carried.packed_roots, limit, observe, tokenizer)
+        carried.reader.reply_on_tape(
+            turn,
+            &carried.packed_roots,
+            limit,
+            observe,
+            tokenizer.map(BoundDiscreteTokenizer::codec),
+        )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::role_action::{
+        clause_relation::{Attachment, Policy as Relation},
+        instruction::{ending_locator::Locator, Bank, Mode, Phase, Policy, Prototype, Route},
+        window_pair,
+        window_policy::{Entry, WindowPolicy},
+        Action, Row, State,
+    };
+
+    const VOCABULARY: u32 = 64;
+
+    fn codec(swapped: bool) -> Result<Vec<u8>> {
+        let vocab = (0..VOCABULARY)
+            .map(|id| {
+                (
+                    format!("v{id}"),
+                    if swapped && id < 2 { id ^ 1 } else { id },
+                )
+            })
+            .collect::<BTreeMap<_, _>>();
+        Ok(serde_json::to_vec(&serde_json::json!({
+            "pre_tokenizer": {"type":"ByteLevel","add_prefix_space":false},
+            "model":{"type":"BPE","vocab":vocab,"merges":[]}
+        }))?)
+    }
+
+    fn parent(digest: Option<String>) -> Result<Vec<u8>> {
+        let base = super::super::tests::role_action_parent(VOCABULARY, digest);
+        let reader = super::super::question_reader::tests::reader_file();
+        pack_question_reader(&base, &reader)
+    }
+
+    fn fixture() -> Result<(Reader, Relation, RoleActionBinding)> {
+        let signatures = [[4, 5], [6, 7]];
+        let routes: Vec<_> = (0..4).map(|i| Route { key: [i; 32] }).collect();
+        let mut release = State::default();
+        release.completed = 3;
+        let rows = routes
+            .iter()
+            .enumerate()
+            .flat_map(|(i, route)| {
+                [
+                    Row {
+                        key: State::default().key(route.key),
+                        action: Action::copy(signatures[i / 2]),
+                        votes: 1,
+                    },
+                    Row {
+                        key: release.key(route.key),
+                        action: Action::stop(),
+                        votes: 1,
+                    },
+                ]
+            })
+            .collect();
+        let point = |target| Prototype {
+            feature: [0; 32],
+            target,
+            votes: 1,
+        };
+        let bank = |width, targets: [u32; 2]| Bank {
+            width,
+            prototypes: targets.map(point).to_vec(),
+        };
+        let reading = Policy {
+            mode: Mode::Legacy,
+            learned_admission: true,
+            admission: bank(0, [0, 1]),
+            whole: bank(0, [0, 2]),
+            opening: bank(1, [0, 2]),
+            released: [0, 2]
+                .map(|opening| Phase {
+                    opening,
+                    bank: bank(3, [opening, opening + 1]),
+                })
+                .to_vec(),
+            routes,
+        };
+        let window_bank = |targets: [u32; 2]| window_pair::Bank {
+            points: targets.map(|target| window_pair::Prototype {
+                pair: window_pair::Pair {
+                    first: [0; 32],
+                    second: [0; 32],
+                },
+                target,
+                votes: 1,
+            }),
+        };
+        let reader = Reader::new(VOCABULARY, signatures.to_vec(), rows)?
+            .with_instruction_policy(reading)?
+            .with_window_policy(WindowPolicy {
+                entry: Entry::Native,
+                ending: Locator::End,
+                admission: window_bank([0, 1]),
+                role: window_bank([0, 2]),
+            })?;
+        Ok((
+            reader,
+            Relation {
+                attachment: Attachment::Matched,
+                admission: window_bank([0, 1]),
+            },
+            RoleActionBinding {
+                train_sha256: "00".repeat(32),
+                fit_config_sha256: "11".repeat(32),
+                seed: 0,
+            },
+        ))
+    }
+
+    #[test]
+    fn legacy_carrier_accepts_a_parent_without_codec_but_relation_requires_its_digest() -> Result<()>
+    {
+        let (reader, relation, training) = fixture()?;
+        let missing = parent(None)?;
+        let legacy = pack_role_action(&missing, &reader.to_bytes(), &training)?;
+        let legacy = IntegerDiscreteModel::from_bytes(&legacy)?;
+        assert!(legacy.tokenizer_sha256().is_none());
+        assert!(legacy.role_action_reply(&turn(), 1, true).is_ok());
+
+        let reader = reader.with_clause_relation(relation)?.to_bytes();
+        let error = pack_role_action(&missing, &reader, &training)
+            .expect_err("relation accepted a parent with no tokenizer binding");
+        assert!(error
+            .to_string()
+            .contains("requires a parent tokenizer SHA-256"));
+        let invalid = parent(Some("bad".into()))?;
+        assert!(pack_role_action(&invalid, &reader, &training).is_err());
+        Ok(())
+    }
+
+    fn turn() -> Turn<'static> {
+        Turn {
+            prompt: &[0],
+            user_content: 0..1,
+            period: 2,
+            other_sentence_ends: [3, 8],
+            eos: 1,
+        }
+    }
+
+    #[test]
+    fn relation_rejects_a_valid_tokenizer_binding_from_another_artifact() -> Result<()> {
+        let (reader, relation, training) = fixture()?;
+        let reader = reader.with_clause_relation(relation)?.to_bytes();
+        let a = codec(false)?;
+        let b = codec(true)?;
+        let bind_parent = |codec: &[u8]| parent(Some(hex::encode(Sha256::digest(codec))));
+        let artifact = pack_role_action(&bind_parent(&a)?, &reader, &training)?;
+        let model = IntegerDiscreteModel::from_bytes(&artifact)?;
+        let right = model.bind_text_tokenizer(&a)?;
+        assert!(model.bind_text_tokenizer(&b).is_err());
+
+        let other = IntegerDiscreteModel::from_bytes(&bind_parent(&b)?)?;
+        let wrong = other.bind_text_tokenizer(&b)?;
+        assert_eq!(right.codec().vocab_size(), wrong.codec().vocab_size());
+        assert_ne!(
+            right.codec().decode_bytes(&[0]),
+            wrong.codec().decode_bytes(&[0])
+        );
+        assert!(model.role_action_reply(&turn(), 1, true).is_err());
+        let error = model
+            .role_action_reply_on_tape(&turn(), 1, true, &wrong)
+            .err()
+            .ok_or_else(|| invalid("relationship accepted a different artifact's tokenizer"))?;
+        assert!(error.to_string().contains("tokenizer SHA-256 mismatch"));
+        assert!(model
+            .role_action_reply_on_tape(&turn(), 1, true, &right)
+            .is_ok());
+        assert_eq!(model.role_action().map(Reader::to_bytes), Some(reader));
+        assert_eq!(
+            model.artifact_sha256(),
+            hex::encode(Sha256::digest(artifact))
+        );
+        Ok(())
     }
 }

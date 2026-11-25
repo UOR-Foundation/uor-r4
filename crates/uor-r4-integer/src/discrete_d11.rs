@@ -44,6 +44,24 @@ mod action_reader;
 #[cfg(feature = "reader-serving")]
 pub use action_reader::{pack_role_action, RoleActionBinding};
 
+/// A text codec parsed from bytes authenticated by a discrete artifact.
+#[cfg(feature = "serving-wasm")]
+pub struct BoundDiscreteTokenizer {
+    codec: uor_r4_tokenizer::ByteBpeTokenizer,
+    sha256: String,
+}
+
+#[cfg(feature = "serving-wasm")]
+impl BoundDiscreteTokenizer {
+    pub fn codec(&self) -> &uor_r4_tokenizer::ByteBpeTokenizer {
+        &self.codec
+    }
+
+    pub fn sha256(&self) -> &str {
+        &self.sha256
+    }
+}
+
 /// Container magic (`UORLUT01`).
 pub const MAGIC: &[u8; 8] = b"UORLUT01";
 #[cfg(feature = "p1-count-serving")]
@@ -3408,6 +3426,21 @@ impl IntegerDiscreteModel {
         }
     }
 
+    /// Authenticate and parse the exact codec once before making literal text turns.
+    #[cfg(feature = "serving-wasm")]
+    pub fn bind_text_tokenizer(&self, bytes: &[u8]) -> Result<BoundDiscreteTokenizer> {
+        let sha256 = hex::encode(Sha256::digest(bytes));
+        if self.tokenizer_sha256() != Some(sha256.as_str()) {
+            return Err(invalid("discrete artifact does not bind this tokenizer SHA-256"));
+        }
+        let codec = uor_r4_tokenizer::ByteBpeTokenizer::from_tokenizer_json_bytes(bytes)
+            .ok_or_else(|| invalid("invalid discrete tokenizer JSON"))?;
+        if codec.vocab_size() != self.shape.vocabulary as usize {
+            return Err(invalid("discrete tokenizer vocabulary mismatch"));
+        }
+        Ok(BoundDiscreteTokenizer { codec, sha256 })
+    }
+
     pub fn cells(&self) -> &[u32] {
         &self.cells
     }
@@ -4377,18 +4410,28 @@ mod tests {
         }
     }
 
-    fn build_discrete_uorlut01(
+    fn build_discrete_uorlut01<const BLOCKS: usize>(
         shape: DiscreteLutShape,
-        tokens: &[[[i32; 8]; 2]],
+        tokens: &[[[i32; 8]; BLOCKS]],
         routes: &[u32],
         gates: &[i32],
+    ) -> Vec<u8> {
+        build_discrete_uorlut01_with_tokenizer(shape, tokens, routes, gates, None)
+    }
+
+    fn build_discrete_uorlut01_with_tokenizer<const BLOCKS: usize>(
+        shape: DiscreteLutShape,
+        tokens: &[[[i32; 8]; BLOCKS]],
+        routes: &[u32],
+        gates: &[i32],
+        tokenizer_sha256: Option<String>,
     ) -> Vec<u8> {
         let table: Vec<i32> = tokens.iter().flatten().flatten().copied().collect();
         let cells: Vec<u32> = tokens
             .iter()
             .map(|blocks| {
                 let r0 = root_id(&blocks[0]).unwrap() as u32;
-                let r1 = root_id(&blocks[1]).unwrap() as u32;
+                let r1 = root_id(&blocks[BLOCKS - 1]).unwrap() as u32;
                 (r0 << 4) + r1
             })
             .collect();
@@ -4423,7 +4466,7 @@ mod tests {
             span: push_section(&mut blob, &gates_bytes),
         });
         let header = DiscreteLutHeader {
-            tokenizer_sha256: None,
+            tokenizer_sha256,
             schema: DISCRETE_SCHEMA.to_owned(),
             shape,
             matrices: Vec::new(),
@@ -4449,12 +4492,11 @@ mod tests {
         out
     }
 
-    /// A plain route artifact over `vocabulary` tokens, for carrier tests.
     #[cfg(feature = "reader-serving")]
-    pub(super) fn plain_artifact(vocabulary: u32) -> Vec<u8> {
-        let shape = DiscreteLutShape {
+    fn plain_route_shape(vocabulary: u32, blocks: u32) -> DiscreteLutShape {
+        DiscreteLutShape {
             vocabulary,
-            blocks: 2,
+            blocks,
             context: 1,
             kept_cells: 2,
             stages: 1,
@@ -4466,11 +4508,30 @@ mod tests {
             read_initialization: "zero_gates_v1".to_owned(),
             seed: 7,
             epoch: 0,
-        };
+        }
+    }
+
+    /// A plain route artifact over `vocabulary` tokens, for carrier tests.
+    #[cfg(feature = "reader-serving")]
+    pub(super) fn plain_artifact(vocabulary: u32) -> Vec<u8> {
         let tokens: Vec<[[i32; 8]; 2]> = (0..vocabulary)
             .map(|id| if id % 2 == 0 { [A, A] } else { [NEG_A, NEG_A] })
             .collect();
-        build_discrete_uorlut01(shape, &tokens, &[0, 0], &[0, 0])
+        build_discrete_uorlut01(plain_route_shape(vocabulary, 2), &tokens, &[0, 0], &[0, 0])
+    }
+
+    #[cfg(feature = "reader-serving")]
+    pub(super) fn role_action_parent(vocabulary: u32, tokenizer_sha256: Option<String>) -> Vec<u8> {
+        let tokens = (0..vocabulary)
+            .map(|id| if id % 2 == 0 { [A; 4] } else { [NEG_A; 4] })
+            .collect::<Vec<_>>();
+        build_discrete_uorlut01_with_tokenizer(
+            plain_route_shape(vocabulary, 4),
+            &tokens,
+            &[0; 4],
+            &[0; 4],
+            tokenizer_sha256,
+        )
     }
 
     #[test]
