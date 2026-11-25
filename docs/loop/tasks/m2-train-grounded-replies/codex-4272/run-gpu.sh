@@ -25,10 +25,9 @@ if [[ $mode == all ]]; then
     # The pair endpoints use teacher ordinals. Unmatched census controls have no placement.
     jq -r '.[]|.id' "$output/frames/order.json" > "$output/frame-ids.txt"
     jq -r '.id' teacher.jsonl | cmp - "$output/frame-ids.txt"
-    jq -r 'to_entries[]|[.key,.value.family,.value.id]|@tsv' "$output/frames/order.json" > "$output/frame-index.tsv"
-    awk -F '\t' 'NR==FNR {seen[$1]=$2 FS $3; next} !($1 in seen) || seen[$1]!=$2 FS $4 {exit 1}' "$output/frame-index.tsv" rows.tsv
+    ./panel-builder trim-frames "$input" "$output/frames" "$output/matched"
     mkdir -p "$output/fit/"{joint,independent}
-    /usr/bin/time -f 'elapsed_s=%e peak_host_rss_kib=%M' -o "$output/fit.time" ./joint-device fit "$output/frames/pair.bin" "$output/frames/ending.bin" pairs.tsv "$output/fit"
-    ./joint-readback verify "$output/frames/pair.bin" "$output/frames/ending.bin" pairs.tsv "$output/fit"
+    /usr/bin/time -f 'elapsed_s=%e peak_host_rss_kib=%M' -o "$output/fit.time" ./joint-device fit "$output/matched/pair.bin" "$output/matched/ending.bin" pairs.tsv "$output/fit"
+    ./joint-readback verify "$output/matched/pair.bin" "$output/matched/ending.bin" pairs.tsv "$output/fit"
 fi
 date -u +%FT%T.%NZ > "$output/complete.utc"
