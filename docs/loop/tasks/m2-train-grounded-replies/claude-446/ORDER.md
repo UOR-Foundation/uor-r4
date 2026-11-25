@@ -49,8 +49,9 @@ foresee. The item forbids "hand-coded phrase tables" (D28). This unit learns tha
 
 ## Cancel if
 
-Step 1 finds fewer than 1,000 such replies, or fewer than 8 for most wordings (a row is kept
-at 8 sightings): the corpus cannot teach this read. That is reported as a negative for this
+Step 1 finds fewer than 1,000 such replies, or under half of the copied runs standing after a
+token that 8 runs or more stand after (a row is kept at 8 sightings): the corpus cannot teach
+this read. That is reported as a negative for this
 source, and the unit stops before step 3.
 
 ## Scope

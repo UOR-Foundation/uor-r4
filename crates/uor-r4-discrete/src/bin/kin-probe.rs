@@ -48,6 +48,12 @@
 //! `kin-probe frames READER_FILE LIMIT` prints the head and tail of each of the
 //! reader's frames and the kept turns that read it.
 //!
+//! `kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON`
+//!
+//! is an inventory and writes no table: the runs of a reply that stand in a
+//! user turn before it in the same record, and the token before each
+//! (`copies`).
+//!
 //! `kin-probe follows READER_FILE TOKENS_U16 MARKS LEAST LONGEST TIMES TURNS_JSON OUT_JSON`
 //! counts the words that stand where the last word of the reader's frames
 //! stands (`conjunction::follows`): the last words are the last word of each
@@ -434,8 +440,267 @@ fn follows(args: &[String]) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 
+/// Candidate places one lookup of [`copies`] weighs, the latest first.
+const COPY_CANDIDATES: usize = 256;
+
+/// `kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON`
+///
+/// An inventory, no table: in the first `LIMIT` tokens of a stream, the
+/// runs of at least `LEAST` tokens of a reply that stand, token for token,
+/// in a user turn before it in the same record. A record is parted by `BOS`
+/// and `EOS`; a turn begins where `USER_HEAD` or `REPLY_HEAD` (comma lists
+/// of token ids) stands and ends where the next begins. At each place of a
+/// reply the longest such run is taken, the latest on a tie, and the read
+/// goes on after it. For each run: its length, whether its user turn is the
+/// last before the reply, whether it begins or ends that turn, and the token
+/// before it. `stands` counts each token of the user turns that has a token
+/// after it in its turn, so `began` over `stands` says how often what
+/// follows a token is copied.
+fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
+    use std::collections::HashMap;
+    if args.len() != 10 {
+        return Err(
+            "usage: kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[9]).exists() {
+        return Err("the report exists".into());
+    }
+    let limit: usize = args[3].parse()?;
+    let bos: u16 = args[4].parse()?;
+    let eos: u16 = args[5].parse()?;
+    let user = ids(&args[6])?;
+    let reply = ids(&args[7])?;
+    let least: usize = args[8].parse()?;
+    if user.is_empty() || reply.is_empty() || !(2..=5).contains(&least) {
+        return Err("an empty head, or LEAST outside 2..=5".into());
+    }
+    struct Turn {
+        reply: bool,
+        start: usize,
+        end: usize,
+    }
+    struct Stand {
+        at: usize,
+        turn: usize,
+    }
+    struct Run {
+        from: usize,
+        length: usize,
+        turn: usize,
+    }
+    let bytes = std::fs::read(&args[2])?;
+    let mut tokens: Vec<u16> = bytes
+        .chunks_exact(2)
+        .map(|pair| u16::from_le_bytes([pair[0], pair[1]]))
+        .collect();
+    tokens.truncate(limit);
+    let key = |run: &[u16]| {
+        run.iter()
+            .fold(1u128, |key, &t| (key << 16) | u128::from(t))
+    };
+
+    let ids_most = usize::from(u16::MAX) + 1;
+    let mut began = vec![0u64; ids_most];
+    let mut stands = vec![0u64; ids_most];
+    let mut by_length = [0u64; 4];
+    let mut records = 0u64;
+    let mut records_of_two_user_turns = 0u64;
+    let mut user_turns = 0u64;
+    let mut replies = 0u64;
+    let mut replies_with_a_run = 0u64;
+    let mut replies_with_a_run_of_an_earlier_turn = 0u64;
+    let mut runs = 0u64;
+    let mut run_tokens = 0u64;
+    let mut of_the_last_turn = 0u64;
+    let mut begins_its_turn = 0u64;
+    let mut ends_its_turn = 0u64;
+    let mut lookups_cut = 0u64;
+
+    for record in tokens.split(|&t| t == bos || t == eos) {
+        if record.is_empty() {
+            continue;
+        }
+        let mut turns: Vec<Turn> = Vec::new();
+        let mut place = 0;
+        while place < record.len() {
+            let head = if record[place..].starts_with(&user) {
+                Some([0, user.len()])
+            } else if record[place..].starts_with(&reply) {
+                Some([1, reply.len()])
+            } else {
+                None
+            };
+            match head {
+                Some([is_reply, length]) => {
+                    if let Some(last) = turns.last_mut() {
+                        last.end = place;
+                    }
+                    turns.push(Turn {
+                        reply: is_reply == 1,
+                        start: place + length,
+                        end: record.len(),
+                    });
+                    place += length;
+                }
+                None => place += 1,
+            }
+        }
+        if turns.is_empty() {
+            continue;
+        }
+        records += 1;
+        let users_here = turns.iter().filter(|turn| !turn.reply).count();
+        if users_here >= 2 {
+            records_of_two_user_turns += 1;
+        }
+        // Places of the user turns so far, by the run of `least` tokens there.
+        let mut held: HashMap<u128, Vec<Stand>> = HashMap::new();
+        let mut turn_of: Vec<[usize; 2]> = Vec::new();
+        for &Turn {
+            reply: is_reply,
+            start,
+            end,
+        } in &turns
+        {
+            if !is_reply {
+                user_turns += 1;
+                let index = turn_of.len();
+                turn_of.push([start, end]);
+                for at in start..end {
+                    if at + 1 < end {
+                        stands[usize::from(record[at])] += 1;
+                    }
+                    if at + least <= end {
+                        held.entry(key(&record[at..at + least]))
+                            .or_default()
+                            .push(Stand { at, turn: index });
+                    }
+                }
+                continue;
+            }
+            replies += 1;
+            let mut any = false;
+            let mut any_earlier = false;
+            let mut at = start;
+            while at + least <= end {
+                let Some(places) = held.get(&key(&record[at..at + least])) else {
+                    at += 1;
+                    continue;
+                };
+                if places.len() > COPY_CANDIDATES {
+                    lookups_cut += 1;
+                }
+                let mut best: Option<Run> = None;
+                for stand in places.iter().rev().take(COPY_CANDIDATES) {
+                    let [_, turn_end] = turn_of[stand.turn];
+                    let length = record[stand.at..turn_end]
+                        .iter()
+                        .zip(&record[at..end])
+                        .take_while(|(a, b)| a == b)
+                        .count();
+                    if best.as_ref().is_none_or(|run| length > run.length) {
+                        best = Some(Run {
+                            from: stand.at,
+                            length,
+                            turn: stand.turn,
+                        });
+                    }
+                }
+                let Some(Run {
+                    from,
+                    length,
+                    turn: index,
+                }) = best
+                else {
+                    at += 1;
+                    continue;
+                };
+                let [turn_start, turn_end] = turn_of[index];
+                runs += 1;
+                run_tokens += length as u64;
+                any = true;
+                by_length[match length {
+                    0..=3 => 0,
+                    4..=5 => 1,
+                    6..=9 => 2,
+                    _ => 3,
+                }] += 1;
+                if index + 1 == turn_of.len() {
+                    of_the_last_turn += 1;
+                } else {
+                    any_earlier = true;
+                }
+                if from == turn_start {
+                    begins_its_turn += 1;
+                } else {
+                    began[usize::from(record[from - 1])] += 1;
+                }
+                if from + length == turn_end {
+                    ends_its_turn += 1;
+                }
+                at += length;
+            }
+            replies_with_a_run += u64::from(any);
+            replies_with_a_run_of_an_earlier_turn += u64::from(any_earlier);
+        }
+    }
+
+    let mut before: Vec<[u64; 2]> = began
+        .iter()
+        .enumerate()
+        .filter(|(_, &count)| count > 0)
+        .map(|(id, &count)| [count, id as u64])
+        .collect();
+    before.sort_unstable_by(|a, b| b.cmp(a));
+    let seen_8: Vec<u64> = before
+        .iter()
+        .map(|&[count, _]| count)
+        .filter(|&count| count >= 8)
+        .collect();
+    let report = json!({
+        "schema": "uor-r4.copy-inventory/1",
+        "tokens_sha256": hex(&bytes),
+        "tokens": tokens.len(),
+        "bos": bos,
+        "eos": eos,
+        "user_head": user,
+        "reply_head": reply,
+        "least": least,
+        "candidates_weighed_at_most": COPY_CANDIDATES,
+        "lookups_cut_to_that": lookups_cut,
+        "records": records,
+        "records_of_two_user_turns_or_more": records_of_two_user_turns,
+        "user_turns": user_turns,
+        "replies": replies,
+        "replies_with_a_run": replies_with_a_run,
+        "replies_with_a_run_of_an_earlier_turn": replies_with_a_run_of_an_earlier_turn,
+        "runs": runs,
+        "run_tokens": run_tokens,
+        "runs_by_length_to_3_5_9_more": by_length,
+        "runs_of_the_last_user_turn": of_the_last_turn,
+        "runs_that_begin_their_turn": begins_its_turn,
+        "runs_that_end_their_turn": ends_its_turn,
+        "tokens_before_a_run": before.len(),
+        "tokens_before_8_runs_or_more": seen_8.len(),
+        "runs_after_such_a_token": seen_8.iter().sum::<u64>(),
+        "before_began_stands": before
+            .iter()
+            .take(60)
+            .map(|&[count, id]| json!([id, count, stands[id as usize]]))
+            .collect::<Vec<_>>(),
+    });
+    std::fs::write(&args[9], serde_json::to_string(&report)?)?;
+    println!("{}", serde_json::to_string(&report)?);
+    Ok(())
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("copies") {
+        return copies(&args);
+    }
     if args.get(1).map(String::as_str) == Some("build") {
         return build(&args);
     }
