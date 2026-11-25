@@ -1735,6 +1735,80 @@ fn reader_gpu(_: &[String]) -> Result<(), String> {
     Err("reader-gpu needs the cuda feature".into())
 }
 
+/// `key-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON`: for every
+/// panel prompt, what the first place of its reply is keyed by on the host
+/// (`Asked::key_trace`): the forms met, the rows held under each and the
+/// rows at the place's tails. One trace a prompt in OUT_JSON, the prompts
+/// grouped by what they meet on standard output.
+fn key_trace(args: &[String]) -> Result<(), String> {
+    use std::collections::BTreeMap;
+    use uor_r4_discrete::conjunction::{self, saved::Reader};
+
+    if args.len() != 5 {
+        return Err(
+            "usage: conjunction-probe key-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[4]).exists() {
+        return Err(format!("{} already exists", args[4]));
+    }
+    let bytes = std::fs::read(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
+    let trunk = match args[2].as_str() {
+        "-" => None,
+        path => {
+            let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+            let trunk = serde_json::from_slice::<conjunction::trunk_key::TrunkKey>(&bytes)
+                .map_err(|e| format!("{path}: {e}"))?
+                .checked()
+                .map_err(|e| e.to_string())?;
+            Some(trunk)
+        }
+    };
+    let reader = Reader::from_bytes_beside(&bytes, trunk).map_err(|e| e.to_string())?;
+    let panel_bytes = std::fs::read(&args[3]).map_err(|e| format!("{}: {e}", args[3]))?;
+    let panel: Vec<conjunction::PanelRow> =
+        serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
+    let traces: Vec<conjunction::KeyTrace> = panel
+        .iter()
+        .map(|row| reader.asked.key_trace(&row.prompt))
+        .collect();
+    // Prompts by what their first place meets: the kind of form, whether a
+    // row answers, and for the most specific form its gap and what it holds.
+    let mut groups: BTreeMap<String, u64> = BTreeMap::new();
+    for trace in &traces {
+        let first = trace.forms.first().map_or("no form".to_string(), |form| {
+            format!(
+                "gap {} at {} of {} tokens, rows under it {}, at this address {}",
+                form.gap,
+                form.gap_at,
+                trace.turn_tokens,
+                if form.rows_under == 0 { "none" } else { "some" },
+                form.rows_at_this_address,
+            )
+        });
+        let line = format!(
+            "{} forms {} answered {} rows at the tails {}: {first}",
+            trace.kind,
+            trace.forms.len(),
+            trace.answered,
+            trace.rows.len(),
+        );
+        *groups.entry(line).or_default() += 1;
+    }
+    let report = serde_json::json!({
+        "schema": "uor-r4.discrete-reader-key-trace/1",
+        "prompts": traces.len(),
+        "trace": traces,
+    });
+    std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
+    println!(
+        "{}",
+        serde_json::json!({ "prompts": panel.len(), "groups": groups })
+    );
+    Ok(())
+}
+
 /// `reader-gpu READER_FILE PANEL_JSON LIMIT OUT_JSON`: answers every panel
 /// prompt twice, by the host reader read from its file and by the CUDA read
 /// kernel over the same reader's flat tables, and compares reply ids and the
@@ -2666,6 +2740,8 @@ fn main() -> ExitCode {
         reader_route(&args)
     } else if args.first().map(String::as_str) == Some("reader-told") {
         reader_told(&args)
+    } else if args.first().map(String::as_str) == Some("key-trace") {
+        key_trace(&args)
     } else if args.first().map(String::as_str) == Some("ends-trace") {
         ends_trace(&args)
     } else if args.first().map(String::as_str) == Some("reader-gpu") {

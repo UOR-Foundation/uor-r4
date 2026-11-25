@@ -1232,6 +1232,42 @@ struct HeldKey {
     empty: bool,
 }
 
+/// The key of a reply's first place ([`Asked::key_trace`]).
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct KeyTrace {
+    /// Tokens of the asked turn the forms are made of.
+    pub turn_tokens: usize,
+    /// `form`, `class`, `open`, or `none` where no form is kept.
+    pub kind: &'static str,
+    pub forms: Vec<FormMet>,
+    pub own_tail: u32,
+    pub shared_tail: Option<u32>,
+    /// A held row answers the place.
+    pub answered: bool,
+    pub met_an_empty_read: bool,
+    /// Every row at the place's own and shared tails, slot by slot.
+    pub rows: Vec<String>,
+}
+
+/// One form a reply is read under, most specific first.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct FormMet {
+    pub id: u32,
+    pub gap_at: u8,
+    /// Tokens the form leaves out (for an open form, the tail it keeps).
+    pub gap: u8,
+    /// The form's kind bits: 0x20 keyed by the trunk, 0x40 open, 0x80 class.
+    pub flags: u8,
+    /// For a form keyed by a frame: the tokens kept and the frame.
+    pub kept: u32,
+    pub frame: u32,
+    pub rows_under: usize,
+    pub rows_for_an_empty_read: usize,
+    /// Rows under the form at the address of an empty reply so far.
+    pub rows_at_this_address: usize,
+    pub tails_at_this_address: Vec<u32>,
+}
+
 /// One held row as [`Asked::rows_by_tail`] lists it: its tail and each live
 /// slot as what it names, its times right and its times wrong.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
@@ -1730,6 +1766,65 @@ impl Asked {
             }
         }
         lines
+    }
+    /// What the first place of a reply to `prompt` is keyed by, for a trace:
+    /// the forms the reply is read under and, for each, the rows held under
+    /// it, those at this place's reply-so-far address, and the rows at this
+    /// place's own and shared tails slot by slot.
+    pub fn key_trace(&self, prompt: &[u32]) -> KeyTrace {
+        let start = prompt.len();
+        let turn = self.turn(prompt, start);
+        let kind = if !self.held(prompt, start).is_empty() {
+            "form"
+        } else if !self.held_classes(prompt, start).is_empty() {
+            "class"
+        } else if !self.held_open(prompt, start).is_empty() {
+            "open"
+        } else {
+            "none"
+        };
+        let forms = self.read_under(prompt, start);
+        let history = History::default();
+        let at = self.place(&self.stand, prompt, start, None);
+        let (own_tail, shared_tail) = history.tails(at.ahead(), at.stand);
+        let address = history.address(at.stand);
+        let mut missed = false;
+        let answered = self
+            .answer(&forms, &history, &at, false, &mut missed)
+            .is_some();
+        let met = forms
+            .iter()
+            .map(|&id| {
+                let form = self.seen.iter().find(|(_, &held)| held == id);
+                let (word, gap_at, gap_len) = form.map_or((0, 0, 0), |(form, _)| {
+                    (form.words[0] as u64, form.gap_at, form.gap_len)
+                });
+                let under = self.rows.keys().filter(|key| key.form == id);
+                let here = under.clone().filter(|key| key.history == address);
+                FormMet {
+                    id,
+                    gap_at,
+                    gap: gap_len & 0x1f,
+                    flags: gap_len & 0xe0,
+                    kept: ((word >> 24) & 0xffff) as u32,
+                    frame: (word & 0xff_ffff) as u32,
+                    rows_under: under.clone().count(),
+                    rows_for_an_empty_read: under.filter(|key| key.empty).count(),
+                    rows_at_this_address: here.clone().count(),
+                    tails_at_this_address: here.map(|key| key.tail).collect(),
+                }
+            })
+            .collect();
+        KeyTrace {
+            turn_tokens: turn.len(),
+            kind,
+            forms: met,
+            own_tail,
+            shared_tail,
+            answered,
+            met_an_empty_read: missed,
+            rows: self.rows_at(&forms, &history, &at, false),
+        }
     }
     pub fn read_sharper_classes(&mut self, on: bool) {
         self.sharper = on;

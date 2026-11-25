@@ -476,3 +476,45 @@ words of `reader-gpu` do and are not saved.
 Correction to row 112's wording: it said the form-met half "differ in
 words under the control and are exact in neither read". True, and now
 narrower: that half is never read from a row at all.
+
+## The key of a reworded question's first place: source and expectations (before any run)
+
+After the owner's "Trace the key". Row 113 left open which form a reworded
+`job` question meets and which part of a row's key fails under it.
+
+Source, host only (no kernel change, no GPU):
+
+- `Asked::key_trace` (`conjunction.rs`): for a prompt, the kind of form its
+  reply is read under, each form met (id, gap, tokens kept and frame), the
+  rows held under the form, the rows at the address of an empty reply so
+  far with their tails, the place's own and shared tail, whether a held row
+  answers, and the rows at those tails slot by slot.
+- `conjunction-probe key-trace READER TRUNK|- PANEL OUT`: one trace a
+  prompt, and the prompts grouped by what they meet.
+
+Not built: no unit test of `key_trace`; it compiled on the laptop without
+the cuda feature and was not run on any reader. A text replace of mine
+failed on shell quoting and changed nothing; that half was made again with
+the editor. Wick's `src` is the tree before the merge of main, so the two
+changed files are copied over that tree, as in every run of this unit.
+
+Plan: build v88 on wick, 94 conjunction tests, `key-trace` for `hwarq`
+beside the trunk tables on the four q and qs panels, the two same panels
+and `m2-reply512`. Counts and ids only leave wick.
+
+Expectations, written before any run:
+
+1. Blind q, the 256 `job` questions: read under a `form` with a gap of at
+   least one token, not the whole turn. About seven in ten.
+2. For at least 200 of them the most specific form met holds no row at the
+   address of an empty reply so far. About seven in ten. My guess at why,
+   about five in ten: that form holds no row at all, because in TRAIN every
+   turn it fits had six more specific kept forms and rows are written under
+   six forms at most.
+3. Blind q, the 256 `home` questions: kind `none`. About nine in ten (row
+   113 says no form is met).
+4. Blind same and `m2-reply512`: the whole-turn form (gap 0) is met and a
+   held row answers on 512 of 512. About eight in ten.
+
+If 2 fails, a row is there and no slot of it answers, and the slots listed
+say whether it is a pointer that names nothing here or a count below two.
