@@ -15,7 +15,7 @@
 - **The address code is close to a renaming.** 4,008 addresses stand for 4,096 tokens (row 99). The tail, the pointer's stand and the pair rows of the candidate are keyed by it. What the trunk's transport adds is the form and the reply so far, each keyed by one transported frame. [claude]
 - **The drawer would be a fresh-context agent of this lab**, as for `m2-fresh256b` and `m2-fresh256c`, not another lab. [claude]
 - **Same-lab work throughout.** No other lab has read rows 99 to 110, the kernels or this card. [claude]
-- **The turned-tables control on the candidate is a count of prompts that differ, not of replies.** Row 111: with five tables turned by one id the kernel's words differ on 512 of 512 prompts of `m2-reply512` for `hwarq`. No reply count under turned tables exists, so the control's "under 13 of 128 pairs" is still unread. [claude]
+- **The turned-tables control on the candidate is a count of prompts that differ, not of replies.** Row 111: with five tables turned by one id the kernel's words differ on 512 of 512 prompts of `m2-reply512` for `hwarq`. Row 112 counts the replies: 0 exact rows of 512 on every panel, each reply the end mark alone. The reader then says nothing, which is a weaker control than a reader that answers wrongly. [claude]
 - **A turned table does not show the trunk takes part.** The address code is close to a renaming, and turning a renaming changes the replies too. Only the two keys read from the transported frame can carry that claim, and they need a control of their own (decision 4). [claude]
 - **On `m2-reply512` no ladder step is read**, so the coded pair rows, which are what sets `hwarq` apart from `hwar`, decide nothing on that panel. [claude]
 - **One lab end to end.** The drawer, the read, the grade and the review of the result would all be this lab's. [claude]
@@ -44,7 +44,7 @@ What it has, all on development panels [claude]:
 - CUDA TRAIN writes the file byte for byte, and the same bytes on a second run (row 106).
 - `m2-reply512`: 512 of 512, the kernel's words equal to the host's (rows 106, 110).
 - Replay: TRAIN in memory is the file, served equals trained, the file is refused without its trunk (row 108).
-- The trunk tables turned by one id (five tables, all at once): the kernel's words differ on 512 of 512 prompts of `m2-reply512` and of each of the twelve development panels (row 111, read from row 110's reports). This is prompts that differ; the graded count under turned tables is not read.
+- The trunk tables turned by one id (five tables, all at once): the kernel's words differ on 512 of 512 prompts of `m2-reply512` and of each of the twelve development panels (row 111, read from row 110's reports). Counted as replies (row 112): 0 exact rows of 512 on `m2-reply512` and on each of the twelve panels. With only the step table turned: 34 exact rows of 512 on `m2-reply512`, the count of the pair rows and copy read alone; 76 of 512 on the blind same panel.
 - Ladder steps and prompts no form meets: the kernel equals the host on 164,264 and 103,193 steps (rows 109, 110).
 
 `hwar` (`eb0b7ac9…12f279`, pair rows by token id) and `hwarp` (`8c815fde…822919`, pair rows by one of 287 rest codes) are read beside it as comparisons and are not the number. [claude]
@@ -80,7 +80,7 @@ Controls, each named in the sheet before the draw [claude]:
 
 - The panel instrument's four heuristic replies, each under 13 of 128 pairs.
 - **The table control:** the same kernel over trunk tables turned by one id, under 13 of 128 pairs. It shows the tables are read and no more.
-- **The frame control:** the same kernel with only the transport's step table turned and every address code left as it is, under 13 of 128 pairs. This is the one control that tests the form and the reply so far as read from the transported frame. I have not checked that `reader-gpu` can turn the step table alone; if it cannot, that is source work before the sheet.
+- **The frame control:** the same kernel with only the transport's step table turned and every address code left as it is, under 13 of 128 pairs. This is the one control that tests the form and the reply so far as read from the transported frame. `reader-gpu` now turns the step table alone (row 112: 34 exact rows of 512 on `m2-reply512`, at most 17 pairs of 256 if a pair needs both rows). Before that I had written: I have not checked that `reader-gpu` can turn the step table alone; if it cannot, that is source work before the sheet.
 - **A no-memory control that does train** (L-010), under 13 of 128 pairs. Reader N of claude-443 could not train ("no form was seen eight times"). The sheet must name one that does and show it training on `m2-reply512` first. I have not designed it.
 - The swapped-pair check of the grading path: 0 of 128.
 - `reader-gpu`: `equal` true, 256 of 256 prompts read on the GPU, 0 left unread.
@@ -132,3 +132,13 @@ count for `hwarq` is now recorded (512 of 512 prompts differ, five tables).
 Fix 1 above says row 110 "has no such control": the row records none, but
 its run made the control for every reader. The bar and the order of work
 are unchanged. No reviewer has read these changes. [claude]
+
+After the owner's "Build both controls" (row 112), three more lines were
+changed, each about a control now counted as replies. Two things the card's
+approver should weigh, neither reviewed: (1) on the development panels
+with reworded questions the frame control leaves `hwarq`'s exact count
+unchanged, so no exact row there comes from a frame-keyed form; (2) with
+the frame control on, `hwarq` still gives 76 of 512 exact rows on the blind
+same panel, above one in ten, so on a fresh panel this control may not stay
+under 13 of 128 pairs, and by this card's own rule that is a miss. The bar
+and the order of work are unchanged. [claude]

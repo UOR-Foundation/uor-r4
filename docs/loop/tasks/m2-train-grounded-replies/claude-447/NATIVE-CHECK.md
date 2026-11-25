@@ -345,3 +345,54 @@ ladder alone gives 34 exact rows of 512 for `hwarq`.
    ten; if a form is still met under the neighbour's frame it could be
    higher, and that would be a finding against the frame claim.
 4. Token reader: both new fields null.
+
+## The two trunk controls counted as replies: result
+
+Wick's RTX 4090 (4 MiB in use at the start, no other job), binary
+`conjunction-probe-v87` (`5bb2555d3df1`), kernel `ec9f33ca9213` unchanged,
+run `runs/c447/ctrl1`, script `c0c9ebb04f74`; 94 conjunction tests pass. 52
+reads, all `equal`, words hashes those of row 110.
+
+Exact rows of 512 (rows whose first id is right in brackets). "Read" is the
+unturned reader; the token reader has no trunk table and no control.
+
+| Panel | `hwarq` read | tables turned | step table alone | `hwarp` step alone | `hwar` step alone |
+|---|---|---|---|---|---|
+| `m2-reply512` | 512 | 0 (0) | 34 (256) | 62 | 0 |
+| blind same | 512 | 0 | 76 | 88 | 44 |
+| third same | 512 | 0 | 16 | 136 | 8 |
+| blind q | 76 | 0 | 76 | 88 | 44 |
+| third q | 16 | 0 | 16 | 136 | 8 |
+| blind qs | 11 | 0 | 11 | 9 | 7 |
+| third qs | 1 | 0 | 1 | 16 | 1 |
+| blind s | 19 | 0 | 11 | 9 | 7 |
+| third s | 41 | 0 | 1 | 16 | 1 |
+| swapped, untold (4) | 0 | 0 | 0 | 0 | 0 |
+
+- Expectation 1 held. Expectation 4 held.
+- Expectation 2 held: with the five tables turned `hwarq` gives 0 exact
+  rows on every panel. Every reply is then one id, the end mark (512 reply
+  ids for 512 prompts): the reader says nothing. So this control shows the
+  tables are needed to say anything; it is not a reader that answers
+  wrongly.
+- Expectation 3 held on `m2-reply512`: 512 of 512 differ and 34 exact rows,
+  the count of the ladder alone (row 110's reports). With the step table
+  turned no form is met and the reply is the pair rows and the copy read.
+  If a pair needs both its rows exact, 34 rows are at most 17 pairs of 256,
+  under 26 of 256 (the share of 13 of 128).
+- Not expected, and against a wide reading of the frame's part:
+  (a) on the four q and qs panels the step-table control leaves the exact
+  count as it is (76, 16, 11, 1 for `hwarq`). Half the prompts there meet
+  no form and are read from the ladder alone already; the other half differ
+  in words under the control and are exact in neither read. On reworded
+  questions no exact row of `hwarq` comes from a frame-keyed form.
+  (b) on blind same the control still gives 76 of 512, above one in ten;
+  `hwarp` gives 136 of 512 on third same. A reader with no frame at all
+  answers that share of an unreworded panel from the pair rows.
+- For `hwar` the two controls give the same count on every panel: once the
+  step table is turned its other three tables change nothing more.
+
+Limits: exact rows, not pairs, and not the fresh panel's grader; one turn
+by one id, no other permutation tried; the composition table is not turned;
+no unit test of the command; development panels read many times, so no
+reply count of the reader is claimed; one lab.
