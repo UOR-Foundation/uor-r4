@@ -16,7 +16,7 @@
 //     empty capability baseline: its grant names no host, so the kernel admits no network and its
 //     files are served in a CSP sandbox with an opaque origin that reaches no other host and none of
 //     this origin's stores.
-const CLOSURE = "4384e873af5963ef42bd7177a878383e659f0dbafb6477fde9f4004870e793e4";   // written by the projector; a new shell is a new worker
+const CLOSURE = "1202bcfe7742c045916369c4823319cca8bcc17d716edff9f3f32a4266abefee";   // written by the projector; a new shell is a new worker
 const BASE = new URL(self.registration.scope).pathname;
 const matchShell = async (request, options) => (await caches.open("shell-" + CLOSURE)).match(request, options);
 

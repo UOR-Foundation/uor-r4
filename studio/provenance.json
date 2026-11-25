@@ -1,6 +1,6 @@
 {
   "attestation_id": "86e0e958731d0413112455f4a086eceb6635339f47d132d0f225c69d24feab73",
-  "browser_projection_sha256": "4384e873af5963ef42bd7177a878383e659f0dbafb6477fde9f4004870e793e4",
+  "browser_projection_sha256": "1202bcfe7742c045916369c4823319cca8bcc17d716edff9f3f32a4266abefee",
   "build_id": "2c8491e2f4e8a81000cbce56e72ad2b51f67526fc3b427bccdb76c0b0313011f",
   "cargo_crate_kind": "deterministic tar of Cargo.toml, Cargo.lock, src/** and generated/hologram_forge_core.rs (cargo package refuses the git dependency)",
   "cargo_crate_sha256": "21e3953e3022d7a9d4f69b5ab11b6c03d453e051c183bfd42a814df949142222",
