@@ -53,8 +53,8 @@ only a read answers.
 
 Script `inv4.sh` `9c3c7a10…`, wick `runs/c447/inv4`. Its numbers are not results.
 
-- `tokens.u16` begins with a 32-byte header, which I read as 16 tokens. Four of them are no
-  token of the vocabulary, and every reply mark was 16 places off, so the reply set is wrong.
+- `tokens.u16` begins with a 64-byte `UORT` header (`corpus.rs` `UORT_HEADER_BYTES`), which I read as 32 tokens. Four of them are no
+  token of the vocabulary, and every reply mark was 32 places off, so the reply set is wrong.
 - I read `data/m2fmt-work`, the stream of the work grammar. M2's own stream is `data/m2fmt`.
 
 What stands from it: the tables give 4,008 distinct addresses and 287 path codes, as recorded.
@@ -62,3 +62,7 @@ The second run (`inv5.sh`) skips the header, checks that tokens and marks are eq
 and reads `data/m2fmt`, with `data/m2fmt-work` beside it. My expectations are not changed by
 having seen the first run, except this one, which I now know: the tokens of a turn's head
 (`\nUser:`) each share an address with one rare token.
+
+A second fault, caught by the check and not by me: I first wrote that the header is 32 bytes.
+`inv5.sh` skipped 32 and refused, the tokens and marks differing in number. No count was made.
+The header is 64 bytes; `inv6.sh` skips 64 and is otherwise the same.
