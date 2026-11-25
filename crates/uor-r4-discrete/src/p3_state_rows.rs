@@ -44,6 +44,7 @@ mod tests {
 
         assert!(s4_pair_key(9, 9).is_err());
         assert!(s4_pair_key(4096, 1).is_err());
+        assert!(unpack_s4_pair_key(0x1000_0001).is_err());
         assert!(extract_turn_pair_keys(&[4096, 2], 0).is_err());
     }
 
@@ -219,6 +220,7 @@ mod tests {
         assert_eq!(trace.greedy_token, 41);
         assert!(!trace.promoted_eos);
         assert!(scores.iter().all(|&s| s >= 1));
+        assert!(scores[41] > scores[40]);
 
         // Consecutive repeat suppression + span_exhausted EOS promotion.
         let rep_hist = [55u16, 55, 55];
@@ -263,5 +265,88 @@ mod tests {
             BrierS6Weights::from_bytes(&bad_zero, train_sha, Sha256::digest(&bad_zero).into())
                 .is_err()
         );
+
+        let k_valid = s4_pair_key(0, 1).unwrap();
+        let entry = S4PointerEntry {
+            role_class: 1,
+            span_offset: 0,
+            count: 2,
+            err_i8: 0,
+        };
+        let s4_valid =
+            S4ConjunctionTable::from_sorted_rows(train_sha, &[(k_valid, &[entry])]).unwrap();
+        let mut bad_s4_key = s4_valid.encode_bytes().unwrap();
+        bad_s4_key[S4_HEADER_BYTES..S4_HEADER_BYTES + 4]
+            .copy_from_slice(&0x1000_0001u32.to_le_bytes());
+        assert!(S4ConjunctionTable::from_bytes(
+            &bad_s4_key,
+            train_sha,
+            Sha256::digest(&bad_s4_key).into(),
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn isqrt_u64_isqrt_ceil_and_paired_band_exact() {
+        let cases: &[u64] = &[
+            0,
+            1,
+            2,
+            3,
+            4,
+            8,
+            9,
+            10,
+            15,
+            16,
+            63,
+            64,
+            80,
+            81,
+            100,
+            200,
+            255,
+            256,
+            u64::from(u32::MAX),
+            u64::from(u32::MAX) * u64::from(u32::MAX),
+            u64::MAX - 1,
+            u64::MAX,
+        ];
+        for &n in cases {
+            let fl = isqrt_u64(n);
+            let n128 = u128::from(n);
+            let fl128 = u128::from(fl);
+            assert!(fl128 * fl128 <= n128, "fl^2 > n for {n}");
+            assert!(n128 < (fl128 + 1) * (fl128 + 1), "n >= (fl+1)^2 for {n}");
+            let ce = isqrt_ceil_u64(n);
+            let ce128 = u128::from(ce);
+            assert!(ce128 * ce128 >= n128, "ce^2 < n for {n}");
+            if n > 0 {
+                assert!((ce128 - 1) * (ce128 - 1) < n128, "(ce-1)^2 >= n for {n}");
+            } else {
+                assert_eq!(ce, 0);
+            }
+        }
+        assert_eq!(isqrt_u64(9), 3);
+        assert_eq!(isqrt_u64(15), 3);
+        assert_eq!(isqrt_ceil_u64(15), 4);
+        assert_eq!(isqrt_u64(100), 10);
+        assert_eq!(isqrt_u64(200), 14);
+        assert_eq!(isqrt_ceil_u64(200), 15);
+        assert_eq!(isqrt_u64(u64::MAX), u64::from(u32::MAX));
+
+        // 200 discordant cases -> band_ceil = 2 * ceil(sqrt(200)) = 30.
+        let mut active_low = vec![false; 200];
+        let mut control_low = vec![false; 200];
+        for i in 0..109 {
+            active_low[i] = true;
+        }
+        for i in 109..200 {
+            control_low[i] = true;
+        }
+        let pb_low = paired_band_compare(&active_low, &control_low).unwrap();
+        assert_eq!(pb_low.net_gain, 18);
+        assert_eq!(pb_low.band_ceil, 30);
+        assert!(!pb_low.beats_control_by_band);
     }
 }

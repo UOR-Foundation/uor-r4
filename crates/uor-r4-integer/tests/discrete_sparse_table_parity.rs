@@ -1881,14 +1881,12 @@ fn uors4p01_uors6b01_p3_parity_controls_and_refusals() {
     use sha2::{Digest, Sha256};
     use uor_r4_count_runtime::p3_state::{
         apply_lawful_stop_and_rep_guard, apply_s3_s4_err_write, brier_mix_q48,
-        extract_turn_pair_keys, p3_token_primes, paired_band_compare, s4_pair_key,
-        s4_prime_product_u64, BrierS6Weights, BrierSample, LawfulStopConfig, S4ConjunctionTable,
-        S4ControlMode, S4HingeExample, S4PointerEntry, P3_EOS, P3_Q16_ONE, P3_Q32_ONE, P3_Q48_ONE,
-        P3_VOCABULARY,
+        extract_turn_pair_keys, isqrt_ceil_u64, isqrt_u64, p3_token_primes, paired_band_compare,
+        s4_pair_key, s4_prime_product_u64, unpack_s4_pair_key, BrierS6Weights, BrierSample,
+        LawfulStopConfig, S4ConjunctionTable, S4ControlMode, S4HingeExample, S4PointerEntry,
+        P3_EOS, P3_Q16_ONE, P3_Q32_ONE, P3_Q48_ONE, P3_VOCABULARY,
     };
     use uor_r4_integer::fbs_pair_rows::token_primes;
-    #[cfg(not(feature = "serving-wasm"))]
-    use uor_r4_integer::lawful_likelihood::{bits_q12, mle_masses_from_counts};
 
     // 1. Cross-crate prime bijection between p3_state and fbs_pair_rows across all 4,096 tokens.
     let primes_p3 = p3_token_primes();
@@ -2049,7 +2047,7 @@ fn uors4p01_uors6b01_p3_parity_controls_and_refusals() {
     assert!(m_test >= 1 && m_test <= P3_Q48_ONE);
     assert!(apply_s3_s4_err_write(0, true, P3_Q48_ONE / 8, 10) > 0);
 
-    // 4. Lawful stop & repetition guard feeds PRLL mle_masses_from_counts with non-zero masses.
+    // 4. Lawful stop & repetition guard keeps positive masses and enforces EOS stop + refusals.
     let cfg = LawfulStopConfig::default();
     let mut scores = vec![16u64; P3_VOCABULARY];
     scores[42] = 65_536;
@@ -2059,12 +2057,44 @@ fn uors4p01_uors6b01_p3_parity_controls_and_refusals() {
             .unwrap();
     assert_eq!(trace.greedy_token, 99);
     assert!(scores.iter().all(|&s| s >= 1));
-    #[cfg(not(feature = "serving-wasm"))]
-    {
-        let prll_masses = mle_masses_from_counts(&scores).unwrap();
-        assert!(prll_masses.iter().all(|&m| m >= 1));
-        assert!(bits_q12(prll_masses[99]).unwrap() < bits_q12(prll_masses[42]).unwrap());
-    }
     let trace_stop = apply_lawful_stop_and_rep_guard(&[10, 20], &mut scores, true, cfg).unwrap();
     assert!(trace_stop.promoted_eos && trace_stop.greedy_token == P3_EOS);
+
+    // Exact square root & fail-closed S4/S6 wire refusals.
+    assert_eq!(isqrt_u64(200), 14);
+    assert_eq!(isqrt_ceil_u64(200), 15);
+    assert!(unpack_s4_pair_key(0x1000_0001).is_err());
+    let mut bad_s4 = s4_bytes;
+    bad_s4[56..60].copy_from_slice(&0x1000_0001u32.to_le_bytes());
+    assert!(
+        S4ConjunctionTable::from_bytes(&bad_s4, train_sha, Sha256::digest(&bad_s4).into()).is_err()
+    );
+    let mut bad_s6 = s6_bytes;
+    bad_s6[0] ^= 0xFF;
+    assert!(
+        BrierS6Weights::from_bytes(&bad_s6, train_sha, Sha256::digest(&bad_s6).into()).is_err()
+    );
+}
+
+#[cfg(not(feature = "serving-wasm"))]
+#[test]
+fn p3_prll_positive_floor_mass_invariants() {
+    use uor_r4_integer::lawful_likelihood::{bits_q12, mle_masses_from_counts, PROBABILITY_ONE};
+
+    // Any 4,096-entry positive score table emitted by `apply_lawful_stop_and_rep_guard`
+    // (`s >= 1`, `sum >= 4096`) yields exact Q48 PRLL masses with finite `bits_q12` everywhere.
+    let mut scores = vec![16u64; 4096];
+    scores[42] = 16; // suppressed 4-gram cycle target retains >= 1 floor
+    scores[99] = 16_384;
+    let masses = mle_masses_from_counts(&scores).unwrap();
+    assert_eq!(masses.iter().sum::<u64>(), PROBABILITY_ONE);
+    assert!(masses.iter().all(|&m| m >= 1));
+    assert!(bits_q12(masses[99]).unwrap() < bits_q12(masses[42]).unwrap());
+
+    let mut stop_scores = vec![1u64; 4096];
+    stop_scores[1] = PROBABILITY_ONE;
+    let stop_masses = mle_masses_from_counts(&stop_scores).unwrap();
+    assert_eq!(stop_masses.iter().sum::<u64>(), PROBABILITY_ONE);
+    assert!(stop_masses.iter().all(|&m| m >= 1));
+    assert!(bits_q12(stop_masses[1]).unwrap() < bits_q12(stop_masses[99]).unwrap());
 }

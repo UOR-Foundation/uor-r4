@@ -141,6 +141,9 @@ pub fn s4_pair_key(a: u16, b: u16) -> Result<u32> {
 
 /// Unpack a canonical `S4` pair key back into `(lo, hi)` with `lo < hi < 4096`.
 pub fn unpack_s4_pair_key(key: u32) -> Result<(u16, u16)> {
+    if (key >> 24) != 0 {
+        return Err(invalid("invalid S4 pair key layout"));
+    }
     let lo = (key >> 12) as u16;
     let hi = (key & 0x0FFF) as u16;
     if usize::from(lo) >= P3_VOCABULARY || usize::from(hi) >= P3_VOCABULARY || lo >= hi {
@@ -532,7 +535,7 @@ impl S4ConjunctionTable {
                     let mut k = perm.len() - 1;
                     while k > 0 {
                         state = splitmix64(state);
-                        let j = (state as usize) % k; // Sattolo derangement: guarantees perm[idx] != idx
+                        let j = (state % (k as u64)) as usize; // Sattolo derangement: guarantees perm[idx] != idx
                         perm.swap(k, j);
                         k -= 1;
                     }
@@ -606,7 +609,9 @@ impl S4ConjunctionTable {
             if gold_score > rival_score {
                 exact_top1 += 1;
             }
-            let hinge = rival_score + margin_q16 - gold_score;
+            let hinge = rival_score
+                .saturating_add(margin_q16)
+                .saturating_sub(gold_score);
             if hinge > 0 {
                 total_hinge_loss_q16 = total_hinge_loss_q16.saturating_add(hinge as u64);
                 let step = i16::from(step_i8);
@@ -704,7 +709,7 @@ pub fn project_simplex_q32(raw: &[i128], floor_q32: u64) -> Result<Vec<u64>> {
     let mut idx = 0usize;
     while idx < n {
         shifted.push(ShiftedMass {
-            val: raw[idx] - f,
+            val: raw[idx].saturating_sub(f),
             orig: idx,
         });
         idx += 1;
@@ -715,9 +720,9 @@ pub fn project_simplex_q32(raw: &[i128], floor_q32: u64) -> Result<Vec<u64>> {
     let mut k_keep = 0usize;
     let mut k = 0usize;
     while k < n {
-        prefix_sum += shifted[k].val;
+        prefix_sum = prefix_sum.saturating_add(shifted[k].val);
         let k1 = (k + 1) as i128;
-        if prefix_sum - rem_budget < k1 * shifted[k].val {
+        if prefix_sum.saturating_sub(rem_budget) < k1.saturating_mul(shifted[k].val) {
             k_keep = k + 1;
         } else {
             break;
@@ -732,7 +737,7 @@ pub fn project_simplex_q32(raw: &[i128], floor_q32: u64) -> Result<Vec<u64>> {
     let mut active_sum = 0i128;
     let mut i = 0usize;
     while i < k_keep {
-        active_sum += shifted[i].val;
+        active_sum = active_sum.saturating_add(shifted[i].val);
         i += 1;
     }
     let excess = active_sum - rem_budget;
@@ -772,7 +777,7 @@ pub fn project_simplex_q32(raw: &[i128], floor_q32: u64) -> Result<Vec<u64>> {
     Ok(out)
 }
 
-/// Apply one signed integer Brier error-write update `(target - p) >> lr_shift` to an S3/S4 `i8` cell.
+/// Apply one signed integer Brier error-write update `trunc_div(target - p, 2^lr_shift)` to an S3/S4 `i8` cell.
 pub fn apply_s3_s4_err_write(
     err_cell: i8,
     target_hit: bool,
@@ -781,7 +786,7 @@ pub fn apply_s3_s4_err_write(
 ) -> i8 {
     let p_q16 = ((mixed_mass_q48 >> 32).min(P3_Q16_ONE)) as i32;
     let target_q16 = if target_hit { P3_Q16_ONE as i32 } else { 0 };
-    let delta = (target_q16 - p_q16) >> lr_shift.min(16);
+    let delta = (target_q16 - p_q16) / (1i32 << lr_shift.min(16));
     (i32::from(err_cell) + delta).clamp(-127, 127) as i8
 }
 
@@ -955,6 +960,35 @@ impl BrierS6Weights {
     }
 
     pub fn encode_bytes(&self) -> Result<Vec<u8>> {
+        if self.buckets == 0 || self.experts == 0 {
+            return Err(invalid(
+                "BrierS6Weights requires non-zero buckets and experts",
+            ));
+        }
+        let expected_slots = checked_len(self.buckets, self.experts, "S6 buckets*experts")?;
+        if self.weights_q32.len() != expected_slots {
+            return Err(invalid("BrierS6Weights weights_q32 length mismatch"));
+        }
+        let mut b = 0usize;
+        while b < self.buckets {
+            let start = b * self.experts;
+            let mut sum = 0u64;
+            let mut e = 0usize;
+            while e < self.experts {
+                let w = self.weights_q32[start + e];
+                if w == 0 {
+                    return Err(invalid("BrierS6Weights bucket contains zero weight"));
+                }
+                sum = sum
+                    .checked_add(w)
+                    .ok_or_else(|| invalid("BrierS6Weights bucket sum overflow"))?;
+                e += 1;
+            }
+            if sum != P3_Q32_ONE {
+                return Err(invalid("BrierS6Weights bucket sum != 2^32"));
+            }
+            b += 1;
+        }
         let total = encoded_s6_brier_bytes(self.buckets, self.experts)?;
         let b_u32 = u32::try_from(self.buckets).map_err(|_| invalid("buckets > u32::MAX"))?;
         let e_u32 = u32::try_from(self.experts).map_err(|_| invalid("experts > u32::MAX"))?;
@@ -1196,20 +1230,27 @@ pub fn apply_lawful_stop_and_rep_guard(
     })
 }
 
-/// Exact integer floor square root `floor(sqrt(n))`.
+/// Exact integer floor square root `floor(sqrt(n))` via binary restoring search.
 pub fn isqrt_u64(n: u64) -> u64 {
     if n < 2 {
         return n;
     }
-    let shift = (63 - n.leading_zeros()) & !1;
-    let mut x = 1u64 << (shift / 2);
-    loop {
-        let next = (x + n / x) >> 1;
-        if next >= x {
-            return x;
-        }
-        x = next;
+    let mut op = n;
+    let mut res = 0u64;
+    let mut one = 1u64 << 62;
+    while one > op {
+        one >>= 2;
     }
+    while one != 0 {
+        if op >= res + one {
+            op -= res + one;
+            res = (res >> 1) + one;
+        } else {
+            res >>= 1;
+        }
+        one >>= 2;
+    }
+    res
 }
 
 /// Exact integer ceiling square root `ceil(sqrt(n))`.
