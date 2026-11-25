@@ -60,12 +60,72 @@ let v13Worker = null;
 let catalogCache = null;
 let loadedModelId = null;
 let loadedCapabilities = null;
+let loadedHydrationProvenance = null;
 let defaultSpeculative = true;
 let opfsStatus = 'untested';
 let pendingOp = Promise.resolve();
 let nextMsgId = 1;
 const pendingV13Replies = new Map();
 const progressListeners = new Set();
+
+const OFF_ORIGIN_CONSENT_KEY = 'uor.v13.offOriginConsent';
+
+function isSameOriginOrLoopbackUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return true;
+  try {
+    const base = globalThis.location?.href || 'http://127.0.0.1/';
+    const parsed = new URL(s, base);
+    if (globalThis.location?.origin && parsed.origin === globalThis.location.origin) {
+      return true;
+    }
+    return parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost' || parsed.hostname === '[::1]';
+  } catch {
+    return false;
+  }
+}
+
+export function getOffOriginConsent() {
+  try {
+    const raw = globalThis.localStorage?.getItem?.(OFF_ORIGIN_CONSENT_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function setOffOriginConsent(originOrUrl, allowed = true, meta = {}) {
+  const s = String(originOrUrl || '').trim();
+  if (!s) return getOffOriginConsent();
+  const origin = new URL(s, globalThis.location?.href || 'http://127.0.0.1/').origin;
+  const current = getOffOriginConsent();
+  if (allowed) {
+    current[origin] = {
+      allowed: true,
+      grantedAt: new Date().toISOString(),
+      modelId: meta.modelId || null,
+      containerSha256: meta.containerSha256 || null,
+      sizeBytes: Number.isFinite(meta.sizeBytes) ? meta.sizeBytes : null,
+    };
+  } else {
+    delete current[origin];
+  }
+  try {
+    globalThis.localStorage?.setItem?.(OFF_ORIGIN_CONSENT_KEY, JSON.stringify(current));
+  } catch {}
+  return current;
+}
+
+function hasOffOriginConsent(rawUrl) {
+  try {
+    const origin = new URL(String(rawUrl || ''), globalThis.location?.href || 'http://127.0.0.1/').origin;
+    return getOffOriginConsent()[origin]?.allowed === true;
+  } catch {
+    return false;
+  }
+}
 
 let hydrationState = {
   modelId: `uor-r4:${DEFAULT_MODEL_SHORT}`,
@@ -387,6 +447,7 @@ export function getStatus() {
     capabilities: loadedCapabilities,
     opfsStatus,
     hydration: getHydrationState(),
+    hydrationProvenance: loadedHydrationProvenance,
     weightsMatched: Boolean(
       loadedCapabilities &&
         (loadedCapabilities.expected_sha256 == null || loadedCapabilities.sha256_verified === true),
@@ -394,11 +455,47 @@ export function getStatus() {
   };
 }
 
-async function loadV13Entry(entry, { signal } = {}) {
+async function loadV13Entry(entry, { signal, allowOffOriginHydration = false } = {}) {
   const mirrorBaseUrl = getV13MirrorBase(entry.id);
   const fullModelId = toFullModelId(entry.id);
+  const isLocalSource = Boolean(mirrorBaseUrl) || isSameOriginOrLoopbackUrl(entry.manifest_url);
+  if (!isLocalSource) {
+    const cachedBefore = await hasOfflineV13Cache(entry.container_sha256, lastPackForEntry(entry));
+    if (!cachedBefore && !hasOffOriginConsent(entry.manifest_url)) {
+      if (!allowOffOriginHydration) {
+        loadedModelId = null;
+        loadedCapabilities = null;
+        loadedHydrationProvenance = null;
+        const err = new Error(
+          `Off-origin model weight download requires user consent: ${entry.manifest_url} (${entry.size_bytes || 0} bytes)`,
+        );
+        err.code = 'ConsentRequiredForWeightDownload';
+        err.origin = (() => {
+          try {
+            return new URL(entry.manifest_url, globalThis.location?.href || 'http://127.0.0.1/').origin;
+          } catch {
+            return null;
+          }
+        })();
+        err.manifestUrl = entry.manifest_url;
+        err.sizeBytes = entry.size_bytes || 0;
+        notifyProgress({
+          modelId: fullModelId,
+          phase: 'error',
+          error: err.message,
+        });
+        throw err;
+      }
+      setOffOriginConsent(entry.manifest_url, true, {
+        modelId: fullModelId,
+        containerSha256: entry.container_sha256 || null,
+        sizeBytes: entry.size_bytes || null,
+      });
+    }
+  }
   loadedModelId = null;
   loadedCapabilities = null;
+  loadedHydrationProvenance = null;
   notifyProgress({
     modelId: fullModelId,
     phase: 'hydrating',
@@ -453,6 +550,28 @@ async function loadV13Entry(entry, { signal } = {}) {
       recoveredPieces: resp.recoveredPieces || [],
     };
     const isCached = Boolean(resp.reusedMount || resp.cacheBackend === 'opfs' || resp.cacheBackend === 'indexeddb');
+    const sourceOrigin = (() => {
+      try {
+        return new URL(mirrorBaseUrl || entry.manifest_url, globalThis.location?.href || 'http://127.0.0.1/').origin;
+      } catch {
+        return null;
+      }
+    })();
+    loadedHydrationProvenance = {
+      modelId: fullModelId,
+      manifestUrl: entry.manifest_url,
+      stitchManifestUrl: entry.stitch_manifest_url || null,
+      mirrorBaseUrl: mirrorBaseUrl || null,
+      sourceOrigin,
+      sameOriginOrLoopback: isLocalSource,
+      offOriginConsentGranted: isLocalSource ? null : hasOffOriginConsent(entry.manifest_url),
+      cacheBackend: resp.cacheBackend,
+      reusedMount: Boolean(resp.reusedMount),
+      containerSha256: resp.status.container_sha256,
+      sha256Verified: resp.status.container_sha256 === (entry.container_sha256 || resp.status.container_sha256),
+      recoveredPieces: resp.recoveredPieces || [],
+      loadedAt: new Date().toISOString(),
+    };
     notifyProgress({
       modelId: fullModelId,
       phase: 'ready',
@@ -470,10 +589,12 @@ async function loadV13Entry(entry, { signal } = {}) {
       cacheBackend: resp.cacheBackend,
       recoveredPieces: resp.recoveredPieces || [],
       cached: isCached,
+      hydrationProvenance: loadedHydrationProvenance,
     };
   } catch (err) {
     loadedModelId = null;
     loadedCapabilities = null;
+    loadedHydrationProvenance = null;
     notifyProgress({
       modelId: fullModelId,
       phase: 'error',
@@ -483,13 +604,14 @@ async function loadV13Entry(entry, { signal } = {}) {
   }
 }
 
-async function ensureModelLoadedQueued(shortId, { signal } = {}) {
+async function ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration = false } = {}) {
   if (loadedModelId === shortId && loadedCapabilities) {
     return {
       modelId: toFullModelId(shortId),
       capabilities: loadedCapabilities,
       sha256: loadedCapabilities.artifact_sha256,
       cached: true,
+      hydrationProvenance: loadedHydrationProvenance,
     };
   }
   const cat = await getCatalog();
@@ -497,12 +619,12 @@ async function ensureModelLoadedQueued(shortId, { signal } = {}) {
   if (!entry) {
     throw new Error(`Unknown UOR-R4 model id: ${shortId}`);
   }
-  return loadV13Entry(entry, { signal });
+  return loadV13Entry(entry, { signal, allowOffOriginHydration });
 }
 
-export async function ensureModelLoaded(modelId, { signal } = {}) {
+export async function ensureModelLoaded(modelId, { signal, allowOffOriginHydration = true } = {}) {
   const shortId = normalizeModelId(modelId);
-  return serializeOp(() => ensureModelLoadedQueued(shortId, { signal }));
+  return serializeOp(() => ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration }));
 }
 
 export async function generate({
@@ -515,12 +637,13 @@ export async function generate({
   sliceTokens = 4,
   prefillSliceTokens = 64,
   speculative,
+  allowOffOriginHydration = true,
   signal,
   onToken,
 } = {}) {
   const shortId = normalizeModelId(modelId);
   return serializeOp(async () => {
-    await ensureModelLoadedQueued(shortId, { signal });
+    await ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration });
     const effectiveSpec = typeof speculative === 'boolean' ? speculative : defaultSpeculative;
     const result = await callV13Worker(
       'generate_v13',
@@ -598,7 +721,7 @@ export async function prewarmIfCached({
       if (!entry || !(await hasOfflineV13Cache(entry.container_sha256, lastPackForEntry(entry)))) {
         return { ok: false, skipped: 'not_cached', cached: false };
       }
-      await loadV13Entry(entry, { signal });
+      await loadV13Entry(entry, { signal, allowOffOriginHydration: false });
     }
     return callV13Worker(
       'prewarm_v13',

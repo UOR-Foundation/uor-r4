@@ -6,6 +6,7 @@ import {createLinuxVmHost} from './linux-vm-host.mjs';
 import {createStitchNetwork} from './stitch-network.mjs';
 import {createGitHubVault} from './github-vault.mjs';
 import {createGitHubClient} from './github-client.mjs';
+import {createSpiralCoreRelayClient} from './spiralcore-relay.mjs';
 import {runUorR4AgentTurn,FOUNDRY_SYSTEM_PROMPT,FOUNDRY_CHAT_SYSTEM_PROMPT,FOUNDRY_BUILD_SYSTEM_PROMPT} from './r4-agent-loop.mjs';
 import {createThemeLibrary} from "./theme-library.mjs";
 import {themesData} from "./builtin-themes.mjs";
@@ -1910,6 +1911,21 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       xor_2_of_3_ready: true,
       stitch: await stitchNetwork.getStatus(),
     }),
+    web_search: async ({ query, limit } = {}) => {
+      const q = String(query || "").trim();
+      if (!q) return { ok: false, code: "MissingQuery", error: "query is required" };
+      try {
+        const data = await spiralCoreRelay.webSearch({ query: q, limit });
+        return { ok: true, ...data };
+      } catch (err) {
+        return {
+          ok: false,
+          code: err?.code || "RelayUnavailable",
+          error: String(err?.message || err),
+          relay: spiralCoreRelay.getStatus(),
+        };
+      }
+    },
   };
 }
 
@@ -3143,6 +3159,7 @@ const mvmHost = createMvmHost({
 let linuxVmHost = null;
 let stitchNetwork = null;
 let syncFromLinuxActive = false;
+const spiralCoreRelay = createSpiralCoreRelayClient();
 
 const githubVault = createGitHubVault({
   coreReady: coreReady.then(() => core),
@@ -3964,6 +3981,7 @@ window.__uorR4 = Object.freeze({
   stitchStatus: () => stitchNetwork.getStatus(),
   stitchConnect: (opts = {}) => stitchNetwork.joinChannel(opts),
   stitchDisconnect: () => stitchNetwork.disconnect(),
+  spiralCoreRelay,
   githubStatus: () => githubClient.getStatus(),
   submitPrompt: async (chatId, appId, prompt) => {
     const intentId = 'uor-' + crypto.randomUUID();
