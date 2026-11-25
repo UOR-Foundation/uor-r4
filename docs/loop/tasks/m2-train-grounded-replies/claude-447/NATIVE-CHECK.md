@@ -1174,3 +1174,53 @@ value; `reach_of` has no unit test; the panels' construction was not
 re-read, so that s rewords the told turn is still my reading. One reader.
 Development panels read many times; no reply count is claimed beyond rows
 111 and 112.
+
+## A reader trained with wider pointer limits: plan and expectations (2026-11-25, before any train or read)
+
+After the owner's "Train wider limits". Row 120 found the right id out of a
+pointer's reach by the two limits TRAIN writes pointers under (16 question
+tokens back, 4 places ahead). No reader with wider limits existed.
+
+Source: the two limits become a TRAIN choice of the host trainer, not
+saved (`Stand.back`, `Stand.ahead`, `Asked::with_reach`,
+`Reader::train_reach`; the probe's read-choice list takes `backN` and
+`aheadN`). 0 keeps 16 and 4, and `Reader::train_rest` calls with 0, so
+every reader trained before is trained as before. The read path is not
+changed: a slot holds its own `back` and `ahead` and `pointer_source` reads
+whatever a slot holds, on TRAIN and in serving alike. `POINTERS_ADDED`
+stays 3 a target. The saved format already holds a full word for each. The
+GPU train kernel (`reader_train.cu`) keeps its own 16 and 4 and is not
+changed.
+
+Run, wick host (`runs/c447/wide1`, binary v94), four readers trained by
+`reader-save` with the candidate's arguments (`pair open precise,across`,
+`frame+frame/hwarq`, TRAIN `bfbf581256a1`, mask `89e0732b5858`, trunk
+tables `05df76adf882`) and one more choice each: none (`base`), `ahead10`
+(`a10`), `back64` (`b64`), `back64,ahead10` (`a10b64`). Each is read by the
+host `reader-replies` (limit 48) on the thirteen development panels:
+m2-reply512 and, for blind and third, same, s, swapped, untold, q, qs. No
+GPU read, no bar, no sealed panel.
+
+Check before any count is used: `base` is byte-equal to the candidate
+file `d00b5e4a1965`, and its thirteen exact counts equal the candidate's.
+
+Expectations (my guesses, rated):
+
+1. `a10b64` is exact on more than 100 of the 1,024 swapped replies, where
+   the candidate is exact on 0 (four in ten). The rows there hold next and
+   copy reads that have been right often; a new pointer has to outrank
+   them, and it is right on the same turns too, so I do not expect most.
+2. `a10b64` gains more than 50 exact over the candidate's 60 of 1,024 on
+   the s panels (three in ten): on most of those replies no row is read at
+   the fourth id, and a wider pointer does not make a row.
+3. No wide arm loses more than 5 exact on m2-reply512 or on either same
+   panel (five in ten). Three pointers a target are still taken, lowest
+   `back` first, so a longer reach can push out a pointer taken today.
+4. The untold panels stay at 0 for every arm (nine in ten).
+
+Limits known before the run: host-trained readers and host reads only;
+the GPU train kernel cannot train these arms and the GPU read kernel is
+not run on them, so no arm here is a candidate until both are; one seed of
+trunk tables; development panels read many times, no count here is a
+milestone number; `with_reach` has no unit test beyond the byte check of
+`base`; training time and file size are reported, not bounded.

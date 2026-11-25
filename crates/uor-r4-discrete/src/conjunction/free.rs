@@ -23,7 +23,7 @@
 //! over the machine's threads; the rows are the same for any number of them.
 use super::{
     window_at, Asked, Entry, HeldKey, HeldRow, History, Ladder, Place, ANY_HISTORY, MAX_SLOTS,
-    POINTERS_ADDED, POINTER_AHEAD, POINTER_BACK,
+    POINTERS_ADDED,
 };
 use std::cmp::Reverse;
 use std::collections::HashMap;
@@ -94,10 +94,11 @@ fn right_reads(at: &Place, target: u32) -> Vec<Entry> {
         .into_iter()
         .filter(|&entry| right(entry))
         .collect();
+    let reach = at.stand.pointer_ahead();
     reads.extend(
-        (0..POINTER_BACK)
+        (0..at.stand.pointer_back())
             .flat_map(|back| {
-                (0..=POINTER_AHEAD).flat_map(move |ahead| {
+                (0..=reach).flat_map(move |ahead| {
                     [true, false].map(move |wide| (back as u8, ahead as u8, wide))
                 })
             })

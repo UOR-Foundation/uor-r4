@@ -884,7 +884,18 @@ fn reader(args: &[String]) -> Result<(), String> {
         let mut reads = uor_r4_discrete::conjunction::Reads::default();
         // A TRAIN choice, not saved: the order-free count and its passes.
         let mut update = conjunction::free::Update::InOrder;
+        // A TRAIN choice, not saved: how far the pointers written may reach
+        // (`back16` and `ahead4` are the reader's own).
+        let mut reach = [0usize; 2];
         for choice in args.get(15).map(String::as_str).unwrap_or("").split(',') {
+            if let Some(back) = choice.strip_prefix("back") {
+                reach[0] = number(&back.to_string())? as usize;
+                continue;
+            }
+            if let Some(ahead) = choice.strip_prefix("ahead") {
+                reach[1] = number(&ahead.to_string())? as usize;
+                continue;
+            }
             match choice {
                 "" => {}
                 "precise" => reads.precise = true,
@@ -949,7 +960,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 .collect::<String>()
         });
         let started = Instant::now();
-        let (reader, trained) = Reader::train_rest(
+        let (reader, trained) = Reader::train_reach(
             &tokens,
             &eligible,
             number(&args[4])?,
@@ -968,6 +979,7 @@ fn reader(args: &[String]) -> Result<(), String> {
             trunk.clone(),
             rest,
             rest_keys,
+            reach,
         )
         .map_err(|e| e.to_string())?;
         let train_ms = started.elapsed().as_millis() as u64;
@@ -1057,6 +1069,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "stand": stand,
                 "open_forms": open,
                 "reads": reads,
+                "pointer_reach_back_ahead": reader.asked.reach(),
                 "update": update,
                 "trained": trained,
                 "saved": saved,

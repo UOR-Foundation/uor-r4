@@ -775,6 +775,11 @@ pub struct Stand {
     /// A token's address code, for a tail under [`KEY_TAIL_ADDRESS`] and a
     /// stand under [`KEY_STAND_ADDRESS`].
     tails: Vec<u16>,
+    /// Question tokens a pointer TRAIN writes may anchor on and places it
+    /// may read ahead ([`Asked::with_reach`]); 0 is [`POINTER_BACK`] and
+    /// [`POINTER_AHEAD`]. A TRAIN choice, not saved: a slot holds its own.
+    back: usize,
+    ahead: usize,
 }
 
 /// The reply so far, the tail and a pointer's word, as marks of
@@ -814,6 +819,20 @@ pub fn keys_allowed(keys: u8) -> bool {
 }
 
 impl Stand {
+    fn pointer_back(&self) -> usize {
+        if self.back == 0 {
+            POINTER_BACK
+        } else {
+            self.back
+        }
+    }
+    fn pointer_ahead(&self) -> usize {
+        if self.ahead == 0 {
+            POINTER_AHEAD
+        } else {
+            self.ahead
+        }
+    }
     /// The key the reply so far is read from, where it is read from the
     /// trunk.
     fn framed(&self) -> Option<trunk_key::Keyed> {
@@ -1199,10 +1218,11 @@ impl HeldRow {
             }
         }
         // A wide pointer with no reach ahead is the narrow one; it is skipped.
+        let reach = at.stand.pointer_ahead();
         let found = pointers.get_or_insert_with(|| {
-            (0..POINTER_BACK)
+            (0..at.stand.pointer_back())
                 .flat_map(|back| {
-                    (0..=POINTER_AHEAD).flat_map(move |ahead| {
+                    (0..=reach).flat_map(move |ahead| {
                         [true, false].map(move |wide| (back as u8, ahead as u8, wide))
                     })
                 })
@@ -1331,10 +1351,10 @@ fn reach_of(at: &Place, wanted: u32) -> Reach {
             for place in (at.floor..value).filter(|&place| coded(place) == coded(anchor)) {
                 let ahead = value - place;
                 least(&mut out.least_ahead_any_back, ahead);
-                if back < POINTER_BACK {
+                if back < at.stand.pointer_back() {
                     least(&mut out.least_ahead_within_back, ahead);
                 }
-                if ahead <= POINTER_AHEAD {
+                if ahead <= at.stand.pointer_ahead() {
                     least(&mut out.least_back_within_ahead, back);
                 }
             }
@@ -1882,6 +1902,26 @@ impl Asked {
         });
         Ok(self)
     }
+    /// Sets how far the pointers TRAIN writes may reach, before the first
+    /// pass: the question tokens before the reply one may anchor on and the
+    /// places after a stand it may read. 0 keeps [`POINTER_BACK`] or
+    /// [`POINTER_AHEAD`]. Not saved; a reader read from a file holds the
+    /// slots TRAIN wrote and reads them whatever their reach.
+    pub fn with_reach(mut self, back: usize, ahead: usize) -> Result<Self> {
+        if back > 255 || ahead > 255 {
+            return Err(invalid("a pointer's reach is at most 255 either way"));
+        }
+        self.stand = std::sync::Arc::new(Stand {
+            back,
+            ahead,
+            ..(*self.stand).clone()
+        });
+        Ok(self)
+    }
+    /// The reach of the pointers TRAIN writes: tokens back, places ahead.
+    pub fn reach(&self) -> [usize; 2] {
+        [self.stand.pointer_back(), self.stand.pointer_ahead()]
+    }
     /// Sets how held rows rank and gain slots, before the first pass.
     pub fn with_reads(mut self, reads: Reads) -> Self {
         self.stand = std::sync::Arc::new(Stand {
@@ -2077,9 +2117,10 @@ impl Asked {
             let names = |entry: Entry| entry.name(&at).is_some_and(|read| read.token == wanted);
             out.next_names_it = names(Entry::Next);
             out.copy_names_it = names(Entry::Copy);
-            out.a_pointer_names_it = (0..POINTER_BACK)
+            let reach = at.stand.pointer_ahead();
+            out.a_pointer_names_it = (0..at.stand.pointer_back())
                 .flat_map(|back| {
-                    (0..=POINTER_AHEAD).flat_map(move |ahead| {
+                    (0..=reach).flat_map(move |ahead| {
                         [true, false].map(move |wide| (back as u8, ahead as u8, wide))
                     })
                 })

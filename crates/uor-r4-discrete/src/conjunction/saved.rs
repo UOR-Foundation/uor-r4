@@ -387,6 +387,54 @@ impl Reader {
         rest: Option<super::trunk_key::Keyed>,
         keys: u8,
     ) -> Result<(Self, Trained)> {
+        Self::train_reach(
+            tokens,
+            eligible,
+            vocabulary,
+            window,
+            bos,
+            eos,
+            slots,
+            orders,
+            limit,
+            codes,
+            by,
+            bind,
+            open,
+            reads,
+            update,
+            trunk,
+            rest,
+            keys,
+            [0, 0],
+        )
+    }
+
+    /// As [`Reader::train_rest`], with the reach of the pointers TRAIN
+    /// writes: question tokens back and places ahead, 0 for the reader's own
+    /// ([`Asked::with_reach`]).
+    #[allow(clippy::too_many_arguments)]
+    pub fn train_reach(
+        tokens: &[u32],
+        eligible: &[usize],
+        vocabulary: u32,
+        window: usize,
+        bos: u32,
+        eos: u32,
+        slots: usize,
+        orders: &[usize],
+        limit: usize,
+        codes: &[u16],
+        by: StandBy,
+        bind: BindTable,
+        open: bool,
+        reads: Reads,
+        update: Update,
+        trunk: Option<TrunkKey>,
+        rest: Option<super::trunk_key::Keyed>,
+        keys: u8,
+        reach: [usize; 2],
+    ) -> Result<(Self, Trained)> {
         if trunk
             .as_ref()
             .is_some_and(|key| key.roots.len() != vocabulary as usize)
@@ -417,7 +465,8 @@ impl Reader {
             .with_stand(by, bind)?
             .with_rest_keys(rest, keys)?
             .with_open_forms(open)
-            .with_reads(reads);
+            .with_reads(reads)
+            .with_reach(reach[0], reach[1])?;
         // The pair rows are addressed as the stand codes a pair.
         let mut ladder = Ladder::new(vocabulary, slots, orders)?
             .with_pair_codes(asked.pair_codes(vocabulary))?;
