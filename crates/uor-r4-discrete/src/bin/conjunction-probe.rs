@@ -793,9 +793,9 @@ fn reader(args: &[String]) -> Result<(), String> {
         return Ok(());
     }
     let replay = args[0] == "reader-replay";
-    if replay && args.len() != 18 {
+    if replay && args.len() != 18 && args.len() != 19 {
         return Err(
-            "usage: conjunction-probe reader-replay TOKENS_U16 MASK_U8 READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST CODEBOOK_TABLE_JSON|- latest|pair|octonion:CODEBOOK_TABLE_JSON open|- READS_CSV PANEL_JSON OUT_JSON (the arguments of reader-save that wrote READER_FILE, then the panel)"
+            "usage: conjunction-probe reader-replay TOKENS_U16 MASK_U8 READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST CODEBOOK_TABLE_JSON|- latest|pair|octonion:CODEBOOK_TABLE_JSON open|- READS_CSV PANEL_JSON OUT_JSON [TRUNK_KEY_ARGUMENT] (the arguments of reader-save that wrote READER_FILE, then the panel; the trunk argument of reader-save last, for a reader keyed by a trunk)"
                 .into(),
         );
     }
@@ -898,7 +898,9 @@ fn reader(args: &[String]) -> Result<(), String> {
         // `question-reader-d11 trunk-key`.
         let mut rest = None;
         let mut rest_keys = conjunction::KEYS_ALL;
-        let trunk = match args.get(16).filter(|path| !replay && path.as_str() != "-") {
+        let trunk_at = if replay { 18 } else { 16 };
+        let mut trunk_file: Option<String> = None;
+        let trunk = match args.get(trunk_at).filter(|path| path.as_str() != "-") {
             None => None,
             // `path:` or `address:` before the file keys a form a kept
             // token at a time; the bare file keys it by the last frame.
@@ -931,6 +933,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                     }
                     _ => (Keyed::Frame, path.as_str()),
                 };
+                trunk_file = Some(path.to_string());
                 Some(trunk_key(path)?.keyed(by).map_err(|e| e.to_string())?)
             }
         };
@@ -975,7 +978,17 @@ fn reader(args: &[String]) -> Result<(), String> {
             // The reader TRAIN leaves in memory must be the file, byte for
             // byte; the served reader is read from the file alone.
             let file = read(&args[3])?;
-            let served = Reader::from_bytes(&file).map_err(|e| e.to_string())?;
+            // A reader keyed by a trunk is served beside the trunk tables as
+            // `reader-replies` reads them, with no word of how TRAIN keyed
+            // it: the file names that. Without the tables it must be refused.
+            let served = match &trunk_file {
+                None => Reader::from_bytes(&file),
+                Some(path) => Reader::from_bytes_beside(&file, Some(trunk_key(path)?)),
+            }
+            .map_err(|e| e.to_string())?;
+            let refused_alone = trunk_file
+                .as_ref()
+                .map(|_| Reader::from_bytes(&file).is_err());
             let panel_bytes = read(&args[16])?;
             let panel: Vec<conjunction::PanelRow> =
                 serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
@@ -993,6 +1006,10 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "reader_sha256": sha(&file),
                 "trained_bytes_sha256": sha(&bytes),
                 "trained_bytes_are_the_file": bytes == file,
+                "trunk_key_sha256": trunk_sha256,
+                "other_keys_read_from": rest,
+                "other_keys_marks": rest.map(|_| rest_keys),
+                "file_refused_without_the_trunk": refused_alone,
                 "target": format!("{}-{}", std::env::consts::ARCH, std::env::consts::OS),
                 "replay": found,
             });
