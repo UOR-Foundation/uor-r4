@@ -197,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "ba857347b3eb7c0f3d3d215fdf90dd6fe1ea35881a7e4d7ccb9fe8bb5e06c86f",
-      "bytes": 278674
+      "sha256": "6ea2d07a338519f611d212f4cdc511da164caa3a1679f84039b91cfab7488ba9",
+      "bytes": 278971
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -207,8 +207,8 @@
     },
     {
       "path": "inference.js",
-      "sha256": "1ed63f2abe88cee158792a4bb4dfe03854ac2606322aeb86b7c8fc1dd02ea859",
-      "bytes": 14733
+      "sha256": "a5d9289861b9a4436fd07f50db7ddadf5071e30c1dcd146a579a637b9d1611b0",
+      "bytes": 14770
     },
     {
       "path": "interaction-application.mjs",
@@ -511,6 +511,11 @@
       "bytes": 9570
     },
     {
+      "path": "vram-store.mjs",
+      "sha256": "1b1e413eccb1fc40d7c74e548bbd69f1fc4c71c9e80d10042bfc791dbbb5d978",
+      "bytes": 11616
+    },
+    {
       "path": "window-coordination.mjs",
       "sha256": "04da02fba664f172e32c3893a531a8e9bd167220587a9a382a3bf1245d0758b2",
       "bytes": 11793
@@ -542,7 +547,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "2e42f5f82129f13dc414aa49a15513e95a77217c853ffdf92d708e0285269e4a",
-    "bytes": 1057484
+    "sha256": "6c587c5febb9c994368d22b277e8c9508377674e07e1de9dcd323d684b9104cd",
+    "bytes": 1062282
   }
 }
