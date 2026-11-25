@@ -4,7 +4,7 @@
 - **Milestone:** M2, issue #2030. **Unit:** claude-447, [ORDER.md](ORDER.md) gate G1.
 - **Status: DRAFT, not approved.** It was written by a side session of this lab. A change to a bar, status or scope is approved by the lab's top session after its own decision review (§5.1, D68), and Casey can reverse it on #2030. Until then nothing below is in force. [claude]
 - **This card changes no field of `docs/harness/milestones.json`.** It fixes, before any panel is drawn, which reader is read, on what, against which bar, and which fields a PASS may write. The fields are written by a later commit, after the read and a review of the result. [claude]
-- **Decision review:** recorded at the end of this card.
+- **Decision review:** one fresh-context read of the draft, ACCEPT WITH FIXES, recorded at the end of this card. The fixes have had no second read.
 
 ## What this card does not claim
 
@@ -15,6 +15,10 @@
 - **The address code is close to a renaming.** 4,008 addresses stand for 4,096 tokens (row 99). The tail, the pointer's stand and the pair rows of the candidate are keyed by it. What the trunk's transport adds is the form and the reply so far, each keyed by one transported frame. [claude]
 - **The drawer would be a fresh-context agent of this lab**, as for `m2-fresh256b` and `m2-fresh256c`, not another lab. [claude]
 - **Same-lab work throughout.** No other lab has read rows 99 to 110, the kernels or this card. [claude]
+- **The turned-tables control is not recorded for the candidate.** It is in rows 103 and 104, for arms made before the pair rows were coded; no row records it for `hwarq`. [claude]
+- **A turned table does not show the trunk takes part.** The address code is close to a renaming, and turning a renaming changes the replies too. Only the two keys read from the transported frame can carry that claim, and they need a control of their own (decision 4). [claude]
+- **On `m2-reply512` no ladder step is read**, so the coded pair rows, which are what sets `hwarq` apart from `hwar`, decide nothing on that panel. [claude]
+- **One lab end to end.** The drawer, the read, the grade and the review of the result would all be this lab's. [claude]
 - **Not trained on the D87 corpus.** Nothing here is evidence about the 1B-equivalent model. [claude]
 
 ## What is asked (four decisions)
@@ -40,7 +44,7 @@ What it has, all on development panels [claude]:
 - CUDA TRAIN writes the file byte for byte, and the same bytes on a second run (row 106).
 - `m2-reply512`: 512 of 512, the kernel's words equal to the host's (rows 106, 110).
 - Replay: TRAIN in memory is the file, served equals trained, the file is refused without its trunk (row 108).
-- With the trunk tables turned by one id the kernel's words differ on 512 of 512 prompts (row 110's run).
+- Not recorded for this file: the trunk tables turned by one id. For the earlier arms the kernel's words then differ on 512 of 512 prompts (rows 103, 104). It is read on `hwarq` before the sheet is committed.
 - Ladder steps and prompts no form meets: the kernel equals the host on 164,264 and 103,193 steps (rows 109, 110).
 
 `hwar` (`eb0b7ac9…12f279`, pair rows by token id) and `hwarp` (`8c815fde…822919`, pair rows by one of 287 rest codes) are read beside it as comparisons and are not the number. [claude]
@@ -59,7 +63,7 @@ G1 says "a reader with no token-id key". Proposed reading for this draw: the six
 ### 3. The order of work, and the draw
 
 1. **A D11 artifact that holds `hwarq`** behind the seed-1 trunk, built and checked on `m2-reply512` only: its served words equal the file's (`96db1d40a0f8…`), and it is refused behind a parent whose trunk tables differ. The carrier of claude-443 already reads a trunk-keyed file with the parent's own tables; whether it reads this file's key marks is not checked, and row 108 found no portable build on this branch that does. This is source work with no fresh panel in it.
-2. **The artifact's sha256 and the candidate's are committed**, with a prep sheet (§4.5) that has a non-author FIT.
+2. **The artifact's sha256 and the candidate's are committed**, with a prep sheet (§4.5) that has a non-author FIT. The sheet holds every control below with its threshold, and each has been run on `m2-reply512` first. If the no-memory control cannot be made to train, or the frame control cannot be built, the panel is not drawn and that is reported.
 3. **Then the panel is drawn**: `m2-fresh256d`, the registered construction of `m2-fresh256` with new literals, by a fresh-context agent told nothing of the reader, under a brief committed first (the form of [`fresh-c/DRAW-BRIEF.md`](../claude-443/fresh-c/DRAW-BRIEF.md), statements and questions in the grammar's wording). Its sealed parts stay on wick.
 4. **One read**, on wick's RTX 4090: every reply id written by the read kernel from the artifact's reader; graded by the registered instrument.
 
@@ -68,19 +72,22 @@ G1 says "a reader with no token-id key". Proposed reading for this draw: the six
 
 ### 4. The bar, the controls and what each outcome writes
 
-Bar, unchanged from the owner's registration for `m2-fresh256` (#2030, comment 6350135678) and from G1: at least 52 of 128 pairs both complete and distinct, and 104 of 256 rows. [claude]
+Bar, unchanged from the owner's registration for `m2-fresh256` (#2030, comment 6350135678) and from G1: read from the D11 artifact, at least 256 of 512 on `m2-reply512`, and on the new draw at least 52 of 128 pairs both complete and distinct and 104 of 256 rows. [claude]
+
+A control holds when it gives under 13 of 128 pairs. G1 says "each control under 13" and registers no number for rows; a control's rows are reported and decide nothing. [claude]
 
 Controls, each named in the sheet before the draw [claude]:
 
 - The panel instrument's four heuristic replies, each under 13 of 128 pairs.
-- **The trunk control:** the same kernel over trunk tables turned by one id, under 13 of 128 pairs. If it passes the bar, the count is not evidence that the trunk takes part, whatever the candidate scores.
-- **A no-memory control that does train** (L-010). Reader N of claude-443 could not train ("no form was seen eight times"). The sheet must name one that does and show it training on `m2-reply512` first. I have not designed it.
+- **The table control:** the same kernel over trunk tables turned by one id, under 13 of 128 pairs. It shows the tables are read and no more.
+- **The frame control:** the same kernel with only the transport's step table turned and every address code left as it is, under 13 of 128 pairs. This is the one control that tests the form and the reply so far as read from the transported frame. I have not checked that `reader-gpu` can turn the step table alone; if it cannot, that is source work before the sheet.
+- **A no-memory control that does train** (L-010), under 13 of 128 pairs. Reader N of claude-443 could not train ("no form was seen eight times"). The sheet must name one that does and show it training on `m2-reply512` first. I have not designed it.
 - The swapped-pair check of the grading path: 0 of 128.
 - `reader-gpu`: `equal` true, 256 of 256 prompts read on the GPU, 0 left unread.
 
 | Outcome | `milestones.json`, M2 |
 |---|---|
-| PASS with every control held | A later commit, after a fresh-context review of the result, may write: `base_artifact` (the new artifact, the reader, the key table above in words, and that the trunk control changed the replies); `headline.current` (the artifact's count on `m2-reply512`, as measured); `secondary[0].current` and its note (this reader's pair percent on `m2-fresh256d`, as measured, lower than 96 or not). `status` stays `in-progress`; `fresh_panel` stays `m2-fresh256`. |
+| PASS with every control held | A later commit, after a fresh-context review of the result, may write: `base_artifact` (the new artifact, the reader, the key table above in words, that the trunk's tables are read, and, only if the frame control held, that the form and the reply so far are read from the transported frame); `headline.current` (the artifact's count on `m2-reply512`, as measured; the headline then stands for this reader and no longer for reader A, and the note says so); `secondary[0].current` and its note (this reader's pair percent, as measured, lower than 96 or not; the note names the panel `m2-fresh256d` and the reader). `status` stays `in-progress`; `fresh_panel` stays `m2-fresh256`, which names the registered construction, as it does now while the number is from `m2-fresh256b`. The words "the trunk takes part" are not written on the table control alone. |
 | Bar met, a control not held | Nothing is written. A notebook row. |
 | Not PASS | Nothing is written. A notebook row; reader A stays M2's saved model. |
 | Any outcome | The panel is spent and is not read again. |
@@ -102,4 +109,16 @@ The grade runs on the laptop CPU as a comparison of the kernel's ids with the se
 
 ## Decision review
 
-Not yet run when this draft was committed. [claude]
+- **Reviewer:** a fresh-context reader of this lab, read-only, given the card at commit `02b91d1c360da8142923b6060757ba5bfbb9beda` and the record at that commit, not the reasoning behind the card. [claude]
+- **Verdict: ACCEPT WITH FIXES.** It is a review of the draft; the approval is still the top session's. [claude]
+- **Fixes made after it, all in this card:**
+  1. The card gave the turned-tables control to "row 110's run". Row 110 has no such control; it is in rows 103 and 104, for earlier arms, and is not recorded for `hwarq`. Corrected, and the read on `hwarq` is now owed before the sheet.
+  2. A turned table cannot show the trunk takes part, because a renaming passes it. A frame control was added, and `base_artifact` may speak of the transported frame only if it held.
+  3. The bar left out G1's 256 of 512 on `m2-reply512` from the artifact. Added.
+  4. The no-memory control had no threshold and no rule for failing to build one. Both added: under 13 of 128, and no draw without it.
+  5. The headline would change reader without saying so, and the fresh number would come from a panel `fresh_panel` does not name. The notes must now say both.
+  6. Controls had a pairs threshold only. The card now says no rows number is registered for a control.
+  7. Three lines added to "What this card does not claim".
+- **Found supported by the reviewer:** 4,008 for 4,096 (row 99); `hwarp` ending 508 (row 106); `hwarq` differing from `hwar` on four of eight panels (row 109); 164,264 and 103,193 steps (rows 109, 110); refused without the trunk (row 108); G1 called unmet; decision 2 labelled a scope change.
+- **Not checked by the reviewer:** the claude-443 card (the source of "437 of 512 to 0 of 128", which I checked there at lines 12 and 121, and its "What M2 still needs"); the registration comment; the `secondary` and `status` text of `milestones.json`; row 109's wording claim; `NATIVE-SPACE.md`, `NATIVE-CHECK.md`, CHARTER §4.5 and §5.1, L-007, L-010; the key table's rows 100 to 102. It stopped at its context budget. [claude]
+- **The fixes themselves have had no second read.** [claude]
