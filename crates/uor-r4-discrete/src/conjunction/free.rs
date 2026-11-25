@@ -81,6 +81,7 @@ fn rank(entry: Entry) -> u64 {
         Entry::Next => 1 << 40,
         Entry::Copy => 2 << 40,
         Entry::Token(token) => (3 << 40) | u64::from(token),
+        Entry::PriorOpening => 4 << 40,
         Entry::Empty => u64::MAX,
     }
 }

@@ -37,10 +37,12 @@ pub mod free;
 mod ordinary;
 mod ordinary_cursor;
 mod ordinary_handoff;
+mod ordinary_release;
 mod ordinary_role;
 pub mod saved;
 pub mod trained;
 pub use ordinary::{ReaderReply, ReaderSelection, ReaderTurn};
+pub use ordinary_release::{HomeActionPolicy, HomeWords};
 
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(format!("conjunction: {}", message.into()))
@@ -387,18 +389,23 @@ impl Ladder {
     /// any trust count decides (the output on a tie or with no count at all).
     /// With no row the copy read answers. `use_copy` off reads the rows alone.
     pub fn next(&self, window: &[u32], use_copy: bool) -> Option<u32> {
-        let copy = if use_copy { copy_at(window) } else { None };
+        self.next_addressed(window, use_copy)
+            .map(|(token, _)| token)
+    }
+
+    fn next_addressed(&self, window: &[u32], use_copy: bool) -> Option<(u32, Option<usize>)> {
+        let source = use_copy.then(|| copy_address(window)).flatten();
         let held = self.held(window);
         let Some(output) = held.iter().find_map(Row::output) else {
-            return copy;
+            return source.map(|source| (window[source], Some(source)));
         };
-        let Some(copy) = copy.filter(|&copy| copy != output) else {
-            return Some(output);
+        let Some(source) = source.filter(|&source| window[source] != output) else {
+            return Some((output, None));
         };
         let judge = held.iter().find(|row| row.trust != [0, 0]);
         Some(match judge {
-            Some(row) if row.trust[0] > row.trust[1] => copy,
-            _ => output,
+            Some(row) if row.trust[0] > row.trust[1] => (window[source], Some(source)),
+            _ => (output, None),
         })
     }
     /// The greedy reply to `prompt`, as [`reply`].
@@ -547,6 +554,8 @@ pub enum Entry {
     Next,
     /// The exact copy read ([`copy_at`]).
     Copy,
+    /// Development-only read of the authenticated first generated sentence's first token.
+    PriorOpening,
 }
 
 /// A place in a reply: the tokens before the target, the first token the
@@ -763,6 +772,8 @@ impl Entry {
                     tokens[place - 1] == tokens[last - 1] && tokens[place] == tokens[last]
                 })? + 1
             }
+            Entry::PriorOpening if at.start >= at.floor && at.start < tokens.len() => at.start,
+            Entry::PriorOpening => return None,
         };
         Some(Named {
             token: tokens[source],
@@ -1684,6 +1695,7 @@ impl Asked {
         let mut cursor = None;
         let mut history = History::default();
         let mut value_cursor = ordinary_cursor::ValueCursor::default();
+        let mut home_action = recording.home_action.map(ordinary_release::Attempt::new);
         while tokens.len() - start < limit {
             let at = self.place(&self.stand, &tokens, start, cursor);
             let step_forms = if tokens.len() == start {
@@ -1746,7 +1758,25 @@ impl Asked {
                 }
                 _ => None,
             };
-            let Some(named) = named else { break };
+            let action_step = home_action
+                .as_mut()
+                .and_then(|action| action.select(&at, self.eos, named));
+            if let Some(selected) = action_step.as_ref().and_then(|step| step.selected()) {
+                named = Some(selected);
+            }
+            let Some(named) = named else {
+                if let (Some(action), Some(end)) = (action_step, recording.end.as_deref_mut()) {
+                    let mut step = serde_json::json!({});
+                    action.observe(&mut step, None);
+                    *end = Some(step);
+                }
+                break;
+            };
+            if let (Some(action), Some(input), Some(event)) =
+                (home_action.as_mut(), recording.cursor_input, event)
+            {
+                action.witness(input, &at, named, event);
+            }
             if held.is_none() {
                 trace.push("ladder".into());
             }
@@ -1765,6 +1795,19 @@ impl Asked {
                 }
                 if let Some(handoff) = handoff_step {
                     handoff.observe(&mut step);
+                }
+                if let Some(action) = action_step {
+                    let copy_source = held
+                        .is_none()
+                        .then(|| {
+                            let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+                            ladder.next_addressed(seen, true).and_then(|(_, source)| {
+                                source.map(|source| tokens.len() - seen.len() + source)
+                            })
+                        })
+                        .flatten();
+                    action.observe(&mut step, copy_source);
+                    step["effective_read"] = ordinary_handoff::read_observation(named);
                 }
                 steps.push(step);
             }

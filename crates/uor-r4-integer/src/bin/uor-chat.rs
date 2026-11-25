@@ -35,7 +35,7 @@ const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
 use uor_r4_integer::{IntegerError, Result};
 #[cfg(feature = "reader-serving")]
-use uor_r4_reader_runtime::conjunction::{ReaderSelection, ReaderTurn};
+use uor_r4_reader_runtime::conjunction::{HomeActionPolicy, HomeWords, ReaderSelection, ReaderTurn};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -409,6 +409,8 @@ fn print_usage() {
     #[cfg(feature = "reader-serving")]
     eprintln!("      --question-reader-home-rival  test entry with a different same-token source");
     #[cfg(feature = "reader-serving")]
+    eprintln!("      --question-reader-home-action wording|stop|repeat  test one action at the verified home release");
+    #[cfg(feature = "reader-serving")]
     eprintln!(
         "      --question-reader-trace  record initial and retry decode steps for a carried reader"
     );
@@ -503,6 +505,8 @@ fn parse_cli_args() -> CliArgs {
     let mut args = CliArgs::default();
     #[cfg(feature = "reader-serving")]
     let (mut home_entry, mut keep_opening, mut home_rival) = (false, false, false);
+    #[cfg(feature = "reader-serving")]
+    let mut home_action = None;
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut idx = 0;
 
@@ -691,6 +695,23 @@ fn parse_cli_args() -> CliArgs {
             "--question-reader-keep-opening" => keep_opening = true,
             #[cfg(feature = "reader-serving")]
             "--question-reader-home-rival" => home_rival = true,
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-home-action" => {
+                idx += 1;
+                let policy = match raw.get(idx).map(String::as_str) {
+                    Some("wording") => HomeActionPolicy::Wording,
+                    Some("stop") => HomeActionPolicy::Stop,
+                    Some("repeat") => HomeActionPolicy::Repeat,
+                    _ => {
+                        eprintln!("--question-reader-home-action requires wording, stop or repeat");
+                        process::exit(2);
+                    }
+                };
+                if home_action.replace(policy).is_some() {
+                    eprintln!("use --question-reader-home-action once");
+                    process::exit(2);
+                }
+            }
             #[cfg(feature = "reader-serving")]
             "--question-reader-trace" => args.question_reader_trace = true,
             "--discrete" => {
@@ -1016,6 +1037,13 @@ fn parse_cli_args() -> CliArgs {
             keep_opening,
             home_rival,
         );
+        if let Some(policy) = home_action {
+            if args.question_reader_selection != ReaderSelection::VerifiedEntryAndOpening {
+                eprintln!("--question-reader-home-action requires --question-reader-home-entry and --question-reader-keep-opening");
+                process::exit(2);
+            }
+            args.question_reader_selection = ReaderSelection::HomeRelease(policy);
+        }
     }
     let artifact_count = usize::from(args.bundle_path.is_some())
         + usize::from(args.stack_path.is_some())
@@ -2193,14 +2221,24 @@ mod tests {
 fn question_reader_turn(
     selection: ReaderSelection,
     tokenizer: &ByteBpeTokenizer,
+    suffix: &[u32],
     range: Option<std::ops::Range<usize>>,
     suffix_start: usize,
-) -> Result<Option<ReaderTurn>> {
+) -> Result<(Option<ReaderTurn>, Option<HomeWords>)> {
     if !selection.needs_turn() {
-        return Ok(None);
+        return Ok((None, None));
     }
     let range = range
         .ok_or_else(|| IntegerError::Invalid("the reader needs nonempty user content".into()))?;
+    let start = suffix_start + range.start;
+    let home_words = if selection.home_action().is_some() {
+        let ids = suffix
+            .get(range.clone())
+            .ok_or_else(|| IntegerError::Invalid("invalid encoded user range".into()))?;
+        HomeWords::from_tokens(start, ids, |id| tokenizer.decode_bytes(&[id]))
+    } else {
+        None
+    };
     let punctuation = |text: &str| -> Result<u32> {
         let ids = tokenizer.encode(text);
         match ids.as_slice() {
@@ -2210,11 +2248,12 @@ fn question_reader_turn(
             ))),
         }
     };
-    Ok(Some(ReaderTurn {
-        user_content: (suffix_start + range.start)..(suffix_start + range.end),
+    let turn = ReaderTurn {
+        user_content: start..(suffix_start + range.end),
         period: punctuation(".")?,
         other_sentence_ends: [punctuation("?")?, punctuation("!")?],
-    }))
+    };
+    Ok((Some(turn), home_words))
 }
 
 #[cfg(feature = "reader-serving")]
@@ -2259,9 +2298,10 @@ fn run_discrete_question_script(
     for turn in &script.turns {
         let has_history = completed_turns > 0;
         let (suffix, range) = encoder.encode_user_prefix_with_range(&turn.user, has_history);
-        let frame = question_reader_turn(
+        let (frame, home_words) = question_reader_turn(
             cli.question_reader_selection,
             &tokenizer,
+            &suffix.tokens,
             range,
             history.len(),
         )?;
@@ -2271,12 +2311,13 @@ fn run_discrete_question_script(
                 "discrete script exceeds model context".into(),
             ));
         }
-        let response = model.question_reply_on_turn(
+        let response = model.question_reply_with_home_source(
             &history,
             cli.max_tokens,
             cli.question_reader_selection,
             cli.question_reader_trace,
             frame.as_ref(),
+            home_words.as_ref(),
         )?;
         let reply = response.tokens;
         let visible = reply.strip_suffix(&[protocol.eos_id]);
@@ -2407,6 +2448,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let mut text_mode = None;
     #[cfg(feature = "reader-serving")]
     let mut reader_turn = None;
+    #[cfg(feature = "reader-serving")]
+    let mut home_words = None;
     let encoded;
     let prompt = if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
         let bytes = std::fs::read(path)?;
@@ -2420,8 +2463,13 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             .encode_user_prefix_with_range(text, false);
         #[cfg(feature = "reader-serving")]
         {
-            reader_turn =
-                question_reader_turn(cli.question_reader_selection, &tokenizer, _range, 1)?;
+            (reader_turn, home_words) = question_reader_turn(
+                cli.question_reader_selection,
+                &tokenizer,
+                &suffix.tokens,
+                _range,
+                1,
+            )?;
         }
         let mut ids = Vec::with_capacity(1 + suffix.tokens.len());
         ids.push(protocol.bos_id);
@@ -2512,12 +2560,13 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let mut generated_ids = Vec::with_capacity(decode_tokens);
     #[cfg(feature = "reader-serving")]
     let (decode_tokens, mut generated_ids, question_reader_trace) = if carried_question_reply {
-        let response = model.question_reply_on_turn(
+        let response = model.question_reply_with_home_source(
             prompt,
             decode_tokens,
             cli.question_reader_selection,
             cli.question_reader_trace,
             reader_turn.as_ref(),
+            home_words.as_ref(),
         )?;
         (0, response.tokens, response.trace)
     } else {

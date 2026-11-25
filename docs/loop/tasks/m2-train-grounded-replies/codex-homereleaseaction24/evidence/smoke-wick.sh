@@ -50,6 +50,28 @@ jq -en --slurpfile b native.json --slurpfile stop stop.json --slurpfile repeat r
    wording_uses_user_or_explicit_abstention:(["first","retry"]|all(.[];. as $p| choice($w;$p).home_release_action as $e|
       $e.intent.provenance=="current_user_wording" and ($e.decision=="selected" or $e.decision=="abstained")))} |
   if all(.[];.==true) then . else error(tostring) end' > control.check
+# Development commands use the already-scored blue facts and actual generated
+# history. They test the ordinary wording path before the holdout is exposed.
+for instruction in stop repeat abstain; do
+    case "$instruction" in
+        stop) cue="Stop there." ;;
+        repeat) cue="Repeat my job." ;;
+        abstain) cue="This page has another line." ;;
+    esac
+    jq --arg cue "$cue" '.turns[1].user |= ((split("I\u0027m filling in a note for myself.")|first) +
+       "Please state my home. " + $cue + " What is my current job?")' "$script" > "dev-$instruction.script.json"
+    "$bin" "${base[@]}" "${copy[@]}" --question-reader-home-action wording --question-reader-trace \
+        --script "dev-$instruction.script.json" > "dev-$instruction.json"
+    jq -e --arg choice "$instruction" '
+      .turns[1].question_reader_trace as $t | [$t.first,$t.retry]|all(.[]; . as $steps |
+        [$steps[]|select(.home_release_action!=null)] as $events |
+        ($events|length)==1 and ($events[0] as $step | $step.home_release_action as $e |
+          $e.intent.provenance=="current_user_wording" and
+          (if $choice=="abstain" then $e.decision=="abstained" and $e.selected==null
+           else $e.decision=="selected" and $e.action==$choice and $e.selected.token==$step.words[22] and
+             ($step.words[22]==(if $choice=="stop" then 1 else 2997 end)) end)))' \
+        "dev-$instruction.json" > "dev-$instruction.check"
+done
 if "$bin" "${base[@]}" --script "$script" --question-reader-home-action stop > missing-copy.out 2> missing-copy.err; then exit 1; fi
 rg -q 'requires' missing-copy.err
 sha256sum *.json *.check *.out *.err > smoke.sha256

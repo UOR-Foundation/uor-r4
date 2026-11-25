@@ -26,3 +26,21 @@ The panel was sealed on Wick at `/mnt/plexpool/uor-r4-corpus/runs/20261124-codex
 No exact full second turn, value or authored instruction fragment was found in 190,008 archived utterance lines or 1,637,594 pinned training IDs. The archive census includes the two preceding panels and their recorded phrase inventories. The greeting, literal declarations, courtesy note, competing label, terminal job question and reply forms came from the earlier panels. The first preparation draft rejected `silver` because the following ID did not discriminate the sources. Preparation replaced the tuple with `bright` before any candidate or anchor serving. Two subsequent draft checks caught inherited design counts and the regression ID prefix requirement. The rejected drafts remain on Wick alongside the sealed panel.
 
 The four historical cases retain the original target IDs and byte-identical two-turn scripts of the four lime job-first home stops. The original combined grade verifies their first EOS answer was exact and was lost on a real retry. Their separate input checksums are in `provenance/historical-inputs.sha256`. The retained panel has no historical matched repeat cases.
+
+## Signed predecessor
+
+Serving began at 04:49:21.483458415 UTC and finished at 04:50:56.504788969 UTC. All three grades finished at 04:50:58.230730838 UTC. All 148 scripts reached the second user request using the actual earlier EOS reply and passed plain/trace and fresh-process replay equality.
+
+| Group | Reached | Retried | First exact | Returned exact | First and returned distinct pairs |
+|---|---:|---:|---:|---:|---:|
+| Fresh | 128/128 | 128 | 0 | 0 | 0/64 |
+| Regression | 16/16 | 12 | 16 | 16 | — |
+| Historical lime | 4/4 | 4 | 4 | 0 | — |
+
+All 64 job-first fresh cases copied the original home through its period with the full preceding reply correct on both attempts. Zero of 64 home-first cases did so. All four first-exact historical home stops were lost on retry. Each retained pass still read the true home period at address 57, then emitted ID 439 from address 58 at output offset 19 where the target called for EOS ID 1.
+
+| Group | Raw manifest SHA-256 | Grade summary SHA-256 |
+|---|---|---|
+| Fresh | `d3538eaefa515784105e3c5bc9d338b23db8f1d82b7609d1fba75347cedd376e` | `e2952c5d4eb27458a13832c1e8d6f93030299c8894a973881217528221111230` |
+| Regression | `deec5d2ccc3987617323f2f97b12ba2fe8ca8b8c3358f3e259f14b98d9a6797e` | `978c4c0dd83d2e1ec7dca2e7bfbab442547264652b5aca8c73c4da64ee2b5c90` |
+| Historical | `80a6f5eb899b9d6e38e8a02edaeb3b4aef65aed8d871bdb1c593376a05ed9730` | `2ef3439d3b70d06bc6f8bd865247871bfeb95d9a6b4e2652f4233ed8bd139738` |

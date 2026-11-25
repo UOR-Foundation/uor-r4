@@ -165,6 +165,8 @@ pub(super) fn entry_fields(entry: Entry) -> [u32; 5] {
         ],
         Entry::Next => [3, 0, 0, 0, 0],
         Entry::Copy => [4, 0, 0, 0, 0],
+        // Runtime trace kind only. entry_of deliberately refuses this as a saved row.
+        Entry::PriorOpening => [5, 0, 0, 0, 0],
     }
 }
 
@@ -417,8 +419,21 @@ impl Reader {
         observe: bool,
         turn: Option<&super::ReaderTurn>,
     ) -> super::ReaderReply {
+        self.reply_with_home_source(prompt, limit, selection, observe, turn, None)
+    }
+
+    /// Supplies addressed tokenizer metadata for the development release action.
+    pub fn reply_with_home_source(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: super::ReaderSelection,
+        observe: bool,
+        turn: Option<&super::ReaderTurn>,
+        home_words: Option<&super::HomeWords>,
+    ) -> super::ReaderReply {
         self.asked
-            .reply_selected(&self.ladder, prompt, limit, selection, observe, turn)
+            .reply_selected(&self.ladder, prompt, limit, selection, observe, (turn, home_words))
     }
 
     /// As [`Reader::reply`], with what named each token.

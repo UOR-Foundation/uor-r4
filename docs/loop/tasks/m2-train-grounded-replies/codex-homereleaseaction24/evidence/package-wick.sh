@@ -17,6 +17,7 @@ cp "$prior" portable/predecessor-chat
 cmp <(cut -d' ' -f1 portable/inputs.sha256) <(sed -n '2,3p' panel/frozen/fixed.sha256|cut -d' ' -f1; echo 348f1fe15b02644524a8905fbf7a86ab3f2df75a23caf06307854d3e5fd15d51)
 {
   find raw grades evidence preflight published review connector smoke portable -type f -print0
+  find runtime-dev -maxdepth 2 -type f -name '*.log' -print0
   find panel -type d -name build -prune -o -type f -print0
   printf '%s\0' panel/frozen/build/{Cargo.toml,Cargo.lock,main.rs,target/release/post-home-ordinary-capture}
   printf '%s\0' build/target/release/uor-chat build/*.log build/BINARY.sha256

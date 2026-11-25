@@ -10,7 +10,7 @@
 use super::*;
 use std::sync::Arc;
 use uor_r4_reader_runtime::conjunction::saved::Reader;
-use uor_r4_reader_runtime::conjunction::{ReaderReply, ReaderSelection, ReaderTurn};
+use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderReply, ReaderSelection, ReaderTurn};
 
 pub(super) const SCHEMA: &str = "uor-r4.lut-discrete-question-reader/1";
 
@@ -131,6 +131,19 @@ impl IntegerDiscreteModel {
         observe: bool,
         turn: Option<&ReaderTurn>,
     ) -> Result<ReaderReply> {
+        self.question_reply_with_home_source(prompt, limit, selection, observe, turn, None)
+    }
+
+    /// Supplies addressed tokenizer metadata to the opt-in development action.
+    pub fn question_reply_with_home_source(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: ReaderSelection,
+        observe: bool,
+        turn: Option<&ReaderTurn>,
+        home_words: Option<&HomeWords>,
+    ) -> Result<ReaderReply> {
         let reader = self
             .question_reader()
             .ok_or_else(|| invalid("this artifact carries no question reader"))?;
@@ -154,7 +167,7 @@ impl IntegerDiscreteModel {
                 return Err(invalid("invalid question reader turn boundaries"));
             }
         }
-        Ok(reader.reply_on_turn(prompt, limit, selection, observe, turn))
+        Ok(reader.reply_with_home_source(prompt, limit, selection, observe, turn, home_words))
     }
 }
 

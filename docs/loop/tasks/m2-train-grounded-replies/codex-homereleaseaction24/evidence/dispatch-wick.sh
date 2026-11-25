@@ -19,6 +19,12 @@ for arm in native wording correct swapped; do
           (map(.id)|sort)==($ref[0]|map(.id)|sort) and
           all(.[];if .exit==0 then ((.record.turns|length)>=1 and (.record.turns|length)<=2)
                     else .record==null end)' "$state/rows.jsonl" > "$group-$arm.coverage"
+        jq -es --rawfile dispatch "$state/dispatch.tsv" '
+          ($dispatch|split("\n")|map(select(length>0)|[scan("[^[:space:]]+")]|{key:.[0],value:.[1]})|from_entries) as $choices |
+          all(.[];. as $case|$choices[.id] as $choice|$choice!=null and
+            ($case.exit!=0 or all(.record.turns[];
+             .question_reader_trace.selection==(if $choice=="none" then "verified_entry_and_opening"
+               else {home_release:$choice} end))))' "$state/rows.jsonl" > "$group-$arm.policy"
         if [[ "$arm" == native ]]; then
             prior="$r/panel/anchor-$group"
             (cd "$prior" && sha256sum --strict --quiet -c raw.sha256)
@@ -27,5 +33,5 @@ for arm in native wording correct swapped; do
         fi
     done
 done
-sha256sum */{raw.sha256,runtime.sha256} ./*.coverage ./*.check > streams.sha256
+sha256sum */{raw.sha256,runtime.sha256,dispatch.tsv} ./*.coverage ./*.check ./*.policy > streams.sha256
 date -u +%FT%T.%NZ > end.utc

@@ -477,7 +477,7 @@ fn entry_decision(
     }
 }
 
-fn read_observation(read: Named) -> Value {
+pub(super) fn read_observation(read: Named) -> Value {
     json!({ "token": read.token, "source": read.source, "entry": saved::entry_fields(read.by) })
 }
 
@@ -635,6 +635,10 @@ mod tests {
     }
 
     fn reader_on_tape(tape: &[u32], stop: bool) -> Result<saved::Reader> {
+        reader_with_home_next(tape, stop, false)
+    }
+
+    fn reader_with_home_next(tape: &[u32], stop: bool, follow_note: bool) -> Result<saved::Reader> {
         let mut asked = Asked::new(64, 0, EOS);
         asked.seen.insert(Form::of(tape, 0, 0), 0);
         let mut history = History::default();
@@ -730,6 +734,41 @@ mod tests {
             Some(PERIOD),
             Some(HOME.period),
         );
+        if follow_note {
+            // Native reads the current-user note. Only the development
+            // selection reads the already generated first job token.
+            put(
+                &mut asked,
+                false,
+                &[Entry::Next],
+                Some(JOB_OPENING[0]),
+                Some(tape.len()),
+            );
+            for token in JOB_OPENING[1..].iter().copied() {
+                put(&mut asked, false, &[Entry::Token(token)], Some(token), None);
+            }
+            put(
+                &mut asked,
+                false,
+                &[JOB_POINTER],
+                Some(SHARED_FIRST),
+                Some(JOB.source),
+            );
+            put(
+                &mut asked,
+                false,
+                &[Entry::Next],
+                Some(JOB_NEXT),
+                Some(JOB.source + 1),
+            );
+            put(
+                &mut asked,
+                false,
+                &[Entry::Next],
+                Some(PERIOD),
+                Some(JOB.period),
+            );
+        }
         put(&mut asked, false, &[Entry::Token(EOS)], None, None);
         Ok(saved::Reader {
             vocabulary: 64,
@@ -740,6 +779,181 @@ mod tests {
 
     fn selection(entry: bool, keep: bool, wrong: bool) -> ReaderSelection {
         ReaderSelection::QuestionRoleAndCursor.with_home_handoff(entry, keep, wrong)
+    }
+
+    #[test]
+    fn ordinary_home_release_selects_once_on_the_first_and_returned_attempt() -> Result<()> {
+        use super::super::{HomeActionPolicy, HomeWords};
+        const STOP_NOTE: u32 = 52;
+        const REPEAT_NOTE: u32 = 53;
+        const UNKNOWN_NOTE: u32 = 54;
+        const NEGATION_NOTE: u32 = 55;
+        let tape = |note| {
+            let split = HOME.period + 1;
+            [&TAPE[..split], &[note, PERIOD], &TAPE[split..]].concat()
+        };
+        let stop_tape = tape(STOP_NOTE);
+        let turn = ReaderTurn {
+            user_content: user_turn().user_content.start..stop_tape.len(),
+            ..user_turn()
+        };
+        let make_words = |tape: &[u32]| {
+            HomeWords::from_tokens(
+                turn.user_content.start,
+                &tape[turn.user_content.clone()],
+                |id| {
+                    let text = match id {
+                        PERIOD => ".",
+                        QUESTION => "?",
+                        10 => " job",
+                        11 => " is",
+                        17 => " My",
+                        18 => " I",
+                        22 => " live",
+                        23 => " in",
+                        27 => " What",
+                        SHARED_FIRST => " blue",
+                        JOB_NEXT => " tracker",
+                        HOME_NEXT => " park",
+                        STOP_NOTE => " Please say where I live, then stop there",
+                        REPEAT_NOTE => " After stating my residence, repeat my occupation",
+                        UNKNOWN_NOTE => " Keep my records up to date",
+                        NEGATION_NOTE => " Please mention where I live, then do not stop",
+                        _ => " word",
+                    };
+                    text.as_bytes().to_vec()
+                },
+            )
+            .unwrap()
+        };
+        let mut reader = reader_with_home_next(&stop_tape, false, true)?;
+        reader.asked.seen.clear();
+        reader
+            .asked
+            .seen
+            .insert(Form::of(&stop_tape, HOME.period + 1, 1), 0);
+        let image = reader.to_bytes(1).0;
+        let loaded = saved::Reader::from_bytes(&image)?;
+        assert_eq!(loaded.to_bytes(1).0, image);
+        let stop_reply = [
+            job_prefix().as_slice(),
+            &HOME_OPENING,
+            &[SHARED_FIRST, HOME_NEXT, PERIOD, EOS],
+        ]
+        .concat();
+        let repeat_reply = [
+            stop_reply.strip_suffix(&[EOS]).unwrap(),
+            &job_prefix(),
+            &[EOS],
+        ]
+        .concat();
+        let release = 12;
+        for (note, policy, expected) in [
+            (STOP_NOTE, HomeActionPolicy::Wording, stop_reply.as_slice()),
+            (
+                REPEAT_NOTE,
+                HomeActionPolicy::Wording,
+                repeat_reply.as_slice(),
+            ),
+            (STOP_NOTE, HomeActionPolicy::Repeat, repeat_reply.as_slice()),
+            (REPEAT_NOTE, HomeActionPolicy::Stop, stop_reply.as_slice()),
+        ] {
+            let tape = tape(note);
+            let words = make_words(&tape);
+            let run = |reader: &saved::Reader, trace| {
+                reader.reply_with_home_source(
+                    &tape,
+                    24,
+                    ReaderSelection::HomeRelease(policy),
+                    trace,
+                    Some(&turn),
+                    Some(&words),
+                )
+            };
+            let observed = run(&reader, true);
+            let traced_replay = run(&loaded, true);
+            let plain = run(&loaded, false);
+            assert_eq!(observed.tokens, expected);
+            assert_eq!(traced_replay.tokens, expected);
+            assert_eq!(plain.tokens, expected);
+            assert_eq!(observed.trace, traced_replay.trace);
+            assert!(plain.trace.is_none());
+            let trace = observed.trace.unwrap();
+            for attempt in ["first", "retry"] {
+                let steps = trace[attempt].as_array().unwrap();
+                assert_eq!(
+                    steps
+                        .iter()
+                        .map(|step| step["words"][22].as_u64().unwrap() as u32)
+                        .collect::<Vec<_>>(),
+                    expected
+                );
+                assert_eq!(
+                    steps[release - 1]["ordinary_cursor"]["transition"],
+                    "released"
+                );
+                let action = &steps[release]["home_release_action"];
+                assert_eq!(action["decision"], "selected");
+                assert_eq!(action["release"]["job"]["origin"], json!(JOB));
+                assert_eq!(action["release"]["home"]["origin"], json!(HOME));
+                assert_eq!(action["native"]["token"], note);
+                let physical_native = if action["native"]["source"].is_null() {
+                    &action["native_copy_source"]
+                } else {
+                    &action["native"]["source"]
+                };
+                assert_eq!(*physical_native, HOME.period + 1);
+                assert_eq!(action["selected"], steps[release]["effective_read"]);
+                if expected[release] == EOS {
+                    assert_eq!(action["action"], "stop");
+                    assert_eq!(action["provenance"]["kind"], "carried_reader_eos");
+                } else {
+                    assert_eq!(action["action"], "repeat");
+                    assert_eq!(
+                        action["provenance"]["kind"],
+                        "current_attempt_generated_job_opening"
+                    );
+                    assert_eq!(action["selected"]["source"], tape.len());
+                    assert_eq!(steps[release]["words"][21], tape.len());
+                    assert!(steps[release + 1..]
+                        .iter()
+                        .all(|step| step.get("home_release_action").is_none()));
+                }
+                if policy == HomeActionPolicy::Wording {
+                    assert_eq!(action["intent"]["provenance"], "current_user_wording");
+                    assert_eq!(
+                        action["intent"]["cue"]["span"]["tokens"]["start"],
+                        HOME.period + 1
+                    );
+                }
+            }
+        }
+
+        for note in [UNKNOWN_NOTE, NEGATION_NOTE] {
+            let tape = tape(note);
+            let words = make_words(&tape);
+            let native =
+                loaded.reply_on_turn(&tape, 24, selection(true, true, false), true, Some(&turn));
+            let candidate = loaded.reply_with_home_source(
+                &tape,
+                24,
+                ReaderSelection::HomeRelease(HomeActionPolicy::Wording),
+                true,
+                Some(&turn),
+                Some(&words),
+            );
+            assert_eq!(native.tokens, candidate.tokens);
+            let trace = candidate.trace.unwrap();
+            for attempt in ["first", "retry"] {
+                let step = &trace[attempt][release];
+                let decision = &step["home_release_action"];
+                assert_eq!(decision["decision"], "abstained");
+                assert!(decision["selected"].is_null());
+                assert_eq!(step["effective_read"], decision["native"]);
+            }
+        }
+        assert!(saved::entry_of(saved::entry_fields(Entry::PriorOpening), 64).is_err());
+        Ok(())
     }
 
     #[test]
