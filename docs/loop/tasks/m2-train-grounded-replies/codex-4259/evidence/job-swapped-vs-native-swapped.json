@@ -1,0 +1,162 @@
+[
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "earlier",
+    "n": 20
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "lost exact",
+    "n": 8
+  },
+  {
+    "phase": "first",
+    "requested": "stop",
+    "order": 0,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "first",
+    "requested": "stop",
+    "order": 0,
+    "same_history": true,
+    "result": "same error",
+    "n": 28
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "earlier",
+    "n": 20
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "lost exact",
+    "n": 8
+  },
+  {
+    "phase": "returned",
+    "requested": "stop",
+    "order": 0,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "returned",
+    "requested": "stop",
+    "order": 0,
+    "same_history": true,
+    "result": "same error",
+    "n": 28
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "earlier",
+    "n": 20
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "lost exact",
+    "n": 8
+  },
+  {
+    "phase": "first",
+    "requested": "stop",
+    "order": 1,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "first",
+    "requested": "stop",
+    "order": 1,
+    "same_history": true,
+    "result": "same error",
+    "n": 28
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "earlier",
+    "n": 20
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "lost exact",
+    "n": 8
+  },
+  {
+    "phase": "returned",
+    "requested": "stop",
+    "order": 1,
+    "same_history": true,
+    "result": "later",
+    "n": 4
+  },
+  {
+    "phase": "returned",
+    "requested": "stop",
+    "order": 1,
+    "same_history": true,
+    "result": "same error",
+    "n": 28
+  }
+]

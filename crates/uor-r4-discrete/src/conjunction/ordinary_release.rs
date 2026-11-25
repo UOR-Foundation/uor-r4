@@ -9,7 +9,10 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use std::ops::Range;
 
+mod repeated_value;
 mod successor;
+pub(super) use repeated_value::Attempt as RepeatAttempt;
+pub use repeated_value::{RepeatValuePolicy, ThirdReleasePolicy};
 pub use successor::RepeatSuccessorPolicy;
 use successor::SuccessorState;
 
@@ -781,6 +784,7 @@ pub(super) struct Prepared<'a> {
     pub(super) words: Option<&'a HomeWords>,
     intent: Result<Intent, Refusal>,
     successor: Option<RepeatSuccessorPolicy>,
+    repeat_value: Option<(RepeatValuePolicy, ThirdReleasePolicy)>,
 }
 
 impl<'a> Prepared<'a> {
@@ -797,12 +801,27 @@ impl<'a> Prepared<'a> {
             words,
             intent,
             successor: None,
+            repeat_value: None,
         }
     }
 
     pub(super) fn with_successor(mut self, policy: RepeatSuccessorPolicy) -> Self {
         self.successor = Some(policy);
         self
+    }
+
+    pub(super) fn with_repeated_value(
+        mut self,
+        entry: RepeatValuePolicy,
+        release: ThirdReleasePolicy,
+    ) -> Self {
+        self.repeat_value = Some((entry, release));
+        self
+    }
+
+    pub(super) fn repeated_value(&self) -> Option<RepeatAttempt> {
+        let (entry, release) = self.repeat_value?;
+        Some(RepeatAttempt::new(entry, release))
     }
 }
 
@@ -967,6 +986,17 @@ impl<'a> Attempt<'a> {
                 }
             }
             _ => {}
+        }
+    }
+
+    pub(super) fn witness_home_opening(
+        &self,
+        repeat: &mut RepeatAttempt,
+        at: &Place<'_>,
+        read: Named,
+    ) {
+        if let Some(job) = self.job.filter(|_| !self.consumed) {
+            repeat.witness_home_opening(at, read, job);
         }
     }
 }

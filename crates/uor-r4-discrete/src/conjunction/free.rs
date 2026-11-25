@@ -85,6 +85,8 @@ fn rank(entry: Entry) -> u64 {
         Entry::PriorOpening => 4 << 40,
         #[cfg(feature = "home-release-dev")]
         Entry::GeneratedNext => 5 << 40,
+        #[cfg(feature = "home-release-dev")]
+        Entry::Addressed(_) => 6 << 40,
         Entry::Empty => u64::MAX,
     }
 }

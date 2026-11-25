@@ -58,7 +58,7 @@ struct Checkpoint {
 
 #[derive(Clone, Copy, Serialize)]
 #[serde(rename_all = "snake_case")]
-enum EntryReason {
+pub(super) enum EntryReason {
     NoLowerCopy,
     MissingOrAmbiguousOrigin,
     NoDistinctRival,
@@ -385,7 +385,7 @@ fn opening_signature(input: &CursorInput<'_>, at: &Place<'_>, eos: u32) -> Optio
     Some([*role, *connector])
 }
 
-fn value_origins(
+pub(super) fn value_origins(
     input: &CursorInput<'_>,
     at: &Place<'_>,
     signature: [u32; 2],
@@ -457,15 +457,8 @@ fn entry_decision(
     };
     let result = if candidate.is_none() {
         Err(EntryReason::NoLowerCopy)
-    } else if let Some(expected) = expected {
-        match proposed {
-            None => Err(EntryReason::NoDistinctRival),
-            Some(read) if read.source != Some(expected.source) => Err(EntryReason::AddressMismatch),
-            Some(read) if !physical_read(at, read) => Err(EntryReason::UnverifiedCopy),
-            Some(read) => Ok((read, expected)),
-        }
     } else {
-        Err(EntryReason::MissingOrAmbiguousOrigin)
+        verify_entry(at, expected, proposed)
     };
     EntryDecision {
         candidate,
@@ -474,6 +467,20 @@ fn entry_decision(
         rival,
         rival_successor: rival.map(|origin| at.tokens[origin.source + 1]),
         result,
+    }
+}
+
+pub(super) fn verify_entry(
+    at: &Place<'_>,
+    expected: Option<ValueOrigin>,
+    proposed: Option<Named>,
+) -> Result<(Named, ValueOrigin), EntryReason> {
+    let expected = expected.ok_or(EntryReason::MissingOrAmbiguousOrigin)?;
+    match proposed {
+        None => Err(EntryReason::NoDistinctRival),
+        Some(read) if read.source != Some(expected.source) => Err(EntryReason::AddressMismatch),
+        Some(read) if !physical_read(at, read) => Err(EntryReason::UnverifiedCopy),
+        Some(read) => Ok((read, expected)),
     }
 }
 
