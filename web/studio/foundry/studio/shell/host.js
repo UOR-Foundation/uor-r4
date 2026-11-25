@@ -1934,18 +1934,19 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
     verdant_plan: async ({ op, args = [], input, auto_init = true } = {}) => {
       const res = await runVerdantPlanInCore({ op, args, input, autoInit: auto_init, appId });
       if (!res?.ok) return res;
-      const writtenEntries = Object.entries(res.written_files || {});
+      const { written_files: rawWrittenFiles, ...summary } = res;
+      const writtenEntries = Object.entries(rawWrittenFiles || {});
       const deletedList = Array.isArray(res.deleted_files) ? res.deleted_files : [];
       if (!appId || !isBuildMode) {
         return {
-          ...res,
+          ...summary,
           readOnly: true,
           applied: false,
           written_paths: writtenEntries.map(([p]) => p),
         };
       }
       if (!writtenEntries.length && !deletedList.length) {
-        return { ...res, applied: true, updatedFiles: false };
+        return { ...summary, applied: true, updatedFiles: false, written_paths: [] };
       }
       const writes = writtenEntries.map(([rawPath, content]) => ({
         path: cleanWorkspacePath(rawPath, false),
@@ -1955,7 +1956,7 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       const deletes = deletedList.map((rawPath) => cleanWorkspacePath(rawPath, false));
       await applyPrismTags(appId, { writes, patches: [], deletes, renames: [], deps: [] }, { signal, onCommit });
       return {
-        ...res,
+        ...summary,
         applied: true,
         updatedFiles: true,
         written_paths: writes.map((w) => w.path),
@@ -1982,6 +1983,8 @@ const VERDANT_PLAN_OPS = new Set([
   "read-xsd",
 ]);
 
+const VERDANT_WORKSPACE_PREFIX_RE = /^(model|catalog|app|studio|stdlib|encodings|target)\//;
+
 async function runVerdantPlanInCore({ op, args = [], input, autoInit = true, appId = null } = {}) {
   const cleanOp = String(op || "").trim();
   if (!VERDANT_PLAN_OPS.has(cleanOp)) {
@@ -1992,22 +1995,29 @@ async function runVerdantPlanInCore({ op, args = [], input, autoInit = true, app
     };
   }
   const c = await coreReady;
+  const extraArgs = Array.isArray(args) ? args.map((a) => String(a ?? "")) : [];
+  const referencedPaths = new Set(extraArgs.map((a) => a.replace(/^\/+/, "")));
   const files = {};
   if (appId != null) {
     for (const rel of await filesOf(appId)) {
+      if (!VERDANT_WORKSPACE_PREFIX_RE.test(rel) && !referencedPaths.has(rel)) continue;
       const content = await get("files", `${appId}:${rel}`);
       if (typeof content === "string") files[rel] = content;
     }
   }
-  const extraArgs = Array.isArray(args) ? args.map((a) => String(a ?? "")) : [];
   const inlineInput = typeof input === "string" ? input : input != null ? JSON.stringify(input) : undefined;
-  return c.run({
-    op: "verdant-studio",
-    args: [cleanOp, ...extraArgs],
-    files,
-    inline_input: inlineInput,
-    auto_init: Boolean(autoInit),
-  });
+  try {
+    return await c.run({
+      op: "verdant-studio",
+      args: [cleanOp, ...extraArgs],
+      files,
+      inline_input: inlineInput,
+      auto_init: Boolean(autoInit),
+    });
+  } catch (err) {
+    const message = String(err?.message || err || "verdant-studio core execution failed");
+    return { ok: false, status: 1, error: message, stderr: message };
+  }
 }
 
 // ---- the chat stream machine. the renderer submits a turn only here: SUBMIT on the chat_stream

@@ -700,6 +700,7 @@ test('Stage A2 r4-agent-loop and host wire verdant_plan while preserving clean H
   assert.match(hostSrc, /verdant_plan:\s*async/);
   assert.match(hostSrc, /verdantPlan:\s*\(/);
   assert.match(hostSrc, /BARE_TOOL_PROMPT_RE[\s\S]*verdant_plan/);
+  assert.match(hostSrc, /const \{ written_files: rawWrittenFiles, \.\.\.summary \} = res;/);
 });
 
 test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end-to-end', async () => {
@@ -787,4 +788,75 @@ test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end
     auto_init: false,
   });
   assert.equal(traversalRes.ok, false);
+
+  const argTraversalRes = runCore({
+    op: 'verdant-studio',
+    args: ['admit', '../../etc/passwd'],
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(argTraversalRes.ok, false);
+  assert.doesNotMatch(String(argTraversalRes.stderr || ''), /could not write/);
+
+  const noAutoInitCheck = runCore({
+    op: 'verdant-studio',
+    args: ['check'],
+    files: {},
+    auto_init: false,
+  });
+  assert.doesNotMatch(String(noAutoInitCheck.stderr || ''), /could not write/);
+
+  const stageAdmissionsRes = runCore({
+    op: 'verdant-studio',
+    args: ['stage-admissions'],
+    inline_input: JSON.stringify({
+      id: 'REQ-STG-1',
+      statement: 'Staged admission via inline_input.',
+      stakeholder: 'casey',
+      evidence: { source: 'wasm-test' },
+    }),
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(stageAdmissionsRes.ok, true, `stage-admissions failed: ${JSON.stringify(stageAdmissionsRes)}`);
+
+  const stageDecisionsRes = runCore({
+    op: 'verdant-studio',
+    args: ['stage-decisions'],
+    inline_input: JSON.stringify({
+      agent: 'antigravity',
+      at: '2026-11-25T03:00:00Z',
+      quote: 'Stage decision via inline_input.',
+      requirements: ['REQ-STG-1'],
+    }),
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(stageDecisionsRes.ok, true, `stage-decisions failed: ${JSON.stringify(stageDecisionsRes)}`);
+
+  const colonRes = runCore({
+    op: 'verdant-studio',
+    args: ['stage-bindings'],
+    inline_input: JSON.stringify({ id: 'STD:1', domain: 'ui', name: 'Bad colon' }),
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(colonRes.ok, false);
+
+  const oversizedArgRes = runCore({
+    op: 'verdant-studio',
+    args: ['read-xml', 'a'.repeat(10000)],
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(oversizedArgRes.ok, false);
+
+  const deepJsonRes = runCore({
+    op: 'verdant-studio',
+    args: ['propose-encoding', 'Big', 'req', 'R1'],
+    inline_input: '['.repeat(5000) + ']'.repeat(5000),
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(deepJsonRes.ok, false);
 });

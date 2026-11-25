@@ -157,4 +157,122 @@ fn path_traversal_and_outside_workspace_paths_are_refused() {
         "auto_init": true
     }));
     assert_eq!(arg_traversal["ok"], false);
+    assert!(
+        !arg_traversal["stderr"].as_str().unwrap_or("").contains("could not write"),
+        "traversal must not misreport as write failure: {arg_traversal}"
+    );
+}
+
+#[test]
+fn review_regressions_missing_files_bounds_and_stage_jsonl_work_cleanly() {
+    // Missing files report genuine read/missing diagnostics rather than 'could not write',
+    // and auto_init: false passes cleanly when workspace registers exist without authorities.toml.
+    let missing_admit = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["admit", "missing.jsonl"],
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(missing_admit["ok"], false);
+    assert!(
+        !missing_admit["stderr"].as_str().unwrap_or("").contains("could not write"),
+        "missing file misreported as write failure: {missing_admit}"
+    );
+
+    let seed = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["check"],
+        "files": {},
+        "auto_init": false
+    }));
+    assert!(
+        !seed["stderr"].as_str().unwrap_or("").contains("could not write"),
+        "auto_init: false misreported read miss as write failure: {seed}"
+    );
+
+    // Non-string args and invalid path chars (':' / control chars) are rejected cleanly.
+    let non_str_arg = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["propose-encoding", 123, "req", "R1"],
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(non_str_arg["ok"], false);
+
+    let colon_arg = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["stage-bindings"],
+        "inline_input": json!({
+            "id": "STD:1",
+            "domain": "ui",
+            "name": "Bad colon id"
+        }).to_string(),
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(colon_arg["ok"], false, "colon in path must be refused: {colon_arg}");
+
+    // Oversized args / deeply nested JSON / XML do not overflow stack.
+    let long_arg = "a".repeat(10_000);
+    let long_arg_res = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["read-xml", long_arg],
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(long_arg_res["ok"], false);
+
+    let deep_json = format!("{}{}", "[".repeat(5000), "]".repeat(5000));
+    let deep_json_res = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["propose-encoding", "Big", "req", "R1"],
+        "inline_input": deep_json,
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(deep_json_res["ok"], false);
+
+    let deep_xml = "<a>".repeat(5000);
+    let deep_xml_res = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["read-xml"],
+        "inline_input": deep_xml,
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(deep_xml_res["ok"], false);
+
+    // stage-admissions & stage-decisions work with inline_input via .verdant-input.jsonl.
+    let stage_adm = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["stage-admissions"],
+        "inline_input": json!({
+            "id": "REQ-S1",
+            "statement": "Staged admission check",
+            "stakeholder": "casey",
+            "evidence": { "source": "test" }
+        }).to_string(),
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(stage_adm["ok"], true, "stage-admissions failed: {stage_adm}");
+
+    let stage_dec = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["stage-decisions"],
+        "inline_input": json!({
+            "agent": "antigravity",
+            "at": "2026-11-25T03:00:00Z",
+            "quote": "Staged decision check",
+            "requirements": ["REQ-S1"]
+        }).to_string(),
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(stage_dec["ok"], true, "stage-decisions failed: {stage_dec}");
+
+    // Unrelated React/TSX files with >400 commas/tags do not trip JSON/XML complexity bounds.
+    let tsx_props = (0..450)
+        .map(|i| format!("<div key={{{i}}} onClick={{() => [1,2,{i}]}} />,"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let tsx_ws = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["check"],
+        "files": {
+            "src/components/ui/sidebar.tsx": format!("export const Sidebar = () => <>{tsx_props}</>;")
+        },
+        "auto_init": true
+    }));
+    assert_eq!(tsx_ws["ok"], true, "TSX workspace check failed: {tsx_ws}");
 }
