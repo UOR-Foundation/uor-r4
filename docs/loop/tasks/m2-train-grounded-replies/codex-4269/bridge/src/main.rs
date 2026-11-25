@@ -83,19 +83,38 @@ fn packets(src: &input::Source, teacher: &Path, device: &Path, out: &Path) -> Re
         prototypes: Vec::new(),
     });
     let native = input::policy(&src.anchors, empty);
-    let (_, device_receipt) = fit::replay(
-        device,
-        &out.join("all"),
-        &requests,
-        &projection,
-        &src.roots,
-        packet::Replay {
-            reader: src.reader()?,
-            policy: &native,
-            anchors: &src.anchors,
-            teacher: false,
-        },
-    )?;
+    // The sealed teacher device accepts at most 4,096 independent requests per launch.
+    let mut batches = Vec::new();
+    for (i, (requests, projected)) in requests
+        .chunks(4096)
+        .zip(projection.chunks(4096))
+        .enumerate()
+    {
+        let directory = if i == 0 {
+            out.join("all")
+        } else {
+            out.join(format!("all-{i}"))
+        };
+        let (_, receipt) = fit::replay(
+            device,
+            &directory,
+            requests,
+            projected,
+            &src.roots,
+            packet::Replay {
+                reader: src.reader()?,
+                policy: &native,
+                anchors: &src.anchors,
+                teacher: false,
+            },
+        )?;
+        batches.push(receipt);
+    }
+    let device_receipt = if batches.len() == 1 {
+        batches.remove(0)
+    } else {
+        json!({"rows": rows.len(), "batches": batches})
+    };
     let mut pairs = Vec::new();
     let mut endings = Vec::new();
     for data in [&mut pairs, &mut endings] {
@@ -160,6 +179,7 @@ fn pack(
     ending: &Path,
     config_path: &Path,
     out: &Path,
+    selected_fold: Option<usize>,
 ) -> Result<()> {
     let base = baseline(old)?;
     let old_reader = base.role_action().ok_or("missing baseline reader")?;
@@ -178,18 +198,23 @@ fn pack(
     let ending_bytes = fs::read(ending)?;
     let trained: PairedBanks = serde_json::from_slice(&pair_bytes)?;
     let folds: Vec<EndingFold> = serde_json::from_slice(&ending_bytes)?;
-    let full = folds.last().ok_or("empty ending fit")?;
-    if full.fold != 8 || folds.len() != 9 {
-        return Err("missing full eight-family ending fit".into());
+    if folds.len() != 9 || folds.iter().enumerate().any(|(i, f)| f.fold as usize != i) {
+        return Err("expected excluded-family folds 0 through 7 followed by the full fit".into());
     }
-    for (phase, bank) in policy.released.iter_mut().zip(&full.banks) {
+    let fold = folds
+        .get(selected_fold.unwrap_or(8))
+        .ok_or("invalid ending fold")?;
+    for (phase, bank) in policy.released.iter_mut().zip(&fold.banks) {
         phase.bank = bank.clone();
     }
     let data_sha = sha(&fs::read(teacher)?);
-    let config = json!({"procedure":serde_json::from_slice::<serde_json::Value>(&fs::read(config_path)?)?,
+    let mut config = json!({"procedure":serde_json::from_slice::<serde_json::Value>(&fs::read(config_path)?)?,
         "train_sha256":data_sha,"pair_points_sha256":sha(&pair_bytes),"ending_points_sha256":sha(&ending_bytes),
         "signed_parent":input::SIGNED_PARENT,"input_joint":input::PRIOR_JOINT,"baseline":SIGNED_BASELINE,"tokenizer":src.codec_sha,
         "route_map":src.path_map_sha,"budget":48});
+    if selected_fold.is_some() {
+        config["selected_fold"] = json!(fold.fold);
+    }
     let config = serde_json::to_vec_pretty(&config)?;
     let binding = RoleActionBinding {
         seed: 0,
@@ -210,6 +235,9 @@ fn pack(
         ("ordered-right", Entry::Ordered, Locator::End),
         ("ordered-left", Entry::Ordered, Locator::Start),
     ] {
+        if selected_fold.is_some() && name != "ordered-all" {
+            continue;
+        }
         let windows = WindowPolicy {
             entry,
             ending,
@@ -290,7 +318,20 @@ fn run() -> Result<()> {
             p(ending),
             p(config),
             p(out),
+            None,
         ),
+        ["pack-fold", index, parent, joint, codec, map, old, teacher, pair, ending, config, out] => {
+            pack(
+                &input::Source::load(p(parent), p(joint), p(codec), p(map))?,
+                p(old),
+                p(teacher),
+                p(pair),
+                p(ending),
+                p(config),
+                p(out),
+                Some(index.parse()?),
+            )
+        }
         ["verify", artifact, codec, capture, device, out] => {
             let model = IntegerDiscreteModel::from_bytes(&fs::read(artifact)?)?;
             let bytes = model.role_action().ok_or("no reader")?.to_bytes();
@@ -307,7 +348,7 @@ fn run() -> Result<()> {
             p(capture),
             p(out),
         ),
-        _ => Err("expected frames, pack, or verify subcommand; see run recipe".into()),
+        _ => Err("expected frames, pack, pack-fold, verify or masked; see run recipe".into()),
     }
 }
 fn main() -> ExitCode {

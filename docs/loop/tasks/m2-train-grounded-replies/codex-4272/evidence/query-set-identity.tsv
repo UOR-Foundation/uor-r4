@@ -1,0 +1,17 @@
+head	wrapper	position	pairs	identical	both_exclusive	class0_strict_subset	class1_strict_subset	any_empty	eligible
+0	negated	after	512	64	448	0	0	0	512
+0	negated	before	512	0	512	0	0	0	512
+0	quoted	after	512	0	512	0	0	0	512
+0	quoted	before	512	0	512	0	0	0	512
+1	negated	after	256	0	256	0	0	0	256
+1	negated	before	256	0	256	0	0	0	256
+1	quoted	after	256	0	256	0	0	0	256
+1	quoted	before	256	0	256	0	0	0	256
+2	negated	after	128	0	128	0	0	0	128
+2	negated	before	128	0	128	0	0	0	128
+2	quoted	after	128	0	128	0	0	0	128
+2	quoted	before	128	0	128	0	0	0	128
+3	negated	after	128	0	128	0	0	0	128
+3	negated	before	128	0	128	0	0	0	128
+3	quoted	after	128	0	128	0	0	0	128
+3	quoted	before	128	0	128	0	0	0	128
