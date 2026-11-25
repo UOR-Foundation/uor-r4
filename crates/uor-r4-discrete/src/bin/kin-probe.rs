@@ -458,15 +458,36 @@ const COPY_CANDIDATES: usize = 256;
 /// follows a token is copied.
 fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
     use std::collections::HashMap;
-    if args.len() != 10 {
+    if args.len() != 10 && args.len() != 12 {
         return Err(
-            "usage: kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON"
+            "usage: kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON [EVERY OUT_EXAMPLES]"
                 .into(),
         );
     }
-    if std::path::Path::new(&args[9]).exists() {
-        return Err("the report exists".into());
+    if args[9..]
+        .iter()
+        .step_by(2)
+        .any(|out| std::path::Path::new(out).exists())
+    {
+        return Err("a report exists".into());
     }
+    // With `EVERY OUT_EXAMPLES`: of the replies that hold a run of a user turn
+    // earlier than the last, every `EVERY`th is listed, sixty at most, with
+    // the turn it answers and its longest such run.
+    let every: u64 = match args.get(10) {
+        Some(every) => every.parse::<u64>()?.max(1),
+        None => 0,
+    };
+    let mut examples: Vec<serde_json::Value> = Vec::new();
+    let mut earlier_by_length = [0u64; 4];
+    let mut earlier_longest_by_length = [0u64; 4];
+    let mut turns_back = [0u64; 4];
+    let bucket = |length: usize| match length {
+        0..=3 => 0,
+        4..=5 => 1,
+        6..=9 => 2,
+        _ => 3,
+    };
     let limit: usize = args[3].parse()?;
     let bos: u16 = args[4].parse()?;
     let eos: u16 = args[5].parse()?;
@@ -583,6 +604,7 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
             replies += 1;
             let mut any = false;
             let mut any_earlier = false;
+            let mut longest: Option<Run> = None;
             let mut at = start;
             while at + least <= end {
                 let Some(places) = held.get(&key(&record[at..at + least])) else {
@@ -631,6 +653,14 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
                     of_the_last_turn += 1;
                 } else {
                     any_earlier = true;
+                    earlier_by_length[bucket(length)] += 1;
+                    if longest.as_ref().is_none_or(|run| length > run.length) {
+                        longest = Some(Run {
+                            from,
+                            length,
+                            turn: index,
+                        });
+                    }
                 }
                 if from == turn_start {
                     begins_its_turn += 1;
@@ -644,6 +674,30 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
             }
             replies_with_a_run += u64::from(any);
             replies_with_a_run_of_an_earlier_turn += u64::from(any_earlier);
+            if let Some(run) = longest {
+                earlier_longest_by_length[bucket(run.length)] += 1;
+                turns_back[(turn_of.len() - 1 - run.turn).min(4) - 1] += 1;
+                if every > 0
+                    && replies_with_a_run_of_an_earlier_turn % every == 0
+                    && examples.len() < 60
+                {
+                    let [told_start, told_end] = turn_of[run.turn];
+                    let [asked_start, asked_end] = turn_of[turn_of.len() - 1];
+                    examples.push(json!({
+                        "user_turns_so_far": turn_of.len(),
+                        "turns_back": turn_of.len() - 1 - run.turn,
+                        "told_tokens": told_end - told_start,
+                        "before": record[run.from.saturating_sub(24).max(told_start)..run.from],
+                        "run": record[run.from..run.from + run.length.min(48)],
+                        "run_tokens": run.length,
+                        "after": record[run.from + run.length..(run.from + run.length + 8).min(told_end)],
+                        "asked": record[asked_start..asked_end.min(asked_start + 64)],
+                        "asked_tokens": asked_end - asked_start,
+                        "reply": record[start..end.min(start + 48)],
+                        "reply_tokens": end - start,
+                    }));
+                }
+            }
         }
     }
 
@@ -685,12 +739,18 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
         "tokens_before_a_run": before.len(),
         "tokens_before_8_runs_or_more": seen_8.len(),
         "runs_after_such_a_token": seen_8.iter().sum::<u64>(),
+        "runs_of_an_earlier_turn_by_length_to_3_5_9_more": earlier_by_length,
+        "replies_by_their_longest_run_of_an_earlier_turn_to_3_5_9_more": earlier_longest_by_length,
+        "replies_by_turns_back_of_that_run_1_2_3_more": turns_back,
         "before_began_stands": before
             .iter()
             .take(60)
             .map(|&[count, id]| json!([id, count, stands[id as usize]]))
             .collect::<Vec<_>>(),
     });
+    if let Some(out) = args.get(11) {
+        std::fs::write(out, serde_json::to_string(&examples)?)?;
+    }
     std::fs::write(&args[9], serde_json::to_string(&report)?)?;
     println!("{}", serde_json::to_string(&report)?);
     Ok(())
