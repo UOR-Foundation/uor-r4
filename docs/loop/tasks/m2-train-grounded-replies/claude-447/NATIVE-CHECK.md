@@ -817,3 +817,35 @@ My watcher stopped before the last panel was traced (about 30 seconds a
 panel); the run was left to finish and the last panel counted after. Not
 traced: places after the first. One reader. Development panels read many
 times; no reply count of a reader is claimed.
+
+## Where the s, swapped and untold replies go wrong: plan and expectations
+
+Written before any read, after the owner's "Trace later places". No source
+change and no build: the host command `reader-replies` of
+conjunction-probe-v91 (limit 48, `trunk:` the seed-1 key; the command of
+row 113) is run for `hwarq` on the blind and third s, swapped and untold
+panels, and on blind and third same as the control, in a new folder
+`runs/c447/late1`. Host only, no GPU read, no bar. Sealed panels are not
+read.
+
+Counted on each panel against the panel's references: replies exact; for
+each reply that is not, the first place where it leaves the reference
+(a wrong id, an early end, or ids past the reference's end); what named the
+id at that place (a held row of the question's own, a shared held row, or
+the ladder) and the kind of slot (a token, a pointer, a copy, the next);
+the same by `job` and `home` question.
+
+Expectations:
+
+1. Blind and third same: 512 exact each. Nine in ten.
+2. On the s, swapped and untold panels the id at the first wrong place is
+   named by a held row, not the ladder, on nine in ten of the replies that
+   are not exact. Six in ten.
+3. The slot that names it is a token (a value TRAIN wrote, where the reply
+   should read the told turn) on more than half of them. A guess, five in
+   ten.
+
+Negatives known before the read: the trace says what named the wrong id,
+not what the right slot would have been; development panels read many
+times, no reply count of a reader is claimed; the host is taken as equal to
+the GPU on row 112's evidence; one reader.
