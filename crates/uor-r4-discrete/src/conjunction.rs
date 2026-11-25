@@ -1321,6 +1321,32 @@ pub struct SlotTrace {
     /// the slot that named it there (a control).
     pub reach_at_the_control_place: Option<Reach>,
     pub control_by_slot: &'static str,
+    /// Every pointer slot of the rows the first wrong place reads, and what
+    /// each names there.
+    pub pointers_held: Vec<PointerSeen>,
+    /// The first pointers TRAIN's search would write there for the wanted
+    /// id: tokens back, places ahead, wide (1) or not.
+    pub pointers_searched: Vec<[u32; 3]>,
+    /// The pointer slots of the rows the control place reads.
+    pub control_pointers_held: Vec<PointerSeen>,
+}
+
+/// A pointer slot of a row a place reads ([`Asked::slot_trace`]).
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct PointerSeen {
+    pub own: bool,
+    pub form: usize,
+    pub for_an_empty_read: bool,
+    pub answering_row: bool,
+    /// Its place among the row's slots, best first.
+    pub rank: usize,
+    pub back: u8,
+    pub ahead: u8,
+    pub wide: bool,
+    pub right: u32,
+    pub wrong: u32,
+    /// `nothing`, `the wanted id`, `the id the reply named` or `another id`.
+    pub names: &'static str,
 }
 
 /// Where an id stands against the pointers of a place: a pointer anchors on
@@ -2092,6 +2118,75 @@ impl Asked {
     /// or a read TRAIN could have written, names the reference's id. The
     /// reply is read as [`Asked::reply_traced`] reads it (again from the rows
     /// for an empty read where the first pass met one).
+    /// The pointer slots, right at least [`ROW_RIGHT`] times, of every row
+    /// `answer` reads at a place, with what each names there. `answering`
+    /// is the answering row's form, whether it is an own-tail row and
+    /// whether it is a row for an empty read.
+    #[allow(clippy::too_many_arguments)]
+    fn pointers_held(
+        &self,
+        forms: &[u32],
+        history: &History,
+        at: &Place,
+        empty: bool,
+        answering: Option<(usize, bool, bool)>,
+        wanted: u32,
+        named: u32,
+    ) -> Vec<PointerSeen> {
+        let mut out = Vec::new();
+        let (own, shared) = history.tails(at.ahead(), at.stand);
+        let words = history.address(at.stand);
+        let passes: &[bool] = if empty { &[true, false] } else { &[false] };
+        for &for_empty in passes {
+            for (is_own, tail) in [(true, Some(own)), (false, shared)] {
+                let Some(tail) = tail else { continue };
+                for (index, &form) in forms.iter().enumerate() {
+                    let key = HeldKey {
+                        form,
+                        history: words,
+                        tail,
+                        empty: for_empty,
+                    };
+                    let Some(row) = self.rows.get(&key) else {
+                        continue;
+                    };
+                    let live = row
+                        .ranked(at.stand.reads.precise)
+                        .filter(|&(_, count)| count >= ROW_RIGHT);
+                    for (rank, (entry, right)) in live.enumerate() {
+                        let Entry::Pointer {
+                            back, ahead, wide, ..
+                        } = entry
+                        else {
+                            continue;
+                        };
+                        let wrong = (0..MAX_SLOTS)
+                            .find(|&slot| row.count[slot] > 0 && row.entry[slot] == entry)
+                            .map_or(0, |slot| row.wrong[slot]);
+                        out.push(PointerSeen {
+                            own: is_own,
+                            form: index,
+                            for_an_empty_read: for_empty,
+                            answering_row: answering == Some((index, is_own, for_empty)),
+                            rank,
+                            back,
+                            ahead,
+                            wide,
+                            right,
+                            wrong,
+                            names: match entry.name(at).map(|read| read.token) {
+                                None => "nothing",
+                                Some(token) if token == wanted => "the wanted id",
+                                Some(token) if token == named => "the id the reply named",
+                                Some(_) => "another id",
+                            },
+                        });
+                    }
+                }
+            }
+        }
+        out
+    }
     pub fn slot_trace(
         &self,
         ladder: &Ladder,
@@ -2135,6 +2230,15 @@ impl Asked {
                 if control == Some(place) {
                     out.reach_at_the_control_place = Some(reach_of(&at, named.token));
                     out.control_by_slot = slot_kind(named.by);
+                    out.control_pointers_held = self.pointers_held(
+                        &forms,
+                        &history,
+                        &at,
+                        empty,
+                        held.map(|(_, at_form, hit)| (at_form, hit.own, hit.empty)),
+                        named.token,
+                        named.token,
+                    );
                 }
                 cursor = named.source;
                 history.push(named.token, cursor);
@@ -2163,7 +2267,7 @@ impl Asked {
             out.next_names_it = names(Entry::Next);
             out.copy_names_it = names(Entry::Copy);
             let reach = at.stand.pointer_ahead();
-            out.a_pointer_names_it = (0..at.stand.pointer_back())
+            out.pointers_searched = (0..at.stand.pointer_back())
                 .flat_map(|back| {
                     (0..=reach).flat_map(move |ahead| {
                         [true, false].map(move |wide| (back as u8, ahead as u8, wide))
@@ -2171,7 +2275,25 @@ impl Asked {
                 })
                 .filter(|&(_, ahead, wide)| !(ahead == 0 && wide))
                 .filter_map(|(back, ahead, wide)| Entry::pointer(&at, back, ahead, wide, wanted))
-                .any(names);
+                .filter(|&entry| names(entry))
+                .take(POINTERS_ADDED)
+                .filter_map(|entry| match entry {
+                    Entry::Pointer {
+                        back, ahead, wide, ..
+                    } => Some([u32::from(back), u32::from(ahead), u32::from(wide)]),
+                    _ => None,
+                })
+                .collect();
+            out.a_pointer_names_it = !out.pointers_searched.is_empty();
+            out.pointers_held = self.pointers_held(
+                &forms,
+                &history,
+                &at,
+                empty,
+                held.map(|(_, at_form, hit)| (at_form, hit.own, hit.empty)),
+                wanted,
+                named.token,
+            );
             // The rows `answer` reads at this place, in its order.
             let (own, shared) = history.tails(at.ahead(), at.stand);
             let words = history.address(at.stand);

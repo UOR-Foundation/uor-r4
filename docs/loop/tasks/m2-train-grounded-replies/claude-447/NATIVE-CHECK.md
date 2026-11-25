@@ -1417,3 +1417,42 @@ gains (`bf` 72 on third s against 41) by reply; the lost same replies by
 reply; no GPU train or read, so no arm is a candidate; `with_beside` has
 no unit test; one seed. Development panels read many times; no count here
 is a milestone number.
+
+## Which pointers the rows gained: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace gained pointers". Row 122 left open which
+pointers the rows of `bf` and `bfw` gained and what each names once the
+order is swapped.
+
+What is added (a trace only, no read or TRAIN path changed):
+`Asked::slot_trace` also returns `pointers_held`, every pointer slot
+(right at least twice) of every row the first wrong place reads, with its
+tokens back, places ahead, wide or not, times right and wrong, its place
+in its row and what it names there (nothing, the wanted id, the id the
+reply named, another id); `pointers_searched`, the first three pointers
+TRAIN's search would write there for the wanted id; and
+`control_pointers_held`, the same slots at the control place of a reply
+that is right there.
+
+Reads (wick host, `slot-trace`, limit 48, control place 3, no train, no
+GPU): `base`, `bf` and `bfw` of `runs/c447/beside1`, each on blind
+swapped and blind same. Check: the counts row 122 gave for blind swapped
+(named by, a slot naming the right id) come out the same.
+
+Expectations, written before any read:
+
+1. On blind swapped under `bf`, of the pointer slots held in the
+   answering row, more than half name nothing at the fourth id — five in
+   ten. Else they name the id the reply named.
+2. On blind swapped, where the search finds a pointer for the right id
+   (326 of 512), its first pointer's tokens back differ from every
+   pointer the answering row holds on more than 300 — six in ten.
+3. On blind same under `bf` at place 3 the answering row holds a pointer
+   that names the right id on more than 400 of 512 — seven in ten.
+4. Under `base` the answering row holds no pointer slot on more than 400
+   of 512 swapped replies — seven in ten.
+
+Not covered: the s panels and the lost same replies; why a held pointer
+names nothing (no stand of its anchor, or its word before the value not
+matching) is not split; `pointers_held` has no unit test; one panel pair;
+development panels read many times, no count is a milestone number.
