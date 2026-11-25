@@ -624,6 +624,8 @@ fn discrete_native_replay_matches_raw_words_for_all_five_parity_fields() {
     assert!(route_summary.trace_words_compared > 0);
     assert!(route_summary.carry_words_compared > 0);
     assert!(route_summary.admitted_cell_words_compared > 0);
+    assert_eq!(route_summary.top8_words_compared, 78);
+    assert_eq!(route_summary.prediction_words_compared, 39);
     assert!(route_summary.token_words_ready() > 0);
 
     // Apply one native discrete Table move (epoch 0 -> 1) and verify exact replay on stepped state.
@@ -679,6 +681,7 @@ fn discrete_native_replay_matches_raw_words_for_all_five_parity_fields() {
     assert!(flock_summary.is_exact(), "{:?}", flock_summary.mismatches);
     assert_eq!(flock_summary.kept_slots_compared, 126);
     assert_eq!(flock_summary.action_slots_compared, 126);
+    assert_eq!(flock_summary.top8_words_compared, 78);
 
     // 3. Pick fixture (`CpuDiscretePick` vs `IntegerDiscreteModel` serving evaluator).
     let pick_steps = uor_r4_discrete::position_mechanism::PositionStepTable::new(2, vec![1u8; 32])
@@ -775,7 +778,11 @@ fn q31_native_replay_matches_training_and_serving_raw_words() {
         summary_12.mismatches
     );
     assert_eq!(summary_12.steps, prompt.len());
-    assert!(summary_12.carry_words_compared >= prompt.len() * 16 * 4);
+    assert_eq!(summary_12.carry_words_compared, 960);
+    println!(
+        "q31_native_replay q31_12_carry_words={} q31_12_steps={}",
+        summary_12.carry_words_compared, summary_12.steps
+    );
 
     // Verify lossless session save/restore across UR4SESS bytes preserves token & carry continuation.
     let model_12 = IntegerStackModel::parse(&artifact_12).expect("parse /12");
@@ -983,7 +990,7 @@ fn planted_faults_fail_through_shared_replay_comparator() {
     let fault_key_read = Q31FirstPickRead::new(
         vec![Q31_IDENTITY; 8],
         fault_key_gates,
-        vec![1_i64 << 24; 32],
+        vec![1_i64 << 25; 32],
         4,
     )
     .expect("fault key read");

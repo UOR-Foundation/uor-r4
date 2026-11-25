@@ -23,10 +23,10 @@ Lab: antigravity. Item: [`native-space-state-contract`](../../../../roadmap/item
 | Fixture / fault | Scope / field | Measured raw-word count or refusal |
 |---|---|---|
 | Schema & registry validation | `24` fields, `11` operators, `15` paths | `100%` workspace files & symbols verified; `5/5` D85 parity fields covered |
-| Discrete Route replay (`39` prefixes) | `RouteChoices`, `CarryState`, `MemoryAddresses`, `TokenIds` | `1,248` trace words, `624` carry words, `78` cells, `312` `top8`, `39` preds (`0` diff pre- & post-step `epoch 0->1`) |
+| Discrete Route replay (`39` prefixes) | `RouteChoices`, `CarryState`, `MemoryAddresses`, `TokenIds` | `1,248` trace words, `624` carry words, `78` cells, `78` `top8`, `39` preds (`0` diff pre- & post-step `epoch 0->1`) |
 | Discrete Flock replay (`39` prefixes) | `ReadChoices`, `CarryState`, `MemoryAddresses`, `TokenIds` | `4,680` trace words (`126` kept slots, `126` action slots), `624` carry words (`0` diff) |
 | Discrete Pick + `ExactCopyState` | `ReadChoices`, `CarryState`, `MemoryAddresses`, `TokenIds` | `624` carry words, `CpuDiscretePick` match, `ExactCopyStep = [1,0,1,2,0,0,1,0]` |
-| Native Q31 `/12`, `/13`, `/14` replay | `CarryState`, `ReadChoices`, `MemoryAddresses`, `TokenIds` | `4` gate words, `128` `/12` transitions, `8` `/13` lane gates × `16` carries, `256` `/14` address words + `8` picks + `256` out words (`0` diff) |
+| Native Q31 `/12`, `/13`, `/14` replay | `CarryState`, `ReadChoices`, `MemoryAddresses`, `TokenIds` | `4` gate words, `128` `/12` transitions (`960` words) + `4` `UR4SESS` tokens, `8` `/13` lane gates × `2` layers × `8` steps, `256` `/14` address words + `8` picks + `256` out words (`0` diff) |
 | Planted `F1_operator` | `q31_hamilton_rotate` shift `31 -> 30` | `112` `CarryState` mismatches caught |
 | Planted `F2_scale` | `Q31FirstPickRead` `gain_shift 4 -> 5` | `7` `CarryState` mismatches caught |
 | Planted `F3_route` | `discrete.routes[0]` port `1 -> 2` | `39` `RouteChoices` mismatches caught |
