@@ -803,8 +803,10 @@ impl Reader {
                 let keyed = trunk.clone().keyed(by)?;
                 let tables = keyed.sha256();
                 for rest in [None, Some(Keyed::Frame), Some(Keyed::Address)] {
+                    // With no other key read from the trunk the marks are not
+                    // named, so the first that matches is taken.
                     for keys in 1..=super::KEYS_ANY {
-                        if Asked::digest_of(tables, rest, keys) == named {
+                        if found.is_none() && Asked::digest_of(tables, rest, keys) == named {
                             found = Some((keyed.clone(), rest, keys));
                         }
                     }
