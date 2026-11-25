@@ -213,3 +213,72 @@ fn capacity_limit_rolls_back_atomically_and_ffi_guards_handles() {
     assert_eq!(st["ok"], true, "vram self_test failed: {st}");
     assert_eq!(st["tags"], st["expected_tags"]);
 }
+
+#[test]
+fn sole_owner_overwrite_in_place_range_write_and_json_handle_guards() {
+    // Tight 1-page capacity: sole-owner literal at page 0 can be overwritten cleanly by Fill(0)
+    // and mutated in-place via write_range without 4107-byte Residual anti-compression.
+    let mut tight = VramStore::new(4, PAGE).expect("tight store");
+    let lit1 = prng_page(555);
+    assert_eq!(tight.write_page(0, &lit1).unwrap(), TAG_SHARED);
+    assert_eq!(tight.write_page(0, &[0u8; PAGE]).unwrap(), TAG_FILL);
+    assert_eq!(tight.write_page(0, &lit1).unwrap(), TAG_SHARED);
+
+    tight
+        .write_range(10, &[0xFFu8])
+        .expect("sole-owner in-place edit fits within 1-page capacity");
+    let mut read_modified = [0u8; PAGE];
+    tight.read_page(0, &mut read_modified).unwrap();
+    let mut exp_modified = lit1;
+    exp_modified[10] = 0xFF;
+    assert_eq!(read_modified, exp_modified);
+    assert_eq!(tight.stats_json()["residual_hits"], 0);
+
+    // Failed write_range restores writes/shared_hits/residual_hits as well as page contents.
+    let mut two_cap = VramStore::new(8, 2 * PAGE).expect("two page cap");
+    assert_eq!(two_cap.write_page(0, &lit1).unwrap(), TAG_SHARED);
+    let writes_before = two_cap.stats_json()["writes"].as_u64().unwrap();
+    let mut partial_plus_overflow = Vec::with_capacity(3 * PAGE);
+    partial_plus_overflow.extend_from_slice(&lit1); // shared_hit on p1
+    partial_plus_overflow.extend_from_slice(&prng_page(777)); // unique -> ok on p2 (backing = 2*PAGE)
+    partial_plus_overflow.extend_from_slice(&prng_page(888)); // overflows on p3!
+    assert_eq!(
+        two_cap.write_range(PAGE as u64, &partial_plus_overflow),
+        Err(ERR_CAPACITY)
+    );
+    assert_eq!(two_cap.stats_json()["writes"].as_u64().unwrap(), writes_before);
+    assert_eq!(two_cap.stats_json()["shared_hits"].as_u64().unwrap(), 0);
+    assert_eq!(two_cap.stats_json()["occupied_pages"].as_u64().unwrap(), 1);
+
+    // Handle slot generation rejects stale handles and enforces MAX_STORES=16 ERR_CAPACITY.
+    let mut handles = Vec::new();
+    for _ in 0..16 {
+        let h = ffi_create(8, 16 * PAGE as i32);
+        assert!(h > 0, "expected valid handle, got {h}");
+        handles.push(h);
+    }
+    assert_eq!(ffi_create(8, 16 * PAGE as i32), ERR_CAPACITY);
+    let recycled_target = handles[0];
+    assert_eq!(ffi_destroy(recycled_target), 0);
+    let fresh_handle = ffi_create(8, 16 * PAGE as i32);
+    assert!(fresh_handle > 0 && fresh_handle != recycled_target);
+    assert_eq!(ffi_write_page(recycled_target, 0, &[0x22u8; PAGE]), ERR_INVALID_HANDLE);
+    assert_eq!(ffi_destroy(fresh_handle), 0);
+    for h in handles.into_iter().skip(1) {
+        assert_eq!(ffi_destroy(h), 0);
+    }
+
+    // JSON overflow casts (> i32::MAX / > MAX_TRANSFER_BYTES) must be rejected cleanly.
+    let bad_len = run_from_json(&json!({
+        "action": "read_hex",
+        "handle": 1,
+        "offset": 0,
+        "len": 4_294_967_297u64,
+    }));
+    assert_eq!(bad_len["ok"], false);
+    let bad_handle = run_from_json(&json!({
+        "action": "stats",
+        "handle": 4_294_967_297u64,
+    }));
+    assert_eq!(bad_handle["ok"], false);
+}

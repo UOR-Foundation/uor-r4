@@ -1,8 +1,11 @@
 // Pure-integer 4 KiB geometric vRAM page store wrapper over core.wasm binary ABI.
 // Adapted from afflom/vRAM (MIT OR Apache-2.0): supports sparse multi-leaf addressing,
-// 7 lossless geometric 4 KiB representations, and a page-aligned blob allocator.
+// 7 lossless geometric 4 KiB representations, chunked >16 MiB transfers, and a page-aligned blob allocator.
 
 export const VRAM_PAGE_BYTES = 4096;
+export const VRAM_MAX_TRANSFER_BYTES = 16 * 1024 * 1024;
+export const VRAM_DEFAULT_MAX_PAGES = 65536;
+export const VRAM_DEFAULT_MAX_BACKING_BYTES = 64 * 1024 * 1024;
 export const VRAM_TAG_NAMES = Object.freeze([
   'fill',
   'repeated',
@@ -31,6 +34,20 @@ function vramError(code, op) {
   err.code = label;
   err.errno = code;
   return err;
+}
+
+function requireSafeNonNegInt(value, name) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+    throw vramError(-3, name);
+  }
+  return value;
+}
+
+function requireI32NonNeg(value, name) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0 || value > 0x7fffffff) {
+    throw vramError(-3, name);
+  }
+  return value;
 }
 
 function asUint8(input) {
@@ -71,10 +88,17 @@ export async function loadVramExports({ exports = null, wasmUrl = null, wasmByte
   return instance.exports;
 }
 
-export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 64 * 1024 * 1024 } = {}) {
+export function createVramStore(
+  exports,
+  { maxPages = VRAM_DEFAULT_MAX_PAGES, maxBackingBytes = VRAM_DEFAULT_MAX_BACKING_BYTES } = {},
+) {
   if (!exports || typeof exports.vram_create !== 'function') {
     throw new Error('core.wasm exports missing vram_create');
   }
+  const reqMaxPages = requireI32NonNeg(maxPages, 'maxPages');
+  const reqMaxBacking = requireI32NonNeg(maxBackingBytes, 'maxBackingBytes');
+  const resolvedMaxPages = reqMaxPages === 0 ? VRAM_DEFAULT_MAX_PAGES : reqMaxPages;
+
   const {
     memory,
     holo_alloc,
@@ -89,7 +113,7 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
     vram_stats_json,
   } = exports;
 
-  const handle = vram_create(maxPages | 0, maxBackingBytes | 0);
+  const handle = vram_create(reqMaxPages, reqMaxBacking);
   if (handle <= 0) {
     throw vramError(handle, 'vram_create');
   }
@@ -149,7 +173,7 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
         return start;
       }
     }
-    if (nextFreePage + pageCount > maxPages) {
+    if (nextFreePage + pageCount > resolvedMaxPages) {
       throw vramError(-2, 'allocInterval');
     }
     const start = nextFreePage;
@@ -159,13 +183,14 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
 
   const writePage = (pageIdx, data) => {
     ensureAlive();
+    const p = requireI32NonNeg(pageIdx, 'pageIdx');
     const bytes = asUint8(data);
     if (bytes.byteLength !== VRAM_PAGE_BYTES) {
       throw new RangeError(`writePage requires exactly ${VRAM_PAGE_BYTES} bytes, got ${bytes.byteLength}`);
     }
     const rc = withScratch(VRAM_PAGE_BYTES, (ptr) => {
       new Uint8Array(memory.buffer, ptr, VRAM_PAGE_BYTES).set(bytes);
-      return vram_write_page(handle, pageIdx | 0, ptr, VRAM_PAGE_BYTES);
+      return vram_write_page(handle, p, ptr, VRAM_PAGE_BYTES);
     });
     if (rc < 0) throw vramError(rc, 'vram_write_page');
     return rc;
@@ -173,8 +198,9 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
 
   const readPage = (pageIdx) => {
     ensureAlive();
+    const p = requireI32NonNeg(pageIdx, 'pageIdx');
     return withScratch(VRAM_PAGE_BYTES, (ptr) => {
-      const rc = vram_read_page(handle, pageIdx | 0, ptr, VRAM_PAGE_BYTES);
+      const rc = vram_read_page(handle, p, ptr, VRAM_PAGE_BYTES);
       if (rc < 0) throw vramError(rc, 'vram_read_page');
       return new Uint8Array(memory.buffer, ptr, VRAM_PAGE_BYTES).slice();
     });
@@ -182,32 +208,57 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
 
   const writeBytes = (offset, data) => {
     ensureAlive();
+    const baseOffset = requireSafeNonNegInt(offset, 'offset');
     const bytes = asUint8(data);
+    const maxBytes = resolvedMaxPages * VRAM_PAGE_BYTES;
+    if (baseOffset + bytes.byteLength > maxBytes) {
+      throw vramError(-2, 'writeBytes');
+    }
     if (bytes.byteLength === 0) return;
-    const lo = offset >>> 0;
-    const hi = Math.floor(offset / 0x100000000) >>> 0;
-    const rc = withScratch(bytes.byteLength, (ptr) => {
-      new Uint8Array(memory.buffer, ptr, bytes.byteLength).set(bytes);
-      return vram_write_range(handle, lo | 0, hi | 0, ptr, bytes.byteLength | 0);
+    const scratchLen = Math.min(bytes.byteLength, VRAM_MAX_TRANSFER_BYTES);
+    withScratch(scratchLen, (ptr) => {
+      for (let pos = 0; pos < bytes.byteLength; pos += VRAM_MAX_TRANSFER_BYTES) {
+        const chunkLen = Math.min(VRAM_MAX_TRANSFER_BYTES, bytes.byteLength - pos);
+        const curOff = baseOffset + pos;
+        const lo = curOff >>> 0;
+        const hi = Math.floor(curOff / 0x100000000) >>> 0;
+        new Uint8Array(memory.buffer, ptr, chunkLen).set(bytes.subarray(pos, pos + chunkLen));
+        const rc = vram_write_range(handle, lo | 0, hi | 0, ptr, chunkLen);
+        if (rc < 0) throw vramError(rc, 'vram_write_range');
+      }
     });
-    if (rc < 0) throw vramError(rc, 'vram_write_range');
   };
 
   const readBytes = (offset, length) => {
     ensureAlive();
-    if (length === 0) return new Uint8Array(0);
-    const lo = offset >>> 0;
-    const hi = Math.floor(offset / 0x100000000) >>> 0;
-    return withScratch(length, (ptr) => {
-      const rc = vram_read_range(handle, lo | 0, hi | 0, ptr, length | 0);
-      if (rc < 0) throw vramError(rc, 'vram_read_range');
-      return new Uint8Array(memory.buffer, ptr, length).slice();
+    const baseOffset = requireSafeNonNegInt(offset, 'offset');
+    const totalLen = requireSafeNonNegInt(length, 'length');
+    const maxBytes = resolvedMaxPages * VRAM_PAGE_BYTES;
+    if (baseOffset + totalLen > maxBytes) {
+      throw vramError(-2, 'readBytes');
+    }
+    if (totalLen === 0) return new Uint8Array(0);
+    const out = new Uint8Array(totalLen);
+    const scratchLen = Math.min(totalLen, VRAM_MAX_TRANSFER_BYTES);
+    withScratch(scratchLen, (ptr) => {
+      for (let pos = 0; pos < totalLen; pos += VRAM_MAX_TRANSFER_BYTES) {
+        const chunkLen = Math.min(VRAM_MAX_TRANSFER_BYTES, totalLen - pos);
+        const curOff = baseOffset + pos;
+        const lo = curOff >>> 0;
+        const hi = Math.floor(curOff / 0x100000000) >>> 0;
+        const rc = vram_read_range(handle, lo | 0, hi | 0, ptr, chunkLen);
+        if (rc < 0) throw vramError(rc, 'vram_read_range');
+        out.set(new Uint8Array(memory.buffer, ptr, chunkLen), pos);
+      }
     });
+    return out;
   };
 
   const discardPages = (startPage, pageCount) => {
     ensureAlive();
-    const rc = vram_discard_pages(handle, startPage | 0, pageCount | 0);
+    const start = requireI32NonNeg(startPage, 'startPage');
+    const count = requireI32NonNeg(pageCount, 'pageCount');
+    const rc = vram_discard_pages(handle, start, count);
     if (rc < 0) throw vramError(rc, 'vram_discard_pages');
     return rc;
   };
@@ -223,7 +274,7 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
       writeBytes(startPage * VRAM_PAGE_BYTES, bytes);
     } catch (err) {
       try {
-        vram_discard_pages(handle, startPage | 0, pageCount | 0);
+        vram_discard_pages(handle, startPage, pageCount);
       } catch {}
       freeInterval(startPage, pageCount);
       throw err;
@@ -231,7 +282,7 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
     const prev = blobs.get(k);
     blobs.set(k, { startPage, pageCount, byteLength: bytes.byteLength });
     if (prev) {
-      vram_discard_pages(handle, prev.startPage | 0, prev.pageCount | 0);
+      vram_discard_pages(handle, prev.startPage, prev.pageCount);
       freeInterval(prev.startPage, prev.pageCount);
     }
     return { key: k, startPage, pageCount, byteLength: bytes.byteLength };
@@ -263,8 +314,8 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
   const stats = () => {
     ensureAlive();
     const packed = vram_stats_json(handle);
-    if (packed < 0n) throw vramError(-1, 'vram_stats_json');
-    const outPtr = Number(packed >> 32n);
+    if (packed === -1n) throw vramError(-1, 'vram_stats_json');
+    const outPtr = Number((packed >> 32n) & 0xffffffffn);
     const outLen = Number(packed & 0xffffffffn);
     try {
       const jsonText = decoder.decode(new Uint8Array(memory.buffer, outPtr, outLen));
@@ -285,6 +336,7 @@ export function createVramStore(exports, { maxPages = 65536, maxBackingBytes = 6
   return Object.freeze({
     handle,
     pageBytes: VRAM_PAGE_BYTES,
+    maxPages: resolvedMaxPages,
     writePage,
     readPage,
     writeBytes,

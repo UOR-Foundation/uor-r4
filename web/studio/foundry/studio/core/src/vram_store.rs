@@ -519,14 +519,13 @@ impl LiteralPool {
         &self,
         hash: u64,
         data: &[u8; PAGE],
-        incumbent: Option<&Arc<Literal>>,
+        exclusive_incumbent_ptr: Option<usize>,
     ) -> Option<Value> {
         if self.buckets.is_empty() {
             return None;
         }
         let mask = self.buckets.len() - 1;
         let bucket = &self.buckets[hash as usize & mask];
-        let exclusive = incumbent.filter(|b| Arc::strong_count(b) == 1);
         let mut best_residual: Option<Residual> = None;
 
         for weak in bucket
@@ -540,7 +539,7 @@ impl LiteralPool {
             if *page.bytes == *data {
                 return Some(Value::Shared(page));
             }
-            if exclusive.is_some_and(|b| Arc::ptr_eq(b, &page)) {
+            if exclusive_incumbent_ptr == Some(Arc::as_ptr(&page) as usize) {
                 continue;
             }
             let max_edits = best_residual
@@ -889,30 +888,12 @@ impl VramStore {
         Ok(())
     }
 
-    fn apply_page_value(
+    fn apply_page_value_keep_old(
         &mut self,
         page: usize,
         was_occupied: bool,
-        old_value: Value,
         new_value: Value,
-    ) {
-        let old_non_pool = if was_occupied {
-            old_value.non_pool_charge()
-        } else {
-            0
-        };
-        if was_occupied {
-            self.counts.dec(old_value.tag());
-        } else {
-            self.occupied_pages += 1;
-        }
-        let new_non_pool = new_value.non_pool_charge();
-        self.non_pool_bytes = self
-            .non_pool_bytes
-            .saturating_sub(old_non_pool)
-            .saturating_add(new_non_pool);
-        self.counts.inc(new_value.tag());
-
+    ) -> Value {
         let leaf = self
             .leaves
             .entry(page / LEAF)
@@ -922,18 +903,32 @@ impl VramStore {
             Box::new(Group::new())
         });
         let slot = page % GROUP;
+        let new_tag = new_value.tag();
+        let new_non_pool = new_value.non_pool_charge();
         group.occupied |= 1u64 << slot;
-        group.values[slot] = new_value;
-        drop(old_value);
-        self.pool.prune_dead();
+        let old_value = std::mem::replace(&mut group.values[slot], new_value);
+        let old_non_pool = if was_occupied {
+            self.counts.dec(old_value.tag());
+            old_value.non_pool_charge()
+        } else {
+            self.occupied_pages += 1;
+            0
+        };
+        self.non_pool_bytes = self
+            .non_pool_bytes
+            .saturating_sub(old_non_pool)
+            .saturating_add(new_non_pool);
+        self.counts.inc(new_tag);
+        old_value
     }
 
     fn rollback_entry(&mut self, entry: RollbackEntry) {
         let page = entry.page_idx;
         let cur_occupied = self.get_value(page).is_some();
         if entry.was_occupied {
-            let old_val = self.get_value(page).cloned().unwrap_or(Value::Fill(0));
-            self.apply_page_value(page, cur_occupied, old_val, entry.old_value);
+            let replaced = self.apply_page_value_keep_old(page, cur_occupied, entry.old_value);
+            drop(replaced);
+            self.pool.prune_dead();
         } else if cur_occupied {
             self.clear_single_page(page);
         }
@@ -968,114 +963,162 @@ impl VramStore {
     }
 
     pub fn write_page(&mut self, page: usize, data: &[u8; PAGE]) -> Result<u8, i32> {
+        let (tag, _was_occ, old_value) = self.write_page_inner(page, data, &[])?;
+        drop(old_value);
+        self.pool.prune_dead();
+        Ok(tag)
+    }
+
+    fn write_page_inner(
+        &mut self,
+        page: usize,
+        data: &[u8; PAGE],
+        rollbacks: &[RollbackEntry],
+    ) -> Result<(u8, bool, Value), i32> {
         if page >= self.max_pages {
             return Err(ERR_OUT_OF_RANGE);
         }
-        let (was_occupied, old_value) = match self.get_value(page) {
-            Some(v) => (true, v.clone()),
-            None => (false, Value::Fill(0)),
+
+        let mut rb_map: BTreeMap<usize, (&Arc<Literal>, usize)> = BTreeMap::new();
+        for entry in rollbacks {
+            if let Some(lit) = entry.old_value.literal_base() {
+                let ptr = Arc::as_ptr(lit) as usize;
+                rb_map
+                    .entry(ptr)
+                    .and_modify(|(_, c)| *c += 1)
+                    .or_insert((lit, 1));
+            }
+        }
+        let mut rollback_dead_bytes = 0usize;
+        for (arc, rb_c) in rb_map.values() {
+            if Arc::strong_count(arc) == *rb_c {
+                rollback_dead_bytes = rollback_dead_bytes.saturating_add(PAGE);
+            }
+        }
+        let rb_count_of = |ptr: usize| rb_map.get(&ptr).map_or(0usize, |(_, c)| *c);
+
+        let (was_occupied, old_non_pool, incumbent_sole_ptr, prior) = {
+            let cur = self.get_value(page);
+            let was_occ = cur.is_some();
+            let non_pool = cur.map_or(0, Value::non_pool_charge);
+            let sole_ptr = cur.and_then(Value::literal_base).and_then(|lit| {
+                let ptr = Arc::as_ptr(lit) as usize;
+                (Arc::strong_count(lit) == 1 + rb_count_of(ptr)).then_some(ptr)
+            });
+            let prior = self.prior_selector(page).cloned();
+            (was_occ, non_pool, sole_ptr, prior)
         };
 
-        let old_non_pool = if was_occupied {
-            old_value.non_pool_charge()
-        } else {
-            0
-        };
-        let incumbent_lit = old_value.literal_base().cloned();
-        let will_drop_lit_page = incumbent_lit
-            .as_ref()
-            .filter(|b| Arc::strong_count(b) == 1);
-
-        let prior = self.prior_selector(page).cloned();
         let structured = pick_best_structured(prior.as_ref(), data);
-
         let hash = fnv1a_page_sample(data);
-        let pool_cand = self.pool.find_candidate(hash, data, incumbent_lit.as_ref());
+        let pool_cand = self.pool.find_candidate(hash, data, incumbent_sole_ptr);
+        let effective_pool_bytes = self.pool.live_bytes().saturating_sub(rollback_dead_bytes);
+        let freed_on_replace = if incumbent_sole_ptr.is_some() { PAGE } else { 0 };
 
-        // Compare pool hit (Shared=0 extra pool, Residual=cost) vs structured.
-        let chosen: Value = match (structured, pool_cand) {
+        let candidate_pool_cost = |p: &Value| -> usize {
+            match p {
+                Value::Shared(arc) => {
+                    let ptr = Arc::as_ptr(arc) as usize;
+                    let same_exclusive = incumbent_sole_ptr == Some(ptr);
+                    let store_owners = Arc::strong_count(arc).saturating_sub(1 + rb_count_of(ptr));
+                    if same_exclusive || store_owners == 0 {
+                        PAGE
+                    } else {
+                        0
+                    }
+                }
+                Value::Residual(r) => {
+                    let ptr = Arc::as_ptr(&r.base) as usize;
+                    let store_owners = Arc::strong_count(&r.base).saturating_sub(1 + rb_count_of(ptr));
+                    let extra = if store_owners == 0 { PAGE } else { 0 };
+                    Residual::cost(r.edits.len()).saturating_add(extra)
+                }
+                _ => p.non_pool_charge(),
+            }
+        };
+
+        // Select between structured geometric encoding and literal pool candidate.
+        let mut hit_kind: u8 = 0; // 1 = shared, 2 = residual
+        let chosen: Option<Value> = match (structured, pool_cand) {
             (Some(s), Some(p)) => {
-                let p_cost = match &p {
-                    Value::Shared(arc) => {
-                        let same_exclusive = will_drop_lit_page
-                            .is_some_and(|old_b| Arc::ptr_eq(old_b, arc));
-                        if same_exclusive || Arc::strong_count(arc) > 1 {
-                            0
-                        } else {
-                            PAGE
-                        }
-                    }
-                    Value::Residual(r) => Residual::cost(r.edits.len()),
-                    _ => p.non_pool_charge(),
-                };
-                if p_cost <= s.non_pool_charge() {
-                    match &p {
-                        Value::Shared(_) => self.pool.shared_hits += 1,
-                        Value::Residual(_) => self.pool.residual_hits += 1,
-                        _ => {}
-                    }
-                    p
+                if candidate_pool_cost(&p) <= s.non_pool_charge() {
+                    hit_kind = match &p {
+                        Value::Shared(_) => 1,
+                        Value::Residual(_) => 2,
+                        _ => 0,
+                    };
+                    Some(p)
                 } else {
-                    s
+                    Some(s)
                 }
             }
-            (Some(s), None) => s,
+            (Some(s), None) => Some(s),
             (None, Some(p)) => {
-                match &p {
-                    Value::Shared(_) => self.pool.shared_hits += 1,
-                    Value::Residual(_) => self.pool.residual_hits += 1,
-                    _ => {}
-                }
-                p
+                hit_kind = match &p {
+                    Value::Shared(_) => 1,
+                    Value::Residual(_) => 2,
+                    _ => 0,
+                };
+                Some(p)
             }
-            (None, None) => {
-                // New unique 4 KiB literal frame. Check budget before inserting into pool.
-                let freed_pool = if will_drop_lit_page.is_some() { PAGE } else { 0 };
+            (None, None) => None,
+        };
+
+        let chosen = match chosen {
+            Some(c) => {
+                let (extra_pool, freed_pool) = match c.literal_base() {
+                    Some(lit) => {
+                        let ptr = Arc::as_ptr(lit) as usize;
+                        let store_owners = Arc::strong_count(lit).saturating_sub(1 + rb_count_of(ptr));
+                        let extra = if store_owners == 0 { PAGE } else { 0 };
+                        let freed = if incumbent_sole_ptr.is_some() && incumbent_sole_ptr != Some(ptr) {
+                            PAGE
+                        } else {
+                            0
+                        };
+                        (extra, freed)
+                    }
+                    None => (0, freed_on_replace),
+                };
                 let projected = self
                     .non_pool_bytes
                     .saturating_sub(old_non_pool)
-                    .saturating_add(self.pool.live_bytes().saturating_sub(freed_pool))
+                    .saturating_add(c.non_pool_charge())
+                    .saturating_add(effective_pool_bytes.saturating_sub(freed_pool))
+                    .saturating_add(extra_pool);
+                if projected > self.max_backing_bytes {
+                    return Err(ERR_CAPACITY);
+                }
+                let mut verify = [0u8; PAGE];
+                c.decode(&mut verify);
+                if verify != *data {
+                    return Err(ERR_INTERNAL);
+                }
+                c
+            }
+            None => {
+                let projected = self
+                    .non_pool_bytes
+                    .saturating_sub(old_non_pool)
+                    .saturating_add(effective_pool_bytes.saturating_sub(freed_on_replace))
                     .saturating_add(PAGE);
                 if projected > self.max_backing_bytes {
                     return Err(ERR_CAPACITY);
                 }
                 let lit = self.pool.alloc_literal(hash, data);
-                let val = Value::Shared(lit);
-                let tag = val.tag();
-                self.writes += 1;
-                self.apply_page_value(page, was_occupied, old_value, val);
-                return Ok(tag);
+                Value::Shared(lit)
             }
         };
 
-        let keeps_old_sole_literal = chosen
-            .literal_base()
-            .zip(will_drop_lit_page)
-            .is_some_and(|(next_b, old_b)| Arc::ptr_eq(next_b, old_b));
-        let freed_pool = if will_drop_lit_page.is_some() && !keeps_old_sole_literal {
-            PAGE
-        } else {
-            0
-        };
-        let projected = self
-            .non_pool_bytes
-            .saturating_sub(old_non_pool)
-            .saturating_add(chosen.non_pool_charge())
-            .saturating_add(self.pool.live_bytes().saturating_sub(freed_pool));
-        if projected > self.max_backing_bytes {
-            return Err(ERR_CAPACITY);
+        if hit_kind == 1 {
+            self.pool.shared_hits += 1;
+        } else if hit_kind == 2 {
+            self.pool.residual_hits += 1;
         }
-
-        let mut verify = [0u8; PAGE];
-        chosen.decode(&mut verify);
-        if verify != *data {
-            return Err(ERR_INTERNAL);
-        }
-
-        let tag = chosen.tag();
         self.writes += 1;
-        self.apply_page_value(page, was_occupied, old_value, chosen);
-        Ok(tag)
+        let tag = chosen.tag();
+        let old_value = self.apply_page_value_keep_old(page, was_occupied, chosen);
+        Ok((tag, was_occupied, old_value))
     }
 
     pub fn write_range(&mut self, byte_offset: u64, data: &[u8]) -> Result<(), i32> {
@@ -1093,6 +1136,12 @@ impl VramStore {
             return Ok(());
         }
 
+        let saved_reads = self.reads;
+        let saved_writes = self.writes;
+        let saved_discards = self.discards;
+        let saved_shared_hits = self.pool.shared_hits;
+        let saved_residual_hits = self.pool.residual_hits;
+
         let first_page = (byte_offset / PAGE as u64) as usize;
         let last_page = ((end - 1) / PAGE as u64) as usize;
         let mut rollbacks: Vec<RollbackEntry> = Vec::with_capacity(last_page - first_page + 1);
@@ -1107,29 +1156,39 @@ impl VramStore {
             };
             let copy_len = (PAGE - within_start).min(data.len() - cursor);
 
-            let (was_occupied, old_value) = match self.get_value(page_idx) {
-                Some(v) => (true, v.clone()),
-                None => (false, Value::Fill(0)),
-            };
             let mut buf = [0u8; PAGE];
-            if copy_len < PAGE && was_occupied {
-                old_value.decode(&mut buf);
+            if copy_len < PAGE {
+                if let Some(cur) = self.get_value(page_idx) {
+                    cur.decode(&mut buf);
+                }
             }
             buf[within_start..within_start + copy_len]
                 .copy_from_slice(&data[cursor..cursor + copy_len]);
-            rollbacks.push(RollbackEntry {
-                page_idx,
-                was_occupied,
-                old_value,
-            });
-            if let Err(err) = self.write_page(page_idx, &buf) {
-                for entry in rollbacks.into_iter().rev() {
-                    self.rollback_entry(entry);
+            match self.write_page_inner(page_idx, &buf, &rollbacks) {
+                Ok((_tag, was_occupied, old_value)) => {
+                    rollbacks.push(RollbackEntry {
+                        page_idx,
+                        was_occupied,
+                        old_value,
+                    });
                 }
-                return Err(err);
+                Err(err) => {
+                    for entry in rollbacks.into_iter().rev() {
+                        self.rollback_entry(entry);
+                    }
+                    self.reads = saved_reads;
+                    self.writes = saved_writes;
+                    self.discards = saved_discards;
+                    self.pool.shared_hits = saved_shared_hits;
+                    self.pool.residual_hits = saved_residual_hits;
+                    self.pool.prune_dead();
+                    return Err(err);
+                }
             }
             cursor += copy_len;
         }
+        drop(rollbacks);
+        self.pool.prune_dead();
         Ok(())
     }
 
@@ -1268,61 +1327,82 @@ impl VramStore {
 }
 
 #[derive(Default)]
+struct RegistrySlot {
+    gen: u32,
+    store: Option<VramStore>,
+}
+
+#[derive(Default)]
 struct VramRegistry {
-    slots: Vec<Option<VramStore>>,
+    slots: Vec<RegistrySlot>,
 }
 
 impl VramRegistry {
+    fn encode_handle(idx: usize, gen: u32) -> i32 {
+        (((gen & 0x00ff_ffff) as i32) << 5) | ((idx + 1) as i32)
+    }
+
+    fn decode_handle(handle: i32) -> Option<(usize, u32)> {
+        if handle <= 0 {
+            return None;
+        }
+        let low = (handle & 0x1f) as usize;
+        if low == 0 || low > MAX_STORES {
+            return None;
+        }
+        let gen = ((handle as u32) >> 5) & 0x00ff_ffff;
+        Some((low - 1, gen))
+    }
+
     fn create(&mut self, max_pages: usize, max_backing_bytes: usize) -> Result<i32, i32> {
         let store = VramStore::new(max_pages, max_backing_bytes)?;
         if let Some((idx, slot)) = self
             .slots
             .iter_mut()
             .enumerate()
-            .find(|(_, s)| s.is_none())
+            .find(|(_, s)| s.store.is_none())
         {
-            *slot = Some(store);
-            return Ok((idx + 1) as i32);
+            slot.store = Some(store);
+            return Ok(Self::encode_handle(idx, slot.gen));
         }
         if self.slots.len() >= MAX_STORES {
-            return Err(ERR_INVALID_ARG);
+            return Err(ERR_CAPACITY);
         }
-        self.slots.push(Some(store));
-        Ok(self.slots.len() as i32)
+        let idx = self.slots.len();
+        self.slots.push(RegistrySlot {
+            gen: 0,
+            store: Some(store),
+        });
+        Ok(Self::encode_handle(idx, 0))
     }
 
     fn destroy(&mut self, handle: i32) -> Result<(), i32> {
-        if handle <= 0 {
-            return Err(ERR_INVALID_HANDLE);
-        }
-        let idx = (handle - 1) as usize;
+        let (idx, gen) = Self::decode_handle(handle).ok_or(ERR_INVALID_HANDLE)?;
         let slot = self.slots.get_mut(idx).ok_or(ERR_INVALID_HANDLE)?;
-        if slot.take().is_none() {
+        if slot.gen != gen || slot.store.is_none() {
             return Err(ERR_INVALID_HANDLE);
         }
+        slot.store = None;
+        slot.gen = slot.gen.wrapping_add(1) & 0x00ff_ffff;
         Ok(())
     }
 
     fn get_mut(&mut self, handle: i32) -> Result<&mut VramStore, i32> {
-        if handle <= 0 {
+        let (idx, gen) = Self::decode_handle(handle).ok_or(ERR_INVALID_HANDLE)?;
+        let slot = self.slots.get_mut(idx).ok_or(ERR_INVALID_HANDLE)?;
+        if slot.gen != gen {
             return Err(ERR_INVALID_HANDLE);
         }
-        let idx = (handle - 1) as usize;
-        self.slots
-            .get_mut(idx)
-            .and_then(|s| s.as_mut())
-            .ok_or(ERR_INVALID_HANDLE)
+        slot.store.as_mut().ok_or(ERR_INVALID_HANDLE)
     }
 
     fn get(&self, handle: i32) -> Result<&VramStore, i32> {
-        if handle <= 0 {
+        let (idx, gen) = Self::decode_handle(handle).ok_or(ERR_INVALID_HANDLE)?;
+        let slot = self.slots.get(idx).ok_or(ERR_INVALID_HANDLE)?;
+        if slot.gen != gen {
             return Err(ERR_INVALID_HANDLE);
         }
-        let idx = (handle - 1) as usize;
-        self.slots
-            .get(idx)
-            .and_then(|s| s.as_ref())
-            .ok_or(ERR_INVALID_HANDLE)
+        slot.store.as_ref().ok_or(ERR_INVALID_HANDLE)
     }
 }
 
@@ -1540,6 +1620,14 @@ pub fn run_self_test() -> JsonValue {
     })
 }
 
+fn json_i32(value: &JsonValue, key: &str) -> Result<i32, JsonValue> {
+    let raw = value[key]
+        .as_i64()
+        .ok_or_else(|| json!({ "ok": false, "error": format!("{key} must be an integer") }))?;
+    i32::try_from(raw)
+        .map_err(|_| json!({ "ok": false, "error": format!("{key} out of i32 range") }))
+}
+
 pub fn run_from_json(value: &JsonValue) -> JsonValue {
     let action = value["action"].as_str().unwrap_or("");
     match action {
@@ -1561,12 +1649,18 @@ pub fn run_from_json(value: &JsonValue) -> JsonValue {
             }
         }
         "destroy" => {
-            let handle = value["handle"].as_i64().unwrap_or(0) as i32;
+            let handle = match json_i32(value, "handle") {
+                Ok(h) => h,
+                Err(resp) => return resp,
+            };
             let rc = ffi_destroy(handle);
             json!({ "ok": rc == 0, "code": rc })
         }
         "stats" => {
-            let handle = value["handle"].as_i64().unwrap_or(0) as i32;
+            let handle = match json_i32(value, "handle") {
+                Ok(h) => h,
+                Err(resp) => return resp,
+            };
             let Ok(reg) = registry().lock() else {
                 return json!({ "ok": false, "error": "registry lock failed" });
             };
@@ -1576,8 +1670,13 @@ pub fn run_from_json(value: &JsonValue) -> JsonValue {
             }
         }
         "write_hex" => {
-            let handle = value["handle"].as_i64().unwrap_or(0) as i32;
-            let offset = value["offset"].as_u64().unwrap_or(0);
+            let handle = match json_i32(value, "handle") {
+                Ok(h) => h,
+                Err(resp) => return resp,
+            };
+            let Some(offset) = value["offset"].as_u64() else {
+                return json!({ "ok": false, "error": "offset must be a non-negative integer" });
+            };
             let Some(hex) = value["hex"].as_str() else {
                 return json!({ "ok": false, "error": "hex must be a string" });
             };
@@ -1593,12 +1692,20 @@ pub fn run_from_json(value: &JsonValue) -> JsonValue {
             }
         }
         "read_hex" => {
-            let handle = value["handle"].as_i64().unwrap_or(0) as i32;
-            let offset = value["offset"].as_u64().unwrap_or(0);
-            let len = value["len"].as_u64().unwrap_or(0) as usize;
-            if len > MAX_TRANSFER_BYTES {
+            let handle = match json_i32(value, "handle") {
+                Ok(h) => h,
+                Err(resp) => return resp,
+            };
+            let Some(offset) = value["offset"].as_u64() else {
+                return json!({ "ok": false, "error": "offset must be a non-negative integer" });
+            };
+            let Some(len_u64) = value["len"].as_u64() else {
+                return json!({ "ok": false, "error": "len must be a non-negative integer" });
+            };
+            if len_u64 > MAX_TRANSFER_BYTES as u64 {
                 return json!({ "ok": false, "error": "len exceeds MAX_TRANSFER_BYTES" });
             }
+            let len = len_u64 as usize;
             let mut out = vec![0u8; len];
             let rc = ffi_read_range(handle, offset, &mut out);
             if rc == 0 {
@@ -1608,9 +1715,18 @@ pub fn run_from_json(value: &JsonValue) -> JsonValue {
             }
         }
         "discard" => {
-            let handle = value["handle"].as_i64().unwrap_or(0) as i32;
-            let start = value["start_page"].as_i64().unwrap_or(-1) as i32;
-            let count = value["page_count"].as_i64().unwrap_or(-1) as i32;
+            let handle = match json_i32(value, "handle") {
+                Ok(h) => h,
+                Err(resp) => return resp,
+            };
+            let start = match json_i32(value, "start_page") {
+                Ok(v) => v,
+                Err(resp) => return resp,
+            };
+            let count = match json_i32(value, "page_count") {
+                Ok(v) => v,
+                Err(resp) => return resp,
+            };
             let rc = ffi_discard_pages(handle, start, count);
             if rc >= 0 {
                 json!({ "ok": true, "cleared_pages": rc })

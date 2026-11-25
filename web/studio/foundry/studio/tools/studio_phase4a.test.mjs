@@ -1038,7 +1038,34 @@ test('Stage A3 core.wasm executes pure-integer 4 KiB vRAM store and blob allocat
     }
     assert.throws(() => store.putBlob('huge.bin', huge), /OutOfRange|VramCapacityExceeded/);
     assert.deepEqual(store.getBlob('rnd_small.bin'), rnd);
+
+    // Out-of-range JS integer arguments must fail instead of wrapping via | 0.
+    assert.throws(() => store.writePage(0x1_0000_0000, new Uint8Array(VRAM_PAGE_BYTES)), /VramInvalidArgument/);
+    assert.throws(() => store.writePage(-1, new Uint8Array(VRAM_PAGE_BYTES)), /VramInvalidArgument/);
   } finally {
     store.destroy();
+  }
+
+  // Default maxPages: 0 & >16 MiB chunked transfer roundtrip (simulated model shard > MAX_TRANSFER_BYTES).
+  const defaultStore = createVramStore(instance.exports, { maxPages: 0, maxBackingBytes: 0 });
+  try {
+    assert.equal(defaultStore.maxPages, 65536);
+    const chunkedLen = 18 * 1024 * 1024 + 137;
+    const largeShard = new Uint8Array(chunkedLen);
+    // Repeated periodic fill compresses to ~2 bytes per page so 18 MiB easily fits default backing.
+    for (let i = 0; i < largeShard.length; i += 1) {
+      largeShard[i] = (i * 7 + (i >>> 8)) & 0xff;
+    }
+    defaultStore.putBlob('shard_18m.bin', largeShard);
+    const readBack = defaultStore.getBlob('shard_18m.bin');
+    assert.equal(readBack.byteLength, chunkedLen);
+    assert.deepEqual(readBack.subarray(0, 8192), largeShard.subarray(0, 8192));
+    assert.deepEqual(
+      readBack.subarray(16 * 1024 * 1024 - 4096, 16 * 1024 * 1024 + 8192),
+      largeShard.subarray(16 * 1024 * 1024 - 4096, 16 * 1024 * 1024 + 8192),
+    );
+    assert.deepEqual(readBack.subarray(chunkedLen - 8192), largeShard.subarray(chunkedLen - 8192));
+  } finally {
+    defaultStore.destroy();
   }
 });

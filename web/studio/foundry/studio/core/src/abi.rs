@@ -454,7 +454,8 @@ pub extern "C" fn vram_write_page(handle: i32, page_idx: i32, ptr: i32, len: i32
     if ptr == 0 || len != crate::vram_store::PAGE as i32 {
         return crate::vram_store::ERR_INVALID_ARG;
     }
-    let slice = input(ptr, len);
+    // SAFETY: caller allocated `len` readable bytes via `holo_alloc`; convert via `u32` to avoid sign extension.
+    let slice = unsafe { std::slice::from_raw_parts((ptr as u32 as usize) as *const u8, len as usize) };
     crate::vram_store::ffi_write_page(handle, page_idx, slice)
 }
 
@@ -464,8 +465,8 @@ pub extern "C" fn vram_read_page(handle: i32, page_idx: i32, out_ptr: i32, out_l
     if out_ptr == 0 || out_len != crate::vram_store::PAGE as i32 {
         return crate::vram_store::ERR_INVALID_ARG;
     }
-    // SAFETY: caller allocated `out_len` writable bytes via `holo_alloc`.
-    let out = unsafe { std::slice::from_raw_parts_mut(out_ptr as *mut u8, out_len as usize) };
+    // SAFETY: caller allocated `out_len` writable bytes via `holo_alloc`; convert via `u32` to avoid sign extension.
+    let out = unsafe { std::slice::from_raw_parts_mut((out_ptr as u32 as usize) as *mut u8, out_len as usize) };
     crate::vram_store::ffi_read_page(handle, page_idx, out)
 }
 
@@ -476,7 +477,12 @@ pub extern "C" fn vram_write_range(handle: i32, offset_lo: i32, offset_hi: i32, 
         return crate::vram_store::ERR_INVALID_ARG;
     }
     let offset = (u64::from(offset_hi as u32) << 32) | u64::from(offset_lo as u32);
-    let data = if len == 0 { &[] } else { input(ptr, len) };
+    // SAFETY: caller allocated `len` readable bytes via `holo_alloc`; convert via `u32` to avoid sign extension.
+    let data = if len == 0 {
+        &[]
+    } else {
+        unsafe { std::slice::from_raw_parts((ptr as u32 as usize) as *const u8, len as usize) }
+    };
     crate::vram_store::ffi_write_range(handle, offset, data)
 }
 
@@ -487,11 +493,11 @@ pub extern "C" fn vram_read_range(handle: i32, offset_lo: i32, offset_hi: i32, o
         return crate::vram_store::ERR_INVALID_ARG;
     }
     let offset = (u64::from(offset_hi as u32) << 32) | u64::from(offset_lo as u32);
-    // SAFETY: caller allocated `len` writable bytes via `holo_alloc`.
+    // SAFETY: caller allocated `len` writable bytes via `holo_alloc`; convert via `u32` to avoid sign extension.
     let out = if len == 0 {
         &mut []
     } else {
-        unsafe { std::slice::from_raw_parts_mut(out_ptr as *mut u8, len as usize) }
+        unsafe { std::slice::from_raw_parts_mut((out_ptr as u32 as usize) as *mut u8, len as usize) }
     };
     crate::vram_store::ffi_read_range(handle, offset, out)
 }

@@ -333,9 +333,11 @@ async function handleLoadV13(id, payload) {
     }
     const packCached = new Set();
     const memoryPacks = new Map();
+    let loadDisposed = false;
     let vramPackStorePromise = null;
     let vramPackStore = null;
     const getVramPackStore = async () => {
+      if (loadDisposed) return null;
       if (vramPackStore) return vramPackStore;
       if (!vramPackStorePromise) {
         vramPackStorePromise = (async () => {
@@ -344,8 +346,14 @@ async function handleLoadV13(id, payload) {
               wasmUrl: new URL('./core.wasm', BASE),
               wasmBytes: self.__UOR_CORE_WASM_BYTES__ || null,
             });
-            vramPackStore = createVramStore(exports, { maxPages: 262144, maxBackingBytes: 128 * 1024 * 1024 });
-            return vramPackStore;
+            if (loadDisposed) return null;
+            const store = createVramStore(exports, { maxPages: 262144, maxBackingBytes: 128 * 1024 * 1024 });
+            if (loadDisposed) {
+              store.destroy();
+              return null;
+            }
+            vramPackStore = store;
+            return store;
           } catch {
             return null;
           }
@@ -355,7 +363,7 @@ async function handleLoadV13(id, payload) {
     };
     const putFallbackPack = async (file, bytes) => {
       const store = await getVramPackStore();
-      if (store) {
+      if (store && !loadDisposed) {
         try {
           store.putBlob(file, bytes);
           return true;
@@ -363,8 +371,18 @@ async function handleLoadV13(id, payload) {
           // Fall back to direct memory map if vRAM store reaches its backing cap.
         }
       }
-      memoryPacks.set(file, bytes);
+      if (!loadDisposed) {
+        memoryPacks.set(file, bytes);
+      }
       return false;
+    };
+    const deleteFallbackPack = (file) => {
+      memoryPacks.delete(file);
+      if (vramPackStore?.hasBlob(file)) {
+        try {
+          vramPackStore.deleteBlob(file);
+        } catch {}
+      }
     };
     const takeFallbackPack = (file) => {
       if (memoryPacks.has(file)) {
@@ -598,6 +616,7 @@ async function handleLoadV13(id, payload) {
               streamPushedPieces += 1;
             }
             nextMountPackIdx += 1;
+            deleteFallbackPack(pack.file);
             buf = null;
             await yieldMacrotask();
           } catch (err) {
@@ -869,9 +888,15 @@ async function handleLoadV13(id, payload) {
       recoveredPieces,
     });
   } finally {
+    loadDisposed = true;
     try {
+      if (vramPackStorePromise) {
+        await vramPackStorePromise.catch(() => null);
+      }
       vramPackStore?.destroy();
+      vramPackStore = null;
     } catch {}
+    memoryPacks.clear();
     if (activeLoad && activeLoad.id === id) {
       activeLoad = null;
     }
