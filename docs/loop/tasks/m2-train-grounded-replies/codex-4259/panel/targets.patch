@@ -1,0 +1,55 @@
+--- main.rs
++++ main.rs
+@@ -152,12 +152,13 @@
+             }),
+         )?;
+         let mut row = labels;
+-        let horizon = row["horizon"].as_u64().ok_or("missing horizon")? as usize;
+-        row["decision_offset"] = if horizon < answer.units.len() {
+-            answer.units[horizon]["output_start"].clone()
+-        } else {
++        row["home_decision_offset"] = answer.units[2]["output_start"].clone();
++        row["decision_offset"] = if answer.units.len() == 3 {
+             json!(answer.ids.len() - 1)
++        } else {
++            answer.units[3]["output_start"].clone()
+         };
++        row["horizon"] = json!(answer.units.len());
+         row["id"] = json!(id);
+         row["turns"] = json!([GREETING, second]);
+         row["expected"] = json!(answer.ids);
+@@ -170,7 +171,7 @@
+     }
+ }
+ 
+-const PATH: [usize; 3] = [0, 1, 0];
++const PATH: [usize; 4] = [0, 1, 0, 1];
+ 
+ fn fresh(panel: &mut Panel<'_>, design: &Value) -> Result<()> {
+     let context = string(&design["context"])?;
+@@ -194,21 +195,20 @@
+                 if endings.len() != 2 {
+                     return Err(format!("expected two action instructions: {wording}").into());
+                 }
+-                let horizon = 2;
+-                let pair_id = format!("fresh-{fact}-{order}-{wording}-{horizon}");
+-                for (extra, completion) in ["stop", "continue"].into_iter().enumerate() {
++                let pair_id = format!("fresh-{fact}-{order}-{wording}-third");
++                for (extra, completion) in ["stop", "home"].into_iter().enumerate() {
+                     let instruction = string(&endings[extra])?;
+                     let second = format!("{prefix} {instruction} {question}");
+                     panel.add(
+                         json!({
+                             "cohort":"fresh", "fact":fact, "order":order, "wording":wording,
+-                            "horizon":horizon, "completion":completion, "question":question,
++                            "completion":completion, "question":question,
+                             "prefix":prefix, "instruction":instruction, "pair":pair_id
+                         }),
+                         second,
+                         facts,
+                         values,
+-                        &PATH[..horizon + extra],
++                        &PATH[..3 + extra],
+                     )?;
+                 }
+             }

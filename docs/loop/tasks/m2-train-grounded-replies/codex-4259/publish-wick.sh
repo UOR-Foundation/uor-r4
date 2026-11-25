@@ -19,6 +19,8 @@ done
 test "$(wc -l < published/fresh-errors.tsv)" -eq 2817
 test "$(wc -l < published/fresh-addresses.tsv)" -eq 2817
 test "$(wc -l < published/examples.jsonl)" -eq 44
-jq -s 'map({arm:(input_filename),n:.total.n})|length' results/fresh/*.counts.json > /dev/null
-cp audit/summary.json published/independent-summary.json
+jq '{rows,identity,signed_identity,no_op,
+     failures:{history:(.earlier_history_failures|length),no_op:(.no_op_failures|length),
+        source:(.source_isolation_failures|length),release:(.release_isolation_failures|length)},
+     arms:[.arms[]|{cohort,arm,overall}]}' audit/summary.json > published/independent-summary.json
 (cd published && sha256sum * > published.sha256)

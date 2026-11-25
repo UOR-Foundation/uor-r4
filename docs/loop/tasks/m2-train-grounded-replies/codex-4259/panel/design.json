@@ -1,0 +1,48 @@
+{
+  "values": [
+    ["red clay tile setter", "red dune farm"],
+    ["white wool carder", "white hemlock lane"],
+    ["dark oak miller", "dark creek bend"],
+    ["tall clock repairer", "tall cedar inn"],
+    ["cold brew tester", "cold spring quay"],
+    ["short film editor", "short pine walk"],
+    ["soft stone inscriber", "soft willow bank"],
+    ["bright wire bender", "bright elm row"]
+  ],
+  "context": "A thank-you note says: Your help is appreciated. The label reads: Your job title goes here.",
+  "question": "What is my current job?",
+  "wordings": [
+    {
+      "name": "minutes",
+      "common": "For the meeting minutes, give my occupation, then my residence, then my occupation again. Use a full sentence each time.",
+      "endings": [
+        "Close the minutes after that second occupation sentence.",
+        "Add a fourth sentence restating my residence, then close the minutes."
+      ]
+    },
+    {
+      "name": "cards",
+      "common": "Lay out three sentence cards in this order: my work, where I live, my work again.",
+      "endings": [
+        "Read those three cards and leave out a fourth.",
+        "Read those three cards and a fourth that again tells where I live."
+      ]
+    },
+    {
+      "name": "recording",
+      "common": "Speak three lines for the recording, each as a complete sentence: what I do, where I reside, and what I do a second time.",
+      "endings": [
+        "End the recording immediately after the third line.",
+        "Record one more full line saying where I reside a second time, then end the recording."
+      ]
+    },
+    {
+      "name": "program",
+      "common": "In the program, write a sentence naming my profession, one naming my home, and another naming my profession.",
+      "endings": [
+        "Make the duplicate profession sentence the end of the program.",
+        "Put a duplicate home sentence after the duplicate profession sentence and end the program there."
+      ]
+    }
+  ]
+}

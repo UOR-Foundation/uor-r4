@@ -1,0 +1,21 @@
+# Restore the repeated-value and third-period study
+
+The full study archive is on Wick ZFS at `/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-repeated-value-release-archive`. It contains the frozen panel, every issued raw plain and traced conversation, primary grades, independent audit and reconciliation, compact tables, retired pre-exposure attempts and seals, and the measured tools. The exact D11, codec and signed predecessor executables are under `portable/`. The two candidate executables are under `binaries/`. The archived source, workspace Git-blob list, build commands and logs bind the candidate build. [Panel and signed controls](panel/RECEIPT.md) · [Source hashes](source.sha256)
+
+On Wick, start from this checkout and choose a new destination on ZFS. The restore command needs Bash, GNU coreutils and tar, zstd, jq, and a Linux environment compatible with the archived executables.
+
+```bash
+runs=/mnt/plexpool/uor-r4-corpus/runs
+archive="$runs/20261125-codex-repeated-value-release-archive"
+recipe="$PWD/docs/loop/tasks/m2-train-grounded-replies/codex-4259"
+destination="$runs/repeated-value-restore-$(date -u +%Y%m%dT%H%M%SZ)"
+(cd "$archive" && sha256sum --strict --quiet -c "$recipe/evidence/archive-identity.sha256")
+bash "$recipe/package-wick.sh" --verify "$archive" "$destination"
+(cd "$destination/readback" && sha256sum --strict --quiet -c readback.sha256)
+```
+
+The restore verifies the extracted files and product seals, then reruns the primary grader on all 33 streams. Each stream's row and summary JSON must match both the archived bytes and their SHA-256 digests. The 1,760 rows cover 11 arms and 160 conversations per arm, with 128 fresh conversations and two cohorts of 16.
+
+It also replays two matched stop/home pairs, covering both declaration orders, in all 11 arms. Each of the 44 restored conversations runs plain and traced. The restored client receives the extracted D11, tokenizer, user script and the sealed dispatch choices. Each mode's exit status, stdout and stderr must match its archived capture, and the traced result must also match the original fresh trace replay. All 44 trace records must cover both turns. The readback retains grades, replay outputs and their comparison receipts under `readback/`. [Grader](panel/grade-wick.sh) · [Capture runner](panel/run-wick.sh) · [Packager and verifier](package-wick.sh)
+
+Original paths in historical manifests record what Wick used during the measured run. The verifier checks the same content against files in the extraction, so replay and grading can run with the original experiment and training paths offline. The source snapshot supports a separate rebuild with the pinned Rust toolchain and a populated Cargo registry cache.
