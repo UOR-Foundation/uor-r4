@@ -1,0 +1,98 @@
+[
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "kept exact",
+    "n": 8
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "same error",
+    "n": 24
+  },
+  {
+    "phase": "first",
+    "requested": "stop",
+    "order": 0,
+    "same_history": true,
+    "result": "became exact",
+    "n": 32
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "kept exact",
+    "n": 8
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 0,
+    "same_history": true,
+    "result": "same error",
+    "n": 24
+  },
+  {
+    "phase": "returned",
+    "requested": "stop",
+    "order": 0,
+    "same_history": true,
+    "result": "became exact",
+    "n": 32
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "kept exact",
+    "n": 8
+  },
+  {
+    "phase": "first",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "same error",
+    "n": 24
+  },
+  {
+    "phase": "first",
+    "requested": "stop",
+    "order": 1,
+    "same_history": true,
+    "result": "became exact",
+    "n": 32
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "kept exact",
+    "n": 8
+  },
+  {
+    "phase": "returned",
+    "requested": "home",
+    "order": 1,
+    "same_history": true,
+    "result": "same error",
+    "n": 24
+  },
+  {
+    "phase": "returned",
+    "requested": "stop",
+    "order": 1,
+    "same_history": true,
+    "result": "became exact",
+    "n": 32
+  }
+]

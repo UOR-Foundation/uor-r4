@@ -39,7 +39,10 @@ for group in fresh regress stops; do
             for view in plain trace replay; do diff -qr "$signed/$view" "$source_dir/$view"; done
         fi
         while IFS= read -r id; do
-            [[ $id =~ ^(prior-)?[0-9a-f]{64}$ ]]
+            if [[ ! $id =~ ^((prior|current)-)?[0-9a-f]{64}$ ]]; then
+                printf 'Unexpected frozen case ID in %s: %s\n' "$group" "$id" >&2
+                exit 1
+            fi
             for view in plain trace replay; do test "$(<"$source_dir/$view/$id.exit")" = 0; done
             cmp "$source_dir/trace/$id.txt" "$source_dir/replay/$id.txt"
             cmp "$source_dir/trace/$id.json" "$source_dir/replay/$id.json"
