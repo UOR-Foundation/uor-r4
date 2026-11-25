@@ -469,3 +469,48 @@ Guesses, each rated about three in five:
 3. Ladder: of the token ladder's 512 unended replies at least 400 close on a
    run of at most sixteen tokens said twice (the reply loops), and that is
    why none ends.
+
+### Result (row 107)
+
+Wick, host only, binary `conjunction-probe-v84` (`0a1261ecc958`), run
+`runs/c447/ends1`; 94 conjunction tests pass; the three known counts came out
+again (112 prompts differ; the token ladder ends 0, `q` 72, `p` 508). The end
+token is id 1. Token text is not read here: ids only.
+
+**The tail read from the frame.** On all 112 prompts the frame reader's token
+at the first differing place is the end, read from the place's own row, where
+the token reader reads the shared row and goes on copying. The token ahead of
+the copy is 1717 (56 prompts), 291 (32) or 607 (24): a token of the value
+still to copy. All three have frame code 270, which 27 ids share. The token
+reader holds no row whose tail is any of the three; it holds a row whose tail
+is id 201, of the same code, whose best slot is the end (right 1,682 times,
+wrong 0). Under the frame code that row is the row of code 270 (right 1,682,
+wrong 60), so a value token of code 270 ahead of the copy reads the row TRAIN
+wrote for id 201 after a finished value. One row of one other id is the
+whole loss.
+
+**The coded ladder.** Every end of `q` (72) and of `p` (508) is read from a
+row output (`q`: the row over the copy read, 72; `p`: the row over the copy
+158, the row with no copy 350), and every one stands at a pair whose nearer
+token is id 16, which shares its pair code with no other id. For `q` all 72
+are the pair 914, 16, at the first place the two ladders differ: the token
+ladder has no row for it and takes the copy read (id 201), the coded ladder
+has the row of the one other id that shares 914's address, which names the
+end (trust 0 for the copy, 7 for the row). For `p` the ends stand at 18
+pairs; on the window of the end the token ladder has a pair row that holds
+the end on 296 (it would end there too, had it come to that window), no row
+and a copy read on 148, nothing on 64; the first differing place is earlier
+on 364 of the 508 and is `copy with no row` against a row on 504 of 512.
+
+**Why the token ladder never ends.** 18,180 of its 24,576 steps are the copy
+read with no row: it copies the prompt on. 288 of its 512 replies close on a
+run of at most sixteen tokens said twice; the other 224 are not classed.
+
+Against the guesses: 1 held (112 of 112 on each part). 2 held in part: every
+end is a row output, but the token ladder lacks the row on all 72 ends of `q`
+(I wrote fewer than half) and on 212 of 508 of `p` (I wrote more than half).
+3 missed: 288, not 400.
+
+Not shown: what ids 16, 201 and 1 are as text; why the other 224 token-ladder
+replies do not end; whether a tail by more than one frame token would keep
+201 apart from the value tokens (the tail by address already does, row 102).
