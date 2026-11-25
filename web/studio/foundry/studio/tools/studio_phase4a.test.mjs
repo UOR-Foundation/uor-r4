@@ -614,3 +614,177 @@ test('Stage A1 R4-54 .holo tampered trailing BLAKE3 footer is rejected by archiv
   const holoSrc = fs.readFileSync(join(shellDir, 'holo.js'), 'utf8');
   assert.match(holoSrc, /core\.run\(\{\s*op:\s*"validate-application"/);
 });
+
+test('Stage A2 buildStandardsIndex adds Verdant Studio sections and verdant_plan within 110 KB', () => {
+  const dir = fs.mkdtempSync(join(tmpdir(), 'uor-std-a2-'));
+  const out = join(dir, 'standards-index.json');
+  try {
+    const info = buildStandardsIndex(out);
+    assert.ok(info.bytes < 110 * 1024, `standards-index.json exceeded 110 KB: ${info.bytes}`);
+    const parsed = JSON.parse(fs.readFileSync(out, 'utf8'));
+    const ids = new Set((parsed.sections || []).map((s) => s.id));
+    for (const reqId of [
+      'verdant-studio-certified-api',
+      'verdant-studio-admission-and-strata',
+      'verdant-studio-game-and-web-standards-catalog',
+    ]) {
+      assert.ok(ids.has(reqId), `missing ${reqId}`);
+    }
+    const toolsSec = (parsed.sections || []).find((s) => s.id === 'foundry-tools-and-holo');
+    assert.match(toolsSec?.content || '', /verdant_plan/);
+    assert.match(toolsSec?.content || '', /web_search/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('Stage A2 r4-agent-loop and host wire verdant_plan while preserving clean Home Chat', async () => {
+  assert.ok(FOUNDRY_TOOL_NAMES.includes('verdant_plan'));
+  assert.match(FOUNDRY_CHAT_TOOL_SYSTEM_PROMPT, /verdant_plan\(/);
+  assert.match(FOUNDRY_SYSTEM_PROMPT, /verdant_plan\(/);
+  assert.doesNotMatch(FOUNDRY_CHAT_SYSTEM_PROMPT, /verdant_plan|<tool_call>/);
+
+  let casualPrompt = '';
+  await runUorR4AgentTurn({
+    appId: null,
+    chatId: 'a2-casual',
+    modelId: 'uor-r4:qwen3-0.6b',
+    userPrompt: 'hello',
+    chatMode: 'chat',
+    messages: [],
+    generateFn: async ({ systemPrompt }) => {
+      casualPrompt = systemPrompt;
+      return { fullText: 'Hello!', tokenCount: 2, weightsMatched: true };
+    },
+    tools: {},
+    onText: async () => {},
+  });
+  assert.equal(casualPrompt, FOUNDRY_CHAT_SYSTEM_PROMPT);
+
+  let planArgs = null;
+  let seenSys = '';
+  let step = 0;
+  const planOut = await runUorR4AgentTurn({
+    appId: 7,
+    chatId: 'a2-plan',
+    modelId: 'uor-r4:qwen3-0.6b',
+    userPrompt: 'Run verdant_plan check on the model registers',
+    chatMode: 'chat',
+    messages: [],
+    tools: {
+      verdant_plan: async (args) => {
+        planArgs = args;
+        return { ok: true, status: 0, stdout: 'checked\n', stderr: '' };
+      },
+    },
+    generateFn: async ({ systemPrompt }) => {
+      seenSys = systemPrompt;
+      step += 1;
+      if (step === 1) {
+        return {
+          fullText: '<tool_call>{"name":"verdant_plan","arguments":{"op":"check"}}</tool_call>',
+          tokenCount: 12,
+          weightsMatched: true,
+        };
+      }
+      return { fullText: 'Verdant Studio check passed.', tokenCount: 6, weightsMatched: true };
+    },
+    onText: async () => {},
+  });
+  assert.equal(seenSys, FOUNDRY_CHAT_TOOL_SYSTEM_PROMPT);
+  assert.deepEqual(planArgs, { op: 'check' });
+  assert.equal(planOut.toolExecutions, 1);
+
+  const hostSrc = fs.readFileSync(join(shellDir, 'host.js'), 'utf8');
+  assert.match(hostSrc, /VERDANT_PLAN_OPS\s*=\s*new Set/);
+  assert.match(hostSrc, /verdant_plan:\s*async/);
+  assert.match(hostSrc, /verdantPlan:\s*\(/);
+  assert.match(hostSrc, /BARE_TOOL_PROMPT_RE[\s\S]*verdant_plan/);
+});
+
+test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end-to-end', async () => {
+  const coreWasmPath = fs.existsSync(join(repoRoot, 'web/studio/dist/core.wasm'))
+    ? join(repoRoot, 'web/studio/dist/core.wasm')
+    : join(shellDir, 'core.wasm');
+  assert.ok(fs.existsSync(coreWasmPath), `expected built core.wasm at ${coreWasmPath}`);
+  const wasmBytes = fs.readFileSync(coreWasmPath);
+  assert.ok(wasmBytes.byteLength < 2.5 * 1024 * 1024, `core.wasm too large: ${wasmBytes.byteLength}`);
+
+  const { instance } = await WebAssembly.instantiate(wasmBytes, {});
+  const { memory, holo_alloc, holo_free, holo_run } = instance.exports;
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+  const runCore = (req) => {
+    const payload = enc.encode(JSON.stringify(req));
+    const ptr = holo_alloc(payload.length);
+    new Uint8Array(memory.buffer, ptr, payload.length).set(payload);
+    const packed = holo_run(ptr, payload.length);
+    const outPtr = Number(packed >> 32n);
+    const outLen = Number(packed & 0xffffffffn);
+    const outBytes = new Uint8Array(memory.buffer, outPtr, outLen).slice();
+    holo_free(ptr, payload.length);
+    holo_free(outPtr, outLen);
+    return JSON.parse(dec.decode(outBytes));
+  };
+
+  const checkRes = runCore({ op: 'verdant-studio', args: ['check'], files: {}, auto_init: true });
+  assert.equal(checkRes.ok, true, `core.wasm check failed: ${JSON.stringify(checkRes)}`);
+
+  const admitInput = [
+    JSON.stringify({
+      id: 'REQ-W1',
+      statement: 'Widget state transitions remain verified.',
+      stakeholder: 'casey',
+      evidence: { source: 'wasm-test' },
+    }),
+    JSON.stringify({ construct: 'WidgetState', req: 'REQ-W1' }),
+  ].join('\n');
+  const admitRes = runCore({
+    op: 'verdant-studio',
+    args: ['admit'],
+    inline_input: admitInput,
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(admitRes.ok, true, `core.wasm admit failed: ${JSON.stringify(admitRes)}`);
+  assert.ok(admitRes.written_files['model/requirements.json']);
+  assert.ok(admitRes.written_files['model/admissions.json']);
+
+  const decRes = runCore({
+    op: 'verdant-studio',
+    args: ['record-decision'],
+    inline_input: JSON.stringify({
+      agent: 'antigravity',
+      at: '2026-11-25T02:30:00Z',
+      quote: 'Approve REQ-W1 in core.wasm',
+      requirements: ['REQ-W1'],
+    }),
+    files: admitRes.written_files,
+    auto_init: true,
+  });
+  assert.equal(decRes.ok, true, `core.wasm record-decision failed: ${JSON.stringify(decRes)}`);
+
+  const mergedFiles = { ...admitRes.written_files, ...decRes.written_files };
+  const encRes = runCore({
+    op: 'verdant-studio',
+    args: ['propose-encoding', 'Widget', 'req', 'REQ-W1'],
+    inline_input: JSON.stringify({
+      title: 'Widget',
+      type: 'object',
+      properties: { id: { type: 'string' }, active: { type: 'boolean' } },
+      required: ['id', 'active'],
+    }),
+    files: mergedFiles,
+    auto_init: true,
+  });
+  assert.equal(encRes.ok, true, `core.wasm propose-encoding failed: ${JSON.stringify(encRes)}`);
+  assert.ok(encRes.written_files['app/src/Catalog/Widget.lex.tex']);
+
+  const traversalRes = runCore({
+    op: 'verdant-studio',
+    args: ['check'],
+    files: { '../etc/passwd': 'bad' },
+    auto_init: false,
+  });
+  assert.equal(traversalRes.ok, false);
+});

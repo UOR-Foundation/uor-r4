@@ -674,8 +674,14 @@ fn cmd_provenance(foundry_root: &Path, shell_dir: &Path, studio_root: &Path) {
         .stdout(Stdio::piped())
         .spawn()
         .expect("spawn gzip");
-    gz.stdin.take().expect("gzip stdin").write_all(&tar_bytes).expect("write tar to gzip");
-    let gz_out = gz.wait_with_output().expect("gzip output");
+    let gz_out = std::thread::scope(|s| {
+        let mut gz_stdin = gz.stdin.take().expect("gzip stdin");
+        let tar_ref = &tar_bytes;
+        s.spawn(move || {
+            gz_stdin.write_all(tar_ref).expect("write tar to gzip");
+        });
+        gz.wait_with_output().expect("gzip output")
+    });
     assert!(gz_out.status.success(), "gzip crate tar failed");
     let cargo_crate_sha256 = sha256_hex(&gz_out.stdout);
 
