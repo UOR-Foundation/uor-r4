@@ -1,0 +1,12 @@
+{
+  "same_stdout_stderr_and_exit_for_all_retention_modes": true,
+  "same_genuine_greeting_and_trace": true,
+  "same_old_fact_payload_and_trace": true,
+  "validated_retention": 16,
+  "retention_exact": 16,
+  "retention_retries": 12,
+  "genuine_greeting_backed_reads": 0,
+  "fact_only_completed": 2,
+  "fact_only_second_stop": "eos",
+  "fact_only_second_backed_reads": 0
+}
