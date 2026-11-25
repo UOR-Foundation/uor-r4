@@ -897,3 +897,57 @@ reference (I take it to be where the told value starts) is my reading and
 not checked. One reader. Development panels read many times; no reply
 count of a reader is claimed beyond the counts of rows 111 and 112, which
 these repeat.
+
+## The right slot at the first wrong place: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace the right slot". Row 118 found where the
+candidate's replies on the s, swapped and untold panels leave the reference
+(the fourth id, place 3, on 2,786 of 3,000) and what named the wrong id. It
+did not say what would have named the right one. This trace does.
+
+Source: `Asked::slot_trace` in `conjunction.rs` and the probe command
+`slot-trace READER TRUNK|- PANEL OUT LIMIT`. Host only, no GPU read, no
+training, no bar. For each prompt it reads the reply as `reply_traced` does
+(again from the rows for an empty read where the first pass met one), stops
+at the first place the named id is not the reference's, and there records:
+what named the id (row: own, shared, ladder; slot: token, pointer, next,
+copy); every held row the place reads under any form of the turn (own and
+shared tail, and the rows for an empty read on that pass); the best slot
+with a count of at least `ROW_RIGHT` in the answering row that names the
+reference's id, with its right and wrong counts and its place among the
+row's slots; the first such slot in another row read; and whether a read
+TRAIN could have written at this place names the reference's id: `Next`,
+`Copy`, or any pointer `Entry::pointer` builds (back below 16, ahead up to
+4, wide or not); and whether the id stands in the prompt at all.
+
+Run: `hwarq` (`d00b5e4a1965`) beside the trunk key (`05df76adf882`), limit
+48, on blind and third s, swapped, untold, and the two same panels as
+controls; wick host, binary v92, folder `runs/c447/slot1`.
+
+Checks the trace must pass before its counts are used: its exact count on
+each panel equals the reader's own (`replies_exact_by_the_reader` in the
+same report) and row 118's (512, 512, 19, 41, 0, 0, 0, 0); its first wrong
+places equal row 118's.
+
+Expectations (my guesses, rated):
+
+1. Where a token slot names the wrong id at place 3 on s and untold, the
+   answering row holds no slot naming the reference's id on more than half
+   of those replies (six in ten). If so the row is right for what it saw
+   in TRAIN and the key does not tell these prompts apart.
+2. On s and untold some pointer TRAIN could have written names the
+   reference's id on at least nine in ten of the place-3 departures (seven
+   in ten): the id wanted there stands in the prompt.
+3. On swapped, `Next` or `Copy` at that place names the reference's id on
+   fewer than one in ten of the departures, and some pointer names it on at
+   least nine in ten (six in ten).
+4. No other row the place reads holds a slot naming the reference's id on
+   more than one in ten of the departures of any panel (five in ten).
+
+Limits known before the run: the trace says which slots would name the
+right id here, not which TRAIN turns would have written them or whether
+writing them would hurt other prompts; rows kept under any history
+(`tail_row`) are not listed, the candidate does not read them; the
+development panels have been read many times, no new reply count is
+claimed; `slot_trace` has no unit test, its checks are the two above; one
+reader.

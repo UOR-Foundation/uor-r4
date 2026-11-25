@@ -1232,6 +1232,60 @@ struct HeldKey {
     empty: bool,
 }
 
+fn slot_kind(entry: Entry) -> &'static str {
+    match entry {
+        Entry::Empty => "ladder",
+        Entry::Token(_) => "token",
+        Entry::Pointer { .. } => "pointer",
+        Entry::Next => "next",
+        Entry::Copy => "copy",
+    }
+}
+
+/// The first place a reply leaves its reference ([`Asked::slot_trace`]).
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct SlotTrace {
+    /// `exact`, `no form`, `stops short` (the reply ends with no id where
+    /// the reference has one) or `departs`.
+    pub outcome: &'static str,
+    /// The reply was read from the rows for an empty read.
+    pub empty_pass: bool,
+    pub place: Option<usize>,
+    pub wanted: Option<u32>,
+    pub named: Option<u32>,
+    /// `own`, `shared` or `ladder`.
+    pub by_row: &'static str,
+    /// `token`, `pointer`, `next`, `copy` or `ladder`.
+    pub by_slot: &'static str,
+    /// Held rows the place reads, under any form.
+    pub rows_read: usize,
+    /// The best slot of the answering row that names the wanted id.
+    pub in_the_answering_row: Option<SlotSeen>,
+    /// The first slot of another row the place reads that names it.
+    pub in_another_row: Option<SlotSeen>,
+    /// Reads TRAIN could have written here that name the wanted id.
+    pub next_names_it: bool,
+    pub copy_names_it: bool,
+    pub a_pointer_names_it: bool,
+    pub it_stands_in_the_prompt: bool,
+}
+
+/// A slot that names the wanted id, in a row a place reads.
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct SlotSeen {
+    pub kind: &'static str,
+    pub right: u32,
+    pub wrong: u32,
+    /// Its place among the row's slots, best first.
+    pub rank: usize,
+    pub form: usize,
+    pub own: bool,
+    pub for_an_empty_read: bool,
+    /// The row's best slot and whether it names anything here.
+    pub first_slot_kind: &'static str,
+    pub first_slot_names_anything: bool,
+}
+
 /// The key of a reply's first place ([`Asked::key_trace`]).
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct KeyTrace {
@@ -1874,6 +1928,151 @@ impl Asked {
             met_an_empty_read: missed,
             rows: self.rows_at(&forms, &history, &at, false),
         }
+    }
+    /// The first place a reply to `prompt` leaves `reference`, for a trace:
+    /// what named the id there, and whether a slot of a row the place reads,
+    /// or a read TRAIN could have written, names the reference's id. The
+    /// reply is read as [`Asked::reply_traced`] reads it (again from the rows
+    /// for an empty read where the first pass met one).
+    pub fn slot_trace(
+        &self,
+        ladder: &Ladder,
+        prompt: &[u32],
+        reference: &[u32],
+        limit: usize,
+    ) -> SlotTrace {
+        let mut out = SlotTrace::default();
+        let forms = self.read_under(prompt, prompt.len());
+        if forms.is_empty() {
+            out.outcome = "no form";
+            return out;
+        }
+        let (_, _, empty) = self.generate(ladder, &forms, prompt, limit, false, None);
+        out.empty_pass = empty;
+        let start = prompt.len();
+        let mut tokens = prompt.to_vec();
+        let mut cursor = None;
+        let mut history = History::default();
+        while tokens.len() - start < limit {
+            let place = tokens.len() - start;
+            let at = self.place(&self.stand, &tokens, start, cursor);
+            let held = self.answer(&forms, &history, &at, empty, &mut false);
+            let named = match held {
+                Some((named, _, _)) => named,
+                None => {
+                    let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+                    let Some(token) = ladder.next(seen, true) else {
+                        break;
+                    };
+                    Named {
+                        token,
+                        source: None,
+                        by: Entry::Empty,
+                    }
+                }
+            };
+            let wanted = reference.get(place).copied();
+            if wanted == Some(named.token) {
+                cursor = named.source;
+                history.push(named.token, cursor);
+                tokens.push(named.token);
+                if named.token == self.eos {
+                    break;
+                }
+                continue;
+            }
+            out.outcome = "departs";
+            out.place = Some(place);
+            out.wanted = wanted;
+            out.named = Some(named.token);
+            out.by_slot = slot_kind(named.by);
+            out.by_row = match held {
+                Some((_, _, hit)) if hit.own => "own",
+                Some(_) => "shared",
+                None => "ladder",
+            };
+            let Some(wanted) = wanted else {
+                return out;
+            };
+            out.it_stands_in_the_prompt = prompt.contains(&wanted);
+            let names = |entry: Entry| entry.name(&at).is_some_and(|read| read.token == wanted);
+            out.next_names_it = names(Entry::Next);
+            out.copy_names_it = names(Entry::Copy);
+            out.a_pointer_names_it = (0..POINTER_BACK)
+                .flat_map(|back| {
+                    (0..=POINTER_AHEAD).flat_map(move |ahead| {
+                        [true, false].map(move |wide| (back as u8, ahead as u8, wide))
+                    })
+                })
+                .filter(|&(_, ahead, wide)| !(ahead == 0 && wide))
+                .filter_map(|(back, ahead, wide)| Entry::pointer(&at, back, ahead, wide, wanted))
+                .any(names);
+            // The rows `answer` reads at this place, in its order.
+            let (own, shared) = history.tails(at.ahead(), at.stand);
+            let words = history.address(at.stand);
+            let passes: &[bool] = if empty { &[true, false] } else { &[false] };
+            for &for_empty in passes {
+                for (is_own, tail) in [(true, Some(own)), (false, shared)] {
+                    let Some(tail) = tail else { continue };
+                    for (index, &form) in forms.iter().enumerate() {
+                        let key = HeldKey {
+                            form,
+                            history: words,
+                            tail,
+                            empty: for_empty,
+                        };
+                        let Some(row) = self.rows.get(&key) else {
+                            continue;
+                        };
+                        out.rows_read += 1;
+                        let answering = held.is_some_and(|(_, at_form, hit)| {
+                            at_form == index && hit.own == is_own && hit.empty == for_empty
+                        });
+                        let wrong_of = |entry: Entry| {
+                            (0..MAX_SLOTS)
+                                .find(|&slot| row.count[slot] > 0 && row.entry[slot] == entry)
+                                .map_or(0, |slot| row.wrong[slot])
+                        };
+                        let live = || {
+                            row.ranked(at.stand.reads.precise)
+                                .filter(|&(_, count)| count >= ROW_RIGHT)
+                        };
+                        let Some((rank, (entry, right))) =
+                            live().enumerate().find(|&(_, (entry, _))| names(entry))
+                        else {
+                            continue;
+                        };
+                        let seen = SlotSeen {
+                            kind: slot_kind(entry),
+                            right,
+                            wrong: wrong_of(entry),
+                            rank,
+                            form: index,
+                            own: is_own,
+                            for_an_empty_read: for_empty,
+                            first_slot_kind: live()
+                                .next()
+                                .map_or("", |(first, _)| slot_kind(first)),
+                            first_slot_names_anything: live()
+                                .next()
+                                .is_some_and(|(first, _)| first.name(&at).is_some()),
+                        };
+                        if answering {
+                            out.in_the_answering_row = Some(seen);
+                        } else if out.in_another_row.is_none() {
+                            out.in_another_row = Some(seen);
+                        }
+                    }
+                }
+            }
+            return out;
+        }
+        out.outcome = if tokens.len() - start == reference.len() {
+            "exact"
+        } else {
+            "stops short"
+        };
+        out
     }
     /// The kept forms against a TRAIN stream, for a trace. A reply is
     /// written under the first [`FORMS_HELD`] kept forms of its turn, of each
