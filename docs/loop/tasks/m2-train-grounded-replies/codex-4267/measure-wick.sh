@@ -32,7 +32,8 @@ for arm in "${arms[@]}"; do
 done
 mkdir "$out"
 mkdir "$out"/{raw,grade,comparison}
-sha256sum "$fit/fit-config.json" "$fit/train.json" "$panel/freeze.sha256" "$client" "$stock" "$joint" "$codec" > "$out/input.sha256"
+sha256sum "$fit/fit-config.json" "$fit/train.json" "$panel/freeze.sha256" "$client" "$stock" "$joint" "$codec" \
+    "$0" "$recipe/admission-pairs.jq" > "$out/input.sha256"
 for arm in stock original "${arms[@]}"; do
     case "$arm" in
         stock) model="$stock" ;;
