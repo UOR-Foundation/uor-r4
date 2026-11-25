@@ -68,8 +68,10 @@ def lane($row; $trace; $target; $vocab):
                         then $trace.actual_first_role else null end),
    first_role:$trace.actual_first_role, copy_reads:$trace.actual_copy_reads,
    cursor_releases:$trace.actual_cursor_releases,
-   opening_source:$trace.units[0].source,
-   third_period:$trace.units[2].period,
+   expected_opening_source:$trace.units[0].source,
+   actual_opening_source:$trace.units[0].source_entries[0].read.source,
+   expected_third_period:$trace.units[2].period,
+   actual_third_period:$trace.units[2].source_entries[-1].read.source,
    third_period_authenticated:($trace.decision.verified_period==true),
    release_observed:$trace.decision.chose};
 def case_result($row; $stock; $vocab):

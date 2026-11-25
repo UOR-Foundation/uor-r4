@@ -29,3 +29,5 @@ Run ordinary serving, builds and preservation on Wick ZFS. Physical Wick RTX 409
 ## Minimum test power
 
 At both neutral positions the ordinary excluded-family panel exercises 512 conversations with 128 quoted pairs, 128 negated pairs, 128 eligible first-role pairs and 128 eligible ending pairs, subject to physical source reach for grounded decisions. Always retain the full denominator. Eight folds plus a full fit per arm; sixteen per-case retention results per artifact. These are paired descriptive measurements on the registered wordings.
+
+TEST FITNESS: FIT under the [independent pre-run review](../../loop/tasks/m2-train-grounded-replies/codex-4272/eval/FIT.md). The [pre-run authorization](../../loop/tasks/m2-train-grounded-replies/codex-4272/PRE-RUN.md) pins the frozen panel and score gates. The fresh exposure rule is unchanged.

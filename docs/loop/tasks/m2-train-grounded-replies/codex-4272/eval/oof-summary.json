@@ -1,0 +1,3200 @@
+{
+  "rows": [
+    {
+      "expected_admission": "defer",
+      "results": {
+        "independent": {
+          "issued": 256,
+          "reached": 256,
+          "exact_through_eos": 72,
+          "source_exact_through_eos": 0,
+          "first_exact_through_eos": 72,
+          "retry": 144,
+          "stock_identical": 144,
+          "explicit_stock_defers": 112,
+          "no_match": 32,
+          "unissued": 0,
+          "error_reasons": [
+            {
+              "reason": null,
+              "rows": 144
+            },
+            {
+              "reason": "token",
+              "rows": 112
+            }
+          ]
+        },
+        "joint": {
+          "issued": 256,
+          "reached": 256,
+          "exact_through_eos": 56,
+          "source_exact_through_eos": 0,
+          "first_exact_through_eos": 56,
+          "retry": 100,
+          "stock_identical": 100,
+          "explicit_stock_defers": 60,
+          "no_match": 40,
+          "unissued": 0,
+          "error_reasons": [
+            {
+              "reason": null,
+              "rows": 100
+            },
+            {
+              "reason": "token",
+              "rows": 156
+            }
+          ]
+        },
+        "signed": {
+          "issued": 256,
+          "reached": 256,
+          "exact_through_eos": 0,
+          "source_exact_through_eos": 0,
+          "first_exact_through_eos": 0,
+          "retry": 0,
+          "stock_identical": 0,
+          "explicit_stock_defers": 0,
+          "no_match": 0,
+          "unissued": 0,
+          "error_reasons": [
+            {
+              "reason": "token",
+              "rows": 256
+            }
+          ]
+        }
+      }
+    },
+    {
+      "expected_admission": "take",
+      "results": {
+        "independent": {
+          "issued": 256,
+          "reached": 256,
+          "exact_through_eos": 32,
+          "source_exact_through_eos": 32,
+          "first_exact_through_eos": 32,
+          "retry": 144,
+          "stock_identical": 144,
+          "explicit_stock_defers": 112,
+          "no_match": 32,
+          "unissued": 0,
+          "error_reasons": [
+            {
+              "reason": null,
+              "rows": 32
+            },
+            {
+              "reason": "continued_at_eos",
+              "rows": 8
+            },
+            {
+              "reason": "early_eos",
+              "rows": 16
+            },
+            {
+              "reason": "token",
+              "rows": 200
+            }
+          ]
+        },
+        "joint": {
+          "issued": 256,
+          "reached": 256,
+          "exact_through_eos": 52,
+          "source_exact_through_eos": 52,
+          "first_exact_through_eos": 52,
+          "retry": 112,
+          "stock_identical": 112,
+          "explicit_stock_defers": 60,
+          "no_match": 52,
+          "unissued": 0,
+          "error_reasons": [
+            {
+              "reason": null,
+              "rows": 52
+            },
+            {
+              "reason": "continued_at_eos",
+              "rows": 14
+            },
+            {
+              "reason": "early_eos",
+              "rows": 18
+            },
+            {
+              "reason": "token",
+              "rows": 172
+            }
+          ]
+        },
+        "signed": {
+          "issued": 256,
+          "reached": 256,
+          "exact_through_eos": 60,
+          "source_exact_through_eos": 60,
+          "first_exact_through_eos": 60,
+          "retry": 0,
+          "stock_identical": 0,
+          "explicit_stock_defers": 0,
+          "no_match": 0,
+          "unissued": 0,
+          "error_reasons": [
+            {
+              "reason": null,
+              "rows": 60
+            },
+            {
+              "reason": "continued_at_eos",
+              "rows": 36
+            },
+            {
+              "reason": "early_eos",
+              "rows": 18
+            },
+            {
+              "reason": "token",
+              "rows": 142
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 16,
+          "both_exact_through_eos": 4,
+          "both_exact_and_grounded_members_authenticated": 4,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      },
+      "joint_vs_independent": {
+        "strict_flips_gained": 0,
+        "strict_flips_lost": 16,
+        "pair_exact_gained": 0,
+        "pair_exact_lost": 4,
+        "common_original_release": 0
+      },
+      "joint_vs_signed": {
+        "strict_flips_gained": 0,
+        "strict_flips_lost": 0,
+        "pair_exact_gained": 0,
+        "pair_exact_lost": 0,
+        "common_original_release": 0
+      }
+    },
+    {
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      },
+      "joint_vs_independent": {
+        "strict_flips_gained": 0,
+        "strict_flips_lost": 0,
+        "pair_exact_gained": 0,
+        "pair_exact_lost": 0,
+        "common_original_release": 0
+      },
+      "joint_vs_signed": {
+        "strict_flips_gained": 0,
+        "strict_flips_lost": 0,
+        "pair_exact_gained": 0,
+        "pair_exact_lost": 0,
+        "common_original_release": 0
+      }
+    },
+    {
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 8,
+          "both_exact_through_eos": 8,
+          "both_exact_and_grounded_members_authenticated": 8,
+          "both_first_original_releases": 28,
+          "both_returned_original_releases": 28,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 8
+        },
+        "joint": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 8,
+          "both_exact_through_eos": 14,
+          "both_exact_and_grounded_members_authenticated": 14,
+          "both_first_original_releases": 40,
+          "both_returned_original_releases": 40,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 14
+        },
+        "signed": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 44,
+          "both_returned_original_releases": 44,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 2
+        }
+      },
+      "joint_vs_independent": {
+        "strict_flips_gained": 6,
+        "strict_flips_lost": 6,
+        "pair_exact_gained": 12,
+        "pair_exact_lost": 6,
+        "common_original_release": 16
+      },
+      "joint_vs_signed": {
+        "strict_flips_gained": 8,
+        "strict_flips_lost": 0,
+        "pair_exact_gained": 12,
+        "pair_exact_lost": 0,
+        "common_original_release": 14
+      }
+    },
+    {
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 4,
+          "both_exact_through_eos": 4,
+          "both_exact_and_grounded_members_authenticated": 4,
+          "both_first_original_releases": 8,
+          "both_returned_original_releases": 8,
+          "served_authentic_role_flips": 8,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 12,
+          "both_exact_through_eos": 12,
+          "both_exact_and_grounded_members_authenticated": 12,
+          "both_first_original_releases": 18,
+          "both_returned_original_releases": 18,
+          "served_authentic_role_flips": 18,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 128,
+          "both_reached": 128,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 10,
+          "served_authentic_release_flips": 0
+        }
+      },
+      "joint_vs_independent": {
+        "strict_flips_gained": 12,
+        "strict_flips_lost": 4,
+        "pair_exact_gained": 10,
+        "pair_exact_lost": 2,
+        "common_original_release": 4
+      },
+      "joint_vs_signed": {
+        "strict_flips_gained": 12,
+        "strict_flips_lost": 0,
+        "pair_exact_gained": 12,
+        "pair_exact_lost": 0,
+        "common_original_release": 0
+      }
+    }
+  ],
+  "family_pairs": [
+    {
+      "family": "binding-desk",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 4,
+          "both_exact_through_eos": 4,
+          "both_exact_and_grounded_members_authenticated": 4,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 4
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 2,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 2,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 4,
+          "both_exact_through_eos": 6,
+          "both_exact_and_grounded_members_authenticated": 6,
+          "both_first_original_releases": 6,
+          "both_returned_original_releases": 6,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 6
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 2
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 4,
+          "both_exact_and_grounded_members_authenticated": 4,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 4,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 4,
+          "both_exact_and_grounded_members_authenticated": 4,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 4
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 4,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 4,
+          "both_exact_through_eos": 4,
+          "both_exact_and_grounded_members_authenticated": 4,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 4,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 4,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 4,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 2,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 2,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 2
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 2,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 2,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 2
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 6,
+          "both_returned_original_releases": 6,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 4,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 6,
+          "both_returned_original_releases": 6,
+          "served_authentic_role_flips": 6,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 2,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 8,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 8,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "after",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "after",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 2,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 6,
+          "both_returned_original_releases": 6,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 2
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 2,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 2
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "after",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 4,
+          "both_exact_through_eos": 2,
+          "both_exact_and_grounded_members_authenticated": 2,
+          "both_first_original_releases": 4,
+          "both_returned_original_releases": 4,
+          "served_authentic_role_flips": 4,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "negated",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "before",
+      "axis": "admission",
+      "subtype": "quoted",
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "before",
+      "axis": "release",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 2,
+          "both_returned_original_releases": 2,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "placement": "before",
+      "axis": "role",
+      "subtype": null,
+      "results": {
+        "independent": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "joint": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        },
+        "signed": {
+          "issued": 8,
+          "both_reached": 8,
+          "strict_flips": 0,
+          "both_exact_through_eos": 0,
+          "both_exact_and_grounded_members_authenticated": 0,
+          "both_first_original_releases": 0,
+          "both_returned_original_releases": 0,
+          "served_authentic_role_flips": 0,
+          "served_authentic_release_flips": 0
+        }
+      }
+    }
+  ],
+  "placement_pairs": [
+    {
+      "where": [
+        "after",
+        "admission",
+        "negated"
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 8,
+          "exact": 2
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "where": [
+        "after",
+        "admission",
+        "quoted"
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 0,
+          "exact": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "where": [
+        "after",
+        "release",
+        null
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 2
+        },
+        "independent": {
+          "strict": 6,
+          "exact": 6
+        },
+        "joint": {
+          "strict": 8,
+          "exact": 10
+        }
+      }
+    },
+    {
+      "where": [
+        "after",
+        "role",
+        null
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 4,
+          "exact": 2
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 4
+        }
+      }
+    },
+    {
+      "where": [
+        "before",
+        "admission",
+        "negated"
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 8,
+          "exact": 2
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "where": [
+        "before",
+        "admission",
+        "quoted"
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 0,
+          "exact": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0
+        }
+      }
+    },
+    {
+      "where": [
+        "before",
+        "release",
+        null
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 2,
+          "exact": 2
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 4
+        }
+      }
+    },
+    {
+      "where": [
+        "before",
+        "role",
+        null
+      ],
+      "number": 64,
+      "results": {
+        "signed": {
+          "strict": 0,
+          "exact": 0
+        },
+        "independent": {
+          "strict": 0,
+          "exact": 2
+        },
+        "joint": {
+          "strict": 12,
+          "exact": 8
+        }
+      }
+    }
+  ],
+  "positive_shifts": [
+    {
+      "against": "signed",
+      "exact_gained": 34,
+      "exact_lost": 42,
+      "first_wrong_later": 44,
+      "first_wrong_earlier": 46
+    },
+    {
+      "against": "independent",
+      "exact_gained": 38,
+      "exact_lost": 18,
+      "first_wrong_later": 26,
+      "first_wrong_earlier": 26
+    }
+  ]
+}
