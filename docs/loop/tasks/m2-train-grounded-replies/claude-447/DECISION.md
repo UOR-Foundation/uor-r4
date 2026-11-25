@@ -250,3 +250,12 @@ name the right id on 420. The pointer that would name the right id on
 swapped has another reach (8 back, 3 or 4 ahead on 198 of 326) or the
 same reach and another word before the value. Development panels.
 [claude]
+
+After the owner's "Trace the anchors" (row 124), no line above was
+changed. For the approver, not reviewed: on blind swapped the candidate's
+pointers that name the reply's wrong id anchor mostly on two question
+tokens that stand once before the reply (ids 1541 and 2097, 586 of 950
+slots) and read a fixed number of places after that stand. The pointer
+that would read the right id anchors on another question token (id 349 on
+270 of 326), which stands at several places. What these tokens are in the
+turn was not read. Development panels. [claude]

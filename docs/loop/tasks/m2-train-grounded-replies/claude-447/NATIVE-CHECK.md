@@ -1562,3 +1562,61 @@ Not covered: what the anchor tokens are as text (ids only); the held
 pointers that name nothing; third and s panels; `anchor_of` has no unit
 test; the word match is counted as the pair stand reads it; development
 panels read many times, no count is a milestone number.
+
+## What the pointers anchor on: result (2026-11-25)
+
+Plan commit 490f51fec2be5625aa2824c7c3c4d2df89cbd668. wick host,
+`conjunction-probe-v97` (`a719fd839857`), `runs/c447/anchor1` (summary
+`anchor.jq`), `slot-trace` of the candidate's bytes (`d00b5e4a1965`) with
+control place 3 on blind swapped and blind same, limit 48, no train, no
+GPU read. The 94 conjunction tests passed on wick. Check passed: row
+123's counts come out again (holds none 18, the reply's id 420, another
+74; a searched pointer on 326).
+
+Negatives first: my reading that both facts share the anchor and the
+pointer takes the latest stand is wrong on most slots. Three of four
+guesses failed.
+
+Blind swapped, the answering row at the fourth id. The 950 held pointer
+slots that name the id the reply named: the anchor token stands at one
+earlier place on 718 and at two or more on 232; the slot reads the latest
+stand on 834 and the one before it on 116; every one has exactly one
+stand with its word before the value. Their anchor tokens, by id: 1541
+(342 slots), 2097 (244), 349 (204), 463 (80), 275 (42), 435 (38). On
+blind same the slots of the same rows that name the right id at place 3
+anchor on the same tokens (1541 342, 2097 236, 349 204, 463 72, 275 42,
+435 38): they are the same slots.
+
+The first pointer the search would write for the right id (326 of 512):
+its anchor is token 349 on 270, 463 on 42, 960 on 6, 1541 on 4, 2097 on
+4. The anchor stands at two or more earlier places on 258 and at one on
+68; the pointer reads the latest stand on 197 and the one before it on
+129; each has exactly one stand with its word. A searched pointer whose
+anchor stands once exists on 70.
+
+Reply by reply (326): the answering row holds a pointer naming the
+reply's id on the searched pointer's anchor token on 118 (on 8 of them at
+the same stand, reading 2 ahead where 4 is wanted); on another anchor
+token only on 128; it holds no pointer naming the reply's id on 80.
+
+So the held pointers mostly anchor on question tokens 1541 and 2097,
+which stand once before the reply, and read a fixed number of places
+after that one stand: where the told order puts the value. The pointer
+that reads the right id after the swap anchors on another question token,
+349, which stands at several places and whose stand is picked by the word
+before the value. The rows hold 204 slots on 349 too, with another reach
+or word.
+
+Expectations: 1 failed (232 of 950, not more than three in four, anchor
+on a token with two or more stands). 2 held (834 of 950 read the latest
+stand). 3 failed (129 of 326 have two or more stands and read one that is
+not the latest, not more than 250). 4 failed (a searched pointer with a
+one-stand anchor on 70, not fewer than 50).
+
+Not done: what tokens 1541, 2097, 349 and 463 are in the turn (ids only;
+the place of each in the question and in the facts was not read); how the
+swapped panel is built was not re-read, so "where the told order puts the
+value" is read from the slots, not from the panel's construction; the
+held pointers that name nothing or another id; third and s panels;
+`anchor_of` has no unit test; one seed. Development panels read many
+times; no count here is a milestone number.
