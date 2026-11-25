@@ -17,5 +17,16 @@ test ! -s "$raw/failure-ids.txt"
 mapfile -t captured < <(awk 'NR<=3 {print $2}' "$raw/dispatch.sha256")
 test "$(realpath "${captured[1]}")" = "$run/models-v1/$arm.d11"
 lease=$(realpath "$(dirname "$0")/../codex-4267/device-wick.sh")
-bash "$lease" "$run/launches/replay-$arm-$cohort" "$bridge" verify "${captured[1]}" "${captured[2]}" "$raw/rows.jsonl" "$device" "$out"
+# The physical GPU is shared. Busy probes never mutate a finished launch or a model.
+attempt=0
+while :; do
+    while test -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)"; do sleep 15; done
+    attempt=$((attempt+1))
+    launch="$run/launches/replay-$arm-$cohort-$(date -u +%Y%m%dT%H%M%S)-$attempt"
+    code=0
+    bash "$lease" "$launch" "$bridge" verify "${captured[1]}" "${captured[2]}" "$raw/rows.jsonl" "$device" "$out" || code=$?
+    if [[ $code == 0 ]]; then break; fi
+    if [[ $code != 75 || ! -s "$launch/unavailable.txt" ]]; then exit "$code"; fi
+    sleep 15
+done
 jq -e '.turns>0 and .slot_and_distance_bit_exact' "$out/slot-parity.json" > /dev/null

@@ -1,6 +1,6 @@
 # Test word order before opening and locate the ending in one prompt
 
-Codex owns this bounded unit of [grounded-reply training](../../../../roadmap/items/m2-train-grounded-replies.md), issues #2853 and #2030. Research base `d806f509fd632c1df341a96caf16d52ea2c2c36c`, main `b870e2d7fb8ea47a9fc08cf2d63845cbbf3a75e9`. Owner direction on 25 November 2026: “ok keep the writer fixed. On Wick, compare ordered vs permuted window pairs for quoted/negated requests and job/home order. In parallel test a single-prompt ending locator. Show paired flips, first wrong tokens and exact replies through EOS.”
+Lab: codex. Item: [m2-train-grounded-replies](../../../../roadmap/items/m2-train-grounded-replies.md), issues #2853 and #2030. Research base `d806f509fd632c1df341a96caf16d52ea2c2c36c`, main `b870e2d7fb8ea47a9fc08cf2d63845cbbf3a75e9`. Owner direction on 25 November 2026: “ok keep the writer fixed. On Wick, compare ordered vs permuted window pairs for quoted/negated requests and job/home order. In parallel test a single-prompt ending locator. Show paired flips, first wrong tokens and exact replies through EOS.”
 
 ## Cancel probe and scope
 
