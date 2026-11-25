@@ -21,6 +21,14 @@ if jq -nc --slurpfile refs "$controls/reference.json" -f "$recipe/readback.jq" \
     exit 1
 fi
 rg -q 'writer predecessor differs' "$out/stale-before.stderr"
+jq -c '.record.turns |= .[:1] | .record.completed_turns=0 |
+       .record.turns[0].reply_ids |= .[:-1] | .record.turns[0].stop="reader_exhausted"' \
+    "$controls/good.jsonl" > "$out/no-second-turn.jsonl"
+jq -nc --slurpfile refs "$controls/reference.json" -f "$recipe/readback.jq" \
+    "$out/no-second-turn.jsonl" > "$out/no-second-turn.readback"
+jq -se 'length==2 and all(.[]; .turns==1 and (.exact|not) and .returned_steps==0 and
+    .returned_wrong.reason=="no_second_turn" and .returned_wrong.offset==null)' \
+    "$out/no-second-turn.readback" >/dev/null
 jq -sen --slurpfile good "$out/good.jsonl" --slurpfile unbound "$out/no_source.jsonl" \
     --slurpfile rival "$out/rival.jsonl" --slurpfile short "$out/early_eos.jsonl" \
     --slurpfile retry "$out/lost_stop.jsonl" '

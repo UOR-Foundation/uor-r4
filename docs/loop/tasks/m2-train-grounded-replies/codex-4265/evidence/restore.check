@@ -1,0 +1,3 @@
+Verified both reconstructed student artifacts against their measured SHA-256.
+Regraded 15 arm/cohort captures (1,632 conversations) and reproduced the independent audit.
+Replayed one held stop/home pair in each arm in both modes (12 ordinary processes).

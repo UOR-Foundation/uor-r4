@@ -1,5 +1,7 @@
 def shifts($before;$after):
-  if $after==null and $before==null then "still_exact"
+  if $after.reason=="no_second_turn" then "no_second_turn_after"
+  elif $before.reason=="no_second_turn" then "reached_second_turn"
+  elif $after==null and $before==null then "still_exact"
   elif $after==null then "became_exact"
   elif $before==null then "lost_exact"
   elif $after.offset>$before.offset then "later"

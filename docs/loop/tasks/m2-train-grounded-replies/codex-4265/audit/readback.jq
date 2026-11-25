@@ -43,19 +43,23 @@ def read_case($r; $row):
   (if $applied then $last else legacy($qr.first) end) as $initial |
   ([$initial[].id]) as $first_ids |
   ($first.prompt_ids+$first.reply_ids) as $history |
-  need($gold[-1]==1 and ($turn==null or
+  need($gold[-1]==1 and (if $turn==null then
+    $row.exit!=0 or ($rec.requested_turns==2 and ($rec.turns|length)==1 and
+      $rec.completed_turns==0 and $first.stop!="eos" and ($first.reply_ids|clean_end(.)|not)) else
     ($row.exit==0 and ($first|.stop=="eos" and (.reply_ids|clean_end(.))) and
      [$first.user,$turn.user]==$r.turns and
      $turn.prompt_ids[:($history|length)]==$history and
      (if $r.second_suffix==null then ($turn.prompt_ids|length)>($history|length)
       else $turn.prompt_ids[($history|length):]==$r.second_suffix end) and
-     [$last[].id]==$sent and (($turn.stop=="eos")==clean_end($sent))));
+     [$last[].id]==$sent and (($turn.stop=="eos")==clean_end($sent))) end);
     "history, writer steps or EOS disagree for "+$row.id) |
   {id:$row.id,pair:$r.pair,role_pair:$r.role_pair,requested:$r.requested_order,
    fact:$r.fact,order:$r.order,wording:$r.wording,completion:$r.completion,
    turns:($rec.turns|length),used_learned:$applied,stop:$turn.stop,
    retries:(if $qr.retry!=null then 1 else ($ra.retries // 0) end),
-   first_wrong:wrong($gold;$first_ids),returned_wrong:wrong($gold;$sent),
+   first_wrong:(if $turn==null then {reason:"no_second_turn"} else wrong($gold;$first_ids) end),
+   returned_wrong:(if $turn==null then {reason:"no_second_turn"} else wrong($gold;$sent) end),
+   first_turn_stop:$first.stop,
    first_exact:($first_ids==$gold and clean_end($first_ids)),
    exact:($sent==$gold and $turn.stop=="eos"),
    first_steps:($initial|length),returned_steps:($last|length),
