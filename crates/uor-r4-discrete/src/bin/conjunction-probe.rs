@@ -1846,7 +1846,9 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
             turned_tables += 1;
         }
     }
-    let turned_differs = if turned_tables == 0 {
+    // The replies of this control are kept: they are counted against the
+    // references below.
+    let turned_read = if turned_tables == 0 {
         None
     } else {
         let (control, _) = device::read(&turned, &prompts, limit).map_err(|e| e.to_string())?;
@@ -1855,8 +1857,28 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
             .zip(&control)
             .filter(|((_, words, _), read)| *words != read.words)
             .count();
-        Some(differs)
+        Some((differs, control))
     };
+    let turned_differs = turned_read.as_ref().map(|(differs, _)| *differs);
+    // A control for the transported frame alone: the same kernel with only
+    // the step table turned by one id, every address code as it was. A form
+    // and a reply so far keyed by the frame are then met under another
+    // frame; a key that is an address code is not touched. None where no key
+    // of the reader is a frame.
+    let framed_read = if flat.steps.is_empty() {
+        None
+    } else {
+        let mut framed = flat.clone();
+        framed.steps.rotate_left(1);
+        let (control, _) = device::read(&framed, &prompts, limit).map_err(|e| e.to_string())?;
+        let differs = host
+            .iter()
+            .zip(&control)
+            .filter(|((_, words, _), read)| *words != read.words)
+            .count();
+        Some((differs, control))
+    };
+    let framed_differs = framed_read.as_ref().map(|(differs, _)| *differs);
     // A control for a pointer's stand read from the trunk: the same kernel
     // with every id given one stand code, so a stand is the nearest place the
     // word before the value stands, whatever the question token. (Turning the
@@ -2015,6 +2037,14 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
     let turn = usize::from(!shifted.is_empty());
     shifted.rotate_left(turn);
     let shifted_count = counted(gpu.iter().map(|read| &read.reply).collect(), &shifted);
+    // The two trunk controls counted as the read is: the replies the kernel
+    // wrote over the turned tables against the panel's references.
+    let turned_count = turned_read
+        .as_ref()
+        .map(|(_, control)| counted(control.iter().map(|read| &read.reply).collect(), &panel));
+    let framed_count = framed_read
+        .as_ref()
+        .map(|(_, control)| counted(control.iter().map(|read| &read.reply).collect(), &panel));
     let [host_words, gpu_words, host_ids, gpu_ids] = hashes;
     let equal = differ == [0; 3] && status[1] == 0 && no_form_unread == 0;
     // What of the trunk the tables hold, and the control over them.
@@ -2030,6 +2060,9 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "control_prompts_differ_with_one_stand_code_for_every_id": stand_merged_differs,
         "trunk_tables_turned_in_the_control": turned_tables,
         "control_prompts_differ_with_trunk_tables_turned": turned_differs,
+        "control_count_with_trunk_tables_turned": turned_count,
+        "control_prompts_differ_with_only_the_step_table_turned": framed_differs,
+        "control_count_with_only_the_step_table_turned": framed_count,
     });
     // The prompts no kept form meets, read from the ladder alone.
     let no_form = serde_json::json!({

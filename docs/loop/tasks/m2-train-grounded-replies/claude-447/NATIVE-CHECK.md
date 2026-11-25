@@ -304,3 +304,44 @@ this is not the card's "under 13 of 128 pairs" and no reply count under
 turned tables exists; five tables turned together, so it does not say which
 one matters; a renaming passes it, so it does not show the trunk takes
 part; development panels read many times.
+
+## The two trunk controls counted as replies: source and expectations (before any build)
+
+After the owner's "Build both controls". The card's controls are thresholds
+on replies; `reader-gpu` counted only prompts that differ, and had no
+control that turns the transport alone.
+
+Source (`conjunction-probe.rs`, `reader-gpu` only; no kernel or library
+change, so the kernel hash should stay `ec9f33ca9213`):
+
+- `control_count_with_trunk_tables_turned`: the replies the kernel writes
+  over the turned tables, counted against the panel's references as the
+  read itself is counted.
+- `control_prompts_differ_with_only_the_step_table_turned` and
+  `control_count_with_only_the_step_table_turned`: the same kernel with only
+  the step table turned by one id, every address code as it was; null where
+  the reader has no step table.
+
+Not built: no unit test (the command needs the GPU); the change was not
+compiled on the laptop, so a first build that fails is possible. The count
+is rows whose reply is exactly the reference; a pair count needs the fresh
+panel's grader, but fewer than 13 exact rows means fewer than 13 pairs.
+
+Plan: build v87 on wick, 94 conjunction tests, then `reader-gpu` for the
+four readers on `m2-reply512` and the twelve development panels (52 reads),
+waiting while another job holds more than 6 GB of the card.
+
+Expectations for `hwarq` on `m2-reply512`, written before the build. One
+thing read first, from row 110's reports: with every held row gone the
+ladder alone gives 34 exact rows of 512 for `hwarq`.
+
+1. All 52 reads `equal`, words hashes those of row 110 (the read itself is
+   untouched). About nine in ten.
+2. Tables turned: 512 of 512 differ as in row 111, and fewer than 13 exact
+   rows of 512. About seven in ten.
+3. Step table alone turned: 512 of 512 differ. Exact rows: I expect the
+   forms go unmet and the reply falls to the ladder, so near 34, and under
+   52 of 512 (one in ten, the card's 13 of 128 as a share). About six in
+   ten; if a form is still met under the neighbour's frame it could be
+   higher, and that would be a finding against the frame claim.
+4. Token reader: both new fields null.
