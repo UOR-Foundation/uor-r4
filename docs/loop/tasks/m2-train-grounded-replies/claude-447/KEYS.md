@@ -62,3 +62,9 @@ file the source is faulty and neither arm is a result.
 Not shown by this either way: a pointer's stand and the pair rows stay token
 ids; 42 tokens of TRAIN share an address with another, so off this panel an
 address tail can still merge rows; host only, one development panel.
+
+### Result (row 102)
+
+The first source was faulty in the loader (two older tests failed); corrected in
+`7d592337401ee7cb60dddf614fcb0a81b43672b0` and rerun (`runs/c447/tail2`). `a` 512,
+`hwa` 512, `hw` the same file as row 101's and 512. Both expectations held.
