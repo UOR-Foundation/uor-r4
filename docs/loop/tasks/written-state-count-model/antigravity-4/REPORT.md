@@ -9,7 +9,7 @@ Lab: antigravity. Item: [`written-state-count-model`](../../../roadmap/items/wri
 - **Initial Gate 2 `cuda-v3 verify-all` rejected ordinal `0` (`cuda-v3/src/main.rs`):** An off-by-one check (`i >= at` instead of `i > at` on unused-order rows) falsely rejected active order `1` (`[BOS]`) at `at = 1`. Changing `i >= at` to `i > at` (`cuda-v3` binary `1d7170d2...` -> `123df397...`, unchanged `lookup_v3.sm_89.cubin` `4c329f9f...`) resolved it; Gate 2 and Gate 4 then passed with `0` divergences across `175`, `20,821`, and `14,313` native probes.
 - **Initial Gate 4 script exited `127` after `CMP_PASS`:** Escaped quotes on the CPU `verify` line outside `bash -c` caused a shell error after both `R` and `DEV-tune` `65536` vs `65521` `cmp` checks had passed; re-running CPU `cuda-v3 verify` cleanly finished Gate 4.
 - **`compress-v3` release build warning:** Emits one benign `unused_imports` warning for `PrimeRouteKey` (used under `#[cfg(test)]`).
-- **Cold open + prefill latency on `3.891 GB` `UORKNC03` is `14.82–14.92 s`:** Up from `9.80 s` on `T=318` `UORKNC02` (`antigravity-3`) because `UORKNC03` validates `1,137,932,764` retained followers (`6.12×` more entries than `T=318`'s `185,809,857`). Warm traced CPU 128-token decode runs at `2,036–2,077 tok/s`, and greedy prose on a `count + Pick` base remains degenerate (`We need answer...`) because M2/M4 dialogue alignment and `P2`/`P3` state updates are separate milestones.
+- **Cold open + prefill latency on `3.891 GB` `UORKNC03` is `14.82–14.92 s`:** Up from `9.80 s` on `T=318` `UORKNC02` (`antigravity-3`) because `UORKNC03` validates `1,112,973,423` retained followers across `216,215,852` contexts (`3.28×` more entries than `codex-37`'s `UORKNC02` `T=318` `339,293,670` followers with order-3 unpruned, and `5.99×` more than `UORKNC03` `uniform (318,318)`'s `185,809,857`). Warm traced CPU 128-token decode runs at `2,036–2,077 tok/s`, and greedy prose on a `count + Pick` base remains degenerate (`We need answer...`) because M2/M4 dialogue alignment and `P2`/`P3` state updates are separate milestones.
 - **Scope boundary (`DEV-tune` only; `DEV-test` untouched):** This unit evaluated frozen fits only on `DEV-tune` (`1,400,045` micro-BPB). Sealed `DEV-test` was NOT opened or scored; `P1(b)` qualification awaits its own pre-registered Stage B1b single-shot `DEV-test` run.
 
 ## What changed
@@ -44,7 +44,7 @@ Lab: antigravity. Item: [`written-state-count-model`](../../../roadmap/items/wri
 | `C128` lossless `compress-v3 write` (`T=1`) | `16,459,406 B` (`eea859b5...`) | **`3,879,991 B` (`4.24×`)**, `215 ms`, cold load OK | [`c128-write.json`](evidence/gate2-c128/c128-write.json) |
 | `C128` `compress-v3 verify-v2` | `750,315` rows | `divergent_rows: 0`, `76 ms` | [`c128-verify-v2.json`](evidence/gate2-c128/c128-verify-v2.json) |
 | `C128` `cuda-v3 oracle == 65536 == 65521` | `175` targets (`finite-c1.uort.u16`) | `cmp` `0` diff, `175/175` verify `divergent_rows: 0` | [`cuda-verify-all.json`](evidence/gate2-c128/cuda-verify-all.json) |
-| `eval-v3` finite fit & finite tune | `128` EM rows; `8,193` forward rows/arm | `97` sums / `49,158` words `0` diffs (`527`, `879`) | [`finite-fit.txt`](evidence/gate2-c128/finite-fit.txt) |
+| `eval-v3` finite fit & finite tune | `128` EM rows; `8,193` forward rows/arm | `97` sums / `49,158` words `0` diffs (`527`, `879`) | [`finite-fit.txt`](evidence/gate2-c128/finite-fit.txt), [`finite-tune.json`](evidence/gate2-c128/finite-tune.json) |
 
 ### Gate 3: `148 GB` Full-`C` `UORKNC03` Histogram & Compression (`T3*=2, T_hi*=6`)
 
@@ -54,11 +54,11 @@ From [`histogram.json`](evidence/gate3-fullc/histogram.json) (`637.75 s` over `1
 |---|---:|---:|---:|
 | Lossless `(1, 1)` (`6,684,784,357` followers) | `32,864,181,714` | No | `4.51×` smaller than unpruned `148.1 GB` `UORKNC02` |
 | `asym_t3_1 (1, 6)` | `3,940,366,658` | No | `+27.4 MB` above compact cap |
-| **`asym_t3_2 (2, 6)` (Selected per SHEET §3)** | **`3,804,378,885`** | **Yes** (`-108.6 MB`) | **`1,137,932,764` followers (`6.12×` `codex-37`)** |
+| **`asym_t3_2 (2, 6)` (Selected per SHEET §3)** | **`3,804,378,885`** | **Yes** (`-108.6 MB`) | **`1,112,973,423` followers (`3.28×` `codex-37` `339,293,670`; `5.99×` `uniform (318,318)` `185,809,857`)** |
 | `uniform (6, 6)` | `3,678,693,295` | Yes | `1,081,710,361` followers |
 | `uniform (318, 318)` | `600,816,188` | Yes | **`6.51×` smaller than `UORKNC02` `T=318`** |
 
-- **`full-c.v3` write receipt ([`full-c-write.json`](evidence/gate3-fullc/full-c-write.json)):** `3,804,378,885 B` (exact byte match to `histogram.json`), `sha256: 75ccb234e669cb6b707ffe4091822a91a225e0875a0e99edf9f21f8f2ec3f233`, `406.73 s`, `verified_cold_load: true`, `1,137,932,764` retained followers (`4,079` -> `20,535,585` order-10 contexts; `3.34 B/entry`).
+- **`full-c.v3` write receipt ([`full-c-write.json`](evidence/gate3-fullc/full-c-write.json)):** `3,804,378,885 B` (exact byte match to `histogram.json`), `sha256: 75ccb234e669cb6b707ffe4091822a91a225e0875a0e99edf9f21f8f2ec3f233`, `406.73 s`, `verified_cold_load: true`, `1,112,973,423` retained followers across `216,215,852` contexts (`1` order-0 context / `4,079` followers -> `20,535,585` order-10 contexts; `3.42 B/entry`).
 
 ### Gate 4: Reserved-`R` & `DEV-tune` `cuda-v3` Feature Captures
 
@@ -102,6 +102,16 @@ From [`histogram.json`](evidence/gate3-fullc/histogram.json) (`637.75 s` over `1
 - Wick Gates 1–6 verified under [`evidence/receipts.sha256`](evidence/receipts.sha256); `scripts/pod/uor-pod status` (`0` running pods, `$0.00` spent).
 - `uor-harness check --staged`, `check --only harness.native_space_contract`, `ratchet d23|d25|d32`, `claim-wording`, `loop report --check`, `loop pr-check --local` — **PASS**.
 
+### Post-FIT Source Provenance (`FIT.md` vs `HEAD`)
+
+Five of the 23 files audited in historical pre-dispatch [`FIT.md`](FIT.md) (`7853715c...`) changed SHA-256 before `HEAD`; historical `FIT.md` / `PRE-RUN.md` / `GO.json` remain unmodified, and each delta was verified directly against Wick source (`20261125-antigravity-uorknc03/src/`):
+
+- `docs/loop/tasks/written-state-count-model/antigravity-4/cuda-v3/src/main.rs`: `6166dbd0...` -> `d9e160c2...` (Gate 2 `i >= at` -> `i > at` off-by-one fix; exact SHA-256 compiled into Wick `cuda-v3` `123df397...` for Gates 2 & 4; `lookup_v3.sm_89.cubin` unchanged `4c329f9f...`).
+- `crates/uor-r4-discrete/src/kn_ceiling/compact_lookup.rs`: `d8556645...` -> `16b1c2d0...` (pure `rustfmt --edition 2021` whitespace only; `diff -u <(rustfmt Wick_copy) HEAD` = `0` lines).
+- `crates/uor-r4-discrete/src/kn_ceiling/runtime/compact.rs`: `fe2d1f9e...` -> `a8deafe8...` (pure `rustfmt --edition 2021` whitespace only; `diff -u <(rustfmt Wick_copy) HEAD` = `0` lines).
+- `crates/uor-r4-discrete/src/kn_ceiling.rs`: `04701f61...` -> `9a2aa252...` (pure `rustfmt --edition 2021` whitespace only; `diff -u <(rustfmt Wick_copy) HEAD` = `0` lines).
+- `crates/uor-r4-discrete/src/kn_ceiling/compact_lookup/ranking_tests.rs`: `29609140...` -> `6934b404...` (`rustfmt --edition 2021` + test-only 2-line D32 tuple-destructuring rewrite `chunk[0].0` -> `let (key, _, _, _) = chunk[0];` at lines 176–177; zero runtime code changed; re-tested locally with `29/29` pass).
+
 ## Skills used
 
 - `native-space-cycle`
@@ -113,4 +123,4 @@ From [`histogram.json`](evidence/gate3-fullc/histogram.json) (`637.75 s` over `1
 
 ## Plain summary
 
-`UORKNC03` replaces flat `12 B/entry` `UORKNC02` context tables with a pure-integer lossless reversed-suffix trie codec (`crates/uor-r4-discrete/src/kn_ceiling/runtime/{compact.rs,rank.rs}`), cutting storage ~`4.2×–6.5×` with bit-identical KN interpolation across CPU and AOT `sm_89` CUDA (`0` SASS floats). Applied to Wick's `148,096,362,864 B` full-`C` `UORKNC02` under the pre-registered `(T3*=2, T_hi*=6)` rule, `full-c.v3` fits in `3,804,378,885 B` (`3.34 B/entry` across `1.138B` retained followers — `6.12×` more than `codex-37`), driving frozen `DEV-tune` `A1s` down to **`1,400,045` micro-BPB all / `1,684,543` novel** (beating `codex-37`'s `1,581,444` by `181,399` micro-BPB and beating canonical unpruned `R*` on `DEV-tune`) while serving cleanly in CPU `uor-chat` at **`3,791,956` / `3,791,064 KiB` (`3.88 GB` decimal `<= 4.000 GB`)** and `~2,036–2,077 tok/s`. Sealed `DEV-test` was untouched; Stage B1b is next.
+`UORKNC03` replaces flat `12 B/entry` `UORKNC02` context tables with a pure-integer lossless reversed-suffix trie codec (`crates/uor-r4-discrete/src/kn_ceiling/runtime/{compact.rs,rank.rs}`), cutting storage ~`4.2×–6.5×` with bit-identical KN interpolation across CPU and AOT `sm_89` CUDA (`0` SASS floats). Applied to Wick's `148,096,362,864 B` full-`C` `UORKNC02` under the pre-registered `(T3*=2, T_hi*=6)` rule, `full-c.v3` fits in `3,804,378,885 B` (`3.42 B/entry` across `1.113B` / `1,112,973,423` retained followers — `3.28×` more than `codex-37`'s `339.3M` and `5.99×` `UORKNC03` `uniform (318,318)`), driving frozen `DEV-tune` `A1s` down to **`1,400,045` micro-BPB all / `1,684,543` novel** (beating `codex-37`'s `1,581,444` by `181,399` micro-BPB and beating canonical unpruned `R*` on `DEV-tune`) while serving cleanly in CPU `uor-chat` at **`3,791,956` / `3,791,064 KiB` (`3.88 GB` decimal `<= 4.000 GB`)** and `~2,036–2,077 tok/s`. Sealed `DEV-test` was untouched; Stage B1b is next.
