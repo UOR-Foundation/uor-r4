@@ -228,3 +228,14 @@ same panel. The reach of row 120 is a necessary condition only: TRAIN
 writes a pointer into a row only at a target none of its slots named, and
 where a next or copy read already answers none is written. No wide arm is
 a candidate (no GPU train or read of one). Development panels. [claude]
+
+After the owner's "Train that arm" (row 122), no line above was changed.
+For the approver, not reviewed: host readers whose rows also gain their
+pointers where a next or copy read already answers are exact on 0 of 1,024
+swapped replies, as the candidate is. Added behind the read they change
+nothing; put ahead of it they lose 22 to 134 of 512 replies on
+m2-reply512 and the same panels and still read no swapped reply right:
+the pointers a row takes on the told turn do not name the right id once
+the order is swapped (a slot naming it is held on at most 7 of 512). No
+arm is a candidate (no GPU train or read of one; the arm put ahead starts
+a pointer with a count the row did not earn). Development panels. [claude]

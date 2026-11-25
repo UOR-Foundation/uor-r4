@@ -1346,3 +1346,74 @@ order-free update (`free`) does not take it; `with_beside` and the changed
 `HeldRow` add have no unit test of their own, the checks are the 94
 conjunction tests and the byte-equal `base`; one seed of trunk tables;
 development panels read many times, no count is a milestone number.
+
+## Pointers written beside a next or copy read: result (2026-11-25)
+
+Plan commit a6e617b95739bd728497e99870ff01885e627b12. wick host,
+`conjunction-probe-v95` (`19f65dea8a33`), `runs/c447/beside1`, limit 48,
+no GPU read. The 94 conjunction tests passed on wick with the cuda
+feature. Check passed: `base` is byte-equal to the candidate file
+`d00b5e4a1965`.
+
+Negatives first: the arm does not make one swapped reply right. Every arm
+is exact on 0 of 1,024 swapped replies, and the two arms that put the new
+pointer first lose replies the candidate has.
+
+Exact of 512 (`base`; `bs` beside; `bf` besidefirst; `bsw` beside with 64
+back and 10 ahead; `bfw` besidefirst with 64 and 10):
+
+| panel | base | bs | bf | bsw | bfw |
+|---|---|---|---|---|---|
+| m2-reply512 | 512 | 512 | 490 | 512 | 499 |
+| blind same | 512 | 512 | 462 | 512 | 378 |
+| third same | 512 | 512 | 476 | 512 | 456 |
+| blind s | 19 | 19 | 18 | 24 | 25 |
+| third s | 41 | 41 | 72 | 50 | 57 |
+| blind swapped | 0 | 0 | 0 | 0 | 0 |
+| third swapped | 0 | 0 | 0 | 0 | 0 |
+| blind untold | 0 | 0 | 0 | 0 | 0 |
+| third untold | 0 | 0 | 0 | 0 | 0 |
+| blind q | 76 | 76 | 76 | 76 | 76 |
+| third q | 16 | 16 | 16 | 16 | 16 |
+| blind qs | 11 | 11 | 11 | 11 | 11 |
+| third qs | 1 | 1 | 1 | 1 | 1 |
+
+Files: `bs` `dfef3060d366`, `bf` `02258c91f481`, `bsw` `2c7f713def47`,
+`bfw` `498627b98810`. Rows and slots saved: `base` 376,192 and 1,119,541;
+`bs` 376,192 and 1,135,335; `bf` 572,660 and 2,287,256; `bsw` 392,850 and
+1,212,537; `bfw` 649,151 and 4,396,376 (the file grows from 37 MB to 64
+and 101 MB on `bf` and `bfw`).
+
+`bs` reads every panel as `base` does and `bsw` reads every panel as row
+121's `a10b64` did: a pointer added beside a next or copy slot stays
+behind it, as the plan said it would where that slot is never wrong.
+
+`slot-trace` of blind swapped (512 replies, all leave the reference at
+the fourth id). Named there by: `base` shared next 358, own copy 116, own
+next 22, own pointer 16; `bf` shared next 348, own copy 116, own next 20,
+own pointer 16, shared pointer 12; `bfw` shared next 260, own copy 198,
+own next 14, own pointer 20, shared pointer 20. A slot naming the right
+id in the answering row: 0, 0 and 2 of 512; in another row read: 0, 0 and
+5. A pointer TRAIN's search would write at that place for the right id
+exists on 326 of 512 on each.
+
+So the pointers TRAIN writes on the told turns are not the ones that name
+the right id once the order is swapped. On the told turn a row takes the
+first three pointers that name the target, nearest question token first;
+put first in the row (`bf`, `bfw`), on swapped none of them names the
+right id on all but 7 of 512, and a next or copy slot still names the
+fourth id on 484 and 472 of 512. What those three pointers anchor on, and what they name on
+swapped, was not traced.
+
+Expectations: 1 failed (`bs` 0 of 1,024 on swapped). 2 failed both ways
+(`bfw` 0 of 1,024). 3 held: `bf` loses 22, 50 and 36 and `bfw` 13, 134
+and 56 on m2-reply512, blind same and third same. 4 held. 5 failed for
+`bs` (rows equal to `base`, 15,794 more slots) and held for the others.
+
+Not done: which pointers the row gained and what each names on swapped;
+an arm that writes every pointer that names the target, or prefers one
+anchored on the question token that tells the two facts apart; the s
+gains (`bf` 72 on third s against 41) by reply; the lost same replies by
+reply; no GPU train or read, so no arm is a candidate; `with_beside` has
+no unit test; one seed. Development panels read many times; no count here
+is a milestone number.
