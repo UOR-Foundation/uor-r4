@@ -1,0 +1,82 @@
+[
+  {
+    "arm": "native",
+    "intent": "home",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 2848,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "native",
+    "intent": "stop",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 1768,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "entry",
+    "intent": "home",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 2928,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "entry",
+    "intent": "stop",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 1768,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "eos",
+    "intent": "home",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 2312,
+    "diagnostic_eos": 56
+  },
+  {
+    "arm": "eos",
+    "intent": "stop",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 1768,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "both",
+    "intent": "home",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 2336,
+    "diagnostic_eos": 64
+  },
+  {
+    "arm": "both",
+    "intent": "stop",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 1768,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "decoy",
+    "intent": "home",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 2992,
+    "diagnostic_eos": 0
+  },
+  {
+    "arm": "decoy",
+    "intent": "stop",
+    "issued": 64,
+    "attempts": 64,
+    "steps": 1768,
+    "diagnostic_eos": 0
+  }
+]

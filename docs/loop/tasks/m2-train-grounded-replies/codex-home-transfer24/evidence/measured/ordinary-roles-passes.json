@@ -1,0 +1,94 @@
+[
+  {
+    "mode": "stock",
+    "n": 64,
+    "first_exact": 0,
+    "returned_exact": 0,
+    "retries": 64,
+    "first_steps": 1370,
+    "retry_steps": 1765,
+    "changed_retained": 0,
+    "first_errors": [
+      {
+        "offset": 0,
+        "n": 32
+      },
+      {
+        "offset": 3,
+        "n": 24
+      },
+      {
+        "offset": 4,
+        "n": 7
+      },
+      {
+        "offset": 5,
+        "n": 1
+      }
+    ],
+    "returned": [
+      {
+        "offset": 0,
+        "n": 32
+      },
+      {
+        "offset": 3,
+        "n": 24
+      },
+      {
+        "offset": 4,
+        "n": 7
+      },
+      {
+        "offset": 5,
+        "n": 1
+      }
+    ]
+  },
+  {
+    "mode": "candidate",
+    "n": 64,
+    "first_exact": 0,
+    "returned_exact": 0,
+    "retries": 64,
+    "first_steps": 1370,
+    "retry_steps": 1765,
+    "changed_retained": 0,
+    "first_errors": [
+      {
+        "offset": 0,
+        "n": 32
+      },
+      {
+        "offset": 3,
+        "n": 24
+      },
+      {
+        "offset": 4,
+        "n": 7
+      },
+      {
+        "offset": 5,
+        "n": 1
+      }
+    ],
+    "returned": [
+      {
+        "offset": 0,
+        "n": 32
+      },
+      {
+        "offset": 3,
+        "n": 24
+      },
+      {
+        "offset": 4,
+        "n": 7
+      },
+      {
+        "offset": 5,
+        "n": 1
+      }
+    ]
+  }
+]

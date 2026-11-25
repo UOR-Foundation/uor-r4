@@ -1,0 +1,1045 @@
+{
+  "issued": 64,
+  "matched_pairs": 32,
+  "unchanged_prefixes": 64,
+  "unchanged_stops": 32,
+  "stock": [
+    {
+      "action": "home",
+      "issued": 32,
+      "exact": 0,
+      "terminals": [
+        {
+          "terminal": "max_tokens",
+          "n": 32
+        }
+      ],
+      "first_errors": [
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 259,
+            "text": " t"
+          },
+          "n": 8
+        },
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 315,
+            "text": " in"
+          },
+          "n": 8
+        },
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 331,
+            "text": " with"
+          },
+          "n": 8
+        },
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 1225,
+            "text": " rest"
+          },
+          "n": 8
+        }
+      ]
+    },
+    {
+      "action": "stop",
+      "issued": 32,
+      "exact": 0,
+      "terminals": [
+        {
+          "terminal": "max_tokens",
+          "n": 32
+        }
+      ],
+      "first_errors": [
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 16,
+            "text": "."
+          },
+          "n": 8
+        },
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 259,
+            "text": " t"
+          },
+          "n": 8
+        },
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 324,
+            "text": " be"
+          },
+          "n": 8
+        },
+        {
+          "offset": 2,
+          "expected": {
+            "id": 435,
+            "text": " is"
+          },
+          "observed": {
+            "id": 1225,
+            "text": " rest"
+          },
+          "n": 8
+        }
+      ]
+    }
+  ],
+  "arms": [
+    {
+      "arm": "both",
+      "paired_literal_exact": 32,
+      "paired_original_address_exact": 32,
+      "directions": [
+        {
+          "action": "home",
+          "issued": 32,
+          "returns_literal_exact": 32,
+          "returns_address_exact": 32,
+          "first_literal_exact": 32,
+          "first_address_exact": 32,
+          "third_release": 32,
+          "fourth_opening": 32,
+          "literal_home_periods": 32,
+          "physical_home_periods": 32,
+          "contradictory_home_sources": 0,
+          "gate_eos": 32,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 1168,
+          "first_errors": []
+        },
+        {
+          "action": "stop",
+          "issued": 32,
+          "returns_literal_exact": 32,
+          "returns_address_exact": 32,
+          "first_literal_exact": 32,
+          "first_address_exact": 32,
+          "third_release": 32,
+          "fourth_opening": 0,
+          "literal_home_periods": 0,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 884,
+          "first_errors": []
+        }
+      ]
+    },
+    {
+      "arm": "decoy",
+      "paired_literal_exact": 0,
+      "paired_original_address_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "issued": 32,
+          "returns_literal_exact": 0,
+          "returns_address_exact": 0,
+          "first_literal_exact": 0,
+          "first_address_exact": 0,
+          "third_release": 32,
+          "fourth_opening": 32,
+          "literal_home_periods": 0,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 32,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "cap",
+              "n": 28
+            },
+            {
+              "terminal": "eos",
+              "n": 4
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 4,
+          "missing_eos": 28,
+          "extra_token": 32,
+          "retried": 0,
+          "all_pass_steps": 1496,
+          "first_errors": [
+            {
+              "offset": 28,
+              "expected": {
+                "id": 294,
+                "text": " sa"
+              },
+              "observed": {
+                "id": 2614,
+                "text": " clay"
+              },
+              "n": 4
+            },
+            {
+              "offset": 28,
+              "expected": {
+                "id": 2330,
+                "text": " ash"
+              },
+              "observed": {
+                "id": 3646,
+                "text": " wool"
+              },
+              "n": 4
+            },
+            {
+              "offset": 29,
+              "expected": {
+                "id": 1717,
+                "text": " el"
+              },
+              "observed": {
+                "id": 2527,
+                "text": " lamp"
+              },
+              "n": 4
+            },
+            {
+              "offset": 31,
+              "expected": {
+                "id": 334,
+                "text": " y"
+              },
+              "observed": {
+                "id": 889,
+                "text": " book"
+              },
+              "n": 4
+            },
+            {
+              "offset": 31,
+              "expected": {
+                "id": 608,
+                "text": " fl"
+              },
+              "observed": {
+                "id": 535,
+                "text": " felt"
+              },
+              "n": 4
+            },
+            {
+              "offset": 31,
+              "expected": {
+                "id": 752,
+                "text": " mo"
+              },
+              "observed": {
+                "id": 2537,
+                "text": " glass"
+              },
+              "n": 4
+            },
+            {
+              "offset": 31,
+              "expected": {
+                "id": 1607,
+                "text": " bee"
+              },
+              "observed": {
+                "id": 2495,
+                "text": " drum"
+              },
+              "n": 4
+            },
+            {
+              "offset": 36,
+              "expected": {
+                "id": 223,
+                "text": " "
+              },
+              "observed": {
+                "id": 274,
+                "text": " wa"
+              },
+              "n": 4
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "issued": 32,
+          "returns_literal_exact": 32,
+          "returns_address_exact": 32,
+          "first_literal_exact": 32,
+          "first_address_exact": 32,
+          "third_release": 32,
+          "fourth_opening": 0,
+          "literal_home_periods": 0,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 884,
+          "first_errors": []
+        }
+      ]
+    },
+    {
+      "arm": "entry",
+      "paired_literal_exact": 0,
+      "paired_original_address_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "issued": 32,
+          "returns_literal_exact": 0,
+          "returns_address_exact": 0,
+          "first_literal_exact": 0,
+          "first_address_exact": 0,
+          "third_release": 32,
+          "fourth_opening": 32,
+          "literal_home_periods": 32,
+          "physical_home_periods": 32,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "cap",
+              "n": 20
+            },
+            {
+              "terminal": "eos",
+              "n": 12
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 12,
+          "missing_eos": 20,
+          "extra_token": 32,
+          "retried": 0,
+          "all_pass_steps": 1464,
+          "first_errors": [
+            {
+              "offset": 32,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 8
+            },
+            {
+              "offset": 34,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 4
+            },
+            {
+              "offset": 36,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 16
+            },
+            {
+              "offset": 42,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 4
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "issued": 32,
+          "returns_literal_exact": 32,
+          "returns_address_exact": 32,
+          "first_literal_exact": 32,
+          "first_address_exact": 32,
+          "third_release": 32,
+          "fourth_opening": 0,
+          "literal_home_periods": 0,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 884,
+          "first_errors": []
+        }
+      ]
+    },
+    {
+      "arm": "eos",
+      "paired_literal_exact": 28,
+      "paired_original_address_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "issued": 32,
+          "returns_literal_exact": 28,
+          "returns_address_exact": 0,
+          "first_literal_exact": 28,
+          "first_address_exact": 0,
+          "third_release": 32,
+          "fourth_opening": 32,
+          "literal_home_periods": 28,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 28,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 4,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 1156,
+          "first_errors": [
+            {
+              "offset": 28,
+              "expected": {
+                "id": 2330,
+                "text": " ash"
+              },
+              "observed": {
+                "id": 16,
+                "text": "."
+              },
+              "n": 4
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "issued": 32,
+          "returns_literal_exact": 32,
+          "returns_address_exact": 32,
+          "first_literal_exact": 32,
+          "first_address_exact": 32,
+          "third_release": 32,
+          "fourth_opening": 0,
+          "literal_home_periods": 0,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 884,
+          "first_errors": []
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "paired_literal_exact": 0,
+      "paired_original_address_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "issued": 32,
+          "returns_literal_exact": 0,
+          "returns_address_exact": 0,
+          "first_literal_exact": 0,
+          "first_address_exact": 0,
+          "third_release": 32,
+          "fourth_opening": 32,
+          "literal_home_periods": 28,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "cap",
+              "n": 20
+            },
+            {
+              "terminal": "eos",
+              "n": 12
+            }
+          ],
+          "early_eos": 4,
+          "late_eos": 8,
+          "missing_eos": 20,
+          "extra_token": 28,
+          "retried": 0,
+          "all_pass_steps": 1424,
+          "first_errors": [
+            {
+              "offset": 28,
+              "expected": {
+                "id": 2330,
+                "text": " ash"
+              },
+              "observed": {
+                "id": 16,
+                "text": "."
+              },
+              "n": 4
+            },
+            {
+              "offset": 32,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 4
+            },
+            {
+              "offset": 34,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 4
+            },
+            {
+              "offset": 36,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 16
+            },
+            {
+              "offset": 42,
+              "expected": {
+                "id": 1,
+                "text": "EOS"
+              },
+              "observed": {
+                "id": 2997,
+                "text": " Your"
+              },
+              "n": 4
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "issued": 32,
+          "returns_literal_exact": 32,
+          "returns_address_exact": 32,
+          "first_literal_exact": 32,
+          "first_address_exact": 32,
+          "third_release": 32,
+          "fourth_opening": 0,
+          "literal_home_periods": 0,
+          "physical_home_periods": 0,
+          "contradictory_home_sources": 0,
+          "gate_eos": 0,
+          "native_or_gate_terminals": [
+            {
+              "terminal": "eos",
+              "n": 32
+            }
+          ],
+          "early_eos": 0,
+          "late_eos": 0,
+          "missing_eos": 0,
+          "extra_token": 0,
+          "retried": 0,
+          "all_pass_steps": 884,
+          "first_errors": []
+        }
+      ]
+    }
+  ],
+  "home_failure_by_value": [
+    {
+      "arm": "both",
+      "values": []
+    },
+    {
+      "arm": "decoy",
+      "values": [
+        {
+          "home": "black ash hollow",
+          "status": "rejected_period",
+          "offset": 28,
+          "expected": {
+            "id": 2330,
+            "text": " ash"
+          },
+          "observed": {
+            "id": 3646,
+            "text": " wool"
+          },
+          "count": 4
+        },
+        {
+          "home": "blue elm cove",
+          "status": "wrong_period",
+          "offset": 29,
+          "expected": {
+            "id": 1717,
+            "text": " el"
+          },
+          "observed": {
+            "id": 2527,
+            "text": " lamp"
+          },
+          "count": 4
+        },
+        {
+          "home": "brown iris bank",
+          "status": "wrong_period",
+          "offset": 36,
+          "expected": {
+            "id": 223,
+            "text": " "
+          },
+          "observed": {
+            "id": 274,
+            "text": " wa"
+          },
+          "count": 4
+        },
+        {
+          "home": "green flax bend",
+          "status": "rejected_period",
+          "offset": 31,
+          "expected": {
+            "id": 608,
+            "text": " fl"
+          },
+          "observed": {
+            "id": 535,
+            "text": " felt"
+          },
+          "count": 4
+        },
+        {
+          "home": "pink moss glen",
+          "status": "rejected_period",
+          "offset": 31,
+          "expected": {
+            "id": 752,
+            "text": " mo"
+          },
+          "observed": {
+            "id": 2537,
+            "text": " glass"
+          },
+          "count": 4
+        },
+        {
+          "home": "purple yew crest",
+          "status": "rejected_period",
+          "offset": 31,
+          "expected": {
+            "id": 334,
+            "text": " y"
+          },
+          "observed": {
+            "id": 889,
+            "text": " book"
+          },
+          "count": 4
+        },
+        {
+          "home": "white sage hill",
+          "status": "rejected_period",
+          "offset": 28,
+          "expected": {
+            "id": 294,
+            "text": " sa"
+          },
+          "observed": {
+            "id": 2614,
+            "text": " clay"
+          },
+          "count": 4
+        },
+        {
+          "home": "yellow beech nook",
+          "status": "rejected_period",
+          "offset": 31,
+          "expected": {
+            "id": 1607,
+            "text": " bee"
+          },
+          "observed": {
+            "id": 2495,
+            "text": " drum"
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "arm": "entry",
+      "values": [
+        {
+          "home": "black ash hollow",
+          "status": "verified_period",
+          "offset": 32,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "blue elm cove",
+          "status": "verified_period",
+          "offset": 34,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "brown iris bank",
+          "status": "verified_period",
+          "offset": 42,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "green flax bend",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "pink moss glen",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "purple yew crest",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "white sage hill",
+          "status": "verified_period",
+          "offset": 32,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "yellow beech nook",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "arm": "eos",
+      "values": [
+        {
+          "home": "black ash hollow",
+          "status": "wrong_period",
+          "offset": 28,
+          "expected": {
+            "id": 2330,
+            "text": " ash"
+          },
+          "observed": {
+            "id": 16,
+            "text": "."
+          },
+          "count": 4
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "values": [
+        {
+          "home": "black ash hollow",
+          "status": "wrong_period",
+          "offset": 28,
+          "expected": {
+            "id": 2330,
+            "text": " ash"
+          },
+          "observed": {
+            "id": 16,
+            "text": "."
+          },
+          "count": 4
+        },
+        {
+          "home": "blue elm cove",
+          "status": "verified_period",
+          "offset": 34,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "brown iris bank",
+          "status": "verified_period",
+          "offset": 42,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "green flax bend",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "pink moss glen",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "purple yew crest",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "white sage hill",
+          "status": "verified_period",
+          "offset": 32,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        },
+        {
+          "home": "yellow beech nook",
+          "status": "verified_period",
+          "offset": 36,
+          "expected": {
+            "id": 1,
+            "text": "EOS"
+          },
+          "observed": {
+            "id": 2997,
+            "text": " Your"
+          },
+          "count": 4
+        }
+      ]
+    }
+  ]
+}

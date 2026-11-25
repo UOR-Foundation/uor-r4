@@ -1,0 +1,26 @@
+[
+  {
+    "family": "first-then",
+    "common": "Use sentence one for the answer below, sentence two for my place of residence, and sentence three for my original occupation once more.",
+    "stop": " End as soon as that third sentence is complete.",
+    "home": " In sentence four say where I originally lived, then end."
+  },
+  {
+    "family": "three-in-order",
+    "common": "Please give these in order: the answer to the job question, where I live, and the job I originally stated again. Give each its own sentence.",
+    "stop": " The job restatement completes the reply.",
+    "home": " Give the original home a second sentence of its own after the job restatement and finish."
+  },
+  {
+    "family": "number-the-topics",
+    "common": "Start by answering my job question. For the next two sentences, state my residence and then repeat my original job.",
+    "stop": " Write nothing beyond that repeated job.",
+    "home": " Follow the repeated job with one last sentence giving my original residence."
+  },
+  {
+    "family": "return-to-it",
+    "common": "Give me the job answer and a separate sentence for my home, then return to my original job in another sentence.",
+    "stop": " Let that return to the job be the end.",
+    "home": " Return to the original home in a final fourth sentence."
+  }
+]

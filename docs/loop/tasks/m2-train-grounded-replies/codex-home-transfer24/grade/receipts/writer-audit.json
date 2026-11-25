@@ -1,0 +1,91 @@
+{
+  "archive_native_match": true,
+  "archive_stop_match": 5,
+  "archive_rows": 4,
+  "home": [
+    {
+      "id": "1a098c78daf5f7a743598ada18f0be1f134c005382cec4cc68020aba21210aa3",
+      "home": "black fern dale",
+      "original": 52,
+      "decoy": 37,
+      "entry_at": 33,
+      "period": 39,
+      "native_status": "wrong_period",
+      "eos_status": "wrong_period",
+      "eos_action": "native_eos",
+      "both_eos": "fourth_home_eos",
+      "decoy_status": "rejected_period"
+    },
+    {
+      "id": "63a0a41bead64b91b8e60fc94c3d93d57040a60b1d6ec91856e2768f40d0724f",
+      "home": "blue cedar bay",
+      "original": 51,
+      "decoy": 37,
+      "entry_at": 31,
+      "period": 37,
+      "native_status": "verified_period",
+      "eos_status": "verified_period",
+      "eos_action": "fourth_home_eos",
+      "both_eos": "fourth_home_eos",
+      "decoy_status": "wrong_period"
+    }
+  ],
+  "bounds": [
+    [
+      {
+        "home": "black fern dale",
+        "cap": 38,
+        "needed": 41,
+        "terminal": "cap"
+      },
+      {
+        "home": "blue cedar bay",
+        "cap": 38,
+        "needed": 39,
+        "terminal": "cap"
+      }
+    ],
+    [
+      {
+        "home": "black fern dale",
+        "cap": 39,
+        "needed": 41,
+        "terminal": "cap"
+      },
+      {
+        "home": "blue cedar bay",
+        "cap": 39,
+        "needed": 39,
+        "terminal": "eos"
+      }
+    ],
+    [
+      {
+        "home": "black fern dale",
+        "cap": 40,
+        "needed": 41,
+        "terminal": "cap"
+      },
+      {
+        "home": "blue cedar bay",
+        "cap": 40,
+        "needed": 39,
+        "terminal": "eos"
+      }
+    ],
+    [
+      {
+        "home": "black fern dale",
+        "cap": 41,
+        "needed": 41,
+        "terminal": "eos"
+      },
+      {
+        "home": "blue cedar bay",
+        "cap": 41,
+        "needed": 39,
+        "terminal": "eos"
+      }
+    ]
+  ]
+}

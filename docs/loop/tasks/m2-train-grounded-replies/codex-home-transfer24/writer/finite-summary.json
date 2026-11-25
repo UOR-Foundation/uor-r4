@@ -1,0 +1,17 @@
+{
+  "home_requests": 32,
+  "duplicate_load_byte_identical": true,
+  "stop_streams_byte_identical_to_predecessor": 5,
+  "native_stream_byte_identical_to_predecessor": true,
+  "opening_and_first_three_copies_identical": true,
+  "black_wrong_period": 4,
+  "native_aligned_through_period": 28,
+  "eos_only_aligned_through_period": 28,
+  "entry_physical": 32,
+  "both_physical_and_exact": 32,
+  "decoy_job_period_rejected": 32,
+  "cap_and_unverified_fixture": {
+    "id": "05109d41a7bc1f95b1c34a40bc72c16989f081053d277ab1d8c58a3016f7f3c2",
+    "fourth_period": 35
+  }
+}

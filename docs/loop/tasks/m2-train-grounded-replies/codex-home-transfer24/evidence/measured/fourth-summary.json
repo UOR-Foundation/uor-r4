@@ -1,0 +1,304 @@
+[
+  {
+    "arm": "both",
+    "direction": "home",
+    "issued": 32,
+    "exact": 32,
+    "address_exact": 32,
+    "physical": 32,
+    "literal_through_period": 32,
+    "retries": 0,
+    "steps": 1168,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 32
+      }
+    ]
+  },
+  {
+    "arm": "both",
+    "direction": "stop",
+    "issued": 32,
+    "exact": 32,
+    "address_exact": 32,
+    "physical": 0,
+    "literal_through_period": 0,
+    "retries": 0,
+    "steps": 884,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 32
+      }
+    ]
+  },
+  {
+    "arm": "decoy",
+    "direction": "home",
+    "issued": 32,
+    "exact": 0,
+    "address_exact": 0,
+    "physical": 0,
+    "literal_through_period": 0,
+    "retries": 0,
+    "steps": 1496,
+    "first_errors": [
+      {
+        "first": {
+          "at": 28,
+          "want": 294,
+          "got": 2614
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 28,
+          "want": 2330,
+          "got": 3646
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 29,
+          "want": 1717,
+          "got": 2527
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 31,
+          "want": 608,
+          "got": 535
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 31,
+          "want": 334,
+          "got": 889
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 31,
+          "want": 1607,
+          "got": 2495
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 31,
+          "want": 752,
+          "got": 2537
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 36,
+          "want": 223,
+          "got": 274
+        },
+        "count": 4
+      }
+    ]
+  },
+  {
+    "arm": "decoy",
+    "direction": "stop",
+    "issued": 32,
+    "exact": 32,
+    "address_exact": 32,
+    "physical": 0,
+    "literal_through_period": 0,
+    "retries": 0,
+    "steps": 884,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 32
+      }
+    ]
+  },
+  {
+    "arm": "entry",
+    "direction": "home",
+    "issued": 32,
+    "exact": 0,
+    "address_exact": 0,
+    "physical": 32,
+    "literal_through_period": 32,
+    "retries": 0,
+    "steps": 1464,
+    "first_errors": [
+      {
+        "first": {
+          "at": 32,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 8
+      },
+      {
+        "first": {
+          "at": 34,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 36,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 16
+      },
+      {
+        "first": {
+          "at": 42,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 4
+      }
+    ]
+  },
+  {
+    "arm": "entry",
+    "direction": "stop",
+    "issued": 32,
+    "exact": 32,
+    "address_exact": 32,
+    "physical": 0,
+    "literal_through_period": 0,
+    "retries": 0,
+    "steps": 884,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 32
+      }
+    ]
+  },
+  {
+    "arm": "eos",
+    "direction": "home",
+    "issued": 32,
+    "exact": 28,
+    "address_exact": 0,
+    "physical": 0,
+    "literal_through_period": 28,
+    "retries": 0,
+    "steps": 1156,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 28
+      },
+      {
+        "first": {
+          "at": 28,
+          "want": 2330,
+          "got": 16
+        },
+        "count": 4
+      }
+    ]
+  },
+  {
+    "arm": "eos",
+    "direction": "stop",
+    "issued": 32,
+    "exact": 32,
+    "address_exact": 32,
+    "physical": 0,
+    "literal_through_period": 0,
+    "retries": 0,
+    "steps": 884,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 32
+      }
+    ]
+  },
+  {
+    "arm": "native",
+    "direction": "home",
+    "issued": 32,
+    "exact": 0,
+    "address_exact": 0,
+    "physical": 0,
+    "literal_through_period": 28,
+    "retries": 0,
+    "steps": 1424,
+    "first_errors": [
+      {
+        "first": {
+          "at": 28,
+          "want": 2330,
+          "got": 16
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 32,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 34,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 4
+      },
+      {
+        "first": {
+          "at": 36,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 16
+      },
+      {
+        "first": {
+          "at": 42,
+          "want": 1,
+          "got": 2997
+        },
+        "count": 4
+      }
+    ]
+  },
+  {
+    "arm": "native",
+    "direction": "stop",
+    "issued": 32,
+    "exact": 32,
+    "address_exact": 32,
+    "physical": 0,
+    "literal_through_period": 0,
+    "retries": 0,
+    "steps": 884,
+    "first_errors": [
+      {
+        "first": null,
+        "count": 32
+      }
+    ]
+  }
+]
