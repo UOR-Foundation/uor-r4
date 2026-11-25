@@ -897,6 +897,7 @@ fn reader(args: &[String]) -> Result<(), String> {
         // The trunk tables the question forms are keyed by, from
         // `question-reader-d11 trunk-key`.
         let mut rest = None;
+        let mut rest_keys = conjunction::KEYS_ALL;
         let trunk = match args.get(16).filter(|path| !replay && path.as_str() != "-") {
             None => None,
             // `path:` or `address:` before the file keys a form a kept
@@ -905,7 +906,26 @@ fn reader(args: &[String]) -> Result<(), String> {
                 use conjunction::trunk_key::Keyed;
                 // `frame+frame:` or `address+address:` reads the reply so
                 // far, the tail and a pointer's word from the trunk as well.
-                let (by, path) = match path.split_once(':') {
+                // `/h`, `/t`, `/w` or several of the letters after it read only
+                // the reply so far, the tail or the pointer's word so.
+                let split = path
+                    .split_once(':')
+                    .map(|(head, file)| match head.split_once('/') {
+                        Some((arm, letters)) => (arm, Some(letters), file),
+                        None => (head, None, file),
+                    });
+                if let Some((_, Some(letters), _)) = split {
+                    rest_keys = 0;
+                    for letter in letters.chars() {
+                        rest_keys |= match letter {
+                            'h' => conjunction::KEY_HISTORY,
+                            't' => conjunction::KEY_TAIL,
+                            'w' => conjunction::KEY_WORD,
+                            _ => return Err(format!("{letters}: the keys are h, t and w")),
+                        };
+                    }
+                }
+                let (by, path) = match split.map(|(arm, _, file)| (arm, file)) {
                     Some(("path", file)) => (Keyed::Path, file),
                     Some(("address", file)) => (Keyed::Address, file),
                     Some(("frame+frame", file)) => {
@@ -946,6 +966,7 @@ fn reader(args: &[String]) -> Result<(), String> {
             update,
             trunk.clone(),
             rest,
+            rest_keys,
         )
         .map_err(|e| e.to_string())?;
         let train_ms = started.elapsed().as_millis() as u64;
@@ -996,6 +1017,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "codebook_sha256": codebook_sha256,
                 "trunk_key_sha256": trunk_sha256,
                 "other_keys_read_from": rest,
+                "other_keys_marks": rest.map(|_| rest_keys),
                 "class_codes": codes.iter().collect::<std::collections::BTreeSet<_>>().len(),
                 "stand": stand,
                 "open_forms": open,

@@ -672,15 +672,31 @@ pub struct Stand {
     ones: Vec<u16>,
     /// The trunk tables under `rest`.
     trunk: Option<std::sync::Arc<trunk_key::TrunkKey>>,
+    /// Which of the three are read so ([`KEY_HISTORY`], [`KEY_TAIL`],
+    /// [`KEY_WORD`]); the others stay token ids.
+    keys: u8,
 }
 
+/// The reply so far, the tail and a pointer's word, as marks of
+/// [`Asked::with_rest_keys`].
+pub const KEY_HISTORY: u8 = 1;
+pub const KEY_TAIL: u8 = 2;
+pub const KEY_WORD: u8 = 4;
+pub const KEYS_ALL: u8 = KEY_HISTORY | KEY_TAIL | KEY_WORD;
+
 impl Stand {
+    /// The key the reply so far is read from, where it is read from the
+    /// trunk.
+    fn framed(&self) -> Option<trunk_key::Keyed> {
+        self.rest.filter(|_| self.keys & KEY_HISTORY != 0)
+    }
     /// A token as the reply so far, the tail and a pointer's word hold it:
     /// its trunk code under `rest`, else itself. A token past the table has
     /// the code of token zero.
-    fn one(&self, token: u32) -> u32 {
+    fn one(&self, token: u32, key: u8) -> u32 {
         match self.ones.first() {
             None => token,
+            Some(_) if self.keys & key == 0 => token,
             Some(first) => u32::from(*self.ones.get(token as usize).unwrap_or(first)),
         }
     }
@@ -742,7 +758,8 @@ fn pointer_source(
     };
     let holds = |place: usize| match (by, before) {
         (StandBy::Pair, Some(word)) => {
-            tokens[place] == key && at.stand.one(tokens[place + reach - 1]) == u32::from(word)
+            tokens[place] == key
+                && at.stand.one(tokens[place + reach - 1], KEY_WORD) == u32::from(word)
         }
         // One place ahead the word before the value is the stand itself.
         (StandBy::Octonion, Some(_)) if reach == 1 => tokens[place] == key,
@@ -778,7 +795,8 @@ fn pointer_source(
     }
     match before {
         Some(word)
-            if by == StandBy::Latest && at.stand.one(tokens[source - 1]) != u32::from(word) =>
+            if by == StandBy::Latest
+                && at.stand.one(tokens[source - 1], KEY_WORD) != u32::from(word) =>
         {
             None
         }
@@ -797,7 +815,7 @@ impl Entry {
             0
         } else if at.stand.by == StandBy::Latest {
             let source = pointer_source(at, back, ahead, wide, None)?;
-            u16::try_from(at.stand.one(tokens[source - 1])).ok()?
+            u16::try_from(at.stand.one(tokens[source - 1], KEY_WORD)).ok()?
         } else {
             let anchor = at.start.checked_sub(1 + usize::from(back))?;
             let low = at.floor + usize::from(wide);
@@ -811,7 +829,7 @@ impl Entry {
                         && tokens[place + reach] == target
                 })?
                 + reach;
-            u16::try_from(at.stand.one(tokens[source - 1])).ok()?
+            u16::try_from(at.stand.one(tokens[source - 1], KEY_WORD)).ok()?
         };
         Some(Entry::Pointer {
             back,
@@ -1113,7 +1131,9 @@ impl History {
     /// were copied runs.
     fn address(&self, stand: &Stand) -> [u128; 2] {
         let first = self.symbols.len().saturating_sub(16);
-        if let (Some(trunk_key::Keyed::Frame), Some(trunk)) = (stand.rest, stand.trunk.as_deref()) {
+        if let (Some(trunk_key::Keyed::Frame), Some(trunk)) =
+            (stand.framed(), stand.trunk.as_deref())
+        {
             let own = self.symbols.iter().copied();
             let frame = trunk.frame(own.filter(|&symbol| symbol != Self::COPIED));
             let mut copied = 0u128;
@@ -1130,7 +1150,7 @@ impl History {
         for (place, &symbol) in self.symbols[first..].iter().enumerate() {
             let symbol = match symbol {
                 Self::COPIED => symbol,
-                token => stand.one(token),
+                token => stand.one(token, KEY_HISTORY),
             };
             let word = &mut words[place / 8];
             *word = (*word << 13) | u128::from(symbol);
@@ -1141,7 +1161,7 @@ impl History {
     /// shared row. `ahead` is the token the copy would read next.
     fn tails(&self, ahead: Option<u32>, stand: &Stand) -> (u32, Option<u32>) {
         match ahead {
-            Some(ahead) if self.copying() => (stand.one(ahead), Some(AFTER_COPY)),
+            Some(ahead) if self.copying() => (stand.one(ahead, KEY_TAIL), Some(AFTER_COPY)),
             None if self.copying() => (AFTER_COPY, None),
             _ => (AT_START, None),
         }
@@ -1381,7 +1401,16 @@ impl Asked {
     /// the forms are keyed by, before the first pass: by the frame (a single
     /// token by its step frames) or by the trunk address. None leaves them
     /// token ids.
-    pub fn with_rest(mut self, rest: Option<trunk_key::Keyed>) -> Result<Self> {
+    pub fn with_rest(self, rest: Option<trunk_key::Keyed>) -> Result<Self> {
+        self.with_rest_keys(rest, KEYS_ALL)
+    }
+    /// As [`Asked::with_rest`], for those of the three keys `keys` marks.
+    pub fn with_rest_keys(mut self, rest: Option<trunk_key::Keyed>, keys: u8) -> Result<Self> {
+        if keys == 0 || keys & !KEYS_ALL != 0 {
+            return Err(invalid(
+                "the keys read from the trunk are one to three of three",
+            ));
+        }
         let (ones, trunk) = match (rest, self.trunk.as_ref()) {
             (None, _) => (Vec::new(), None),
             (Some(_), None) => {
@@ -1398,6 +1427,7 @@ impl Asked {
             rest,
             ones,
             trunk,
+            keys: if rest.is_some() { keys } else { 0 },
             ..(*self.stand).clone()
         });
         Ok(self)
@@ -1405,16 +1435,20 @@ impl Asked {
     pub fn rest(&self) -> Option<trunk_key::Keyed> {
         self.stand.rest
     }
+    pub fn rest_keys(&self) -> u8 {
+        self.stand.keys
+    }
     /// What a file written beside a trunk names: the SHA-256 of the tables
     /// and the form key, and under [`Asked::with_rest`] of that and the key
     /// the other keys are read from.
     pub fn trunk_digest(&self) -> Option<[u8; 32]> {
         let tables = self.trunk.as_deref()?.sha256();
-        Some(Self::digest_of(tables, self.stand.rest))
+        Some(Self::digest_of(tables, self.stand.rest, self.stand.keys))
     }
     /// [`Asked::trunk_digest`] from the tables' own digest: itself where
     /// the other keys are token ids, so older files read as before.
-    pub fn digest_of(tables: [u8; 32], rest: Option<trunk_key::Keyed>) -> [u8; 32] {
+    /// The marks of the keys are named where not all three are read so.
+    pub fn digest_of(tables: [u8; 32], rest: Option<trunk_key::Keyed>, keys: u8) -> [u8; 32] {
         use sha2::Digest;
         let mark = match rest {
             None => return tables,
@@ -1426,6 +1460,9 @@ impl Asked {
         hash.update(tables);
         hash.update(b"rest");
         hash.update([mark]);
+        if keys != KEYS_ALL {
+            hash.update([keys]);
+        }
         hash.finalize().into()
     }
     /// Sets how pointers pick their stand, before the first pass. The

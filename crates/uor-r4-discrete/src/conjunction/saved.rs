@@ -343,8 +343,24 @@ impl Reader {
         trunk: Option<TrunkKey>,
     ) -> Result<(Self, Trained)> {
         Self::train_rest(
-            tokens, eligible, vocabulary, window, bos, eos, slots, orders, limit, codes, by, bind,
-            open, reads, update, trunk, None,
+            tokens,
+            eligible,
+            vocabulary,
+            window,
+            bos,
+            eos,
+            slots,
+            orders,
+            limit,
+            codes,
+            by,
+            bind,
+            open,
+            reads,
+            update,
+            trunk,
+            None,
+            super::KEYS_ALL,
         )
     }
 
@@ -369,6 +385,7 @@ impl Reader {
         update: Update,
         trunk: Option<TrunkKey>,
         rest: Option<super::trunk_key::Keyed>,
+        keys: u8,
     ) -> Result<(Self, Trained)> {
         if trunk
             .as_ref()
@@ -402,7 +419,7 @@ impl Reader {
             .with_codes(codes.to_vec())?
             .with_trunk(trunk)?
             .with_stand(by, bind)?
-            .with_rest(rest)?
+            .with_rest_keys(rest, keys)?
             .with_open_forms(open)
             .with_reads(reads);
         for run in &runs {
@@ -786,15 +803,17 @@ impl Reader {
                 let keyed = trunk.clone().keyed(by)?;
                 let tables = keyed.sha256();
                 for rest in [None, Some(Keyed::Frame), Some(Keyed::Address)] {
-                    if Asked::digest_of(tables, rest) == named {
-                        found = Some((keyed.clone(), rest));
+                    for keys in 1..=super::KEYS_ALL {
+                        if Asked::digest_of(tables, rest, keys) == named {
+                            found = Some((keyed.clone(), rest, keys));
+                        }
                     }
                 }
             }
-            let (trunk, rest) = found
-                .filter(|(trunk, _)| trunk.roots.len() == vocabulary as usize)
+            let (trunk, rest, keys) = found
+                .filter(|(trunk, _, _)| trunk.roots.len() == vocabulary as usize)
                 .ok_or_else(|| invalid("the reader file was written beside another trunk key"))?;
-            asked = asked.with_trunk(Some(trunk))?.with_rest(rest)?;
+            asked = asked.with_trunk(Some(trunk))?.with_rest_keys(rest, keys)?;
         }
 
         let form_count = input.u32()?;
@@ -910,6 +929,15 @@ mod tests {
         trunk: Option<TrunkKey>,
         rest: Option<crate::conjunction::trunk_key::Keyed>,
     ) -> Result<(Reader, Vec<Vec<u32>>)> {
+        train_keys(trunk, rest, crate::conjunction::KEYS_ALL)
+    }
+
+    /// As [`train_arm`], with only the keys `keys` marks read from the trunk.
+    fn train_keys(
+        trunk: Option<TrunkKey>,
+        rest: Option<crate::conjunction::trunk_key::Keyed>,
+        keys: u8,
+    ) -> Result<(Reader, Vec<Vec<u32>>)> {
         let [bos, eos, is, dot, what, qm, mark] = [0u32, 1, 2, 3, 4, 5, 6];
         let [no, you, grew] = [7u32, 8, 9];
         let told = |x: u32, v: u32| {
@@ -953,6 +981,7 @@ mod tests {
             Update::InOrder,
             trunk,
             rest,
+            keys,
         )?;
         // 22 replies TRAIN gives and the 13 told turns ("x IS v DOT").
         assert_eq!(trained.replies, 35);
@@ -1846,6 +1875,35 @@ mod tests {
         assert_ne!(files[1], files[2]);
         // The other keys are read from a trunk the forms are keyed by.
         assert!(train_arm(None, Some(Keyed::Frame)).is_err());
+        Ok(())
+    }
+
+    /// One, two or all three of the other keys may be read from the trunk;
+    /// the file names which, and a reader of it reads the same ones.
+    #[test]
+    fn each_of_the_other_keys_is_moved_alone_and_the_file_names_which() -> Result<()> {
+        use crate::conjunction::trunk_key::Keyed;
+        use crate::conjunction::KEYS_ALL;
+        let tables = crate::conjunction::trunk_key::tests::toy(64);
+        let mut files: Vec<Vec<u8>> = Vec::new();
+        for keys in 1..=KEYS_ALL {
+            let (reader, prompts) = train_keys(Some(tables.clone()), Some(Keyed::Frame), keys)?;
+            assert_eq!(reader.asked.rest_keys(), keys);
+            let (bytes, _) = reader.to_bytes(1);
+            let loaded = Reader::from_bytes_beside(&bytes, Some(tables.clone()))?;
+            assert_eq!(loaded.asked.rest(), Some(Keyed::Frame));
+            assert_eq!(loaded.asked.rest_keys(), keys);
+            for prompt in &prompts {
+                assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
+            }
+            let (again, _) = loaded.to_bytes(1);
+            assert_eq!(again, bytes);
+            assert!(crate::conjunction::flat::Flat::of(&loaded).is_err());
+            assert!(!files.contains(&bytes));
+            files.push(bytes);
+        }
+        assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 0).is_err());
+        assert!(train_keys(Some(tables), Some(Keyed::Frame), KEYS_ALL + 1).is_err());
         Ok(())
     }
 

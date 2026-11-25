@@ -1,0 +1,36 @@
+# claude-447: which of the three keys loses arm F's replies
+
+Arm F (row 100) reads the reply so far, the tail and a pointer's word from the
+transported frame and gives 400 of 512 exact replies on the development panel
+`m2-reply512`, where the token-keyed reader gives 512. This page is written and
+committed before any test or read of the per-key source.
+
+## What is read
+
+Host CPU on wick, the same TRAIN stream (`data/m2fmt`), the same panel, the same
+trunk tables (`data/seed1-trunk-key.json`), forms keyed by one frame in every
+arm. Development panel, no bar; nothing here can be a headline.
+
+| Arm | Probe argument | Read from the frame |
+|---|---|---|
+| h | `frame+frame/h:KEY` | the reply so far only |
+| t | `frame+frame/t:KEY` | the tail only |
+| w | `frame+frame/w:KEY` | a pointer's word only |
+| ht, hw, tw | `/ht`, `/hw`, `/tw` | two of the three |
+| htw | `frame+frame/htw:KEY` | all three: must give arm F's file and 400 |
+
+## Written before any read
+
+- h alone loses 80 to 112 of 512: the frame after the whole reply so far cannot
+  tell two replies that differ in order or in a token of the same path code.
+- t alone loses 0 to 30.
+- w alone loses 0 to 10.
+- The three alone need not add up to 112; ht is within 10 of arm F's 112.
+- htw gives the same reader digest as arm F (`8395842fad8b`) and 400. If it does
+  not, the per-key source is faulty and no arm of this page is a result.
+
+## What a result does not show
+
+Which key loses replies is not why it does: a lost reply is not traced to its
+place by this read. A pointer's stand and the pair rows stay token ids in every
+arm. One development panel, host only, same-lab work.
