@@ -66,3 +66,40 @@ having seen the first run, except this one, which I now know: the tokens of a tu
 A second fault, caught by the check and not by me: I first wrote that the header is 32 bytes.
 `inv5.sh` skipped 32 and refused, the tokens and marks differing in number. No count was made.
 The header is 64 bytes; `inv6.sh` skips 64 and is otherwise the same.
+
+## Result (third run, `inv6.sh` `56707f01…`, wick `runs/c447/inv6`, report `c34d3ab8…`)
+
+| Set | Distinct tokens | Share an address | Places they hold | Share a path code | Places they hold |
+|---|---|---|---|---|---|
+| M2's TRAIN stream, 1,637,594 tokens | 2,583 | 42 | 360,411 | 2,545 | 1,360,181 |
+| Its replies, 229,507 tokens | 2,542 | 28 | 1,478 | 2,510 | 178,065 |
+| `m2-reply512` prompts and references, 44,724 tokens | 123 | 0 | 0 | 45 | 17,280 |
+
+The work grammar's stream gives the same within a few tokens (2,585; 42; 2,547).
+
+What I wrote and what came out. Distinct tokens in TRAIN: 300 to 900 written, 2,583 counted, a
+miss. Sharing an address: 0 to 6 written, 42 counted (21 pairs), a miss. Sharing a path code,
+over half and over a third: held, at 98 in 100. The panel's tokens nearly all TRAIN's: a miss,
+74 of 123 never stand in TRAIN, and they are 74 of the 85 tokens of its references.
+
+What it says.
+
+- On the panel an address code is a renaming, one for one: no two of its 123 tokens share one.
+- In TRAIN an address merges 21 pairs. Seven are a frequent token of the wording with a rare
+  one: the four tokens of a turn's head (201, 55, 2728, 28), and 268, 970 and 1788. The other
+  fourteen are pairs of rare tokens, and those are the only pairs among reply tokens (1,478
+  places of 229,507).
+- A path code merges nearly every token with another. A key of one token read from the
+  transported frame (the tail, the word a pointer's value follows) cannot tell most tokens
+  apart. Whether that loses a reply is not known from a count.
+- The values the panel asks for are tokens TRAIN never held. They are copied, so no key that
+  must name a value could have been learned, whatever it is coded by.
+
+## The cancel rule
+
+The ORDER cancels if an address-coded reader is a renaming and no key can be read from the
+transported frame or path without losing replies on `m2-reply512`. The first half holds on the
+panel. The second does not: the question form keyed by one transported frame loses none of the
+512 (recorded, claude-443). The unit is not cancelled. It goes on with the form read from the
+frame, and with the open question of which of keys 2, 3 and 5 can follow it, which step 4
+answers by a read.
