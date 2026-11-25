@@ -194,7 +194,9 @@ __device__ Score whole_opening(const Bank &bank, const Projections &query) {
     return score;
 }
 
+#if !defined(UOR_INSTRUCTION_DEVICE_NO_MAIN) && !defined(UOR_INSTRUCTION_DEVICE_NO_FIT)
 #include "fit.cuh"
+#endif
 #include "replay.cuh"
 
 void check_packet(const HeaderWords &h, const std::vector<Example> &cases,
@@ -219,9 +221,13 @@ void check_packet(const HeaderWords &h, const std::vector<Example> &cases,
     }
 }
 
+#ifndef UOR_INSTRUCTION_DEVICE_NO_MAIN
 void run(const char *request, const char *output, const char *projection_file) {
     std::ifstream input(request, std::ios::binary);
     const HeaderWords h = read<HeaderWords>(input, 1)[0];
+#ifdef UOR_INSTRUCTION_DEVICE_NO_FIT
+    if (h.operation != REPLAY_POLICY) throw std::runtime_error("replay-only instruction device");
+#endif
     if (h.magic != PACKET || (h.operation != TRAIN && h.operation != REPLAY_POLICY) ||
         h.cases == 0 || h.cases > MAX_PACKET_CASES || h.tape_ids == 0 || h.tape_ids > MAX_TAPE ||
         h.vocabulary < 2 || h.vocabulary > (1u << 20) || h.signatures == 0 ||
@@ -257,13 +263,16 @@ void run(const char *request, const char *output, const char *projection_file) {
     checked(cudaGetLastError(), "launch independent projection");
     const auto projected_words = projected.download();
     write_new(projection_file, projected_words);
+#ifndef UOR_INSTRUCTION_DEVICE_NO_FIT
     if (h.operation == TRAIN) {
         const auto active = read<uint32_t>(input, h.active);
         if (input.peek() != std::ifstream::traits_type::eof()) {
             throw std::runtime_error("unexpected TRAIN trailer");
         }
         train(h, cases, active, projected_words, d_cases, projected, output);
-    } else {
+    } else
+#endif
+    {
         const auto banks = read<Bank>(input, BANKS);
         const auto routes = read<RouteWords>(input, LABELS);
         const auto source_rows = read<Row>(input, h.rows);
@@ -273,8 +282,10 @@ void run(const char *request, const char *output, const char *projection_file) {
         replay(h, d_cases, d_tape, d_signatures, projected, banks, routes, source_rows, output);
     }
 }
+#endif
 } // namespace instruction
 
+#ifndef UOR_INSTRUCTION_DEVICE_NO_MAIN
 int main(int argc, char **argv) {
     try {
         if (argc != 4) {
@@ -291,3 +302,4 @@ int main(int argc, char **argv) {
         return 1;
     }
 }
+#endif

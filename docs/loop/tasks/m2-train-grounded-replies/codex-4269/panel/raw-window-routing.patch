@@ -1,0 +1,19 @@
+--- raw.jq
++++ raw.jq
+@@ -29,11 +29,14 @@
+        else $r.admission==null and $r.admitted end) and
+       ($r.admitted or ($role.fallback and $role.steps==[] and $r.opening==null)) and
+       ($role.instruction!=null or ($r.opening==null and $role.steps==[])) and
+-      ($r.mode!="legacy" or ($r.opening==null and ($r.release_reached|not) and $r.released==null)) and
++      ($r.window_entry==null or ($r.window_entry=="native" or $r.window_entry=="ordered" or $r.window_entry=="permuted")) and
++      ($r.ending_locator==null or ($r.ending_locator=="unrestricted" or $r.ending_locator=="end" or $r.ending_locator=="start")) and
++      all($r.admission_slot,$r.opening_slot; .==null or word) and
++      ($r.mode!="legacy" or $r.window_entry!=null or ($r.opening==null and ($r.release_reached|not) and $r.released==null)) and
+       ($r.verified_first_copy==(if $first_release!=null then $first_copy.candidate else null end)) and
+       ($r.released==null or $r.release_reached) and
+       (if $r.release_reached then
+-         $r.opening!=null and $r.verified_first_copy!=null and
++         ($r.opening!=null or $r.ending_locator!=null) and $r.verified_first_copy!=null and
+          any($role.steps[]; .before.completed==2 and .state.completed==3)
+        else true end);
+       "routing claim disagrees with the ordinary admission, opening or authenticated release")

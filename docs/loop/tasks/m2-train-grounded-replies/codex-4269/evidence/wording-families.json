@@ -1,0 +1,152 @@
+{
+  "panel": "held",
+  "arms": [
+    {
+      "arm": "previous",
+      "families": [
+        {
+          "family": "catalogue",
+          "grounded": 64,
+          "exact": 16,
+          "first_role_pairs": 32,
+          "strict_first_role": 12,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 0,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "noticeboard",
+          "grounded": 64,
+          "exact": 20,
+          "first_role_pairs": 32,
+          "strict_first_role": 16,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 0,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "placard",
+          "grounded": 64,
+          "exact": 16,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 0,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "rehearsal",
+          "grounded": 64,
+          "exact": 12,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 0,
+          "strict_ending": 0,
+          "strict_admission": 0
+        }
+      ]
+    },
+    {
+      "arm": "ordered-all",
+      "families": [
+        {
+          "family": "catalogue",
+          "grounded": 64,
+          "exact": 20,
+          "first_role_pairs": 32,
+          "strict_first_role": 8,
+          "both_role_replies_exact": 4,
+          "both_ending_releases": 20,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "noticeboard",
+          "grounded": 64,
+          "exact": 16,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 16,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "placard",
+          "grounded": 64,
+          "exact": 0,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 0,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "rehearsal",
+          "grounded": 64,
+          "exact": 12,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 12,
+          "strict_ending": 0,
+          "strict_admission": 0
+        }
+      ]
+    },
+    {
+      "arm": "permuted-all",
+      "families": [
+        {
+          "family": "catalogue",
+          "grounded": 64,
+          "exact": 16,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 8,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "noticeboard",
+          "grounded": 64,
+          "exact": 20,
+          "first_role_pairs": 32,
+          "strict_first_role": 12,
+          "both_role_replies_exact": 4,
+          "both_ending_releases": 20,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "placard",
+          "grounded": 64,
+          "exact": 16,
+          "first_role_pairs": 32,
+          "strict_first_role": 8,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 8,
+          "strict_ending": 0,
+          "strict_admission": 0
+        },
+        {
+          "family": "rehearsal",
+          "grounded": 64,
+          "exact": 16,
+          "first_role_pairs": 32,
+          "strict_first_role": 0,
+          "both_role_replies_exact": 0,
+          "both_ending_releases": 16,
+          "strict_ending": 0,
+          "strict_admission": 0
+        }
+      ]
+    }
+  ]
+}

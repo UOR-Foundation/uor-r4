@@ -14,6 +14,8 @@ use crate::{
 };
 
 pub mod instruction;
+pub mod window_pair;
+pub mod window_policy;
 
 use instruction::{feature_distance, Decision, Feature, Features, Mode, Policy, Routing};
 
@@ -27,6 +29,7 @@ pub const MAX_ROWS: usize = 8192;
 pub const MAX_GROUP_ROWS: usize = 512;
 const MAGIC: &[u8; 8] = b"UORACT01";
 const ROUTING_MAGIC: &[u8; 8] = b"UORACT02";
+const WINDOW_MAGIC: &[u8; 8] = b"UORACT03";
 const HEADER_BYTES: usize = 20;
 const ROW_BYTES: usize = 92;
 
@@ -453,6 +456,19 @@ impl Reader {
         self.routing.as_ref().map(|routing| &routing.policy)
     }
 
+    pub fn with_window_policy(mut self, windows: window_policy::WindowPolicy) -> Result<Self> {
+        let routing = self
+            .routing
+            .as_mut()
+            .ok_or_else(|| invalid("missing instruction routes"))?;
+        routing.set_windows(windows)?;
+        Ok(self)
+    }
+
+    pub fn window_policy(&self) -> Option<&window_policy::WindowPolicy> {
+        self.routing.as_ref()?.windows.as_ref()
+    }
+
     pub fn vocabulary(&self) -> u32 {
         self.vocabulary
     }
@@ -640,6 +656,13 @@ impl Reader {
             write_u32(&mut routed, [bytes.len() as u32]);
             routed.append(&mut bytes);
             routing.policy.write(&mut routed);
+            if let Some(windows) = &routing.windows {
+                let mut outer = WINDOW_MAGIC.to_vec();
+                write_u32(&mut outer, [routed.len() as u32]);
+                outer.append(&mut routed);
+                windows.write(&mut outer);
+                return outer;
+            }
             bytes = routed;
         }
         bytes
@@ -680,6 +703,19 @@ impl Reader {
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
+        if let Some(mut outer) = bytes.strip_prefix(WINDOW_MAGIC) {
+            let len = read_u32(&mut outer)? as usize;
+            let (core, extra) = outer
+                .split_at_checked(len)
+                .ok_or_else(|| invalid("truncated instruction routing words"))?;
+            if !core.starts_with(ROUTING_MAGIC) {
+                return Err(invalid(
+                    "window reader requires the instruction routing carrier",
+                ));
+            }
+            return Self::from_bytes(core)?
+                .with_window_policy(window_policy::WindowPolicy::read(extra)?);
+        }
         if let Some(mut routed) = bytes.strip_prefix(ROUTING_MAGIC) {
             let len = read_u32(&mut routed)? as usize;
             let (legacy, policy) = routed

@@ -1,4 +1,9 @@
 //! Bounded Cl(0,6) instruction reads over the unchanged joint writer.
+pub mod ending_locator;
+use super::{
+    window_pair,
+    window_policy::{Entry, WindowPolicy},
+};
 use serde::{Deserialize, Serialize};
 
 use super::{
@@ -105,7 +110,15 @@ impl Bank {
         includes: impl Fn(u32) -> bool,
         label: impl Fn(u32) -> L,
     ) -> Option<Match> {
-        let windows = features.windows(self.width);
+        self.select_grouped_windows(features.windows(self.width), includes, label)
+    }
+
+    fn select_grouped_windows<L: Eq>(
+        &self,
+        windows: &[Feature],
+        includes: impl Fn(u32) -> bool,
+        label: impl Fn(u32) -> L,
+    ) -> Option<Match> {
         let mut winner: Option<Match> = None;
         let mut tied = false;
         for prototype in &self.prototypes {
@@ -305,6 +318,7 @@ fn bounded_count(bytes: &mut &[u8], maximum: u32) -> Result<usize> {
 #[derive(Clone, Debug)]
 pub(super) struct Routing {
     pub policy: Policy,
+    pub windows: Option<WindowPolicy>,
     first_actions: Vec<Action>,
 }
 
@@ -381,7 +395,38 @@ impl Routing {
         Ok(Self {
             policy,
             first_actions,
+            windows: None,
         })
+    }
+
+    pub fn set_windows(&mut self, windows: WindowPolicy) -> Result<()> {
+        let phases = &self.policy.released;
+        if self.policy.mode != Mode::Legacy
+            || !self.policy.learned_admission
+            || !windows.admission.validate([DEFER, ADMIT])
+            || !windows.role.validate([0, 2])
+            || self.first_actions.len() != 4
+            || phases.len() != 2
+            || self.first_actions[0] != self.first_actions[1]
+            || self.first_actions[2] != self.first_actions[3]
+            || self.first_actions[0] == self.first_actions[2]
+            || phases.iter().enumerate().any(|(i, p)| {
+                p.opening != (2 * i) as u32
+                    || p.bank.width != ending_locator::WIDTH
+                    || (0..2).any(|j| {
+                        !p.bank
+                            .prototypes
+                            .iter()
+                            .any(|pt| pt.target == (2 * i + j) as u32)
+                    })
+            })
+        {
+            return Err(invalid(
+                "paired instruction carrier has incompatible source or release rows",
+            ));
+        }
+        self.windows = Some(windows);
+        Ok(())
     }
 
     fn opening(&self, features: &Features) -> Option<Match> {
@@ -399,6 +444,14 @@ impl Routing {
     }
 
     pub fn widths(&self) -> u32 {
+        if let Some(windows) = &self.windows {
+            let entry_width = if windows.entry == Entry::Native {
+                self.policy.admission.width
+            } else {
+                1
+            };
+            return (1 << entry_width) | (1 << ending_locator::WIDTH);
+        }
         let admission = if self.policy.learned_admission {
             1 << self.policy.admission.width
         } else {
@@ -438,14 +491,36 @@ impl Routing {
     }
 
     pub fn read<'a>(&'a self, features: Option<&'a Features>, has_source: bool) -> Read<'a> {
-        let admission = features
-            .filter(|_| self.policy.learned_admission)
-            .and_then(|features| self.policy.admission.select(features));
+        let paired = self
+            .windows
+            .as_ref()
+            .and_then(|w| Some((w, w.entry.pairs()?)));
+        let query = |bank: &window_pair::Bank, mode| bank.select(features?.windows(1), mode);
+        let convert = |m: window_pair::Match| Match {
+            target: m.target,
+            distance: m.distance,
+            votes: m.votes,
+        };
+        let admission_pair = paired.and_then(|(w, mode)| query(&w.admission, mode));
+        let admission = if paired.is_some() {
+            admission_pair.map(convert)
+        } else {
+            features
+                .filter(|_| self.policy.learned_admission)
+                .and_then(|f| self.policy.admission.select(f))
+        };
         let admitted = !self.policy.learned_admission
             || admission.is_some_and(|selected| selected.target == ADMIT);
-        let opening = features
+        let opening_pair = paired
             .filter(|_| admitted && has_source)
-            .and_then(|features| self.opening(features));
+            .and_then(|(w, mode)| query(&w.role, mode));
+        let opening = if paired.is_some() {
+            opening_pair.map(convert)
+        } else {
+            features
+                .filter(|_| admitted && has_source)
+                .and_then(|f| self.opening(f))
+        };
         Read {
             routing: self,
             features,
@@ -459,6 +534,10 @@ impl Routing {
                 verified_first_copy: None,
                 release_reached: false,
                 released: None,
+                window_entry: self.windows.as_ref().map(|w| w.entry),
+                ending_locator: self.windows.as_ref().map(|w| w.ending),
+                admission_slot: admission_pair.map(|m| m.slot),
+                opening_slot: opening_pair.map(|m| m.slot),
             },
         }
     }
@@ -491,6 +570,19 @@ impl Read<'_> {
         if step.state.completed != RELEASED_SPANS {
             return None;
         }
+        if let Some(windows) = &self.routing.windows {
+            let first = self.decision.verified_first_copy?;
+            let phase = self
+                .routing
+                .policy
+                .released
+                .iter()
+                .find(|p| self.routing.first_actions[p.opening as usize] == first.action)?;
+            self.decision.release_reached = true;
+            let released = windows.ending.select(&phase.bank, self.features?);
+            self.decision.released = released;
+            return released.map(|matched| self.routing.key(matched));
+        }
         let opening = self.decision.opening?;
         let first = self.decision.verified_first_copy?;
         if self.routing.first_actions.get(opening.target as usize) != Some(&first.action) {
@@ -515,6 +607,14 @@ pub struct Decision {
     /// A release can be reached with no unambiguous route match.
     pub release_reached: bool,
     pub released: Option<Match>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub window_entry: Option<Entry>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ending_locator: Option<ending_locator::Locator>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub admission_slot: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opening_slot: Option<u32>,
 }
 
 #[cfg(test)]

@@ -1,0 +1,19 @@
+{
+  "archive": "/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-window-pair-ending-archive",
+  "dataset": "plexpool/uor-r4-corpus",
+  "manifest_sha256": "36cce155f169c46a787611731c72ab09019eb68f711862f68dcba6abadb1321e",
+  "files": 49433,
+  "logical_payload_bytes": 3956028753,
+  "manifest_verified": true,
+  "source_model_supplemental_hardlinks_verified": true,
+  "pending_physical_wick": {
+    "capture_utc": "2026-11-25T19:27:41Z",
+    "host": "Wick",
+    "physical_queue": "pending",
+    "command_exits_0": 0,
+    "total_legs": 21,
+    "replication_archive": "20261125-codex-window-pair-ending-wick-replication",
+    "supplemental_host": "Vast RTX 4090",
+    "supplemental_already_qualified": true
+  }
+}
