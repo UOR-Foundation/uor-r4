@@ -1934,19 +1934,20 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
     verdant_plan: async ({ op, args = [], input, auto_init = true } = {}) => {
       const res = await runVerdantPlanInCore({ op, args, input, autoInit: auto_init, appId });
       if (!res?.ok) return res;
-      const { written_files: rawWrittenFiles, ...summary } = res;
+      const { written_files: rawWrittenFiles, deleted_files: rawDeletedFiles, ...summary } = res;
       const writtenEntries = Object.entries(rawWrittenFiles || {});
-      const deletedList = Array.isArray(res.deleted_files) ? res.deleted_files : [];
+      const deletedList = Array.isArray(rawDeletedFiles) ? rawDeletedFiles : [];
       if (!appId || !isBuildMode) {
         return {
           ...summary,
           readOnly: true,
           applied: false,
           written_paths: writtenEntries.map(([p]) => p),
+          deleted_paths: deletedList,
         };
       }
       if (!writtenEntries.length && !deletedList.length) {
-        return { ...summary, applied: true, updatedFiles: false, written_paths: [] };
+        return { ...summary, applied: true, updatedFiles: false, written_paths: [], deleted_paths: [] };
       }
       const writes = writtenEntries.map(([rawPath, content]) => ({
         path: cleanWorkspacePath(rawPath, false),
@@ -1974,10 +1975,13 @@ const VERDANT_PLAN_OPS = new Set([
   "record-decision",
   "propose-encoding",
   "stage-bindings",
+  "stage-mappings",
+  "stage-matrix",
   "stage-encodings",
   "stage-admissions",
   "stage-decisions",
   "admit-encoding",
+  "merge-gate",
   "ingest-index",
   "read-xml",
   "read-xsd",
@@ -1996,7 +2000,15 @@ async function runVerdantPlanInCore({ op, args = [], input, autoInit = true, app
   }
   const c = await coreReady;
   const extraArgs = Array.isArray(args) ? args.map((a) => String(a ?? "")) : [];
-  const referencedPaths = new Set(extraArgs.map((a) => a.replace(/^\/+/, "")));
+  const referencedPaths = new Set(
+    extraArgs.map((a) =>
+      a
+        .replace(/\\/g, "/")
+        .replace(/^\/workspace\/?/, "")
+        .replace(/^(\.\/)+/, "")
+        .replace(/^\/+/, ""),
+    ),
+  );
   const files = {};
   if (appId != null) {
     for (const rel of await filesOf(appId)) {

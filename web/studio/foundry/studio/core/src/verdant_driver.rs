@@ -23,8 +23,11 @@ const MAX_FILES: usize = 256;
 const MAX_FILE_BYTES: usize = 64 * 1024;
 const MAX_INLINE_INPUT_BYTES: usize = 64 * 1024;
 const MAX_TOTAL_VFS_BYTES: usize = 512 * 1024;
+const MAX_LINES: usize = 512;
+const MAX_CSV_LINES: usize = 1024;
 const MAX_NESTING_DEPTH: usize = 48;
 const MAX_STRUCTURAL_ITEMS: usize = 400;
+const MAX_XML_ATTRS: usize = 256;
 const PROVENANCE_RAW: &str = include_str!("verdant_provenance.json");
 
 struct VirtualFs {
@@ -80,8 +83,11 @@ impl VirtualFs {
             }
             let check_complexity = norm.ends_with(".json")
                 || norm.ends_with(".jsonl")
+                || norm.ends_with(".toml")
+                || norm.ends_with(".csv")
                 || norm.ends_with(".xml")
                 || norm.ends_with(".xsd")
+                || norm.ends_with(".lex.tex")
                 || arg_paths.contains(&norm);
             if check_complexity {
                 validate_content_complexity(content.as_bytes(), Some(&norm))
@@ -529,6 +535,29 @@ impl VirtualFs {
                 .filter(|d| *d == &from || d.starts_with(&from_prefix))
                 .cloned()
                 .collect();
+            for old_dir in &moving_dirs {
+                if old_dir != &from {
+                    if let Some(suffix) = old_dir.strip_prefix(&from_prefix) {
+                        let new_dir = format!("{to}/{suffix}");
+                        if self.files.contains_key(&new_dir) || self.ancestor_file(&new_dir).is_some()
+                        {
+                            return HandleOutcome::Continue(Event::C2(Err(failure_permission(
+                                "destination subdirectory conflicts with existing file",
+                            ))));
+                        }
+                    }
+                }
+            }
+            for old_path in &moving_files {
+                if let Some(suffix) = old_path.strip_prefix(&from_prefix) {
+                    let new_path = format!("{to}/{suffix}");
+                    if self.is_dir(&new_path) || self.ancestor_file(&new_path).is_some() {
+                        return HandleOutcome::Continue(Event::C2(Err(failure_permission(
+                            "destination file conflicts with existing directory",
+                        ))));
+                    }
+                }
+            }
             self.ensure_ancestors(&to);
             self.dirs.insert(to.clone());
             for old_dir in moving_dirs {
@@ -631,80 +660,82 @@ fn normalize_path(raw: &str) -> Result<String, &'static str> {
     Ok(parts.join("/"))
 }
 
-fn validate_content_complexity(bytes: &[u8], path_hint: Option<&str>) -> Result<(), String> {
-    let mut in_string = false;
-    let mut escape = false;
-    let mut json_depth: usize = 0;
-    let mut line_struct_items: usize = 0;
+fn validate_content_complexity(raw_bytes: &[u8], path_hint: Option<&str>) -> Result<(), String> {
+    let bytes = raw_bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(raw_bytes);
+    let first_non_ws = bytes.iter().copied().find(|b| !b.is_ascii_whitespace());
 
-    let mut is_jsonl = path_hint.is_some_and(|p| p.ends_with(".jsonl"));
-    if !is_jsonl && bytes.contains(&b'\n') {
-        // Treat multi-line inputs starting with '{' cleanly when checking line-wise JSONL records.
-        let trimmed = bytes
-            .iter()
-            .copied()
-            .skip_while(|b| b.is_ascii_whitespace())
-            .next();
-        if trimmed == Some(b'{') {
-            is_jsonl = true;
-        }
-    }
-
-    for &b in bytes {
-        if in_string {
-            if escape {
-                escape = false;
-            } else if b == b'\\' {
-                escape = true;
-            } else if b == b'"' {
-                in_string = false;
-            }
-            continue;
-        }
-        match b {
-            b'"' => in_string = true,
-            b'{' | b'[' => {
-                json_depth += 1;
-                if json_depth > MAX_NESTING_DEPTH {
-                    return Err(format!(
-                        "nesting depth exceeds limit ({MAX_NESTING_DEPTH})"
-                    ));
-                }
-                line_struct_items += 1;
-                if line_struct_items > MAX_STRUCTURAL_ITEMS {
-                    return Err(format!(
-                        "structural item count exceeds limit ({MAX_STRUCTURAL_ITEMS})"
-                    ));
-                }
-            }
-            b'}' | b']' => {
-                json_depth = json_depth.saturating_sub(1);
-            }
-            b',' => {
-                line_struct_items += 1;
-                if line_struct_items > MAX_STRUCTURAL_ITEMS {
-                    return Err(format!(
-                        "structural item count exceeds limit ({MAX_STRUCTURAL_ITEMS})"
-                    ));
-                }
-            }
-            b'\n' if is_jsonl && json_depth == 0 => {
-                line_struct_items = 0;
-            }
-            _ => {}
-        }
-    }
-
-    // Bound XML/XSD unclosed element nesting & tag counts (`f232` recurses per sibling/level).
+    let is_csv = path_hint.is_some_and(|p| p.ends_with(".csv"));
+    let is_toml = path_hint.is_some_and(|p| p.ends_with(".toml"));
     let is_xml_like = path_hint.is_some_and(|p| p.ends_with(".xml") || p.ends_with(".xsd"))
-        || bytes
-            .iter()
-            .copied()
-            .find(|b| !b.is_ascii_whitespace())
-            .is_some_and(|b| b == b'<');
+        || (!is_csv && !is_toml && first_non_ws == Some(b'<'));
+    let is_jsonl = path_hint.is_some_and(|p| p.ends_with(".jsonl"))
+        || (!is_csv && !is_toml && !is_xml_like && bytes.contains(&b'\n') && first_non_ws == Some(b'{'));
+    let is_json_like = path_hint.is_some_and(|p| p.ends_with(".json") || p.ends_with(".jsonl"))
+        || (!is_csv && !is_xml_like && matches!(first_non_ws, Some(b'{') | Some(b'[')));
+
+    let line_limit = if is_csv { MAX_CSV_LINES } else { MAX_LINES };
+    let line_count = bytes.iter().filter(|&&b| b == b'\n').count() + 1;
+    if line_count > line_limit {
+        return Err(format!("line count exceeds limit ({line_limit})"));
+    }
+
+    if is_json_like {
+        let mut in_string = false;
+        let mut escape = false;
+        let mut json_depth: usize = 0;
+        let mut line_struct_items: usize = 0;
+
+        for &b in bytes {
+            if in_string {
+                if escape {
+                    escape = false;
+                } else if b == b'\\' {
+                    escape = true;
+                } else if b == b'"' {
+                    in_string = false;
+                }
+                continue;
+            }
+            match b {
+                b'"' => in_string = true,
+                b'{' | b'[' => {
+                    json_depth += 1;
+                    if json_depth > MAX_NESTING_DEPTH {
+                        return Err(format!(
+                            "nesting depth exceeds limit ({MAX_NESTING_DEPTH})"
+                        ));
+                    }
+                    line_struct_items += 1;
+                    if line_struct_items > MAX_STRUCTURAL_ITEMS {
+                        return Err(format!(
+                            "structural item count exceeds limit ({MAX_STRUCTURAL_ITEMS})"
+                        ));
+                    }
+                }
+                b'}' | b']' => {
+                    json_depth = json_depth.saturating_sub(1);
+                }
+                b',' => {
+                    line_struct_items += 1;
+                    if line_struct_items > MAX_STRUCTURAL_ITEMS {
+                        return Err(format!(
+                            "structural item count exceeds limit ({MAX_STRUCTURAL_ITEMS})"
+                        ));
+                    }
+                }
+                b'\n' if is_jsonl && json_depth == 0 => {
+                    line_struct_items = 0;
+                }
+                _ => {}
+            }
+        }
+    }
+
+    // Bound XML/XSD unclosed element nesting, tag count (`f232`), and attribute count (`f330`).
     if is_xml_like {
         let mut xml_depth: usize = 0;
         let mut xml_tags: usize = 0;
+        let mut xml_attrs: usize = 0;
         let mut i = 0;
         while i < bytes.len() {
             if bytes[i] == b'<' {
@@ -729,12 +760,33 @@ fn validate_content_complexity(bytes: &[u8], path_hint: Option<&str>) -> Result<
                 if bytes.get(i + 1) == Some(&b'/') {
                     xml_depth = xml_depth.saturating_sub(1);
                 } else if !matches!(bytes.get(i + 1), Some(b'?') | Some(b'!')) {
-                    // Find matching '>' to check for self-closing `/>`.
                     let mut j = i + 1;
-                    while j < bytes.len() && bytes[j] != b'>' {
+                    let mut quote: Option<u8> = None;
+                    let mut prev_non_ws = bytes[i];
+                    while j < bytes.len() {
+                        let b = bytes[j];
+                        if let Some(q) = quote {
+                            if b == q {
+                                quote = None;
+                            }
+                        } else if b == b'"' || b == b'\'' {
+                            quote = Some(b);
+                        } else if b == b'=' {
+                            xml_attrs += 1;
+                            if xml_attrs > MAX_XML_ATTRS {
+                                return Err(format!(
+                                    "XML attribute count exceeds limit ({MAX_XML_ATTRS})"
+                                ));
+                            }
+                        } else if b == b'>' {
+                            break;
+                        }
+                        if !b.is_ascii_whitespace() {
+                            prev_non_ws = b;
+                        }
                         j += 1;
                     }
-                    let self_closing = j > i + 1 && bytes[j - 1] == b'/';
+                    let self_closing = j < bytes.len() && j > i + 1 && prev_non_ws == b'/';
                     if !self_closing {
                         xml_depth += 1;
                         if xml_depth > MAX_NESTING_DEPTH {

@@ -700,7 +700,10 @@ test('Stage A2 r4-agent-loop and host wire verdant_plan while preserving clean H
   assert.match(hostSrc, /verdant_plan:\s*async/);
   assert.match(hostSrc, /verdantPlan:\s*\(/);
   assert.match(hostSrc, /BARE_TOOL_PROMPT_RE[\s\S]*verdant_plan/);
-  assert.match(hostSrc, /const \{ written_files: rawWrittenFiles, \.\.\.summary \} = res;/);
+  assert.match(hostSrc, /const \{ written_files: rawWrittenFiles, deleted_files: rawDeletedFiles, \.\.\.summary \} = res;/);
+  assert.match(hostSrc, /"stage-mappings"/);
+  assert.match(hostSrc, /"stage-matrix"/);
+  assert.match(hostSrc, /"merge-gate"/);
 });
 
 test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end-to-end', async () => {
@@ -859,4 +862,44 @@ test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end
     auto_init: true,
   });
   assert.equal(deepJsonRes.ok, false);
+
+  const newlineBomb = runCore({
+    op: 'verdant-studio',
+    args: ['admit'],
+    inline_input: '\n'.repeat(10000),
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(newlineBomb.ok, false);
+
+  const manyAttrs = Array.from({ length: 300 }, (_, i) => `a${i}="1"`).join(' ');
+  const xmlAttrsRes = runCore({
+    op: 'verdant-studio',
+    args: ['read-xml'],
+    inline_input: `<r ${manyAttrs}/>`,
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(xmlAttrsRes.ok, false);
+
+  const bomXmlRes = runCore({
+    op: 'verdant-studio',
+    args: ['read-xml', 'evil.txt'],
+    files: { 'evil.txt': '\ufeff' + '<a>'.repeat(5000) },
+    auto_init: true,
+  });
+  assert.equal(bomXmlRes.ok, false);
+
+  const csvRows = ['id,domain,name,owner,phases,scope,adoption,adoption_code,source'];
+  for (let i = 0; i < 65; i += 1) {
+    csvRows.push(`STD-${String(i).padStart(3, '0')},ui,Rule ${i},casey,p1,studio,adopted,A,doc`);
+  }
+  const csvRes = runCore({
+    op: 'verdant-studio',
+    args: ['ingest-index'],
+    inline_input: csvRows.join('\n'),
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(csvRes.ok, true, `65-row ingest-index CSV failed: ${JSON.stringify(csvRes)}`);
 });
