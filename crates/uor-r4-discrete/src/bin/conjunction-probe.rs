@@ -1848,14 +1848,7 @@ fn form_census(args: &[String]) -> Result<(), String> {
     if mask.len() != tokens.len() || mask.iter().any(|&bit| bit > 1) {
         return Err("the mask must hold one 0 or 1 for each token".into());
     }
-    // One reply is one run of adjacent targets, as TRAIN takes them.
-    let mut runs: Vec<[usize; 2]> = Vec::new();
-    for position in (0..mask.len()).filter(|&place| mask[place] == 1) {
-        match runs.last_mut() {
-            Some(run) if run[1] == position => run[1] = position + 1,
-            _ => runs.push([position, position + 1]),
-        }
-    }
+    let eligible: Vec<usize> = (0..mask.len()).filter(|&place| mask[place] == 1).collect();
     let ids: Vec<u32> = match args.get(6) {
         None => Vec::new(),
         Some(text) => text
@@ -1863,7 +1856,7 @@ fn form_census(args: &[String]) -> Result<(), String> {
             .map(|id| id.parse::<u32>().map_err(|e| format!("{id}: {e}")))
             .collect::<Result<_, _>>()?,
     };
-    let census = reader.asked.form_census(&tokens, &runs, &ids);
+    let census = reader.asked.form_census(&tokens, &eligible, &ids);
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-form-census/1",
         "tokens": tokens.len(),

@@ -1867,12 +1867,14 @@ impl Asked {
     }
     /// The kept forms against a TRAIN stream, for a trace. A reply is
     /// written under the first [`FORMS_HELD`] kept forms of its turn, of each
-    /// kind; `runs` are the replies (`[start, end]` each). By kind and gap:
-    /// the forms kept, those that hold no row, and of those the forms every
+    /// kind; the replies are those TRAIN makes of the targets `eligible`
+    /// ([`trained::replies`]: runs of adjacent targets and told turns' EOS).
+    /// By kind and gap: the forms kept, those that hold no row, and of those the forms every
     /// TRAIN turn meets past the first [`FORMS_HELD`], those some turn meets
     /// among them, and those no turn meets. `named` lists the forms of
     /// `ids` one by one.
-    pub fn form_census(&self, tokens: &[u32], runs: &[[usize; 2]], ids: &[u32]) -> FormCensus {
+    pub fn form_census(&self, tokens: &[u32], eligible: &[usize], ids: &[u32]) -> FormCensus {
+        let runs = trained::replies(tokens, eligible, self.bos, self.eos);
         let kept = self.seen.len();
         let mut rows = vec![0u32; kept];
         for key in self.rows.keys() {
@@ -1884,7 +1886,7 @@ impl Asked {
         let mut past = vec![0u32; kept];
         let trunk = self.trunk.as_deref();
         let mut turns_with_a_form_past = 0u64;
-        for run in runs {
+        for run in &runs {
             let start = run[0];
             let turn = self.turn(tokens, start);
             let mut lists: Vec<Vec<u32>> = vec![Form::each(turn, trunk)

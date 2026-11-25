@@ -602,3 +602,26 @@ Negatives known before the run: no unit test of `form_census`; it was
 compiled on the laptop without the cuda feature only; the census takes a
 reply to be a run of adjacent targets as `reader-save` does, read from the
 probe and not checked against a second source; one TRAIN stream, one reader.
+
+### First read of the census: an instrument fault, counts not used
+
+Run `runs/c447/census1` on wick (conjunction-probe-v89 `97a1b096d3c1`, 94
+conjunction tests pass). Expectation 3 failed, so by its own rule the counts
+are not used: 4,513 kept token forms and 5,097 kept open forms hold rows
+though the census never lists them among a turn's first six, and 10,223 kept
+token forms and 1,628 open forms are met by no turn of the census at all.
+
+The fault is the census, not the reader. The probe took a reply to be a run
+of adjacent targets (20,000 of them). TRAIN's replies are
+`trained::replies`: those runs and every told turn's EOS as a reply of one
+token, each with its own turn, counted in the first pass and written in the
+second. I had read the runs from the probe's `reader-save` path and did not
+read `Reader::train_rest`.
+
+Fix, committed before the second run: `form_census` takes the targets and
+makes the replies with `trained::replies` and the reader's own BOS and EOS.
+The four expectations stand as written. The second run is
+`runs/c447/census2` with conjunction-probe-v90. A text replace of mine broke
+an unrelated line of the probe on the laptop; the file was restored from the
+commit and the change made again with the editor, nothing of it reached
+wick.
