@@ -870,9 +870,9 @@ mod tests {
                     Some(&words),
                 )
             };
-            let observed = run(&reader, true);
-            let traced_replay = run(&loaded, true);
-            let plain = run(&loaded, false);
+            let observed = run(&reader, true)?;
+            let traced_replay = run(&loaded, true)?;
+            let plain = run(&loaded, false)?;
             assert_eq!(observed.tokens, expected);
             assert_eq!(traced_replay.tokens, expected);
             assert_eq!(plain.tokens, expected);
@@ -941,7 +941,7 @@ mod tests {
                 true,
                 Some(&turn),
                 Some(&words),
-            );
+            )?;
             assert_eq!(native.tokens, candidate.tokens);
             let trace = candidate.trace.unwrap();
             for attempt in ["first", "retry"] {
@@ -953,6 +953,59 @@ mod tests {
             }
         }
         assert!(saved::entry_of(saved::entry_fields(Entry::PriorOpening), 64).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn home_release_metadata_binds_the_current_turn_and_the_infallible_path_refuses() -> Result<()>
+    {
+        use super::super::{HomeActionPolicy, HomeWords};
+        let reader = reader(false)?;
+        let turn = user_turn();
+        let content = &TAPE[turn.user_content.clone()];
+        let words = |start, ids: &[u32]| {
+            HomeWords::from_tokens(start, ids, |id| vec![b'a' + id as u8 % 26]).unwrap()
+        };
+        let mut changed = content.to_vec();
+        changed[0] += 1;
+        let stale = words(turn.user_content.start, &changed);
+        let moved = words(turn.user_content.start - 1, content);
+        let bound = words(turn.user_content.start, content);
+        let native =
+            reader.reply_on_turn(&TAPE, 16, selection(true, true, false), true, Some(&turn));
+        for policy in [
+            HomeActionPolicy::Wording,
+            HomeActionPolicy::Stop,
+            HomeActionPolicy::Repeat,
+        ] {
+            let requested = ReaderSelection::HomeRelease(policy);
+            let run = |words| {
+                reader.reply_with_home_source(&TAPE, 16, requested, true, Some(&turn), words)
+            };
+            for invalid in [None, Some(&stale), Some(&moved)] {
+                assert!(run(invalid).is_err());
+            }
+            assert!(run(Some(&bound)).is_ok());
+            let refused = reader.reply_on_turn(&TAPE, 16, requested, true, Some(&turn));
+            assert!(refused.tokens.is_empty());
+            let trace = refused.trace.unwrap();
+            assert_eq!(trace["refusal"], "missing_home_source");
+            assert_eq!(trace["requested_selection"], json!(requested));
+            assert!(trace.get("selection").is_none());
+            let plain = reader.reply_on_turn(&TAPE, 16, requested, false, Some(&turn));
+            assert!(plain.tokens.is_empty());
+            assert!(plain.trace.is_none());
+        }
+        let again = reader.reply_with_home_source(
+            &TAPE,
+            16,
+            selection(true, true, false),
+            true,
+            Some(&turn),
+            None,
+        )?;
+        assert_eq!(again.tokens, native.tokens);
+        assert_eq!(again.trace, native.trace);
         Ok(())
     }
 

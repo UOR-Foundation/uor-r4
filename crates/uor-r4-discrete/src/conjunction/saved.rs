@@ -411,6 +411,9 @@ impl Reader {
     }
 
     /// The same read with user-content coordinates from dialogue serialization.
+    /// A release-action selection returns an empty refusal here because this
+    /// entry point has no tokenizer metadata. The optional trace names the
+    /// refusal. Use [`Self::reply_with_home_source`] for release actions.
     pub fn reply_on_turn(
         &self,
         prompt: &[u32],
@@ -419,10 +422,30 @@ impl Reader {
         observe: bool,
         turn: Option<&super::ReaderTurn>,
     ) -> super::ReaderReply {
-        self.reply_with_home_source(prompt, limit, selection, observe, turn, None)
+        if selection.home_action().is_some() {
+            return super::ReaderReply {
+                tokens: Vec::new(),
+                trace: observe.then(|| serde_json::json!({
+                    "schema": "uor-r4.question-reader-trace/1",
+                    "requested_selection": selection,
+                    "refusal": "missing_home_source",
+                    "first": [],
+                    "retry": null,
+                })),
+            };
+        }
+        self.asked.reply_selected(
+            &self.ladder,
+            prompt,
+            limit,
+            selection,
+            observe,
+            (turn, None),
+        )
     }
 
     /// Supplies addressed tokenizer metadata for the development release action.
+    /// All action policies require the exact current-user tape and coordinates.
     pub fn reply_with_home_source(
         &self,
         prompt: &[u32],
@@ -431,9 +454,25 @@ impl Reader {
         observe: bool,
         turn: Option<&super::ReaderTurn>,
         home_words: Option<&super::HomeWords>,
-    ) -> super::ReaderReply {
-        self.asked
-            .reply_selected(&self.ladder, prompt, limit, selection, observe, (turn, home_words))
+    ) -> Result<super::ReaderReply> {
+        if selection.home_action().is_some() {
+            let (turn, words) = turn.zip(home_words).ok_or_else(|| {
+                invalid("home release action requires current-user tokenizer metadata")
+            })?;
+            if !words.matches_tape(prompt, turn.user_content.clone()) {
+                return Err(invalid(
+                    "home release metadata does not match current-user token addresses",
+                ));
+            }
+        }
+        Ok(self.asked.reply_selected(
+            &self.ladder,
+            prompt,
+            limit,
+            selection,
+            observe,
+            (turn, home_words),
+        ))
     }
 
     /// As [`Reader::reply`], with what named each token.

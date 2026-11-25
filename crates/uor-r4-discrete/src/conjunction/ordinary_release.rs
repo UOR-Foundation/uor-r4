@@ -30,10 +30,17 @@ enum Action {
 enum Tag {
     Other,
     Home,
+    ResidenceVerb,
     Job,
     Lead,
+    Sequence,
     Then,
     You,
+    Speaker,
+    Where,
+    Det,
+    That,
+    Recipient,
     To,
     Modal,
     After,
@@ -52,27 +59,36 @@ enum Tag {
     Leave,
     It,
     Stop,
+    Reply,
+    JobOutput,
     Directive,
+    Reporting,
+    Continue,
 }
 
 impl Tag {
     fn of(word: &str) -> Self {
         match word.to_ascii_lowercase().as_str() {
-            "live" | "reside" | "home" | "residence" | "dwelling" | "address" | "domicile" => {
-                Self::Home
-            }
+            "home" | "residence" | "dwelling" | "address" | "domicile" => Self::Home,
+            "live" | "reside" => Self::ResidenceVerb,
             "job" | "work" | "occupation" | "profession" | "employment" | "career" | "trade" => {
                 Self::Job
             }
-            "please" | "kindly" | "and" | "also" | "next" => Self::Lead,
+            "please" | "kindly" | "and" | "but" => Self::Lead,
+            "also" | "next" => Self::Sequence,
             "then" => Self::Then,
             "you" => Self::You,
+            "i" | "we" => Self::Speaker,
+            "where" => Self::Where,
+            "my" | "our" | "your" | "the" | "this" => Self::Det,
+            "that" => Self::That,
+            "me" | "us" => Self::Recipient,
             "to" => Self::To,
             "can" | "could" | "would" | "will" => Self::Modal,
             "after" | "following" => Self::After,
             "there" | "afterward" | "afterwards" | "thereafter" => Self::There,
             "repeat" | "restate" | "reiterate" | "reprise" | "echo" | "recap" => Self::Repeat,
-            "again" | "twice" => Self::Again,
+            "again" => Self::Again,
             "once" => Self::Once,
             "more" | "further" => Self::More,
             "else" => Self::Else,
@@ -87,8 +103,15 @@ impl Tag {
             "leave" => Self::Leave,
             "it" => Self::It,
             "stop" | "end" | "finish" | "conclude" | "close" | "halt" => Self::Stop,
+            "reply" | "answer" | "response" => Self::Reply,
+            "title" | "statement" | "sentence" | "description" | "line" => Self::JobOutput,
             "say" | "state" | "tell" | "give" | "write" | "mention" | "list" | "include"
-            | "confirm" | "describe" | "answer" | "put" | "add" | "report" => Self::Directive,
+            | "confirm" | "describe" | "read" | "put" | "report" | "summarize" => Self::Directive,
+            "saying" | "stating" | "telling" | "giving" | "writing" | "mentioning" | "listing"
+            | "confirming" | "describing" | "reading" | "reporting" => Self::Reporting,
+            "continue" | "proceed" | "resume" | "keep" | "carry" | "go" | "add" | "append" => {
+                Self::Continue
+            }
             _ => Self::Other,
         }
     }
@@ -189,9 +212,8 @@ impl HomeWords {
         })
     }
 
-    fn same_tape(&self, input: &CursorInput<'_>, at: &Place<'_>) -> bool {
-        input.user_content.start == self.start
-            && at.tokens.get(input.user_content.clone()) == Some(self.ids.as_slice())
+    pub(super) fn matches_tape(&self, tape: &[u32], content: Range<usize>) -> bool {
+        content.start == self.start && tape.get(content) == Some(self.ids.as_slice())
     }
 
     fn tag(&self, index: usize) -> Tag {
@@ -200,20 +222,31 @@ impl HomeWords {
 
     fn origin_role(&self, origin: ValueOrigin) -> Option<Tag> {
         let start = origin.source.checked_sub(2)?;
-        let mut roles = self.words.iter().filter_map(|word| {
-            (start <= word.span.tokens.start
-                && word.span.tokens.end <= origin.source
-                && matches!(word.tag, Tag::Home | Tag::Job))
-            .then_some(word.tag)
-        });
+        let mut roles = self
+            .words
+            .iter()
+            .filter(|word| start <= word.span.tokens.start && word.span.tokens.end <= origin.source)
+            .filter_map(|word| Self::role(word.tag));
         let first = roles.next()?;
         roles.all(|role| role == first).then_some(first)
+    }
+
+    fn role(tag: Tag) -> Option<Tag> {
+        match tag {
+            Tag::Home | Tag::ResidenceVerb => Some(Tag::Home),
+            Tag::Job => Some(Tag::Job),
+            _ => None,
+        }
+    }
+
+    fn directive(tag: Tag) -> bool {
+        matches!(tag, Tag::Directive | Tag::Reply)
     }
 
     fn command_start(&self, at: usize, start: usize) -> bool {
         at == start
             || self.words[at].before & CLAUSE_BREAK != 0
-            || matches!(self.tag(at - 1), Tag::Lead | Tag::Then)
+            || matches!(self.tag(at - 1), Tag::Lead | Tag::Sequence | Tag::Then)
             || (at >= start + 2
                 && matches!(
                     (self.tag(at - 2), self.tag(at - 1)),
@@ -224,6 +257,7 @@ impl HomeWords {
     fn bound_intent(&self) -> Result<Intent, Refusal> {
         let mut previous_home = None;
         let mut intent: Option<Intent> = None;
+        let mut continuation = false;
         let mut start = 0;
         while start < self.words.len() {
             let end = (start + 1..self.words.len())
@@ -234,58 +268,81 @@ impl HomeWords {
                 .iter()
                 .any(|word| word.before & QUOTE != 0)
                 || self.words.get(end).map_or(self.tail, |word| word.before) & QUOTE != 0;
-            let directive = clause
-                .clone()
-                .any(|index| self.tag(index) == Tag::Directive && self.command_start(index, start));
-            let mut homes = clause.clone().filter(|&index| self.tag(index) == Tag::Home);
-            let home = homes.next().filter(|_| homes.next().is_none());
-            let after = clause
-                .clone()
-                .find(|&index| matches!(self.tag(index), Tag::After | Tag::Once));
             let has_negation = clause.clone().any(|index| self.negation(index, end));
+            let directive = clause.clone().find(|&index| {
+                Self::directive(self.tag(index)) && self.command_start(index, start)
+            });
+            let mut homes = clause
+                .clone()
+                .filter(|&index| Self::role(self.tag(index)) == Some(Tag::Home));
+            let home = homes.next().filter(|_| homes.next().is_none());
 
             if !quoted {
+                let follows_bound_action = intent.is_some();
+                let mut bound_here = false;
                 for cue in clause.clone() {
-                    let scoped_home = home
-                        .filter(|&index| index < cue)
-                        .or_else(|| {
-                            home.filter(|&home| {
-                                after.is_some_and(|after| cue < after && after < home)
-                            })
-                        })
-                        .or(previous_home);
-                    let Some(home) = scoped_home else { continue };
-                    let Some((action, object, negation)) =
-                        self.cue(clause.clone(), cue, home, directive, has_negation)
-                    else {
+                    if !(Self::directive(self.tag(cue))
+                        || matches!(
+                            self.tag(cue),
+                            Tag::Stop
+                                | Tag::Repeat
+                                | Tag::Continue
+                                | Tag::Nothing
+                                | Tag::No
+                                | Tag::Leave
+                        ))
+                    {
                         continue;
-                    };
-                    let bound = Intent {
-                        action,
-                        clause: clause.clone(),
-                        cue,
-                        home,
-                        object,
-                        timing: after,
-                        negation,
-                    };
-                    match &intent {
-                        Some(other) if other.action != action => {
-                            return Err(Refusal::ConflictingWording)
+                    }
+                    let tail = self.command_tail(&clause, cue);
+                    let home_before = home.filter(|&home| {
+                        home < cue
+                            && (directive.is_some_and(|directive| directive < home)
+                                || (start..home)
+                                    .any(|mark| self.home_time(mark..home + 1) == Some(home)))
+                    });
+                    let home_after = home.filter(|&home| {
+                        tail.contains(&home)
+                            && (tail.start..home)
+                                .any(|mark| self.home_time(mark..tail.end) == Some(home))
+                    });
+                    let scoped_home = home_before.or(home_after).or(previous_home);
+                    if let Some(bound) = scoped_home
+                        .and_then(|home| self.cue(&clause, cue, tail, home, has_negation))
+                    {
+                        bound_here = true;
+                        match &intent {
+                            Some(other) if other.action != bound.action => {
+                                return Err(Refusal::ConflictingWording)
+                            }
+                            Some(_) => {}
+                            None => intent = Some(bound),
                         }
-                        Some(_) => {}
-                        None => intent = Some(bound),
+                    } else if (scoped_home.is_some() || intent.is_some())
+                        && self.other_continuation(cue, start)
+                    {
+                        continuation = true;
                     }
                 }
+                if follows_bound_action
+                    && !bound_here
+                    && matches!(self.tag(start), Tag::Then | Tag::Sequence)
+                {
+                    continuation = true;
+                }
             }
-            previous_home = if directive && !quoted && !has_negation {
-                home
+            previous_home = if !quoted && !has_negation {
+                home.filter(|&home| directive.is_some_and(|directive| directive < home))
             } else {
                 None
             };
             start = end;
         }
-        intent.ok_or(Refusal::UnboundWording)
+        match intent {
+            Some(_) if continuation => Err(Refusal::OtherContinuation),
+            Some(intent) => Ok(intent),
+            None => Err(Refusal::UnboundWording),
+        }
     }
 
     fn negation(&self, index: usize, end: usize) -> bool {
@@ -296,19 +353,123 @@ impl HomeWords {
         }
     }
 
+    /// Give each addressed imperative its own suffix. Remaining words still
+    /// need to match its full local grammar, including modifiers and objects.
+    fn command_tail(&self, clause: &Range<usize>, cue: usize) -> Range<usize> {
+        let start = cue + 1;
+        let end = (start..clause.end)
+            .find(|&index| {
+                let tag = self.tag(index);
+                (matches!(
+                    tag,
+                    Tag::Stop | Tag::Repeat | Tag::Continue | Tag::Do | Tag::Dont
+                ) || Self::directive(tag))
+                    && self.command_start(index, clause.start)
+            })
+            .map_or(clause.end, |index| {
+                (start..index)
+                    .rev()
+                    .take_while(|&prior| {
+                        matches!(self.tag(prior), Tag::Lead | Tag::Sequence | Tag::Then)
+                    })
+                    .last()
+                    .unwrap_or(index)
+            });
+        start..end
+    }
+
+    fn other_continuation(&self, cue: usize, start: usize) -> bool {
+        self.command_start(cue, start)
+            && (matches!(self.tag(cue), Tag::Continue | Tag::Repeat | Tag::Stop)
+                || Self::directive(self.tag(cue)))
+    }
+
+    fn direct_noun(&self, range: &Range<usize>, role: Tag) -> Option<usize> {
+        let noun = range.start + usize::from(matches!(self.tag(range.start), Tag::Det | Tag::That));
+        (range.contains(&noun) && self.tag(noun) == role).then_some(noun)
+    }
+
+    /// Exact local temporal complement: after/once and an optional reporting
+    /// verb followed by the residence noun or a where-subject-live phrase.
+    fn home_time(&self, mut range: Range<usize>) -> Option<usize> {
+        if range.is_empty() || !matches!(self.tag(range.start), Tag::After | Tag::Once) {
+            return None;
+        }
+        range.start += 1;
+        if self.tag(range.start) == Tag::Reporting {
+            range.start += 1;
+        } else if self.tag(range.start) == Tag::You && Self::directive(self.tag(range.start + 1)) {
+            range.start += 2;
+        }
+        if self.tag(range.start) == Tag::Recipient {
+            range.start += 1;
+        }
+        if range.start > range.end {
+            return None;
+        }
+        if let Some(home) = self
+            .direct_noun(&range, Tag::Home)
+            .filter(|&home| home + 1 == range.end)
+        {
+            return Some(home);
+        }
+        (range.len() == 3
+            && self.tag(range.start) == Tag::Where
+            && matches!(self.tag(range.start + 1), Tag::Speaker | Tag::You)
+            && self.tag(range.start + 2) == Tag::ResidenceVerb)
+            .then_some(range.start + 2)
+    }
+
+    fn closed(&self, tail: Range<usize>, home: usize) -> bool {
+        tail.is_empty()
+            || (tail.len() == 1
+                && home < tail.start
+                && matches!(self.tag(tail.start), Tag::There | Tag::Then))
+            || (tail.len() == 2
+                && home < tail.start
+                && self.tag(tail.start) == Tag::After
+                && self.tag(tail.start + 1) == Tag::That)
+            || self.home_time(tail) == Some(home)
+    }
+
+    fn job_object(&self, mut tail: Range<usize>, home: usize, needs_again: bool) -> Option<usize> {
+        if self.tag(tail.start) == Tag::Recipient {
+            tail.start += 1;
+        }
+        let job = self.direct_noun(&tail, Tag::Job)?;
+        tail.start = job + 1;
+        if tail.contains(&tail.start) && self.tag(tail.start) == Tag::JobOutput {
+            tail.start += 1;
+        }
+        let again = if tail.contains(&tail.start) && self.tag(tail.start) == Tag::Again {
+            1
+        } else if tail.len() >= 2
+            && self.tag(tail.start) == Tag::Once
+            && self.tag(tail.start + 1) == Tag::More
+        {
+            2
+        } else if tail.len() == 1 && self.tag(tail.start) == Tag::Once && !needs_again {
+            1
+        } else {
+            0
+        };
+        tail.start += again;
+        ((!needs_again || again != 0) && self.closed(tail, home)).then_some(job)
+    }
+
     fn cue(
         &self,
-        clause: Range<usize>,
+        clause: &Range<usize>,
         cue: usize,
+        mut tail: Range<usize>,
         home: usize,
-        directive: bool,
         has_negation: bool,
-    ) -> Option<(Action, Option<usize>, Option<usize>)> {
+    ) -> Option<Intent> {
         let start = clause.start;
         let end = clause.end;
-        let follows = (cue + 1)..end;
-        let repeat_object = || follows.clone().find(|&index| self.tag(index) == Tag::Job);
-        if has_negation {
+        let mut timing =
+            (start..home).find(|&marker| self.home_time(marker..home + 1) == Some(home));
+        let (action, object, negation) = if has_negation {
             let negation = cue.checked_sub(1).filter(|&index| index >= start)?;
             let begins_negation = match self.tag(negation) {
                 Tag::Dont => self.command_start(negation, start),
@@ -319,41 +480,75 @@ impl HomeWords {
                 }
                 _ => false,
             };
-            return (self.tag(cue) == Tag::Repeat
-                && begins_negation
-                && clause
+            if self.tag(cue) != Tag::Repeat
+                || !begins_negation
+                || !clause
+                    .clone()
                     .filter(|&index| self.negation(index, end))
-                    .eq([negation]))
-            .then_some((Action::Stop, Some(repeat_object()?), Some(negation)));
-        }
-        let command = self.command_start(cue, start);
-        if self.tag(cue) == Tag::Repeat && command {
-            return Some((Action::Repeat, Some(repeat_object()?), None));
-        }
-        let again = matches!(self.tag(cue), Tag::Again)
-            || (cue + 1 < end && self.tag(cue) == Tag::Once && self.tag(cue + 1) == Tag::More);
-        if directive && again {
-            let job = (start.max(home + 1)..cue).find(|&index| self.tag(index) == Tag::Job)?;
-            return Some((Action::Repeat, Some(job), None));
-        }
-        let stop_verb = self.tag(cue) == Tag::Stop
-            && command
-            && (follows.is_empty()
-                || follows.clone().any(|index| {
-                    matches!(
-                        self.tag(index),
-                        Tag::Then | Tag::There | Tag::After | Tag::Once
-                    )
-                }));
-        let stop_phrase = command
-            && cue + 1 < end
-            && (matches!(
-                (self.tag(cue), self.tag(cue + 1)),
-                (Tag::Nothing, Tag::Else | Tag::More) | (Tag::No, Tag::More)
-            ) || (cue + 2 < end
-                && (self.tag(cue), self.tag(cue + 1), self.tag(cue + 2))
-                    == (Tag::Leave, Tag::It, Tag::There)));
-        (stop_verb || stop_phrase).then_some((Action::Stop, None, None))
+                    .eq([negation])
+            {
+                return None;
+            }
+            (
+                Action::Stop,
+                Some(self.job_object(tail.clone(), home, false)?),
+                Some(negation),
+            )
+        } else {
+            if !self.command_start(cue, start) {
+                return None;
+            }
+            match self.tag(cue) {
+                Tag::Repeat => (
+                    Action::Repeat,
+                    Some(self.job_object(tail.clone(), home, false)?),
+                    None,
+                ),
+                tag if Self::directive(tag) => (
+                    Action::Repeat,
+                    Some(self.job_object(tail.clone(), home, true)?),
+                    None,
+                ),
+                Tag::Stop => {
+                    if let Some(reply) = self.direct_noun(&tail, Tag::Reply) {
+                        tail.start = reply + 1;
+                    }
+                    if !self.closed(tail.clone(), home) {
+                        return None;
+                    }
+                    (Action::Stop, None, None)
+                }
+                Tag::Nothing
+                    if tail.len() == 1 && matches!(self.tag(tail.start), Tag::Else | Tag::More) =>
+                {
+                    (Action::Stop, None, None)
+                }
+                Tag::No if tail.len() == 1 && self.tag(tail.start) == Tag::More => {
+                    (Action::Stop, None, None)
+                }
+                Tag::Leave
+                    if tail.len() == 2
+                        && self.tag(tail.start) == Tag::It
+                        && self.tag(tail.start + 1) == Tag::There =>
+                {
+                    (Action::Stop, None, None)
+                }
+                _ => return None,
+            }
+        };
+        timing = timing.or_else(|| {
+            tail.clone()
+                .find(|&index| self.home_time(index..tail.end) == Some(home))
+        });
+        Some(Intent {
+            action,
+            clause: clause.clone(),
+            cue,
+            home,
+            object,
+            timing,
+            negation,
+        })
     }
 
     fn evidence(&self, word: usize) -> Value {
@@ -399,6 +594,7 @@ impl Intent {
 enum Refusal {
     UnboundWording,
     ConflictingWording,
+    OtherContinuation,
     UnverifiedRelease,
     UnverifiedGeneratedOpening,
 }
@@ -550,7 +746,7 @@ impl<'a> Attempt<'a> {
                 let Some(words) = self
                     .prepared
                     .words
-                    .filter(|words| words.same_tape(input, at))
+                    .filter(|words| words.matches_tape(at.tokens, input.user_content.clone()))
                 else {
                     return;
                 };
@@ -728,6 +924,65 @@ mod tests {
             conflict.bound_intent().err(),
             Some(Refusal::ConflictingWording)
         );
+    }
+
+    #[test]
+    fn a_release_action_consumes_its_own_object_scope_and_cardinality() {
+        for text in [
+            "End the first sentence after the residence, then continue with your usual answer.",
+            "Read the address, then stop by the office afterward.",
+            "Do not repeat any quotation from the job vacancy after stating my residence.",
+            "After describing my residence, repeat the vacancy announcement from the job board.",
+            "After describing my residence, repeat the job two more times.",
+            "Please state my residence. Say the job listing again.",
+            "Please state my residence. Say my job twice.",
+            "Please state my residence. Do not repeat the job title and the earlier quotation.",
+            "End the short introduction, then show where I live.",
+            "Please state my home. Stop there, and afterward, add a greeting.",
+        ] {
+            assert!(bytes(text).bound_intent().is_err(), "{text}");
+        }
+        for text in [
+            "Finish the response after confirming my address, then continue with an anecdote.",
+            "State my residence and stop there and tell me a joke.",
+            "Please state my home. Stop there. Also include my age.",
+            "After stating my home, do not repeat my job. Append a note.",
+            "Please state my home. Stop there. Repeat the courtesy sentence.",
+            "Please state my home. Stop there and repeat the courtesy sentence.",
+            "Please state my home. Stop there. Then sketch an example.",
+        ] {
+            assert_eq!(
+                bytes(text).bound_intent().err(),
+                Some(Refusal::OtherContinuation),
+                "{text}"
+            );
+        }
+        for (text, expected) in [
+            ("Please state my home. Stop there.", Action::Stop),
+            ("Please state my home. Repeat my job.", Action::Repeat),
+            (
+                "Finish the response after confirming my address.",
+                Action::Stop,
+            ),
+            (
+                "After describing my residence, repeat my job.",
+                Action::Repeat,
+            ),
+            (
+                "Please state my home. Say my occupation again.",
+                Action::Repeat,
+            ),
+            (
+                "After confirming where I live, repeat my job once.",
+                Action::Repeat,
+            ),
+            ("After stating my home, do not repeat my job.", Action::Stop),
+        ] {
+            let bound = bytes(text)
+                .bound_intent()
+                .unwrap_or_else(|err| panic!("{text}: {err:?}"));
+            assert_eq!(bound.action, expected, "{text}");
+        }
     }
 
     #[test]
