@@ -398,7 +398,7 @@ export async function runUorR4AgentTurn({
       turnMessages = [
         ...basePrior,
         { role: 'assistant', content: cleanOut },
-        { role: 'user', content: `<tool_response>${JSON.stringify(refusal)}</tool_response>` },
+        { role: 'user', content: `<tool_response>${JSON.stringify(refusal).replace(/</g, '\\u003c').replace(/>/g, '\\u003e')}</tool_response>` },
       ];
       continue;
     }
@@ -408,7 +408,7 @@ export async function runUorR4AgentTurn({
     if (result?.updatedFiles) {
       updatedFiles = true;
     }
-    const compact = JSON.stringify(result);
+    const compact = JSON.stringify(result).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
     const bounded = compact.length > 6000 ? compact.slice(0, 6000) + '..."}' : compact;
     const responseBlock = `\n<tool_response>${bounded}</tool_response>\n`;
     transcript += responseBlock;

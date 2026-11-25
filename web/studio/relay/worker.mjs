@@ -363,13 +363,15 @@ function decodeHtmlEntities(text) {
 }
 
 function htmlToReadableExcerpt(html) {
-  const withoutNoise = html
+  const withoutNoise = String(html || "")
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(script|style|noscript|svg|template|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, " ")
     .replace(/<\/(p|div|section|article|main|aside|header|footer|li|tr|h[1-6]|blockquote|pre)>/gi, "\n")
     .replace(/<br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, " ");
   return decodeHtmlEntities(withoutNoise)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[<>]/g, "")
     .replace(/[ \t\f\v]+/g, " ")
     .replace(/\n\s*\n+/g, "\n\n")
     .split("\n")
@@ -377,6 +379,15 @@ function htmlToReadableExcerpt(html) {
     .filter((line) => line.length > 0)
     .join("\n")
     .slice(0, MAX_TEXT_EXCERPT_CHARS);
+}
+
+function sanitizeRelayText(raw, maxLen = 400) {
+  return decodeHtmlEntities(String(raw ?? ""))
+    .replace(/<[^>]*>/g, " ")
+    .replace(/[<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen);
 }
 
 function extractReadableExcerpt(bytes, contentType) {
@@ -750,9 +761,9 @@ async function handleWebSearch(params, fetchImpl) {
     const out = [];
     if (data?.AbstractURL && data?.AbstractText && String(data.AbstractURL).startsWith("https://")) {
       out.push({
-        title: String(data.Heading || query),
+        title: sanitizeRelayText(data.Heading || query, 160),
         url: String(data.AbstractURL),
-        snippet: String(data.AbstractText).slice(0, 400),
+        snippet: sanitizeRelayText(data.AbstractText, 400),
         source: "duckduckgo_ia",
       });
     }
@@ -761,9 +772,9 @@ async function handleWebSearch(params, fetchImpl) {
         if (out.length >= limit) break;
         if (topic?.FirstURL && topic?.Text && String(topic.FirstURL).startsWith("https://")) {
           out.push({
-            title: String(topic.Text).split(" - ")[0].slice(0, 120),
+            title: sanitizeRelayText(String(topic.Text).split(" - ")[0], 120),
             url: String(topic.FirstURL),
-            snippet: String(topic.Text).slice(0, 400),
+            snippet: sanitizeRelayText(topic.Text, 400),
             source: "duckduckgo_ia",
           });
         }
@@ -790,9 +801,9 @@ async function handleWebSearch(params, fetchImpl) {
       const url = String(urls[i] ?? "");
       if (url.startsWith("https://")) {
         out.push({
-          title: String(titles[i] ?? ""),
+          title: sanitizeRelayText(titles[i] ?? "", 160),
           url,
-          snippet: String(descriptions[i] ?? `Wikipedia encyclopedia entry for ${titles[i]}`),
+          snippet: sanitizeRelayText(descriptions[i] ?? `Wikipedia encyclopedia entry for ${titles[i]}`, 400),
           source: "wikipedia",
         });
       }
@@ -816,7 +827,7 @@ async function handleWebSearch(params, fetchImpl) {
           : hit?.objectID
             ? `https://news.ycombinator.com/item?id=${encodeURIComponent(String(hit.objectID))}`
             : "";
-      const title = String(hit?.title || hit?.story_title || "").trim();
+      const title = sanitizeRelayText(hit?.title || hit?.story_title || "", 200);
       if (!candidateUrl || !title) continue;
       const snippetRaw = hit?.story_text || hit?.comment_text || `Hacker News discussion (${hit?.points ?? 0} points)`;
       out.push({
@@ -847,9 +858,9 @@ async function handleWebSearch(params, fetchImpl) {
     return items
       .filter((item) => typeof item?.html_url === "string" && item.html_url.startsWith("https://"))
       .map((item) => ({
-        title: String(item.full_name || item.name || ""),
+        title: sanitizeRelayText(item.full_name || item.name || "", 160),
         url: String(item.html_url),
-        snippet: String(item.description || `GitHub repository (${item.stargazers_count ?? 0} stars)`).slice(0, 360),
+        snippet: sanitizeRelayText(item.description || `GitHub repository (${item.stargazers_count ?? 0} stars)`, 360),
         source: "github",
       }));
   })();

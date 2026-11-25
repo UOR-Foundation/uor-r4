@@ -96,21 +96,34 @@ export function getOffOriginConsent() {
   }
 }
 
+function consentKeyFor(origin, modelId = null) {
+  const m = modelId ? String(modelId).trim() : '';
+  return m ? `${origin}::${m}` : origin;
+}
+
 export function setOffOriginConsent(originOrUrl, allowed = true, meta = {}) {
   const s = String(originOrUrl || '').trim();
   if (!s) return getOffOriginConsent();
   const origin = new URL(s, globalThis.location?.href || 'http://127.0.0.1/').origin;
+  const scopedModel = meta?.modelId ? toFullModelId(normalizeModelId(meta.modelId)) : null;
+  const key = consentKeyFor(origin, scopedModel);
   const current = getOffOriginConsent();
   if (allowed) {
-    current[origin] = {
+    current[key] = {
       allowed: true,
+      origin,
       grantedAt: new Date().toISOString(),
-      modelId: meta.modelId || null,
+      modelId: scopedModel,
       containerSha256: meta.containerSha256 || null,
       sizeBytes: Number.isFinite(meta.sizeBytes) ? meta.sizeBytes : null,
     };
   } else {
-    delete current[origin];
+    delete current[key];
+    if (!scopedModel) {
+      for (const k of Object.keys(current)) {
+        if (k.startsWith(`${origin}::`)) delete current[k];
+      }
+    }
   }
   try {
     globalThis.localStorage?.setItem?.(OFF_ORIGIN_CONSENT_KEY, JSON.stringify(current));
@@ -118,10 +131,18 @@ export function setOffOriginConsent(originOrUrl, allowed = true, meta = {}) {
   return current;
 }
 
-function hasOffOriginConsent(rawUrl) {
+function hasOffOriginConsent(rawUrl, modelId = null) {
   try {
     const origin = new URL(String(rawUrl || ''), globalThis.location?.href || 'http://127.0.0.1/').origin;
-    return getOffOriginConsent()[origin]?.allowed === true;
+    const store = getOffOriginConsent();
+    if (modelId) {
+      const fullModelId = toFullModelId(normalizeModelId(modelId));
+      if (store[consentKeyFor(origin, fullModelId)]?.allowed === true) return true;
+      const wildcard = store[origin];
+      return Boolean(wildcard?.allowed === true && (wildcard.modelId == null || wildcard.modelId === fullModelId));
+    }
+    const wildcard = store[origin];
+    return Boolean(wildcard?.allowed === true && wildcard.modelId == null);
   } catch {
     return false;
   }
@@ -292,7 +313,7 @@ async function isV13Cached(containerSha, lastPack = 'pack_08.pack') {
 }
 
 async function hasOfflineV13Cache(containerSha, lastPack = 'pack_08.pack') {
-  return hasCachedFiles(containerSha, ['manifest.json', 'manifest.stitch.json', lastPack]);
+  return hasCachedFiles(containerSha, ['manifest.json', 'manifest.stitch.json', 'pack_seal.json', lastPack]);
 }
 
 function ensureV13Worker() {
@@ -455,44 +476,69 @@ export function getStatus() {
   };
 }
 
+async function assertOffOriginHydrationAllowed({
+  urls,
+  modelId,
+  containerSha256,
+  sizeBytes,
+  mirrorBaseUrl,
+  lastPack,
+  allowOffOriginHydration,
+}) {
+  const remoteUrls = (urls || []).filter(Boolean);
+  const offOriginUrls = mirrorBaseUrl ? [] : remoteUrls.filter((u) => !isSameOriginOrLoopbackUrl(u));
+  if (offOriginUrls.length === 0) {
+    return { isLocalSource: true, offOriginUrls: [] };
+  }
+  const cachedBefore = await hasOfflineV13Cache(containerSha256, lastPack);
+  const allConsented = offOriginUrls.every((u) => hasOffOriginConsent(u, modelId));
+  if (!cachedBefore && !allConsented && !allowOffOriginHydration) {
+    loadedModelId = null;
+    loadedCapabilities = null;
+    loadedHydrationProvenance = null;
+    const primaryUrl = offOriginUrls[0];
+    const err = new Error(
+      `Off-origin model weight download requires user consent: ${primaryUrl} (${sizeBytes || 0} bytes)`,
+    );
+    err.code = 'ConsentRequiredForWeightDownload';
+    err.origin = (() => {
+      try {
+        return new URL(primaryUrl, globalThis.location?.href || 'http://127.0.0.1/').origin;
+      } catch {
+        return null;
+      }
+    })();
+    err.manifestUrl = primaryUrl;
+    err.sizeBytes = sizeBytes || 0;
+    notifyProgress({
+      modelId,
+      phase: 'error',
+      percent: 0,
+      packsDone: 0,
+      piecesDone: 0,
+      bytesLoaded: 0,
+      cached: false,
+      cacheBackend: null,
+      recoveredPieces: [],
+      error: err.message,
+    });
+    throw err;
+  }
+  return { isLocalSource: false, offOriginUrls };
+}
+
 async function loadV13Entry(entry, { signal, allowOffOriginHydration = false } = {}) {
   const mirrorBaseUrl = getV13MirrorBase(entry.id);
   const fullModelId = toFullModelId(entry.id);
-  const isLocalSource = Boolean(mirrorBaseUrl) || isSameOriginOrLoopbackUrl(entry.manifest_url);
-  if (!isLocalSource) {
-    const cachedBefore = await hasOfflineV13Cache(entry.container_sha256, lastPackForEntry(entry));
-    if (!cachedBefore && !hasOffOriginConsent(entry.manifest_url)) {
-      if (!allowOffOriginHydration) {
-        loadedModelId = null;
-        loadedCapabilities = null;
-        loadedHydrationProvenance = null;
-        const err = new Error(
-          `Off-origin model weight download requires user consent: ${entry.manifest_url} (${entry.size_bytes || 0} bytes)`,
-        );
-        err.code = 'ConsentRequiredForWeightDownload';
-        err.origin = (() => {
-          try {
-            return new URL(entry.manifest_url, globalThis.location?.href || 'http://127.0.0.1/').origin;
-          } catch {
-            return null;
-          }
-        })();
-        err.manifestUrl = entry.manifest_url;
-        err.sizeBytes = entry.size_bytes || 0;
-        notifyProgress({
-          modelId: fullModelId,
-          phase: 'error',
-          error: err.message,
-        });
-        throw err;
-      }
-      setOffOriginConsent(entry.manifest_url, true, {
-        modelId: fullModelId,
-        containerSha256: entry.container_sha256 || null,
-        sizeBytes: entry.size_bytes || null,
-      });
-    }
-  }
+  const { isLocalSource, offOriginUrls } = await assertOffOriginHydrationAllowed({
+    urls: [entry.manifest_url, entry.stitch_manifest_url],
+    modelId: fullModelId,
+    containerSha256: entry.container_sha256,
+    sizeBytes: entry.size_bytes,
+    mirrorBaseUrl,
+    lastPack: lastPackForEntry(entry),
+    allowOffOriginHydration,
+  });
   loadedModelId = null;
   loadedCapabilities = null;
   loadedHydrationProvenance = null;
@@ -549,6 +595,17 @@ async function loadV13Entry(entry, { signal, allowOffOriginHydration = false } =
       cacheBackend: resp.cacheBackend,
       recoveredPieces: resp.recoveredPieces || [],
     };
+    if (!isLocalSource && offOriginUrls.length > 0 && allowOffOriginHydration) {
+      for (const u of offOriginUrls) {
+        if (!hasOffOriginConsent(u, fullModelId)) {
+          setOffOriginConsent(u, true, {
+            modelId: fullModelId,
+            containerSha256: entry.container_sha256 || null,
+            sizeBytes: entry.size_bytes || null,
+          });
+        }
+      }
+    }
     const isCached = Boolean(resp.reusedMount || resp.cacheBackend === 'opfs' || resp.cacheBackend === 'indexeddb');
     const sourceOrigin = (() => {
       try {
@@ -564,7 +621,9 @@ async function loadV13Entry(entry, { signal, allowOffOriginHydration = false } =
       mirrorBaseUrl: mirrorBaseUrl || null,
       sourceOrigin,
       sameOriginOrLoopback: isLocalSource,
-      offOriginConsentGranted: isLocalSource ? null : hasOffOriginConsent(entry.manifest_url),
+      offOriginConsentGranted: isLocalSource
+        ? null
+        : offOriginUrls.every((u) => hasOffOriginConsent(u, fullModelId)),
       cacheBackend: resp.cacheBackend,
       reusedMount: Boolean(resp.reusedMount),
       containerSha256: resp.status.container_sha256,
@@ -753,7 +812,22 @@ export async function configure({
   return res;
 }
 
-export async function testStitchRecover({ mirrorBaseUrl = '', groupIndex = 0, signal } = {}) {
+export async function testStitchRecover({
+  mirrorBaseUrl = '',
+  groupIndex = 0,
+  allowOffOriginHydration = true,
+  signal,
+} = {}) {
+  const resolvedMirror = mirrorBaseUrl ? sanitizeMirrorBase(mirrorBaseUrl) : getV13MirrorBase();
+  await assertOffOriginHydrationAllowed({
+    urls: [FALLBACK_V13_MODEL.manifest_url, FALLBACK_V13_MODEL.stitch_manifest_url],
+    modelId: toFullModelId(FALLBACK_V13_MODEL.id),
+    containerSha256: FALLBACK_V13_MODEL.container_sha256,
+    sizeBytes: FALLBACK_V13_MODEL.size_bytes,
+    mirrorBaseUrl: resolvedMirror,
+    lastPack: lastPackForEntry(FALLBACK_V13_MODEL),
+    allowOffOriginHydration,
+  });
   return callV13Worker(
     'test_stitch_recover',
     {
@@ -761,7 +835,7 @@ export async function testStitchRecover({ mirrorBaseUrl = '', groupIndex = 0, si
       stitchManifestUrl: FALLBACK_V13_MODEL.stitch_manifest_url,
       manifestSha256: FALLBACK_V13_MODEL.manifest_sha256,
       stitchManifestSha256: FALLBACK_V13_MODEL.stitch_manifest_sha256,
-      mirrorBaseUrl: mirrorBaseUrl ? sanitizeMirrorBase(mirrorBaseUrl) : getV13MirrorBase(),
+      mirrorBaseUrl: resolvedMirror,
       groupIndex,
     },
     'stitch_recover_result',

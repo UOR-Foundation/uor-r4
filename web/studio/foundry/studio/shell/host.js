@@ -1406,6 +1406,9 @@ function applySearchReplaceHunk(fileContent, searchBlock, replaceBlock) {
   return [...srcLines.slice(0, matchStart), ...repLines, ...srcLines.slice(matchStart + needleLines.length)].join("\n");
 }
 function parsePrismTags(text) {
+  text = String(text ?? "")
+    .replace(/<tool_response>[\s\S]*?<\/tool_response>/g, "\n")
+    .replace(/<tool_call>[\s\S]*?<\/tool_call>/g, "\n");
   const writesByPath = new Map(), patchesByPath = new Map(), deletes = [], renames = [], deps = [];
   const stripOuterFences = (raw) => {
     const out = String(raw ?? "").replace(/^\r?\n/, "").replace(/\r?\n$/, "");
@@ -1529,7 +1532,9 @@ function looksLikeCompleteComponent(code) {
 }
 
 function extractFallbackCodeWrites(rawText) {
-  const src = String(rawText || "");
+  const src = String(rawText || "")
+    .replace(/<tool_response>[\s\S]*?<\/tool_response>/g, "\n")
+    .replace(/<tool_call>[\s\S]*?<\/tool_call>/g, "\n");
   if (!src) return [];
   const openTag = src.match(/<prism-write\s+([^>]*)>([\s\S]*)$/);
   if (openTag) {
@@ -1611,7 +1616,7 @@ async function lookupStandards(query, limit = 5, { filterStopWords = false } = {
     .slice(0, limit);
   return { ok: true, query, matches: scored.map((x) => x.sec) };
 }
-const BARE_TOOL_PROMPT_RE = /\b(workspace_read|workspace_write|workspace_list|linux_exec|mvm_exec|github_status|github_list_repos|github_clone|github_pull|github_push|prismpm_verify|holo_publish|holo_inspect|lexlean_check|lexlean_verify|standards_lookup|stitch_fetch|stitch_peer_status)\b/i;
+const BARE_TOOL_PROMPT_RE = /\b(workspace_read|workspace_write|workspace_list|linux_exec|mvm_exec|github_status|github_list_repos|github_clone|github_pull|github_push|prismpm_verify|holo_publish|holo_inspect|lexlean_check|lexlean_verify|standards_lookup|stitch_fetch|stitch_peer_status|web_search)\b/i;
 async function buildTurnGroundingContext({ appId = null, chatMode = "build", prompt = "" } = {}) {
   const q = String(prompt || "").trim();
   if (!q) return "";
@@ -2681,7 +2686,10 @@ async function chatTurn(chatId, intent) {
             }
           } catch {}
         }
-        const specResult = await afterTurn(appId, rawTurn, [], { signal: abort.signal, onCommit }).catch(() => null);
+        const specRawTurn = String(rawTurn || "")
+          .replace(/<tool_response>[\s\S]*?<\/tool_response>/g, "\n")
+          .replace(/<tool_call>[\s\S]*?<\/tool_call>/g, "\n");
+        const specResult = await afterTurn(appId, specRawTurn, [], { signal: abort.signal, onCommit }).catch(() => null);
         if (specResult) {
           changed += specResult.changed || 0;
           card = specResult.card || null;

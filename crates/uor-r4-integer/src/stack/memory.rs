@@ -63,6 +63,7 @@ pub(crate) fn memory_image(artifact: &Container<'_>) -> Result<Option<MemoryImag
         )?),
         _ => None,
     };
+    super::point_key::point_anchors(artifact)?;
     Ok(Some(MemoryImage {
         record,
         opening,
@@ -266,6 +267,7 @@ const MEMORY_POINT_RAISE: i32 = WRITER_EXP - NORM_FINE_EXP;
 
 impl ServedTurnMemory {
     /// The served tables of a checked image, with the container's memory chain record.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub(crate) fn new(image: MemoryImage, chain: Option<&StackMemoryChain>) -> Self {
         Self::new_with_point_anchors(image, chain, None)
     }
