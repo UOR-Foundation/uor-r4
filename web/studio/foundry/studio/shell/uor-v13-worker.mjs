@@ -393,15 +393,12 @@ async function handleLoadV13(id, payload) {
         return sealed && sealed.byte_length === pack.byte_length && sealed.sha256 === pack.sha256;
       });
     if (sealCoversAll) {
-      const statHits = new Array(orderedPacks.length);
       let allStatsOk = true;
-      await mapLimit(orderedPacks, 6, async (pack, idx) => {
+      await mapLimit(orderedPacks, 6, async (pack) => {
         throwIfCancelled();
         const st = await cacheStat(containerSha, pack.file);
         if (!st || st.byteLength !== pack.byte_length) {
           allStatsOk = false;
-        } else {
-          statHits[idx] = st;
         }
       });
       if (allStatsOk) {
@@ -484,6 +481,7 @@ async function handleLoadV13(id, payload) {
             throw sealedErr;
           }
           // Fall back to full verify + Stitch recovery if the sealed fast-path failed.
+          sealMap = null;
           packsDone = 0;
           piecesDone = 0;
           bytesLoaded = 0;
@@ -879,6 +877,7 @@ async function handleGenerateV13(id, payload) {
   let firstTokenMs = null;
   let lastTtftMs = null;
   let lastTps = null;
+  let decodeStartMs = null;
   let turnEndedInWasm = false;
   const runPromise = (async () => {
     try {
@@ -896,6 +895,7 @@ async function handleGenerateV13(id, payload) {
           });
           return;
         }
+        const stepStartMs = performance.now();
         last = JSON.parse(wasm.v13_step_turn(turnId));
         if (!last.ok) {
           throw new Error(last.message || 'v13_step_turn failed');
@@ -915,12 +915,14 @@ async function handleGenerateV13(id, payload) {
           });
         }
         if (last.delta) {
+          const nowMs = performance.now();
           if (firstTokenMs === null) {
-            firstTokenMs = performance.now();
+            firstTokenMs = nowMs;
+            decodeStartMs = stepStartMs;
             lastTtftMs = Math.max(0, Math.round(firstTokenMs - turnStartMs));
           }
           const emitted = last.tokens_emitted || 0;
-          const decodeElapsedSec = Math.max(0.001, (performance.now() - firstTokenMs) / 1000);
+          const decodeElapsedSec = Math.max(0.01, (nowMs - decodeStartMs) / 1000);
           lastTps = Number((emitted / decodeElapsedSec).toFixed(2));
           self.postMessage({
             id,
@@ -993,8 +995,8 @@ async function handleGenerateV13(id, payload) {
           percent: 100,
           prefillDone: 0,
           prefillTotal: 0,
-          ttftMs: lastTtftMs,
-          tokensPerSec: lastTps,
+          ttftMs: null,
+          tokensPerSec: null,
         });
       }
       if (activeTurn && activeTurn.id === id) {

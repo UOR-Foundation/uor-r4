@@ -309,6 +309,10 @@ test('Stage 4 single-pass mount, prefill/TPS telemetry, 1.7B non-eviction prewar
   assert.match(workerSrc, /last\.status === 'prefilling'/);
   assert.match(workerSrc, /ttftMs:\s*lastTtftMs/);
   assert.match(workerSrc, /tokensPerSec:\s*lastTps/);
+  assert.match(workerSrc, /catch \(sealedErr\)[\s\S]*?sealMap = null;/);
+  assert.doesNotMatch(workerSrc, /\bstatHits\b/);
+  assert.match(workerSrc, /let decodeStartMs = null;/);
+  assert.match(workerSrc, /phase:\s*'ready'[\s\S]*?ttftMs:\s*null,\s*tokensPerSec:\s*null/);
 
   const runtimeSrc = fs.readFileSync(join(shellDir, 'uor-r4-runtime.mjs'), 'utf8');
   assert.match(runtimeSrc, /allowModelSwitch = false/);
