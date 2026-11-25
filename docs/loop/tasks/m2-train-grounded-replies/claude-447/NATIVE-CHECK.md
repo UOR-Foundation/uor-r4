@@ -82,3 +82,36 @@ Against the five items: 1 holds with the three token-id fields named above;
 WASM build, which this branch does not have; 3 holds on this panel, less the
 ladder; 4 holds (rows 105 and 106: GPU-written bytes are the host file);
 5 holds as `UORRDR05` with the keyed digest, not as the `UORRDR06` named.
+
+## A panel that reads ladder steps (after the owner's "Ladder-step panel")
+
+Written before any read. Row 108 left the coded pair rows in no replayed
+step, because `m2-reply512` reads none from the ladder. No new panel is drawn
+and no source changes: the readers of row 108 and the binary `v85` read the
+development panels of claude-443 that other hands worded (wick
+`data/reword-blind-20261124/panels`, six, and
+`data/reword-third-20261124/panels`), each read many times already and never a
+bar. The sealed and spent panels are not opened. No count here is a milestone
+number, and the exact counts on these panels are not the point: the steps by
+kind and the comparisons are.
+
+Reads: `reader-replay` on the host for the token reader, `hwar`, `hwarq` and
+`hwarp` on every panel; then `reader-gpu` for the same on wick's RTX 4090,
+when the card is free of other labs' work.
+
+What I expect:
+
+- I do not know that any of these panels makes the reader take a ladder step
+  under a kept form; I rate at least one panel with one such step at about
+  one in two. If none has one, this read says so and a panel must be made
+  for it, which is a design of its own.
+- Every reader on every panel: TRAIN in memory is the file, 0 prompts whose
+  served words differ from the trained, 0 whose forced read differs from the
+  served (about four in five).
+- Where there are ladder steps, `hwarq` and `hwarp` may give other words than
+  `hwar`; where there are none the three are one hash.
+- GPU: on every prompt the kernel reads, the same words as the host, and as
+  many ladder steps as the host; about three in five where ladder steps
+  exist, since the coded ladder step was read on the GPU only alone (row
+  106). A prompt with no kept form is not read by the kernel and makes
+  `equal` false without a word differing; I count those apart.
