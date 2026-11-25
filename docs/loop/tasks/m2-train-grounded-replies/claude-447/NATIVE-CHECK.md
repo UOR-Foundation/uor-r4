@@ -1655,3 +1655,74 @@ Expectations, written before the read:
 Not covered: what the tokens are as text; third, s, q and untold panels;
 the TRAIN turns; no reader is read; development panels read many times,
 no count is a milestone number.
+
+## Where the anchor tokens stand: result (2026-11-25)
+
+Plan commit 5f6b37b2b29319d6ce0a720365851c49996b9949. wick host, jq
+reads of the blind same and blind swapped panels joined with
+`runs/c447/anchor1/base.swapped.json` (`place.jq`, `place2.jq`,
+`place3.jq` and their outputs in `runs/c447/anchor1`). No source change,
+no reader read. Check passed: the trace is row for row the panel (512 of
+512).
+
+Negatives first: rows 119 to 124 read the swapped panels wrongly, and
+the fault is mine. `swapped.json` is a control. `m2-reword` in
+`conjunction-probe.rs` says so where it builds it: the two statements
+carry each other's value and the references are unchanged, "so a reader
+that reads the asked role's statement gives the other value". A reader
+that follows the statements is exact on 0 of 512 there by construction.
+The candidate's 0 of 1,024 on swapped is what the control asks of it, not
+a fault to mend; an arm exact on swapped would be answering against what
+the prompt states. I carried "panels' construction not re-read" as a
+caveat through six rows and did not re-read it until now.
+
+What the read shows:
+
+- The swapped prompt is the same prompt's ids in another order on 512 of
+  512, of the same length, and the references are equal on 512.
+- Tokens 1541 and 2097 (the anchors of most held pointers) stand in the
+  question and at one earlier place on 256 and 176 rows. On same the
+  wanted fourth id stands 2 places after that earlier stand on 232 of 256
+  and 172 of 176. On swapped the id the reply named stands there on the
+  same 232 and 172, and the wanted id is within 4 places after it on 2
+  and 2. The earlier stand is the opening of the asked role's statement;
+  the candidate's pointer reads the value that statement now carries.
+- Token 349 (the anchor of the searched pointer) stands three or more
+  times on 318 rows and twice on 184. The wanted id and the named id each
+  stand 3 or 4 places after a stand of it on about 385 of 502: it stands
+  in both statements.
+- The wanted id stands further before the reply than the named id on 256
+  and nearer on 256: the order of the statements does not decide the
+  reply.
+
+An added read, not in the plan: the candidate's saved replies on the two
+swapped panels (`runs/c447/wide1/base.*-swapped.json`, the candidate's
+bytes `d00b5e4a1965`) against the reply a reader of the asked statement
+gives (the reference with its value replaced by the value standing where
+the reply's fourth id stands, up to the statement's end). Equal on 480 of
+512 on blind swapped and 480 of 512 on third swapped; equal to the
+reference on 0. The other 32 on each were not resolved: my rebuilding of
+the stated value from ids is rough (it found five different ids as the
+statement's end).
+
+So on the swapped control the candidate gives the stated value on at
+least 480 of 512 on each panel. Rows 121 and 122 trained arms to move a
+count that should stay at 0, and `besidefirst` lost same replies for it.
+The untold panels are the same kind of control (the asked role's
+statement is left out, the reference unchanged): 0 exact there is also
+what a reader of the statements gives, and what the candidate does say
+there was read in rows 118 and 119.
+
+Expectations: 1 failed (1541 stands twice on 256 and 2097 on 176, not
+more than 400). 2 held (349 three or more times on 318). 3 held both
+ways (a reordering on 512, references equal on 512). 4 failed (further
+on 256, not more than 400).
+
+Not done: the 32 replies on each swapped panel that are not the rebuilt
+stated-value reply; the same count for the untold panels (what a reader
+should say with the statement left out is not defined by the panel); a
+`reader-replies` count against stated-value references written by
+`m2-reword` itself rather than rebuilt in jq; the s, q and qs panels,
+where the references do follow the statements and the candidate's 60 of
+1,024 and 104 of 2,048 remain real gaps; what the tokens are as text.
+Development panels read many times; no count here is a milestone number.

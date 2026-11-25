@@ -259,3 +259,15 @@ slots) and read a fixed number of places after that stand. The pointer
 that would read the right id anchors on another question token (id 349 on
 270 of 326), which stands at several places. What these tokens are in the
 turn was not read. Development panels. [claude]
+
+After the owner's "Place the tokens" (row 125), no line above was
+changed; this corrects every note above that counts 0 on swapped or
+untold against the candidate. For the approver, not reviewed: the swapped
+panels are a control. `m2-reword` gives the two statements each other's
+value and keeps the references, so a reader that follows the statements
+is exact on 0 there by construction. The candidate's saved replies give
+the value the asked statement carries on 480 of 512 on each swapped
+panel (the other 32 not resolved). Its 0 of 1,024 on swapped is the
+control passing. The untold panels are the same kind of control. The
+gaps that stand are the reworded panels: 60 of 1,024 on s and 104 of
+2,048 on q and qs. Development panels. [claude]
