@@ -20,6 +20,13 @@ pub enum ReaderSelection {
     WrongEntry,
     WrongEntryAndOpening,
     HomeRelease(HomeActionPolicy),
+    /// Controlled source choices on the frozen release-action path.
+    #[cfg(feature = "home-release-dev")]
+    AddressComparison {
+        action: HomeActionPolicy,
+        first_job: FirstJobAnchorPolicy,
+        successor: RepeatSuccessorPolicy,
+    },
 }
 
 impl ReaderSelection {
@@ -67,6 +74,8 @@ impl ReaderSelection {
             Self::VerifiedEntryAndOpening | Self::HomeRelease(_) => {
                 ordinary_handoff::Policy::new(true, true, false)
             }
+            #[cfg(feature = "home-release-dev")]
+            Self::AddressComparison { .. } => ordinary_handoff::Policy::new(true, true, false),
             Self::WrongEntry => ordinary_handoff::Policy::new(true, false, true),
             Self::WrongEntryAndOpening => ordinary_handoff::Policy::new(true, true, true),
             _ => return None,
@@ -77,6 +86,8 @@ impl ReaderSelection {
     pub fn home_action(self) -> Option<HomeActionPolicy> {
         match self {
             Self::HomeRelease(policy) => Some(policy),
+            #[cfg(feature = "home-release-dev")]
+            Self::AddressComparison { action, .. } => Some(action),
             _ => None,
         }
     }
@@ -202,7 +213,13 @@ impl Asked {
         #[cfg(feature = "home-release-dev")]
         let home_action = selection
             .home_action()
-            .map(|policy| ordinary_release::Prepared::new(policy, input.1));
+            .map(|policy| {
+                let prepared = ordinary_release::Prepared::new(policy, input.1);
+                match selection {
+                    ReaderSelection::AddressComparison { successor, .. } => prepared.with_successor(successor),
+                    _ => prepared,
+                }
+            });
         let (tokens, missed) =
             if forms.is_empty() && opening_forms.is_none_or(|forms| forms.is_empty()) {
                 let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);

@@ -35,7 +35,9 @@ const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
 use uor_r4_integer::{IntegerError, Result};
 #[cfg(feature = "home-release-dev")]
-use uor_r4_reader_runtime::conjunction::HomeActionPolicy;
+use uor_r4_reader_runtime::conjunction::{
+    FirstJobAnchorPolicy, HomeActionPolicy, RepeatSuccessorPolicy,
+};
 #[cfg(feature = "reader-serving")]
 use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderSelection, ReaderTurn};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
@@ -412,6 +414,10 @@ fn print_usage() {
     eprintln!("      --question-reader-home-rival  test entry with a different same-token source");
     #[cfg(feature = "home-release-dev")]
     eprintln!("      --question-reader-home-action wording|stop|repeat  test one action at the verified home release");
+    #[cfg(feature = "home-release-dev")]
+    eprintln!("      --question-reader-job-anchor native|question|declaration  choose the source of the first job token");
+    #[cfg(feature = "home-release-dev")]
+    eprintln!("      --question-reader-repeat-next native|generated|wrong-user  test one successor of the repeated opener");
     #[cfg(feature = "reader-serving")]
     eprintln!(
         "      --question-reader-trace  record initial and retry decode steps for a carried reader"
@@ -509,6 +515,8 @@ fn parse_cli_args() -> CliArgs {
     let (mut home_entry, mut keep_opening, mut home_rival) = (false, false, false);
     #[cfg(feature = "home-release-dev")]
     let mut home_action = None;
+    #[cfg(feature = "home-release-dev")]
+    let (mut first_job_anchor, mut repeat_successor) = (None, None);
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut idx = 0;
 
@@ -700,6 +708,45 @@ fn parse_cli_args() -> CliArgs {
             #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
             "--question-reader-home-action" => {
                 eprintln!("--question-reader-home-action requires a build with the home-release-dev Cargo feature");
+                process::exit(2);
+            }
+            #[cfg(feature = "home-release-dev")]
+            "--question-reader-job-anchor" => {
+                idx += 1;
+                let policy = match raw.get(idx).map(String::as_str) {
+                    Some("native") => FirstJobAnchorPolicy::Native,
+                    Some("question") => FirstJobAnchorPolicy::Question,
+                    Some("declaration") => FirstJobAnchorPolicy::Declaration,
+                    _ => {
+                        eprintln!("--question-reader-job-anchor requires native, question or declaration");
+                        process::exit(2);
+                    }
+                };
+                if first_job_anchor.replace(policy).is_some() {
+                    eprintln!("use --question-reader-job-anchor once");
+                    process::exit(2);
+                }
+            }
+            #[cfg(feature = "home-release-dev")]
+            "--question-reader-repeat-next" => {
+                idx += 1;
+                let policy = match raw.get(idx).map(String::as_str) {
+                    Some("native") => RepeatSuccessorPolicy::Native,
+                    Some("generated") => RepeatSuccessorPolicy::Generated,
+                    Some("wrong-user") => RepeatSuccessorPolicy::WrongUser,
+                    _ => {
+                        eprintln!("--question-reader-repeat-next requires native, generated or wrong-user");
+                        process::exit(2);
+                    }
+                };
+                if repeat_successor.replace(policy).is_some() {
+                    eprintln!("use --question-reader-repeat-next once");
+                    process::exit(2);
+                }
+            }
+            #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
+            "--question-reader-job-anchor" | "--question-reader-repeat-next" => {
+                eprintln!("address comparison requires the home-release-dev Cargo feature");
                 process::exit(2);
             }
             #[cfg(feature = "home-release-dev")]
@@ -1051,6 +1098,18 @@ fn parse_cli_args() -> CliArgs {
                 process::exit(2);
             }
             args.question_reader_selection = ReaderSelection::HomeRelease(policy);
+        }
+        #[cfg(feature = "home-release-dev")]
+        if first_job_anchor.is_some() || repeat_successor.is_some() {
+            let Some(action @ (HomeActionPolicy::Stop | HomeActionPolicy::Repeat)) = home_action else {
+                eprintln!("address comparison requires --question-reader-home-action stop or repeat");
+                process::exit(2);
+            };
+            args.question_reader_selection = ReaderSelection::AddressComparison {
+                action,
+                first_job: first_job_anchor.unwrap_or(FirstJobAnchorPolicy::Native),
+                successor: repeat_successor.unwrap_or(RepeatSuccessorPolicy::Native),
+            };
         }
     }
     let artifact_count = usize::from(args.bundle_path.is_some())

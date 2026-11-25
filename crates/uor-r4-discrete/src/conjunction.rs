@@ -38,6 +38,8 @@ mod ordinary;
 mod ordinary_cursor;
 mod ordinary_handoff;
 #[cfg(feature = "home-release-dev")]
+mod ordinary_job_anchor;
+#[cfg(feature = "home-release-dev")]
 mod ordinary_release;
 #[cfg(not(feature = "home-release-dev"))]
 mod ordinary_release_disabled;
@@ -46,7 +48,9 @@ pub mod saved;
 pub mod trained;
 pub use ordinary::{ReaderReply, ReaderSelection, ReaderTurn};
 #[cfg(feature = "home-release-dev")]
-pub use ordinary_release::{HomeActionPolicy, HomeWords};
+pub use ordinary_job_anchor::FirstJobAnchorPolicy;
+#[cfg(feature = "home-release-dev")]
+pub use ordinary_release::{HomeActionPolicy, HomeWords, RepeatSuccessorPolicy};
 #[cfg(not(feature = "home-release-dev"))]
 pub use ordinary_release_disabled::{HomeActionPolicy, HomeWords};
 
@@ -563,6 +567,9 @@ pub enum Entry {
     /// Development-only read of the authenticated first generated sentence's first token.
     #[cfg(feature = "home-release-dev")]
     PriorOpening,
+    /// Development read of the token following this attempt's witnessed opening.
+    #[cfg(feature = "home-release-dev")]
+    GeneratedNext,
 }
 
 /// A place in a reply: the tokens before the target, the first token the
@@ -783,6 +790,17 @@ impl Entry {
             Entry::PriorOpening if at.start >= at.floor && at.start < tokens.len() => at.start,
             #[cfg(feature = "home-release-dev")]
             Entry::PriorOpening => return None,
+            #[cfg(feature = "home-release-dev")]
+            Entry::GeneratedNext => {
+                let source = at.start.checked_add(1)?;
+                if at.cursor != Some(at.start)
+                    || at.start < at.floor
+                    || source >= tokens.len().checked_sub(1)?
+                {
+                    return None;
+                }
+                source
+            }
         };
         Some(Named {
             token: tokens[source],
@@ -1769,6 +1787,31 @@ impl Asked {
                 _ => None,
             };
             #[cfg(feature = "home-release-dev")]
+            let anchor_step = match recording.selection {
+                ReaderSelection::AddressComparison { first_job, .. } => ordinary_job_anchor::select(
+                    first_job,
+                    recording.home_action.and_then(|prepared| prepared.words),
+                    recording.cursor_input,
+                    &at,
+                    self.eos,
+                    held,
+                    named,
+                ),
+                _ => None,
+            };
+            #[cfg(feature = "home-release-dev")]
+            if let Some(selected) = anchor_step.as_ref().and_then(|step| step.selected()) {
+                named = Some(selected);
+            }
+            #[cfg(feature = "home-release-dev")]
+            let successor_step = home_action.as_mut().and_then(|action| {
+                action.successor(&at, recording.cursor_input?, named)
+            });
+            #[cfg(feature = "home-release-dev")]
+            if let Some(selected) = successor_step.as_ref().and_then(|step| step.selected()) {
+                named = Some(selected);
+            }
+            #[cfg(feature = "home-release-dev")]
             let action_step = home_action
                 .as_mut()
                 .and_then(|action| action.select(&at, self.eos, named));
@@ -1778,10 +1821,20 @@ impl Asked {
             }
             let Some(named) = named else {
                 #[cfg(feature = "home-release-dev")]
-                if let (Some(action), Some(end)) = (action_step, recording.end.as_deref_mut()) {
+                if let Some(end) = recording.end.as_deref_mut() {
                     let mut step = serde_json::json!({});
-                    action.observe(&mut step, None);
-                    *end = Some(step);
+                    if let Some(anchor) = anchor_step {
+                        anchor.observe(&mut step);
+                    }
+                    if let Some(successor) = successor_step {
+                        successor.observe(&mut step);
+                    }
+                    if let Some(action) = action_step {
+                        action.observe(&mut step, None);
+                    }
+                    if step.as_object().is_some_and(|fields| !fields.is_empty()) {
+                        *end = Some(step);
+                    }
                 }
                 break;
             };
@@ -1789,6 +1842,7 @@ impl Asked {
             if let (Some(action), Some(input), Some(event)) =
                 (home_action.as_mut(), recording.cursor_input, event)
             {
+                action.witness_repeat_opening(&at, named, action_step.as_ref());
                 action.witness(input, &at, named, event);
             }
             if held.is_none() {
@@ -1809,6 +1863,16 @@ impl Asked {
                 }
                 if let Some(handoff) = handoff_step {
                     handoff.observe(&mut step);
+                }
+                #[cfg(feature = "home-release-dev")]
+                if let Some(anchor) = anchor_step {
+                    anchor.observe(&mut step);
+                    step["effective_read"] = ordinary_handoff::read_observation(named);
+                }
+                #[cfg(feature = "home-release-dev")]
+                if let Some(successor) = successor_step {
+                    successor.observe(&mut step);
+                    step["effective_read"] = ordinary_handoff::read_observation(named);
                 }
                 #[cfg(feature = "home-release-dev")]
                 if let Some(action) = action_step {
