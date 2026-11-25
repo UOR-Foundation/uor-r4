@@ -4,7 +4,7 @@ set -euo pipefail
 digest() { sha256sum "$1" | cut -d' ' -f1; }
 manifest() { (cd "$1" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum); }
 recipe=$(realpath "$(dirname "$0")")
-mode=${1:?seal, pack, verify, or publish}
+mode=${1:?seal, pack, verify, publish, or replay}
 shift
 case "$mode" in
 seal)
@@ -25,6 +25,7 @@ seal)
     cp -al "$run/panel/frozen" "$data/panel"
     cp -al "$run/panel/train-v1" "$data/train"
     cp -al "$run/identity" "$data/identity"
+    cp -al "$run/delivery" "$data/delivery"
     cp -al "$run/launches" "$data/launches"
     cp -al "$run/panel/signed-stock-client-check-v1" "$data/stock-client-check"
     cp -al "$fit" "$data/fit"
@@ -115,6 +116,45 @@ publish)
     jq -n --arg revision "$revision" --arg path "$rel" --arg packet "$sum" --argjson bytes "$bytes" \
         '{revision:$revision,path:$path,private:true,bytes:$bytes,sha256:$packet,files:3,downloaded_and_verified:true}' \
         > "$receipts/result.json"
+    ;;
+replay)
+    test "$#" -eq 3
+    archive=$(realpath "$1")
+    models=$(realpath "$2")
+    out=$(realpath -m "$3")
+    data="$archive/payload"
+    mkdir "$out"
+    (cd "$data" && sha256sum --strict --quiet -c "$archive/files.sha256")
+    jq -er '[.[]|select(.admission_pair!=null)]|group_by(.admission_pair)|sort_by(.[0].admission_pair)|first|
+        if length==2 and (map(.admission)|sort)==["defer","take"] then .[]|.id else error("missing qualified pair") end' \
+        "$data/panel/held/reference.json" | sed 's/^/held /' > "$out/cases.txt"
+    head -n1 "$data/panel/regress/runtime-ids.txt" | sed 's/^/regress /' >> "$out/cases.txt"
+    checks=0
+    for arm in stock original legacy legacy-admit; do
+        case "$arm" in
+            stock) model="$data/signed/parent.d11" ;;
+            original) model="$data/signed/joint.d11" ;;
+            *) model="$models/$arm.d11" ;;
+        esac
+        while read -r cohort id; do
+            for format in plain trace; do
+                flags=()
+                if [[ $format == trace ]]; then flags=(--question-reader-trace); fi
+                target="$out/$arm-$cohort-$id-$format"
+                raw="$data/ordinary/raw/$arm/$cohort/$format/$id"
+                code=0
+                "$data/instrument/uor-chat" --discrete "$model" --tokenizer "$data/signed/tokenizer.json" \
+                    --protocol 2 --max-tokens 48 --script "$data/panel/$cohort/scripts/$id.json" "${flags[@]}" \
+                    > "$target.json" 2> "$target.stderr" || code=$?
+                test "$code" -eq 0 && test "$code" = "$(cat "$raw.exit")"
+                cmp "$target.json" "$raw.json" && cmp "$target.stderr" "$raw.stderr"
+                checks=$((checks+1))
+            done
+        done < "$out/cases.txt"
+    done
+    test "$checks" -eq 24
+    jq -n --argjson checks "$checks" --arg archive "$(digest "$archive/files.sha256")" \
+        '{ordinary_processes:$checks,all_stdout_stderr_exit_equal:true,zfs_manifest:$archive}' > "$out/readback.json"
     ;;
 *) exit 2 ;;
 esac
