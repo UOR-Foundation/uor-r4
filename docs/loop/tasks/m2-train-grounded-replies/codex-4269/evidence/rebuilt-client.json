@@ -1,0 +1,189 @@
+{
+  "started_utc": "2026-11-25T19:03:53Z",
+  "ended_utc": "2026-11-25T19:16:36Z",
+  "evidence_sha256": "b99df32b3ca4cab42663d6ca0503c70e6b599eb547f061b2a7be1c8324c921b4",
+  "original_sha256": "a2ee99a856e727b606e34ac8effa7123668653a4e7c14a454a9ac8fcbc15ea75",
+  "revised_sha256": "2a6a4c6dfb4ccf71362baf1e4e644e33a2890235ec57f96d1e467548bb95d6ad",
+  "expected": 4352,
+  "compared": 4352,
+  "matched": 4352,
+  "mismatches": [],
+  "arms": [
+    {
+      "arm": "native-all",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "native-left",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "native-right",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "ordered-all",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "ordered-left",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "ordered-right",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "permuted-all",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    },
+    {
+      "arm": "previous",
+      "matched": 544,
+      "compared": 544,
+      "cohorts": [
+        {
+          "cohort": "held",
+          "compared": 512,
+          "matched": 512
+        },
+        {
+          "cohort": "regress",
+          "compared": 16,
+          "matched": 16
+        },
+        {
+          "cohort": "stops",
+          "compared": 16,
+          "matched": 16
+        }
+      ]
+    }
+  ]
+}
