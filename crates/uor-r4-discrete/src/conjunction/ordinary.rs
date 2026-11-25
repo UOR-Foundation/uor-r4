@@ -14,11 +14,18 @@ pub enum ReaderSelection {
     QuestionRole,
     ValueCursor,
     QuestionRoleAndCursor,
+    VerifiedEntry,
+    RetainedOpening,
+    VerifiedEntryAndOpening,
+    WrongEntry,
+    WrongEntryAndOpening,
 }
 
 impl ReaderSelection {
     pub fn with_role(self) -> Self {
-        if self.uses_cursor() {
+        if self.uses_role() {
+            self
+        } else if self.uses_cursor() {
             Self::QuestionRoleAndCursor
         } else {
             Self::QuestionRole
@@ -26,7 +33,9 @@ impl ReaderSelection {
     }
 
     pub fn with_cursor(self) -> Self {
-        if self.uses_role() {
+        if self.uses_cursor() {
+            self
+        } else if self.uses_role() {
             Self::QuestionRoleAndCursor
         } else {
             Self::ValueCursor
@@ -37,12 +46,36 @@ impl ReaderSelection {
         self.uses_role() || self.uses_cursor()
     }
 
+    /// Select the ordinary value-entry and retry-opening interventions.
+    /// An address fault enables entry verification even when `entry` is false.
+    pub fn with_home_handoff(self, entry: bool, keep_opening: bool, wrong_address: bool) -> Self {
+        match (entry, keep_opening, wrong_address) {
+            (_, false, true) => Self::WrongEntry,
+            (_, true, true) => Self::WrongEntryAndOpening,
+            (true, false, false) => Self::VerifiedEntry,
+            (false, true, false) => Self::RetainedOpening,
+            (true, true, false) => Self::VerifiedEntryAndOpening,
+            (false, false, false) => self,
+        }
+    }
+
+    fn handoff(self) -> Option<ordinary_handoff::Policy> {
+        Some(match self {
+            Self::VerifiedEntry => ordinary_handoff::Policy::new(true, false, false),
+            Self::RetainedOpening => ordinary_handoff::Policy::new(false, true, false),
+            Self::VerifiedEntryAndOpening => ordinary_handoff::Policy::new(true, true, false),
+            Self::WrongEntry => ordinary_handoff::Policy::new(true, false, true),
+            Self::WrongEntryAndOpening => ordinary_handoff::Policy::new(true, true, true),
+            _ => return None,
+        })
+    }
+
     fn uses_role(self) -> bool {
-        matches!(self, Self::QuestionRole | Self::QuestionRoleAndCursor)
+        matches!(self, Self::QuestionRole | Self::QuestionRoleAndCursor) || self.handoff().is_some()
     }
 
     fn uses_cursor(self) -> bool {
-        matches!(self, Self::ValueCursor | Self::QuestionRoleAndCursor)
+        matches!(self, Self::ValueCursor | Self::QuestionRoleAndCursor) || self.handoff().is_some()
     }
 }
 
@@ -109,6 +142,7 @@ pub(super) struct Recording<'a> {
     pub selection: ReaderSelection,
     pub opening_forms: Option<&'a [u32]>,
     pub cursor_input: Option<&'a ordinary_cursor::CursorInput<'a>>,
+    pub handoff: Option<&'a mut ordinary_handoff::Handoff>,
     pub words: Option<&'a mut Vec<u32>>,
     pub steps: Option<&'a mut Vec<Value>>,
 }
@@ -146,6 +180,7 @@ impl Asked {
                 });
         let mut first = Vec::new();
         let mut retry = Vec::new();
+        let mut handoff = selection.handoff().map(ordinary_handoff::Handoff::new);
         let (tokens, missed) =
             if forms.is_empty() && opening_forms.is_none_or(|forms| forms.is_empty()) {
                 let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);
@@ -174,11 +209,15 @@ impl Asked {
                         selection,
                         opening_forms,
                         cursor_input: cursor_input.as_ref(),
+                        handoff: handoff.as_mut(),
                         words: None,
                         steps: observe.then_some(&mut first),
                     },
                 );
                 if missed {
+                    if let Some(handoff) = &mut handoff {
+                        handoff.begin_retry(reply);
+                    }
                     let (reply, _, _) = self.generate_selected(
                         ladder,
                         forms,
@@ -189,6 +228,7 @@ impl Asked {
                             selection,
                             opening_forms,
                             cursor_input: cursor_input.as_ref(),
+                            handoff: handoff.as_mut(),
                             words: None,
                             steps: observe.then_some(&mut retry),
                         },
@@ -210,6 +250,9 @@ impl Asked {
             if selection.uses_role() {
                 trace["native_forms"] = json!(native_forms);
                 trace["role_acquisition"] = json!(acquired);
+            }
+            if let Some(handoff) = handoff {
+                trace["home_handoff"] = handoff.observation(&tokens);
             }
             trace
         });

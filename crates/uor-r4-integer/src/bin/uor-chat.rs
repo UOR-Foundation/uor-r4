@@ -403,6 +403,12 @@ fn print_usage() {
         "      --question-reader-cursor advance an authenticated physical value through its period"
     );
     #[cfg(feature = "reader-serving")]
+    eprintln!("      --question-reader-home-entry  enter the verified current-turn value after an opening");
+    #[cfg(feature = "reader-serving")]
+    eprintln!("      --question-reader-keep-opening  retain a witnessed opening at the same release on retry");
+    #[cfg(feature = "reader-serving")]
+    eprintln!("      --question-reader-home-rival  test entry with a different same-token source");
+    #[cfg(feature = "reader-serving")]
     eprintln!(
         "      --question-reader-trace  record initial and retry decode steps for a carried reader"
     );
@@ -495,6 +501,8 @@ fn print_usage() {
 
 fn parse_cli_args() -> CliArgs {
     let mut args = CliArgs::default();
+    #[cfg(feature = "reader-serving")]
+    let (mut home_entry, mut keep_opening, mut home_rival) = (false, false, false);
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut idx = 0;
 
@@ -677,6 +685,12 @@ fn parse_cli_args() -> CliArgs {
             "--question-reader-cursor" => {
                 args.question_reader_selection = args.question_reader_selection.with_cursor()
             }
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-home-entry" => home_entry = true,
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-keep-opening" => keep_opening = true,
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-home-rival" => home_rival = true,
             #[cfg(feature = "reader-serving")]
             "--question-reader-trace" => args.question_reader_trace = true,
             "--discrete" => {
@@ -991,6 +1005,18 @@ fn parse_cli_args() -> CliArgs {
         idx += 1;
     }
 
+    #[cfg(feature = "reader-serving")]
+    {
+        if home_entry && home_rival {
+            eprintln!("choose one of --question-reader-home-entry and --question-reader-home-rival");
+            process::exit(2);
+        }
+        args.question_reader_selection = args.question_reader_selection.with_home_handoff(
+            home_entry || home_rival,
+            keep_opening,
+            home_rival,
+        );
+    }
     let artifact_count = usize::from(args.bundle_path.is_some())
         + usize::from(args.stack_path.is_some())
         + usize::from(args.discrete_path.is_some());

@@ -59,6 +59,12 @@ struct Claim {
     period: usize,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub(super) struct ValueOrigin {
+    pub source: usize,
+    pub period: usize,
+}
+
 #[derive(Debug, Default)]
 enum State {
     #[default]
@@ -74,6 +80,19 @@ pub(super) struct ValueCursor {
 }
 
 impl ValueCursor {
+    /// Start the same physical continuation used by a verified pointer.
+    pub(super) fn acquire_copy(&mut self, origin: ValueOrigin) -> CursorEvent {
+        self.state = State::Active(Claim {
+            last: origin.source,
+            period: origin.period,
+        });
+        CursorEvent::Acquired {
+            source: origin.source,
+            period: origin.period,
+            agreement: false,
+        }
+    }
+
     pub(super) fn step(
         &mut self,
         input: &CursorInput<'_>,
@@ -240,7 +259,7 @@ impl ValueCursor {
 }
 
 impl CursorInput<'_> {
-    fn is_sentence_end(&self, token: u32) -> bool {
+    pub(super) fn is_sentence_end(&self, token: u32) -> bool {
         token == self.period || self.other_sentence_ends.contains(&token)
     }
 }
@@ -265,7 +284,7 @@ impl Claim {
     }
 }
 
-fn physical_read(at: &Place<'_>, read: Named) -> bool {
+pub(super) fn physical_read(at: &Place<'_>, read: Named) -> bool {
     read.source.is_some() && read.by.name(at) == Some(read)
 }
 
