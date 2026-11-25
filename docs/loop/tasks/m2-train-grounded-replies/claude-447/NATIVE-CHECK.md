@@ -567,3 +567,38 @@ What I infer and did not observe:
 Not traced: why the ladder's first id is wrong for the `job` turn and right
 for the `home` turn. No unit test of `key_trace`. Development panels read
 many times.
+
+## Count of the kept forms that hold no row: plan and expectations
+
+Written before any build or run on wick, after the owner's "Count empty
+forms". Host only, no GPU read, no bar, no panel read: the reader `hwarq`
+beside the trunk key, against the TRAIN stream it was trained from
+(`data/m2fmt/tokens.u16`, `response_mask.u8`).
+
+Source: `Asked::form_census` in `conjunction.rs` and
+`conjunction-probe form-census READER TRUNK|- TOKENS MASK OUT [IDS]`. From
+the reader alone: the kept forms by kind (token, class, open) and gap, and
+those no row is held under. From TRAIN: for each reply (a run of adjacent
+targets) the kept forms of its turn in the order TRAIN lists them, of each
+kind, counted as among the first six (written under) or past them. The
+census does not write and does not call the reader's write path; it lists
+the forms the way `held`, `held_classes` and `held_open` do, without the
+cut at six.
+
+Expectations:
+
+1. Each of the six forms the reworded `job` turn is read under (ids 11977,
+   9306, 8835, 6202, 5907, 7120) holds 0 rows, is among the first six of 0
+   TRAIN turns and past them in 8 or more. Eight in ten.
+2. No kept form without a row is among the first six of any TRAIN turn, and
+   none is met by no TRAIN turn. Seven in ten: a reply TRAIN does not write
+   at all would break it.
+3. No kept form with a row is never among the first six. If one is, the
+   census does not list forms the way TRAIN does and its counts are not to
+   be used. Eight in ten.
+4. More than half of the kept token forms hold no row. A guess, five in ten.
+
+Negatives known before the run: no unit test of `form_census`; it was
+compiled on the laptop without the cuda feature only; the census takes a
+reply to be a run of adjacent targets as `reader-save` does, read from the
+probe and not checked against a second source; one TRAIN stream, one reader.

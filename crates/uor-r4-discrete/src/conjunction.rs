@@ -1249,6 +1249,45 @@ pub struct KeyTrace {
     pub rows: Vec<String>,
 }
 
+/// The kept forms against a TRAIN stream ([`Asked::form_census`]).
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct FormCensus {
+    pub replies: usize,
+    pub forms_kept: usize,
+    pub forms_written_under_at_most: usize,
+    pub turns_with_a_kept_form_past_them: u64,
+    pub groups: Vec<FormGroup>,
+    pub named: Vec<FormTurns>,
+}
+
+/// The kept forms of one kind and gap.
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct FormGroup {
+    pub kind: &'static str,
+    /// Tokens left out (for an open form, the tail it keeps).
+    pub gap: u8,
+    pub kept: u32,
+    /// Forms that hold no row.
+    pub no_row: u32,
+    pub no_row_met_only_past_them: u32,
+    pub no_row_met_among_the_first: u32,
+    pub no_row_met_by_no_turn: u32,
+    /// Forms that hold a row though no TRAIN turn has them among the first.
+    pub rows_though_never_among_the_first: u32,
+}
+
+/// One kept form and the TRAIN turns that meet it.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct FormTurns {
+    pub id: u32,
+    pub kind: &'static str,
+    pub gap: u8,
+    pub gap_at: u8,
+    pub rows: u32,
+    pub turns_among_the_first: u32,
+    pub turns_past_them: u32,
+}
+
 /// One form a reply is read under, most specific first.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct FormMet {
@@ -1824,6 +1863,121 @@ impl Asked {
             answered,
             met_an_empty_read: missed,
             rows: self.rows_at(&forms, &history, &at, false),
+        }
+    }
+    /// The kept forms against a TRAIN stream, for a trace. A reply is
+    /// written under the first [`FORMS_HELD`] kept forms of its turn, of each
+    /// kind; `runs` are the replies (`[start, end]` each). By kind and gap:
+    /// the forms kept, those that hold no row, and of those the forms every
+    /// TRAIN turn meets past the first [`FORMS_HELD`], those some turn meets
+    /// among them, and those no turn meets. `named` lists the forms of
+    /// `ids` one by one.
+    pub fn form_census(&self, tokens: &[u32], runs: &[[usize; 2]], ids: &[u32]) -> FormCensus {
+        let kept = self.seen.len();
+        let mut rows = vec![0u32; kept];
+        for key in self.rows.keys() {
+            if let Some(count) = rows.get_mut(key.form as usize) {
+                *count += 1;
+            }
+        }
+        let mut among = vec![0u32; kept];
+        let mut past = vec![0u32; kept];
+        let trunk = self.trunk.as_deref();
+        let mut turns_with_a_form_past = 0u64;
+        for run in runs {
+            let start = run[0];
+            let turn = self.turn(tokens, start);
+            let mut lists: Vec<Vec<u32>> = vec![Form::each(turn, trunk)
+                .filter_map(|form| self.seen.get(&form).copied())
+                .collect()];
+            if let Some(coded) = self.coded(turn) {
+                lists.push(
+                    Form::each(&coded, None)
+                        .filter_map(|form| self.seen.get(&form.classed()).copied())
+                        .collect(),
+                );
+            }
+            if let Some(long) = self.long_turn(tokens, start) {
+                lists.push(
+                    Form::each_open(long, trunk)
+                        .filter_map(|form| self.seen.get(&form).copied())
+                        .collect(),
+                );
+            }
+            let mut any_past = false;
+            for list in &lists {
+                for (place, &id) in list.iter().enumerate() {
+                    let counts = if place < FORMS_HELD {
+                        &mut among
+                    } else {
+                        any_past = true;
+                        &mut past
+                    };
+                    if let Some(count) = counts.get_mut(id as usize) {
+                        *count += 1;
+                    }
+                }
+            }
+            turns_with_a_form_past += u64::from(any_past);
+        }
+        let kind_of = |form: &Form| {
+            if form.gap_len & CLASS_FORM != 0 {
+                "class"
+            } else if form.gap_len & OPEN_FORM != 0 {
+                "open"
+            } else {
+                "form"
+            }
+        };
+        let mut groups: std::collections::BTreeMap<(&'static str, u8), FormGroup> =
+            std::collections::BTreeMap::new();
+        let mut named = Vec::new();
+        for (form, &id) in &self.seen {
+            let at = id as usize;
+            let (held, met_among, met_past) = (
+                rows.get(at).copied().unwrap_or(0),
+                among.get(at).copied().unwrap_or(0),
+                past.get(at).copied().unwrap_or(0),
+            );
+            let gap = form.gap_len & 0x1f;
+            let group = groups.entry((kind_of(form), gap)).or_insert(FormGroup {
+                kind: kind_of(form),
+                gap,
+                ..FormGroup::default()
+            });
+            group.kept += 1;
+            if held == 0 {
+                group.no_row += 1;
+                if met_among > 0 {
+                    group.no_row_met_among_the_first += 1;
+                } else if met_past > 0 {
+                    group.no_row_met_only_past_them += 1;
+                } else {
+                    group.no_row_met_by_no_turn += 1;
+                }
+            } else if met_among == 0 {
+                group.rows_though_never_among_the_first += 1;
+            }
+            if ids.contains(&id) {
+                named.push(FormTurns {
+                    id,
+                    kind: kind_of(form),
+                    gap,
+                    gap_at: form.gap_at,
+                    rows: held,
+                    turns_among_the_first: met_among,
+                    turns_past_them: met_past,
+                });
+            }
+        }
+        named.sort_by_key(|form| form.id);
+        FormCensus {
+            replies: runs.len(),
+            forms_kept: kept,
+            forms_written_under_at_most: FORMS_HELD,
+            turns_with_a_kept_form_past_them: turns_with_a_form_past,
+            groups: groups.into_values().collect(),
+            named,
         }
     }
     pub fn read_sharper_classes(&mut self, on: bool) {

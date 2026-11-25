@@ -1809,6 +1809,71 @@ fn key_trace(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// `form-census READER_FILE TRUNK_KEY_JSON|- TOKENS_U16 MASK_U8 OUT_JSON
+/// [ID,ID,...]`: the reader's kept forms against the TRAIN stream it was
+/// trained from (`Asked::form_census`): by kind and gap, the forms that hold
+/// no row and whether every TRAIN turn meets them past the forms a reply is
+/// written under. The forms of the ids given are listed one by one.
+fn form_census(args: &[String]) -> Result<(), String> {
+    use uor_r4_discrete::conjunction::{self, saved::Reader};
+
+    if args.len() != 6 && args.len() != 7 {
+        return Err(
+            "usage: conjunction-probe form-census READER_FILE TRUNK_KEY_JSON|- TOKENS_U16 MASK_U8 OUT_JSON [ID,ID,...]"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[5]).exists() {
+        return Err(format!("{} already exists", args[5]));
+    }
+    let bytes = std::fs::read(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
+    let trunk = match args[2].as_str() {
+        "-" => None,
+        path => {
+            let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+            let trunk = serde_json::from_slice::<conjunction::trunk_key::TrunkKey>(&bytes)
+                .map_err(|e| format!("{path}: {e}"))?
+                .checked()
+                .map_err(|e| e.to_string())?;
+            Some(trunk)
+        }
+    };
+    let reader = Reader::from_bytes_beside(&bytes, trunk).map_err(|e| e.to_string())?;
+    let stream = std::fs::read(&args[3]).map_err(|e| format!("{}: {e}", args[3]))?;
+    let mask = std::fs::read(&args[4]).map_err(|e| format!("{}: {e}", args[4]))?;
+    let tokens: Vec<u32> = uor_r4_discrete::w2_capacity::parse_uort_tokens(&stream)?
+        .into_iter()
+        .map(u32::from)
+        .collect();
+    if mask.len() != tokens.len() || mask.iter().any(|&bit| bit > 1) {
+        return Err("the mask must hold one 0 or 1 for each token".into());
+    }
+    // One reply is one run of adjacent targets, as TRAIN takes them.
+    let mut runs: Vec<[usize; 2]> = Vec::new();
+    for position in (0..mask.len()).filter(|&place| mask[place] == 1) {
+        match runs.last_mut() {
+            Some(run) if run[1] == position => run[1] = position + 1,
+            _ => runs.push([position, position + 1]),
+        }
+    }
+    let ids: Vec<u32> = match args.get(6) {
+        None => Vec::new(),
+        Some(text) => text
+            .split(',')
+            .map(|id| id.parse::<u32>().map_err(|e| format!("{id}: {e}")))
+            .collect::<Result<_, _>>()?,
+    };
+    let census = reader.asked.form_census(&tokens, &runs, &ids);
+    let report = serde_json::json!({
+        "schema": "uor-r4.discrete-reader-form-census/1",
+        "tokens": tokens.len(),
+        "census": census,
+    });
+    std::fs::write(&args[5], report.to_string()).map_err(|e| format!("{}: {e}", args[5]))?;
+    println!("{report}");
+    Ok(())
+}
+
 /// `reader-gpu READER_FILE PANEL_JSON LIMIT OUT_JSON`: answers every panel
 /// prompt twice, by the host reader read from its file and by the CUDA read
 /// kernel over the same reader's flat tables, and compares reply ids and the
@@ -2740,6 +2805,8 @@ fn main() -> ExitCode {
         reader_route(&args)
     } else if args.first().map(String::as_str) == Some("reader-told") {
         reader_told(&args)
+    } else if args.first().map(String::as_str) == Some("form-census") {
+        form_census(&args)
     } else if args.first().map(String::as_str) == Some("key-trace") {
         key_trace(&args)
     } else if args.first().map(String::as_str) == Some("ends-trace") {
