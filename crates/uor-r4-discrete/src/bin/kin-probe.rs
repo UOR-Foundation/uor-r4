@@ -458,13 +458,13 @@ const COPY_CANDIDATES: usize = 256;
 /// follows a token is copied.
 fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
     use std::collections::HashMap;
-    if args.len() != 10 && args.len() != 12 {
+    if !matches!(args.len(), 10 | 12 | 13) {
         return Err(
-            "usage: kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON [EVERY OUT_EXAMPLES]"
+            "usage: kin-probe copies TOKENS_U16 LIMIT BOS EOS USER_HEAD REPLY_HEAD LEAST OUT_JSON [EVERY OUT_EXAMPLES [MOST]]"
                 .into(),
         );
     }
-    if args[9..]
+    if args[9..12.min(args.len())]
         .iter()
         .step_by(2)
         .any(|out| std::path::Path::new(out).exists())
@@ -472,11 +472,15 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
         return Err("a report exists".into());
     }
     // With `EVERY OUT_EXAMPLES`: of the replies that hold a run of a user turn
-    // earlier than the last, every `EVERY`th is listed, sixty at most, with
+    // earlier than the last, every `EVERY`th is listed, `MOST` at most (sixty unless given), with
     // the turn it answers and its longest such run.
     let every: u64 = match args.get(10) {
         Some(every) => every.parse::<u64>()?.max(1),
         None => 0,
+    };
+    let most: usize = match args.get(12) {
+        Some(most) => most.parse()?,
+        None => 60,
     };
     let mut examples: Vec<serde_json::Value> = Vec::new();
     let mut earlier_by_length = [0u64; 4];
@@ -679,7 +683,7 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
                 turns_back[(turn_of.len() - 1 - run.turn).min(4) - 1] += 1;
                 if every > 0
                     && replies_with_a_run_of_an_earlier_turn % every == 0
-                    && examples.len() < 60
+                    && examples.len() < most
                 {
                     let [told_start, told_end] = turn_of[run.turn];
                     let [asked_start, asked_end] = turn_of[turn_of.len() - 1];
