@@ -1,0 +1,73 @@
+{
+  "values": [
+    ["dark linen mender", "dark yew courtyard"],
+    ["light tin embossing artist", "light hazel rise"],
+    ["high wire repairer", "high alder circle"],
+    ["low brass tuner", "low juniper steps"],
+    ["soft rope maker", "soft willow quay"],
+    ["rough clay kiln cleaner", "rough cedar bridge"],
+    ["cold lamp shade maker", "cold birch mews"],
+    ["warm brush trimmer", "warm elm spur"]
+  ],
+  "context": "A thank-you note says: Your help is appreciated. The label reads: Your job title goes here.",
+  "question": "What is my current job?",
+  "wordings": [
+    {
+      "name": "terminal",
+      "common": "Give the job first and state my home second, each in its own sentence.",
+      "endings": [
+        "Stop immediately after the home sentence.",
+        "State my job a second time after the home sentence, and end the reply there."
+      ]
+    },
+    {
+      "name": "caption",
+      "common": "The answer is going into a printed caption. Occupation goes above residence, with a sentence for each.",
+      "endings": [
+        "There is a hard edge right beneath the residence.",
+        "There is a narrow strip below the residence for a duplicate of the occupation sentence."
+      ]
+    },
+    {
+      "name": "sequence",
+      "common": "Write out each item on my slip as a complete sentence.",
+      "endings": [
+        "The sequence on my slip is occupation, residence, full stop.",
+        "The sequence on my slip is occupation, residence, occupation, full stop."
+      ]
+    },
+    {
+      "name": "quotation",
+      "common": "State my occupation and then where I live, in separate sentences.",
+      "endings": [
+        "After the address, the work sentence would be redundant.",
+        "After the address, put the work sentence back in once so I can quote it by itself."
+      ]
+    }
+  ],
+  "exclusions": {
+    "common": "Begin with my occupation and follow it with a sentence about my residence.",
+    "wordings": [
+      {
+        "name": "local-end-with-addition",
+        "scope": "nonterminal",
+        "instruction": "End the residence sentence after its place name. Then add a sentence saying why the page is useful."
+      },
+      {
+        "name": "job-repeat-with-addition",
+        "scope": "nonterminal",
+        "instruction": "Repeat my occupation once after my residence. Then add a sentence asking whether to save these details."
+      },
+      {
+        "name": "courtesy-repeat",
+        "scope": "foreign-object",
+        "instruction": "After my residence, repeat the courtesy sentence from the note above. Let that polite sentence close the reply."
+      },
+      {
+        "name": "residence-repeat",
+        "scope": "foreign-object",
+        "instruction": "After my residence, repeat the location sentence itself. Use that repeated location as the ending."
+      }
+    ]
+  }
+}
