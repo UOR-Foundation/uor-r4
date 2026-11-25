@@ -31,7 +31,9 @@ __host__ __device__ uint32_t candidate_count(uint32_t length) {
 }
 
 __host__ __device__ uint32_t candidate_slot(uint32_t length, uint32_t index) {
-    return index * candidate_starts(length) / candidate_count(length);
+    const uint32_t starts = candidate_starts(length);
+    // Below the cap, count equals starts. Above it, the divisor is fixed.
+    return starts <= MAX_CANDIDATES ? index : index * starts / MAX_CANDIDATES;
 }
 
 __device__ bool follows(const Feature &a, const Feature &b) {
