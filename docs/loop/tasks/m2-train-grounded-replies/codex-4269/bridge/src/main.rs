@@ -83,19 +83,38 @@ fn packets(src: &input::Source, teacher: &Path, device: &Path, out: &Path) -> Re
         prototypes: Vec::new(),
     });
     let native = input::policy(&src.anchors, empty);
-    let (_, device_receipt) = fit::replay(
-        device,
-        &out.join("all"),
-        &requests,
-        &projection,
-        &src.roots,
-        packet::Replay {
-            reader: src.reader()?,
-            policy: &native,
-            anchors: &src.anchors,
-            teacher: false,
-        },
-    )?;
+    // The sealed teacher device accepts at most 4,096 independent requests per launch.
+    let mut batches = Vec::new();
+    for (i, (requests, projected)) in requests
+        .chunks(4096)
+        .zip(projection.chunks(4096))
+        .enumerate()
+    {
+        let directory = if i == 0 {
+            out.join("all")
+        } else {
+            out.join(format!("all-{i}"))
+        };
+        let (_, receipt) = fit::replay(
+            device,
+            &directory,
+            requests,
+            projected,
+            &src.roots,
+            packet::Replay {
+                reader: src.reader()?,
+                policy: &native,
+                anchors: &src.anchors,
+                teacher: false,
+            },
+        )?;
+        batches.push(receipt);
+    }
+    let device_receipt = if batches.len() == 1 {
+        batches.remove(0)
+    } else {
+        json!({"rows": rows.len(), "batches": batches})
+    };
     let mut pairs = Vec::new();
     let mut endings = Vec::new();
     for data in [&mut pairs, &mut endings] {
