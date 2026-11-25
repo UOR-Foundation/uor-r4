@@ -26,7 +26,8 @@ const MAX_TOTAL_VFS_BYTES: usize = 512 * 1024;
 const MAX_LINES: usize = 512;
 const MAX_CSV_LINES: usize = 1024;
 const MAX_NESTING_DEPTH: usize = 48;
-const MAX_STRUCTURAL_ITEMS: usize = 400;
+const MAX_JSON_STRUCT_ITEMS: usize = 1_000;
+const MAX_XML_TAGS: usize = 400;
 const MAX_XML_ATTRS: usize = 256;
 const PROVENANCE_RAW: &str = include_str!("verdant_provenance.json");
 
@@ -81,15 +82,7 @@ impl VirtualFs {
                     "workspace file {norm} exceeds {MAX_FILE_BYTES} byte limit"
                 ));
             }
-            let check_complexity = norm.ends_with(".json")
-                || norm.ends_with(".jsonl")
-                || norm.ends_with(".toml")
-                || norm.ends_with(".csv")
-                || norm.ends_with(".xml")
-                || norm.ends_with(".xsd")
-                || norm.ends_with(".lex.tex")
-                || arg_paths.contains(&norm);
-            if check_complexity {
+            if should_validate_complexity(&norm, Some(arg_paths)) {
                 validate_content_complexity(content.as_bytes(), Some(&norm))
                     .map_err(|msg| format!("workspace file {norm}: {msg}"))?;
             }
@@ -326,6 +319,13 @@ impl VirtualFs {
             return HandleOutcome::Continue(Event::C2(Err(failure_permission(
                 "file exceeds virtual workspace size limit",
             ))));
+        }
+        if should_validate_complexity(&norm, None) {
+            if let Err(msg) = validate_content_complexity(octets, Some(&norm)) {
+                return HandleOutcome::DriverError(format!(
+                    "written file {norm} exceeds reload limits: {msg}"
+                ));
+            }
         }
         let prev_len = self.files.get(&norm).map_or(0, Vec::len);
         if self.files.len() >= MAX_FILES && !self.files.contains_key(&norm) {
@@ -660,6 +660,17 @@ fn normalize_path(raw: &str) -> Result<String, &'static str> {
     Ok(parts.join("/"))
 }
 
+fn should_validate_complexity(norm: &str, arg_paths: Option<&BTreeSet<String>>) -> bool {
+    norm.ends_with(".json")
+        || norm.ends_with(".jsonl")
+        || norm.ends_with(".toml")
+        || norm.ends_with(".csv")
+        || norm.ends_with(".xml")
+        || norm.ends_with(".xsd")
+        || norm.ends_with(".lex.tex")
+        || arg_paths.is_some_and(|set| set.contains(norm))
+}
+
 fn validate_content_complexity(raw_bytes: &[u8], path_hint: Option<&str>) -> Result<(), String> {
     let bytes = raw_bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(raw_bytes);
     let first_non_ws = bytes.iter().copied().find(|b| !b.is_ascii_whitespace());
@@ -671,7 +682,7 @@ fn validate_content_complexity(raw_bytes: &[u8], path_hint: Option<&str>) -> Res
     let is_jsonl = path_hint.is_some_and(|p| p.ends_with(".jsonl"))
         || (!is_csv && !is_toml && !is_xml_like && bytes.contains(&b'\n') && first_non_ws == Some(b'{'));
     let is_json_like = path_hint.is_some_and(|p| p.ends_with(".json") || p.ends_with(".jsonl"))
-        || (!is_csv && !is_xml_like && matches!(first_non_ws, Some(b'{') | Some(b'[')));
+        || (!is_csv && !is_toml && !is_xml_like && matches!(first_non_ws, Some(b'{') | Some(b'[')));
 
     let line_limit = if is_csv { MAX_CSV_LINES } else { MAX_LINES };
     let line_count = bytes.iter().filter(|&&b| b == b'\n').count() + 1;
@@ -706,9 +717,9 @@ fn validate_content_complexity(raw_bytes: &[u8], path_hint: Option<&str>) -> Res
                         ));
                     }
                     line_struct_items += 1;
-                    if line_struct_items > MAX_STRUCTURAL_ITEMS {
+                    if line_struct_items > MAX_JSON_STRUCT_ITEMS {
                         return Err(format!(
-                            "structural item count exceeds limit ({MAX_STRUCTURAL_ITEMS})"
+                            "structural item count exceeds limit ({MAX_JSON_STRUCT_ITEMS})"
                         ));
                     }
                 }
@@ -717,9 +728,9 @@ fn validate_content_complexity(raw_bytes: &[u8], path_hint: Option<&str>) -> Res
                 }
                 b',' => {
                     line_struct_items += 1;
-                    if line_struct_items > MAX_STRUCTURAL_ITEMS {
+                    if line_struct_items > MAX_JSON_STRUCT_ITEMS {
                         return Err(format!(
-                            "structural item count exceeds limit ({MAX_STRUCTURAL_ITEMS})"
+                            "structural item count exceeds limit ({MAX_JSON_STRUCT_ITEMS})"
                         ));
                     }
                 }
@@ -754,8 +765,8 @@ fn validate_content_complexity(raw_bytes: &[u8], path_hint: Option<&str>) -> Res
                     break;
                 }
                 xml_tags += 1;
-                if xml_tags > MAX_STRUCTURAL_ITEMS {
-                    return Err(format!("XML tag count exceeds limit ({MAX_STRUCTURAL_ITEMS})"));
+                if xml_tags > MAX_XML_TAGS {
+                    return Err(format!("XML tag count exceeds limit ({MAX_XML_TAGS})"));
                 }
                 if bytes.get(i + 1) == Some(&b'/') {
                     xml_depth = xml_depth.saturating_sub(1);

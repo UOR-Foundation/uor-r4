@@ -1954,14 +1954,14 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
         description: `verdant_plan ${String(op || "").trim()}`,
         content: String(content ?? ""),
       }));
-      const deletes = deletedList.map((rawPath) => cleanWorkspacePath(rawPath, false));
+      const deletes = deletedList.map((rawPath) => ({ path: cleanWorkspacePath(rawPath, false) }));
       await applyPrismTags(appId, { writes, patches: [], deletes, renames: [], deps: [] }, { signal, onCommit });
       return {
         ...summary,
         applied: true,
         updatedFiles: true,
         written_paths: writes.map((w) => w.path),
-        deleted_paths: deletes,
+        deleted_paths: deletes.map((d) => d.path),
       };
     },
   };
@@ -1989,6 +1989,11 @@ const VERDANT_PLAN_OPS = new Set([
 
 const VERDANT_WORKSPACE_PREFIX_RE = /^(model|catalog|app|studio|stdlib|encodings|target)\//;
 
+function normalizeVerdantArgPath(raw) {
+  const s = String(raw ?? "").replace(/\\/g, "/").replace(/^\/workspace(?:\/|$)/, "");
+  return s.split("/").filter((seg) => seg && seg !== ".").join("/");
+}
+
 async function runVerdantPlanInCore({ op, args = [], input, autoInit = true, appId = null } = {}) {
   const cleanOp = String(op || "").trim();
   if (!VERDANT_PLAN_OPS.has(cleanOp)) {
@@ -2000,15 +2005,7 @@ async function runVerdantPlanInCore({ op, args = [], input, autoInit = true, app
   }
   const c = await coreReady;
   const extraArgs = Array.isArray(args) ? args.map((a) => String(a ?? "")) : [];
-  const referencedPaths = new Set(
-    extraArgs.map((a) =>
-      a
-        .replace(/\\/g, "/")
-        .replace(/^\/workspace\/?/, "")
-        .replace(/^(\.\/)+/, "")
-        .replace(/^\/+/, ""),
-    ),
-  );
+  const referencedPaths = new Set(extraArgs.map(normalizeVerdantArgPath));
   const files = {};
   if (appId != null) {
     for (const rel of await filesOf(appId)) {

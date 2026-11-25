@@ -704,6 +704,8 @@ test('Stage A2 r4-agent-loop and host wire verdant_plan while preserving clean H
   assert.match(hostSrc, /"stage-mappings"/);
   assert.match(hostSrc, /"stage-matrix"/);
   assert.match(hostSrc, /"merge-gate"/);
+  assert.match(hostSrc, /deletes\s*=\s*deletedList\.map\(\(rawPath\)\s*=>\s*\(\{\s*path:/);
+  assert.match(hostSrc, /normalizeVerdantArgPath/);
 });
 
 test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end-to-end', async () => {
@@ -902,4 +904,40 @@ test('Stage A2 core.wasm executes Lean-certified verdant-studio planning ops end
     auto_init: true,
   });
   assert.equal(csvRes.ok, true, `65-row ingest-index CSV failed: ${JSON.stringify(csvRes)}`);
+
+  const req70Lines = Array.from({ length: 70 }, (_, i) =>
+    JSON.stringify({
+      id: `REQ-W70-${i}`,
+      statement: `Requirement ${i} passes reload check.`,
+      stakeholder: 'casey',
+      evidence: { source: 'wasm-test' },
+    }),
+  ).join('\n');
+  const admit70 = runCore({
+    op: 'verdant-studio',
+    args: ['admit'],
+    inline_input: req70Lines,
+    files: {},
+    auto_init: true,
+  });
+  assert.equal(admit70.ok, true, `70-req core.wasm admit failed: ${JSON.stringify(admit70)}`);
+  const recheck70 = runCore({
+    op: 'verdant-studio',
+    args: ['check'],
+    files: admit70.written_files,
+    auto_init: true,
+  });
+  assert.equal(recheck70.ok, true, `70-req core.wasm recheck failed: ${JSON.stringify(recheck70)}`);
+
+  const authToml = Array.from(
+    { length: 60 },
+    (_, i) => `[[authority]]\nid = "AUTH-${i}"\nrealized_by = ["a","b","c","d","e","f","g","h","i"]`,
+  ).join('\n');
+  const tomlCheck = runCore({
+    op: 'verdant-studio',
+    args: ['check'],
+    files: { 'model/authorities.toml': authToml },
+    auto_init: true,
+  });
+  assert.doesNotMatch(String(tomlCheck.stderr || ''), /structural item count/);
 });

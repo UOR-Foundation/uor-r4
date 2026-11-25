@@ -351,3 +351,51 @@ fn r2_regressions_lines_xml_attrs_bom_csv_and_stage_mappings_work_cleanly() {
     }));
     assert_eq!(map_res["ok"], true, "stage-mappings failed: {map_res}");
 }
+
+#[test]
+fn r3_regressions_toml_not_json_and_large_register_roundtrip_work_cleanly() {
+    // Valid model/authorities.toml starting with `[[authority]]` must not be misclassified as JSON.
+    let mut auth_toml = String::new();
+    for i in 0..60 {
+        auth_toml.push_str(&format!(
+            "[[authority]]\nid = \"AUTH-{i:03}\"\nrealized_by = [\"a\",\"b\",\"c\",\"d\",\"e\",\"f\",\"g\",\"h\",\"i\"]\n"
+        ));
+    }
+    let auth_check = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["check"],
+        "files": { "model/authorities.toml": auth_toml },
+        "auto_init": true
+    }));
+    assert!(
+        !auth_check["stderr"].as_str().unwrap_or("").contains("structural item count"),
+        "TOML must not trigger JSON structural limit: {auth_check}"
+    );
+
+    // Admitting 70 requirements writes model/requirements.json that cleanly reloads on subsequent `check`.
+    let req_lines: String = (0..70)
+        .map(|i| {
+            json!({
+                "id": format!("REQ-B-{i:03}"),
+                "statement": format!("Requirement {i} holds."),
+                "stakeholder": "casey",
+                "evidence": { "source": "studio" }
+            })
+            .to_string()
+        })
+        .collect::<Vec<_>>()
+        .join("\n");
+    let big_admit = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["admit"],
+        "inline_input": req_lines,
+        "files": {},
+        "auto_init": true
+    }));
+    assert_eq!(big_admit["ok"], true, "70-req admit failed: {big_admit}");
+    let written = big_admit["written_files"].as_object().expect("written files");
+    let recheck = hologram_forge_core::verdant_driver::run_from_json(&json!({
+        "args": ["check"],
+        "files": written,
+        "auto_init": true
+    }));
+    assert_eq!(recheck["ok"], true, "recheck after 70-req admit failed: {recheck}");
+}
