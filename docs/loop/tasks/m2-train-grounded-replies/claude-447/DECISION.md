@@ -239,3 +239,14 @@ the pointers a row takes on the told turn do not name the right id once
 the order is swapped (a slot naming it is held on at most 7 of 512). No
 arm is a candidate (no GPU train or read of one; the arm put ahead starts
 a pointer with a count the row did not earn). Development panels. [claude]
+
+After the owner's "Trace gained pointers" (row 123), no line above was
+changed; this corrects the two notes above. For the approver, not
+reviewed: the candidate's rows already hold pointers where a next or copy
+read answers (the answering row on 494 of 512 blind swapped replies).
+Those pointers follow the told order: on swapped one names the id the
+reply named on 420 and none names the right id; on the same panel they
+name the right id on 420. The pointer that would name the right id on
+swapped has another reach (8 back, 3 or 4 ahead on 198 of 326) or the
+same reach and another word before the value. Development panels.
+[claude]

@@ -1456,3 +1456,70 @@ Not covered: the s panels and the lost same replies; why a held pointer
 names nothing (no stand of its anchor, or its word before the value not
 matching) is not split; `pointers_held` has no unit test; one panel pair;
 development panels read many times, no count is a milestone number.
+
+## Which pointers the rows gained: result (2026-11-25)
+
+Plan commit 2663010f1d991b940d7c60b40a4e402be1caf499. wick host,
+`conjunction-probe-v96` (`b5dfea93ad14`), `runs/c447/gain1` (summary
+`gain.jq`), `slot-trace` with control place 3, limit 48, no train, no GPU
+read. The 94 conjunction tests passed on wick. Check passed: blind
+swapped gives row 122's counts again (named by, a slot naming the right
+id 0, 0, 2 and 0, 0, 5, a searched pointer on 326).
+
+Negatives first: this corrects rows 121 and 122. The candidate's rows are
+not short of pointers. On 494 of 512 blind swapped replies the answering
+row of `base` already holds pointer slots (none on 18); on 420 one of
+them names the id the reply named, on 74 another id, on none the right
+id. On blind same the same slots name the right id on 420 of 512. They
+were written at earlier output errors and rank below the next or copy
+slot. So what the rows lack is not a pointer beside the read but a
+pointer that follows the question when the order is swapped.
+
+Blind swapped, the answering row at the fourth id (512 replies; `base`,
+`bf`, `bfw`):
+
+| the row's pointer slots | base | bf | bfw |
+|---|---|---|---|
+| holds none | 18 | 8 | 0 |
+| all name nothing | 0 | 8 | 54 |
+| one names the id the reply named | 420 | 492 | 354 |
+| one names another id (none the reply's) | 74 | 4 | 102 |
+| one names the right id | 0 | 0 | 2 |
+| slots in all: nothing / reply's id / another / right | 194 / 950 / 886 / 0 | 1,650 / 768 / 356 / 0 | 1,970 / 669 / 169 / 2 |
+| first slot of the row is a pointer naming nothing | 0 | 324 | 288 |
+| first slot is a pointer naming the reply's id | 16 | 14 | 12 |
+| first slot is not a pointer | 496 | 174 | 212 |
+
+The pointers `besidefirst` put first name nothing on swapped on 324 and
+288 of 512, and nothing on blind same too (318 of 500 and 276 of 494
+replies right at place 3): right at the place they were written and
+silent elsewhere, they hold the first slots and the row answers from the
+next or copy slot behind them. They gain no wrong count for naming
+nothing.
+
+The pointer TRAIN's search would write for the right id on swapped (326
+of 512): its tokens back and places ahead are 8 and 4 on 118, 8 and 3 on
+80, 9 and 3 on 76, 10 and 3 on 38. The answering row holds no pointer
+with that back and ahead on 258 (`base`), 252 (`bf`), 290 (`bfw`), and
+none with that back on 142, 174, 206. On the other 68, 74 and 36 the row
+holds a pointer with the same back and ahead that does not name the right
+id: it differs in the word before the value or in wide. The most held
+slots of `base`: 1 back 2 ahead (another id, 482), 7 and 2 (the reply's
+id, 404), 8 and 3 (the reply's id, 200).
+
+Blind same, `bf` and `bfw` (462 and 378 exact): all 50 and 134 replies
+that leave the reference are named by a pointer (own 30 and 112, shared
+20 and 22) while a slot naming the right id is in the answering row.
+
+Expectations: 1 held (1,650 of 2,774 slots name nothing under `bf`). 2
+failed (the back of the searched pointer is unheld on 174 of 326, not
+more than 300). 3 held (480 of the 500 replies right at place 3). 4
+failed: under `base` the answering row holds no pointer on 18, not more
+than 400; I had rows 121 and 122 wrong on this.
+
+Not done: which question token each held and each searched pointer
+anchors on, and whether it is one both facts share; the 68, 74 and 36
+split by word before the value and wide; why a pointer names nothing (no
+stand or no matching word); third panels, s panels; `pointers_held` has
+no unit test; one seed. Development panels read many times; no count here
+is a milestone number.
