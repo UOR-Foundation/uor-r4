@@ -518,3 +518,52 @@ Expectations, written before any run:
 
 If 2 fails, a row is there and no slot of it answers, and the slots listed
 say whether it is a pointer that names nothing here or a count below two.
+
+## The key of a reworded question's first place: result
+
+Wick's host, `conjunction-probe-v88` (`a9ed74c9d8da`), `key-trace` for
+`hwarq` beside the trunk tables, run `runs/c447/key1` (trace of blind q
+`ef6f84ec32fc`); 94 conjunction tests pass. No GPU read.
+
+On each of the four panels with reworded questions:
+
+- The 256 `job` questions are one turn: the same 19 token ids on every
+  prompt of a panel (checked by ids on blind q and third q). The six
+  wordings in a row's name are the case's, not the question's.
+- That turn is read under six forms, the same six ids on all four panels
+  (11977, 9306, 8835, 6202, 5907, 7120). Each is keyed by the trunk and
+  leaves a run of the turn out: 5 tokens from place 7; 6 from 6; 6 from 7;
+  7 from 5; 7 from 6; 7 from 7. No form of the whole turn, and none with a
+  gap under 5, is kept.
+- **None of the six holds a row: 0 rows under each form, at any reply so
+  far, any tail, for an empty read or not.** So the part of the key that
+  fails is the form. The reply so far, the tail, the word and the stand are
+  never reached.
+- The 256 `home` questions are one turn of 15 tokens and meet no form of
+  any kind (token, class or open).
+
+On blind same, third same and `m2-reply512`: the whole-turn form (gap 0) is
+met on 512 of 512, a held row answers on 512, twelve whole-turn forms in
+all, six forms read a prompt and every one of the six holds rows (2,320 to
+3,684 under the first).
+
+All four expectations held, the guess in 2 included as far as it is
+observed: the forms hold no row at all.
+
+What I infer and did not observe:
+
+- The six gaps are exactly the gaps of 5 to 7 tokens that cover places 7 to
+  11 of the turn. So the reworded `job` turn has the frame of a TRAIN turn
+  on its first 7 and its last 7 tokens and differs in the 5 between. I read
+  that as a real kinship with a TRAIN wording and not a chance meeting of
+  frames, but a form holds a frame and no tokens, so the reader cannot say
+  which TRAIN wording.
+- Why the forms hold no row: TRAIN writes a reply under the six most
+  specific kept forms of its turn. A TRAIN turn has its whole-turn form and
+  small gaps kept, so its six are used up before a gap of 5. A form with a
+  wide gap is then counted and kept in the first pass and never written to.
+  I did not read TRAIN to confirm it.
+
+Not traced: why the ladder's first id is wrong for the `job` turn and right
+for the `home` turn. No unit test of `key_trace`. Development panels read
+many times.

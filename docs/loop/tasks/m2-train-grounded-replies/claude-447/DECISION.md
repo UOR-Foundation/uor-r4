@@ -150,3 +150,11 @@ row. A fresh panel of the registered construction rewords questions, so
 there the candidate may be read from the pair rows and the copy read alone,
 and the form and reply-so-far keys this card narrows G1 for may take no
 part in any counted reply. [claude]
+
+After the owner's "Trace the key" (row 114), no line above was changed. For
+the approver, not reviewed: on the reworded panels the `job` question meets
+six forms of `hwarq` that hold no row, and the `home` question meets none.
+The candidate as built cannot answer a reworded question from a held row,
+so a fresh draw would measure its pair rows and copy read. A reader that
+writes under the wide-gap forms it keeps would be another candidate, not
+this one, and it would have been shaped on development panels. [claude]
