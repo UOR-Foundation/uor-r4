@@ -175,3 +175,12 @@ file keeps a row only where a slot has been right twice. `hwarq` trained
 again on the host is the file byte for byte. Every kept form without a row
 is now accounted for (12,882 never written under, 813 written under once).
 Nothing here changes what the candidate answers. [claude]
+
+After the owner's "Count on panels" (row 117), no line above was changed.
+For the approver, not reviewed: at the reply's first place, a form without
+a row is read on the four q and qs panels only (256 of 512 each, all the
+reworded `job` questions; the other 256 meet no form). On `m2-reply512` and
+the same, s, swapped and untold panels every prompt is read under forms
+with rows. So the empty forms cost the candidate only where the question is
+reworded, and what the s, swapped and untold panels lose is lost after the
+form is met. Development panels; first place only. [claude]

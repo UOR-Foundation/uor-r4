@@ -779,3 +779,41 @@ Negatives known before the read: the count is of the reply's first place
 only, later places are not traced; development panels read many times, no
 reply count of a reader is claimed; `key_trace` has no unit test; the host
 is taken as equal to the GPU on row 112's evidence.
+
+### Panel prompts read under a form without a row: result
+
+Run `runs/c447/emp1` on wick (conjunction-probe-v91 `0598b09a120e`,
+`key-trace`, host only, no build). `hwarq` `d00b5e4a1965` beside trunk
+tables `05df76adf882`, thirteen development panels of 512 prompts, the
+reply's first place.
+
+| panels | no form | forms all without a row | forms all with rows | form reads | reads of a form without a row | a held row answers |
+|---|---|---|---|---|---|---|
+| blind q, third q, blind qs, third qs (each) | 256 | 256 | 0 | 1,536 | 1,536 | 0 |
+| `m2-reply512`, blind and third same, s, swapped, untold (each of nine) | 0 | 0 | 512 | 3,072 | 0 | 512 |
+
+No prompt on any panel is read under some forms with rows and some
+without. On the four q and qs panels the 1,536 reads are of 6 distinct
+forms (gaps of 5, 6 and 7 tokens; the `job` turn of 19 tokens), and the 256
+prompts under no form are the `home` turn of 15 tokens. On the other nine
+panels every prompt is read under its whole-turn form and five forms with a
+gap of one token (seven turn lengths, 16 to 23 tokens).
+
+Over the thirteen panels: 6,656 prompts, 1,024 under no form, 1,024 under
+forms that all hold no row, 4,608 under forms that all hold rows.
+
+Expectations: 1 and 2 held. 3 failed: on the s, swapped and untold panels
+no prompt meets a form without a row; all 512 on each are read under forms
+with rows and a held row answers the first place.
+
+So on these panels a form without a row is read only where the question
+itself is reworded, and there it is all the reader has. The s, swapped and
+untold panels keep the question's wording, so their turns are TRAIN turns
+and are read under forms with rows; what they lose (rows 111 and 112: 19 and
+41 exact of 512 on s, 0 on swapped and untold) is lost after the form is
+met, not for want of a row under it.
+
+My watcher stopped before the last panel was traced (about 30 seconds a
+panel); the run was left to finish and the last panel counted after. Not
+traced: places after the first. One reader. Development panels read many
+times; no reply count of a reader is claimed.
