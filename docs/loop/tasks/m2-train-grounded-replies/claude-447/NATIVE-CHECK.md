@@ -710,3 +710,40 @@ Negatives known before the run: no unit test of `form_census` or of the new
 command; compiled on the laptop without the cuda feature only; a second
 text replace of mine failed on braces and changed nothing, the edits were
 made with the editor; one reader, one TRAIN stream.
+
+### The 813: result
+
+Run `runs/c447/rows1` on wick (conjunction-probe-v91 `0598b09a120e`, 94
+conjunction tests pass, host only). `hwarq` trained again from
+`data/m2fmt` with the arguments it was saved with: the trained bytes are
+the file `d00b5e4a1965`. TRAIN leaves 494,733 held rows in memory; the file
+keeps 376,192.
+
+In memory, by the same census: 13,695 kept forms hold no row the file
+keeps (token 12,052, open 1,643), 12,882 met only past the first six, 813
+among some turn's first six (138 token, 675 open), as in row 115.
+
+All 813 have rows written and none kept. Each of the 813 is among the
+first six of exactly one TRAIN turn (813 turns in all: 138 and 675). No
+form among a turn's first six has no row written; no form has a row written
+though no turn has it among its first six.
+
+By kind and gap (forms, each with one turn): token 1: 2; 2: 7; 3: 12; 4: 5;
+5: 11; 6: 9; 7: 16; 8: 22; 9: 9; 10: 11; 11: 18; 12: 16. Open, by tail
+kept: 0: 173; 1: 139; 2: 62; 3: 2; 8: 299.
+
+All five expectations held; the guess in 5 by a wide margin (one turn a
+form, not under four).
+
+So the 813 are forms written under once. A row written once has every slot
+right once, and the file keeps a row only where a slot has been right
+`ROW_RIGHT` (2) times. A form is kept when 8 TRAIN turns have it anywhere
+in their lists; these 813 are first-six for one of those turns and past
+the sixth for the others.
+
+Together with row 115 every kept form without a row is accounted for:
+12,882 never written under, 813 written under once.
+
+Not traced or measured: how often a prompt of any panel is read under a
+form without a row, beyond the `job` turn of row 114. No unit test of
+`form_census` or of `reader-form-rows`. One reader, one TRAIN stream.

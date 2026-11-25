@@ -167,3 +167,11 @@ under. So the empty forms of row 114 are the rule and not six odd ones. This
 is a count on TRAIN and the reader alone; how often a fresh prompt is read
 under an empty form is not measured. 813 empty forms are among some turn's
 first six and the reason is not traced. [claude]
+
+After the owner's "Trace the 813" (row 116), no line above was changed. For
+the approver, not reviewed: the 813 empty forms of row 115 that are among a
+turn's first six are forms written under by exactly one TRAIN turn; the
+file keeps a row only where a slot has been right twice. `hwarq` trained
+again on the host is the file byte for byte. Every kept form without a row
+is now accounted for (12,882 never written under, 813 written under once).
+Nothing here changes what the candidate answers. [claude]
