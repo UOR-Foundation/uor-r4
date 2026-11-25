@@ -407,8 +407,8 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "cc534a3516f31f17d0f66fdf3c671e6ee7bfde88100df936f19e30a9b47799e2",
-      "bytes": 16117
+      "sha256": "8f65d00ce05e5a5bcbff62f57640fcf6f59861f48b1585404ded57230ebbe4c4",
+      "bytes": 17658
     },
     {
       "path": "r4.mjs",
@@ -537,7 +537,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "05dc06a9337b77f969432c75b92084f1262151b3f8ba84777086f905c3270dd7",
-    "bytes": 1047109
+    "sha256": "46a8ce8e32274d747a2eec48ad03651724967ba9d0cde56b6e91f38501fd28e6",
+    "bytes": 1047805
   }
 }
