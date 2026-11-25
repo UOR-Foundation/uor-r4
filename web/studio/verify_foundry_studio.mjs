@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Automated end-to-end Chrome DevTools Protocol (CDP) verification for Foundry Studio +
-// real UOR-R4 V13 Qwen3-0.6B Foundry WASM + 16-tool webharness + Home Chat mode +
+// real UOR-R4 V13 Qwen3-0.6B & Qwen3-1.7B WASM + Foundry webharness + Home Chat + Build +
 // Stitch 2-of-3 XOR recovery + RV64IMAC MVM Micro-Linux WebAssembly terminal.
 //
 // Usage:
@@ -18,16 +18,29 @@ import { fileURLToPath } from 'node:url';
 const __dirname = resolve(fileURLToPath(import.meta.url), '..');
 const repoRoot = resolve(__dirname, '../..');
 const DEFAULT_DIST = resolve(__dirname, 'dist');
-function resolveV13PackDir() {
-  const candidates = [
-    process.env.UOR_V13_PACK_DIR || '',
-    resolve(repoRoot, 'local/antigravity/d90-foundry-lora/diag_v5/v13_pieces_foundry'),
-    resolve(repoRoot, '../../local/antigravity/d90-foundry-lora/diag_v5/v13_pieces_foundry'),
-  ].filter(Boolean);
-  for (const dir of candidates) {
-    if (existsSync(join(dir, 'manifest.stitch.json'))) return dir;
+function findFirstDir(candidates) {
+  for (const dir of candidates.filter(Boolean)) {
+    if (existsSync(join(dir, 'manifest.json')) && existsSync(join(dir, 'manifest.stitch.json'))) {
+      return dir;
+    }
   }
   return null;
+}
+function resolveV13PackDirs() {
+  return {
+    qwen3_06b: findFirstDir([
+      process.env.UOR_V13_PACK_DIR || '',
+      resolve(repoRoot, 'local/antigravity/v13-qwen3-0.6b'),
+      resolve(repoRoot, '../uor-r4/local/antigravity/v13-qwen3-0.6b'),
+      resolve(repoRoot, '../../local/antigravity/v13-qwen3-0.6b'),
+    ]),
+    qwen3_17b: findFirstDir([
+      process.env.UOR_V13_17B_PACK_DIR || '',
+      resolve(repoRoot, 'local/antigravity/v13-qwen3-1.7b'),
+      resolve(repoRoot, '../uor-r4/local/antigravity/v13-qwen3-1.7b'),
+      resolve(repoRoot, '../../local/antigravity/v13-qwen3-1.7b'),
+    ]),
+  };
 }
 const CHROME_CANDIDATES = [
   process.env.CHROME || '',
@@ -72,7 +85,7 @@ function chromeBinary() {
   throw new Error('No local Chrome/Chromium found (set CHROME env var)');
 }
 
-async function startStaticServer(rootDir, { subpathPrefix = null, cors = false } = {}) {
+async function startStaticServer(rootDir, { subpathPrefix = null, cors = false, prefixDirs = null } = {}) {
   const server = createServer((req, res) => {
     try {
       if (cors) {
@@ -86,6 +99,16 @@ async function startStaticServer(rootDir, { subpathPrefix = null, cors = false }
       }
       const reqUrl = new URL(req.url, 'http://127.0.0.1');
       let reqPath = decodeURIComponent(reqUrl.pathname);
+      let activeRoot = rootDir;
+      if (prefixDirs) {
+        for (const [prefix, dir] of Object.entries(prefixDirs)) {
+          if (dir && reqPath.startsWith(prefix + '/')) {
+            activeRoot = dir;
+            reqPath = '/' + reqPath.slice(prefix.length + 1);
+            break;
+          }
+        }
+      }
       if (subpathPrefix) {
         if (reqPath === subpathPrefix) {
           res.writeHead(301, { location: subpathPrefix + '/' });
@@ -98,15 +121,15 @@ async function startStaticServer(rootDir, { subpathPrefix = null, cors = false }
       }
       if (reqPath === '/') reqPath = '/index.html';
       const norm = normalize(reqPath).replace(/^\/+/, '');
-      let full = resolve(rootDir, norm);
-      if (!full.startsWith(rootDir + sep) && full !== rootDir) {
+      let full = resolve(activeRoot, norm);
+      if (!full.startsWith(activeRoot + sep) && full !== activeRoot) {
         res.writeHead(403);
         res.end('forbidden');
         return;
       }
       if (!existsSync(full) || statSync(full).isDirectory()) {
-        if (!extname(norm) && existsSync(join(rootDir, 'index.html'))) {
-          full = join(rootDir, 'index.html');
+        if (!extname(norm) && existsSync(join(activeRoot, 'index.html'))) {
+          full = join(activeRoot, 'index.html');
         } else {
           res.writeHead(404, { 'content-type': 'text/plain' });
           res.end('not found: ' + norm);
@@ -176,7 +199,7 @@ async function cdpConnect(wsUrl) {
   const pending = new Map();
   let nextId = 1;
   const events = [];
-  const send = (method, params = {}, sessionId) =>
+  const send = (method, params = {}, sessionId, rpcTimeoutMs = 90000) =>
     new Promise((resolveSend, rejectSend) => {
       const id = nextId++;
       const timer = setTimeout(() => {
@@ -184,7 +207,7 @@ async function cdpConnect(wsUrl) {
           pending.delete(id);
           rejectSend(new Error(`CDP timeout calling ${method}`));
         }
-      }, 90000);
+      }, rpcTimeoutMs);
       pending.set(id, {
         resolve: (res) => {
           clearTimeout(timer);
@@ -258,6 +281,7 @@ async function evalAsync(cdp, sessionId, fnBody, timeoutMs = 60000, label = 'eva
       'Runtime.evaluate',
       { expression: `(async () => { ${fnBody} })()`, awaitPromise: true, returnByValue: true },
       sessionId,
+      Math.max(90000, timeoutMs),
     ),
     timeoutMs,
     label,
@@ -289,6 +313,25 @@ async function typeIntoHomeComposer(cdp, sessionId, text) {
   );
   assert(focused, 'Home composer contenteditable textbox not found');
   await cdp.send('Input.insertText', { text }, sessionId);
+  await new Promise((r) => setTimeout(r, 200));
+}
+
+async function clickCenter(cdp, sessionId, selector) {
+  const rect = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    `,
+    10000,
+    `locate ${selector}`,
+  );
+  assert(rect && rect.x >= 0 && rect.y >= 0, `Element not found or invisible: ${selector}`);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: rect.x, y: rect.y, button: 'left', clickCount: 1 }, sessionId);
+  await cdp.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: rect.x, y: rect.y, button: 'left', clickCount: 1 }, sessionId);
   await new Promise((r) => setTimeout(r, 200));
 }
 
@@ -450,7 +493,84 @@ async function startMockGitHubServer() {
   };
 }
 
-async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
+async function startMockOpenAIServer() {
+  const calls = [];
+  const server = createServer(async (req, res) => {
+    const corsHeaders = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Headers': 'content-type, authorization',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    };
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204, corsHeaders);
+      res.end();
+      return;
+    }
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const rawBody = Buffer.concat(chunks).toString('utf8');
+    const body = rawBody ? JSON.parse(rawBody) : {};
+    calls.push({ url: req.url, auth: req.headers.authorization || '', body });
+    if (req.url !== '/v1/chat/completions') {
+      res.writeHead(404, { ...corsHeaders, 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: { message: 'Not found' } }));
+      return;
+    }
+    if (req.headers.authorization !== 'Bearer sk-cdp-custom-secret-555') {
+      res.writeHead(401, { ...corsHeaders, 'content-type': 'application/json' });
+      res.end(JSON.stringify({ error: { message: 'Invalid Bearer token' } }));
+      return;
+    }
+    const lastUser = [...(body.messages || [])].reverse().find((m) => m.role === 'user')?.content || '';
+    if (!body.stream) {
+      res.writeHead(200, { ...corsHeaders, 'content-type': 'application/json' });
+      res.end(JSON.stringify({
+        id: 'cmpl-cdp-test',
+        model: body.model,
+        choices: [{ message: { role: 'assistant', content: lastUser.includes('Reply with OK') ? 'OK' : `Reply: ${lastUser}` } }],
+      }));
+      return;
+    }
+    res.writeHead(200, { ...corsHeaders, 'content-type': 'text/event-stream', 'cache-control': 'no-cache' });
+    if (lastUser.includes('<tool_response>')) {
+      res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: 'Custom API Build App verified.' } }] })}\n\n`);
+      res.write('data: [DONE]\n\n');
+      res.end();
+      return;
+    }
+    if (lastUser.includes('TRIGGER_PHASE1_WRITE')) {
+      res.write(
+        `data: ${JSON.stringify({
+          choices: [
+            {
+              delta: {
+                content:
+                  '<prism-write path="src/Phase1Check.tsx" description="phase1 check">export const PHASE1_BANNER = "phase1-synced";\n</prism-write>\nCreated src/Phase1Check.tsx.',
+              },
+            },
+          ],
+        })}\n\n`,
+      );
+      res.write('data: [DONE]\n\n');
+      res.end();
+      return;
+    }
+    if (lastUser.includes('TRIGGER_CUSTOM_TOOL')) {
+      res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: '<tool_call>{"name":"workspace_list","arguments":{"dir":""}}</tool_call>' } }] })}\n\n`);
+      res.write('data: [DONE]\n\n');
+      res.end();
+      return;
+    }
+    res.write(`data: ${JSON.stringify({ choices: [{ delta: { content: 'Custom API Home Chat verified.' } }] })}\n\n`);
+    res.write('data: [DONE]\n\n');
+    res.end();
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const { port } = server.address();
+  return { server, origin: `http://127.0.0.1:${port}/v1`, calls };
+}
+
+async function verifyOriginPath(cdp, origin, basePath, mirrors, mockGitHub, mockOpenAI) {
   const target = await cdp.send('Target.createTarget', { url: 'about:blank' });
   const attached = await cdp.send('Target.attachToTarget', { targetId: target.targetId, flatten: true });
   const sessionId = attached.sessionId;
@@ -465,8 +585,9 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     sessionId,
   );
 
-  const navUrl = packOrigin
-    ? `${origin}${basePath}?v13Mirror=${encodeURIComponent(packOrigin + '/')}`
+  const packOrigin = mirrors?.origin || null;
+  const navUrl = mirrors?.qwen3_06b
+    ? `${origin}${basePath}?v13Mirror=${encodeURIComponent(mirrors.qwen3_06b)}`
     : `${origin}${basePath}`;
   console.error(`[verify] navigating to ${navUrl}`);
 
@@ -508,6 +629,20 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     25000,
   );
   assert(ready, 'Foundry UI did not mount inside #root');
+  if (mirrors) {
+    await evalAsync(
+      cdp,
+      sessionId,
+      `localStorage.setItem('uor.v13.mirrors', ${JSON.stringify(
+        JSON.stringify({
+          ...(mirrors.qwen3_06b ? { 'qwen3-0.6b': mirrors.qwen3_06b } : {}),
+          ...(mirrors.qwen3_17b ? { 'qwen3-1.7b': mirrors.qwen3_17b } : {}),
+        }),
+      )});`,
+      10000,
+      'set per-model local mirror map',
+    );
+  }
   await new Promise((r) => setTimeout(r, 1500));
   await drainChildren();
 
@@ -538,7 +673,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   assert(pageExceptions.length === 0, `Uncaught page exceptions on ${basePath}: ${JSON.stringify(pageExceptions)}`);
   console.error(`[verify] boot clean on ${basePath}`);
 
-  // 1. Check catalog & UI ModelPicker: ZERO dummy models (`synthetic-seed-5`, `foundry:reader`).
+  // 1. Check catalog, scaffold & UI ModelPicker: built-in Qwen3-0.6B only; zero M1, zero weight upload, zero desktop window controls.
   const catalogCheck = await evalAsync(
     cdp,
     sessionId,
@@ -548,13 +683,25 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
       const status = await window.electron.ipcRenderer.invoke('uor-r4:status');
       const settings = await window.electron.ipcRenderer.invoke('get-user-settings');
       const modelsJson = await (await fetch(new URL('models.json', location.href))).json();
-      const pickerText = document.querySelector('[data-testid="model-picker"]')?.textContent || '';
+      const scaffoldListResp = await fetch(new URL('scaffold/files.json', location.href));
+      const viteEnvResp = await fetch(new URL('scaffold/src/vite-env.d.ts', location.href));
+      const pickerBtn = document.querySelector('[data-testid="model-picker"]');
+      const pickerText = pickerBtn?.textContent || '';
+      const hasVoiceProBtn = Boolean(document.querySelector('[aria-label="Voice to text (Pro)"]'));
+      const hasWinControls = ['Minimize', 'Maximize', 'Close'].some((label) =>
+        Boolean(document.querySelector('[aria-label="' + label + '"]')),
+      );
       const chatTabSelected = document.querySelector('[data-testid="home-mode-chat"]')?.getAttribute('aria-selected');
       const standards = await window.electron.ipcRenderer.invoke('standards:lookup', { query: 'softmax' });
       return {
         providerIds: providers.map((p) => p.id),
         uorModelNames: models.map((m) => m.apiName),
+        localFileSource: modelsJson?.sources?.local_file,
         jsonIds: (modelsJson.models || []).map((m) => m.id),
+        scaffoldFilesStatus: scaffoldListResp.status,
+        viteEnvStatus: viteEnvResp.status,
+        hasVoiceProBtn,
+        hasWinControls,
         selectedModel: settings.selectedModel,
         catalogSchema: status.schema,
         pickerText,
@@ -566,31 +713,66 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     25000,
     `catalog check on ${basePath}`,
   );
+  await clickCenter(cdp, sessionId, '[data-testid="model-picker"]');
+  const pickerMenuCheck = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      return {
+        hasAddApiBtn: Boolean(document.querySelector('[data-testid="uor-r4-add-api-endpoint-button"]')),
+        hasLocalUploadBtn: Boolean(document.querySelector('[data-testid="uor-r4-load-local-button"]')),
+        hasLocalFileInput: Boolean(document.querySelector('[data-testid="uor-r4-local-file-input"], input[type="file"][accept*=".uorlut"]')),
+        menuText: document.querySelector('[role="menu"]')?.textContent || '',
+      };
+    `,
+    10000,
+    `inspect open ModelPicker menu on ${basePath}`,
+  );
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' }, sessionId);
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape' }, sessionId);
+  await new Promise((r) => setTimeout(r, 150));
+  Object.assign(catalogCheck, pickerMenuCheck);
   assert(
     JSON.stringify(catalogCheck.providerIds) === JSON.stringify(['uor-r4']),
-    `Expected sole provider ['uor-r4'], got ${JSON.stringify(catalogCheck.providerIds)}`,
+    `Expected sole default provider ['uor-r4'], got ${JSON.stringify(catalogCheck.providerIds)}`,
   );
   assert(
-    catalogCheck.uorModelNames.includes('uor-r4:qwen3-0.6b-foundry') &&
-      catalogCheck.uorModelNames.includes('uor-r4:m1-discrete-trunk-seed-1') &&
-      !catalogCheck.uorModelNames.some((n) => n.includes('synthetic-seed-5') || n.includes('foundry:reader')),
-    `Unexpected model list: ${JSON.stringify(catalogCheck.uorModelNames)}`,
+    JSON.stringify(catalogCheck.uorModelNames) === JSON.stringify(['uor-r4:qwen3-0.6b', 'uor-r4:qwen3-1.7b']),
+    `Expected dual built-in models ['uor-r4:qwen3-0.6b', 'uor-r4:qwen3-1.7b'], got ${JSON.stringify(catalogCheck.uorModelNames)}`,
   );
   assert(
-    !catalogCheck.pickerText.includes('synthetic-seed-5') && !catalogCheck.pickerText.includes('Foundry reader'),
-    `Dummy label leaked in ModelPicker: ${catalogCheck.pickerText}`,
+    JSON.stringify(catalogCheck.jsonIds) === JSON.stringify(['qwen3-0.6b', 'qwen3-1.7b']) && catalogCheck.localFileSource === false,
+    `Unexpected models.json: ids=${JSON.stringify(catalogCheck.jsonIds)} local_file=${catalogCheck.localFileSource}`,
+  );
+  assert(
+    catalogCheck.scaffoldFilesStatus === 200 && catalogCheck.viteEnvStatus === 200,
+    `Expected HTTP 200 for scaffold/files.json & scaffold/src/vite-env.d.ts: ${JSON.stringify(catalogCheck)}`,
+  );
+  assert(
+    catalogCheck.hasAddApiBtn && !catalogCheck.hasLocalUploadBtn && !catalogCheck.hasLocalFileInput,
+    `Expected Custom API endpoint button and zero weight upload controls: ${JSON.stringify(catalogCheck)}`,
+  );
+  assert(
+    !catalogCheck.hasVoiceProBtn && !catalogCheck.hasWinControls,
+    `Desktop window controls or Pro voice button still rendered: ${JSON.stringify(catalogCheck)}`,
+  );
+  assert(
+    !catalogCheck.pickerText.includes('synthetic-seed-5') &&
+      !catalogCheck.pickerText.includes('Foundry reader') &&
+      !catalogCheck.pickerText.includes('M1 '),
+    `Removed/dummy label leaked in ModelPicker: ${catalogCheck.pickerText}`,
   );
   assert(catalogCheck.chatTabSelected === 'true', `Home Chat tab should default active: ${JSON.stringify(catalogCheck)}`);
   assert(catalogCheck.standardsCount > 0, `standards:lookup returned 0 matches for 'softmax'`);
-  console.error(`[verify] catalog & standards OK (${catalogCheck.uorModelNames.join(', ')})`);
+  console.error(`[verify] catalog, scaffold & clean UI controls OK (${catalogCheck.uorModelNames.join(', ')})`);
 
-  // 2. Load Run 5 Qwen3-0.6B Foundry V13 WASM & verify Stitch 2-of-3 XOR recovery.
+  // 2. Load Qwen3-0.6B V13 WASM & verify Stitch 2-of-3 XOR recovery.
   const activeEvMark = cdp.events.length;
   const v13LoadCheck = await evalAsync(
     cdp,
     sessionId,
     `
-      const loaded = await window.electron.ipcRenderer.invoke('uor-r4:select-model', { modelId: 'uor-r4:qwen3-0.6b-foundry' });
+      const loaded = await window.electron.ipcRenderer.invoke('uor-r4:select-model', { modelId: 'uor-r4:qwen3-0.6b' });
       const stitch = await window.electron.ipcRenderer.invoke('uor-r4:test-stitch-recover', { groupIndex: 0, dropped: 2 });
       return { loaded, stitch };
     `,
@@ -611,6 +793,68 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   );
   console.error(`[verify] V13 WASM mounted & Stitch XOR group-0 recovered (${v13LoadCheck.stitch.recoveredSha256.slice(0, 12)})`);
 
+  // 2b. Verify V13 prefix prewarm + short 0-LSB exact/speculative parity pair.
+  const v13PrewarmPair = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const cfgRes = await window.__uorR4.configure({ mlpMode: 'dense', shortlistK: 16384 });
+      const prewarmRes = await window.__uorR4.prewarmIfCached();
+      const shortPrompt = 'State what Studio Build mode does in one brief sentence.';
+      const exactGen = await window.__uorR4.generate({
+        prompt: shortPrompt,
+        systemPrompt: window.__uorR4.chatSystemPrompt,
+        maxNewTokens: 16,
+        speculative: false,
+      });
+      const specGen = await window.__uorR4.generate({
+        prompt: shortPrompt,
+        systemPrompt: window.__uorR4.chatSystemPrompt,
+        maxNewTokens: 16,
+        speculative: true,
+      });
+      return {
+        cfgRes,
+        prewarmRes,
+        exactGen: {
+          fullText: exactGen.fullText,
+          prefixReusedTokens: exactGen.prefixReusedTokens,
+          float_ops: exactGen.float_ops,
+          dense_matmul_ops: exactGen.dense_matmul_ops,
+        },
+        specGen: {
+          fullText: specGen.fullText,
+          prefixReusedTokens: specGen.prefixReusedTokens,
+          float_ops: specGen.float_ops,
+          dense_matmul_ops: specGen.dense_matmul_ops,
+          draftProposed: specGen.draftProposed,
+          draftAccepted: specGen.draftAccepted,
+        },
+      };
+    `,
+    60000,
+    `V13 prewarm & 0-LSB parity pair on ${basePath}`,
+  );
+  assert(
+    v13PrewarmPair.cfgRes?.ok === true &&
+      v13PrewarmPair.cfgRes?.mlp_verdict === 'DenseExact' &&
+      v13PrewarmPair.prewarmRes?.ok === true &&
+      v13PrewarmPair.prewarmRes?.prewarmedTokens >= 40 &&
+      v13PrewarmPair.prewarmRes?.float_ops === 0 &&
+      v13PrewarmPair.prewarmRes?.dense_matmul_ops === 0,
+    `V13 configure/prewarmIfCached failed: ${JSON.stringify({ cfgRes: v13PrewarmPair.cfgRes, prewarmRes: v13PrewarmPair.prewarmRes })}`,
+  );
+  assert(
+    v13PrewarmPair.exactGen.prefixReusedTokens >= 40 &&
+      v13PrewarmPair.exactGen.fullText === v13PrewarmPair.specGen.fullText &&
+      v13PrewarmPair.exactGen.float_ops === 0 &&
+      v13PrewarmPair.exactGen.dense_matmul_ops === 0 &&
+      v13PrewarmPair.specGen.float_ops === 0 &&
+      v13PrewarmPair.specGen.dense_matmul_ops === 0,
+    `V13 0-LSB prewarm parity failed: ${JSON.stringify(v13PrewarmPair)}`,
+  );
+  console.error(`[verify] V13 prewarm (${v13PrewarmPair.prewarmRes.prewarmedTokens} tok) & 0-LSB parity OK`);
+
   // Ensure network fetches during V13 load only targeted loopback origin / packOrigin (or pinned raw GitHub if no local mirror).
   const allowedOrigins = new Set([origin, ...(packOrigin ? [packOrigin] : ['https://raw.githubusercontent.com'])]);
   for (const ev of cdp.events.slice(activeEvMark)) {
@@ -626,8 +870,16 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     }
   }
 
-  // 3. Exercise real Home Chat UI (`Chat` mode stays on `/` with zero app created).
-  await typeIntoHomeComposer(cdp, sessionId, 'Explain the UOR-R4 Charter in one sentence.');
+  // 3. Exercise real Home Chat UI (`Chat` mode stays on `/` with zero app created & natural reply).
+  const groundingCasualChat = await evalAsync(
+    cdp,
+    sessionId,
+    `return await window.__uorR4.buildTurnGroundingContext({ appId: null, chatMode: 'chat', prompt: 'hi how are you' });`,
+    10000,
+    'casual Home Chat grounding check',
+  );
+  assert(groundingCasualChat === '', `Casual Home Chat must not inject [Foundry Context]: ${groundingCasualChat}`);
+  await typeIntoHomeComposer(cdp, sessionId, 'hello');
   const sentHome = await evalAsync(
     cdp,
     sessionId,
@@ -656,16 +908,16 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         !stopBtn &&
         msgs.length >= 2 &&
         msgs[1].role === 'assistant' &&
-        String(msgs[1].content || '').trim().length > 8 &&
-        msgs[1].model === 'uor-r4:qwen3-0.6b-foundry';
+        String(msgs[1].content || '').trim().length > 5 &&
+        msgs[1].model === 'uor-r4:qwen3-0.6b';
       if (!done || !promoteBtn) return null;
       const apps = (await window.electron.ipcRenderer.invoke('list-apps')).apps || [];
       return {
         hash: location.hash,
         replyLen: msgs[1].content.length,
-        replyPreview: msgs[1].content.slice(0, 120),
+        replyPreview: msgs[1].content.slice(0, 200),
         appsCountBeforePromote: apps.length,
-        asstText: (asst?.textContent || '').slice(0, 120),
+        asstText: (asst?.textContent || '').slice(0, 200),
       };
     })()`,
     90000,
@@ -674,7 +926,55 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     !homeChatResult.hash.startsWith('#/chat') && homeChatResult.appsCountBeforePromote === 0,
     `Home Chat navigated or created an app prematurely: ${JSON.stringify(homeChatResult)}`,
   );
-  console.error(`[verify] Home Chat stayed on '/' and streamed ${homeChatResult.replyLen} chars: ${JSON.stringify(homeChatResult.replyPreview)}`);
+  assert(
+    !/^\s*\{\s*"name"\s*:|"arguments"\s*:|Available tools:|workspace_write|linux_exec|mvm_exec|lexlean_verify/i.test(homeChatResult.replyPreview),
+    `Casual Home Chat collapsed into tool/JSON scaffolding: ${JSON.stringify(homeChatResult.replyPreview)}`,
+  );
+  console.error(`[verify] Home Chat turn 1 stayed on '/' and streamed ${homeChatResult.replyLen} chars: ${JSON.stringify(homeChatResult.replyPreview)}`);
+
+  // 3b. Follow up with a technical question to ensure multi-turn casual chat stays in natural English.
+  await typeIntoHomeComposer(cdp, sessionId, 'how do you predict the next token');
+  const sentHome2 = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const btn = document.querySelector('[aria-label="Send message"]');
+      if (!btn || btn.disabled) return false;
+      btn.click();
+      return true;
+    `,
+    10000,
+    'click send turn 2 in Home Chat mode',
+  );
+  assert(sentHome2, 'Could not click Send for Home Chat turn 2');
+
+  const homeChatResult2 = await waitForEval(
+    cdp,
+    sessionId,
+    `(async () => {
+      const promoteBtn = document.querySelector('[data-testid="home-promote-to-studio"]');
+      const stopBtn = document.querySelector('[data-testid="home-chat-cancel"]');
+      const hist = await window.electron.ipcRenderer.invoke('home-chat:history');
+      const msgs = hist.messages || [];
+      const done =
+        !stopBtn &&
+        msgs.length >= 4 &&
+        msgs[3].role === 'assistant' &&
+        String(msgs[3].content || '').trim().length > 12 &&
+        msgs[3].model === 'uor-r4:qwen3-0.6b';
+      if (!done || !promoteBtn) return null;
+      return {
+        replyLen: msgs[3].content.length,
+        replyPreview: msgs[3].content.slice(0, 220),
+      };
+    })()`,
+    90000,
+  );
+  assert(
+    !/^\s*\{\s*"name"\s*:|"arguments"\s*:|Available tools:|workspace_write|linux_exec|mvm_exec|lexlean_verify/i.test(homeChatResult2.replyPreview),
+    `Home Chat turn 2 collapsed into tool/JSON scaffolding: ${JSON.stringify(homeChatResult2.replyPreview)}`,
+  );
+  console.error(`[verify] Home Chat turn 2 natural reply (${homeChatResult2.replyLen} chars): ${JSON.stringify(homeChatResult2.replyPreview)}`);
 
   // 4. Click "Build this in Studio →" and confirm promotion creates an app & navigates into Studio chat.
   await evalAsync(
@@ -774,14 +1074,415 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     120000,
   );
   assert(
-    builtFromHome.model === 'uor-r4:qwen3-0.6b-foundry',
+    builtFromHome.model === 'uor-r4:qwen3-0.6b',
     `Build App chat used wrong model: ${JSON.stringify(builtFromHome)}`,
   );
   assert(
     builtFromHome.hasToolCall && builtFromHome.hasToolResponse,
     `Expected full <tool_call>/<tool_response> round-trip on Build App turn: ${JSON.stringify(builtFromHome)}`,
   );
-  console.error(`[verify] Home Build App create-app + Run 5 generation succeeded: app=${builtFromHome.appId} toolCall=${builtFromHome.hasToolCall} toolResp=${builtFromHome.hasToolResponse} preview=${JSON.stringify(builtFromHome.replyPreview)}`);
+  console.error(`[verify] Home Build App create-app + tool round-trip succeeded: app=${builtFromHome.appId} toolCall=${builtFromHome.hasToolCall} toolResp=${builtFromHome.hasToolResponse} preview=${JSON.stringify(builtFromHome.replyPreview)}`);
+
+  // 5c. Build a real Todo List app via Home Build UI, verify live preview Ready, and apply follow-up edit.
+  await evalAsync(cdp, sessionId, `location.hash = '#/';`, 10000, 'navigate home for Todo build test');
+  await waitForEval(cdp, sessionId, `Boolean(document.querySelector('[data-testid="home-mode-build"]'))`, 15000);
+  await evalAsync(cdp, sessionId, `document.querySelector('[data-testid="home-mode-build"]')?.click();`, 10000, 'select Build mode for Todo test');
+  await typeIntoHomeComposer(cdp, sessionId, 'build a todo list app');
+  await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const btn = document.querySelector('[aria-label="Send message"]');
+      if (!btn || btn.disabled) throw new Error('Todo Build send button disabled');
+      btn.click();
+    `,
+    10000,
+    'submit Todo Build prompt',
+  );
+  const todoBuilt = await waitForEval(
+    cdp,
+    sessionId,
+    `(async () => {
+      const apps = (await window.electron.ipcRenderer.invoke('list-apps')).apps || [];
+      if (apps.length < 3 || !location.hash.includes('chat')) return null;
+      const app = apps[apps.length - 1];
+      const chats = await window.electron.ipcRenderer.invoke('get-chats', app.id);
+      const chatId = chats[0]?.id;
+      if (!chatId) return null;
+      const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'chat_stream', encodedKey: { chatId } });
+      if (sub?.encodedState?.phase !== 'idle') return null;
+      const chat = await window.electron.ipcRenderer.invoke('get-chat', chatId);
+      const asst = (chat.messages || []).find((m) => m.role === 'assistant');
+      if (!asst || !String(asst.content || '').trim().length) return null;
+      const src = await window.electron.ipcRenderer.invoke('read-app-file', { appId: app.id, filePath: 'src/App.tsx' });
+      return {
+        appId: app.id,
+        chatId,
+        updatedFiles: Boolean(sub?.encodedState?.lastCompletion?.updatedFiles),
+        isStarter: src.includes('import Index from "./pages/Index"'),
+        srcLen: src.length,
+        srcHead: src.slice(0, 140),
+      };
+    })()`,
+    180000,
+  );
+  assert(
+    todoBuilt.updatedFiles && !todoBuilt.isStarter && todoBuilt.srcLen > 80,
+    `Todo Build Turn 1 failed to update src/App.tsx: ${JSON.stringify(todoBuilt)}`,
+  );
+  const todoPreview1 = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const problems = await window.electron.ipcRenderer.invoke('check-problems', { appId: ${todoBuilt.appId} });
+      const clickAllow = () => {
+        const allow = [...document.querySelectorAll('dialog[aria-label="Review preview permissions"] button')].find(
+          (b) => (b.textContent || '').trim() === 'Allow this preview',
+        );
+        if (allow) allow.click();
+      };
+      let appRunState = null;
+      for (let i = 0; i < 12; i++) {
+        clickAllow();
+        const cur = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${todoBuilt.appId} } });
+        appRunState = cur?.encodedState;
+        if (appRunState?.phase === 'starting' || appRunState?.phase === 'ready' || appRunState?.phase === 'errored') break;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      if (!appRunState || appRunState.phase === 'idle') {
+        const cur0 = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${todoBuilt.appId} } });
+        if (cur0?.encodedState?.phase !== 'starting' && cur0?.encodedState?.phase !== 'ready') {
+          await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', {
+            protocolVersion: 1,
+            machineId: 'app_run',
+            encodedKey: { appId: ${todoBuilt.appId} },
+            messageId: 'cdp-todo-run-1',
+            encodedEvent: { type: 'START', operationId: 'cdp-todo-run-1', startedAt: Date.now(), expectedRevision: cur0?.revision || 0 },
+          });
+        }
+      }
+      for (let i = 0; i < 120; i++) {
+        clickAllow();
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${todoBuilt.appId} } });
+        appRunState = sub?.encodedState;
+        if (appRunState?.phase === 'ready' || appRunState?.phase === 'errored') break;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      const previewUrl = appRunState?.url?.appUrl || '';
+      const previewResp = previewUrl ? await fetch(previewUrl, { cache: 'no-store' }) : null;
+      const previewHtml = previewResp && previewResp.ok ? await previewResp.text() : '';
+      return { problems, phase: appRunState?.phase, epoch: appRunState?.previewReloadEpoch || 0, error: appRunState?.operationError || null, previewUrl, previewLen: previewHtml.length };
+    `,
+    60000,
+    'compile Todo Build Turn 1 preview',
+  );
+  assert(
+    todoPreview1.problems?.outcome === 'passed' && todoPreview1.phase === 'ready' && todoPreview1.previewLen > 300,
+    `Todo Build Turn 1 preview failed: ${JSON.stringify(todoPreview1)}`,
+  );
+
+  await evalAsync(
+    cdp,
+    sessionId,
+    `await window.__uorR4.submitPrompt(${todoBuilt.chatId}, ${todoBuilt.appId}, 'Add a filter for All, Active, and Completed todos');`,
+    15000,
+    'submit Todo Turn 2 follow-up edit',
+  );
+  const todoEdited = await waitForEval(
+    cdp,
+    sessionId,
+    `(async () => {
+      const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'chat_stream', encodedKey: { chatId: ${todoBuilt.chatId} } });
+      if (sub?.encodedState?.phase !== 'idle') return null;
+      const chat = await window.electron.ipcRenderer.invoke('get-chat', ${todoBuilt.chatId});
+      if ((chat.messages || []).filter((m) => m.role === 'assistant' && String(m.content || '').trim().length > 0).length < 2) return null;
+      const src = await window.electron.ipcRenderer.invoke('read-app-file', { appId: ${todoBuilt.appId}, filePath: 'src/App.tsx' });
+      return {
+        updatedFiles: Boolean(sub?.encodedState?.lastCompletion?.updatedFiles),
+        hasFilter: /Active/i.test(src) && /Completed/i.test(src),
+        srcLen: src.length,
+      };
+    })()`,
+    180000,
+  );
+  assert(
+    todoEdited.updatedFiles && todoEdited.hasFilter,
+    `Todo Turn 2 follow-up filter edit failed: ${JSON.stringify(todoEdited)}`,
+  );
+  const todoPreview2 = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const problems = await window.electron.ipcRenderer.invoke('check-problems', { appId: ${todoBuilt.appId} });
+      const prevEpoch = ${todoPreview1.epoch};
+      const prevUrl = ${JSON.stringify(todoPreview1.previewUrl)};
+      const clickAllow = () => {
+        const allow = [...document.querySelectorAll('dialog[aria-label="Review preview permissions"] button')].find(
+          (b) => (b.textContent || '').trim() === 'Allow this preview',
+        );
+        if (allow) allow.click();
+      };
+      let appRunState = null;
+      for (let i = 0; i < 12; i++) {
+        clickAllow();
+        const cur = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${todoBuilt.appId} } });
+        appRunState = cur?.encodedState;
+        if (appRunState?.phase === 'starting' || appRunState?.phase === 'errored' || (appRunState?.phase === 'ready' && (appRunState?.previewReloadEpoch || 0) > prevEpoch)) break;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      if (!appRunState || (appRunState.phase === 'ready' && (appRunState.previewReloadEpoch || 0) <= prevEpoch)) {
+        const cur = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${todoBuilt.appId} } });
+        if (cur?.encodedState?.phase !== 'starting' && (cur?.encodedState?.previewReloadEpoch || 0) <= prevEpoch) {
+          await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', {
+            protocolVersion: 1,
+            machineId: 'app_run',
+            encodedKey: { appId: ${todoBuilt.appId} },
+            messageId: 'cdp-todo-run-2',
+            encodedEvent: { type: 'RESTART', operation: 'rebuild', operationId: 'cdp-todo-run-2', startedAt: Date.now(), expectedRevision: cur?.revision || 0 },
+          });
+        }
+      }
+      for (let i = 0; i < 120; i++) {
+        clickAllow();
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${todoBuilt.appId} } });
+        appRunState = sub?.encodedState;
+        if (appRunState?.phase === 'errored' || (appRunState?.phase === 'ready' && (appRunState?.previewReloadEpoch || 0) > prevEpoch)) break;
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      const previewUrl = appRunState?.url?.appUrl || '';
+      const previewResp = previewUrl ? await fetch(previewUrl, { cache: 'no-store' }) : null;
+      const previewHtml = previewResp && previewResp.ok ? await previewResp.text() : '';
+      return { problems, phase: appRunState?.phase, error: appRunState?.operationError || null, previewUrl, prevUrl, previewLen: previewHtml.length };
+    `,
+    60000,
+    'compile Todo Build Turn 2 preview',
+  );
+  assert(
+    todoPreview2.problems?.outcome === 'passed' &&
+      todoPreview2.phase === 'ready' &&
+      todoPreview2.previewUrl &&
+      todoPreview2.previewUrl !== todoPreview2.prevUrl &&
+      todoPreview2.previewLen > 300,
+    `Todo Turn 2 follow-up preview failed: ${JSON.stringify(todoPreview2)}`,
+  );
+
+  // 5a2. Verify real UI typing on #/chat build screen, canonical uor-r4:status prewarm, StudioModelStatusBar, cancel contract, post-cancel re-send, and UOR self-identity grounding.
+  const prewarmStatus = await evalAsync(
+    cdp,
+    sessionId,
+    `return await window.electron.ipcRenderer.invoke('uor-r4:status', { prewarmMode: 'build' });`,
+    10000,
+    'canonical uor-r4:status prewarm check',
+  );
+  assert(Array.isArray(prewarmStatus?.models) && prewarmStatus.models.length >= 2, `uor-r4:status prewarm failed: ${JSON.stringify(prewarmStatus)}`);
+  const identityGrounding = await evalAsync(
+    cdp,
+    sessionId,
+    `return await window.__uorR4.buildTurnGroundingContext({ appId: null, chatMode: 'chat', prompt: 'are you a transformer?' });`,
+    10000,
+    'UOR self-identity grounding check',
+  );
+  assert(
+    /non-transformer|pure-integer|UOR-R4/i.test(identityGrounding),
+    `Expected UOR-R4 identity grounding for architecture question, got: ${JSON.stringify(identityGrounding)}`,
+  );
+  await clickCenter(cdp, sessionId, '[data-testid="chat-input-container"] [contenteditable="true"]');
+  await cdp.send('Input.insertText', { text: 'Add a dark mode toggle' }, sessionId);
+  await new Promise((r) => setTimeout(r, 200));
+  await clickCenter(cdp, sessionId, '[aria-label="Send message"]');
+  const statusBarSeen = await waitForEval(
+    cdp,
+    sessionId,
+    `Boolean(document.querySelector('[data-testid="studio-model-status-bar"]')) && Boolean(document.querySelector('[aria-label*="Cancel"], [aria-label*="Stop"]'))`,
+    15000,
+  );
+  assert(statusBarSeen, 'Expected StudioModelStatusBar and Stop button while #/chat is streaming');
+  await clickCenter(cdp, sessionId, '[aria-label*="Cancel"], [aria-label*="Stop"]');
+  await waitForEval(
+    cdp,
+    sessionId,
+    `(async () => {
+      const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'chat_stream', encodedKey: { chatId: ${todoBuilt.chatId} } });
+      return sub?.encodedState?.phase !== 'streaming' && !document.querySelector('[aria-label*="Cancel"], [aria-label*="Stop"]');
+    })()`,
+    20000,
+  );
+  // Immediately type and send another prompt on #/chat after Stop; queue must auto-resume rather than staying paused.
+  await clickCenter(cdp, sessionId, '[data-testid="chat-input-container"] [contenteditable="true"]');
+  await cdp.send('Input.insertText', { text: 'Say hello from build chat' }, sessionId);
+  await new Promise((r) => setTimeout(r, 200));
+  const cancelResFalse = await evalAsync(
+    cdp,
+    sessionId,
+    `return await window.electron.ipcRenderer.invoke('chat:cancel', ${todoBuilt.chatId});`,
+    10000,
+    'idle chat:cancel boolean check',
+  );
+  assert(cancelResFalse === false, `Idle chat:cancel must return boolean false, got ${JSON.stringify(cancelResFalse)}`);
+  await clickCenter(cdp, sessionId, '[aria-label="Send message"]');
+  const postCancelChat = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const deadline = Date.now() + 120000;
+      let lastSnap = null;
+      while (Date.now() < deadline) {
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'chat_stream', encodedKey: { chatId: ${todoBuilt.chatId} } });
+        const chat = await window.electron.ipcRenderer.invoke('get-chat', ${todoBuilt.chatId});
+        const msgs = chat?.messages || [];
+        const last = msgs[msgs.length - 1];
+        lastSnap = {
+          phase: sub?.encodedState?.phase,
+          queueLen: (sub?.encodedState?.queue || []).length,
+          queuePaused: Boolean(sub?.encodedState?.queuePaused),
+          pauseReason: sub?.encodedState?.queuePauseReason || null,
+          error: sub?.encodedState?.error || null,
+          userCount: msgs.filter((m) => m.role === 'user').length,
+          roles: msgs.map((m) => m.role + ':' + String(m.content || '').slice(0, 32)),
+          lastLen: String(last?.content || '').length,
+        };
+        if (lastSnap.phase === 'idle' && lastSnap.queueLen === 0 && lastSnap.userCount >= 4 && last?.role === 'assistant' && lastSnap.lastLen > 0) {
+          return lastSnap;
+        }
+        await new Promise((r) => setTimeout(r, 250));
+      }
+      return { timedOut: true, ...lastSnap };
+    `,
+    125000,
+    'post-cancel re-send completion',
+  );
+  assert(!postCancelChat.timedOut && postCancelChat.queueLen === 0 && postCancelChat.lastLen > 0, `Post-cancel #/chat send remained stuck: ${JSON.stringify(postCancelChat)}`);
+
+  await evalAsync(
+    cdp,
+    sessionId,
+    `await window.electron.ipcRenderer.invoke('delete-apps', { appIds: [${todoBuilt.appId}] }); location.hash = '#/chat?id=${builtFromHome.chatId}&appId=${builtFromHome.appId}';`,
+    15000,
+    'clean up Todo test app and restore build test app route',
+  );
+  console.error(`[verify] Todo Build Turn 1 + Turn 2 + #/chat UI typing/cancel/re-send & UOR identity OK`);
+
+  // 5b. Verify create-app scaffold files (`src/vite-env.d.ts`), Zod-contracted internal controls, routes, and local preview mode.
+  const controlsCheck = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      const appObj = await window.electron.ipcRenderer.invoke('get-app', ${builtFromHome.appId});
+      const previewFolder = await window.electron.ipcRenderer.invoke('preview-app-folder-name', { name: 'My Renamed App', appId: ${builtFromHome.appId} });
+      const commitObj = await window.electron.ipcRenderer.invoke('app:get-current-commit-hash', { appId: ${builtFromHome.appId} });
+      const renamed = await window.electron.ipcRenderer.invoke('rename-app', {
+        appId: ${builtFromHome.appId},
+        appName: 'Build App Verified',
+        appPath: 'build-app-verified',
+      });
+      const fav1 = await window.electron.ipcRenderer.invoke('add-to-favorite', { appId: ${builtFromHome.appId} });
+      const col = await window.electron.ipcRenderer.invoke('appCollections:create', { name: 'Verified Apps', appIds: [${builtFromHome.appId}] });
+      const colList = await window.electron.ipcRenderer.invoke('appCollections:list');
+      await window.electron.ipcRenderer.invoke('set-app-env-vars', { appId: ${builtFromHome.appId}, envVars: [{ key: 'UOR_ENV', value: 'studio' }] });
+      const envVars = await window.electron.ipcRenderer.invoke('get-app-env-vars', { appId: ${builtFromHome.appId} });
+      await window.electron.ipcRenderer.invoke('update-app-commands', { appId: ${builtFromHome.appId}, installCommand: null, startCommand: null });
+      const problems = await window.electron.ipcRenderer.invoke('check-problems', { appId: ${builtFromHome.appId} });
+      const templates = await window.electron.ipcRenderer.invoke('get-templates');
+      const mcpServers = await window.electron.ipcRenderer.invoke('mcp:list-servers');
+      const imgSub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'image_generation', encodedKey: { scope: 'jobs' } });
+      const imgDispatch = await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', { protocolVersion: 1, machineId: 'image_generation', encodedKey: { scope: 'jobs' }, messageId: 'cdp-img-1', encodedEvent: { type: 'JOB_REQUESTED' } });
+      const ghOpsSub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'github_ops', encodedKey: { appId: ${builtFromHome.appId} } });
+      const ghOpsZeroReject = await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', {
+        protocolVersion: 1,
+        machineId: 'github_ops',
+        encodedKey: { appId: 0 },
+        messageId: 'cdp-gh-zero',
+        encodedEvent: { type: 'OP_REQUESTED', op: { type: 'pull' }, operationId: 'cdp-gh-zero' },
+      });
+      await window.electron.ipcRenderer.invoke('distributed-machine:dispatch', {
+        protocolVersion: 1,
+        machineId: 'app_run',
+        encodedKey: { appId: ${builtFromHome.appId} },
+        messageId: 'cdp-run-1',
+        encodedEvent: { type: 'START', operationId: 'cdp-run-1', startedAt: Date.now(), expectedRevision: 0 },
+      });
+      let appRunState = null;
+      for (let i = 0; i < 40; i++) {
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'app_run', encodedKey: { appId: ${builtFromHome.appId} } });
+        appRunState = sub?.encodedState;
+        if (appRunState?.phase === 'ready' || appRunState?.phase === 'errored') break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      const copied = await window.electron.ipcRenderer.invoke('copy-app', { appId: ${builtFromHome.appId}, newAppName: 'Temp Copied App', withHistory: false });
+      const delCopied = await window.electron.ipcRenderer.invoke('delete-apps', { appIds: [copied.app.id] });
+      await window.electron.ipcRenderer.invoke('appCollections:delete', col.id);
+
+      const routeChecks = {};
+      for (const h of [
+        '#/app-details?appId=${builtFromHome.appId}',
+        '#/settings',
+        '#/plugins',
+        '#/templates',
+        '#/library',
+        '#/chat?id=${builtFromHome.chatId}&appId=${builtFromHome.appId}',
+      ]) {
+        location.hash = h;
+        await new Promise((r) => setTimeout(r, 500));
+        const main = document.getElementById('layout-main-content-container');
+        const txt = (main?.innerText || '').trim();
+        const isAppDetails = h.startsWith('#/app-details');
+        const isSettings = h === '#/settings';
+        const hasError = /Something went wrong|Sorry, that shouldn't have happened|Error loading/i.test(txt);
+        const appDetailsOk = !isAppDetails || Boolean(document.querySelector('[data-testid="app-details-page"]'));
+        const settingsOk =
+          !isSettings ||
+          (txt.includes('Custom AI API') && (txt.includes('AI Model Endpoints') || txt.includes('AI model endpoints')));
+        routeChecks[h] = { ok: txt.length > 0 && !hasError && appDetailsOk && settingsOk, preview: txt.slice(0, 120) };
+      }
+      const noSecurityTab = !document.querySelector('[data-testid="security-mode-button"]');
+      const noTestsTab = !document.querySelector('[data-testid="tests-mode-button"]');
+      return {
+        hasViteEnv: (appObj.files || []).includes('src/vite-env.d.ts'),
+        previewFolder,
+        commitObj,
+        renamed,
+        fav1,
+        colListLen: colList.length,
+        envVars,
+        problems,
+        templatesCount: templates.length,
+        mcpServersCount: mcpServers.length,
+        imgJobs: imgSub?.encodedState?.jobs,
+        imgDispatch,
+        ghOpsType: ghOpsSub?.encodedState?.state?.type,
+        ghOpsZeroReject,
+        appRunMode: appRunState?.url?.mode || null,
+        delCopied,
+        routeChecks,
+        noSecurityTab,
+        noTestsTab,
+      };
+    `,
+    45000,
+    `internal controls & routes check on ${basePath}`,
+  );
+  assert(controlsCheck.hasViteEnv, `Created app missing src/vite-env.d.ts: ${JSON.stringify(controlsCheck)}`);
+  assert(controlsCheck.previewFolder?.folderName === 'My Renamed App', `preview-app-folder-name mismatch: ${JSON.stringify(controlsCheck.previewFolder)}`);
+  assert(typeof controlsCheck.commitObj?.commitHash === 'string', `app:get-current-commit-hash mismatch: ${JSON.stringify(controlsCheck.commitObj)}`);
+  assert(controlsCheck.renamed?.name === 'Build App Verified' && controlsCheck.renamed?.path === 'build-app-verified', `rename-app mismatch: ${JSON.stringify(controlsCheck.renamed)}`);
+  assert(controlsCheck.fav1?.isFavorite === true, `add-to-favorite failed: ${JSON.stringify(controlsCheck.fav1)}`);
+  assert(controlsCheck.envVars?.[0]?.key === 'UOR_ENV', `env vars mismatch: ${JSON.stringify(controlsCheck.envVars)}`);
+  assert(controlsCheck.problems?.outcome === 'passed', `check-problems failed: ${JSON.stringify(controlsCheck.problems)}`);
+  assert(
+    controlsCheck.templatesCount >= 1 &&
+      Array.isArray(controlsCheck.imgJobs) &&
+      controlsCheck.imgDispatch?.kind === 'ignored' &&
+      Number.isSafeInteger(controlsCheck.imgDispatch?.transactionSequence) &&
+      controlsCheck.ghOpsType === 'idle' &&
+      controlsCheck.ghOpsZeroReject?.kind === 'rejected' &&
+      controlsCheck.ghOpsZeroReject?.reason === 'invalid-key' &&
+      controlsCheck.appRunMode === 'host',
+    `controls check failed: ${JSON.stringify(controlsCheck)}`,
+  );
+  assert(controlsCheck.delCopied?.results?.[0]?.success === true, `copy/delete-apps failed: ${JSON.stringify(controlsCheck.delCopied)}`);
+  assert(Object.values(controlsCheck.routeChecks).every((r) => r.ok), `A route failed or hit ErrorBoundary: ${JSON.stringify(controlsCheck.routeChecks)}`);
+  assert(controlsCheck.noSecurityTab && controlsCheck.noTestsTab, `Unavailable security/tests tabs still visible`);
+  console.error(`[verify] internal Studio controls & all routes OK: ${JSON.stringify(controlsCheck.routeChecks)}`);
 
   // 6. Test <prism-write> parsing + MVM RV64IMAC CoW persistence + reload survival.
   const mvmCheck = await evalAsync(
@@ -812,6 +1513,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         await new Promise((r) => setTimeout(r, 600));
       }
       const xtermMounted = Boolean(document.querySelector('.xterm, [data-testid="terminal-panel"], canvas'));
+      const debugTestIds = Array.from(document.querySelectorAll('[data-testid]')).map((el) => el.getAttribute('data-testid'));
+      const debugMainText = (document.getElementById('layout-main-content-container')?.innerText || '').slice(0, 200);
       return {
         appId,
         chatId,
@@ -826,6 +1529,8 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
         hasTerminalTab: Boolean(terminalBtn),
         xtermMounted,
         hashAfterNav: location.hash,
+        debugTestIds,
+        debugMainText,
       };
     `,
     45000,
@@ -835,7 +1540,7 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   assert(mvmCheck.unameRetired > 0, `MVM instructions_retired must be > 0: ${mvmCheck.unameRetired}`);
   assert(mvmCheck.probeOut1.trim() === 'hello-cow', `MVM /tmp/probe.txt failed: ${JSON.stringify(mvmCheck)}`);
   assert(mvmCheck.readWritten === 'uor-v13-ok', `prism-write commit failed: ${JSON.stringify(mvmCheck)}`);
-  assert(mvmCheck.hasTerminalTab, `Terminal tab [data-testid="terminal-mode-button"] missing`);
+  assert(mvmCheck.hasTerminalTab, `Terminal tab [data-testid="terminal-mode-button"] missing (hash=${mvmCheck.hashAfterNav}, main=${JSON.stringify(mvmCheck.debugMainText)}, testids=${JSON.stringify(mvmCheck.debugTestIds)})`);
 
   // Reload to verify CoW + IndexedDB state persistence.
   console.error(`[verify] reloading ${basePath}${mvmCheck.hashAfterNav}`);
@@ -876,12 +1581,21 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     `
       const res = await window.electron.ipcRenderer.invoke('mvm:exec', { appId: ${mvmCheck.appId}, command: 'cat /tmp/probe.txt' });
       const written = await window.electron.ipcRenderer.invoke('read-app-file', { appId: ${mvmCheck.appId}, filePath: 'src/uor-probe.txt' });
-      return { ...res, written, hashAfterReload: location.hash, rootMounted: (document.querySelector('#root')?.children.length || 0) > 0 };
+      location.hash = '#/app-details?appId=${mvmCheck.appId}';
+      await new Promise((r) => setTimeout(r, 600));
+      const appDetailsTextAfterReload = document.getElementById('layout-main-content-container')?.innerText || '';
+      location.hash = ${JSON.stringify(mvmCheck.hashAfterNav)};
+      await new Promise((r) => setTimeout(r, 400));
+      return { ...res, written, appDetailsTextAfterReload, hashAfterReload: location.hash, rootMounted: (document.querySelector('#root')?.children.length || 0) > 0 };
     `,
     30000,
     `reloadCheck on ${basePath}`,
   );
   assert(reloadCheck.rootMounted, `Root UI failed to mount after reload on ${basePath}`);
+  assert(
+    reloadCheck.appDetailsTextAfterReload.includes('Build App Verified'),
+    `Renamed app did not render on #/app-details after reload: ${reloadCheck.appDetailsTextAfterReload.slice(0, 200)}`,
+  );
   assert(reloadCheck.stdout.trim() === 'hello-cow', `MVM CoW failed across reload: ${JSON.stringify(reloadCheck)}`);
   assert(reloadCheck.written === 'uor-v13-ok', `App file failed across reload: ${JSON.stringify(reloadCheck)}`);
 
@@ -1103,6 +1817,476 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
   assert(stitchCheck.stConn.connected === true && stitchCheck.stDisc.connected === false, `Stitch connect/disconnect failed`);
   assert(stitchCheck.bridgeResult.statusRes.ok && stitchCheck.bridgeResult.statusRes.result?.stitch?.peerId, `Bridge status failed: ${JSON.stringify(stitchCheck.bridgeResult)}`);
 
+  // 10. Check 9: Custom AI API Endpoint UI configuration, ChaCha20-Poly1305 vault, Test Connection, Home/Studio tool loop, and fallback delete.
+  console.error(`[verify] verifying Custom AI API Endpoint UI & R4 routed chat on ${basePath}...`);
+  await evalAsync(
+    cdp,
+    sessionId,
+    `
+      location.hash = '#/settings';
+    `,
+    10000,
+    `navigate to settings for Custom API UI`,
+  );
+  await waitForEval(cdp, sessionId, `Boolean(document.querySelector('[data-testid="custom-api-add-button"]'))`, 20000);
+  await evalAsync(
+    cdp,
+    sessionId,
+    `
+      document.querySelector('[data-testid="custom-api-add-button"]').click();
+      await new Promise((r) => setTimeout(r, 150));
+      const setVal = (sel, val) => {
+        const el = document.querySelector(sel);
+        if (!el) throw new Error('Missing input: ' + sel);
+        const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+        desc.set.call(el, val);
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      setVal('[data-testid="custom-api-name-input"]', 'Loopback Qwen');
+      setVal('[data-testid="custom-api-model-input"]', 'custom-qwen3');
+      setVal('[data-testid="custom-api-base-url-input"]', ${JSON.stringify(mockOpenAI.origin)});
+      setVal('[data-testid="custom-api-key-input"]', 'sk-cdp-custom-secret-555');
+      await new Promise((r) => setTimeout(r, 100));
+      document.querySelector('[data-testid="custom-api-test-button"]').click();
+    `,
+    15000,
+    `fill and test Custom AI API form`,
+  );
+  const customTestBanner = await waitForEval(
+    cdp,
+    sessionId,
+    `document.querySelector('[data-testid="custom-api-test-result"]')?.textContent || null`,
+    15000,
+  );
+  assert(customTestBanner.includes('Connected'), `Expected Connected test result, got: ${customTestBanner}`);
+
+  const customChatCheck = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      document.querySelector('[data-testid="custom-api-save-button"]').click();
+      let settingsAfterSave = null;
+      for (let i = 0; i < 60; i++) {
+        const rows = document.querySelectorAll('[data-testid^="custom-api-row-"]');
+        settingsAfterSave = await window.electron.ipcRenderer.invoke('get-user-settings');
+        if (rows.length > 0 && settingsAfterSave?.selectedModel?.provider === 'custom-api') break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      const providers = await window.electron.ipcRenderer.invoke('get-language-model-providers');
+      const endpoints = await window.electron.ipcRenderer.invoke('custom-api:list');
+      location.hash = '#/';
+      await new Promise((r) => setTimeout(r, 300));
+      const pickerTextCustom = document.querySelector('[data-testid="model-picker"]')?.textContent || '';
+      const rawIdbDump = await new Promise((resolve, reject) => {
+        const req = indexedDB.open('hologram-forge', 2);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('refs', 'readonly');
+          const g = tx.objectStore('refs').get('vault:custom-api:endpoints');
+          g.onsuccess = () => resolve(JSON.stringify(g.result || null));
+          g.onerror = () => reject(g.error);
+        };
+        req.onerror = () => reject(req.error);
+      });
+      const localDump = JSON.stringify(localStorage);
+
+      const homeReply = await window.electron.ipcRenderer.invoke('home-chat:send', {
+        prompt: 'Confirm custom endpoint connectivity',
+        provider: 'custom-api',
+        modelId: endpoints[0].id,
+      });
+
+      const appId = ${builtFromHome.appId};
+      const chatId = ${builtFromHome.chatId};
+      await window.electron.ipcRenderer.invoke('update-chat', {
+        chatId,
+        modelSelection: { provider: 'custom-api', name: endpoints[0].id, effortLevel: 'medium' },
+      });
+      await window.__uorR4.submitPrompt(chatId, appId, 'TRIGGER_CUSTOM_TOOL inspect workspace');
+      let studioContent = '';
+      for (let i = 0; i < 80; i++) {
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'chat_stream', encodedKey: { chatId } });
+        const chat = await window.electron.ipcRenderer.invoke('get-chat', chatId);
+        const last = (chat.messages || []).at(-1);
+        if (sub?.encodedState?.phase === 'idle' && last?.role === 'assistant' && String(last.content || '').includes('Custom API Build App verified')) {
+          studioContent = last.content;
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 150));
+      }
+
+      // Phase 1 check: non-blocking Build Chat file write completes while idle without blocking on preview approval,
+      // and Code / FileEditor sees the newly created file immediately via query invalidation.
+      const tWrite0 = Date.now();
+      await window.__uorR4.submitPrompt(chatId, appId, 'TRIGGER_PHASE1_WRITE');
+      let phase1WriteIdleMs = null;
+      for (let i = 0; i < 100; i++) {
+        const sub = await window.electron.ipcRenderer.invoke('distributed-machine:subscribe', { protocolVersion: 1, machineId: 'chat_stream', encodedKey: { chatId } });
+        const chat = await window.electron.ipcRenderer.invoke('get-chat', chatId);
+        const last = (chat.messages || []).at(-1);
+        if (sub?.encodedState?.phase === 'idle' && last?.role === 'assistant' && String(last.content || '').includes('Created src/Phase1Check.tsx')) {
+          phase1WriteIdleMs = Date.now() - tWrite0;
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 150));
+      }
+      const phase1WrittenFile = await window.electron.ipcRenderer.invoke('read-app-file', { appId, filePath: 'src/Phase1Check.tsx' }).catch(() => null);
+      const modalBlocking = Boolean(document.querySelector('dialog[aria-label="Review preview permissions"]'));
+      location.hash = '#/chat?id=' + chatId;
+      await new Promise((r) => setTimeout(r, 400));
+      const codeTabBtn = [...document.querySelectorAll('button')].find((b) => (b.textContent || '').trim() === 'Code');
+      codeTabBtn?.click();
+      await new Promise((r) => setTimeout(r, 400));
+      const fileItem = [...document.querySelectorAll('button, [role="treeitem"], span, div')].find(
+        (el) => (el.textContent || '').trim() === 'Phase1Check.tsx',
+      );
+      fileItem?.click();
+      await new Promise((r) => setTimeout(r, 500));
+      const appInfoAfterWrite = await window.electron.ipcRenderer.invoke('get-app', appId);
+      const editorSawPhase1 =
+        Boolean(appInfoAfterWrite?.files?.includes('src/Phase1Check.tsx')) &&
+        ((window.monaco?.editor?.getModels?.() || []).some((m) => m.getValue().includes('phase1-synced')) ||
+          (document.body.innerText || '').includes('phase1-synced'));
+
+      location.hash = '#/settings';
+      await new Promise((r) => setTimeout(r, 300));
+      document.querySelector('[data-testid^="custom-api-delete-"]')?.click();
+      let settingsAfterDelete = null;
+      let chatAfterDelete = null;
+      for (let i = 0; i < 40; i++) {
+        settingsAfterDelete = await window.electron.ipcRenderer.invoke('get-user-settings');
+        chatAfterDelete = await window.electron.ipcRenderer.invoke('get-chat', chatId);
+        if (settingsAfterDelete?.selectedModel?.provider === 'uor-r4' && chatAfterDelete?.modelSelection?.provider === 'uor-r4') break;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      const countAfterDelete = await window.electron.ipcRenderer.invoke('chat:count-tokens', { chatId, input: 'check fallback tokens' });
+      return {
+        providerIds: providers.map((p) => p.id),
+        endpointCount: endpoints.length,
+        endpointPublic: endpoints[0],
+        pickerTextCustom,
+        settingsAfterSave: settingsAfterSave.selectedModel,
+        rawIdbHasSecret: rawIdbDump.includes('sk-cdp-custom-secret-555'),
+        localStorageHasSecret: localDump.includes('sk-cdp-custom-secret-555'),
+        homeOutcome: homeReply.outcome,
+        homeLast: homeReply.messages?.at(-1)?.content || '',
+        studioContent,
+        settingsAfterDelete: settingsAfterDelete.selectedModel,
+        chatModelAfterDelete: chatAfterDelete?.modelSelection || null,
+        countContextWindowAfterDelete: countAfterDelete?.contextWindow || 0,
+        phase1WriteIdleMs,
+        phase1WrittenFile,
+        modalBlocking,
+        editorSawPhase1,
+      };
+    `,
+    60000,
+    `Custom AI API Endpoint E2E on ${basePath}`,
+  );
+  assert(
+    customChatCheck.phase1WriteIdleMs !== null &&
+      customChatCheck.phase1WriteIdleMs < 15000 &&
+      String(customChatCheck.phase1WrittenFile || '').includes('phase1-synced') &&
+      customChatCheck.editorSawPhase1,
+    `Non-blocking Build Chat write / FileEditor sync failed: ${JSON.stringify(customChatCheck)}`,
+  );
+  assert(customChatCheck.providerIds.includes('custom-api'), `custom-api missing from providers: ${JSON.stringify(customChatCheck.providerIds)}`);
+  assert(customChatCheck.pickerTextCustom.includes('Loopback Qwen'), `ModelPicker did not display Loopback Qwen: ${customChatCheck.pickerTextCustom}`);
+  assert(!('apiKey' in (customChatCheck.endpointPublic || {})), `Public custom-api:list leaked apiKey`);
+  assert(!customChatCheck.rawIdbHasSecret && !customChatCheck.localStorageHasSecret, `Plaintext Custom API key leaked in storage`);
+  assert(customChatCheck.homeOutcome === 'completed' && customChatCheck.homeLast.includes('Custom API Home Chat verified'), `Custom API Home Chat failed: ${JSON.stringify(customChatCheck)}`);
+  assert(customChatCheck.studioContent.includes('<tool_response>') && customChatCheck.studioContent.includes('Custom API Build App verified'), `Custom API Studio tool loop failed: ${JSON.stringify(customChatCheck)}`);
+  assert(
+    customChatCheck.settingsAfterDelete?.provider === 'uor-r4' &&
+      customChatCheck.settingsAfterDelete?.name === 'uor-r4:qwen3-0.6b' &&
+      customChatCheck.chatModelAfterDelete?.provider === 'uor-r4' &&
+      customChatCheck.chatModelAfterDelete?.name === 'uor-r4:qwen3-0.6b' &&
+      customChatCheck.countContextWindowAfterDelete > 0,
+    `Delete fallback failed: ${JSON.stringify(customChatCheck)}`,
+  );
+
+  // 11. Check 10: Phases 1-3 E2E — Unified Home UI, dead-UI removal, Problems (esbuild), VITE_* env vars,
+  //     .holo publish/inspect/import/export, and quick browser adapters.
+  console.error(`[verify] verifying Phases 1-3 UI, Problems, Configure env, .holo & adapters on ${basePath}...`);
+  const phase13Check = await evalAsync(
+    cdp,
+    sessionId,
+    `
+      location.hash = '#/';
+      await new Promise((r) => setTimeout(r, 400));
+      const modeToggle = document.querySelector('[data-slot="home-mode-toggle"]');
+      const innerModeSelector = document.querySelector('[data-testid="home-chat-input-container"] [data-testid="chat-mode-selector"]');
+      document.querySelector('[data-testid="home-mode-chat"]')?.click();
+      await new Promise((r) => setTimeout(r, 150));
+      const chatPlaceholderHint = document.body.innerText || '';
+      document.querySelector('[data-testid="home-mode-build"]')?.click();
+      await new Promise((r) => setTimeout(r, 150));
+      const buildPlaceholderHint = document.body.innerText || '';
+      const dyadLinks = [...document.querySelectorAll('a[href*="dyad.sh"]')].map((a) => a.href);
+      const sidebarHasPlugins = [...document.querySelectorAll('a')].some((a) => String(a.getAttribute('href') || '').includes('/plugins'));
+      const settingsText = await (async () => {
+        location.hash = '#/settings';
+        await new Promise((r) => setTimeout(r, 300));
+        return document.body.innerText || '';
+      })();
+      const hasBasicAgentText = (document.body.innerText || '').includes('Basic Agent') || settingsText.includes('Basic Agent');
+
+      const appId = ${builtFromHome.appId};
+      const chatId = ${builtFromHome.chatId};
+      const origAppTsx = await window.electron.ipcRenderer.invoke('read-app-file', { appId, filePath: 'src/App.tsx' });
+      await window.electron.ipcRenderer.invoke('edit-app-file', {
+        appId,
+        filePath: 'src/App.tsx',
+        content: 'export default function App( { return <div>broken<<<; }',
+      });
+      const probErr = await window.electron.ipcRenderer.invoke('check-problems', { appId });
+
+      await window.electron.ipcRenderer.invoke('set-app-env-vars', {
+        appId,
+        envVars: [{ key: 'VITE_PHASE3_TOKEN', value: 'uor-env-ok' }],
+      });
+      const envVarsRead = await window.electron.ipcRenderer.invoke('get-app-env-vars', { appId });
+
+      // Phase 4A: verify standards:lookup hits all 3 Studio self-knowledge sections & grounding is keys-only.
+      const stdArch = await window.electron.ipcRenderer.invoke('standards:lookup', {
+        query: 'Studio modes Build preview',
+        limit: 5,
+      });
+      const stdTools = await window.electron.ipcRenderer.invoke('standards:lookup', {
+        query: 'tools holo publish inspect',
+        limit: 5,
+      });
+      const stdBrowser = await window.electron.ipcRenderer.invoke('standards:lookup', {
+        query: 'IndexedDB OPFS Service Worker Linux VM',
+        limit: 5,
+      });
+      const groundingBuild = await window.__uorR4.buildTurnGroundingContext({
+        appId,
+        chatMode: 'build',
+        prompt: 'How do Studio modes, Build preview, and .holo publish work?',
+      });
+      const groundingSlash = await window.__uorR4.buildTurnGroundingContext({
+        appId,
+        chatMode: 'build',
+        prompt: '/linux ls',
+      });
+      const groundingBareTool = await window.__uorR4.buildTurnGroundingContext({
+        appId,
+        chatMode: 'build',
+        prompt: 'Call workspace_list for root.',
+      });
+      await window.electron.ipcRenderer.invoke('edit-app-file', {
+        appId,
+        filePath: 'src/App.tsx',
+        content:
+          'export default function App() { const tok = import.meta.env.VITE_PHASE3_TOKEN || "missing"; return <div className="p-4 text-sm font-sans">{tok}</div>; }\\n',
+      });
+      const probOk = await window.electron.ipcRenderer.invoke('check-problems', { appId });
+
+      await navigator.serviceWorker.ready;
+      const pubPromise = window.electron.ipcRenderer.invoke('holo:publish', { appId });
+      let clickedAllowBuild = false;
+      for (let i = 0; i < 120; i++) {
+        const allowBtn = [...document.querySelectorAll('dialog[aria-label="Review portable build"] button')].find(
+          (b) => (b.textContent || '').includes('Build this source'),
+        );
+        if (allowBtn) {
+          allowBtn.click();
+          clickedAllowBuild = true;
+          break;
+        }
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      const pub = await pubPromise;
+      const inspected = await window.electron.ipcRenderer.invoke('holo:inspect', { kappa: pub.kappa });
+      const holoResp = await fetch(pub.url.replace(/\\/$/, '') + '.holo', { cache: 'no-store' });
+      const holoBytes = new Uint8Array(await holoResp.arrayBuffer());
+      let holoB64 = '';
+      for (let i = 0; i < holoBytes.length; i += 0x8000) {
+        holoB64 += String.fromCharCode(...holoBytes.subarray(i, i + 0x8000));
+      }
+      const importedHolo = await window.electron.ipcRenderer.invoke('holo:import', {
+        bytesBase64: btoa(holoB64),
+        filename: 'roundtrip.holo',
+      });
+      const exportedProj = await window.electron.ipcRenderer.invoke('forge:export', { appId });
+      const exportedParsed = JSON.parse(exportedProj.json);
+
+      // Restore original App.tsx after .holo roundtrip check
+      await window.electron.ipcRenderer.invoke('edit-app-file', { appId, filePath: 'src/App.tsx', content: origAppTsx });
+
+      const favRes = await window.electron.ipcRenderer.invoke('set-chat-favorite', { chatId, isFavorite: true });
+      const refRes = await window.electron.ipcRenderer.invoke('remove-chat-referenced-app', { chatId, appId });
+      const clearRes = await window.electron.ipcRenderer.invoke('clear-session-data');
+      const liveAfterClearUrl = await window.__live.liveFrame();
+      const liveBaseUrl = liveAfterClearUrl.endsWith('/') ? liveAfterClearUrl : liveAfterClearUrl + '/';
+      const liveAfterClearResp = await fetch(liveBaseUrl + 'index.html', { cache: 'no-store' });
+      const pubPathname = new URL(pub.url).pathname;
+      const pubBasePath = pubPathname.endsWith('/') ? pubPathname : pubPathname + '/';
+      const holoCacheStillPresent = Boolean(
+        await (await caches.open('holo')).match(pubBasePath + 'index.html'),
+      );
+
+      return {
+        hasModeToggle: Boolean(modeToggle),
+        hasInnerModeSelector: Boolean(innerModeSelector),
+        chatPlaceholderOk: chatPlaceholderHint.includes('Ask UOR-R4 anything or run /linux /mvm'),
+        buildPlaceholderOk: buildPlaceholderHint.includes('Describe the app you want to build'),
+        dyadLinks,
+        sidebarHasPlugins,
+        hasBasicAgentText,
+        probErr,
+        envVarsRead,
+        probOk,
+        clickedAllowBuild,
+        pub: { decision: pub.decision, kappa: pub.kappa, byteLength: pub.byteLength, url: pub.url },
+        inspected: {
+          valid: inspected.valid,
+          kappa: inspected.kappa,
+          layers: (inspected.layers || []).length,
+          hasIndex: (inspected.files || []).some((f) => f.path === 'index.html'),
+        },
+        holoDownloadOk: holoResp.ok && holoBytes.length === pub.byteLength,
+        importedHolo: { valid: importedHolo.valid, kappa: importedHolo.kappa },
+        exportSchema: exportedParsed?.schema,
+        exportApps: exportedParsed?.apps?.length || 0,
+        favRes,
+        refWasVoid: refRes === undefined,
+        clearWasVoid: clearRes === undefined,
+        liveAfterClearOk: liveAfterClearResp.ok && liveAfterClearUrl.includes('/p/'),
+        holoCacheStillPresent,
+        phase4a: {
+          stdArchIds: (stdArch?.matches || []).map((s) => s.id),
+          stdToolIds: (stdTools?.matches || []).map((s) => s.id),
+          stdBrowserIds: (stdBrowser?.matches || []).map((s) => s.id),
+          groundingBuild,
+          groundingSlash,
+          groundingBareTool,
+        },
+      };
+    `,
+    120000,
+    `Phases 1-3 E2E on ${basePath}`,
+  );
+  assert(
+    phase13Check.phase4a?.stdArchIds.includes('foundry-studio-architecture') &&
+      phase13Check.phase4a?.stdToolIds.includes('foundry-tools-and-holo') &&
+      phase13Check.phase4a?.stdBrowserIds.includes('foundry-browser-apis-and-vm'),
+    `standards:lookup missing Phase 4A Studio sections: ${JSON.stringify(phase13Check.phase4a)}`,
+  );
+  assert(
+    phase13Check.phase4a?.groundingBuild.includes('src/App.tsx') &&
+      phase13Check.phase4a?.groundingBuild.includes('VITE_PHASE3_TOKEN') &&
+      !phase13Check.phase4a?.groundingBuild.includes('uor-env-ok') &&
+      phase13Check.phase4a?.groundingBuild.includes('[Standards]') &&
+      phase13Check.phase4a?.groundingSlash === '' &&
+      phase13Check.phase4a?.groundingBareTool === '',
+    `Phase 4A grounding check failed: ${JSON.stringify(phase13Check.phase4a)}`,
+  );
+  assert(
+    phase13Check.hasModeToggle &&
+      !phase13Check.hasInnerModeSelector &&
+      phase13Check.chatPlaceholderOk &&
+      phase13Check.buildPlaceholderOk,
+    `Home unified mode check failed: ${JSON.stringify(phase13Check)}`,
+  );
+  assert(
+    phase13Check.dyadLinks.length === 0 && !phase13Check.sidebarHasPlugins && !phase13Check.hasBasicAgentText,
+    `UI cleanup check failed: ${JSON.stringify(phase13Check)}`,
+  );
+  assert(
+    phase13Check.probErr?.outcome === 'errors' &&
+      (phase13Check.probErr?.problems?.length || 0) > 0 &&
+      phase13Check.probOk?.outcome === 'passed' &&
+      (phase13Check.probOk?.problems?.length || 0) === 0,
+    `check-problems verification failed: ${JSON.stringify({ err: phase13Check.probErr, ok: phase13Check.probOk })}`,
+  );
+  assert(
+    phase13Check.envVarsRead?.some((v) => v.key === 'VITE_PHASE3_TOKEN' && v.value === 'uor-env-ok'),
+    `set-app-env-vars / get-app-env-vars failed: ${JSON.stringify(phase13Check.envVarsRead)}`,
+  );
+  assert(
+    phase13Check.clickedAllowBuild &&
+      phase13Check.pub.decision === 'Accept' &&
+      phase13Check.pub.kappa?.startsWith('blake3:') &&
+      phase13Check.pub.byteLength > 0 &&
+      phase13Check.inspected.valid &&
+      phase13Check.inspected.kappa === phase13Check.pub.kappa &&
+      phase13Check.inspected.layers >= 2 &&
+      phase13Check.inspected.hasIndex &&
+      phase13Check.holoDownloadOk &&
+      phase13Check.importedHolo.valid &&
+      phase13Check.importedHolo.kappa === phase13Check.pub.kappa &&
+      phase13Check.exportSchema === 'hologram-forge/export/1' &&
+      phase13Check.exportApps >= 1,
+    `.holo publish/inspect/download/import/export verification failed: ${JSON.stringify(phase13Check)}`,
+  );
+  assert(
+    phase13Check.favRes?.isFavorite === true &&
+      phase13Check.refWasVoid &&
+      phase13Check.clearWasVoid &&
+      phase13Check.liveAfterClearOk &&
+      phase13Check.holoCacheStillPresent,
+    `Quick browser adapters failed: ${JSON.stringify(phase13Check)}`,
+  );
+
+  const forbiddenIpcErrors = [];
+  for (const ev of cdp.events.slice(evStart)) {
+    if (ev.method === 'Runtime.consoleAPICalled' || ev.method === 'Runtime.exceptionThrown') {
+      const txt = JSON.stringify(ev.params || '');
+      if (txt.includes('unsupportedChannel') || txt.includes('handlerFailed') || txt.includes('no browser machine')) {
+        forbiddenIpcErrors.push(txt.slice(0, 300));
+      }
+    }
+  }
+  assert(forbiddenIpcErrors.length === 0, `Detected forbidden IPC errors during CDP walk on ${basePath}: ${JSON.stringify(forbiddenIpcErrors)}`);
+  console.error(`[verify] Custom AI API Endpoint E2E & zero IPC error check OK`);
+
+  // 12. Switch to UOR-R4 Qwen3-1.7B, verify pack-streaming OPFS/IDB mount (0 float/matmul ops), and short turn.
+  let model17bVerified = false;
+  if (mirrors?.qwen3_17b) {
+    const check17b = await evalAsync(
+      cdp,
+      sessionId,
+      `
+        const t0 = performance.now();
+        const loaded = await window.electron.ipcRenderer.invoke('uor-r4:select-model', { modelId: 'uor-r4:qwen3-1.7b' });
+        const loadMs = Math.round(performance.now() - t0);
+        const nonEvictPrewarm = await window.__uorR4.prewarmIfCached({ modelId: 'uor-r4:qwen3-0.6b' });
+        const statusAfterPrewarm = window.__uorR4.getStatus();
+        const gen = await window.__uorR4.generate({
+          modelId: 'uor-r4:qwen3-1.7b',
+          prompt: 'Say hello in five words.',
+          systemPrompt: window.__uorR4.chatSystemPrompt,
+          maxNewTokens: 24,
+          speculative: false,
+        });
+        return { loaded, loadMs, nonEvictPrewarm, statusAfterPrewarm, gen };
+      `,
+      240000,
+      `UOR-R4 Qwen3-1.7B streaming mount & chat turn on ${basePath}`,
+    );
+    assert(
+      check17b.loaded?.capabilities?.d_model === 2048 &&
+        check17b.loaded?.capabilities?.sha256_verified === true &&
+        check17b.loaded?.sha256 === '2c362d73046851ff69dfa7e1de197d4f0fee14031e9e53e29bf278c41b6bc8bf' &&
+        check17b.loaded?.capabilities?.float_ops === 0 &&
+        check17b.loaded?.capabilities?.dense_matmul_ops === 0 &&
+        check17b.nonEvictPrewarm?.skipped === 'other_model_mounted' &&
+        check17b.statusAfterPrewarm?.loadedModelId === 'uor-r4:qwen3-1.7b' &&
+        String(check17b.gen?.fullText || '').trim().length > 0 &&
+        typeof check17b.gen?.ttftMs === 'number' &&
+        typeof check17b.gen?.tokensPerSec === 'number' &&
+        check17b.gen?.float_ops === 0 &&
+        check17b.gen?.dense_matmul_ops === 0,
+      `Qwen3-1.7B verification failed: ${JSON.stringify(check17b)}`,
+    );
+    model17bVerified = true;
+    console.error(
+      `[verify] Qwen3-1.7B pack-streamed mount (${check17b.loadMs}ms, backend=${check17b.loaded?.cacheBackend}) + chat turn OK (TTFT=${check17b.gen.ttftMs}ms, ${check17b.gen.tokensPerSec} tok/s, total=${check17b.gen.totalMs}ms): ${JSON.stringify(check17b.gen.fullText.trim())}`,
+    );
+  }
+
   await cdp.send('Target.closeTarget', { targetId: target.targetId });
   return {
     basePath,
@@ -1112,27 +2296,32 @@ async function verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub) {
     homeChatReplyPreview: homeChatResult.replyPreview,
     promotedAppId: promoted.appId,
     builtFromHomeAppId: builtFromHome.appId,
+    todoBuiltOk: true,
     persistedAfterReload: true,
     linuxUname: linuxCheck.res.stdout.split('\n')[0],
     githubPushSha: ghStep1.pushRes.commitSha,
     stitchPeerId: stitchCheck.stBefore.peerId,
     embedMeBridgeOk: Boolean(stitchCheck.bridgeResult.statusRes.ok),
+    customApiVerified: true,
+    model17bVerified,
   };
 }
 
-async function runIsolatedOriginPath(origin, basePath, packOrigin) {
+async function runIsolatedOriginPath(origin, basePath, mirrors) {
   const profileDir = await mkdtemp(join(tmpdir(), 'uor-foundry-cdp-'));
   const mockGitHub = await startMockGitHubServer();
+  const mockOpenAI = await startMockOpenAIServer();
   let chrome = null;
   let cdp = null;
   try {
     chrome = await launchChrome(profileDir);
     cdp = await cdpConnect(chrome.wsUrl);
-    return await verifyOriginPath(cdp, origin, basePath, packOrigin, mockGitHub);
+    return await verifyOriginPath(cdp, origin, basePath, mirrors, mockGitHub, mockOpenAI);
   } finally {
     try { cdp?.ws?.close(); } catch {}
     try { chrome?.child?.kill('SIGKILL'); } catch {}
     try { mockGitHub?.server?.close(); } catch {}
+    try { mockOpenAI?.server?.close(); } catch {}
     await rm(profileDir, { recursive: true, force: true }).catch(() => {});
   }
 }
@@ -1140,18 +2329,31 @@ async function runIsolatedOriginPath(origin, basePath, packOrigin) {
 async function main() {
   const distDir = resolve(process.argv[2] || DEFAULT_DIST);
   assert(existsSync(join(distDir, 'index.html')), `dist directory not built: ${distDir}`);
-  const packDir = resolveV13PackDir();
+  const packDirs = resolveV13PackDirs();
 
   const { server, origin } = await startStaticServer(distDir, { subpathPrefix: '/uor-r4/studio' });
-  const packSrv = packDir ? await startStaticServer(packDir, { cors: true }) : null;
+  const prefixDirs = {};
+  if (packDirs.qwen3_06b) prefixDirs['/qwen3-0.6b'] = packDirs.qwen3_06b;
+  if (packDirs.qwen3_17b) prefixDirs['/qwen3-1.7b'] = packDirs.qwen3_17b;
+  const packSrv = Object.keys(prefixDirs).length
+    ? await startStaticServer(packDirs.qwen3_06b || packDirs.qwen3_17b, { cors: true, prefixDirs })
+    : null;
+  const mirrors = packSrv
+    ? {
+        origin: packSrv.origin,
+        qwen3_06b: packDirs.qwen3_06b ? `${packSrv.origin}/qwen3-0.6b/` : null,
+        qwen3_17b: packDirs.qwen3_17b ? `${packSrv.origin}/qwen3-1.7b/` : null,
+      }
+    : null;
   try {
-    const rootReport = await withTimeout(runIsolatedOriginPath(origin, '/', packSrv?.origin || null), 360000, 'origin /');
-    const subpathReport = await withTimeout(runIsolatedOriginPath(origin, '/uor-r4/studio/', packSrv?.origin || null), 360000, 'origin /uor-r4/studio/');
+    const rootReport = await withTimeout(runIsolatedOriginPath(origin, '/', mirrors), 720000, 'origin /');
+    const subpathReport = await withTimeout(runIsolatedOriginPath(origin, '/uor-r4/studio/', mirrors), 720000, 'origin /uor-r4/studio/');
     console.log(
       JSON.stringify({
         verdict: 'ALL FOUNDRY STUDIO CDP CHECKS PASSED',
         distDir,
         packMirrorUsed: Boolean(packSrv),
+        packMirror17bUsed: Boolean(mirrors?.qwen3_17b),
         root: rootReport,
         subpath: subpathReport,
       }),

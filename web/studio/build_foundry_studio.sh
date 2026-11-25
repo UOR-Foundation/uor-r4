@@ -38,7 +38,7 @@ node -e "import('$repo_root/scripts/studio/catalog.mjs').then(m => m.writeStudio
 node "$repo_root/scripts/studio/build-standards-index.mjs" "$shell_dir/standards-index.json"
 
 echo "== 5/9 build Foundry core.wasm (hologram-forge-core) =="
-cargo build --release --locked --manifest-path "$foundry_studio/core/Cargo.toml" --target wasm32-unknown-unknown
+RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-zstack-size=8388608" cargo build --release --locked --manifest-path "$foundry_studio/core/Cargo.toml" --target wasm32-unknown-unknown
 target_base="${CARGO_TARGET_DIR:-$foundry_studio/core/target}"
 cp "$target_base/wasm32-unknown-unknown/release/hologram_forge_core.wasm" "$shell_dir/core.wasm"
 
@@ -50,7 +50,7 @@ if [ ! -d "$foundry_studio/vendor/prism/node_modules" ] || [ ! -f "$foundry_stud
         ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci --prefer-offline --ignore-scripts --engine-strict=false --force --no-audit --no-fund --loglevel=error
     )
 else
-    # Ensure npm's offline tarball store holds monaco-editor for stamp_shell.py.
+    # Ensure npm's offline tarball store holds monaco-editor for Rust stamp-shell.
     npm cache add monaco-editor@0.52.2 --prefer-offline >/dev/null 2>&1 || true
 fi
 (
@@ -59,53 +59,19 @@ fi
 )
 
 echo "== 7/9 stamp Foundry shell assets, Monaco editor, esbuild-wasm compiler, and host.bundle.js =="
-python3 "$foundry_studio/scripts/stamp_shell.py"
+cargo run --release --locked --manifest-path "$foundry_studio/core/Cargo.toml" --bin stamp-shell -- stamp "$foundry_studio"
 
 echo "== 8/9 project Foundry shell index.html, holo.html, manifest.json & seal closure =="
 cargo run --release --locked --manifest-path "$foundry_studio/core/Cargo.toml" --bin project-shell
 cp "$shell_dir/index.html" "$shell_dir/404.html"
 
-python3 -c '
-import hashlib, json, pathlib
-foundry = pathlib.Path("'"$foundry_root"'")
-shell = pathlib.Path("'"$shell_dir"'")
-def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
-prov = {
-    "schema": "hologram-forge/provenance/1",
-    "source_repo": "UOR-Foundation/uor-r4",
-    "foundry_upstream_commit": json.loads((pathlib.Path("'"$studio_root"'") / "foundry-assets.lock.json").read_text())["upstream_commit"],
-    "kernel_ir_sha256": sha(foundry / "studio/generated/kernel.ir"),
-    "coverage_sha256": sha(foundry / "studio/generated/coverage.json"),
-    "roots_sha256": sha(foundry / "studio/generated/roots.json"),
-    "generated_core_sha256": sha(foundry / "studio/generated/hologram_forge_core.rs"),
-    "core_wasm_sha256": sha(shell / "core.wasm"),
-    "browser_projection_sha256": json.loads((shell / "manifest.json").read_text())["closure"],
-}
-(shell / "provenance.json").write_text(json.dumps(prov, indent=2) + "\n", encoding="utf-8")
-'
+cargo run --release --locked --manifest-path "$foundry_studio/core/Cargo.toml" --bin stamp-shell -- provenance "$foundry_root" "$shell_dir" "$studio_root"
 
 node "$repo_root/scripts/studio/seal-shell-closure.mjs" "$shell_dir" --template "$shell_dir/sw.template.js"
 
 echo "== 9/9 stage clean bundle to web/studio/dist/ =="
 rm -rf "$dist_dir"
-mkdir -p "$dist_dir"
-python3 -c '
-import pathlib, shutil
-src = pathlib.Path("'"$shell_dir"'")
-dst = pathlib.Path("'"$dist_dir"'")
-for p in sorted(src.rglob("*")):
-    rel = p.relative_to(src)
-    srel = str(rel).replace("\\", "/")
-    if srel == "sw.template.js" or srel.endswith(".test.mjs") or srel.endswith(".test.js") or srel.endswith(".test.ts"):
-        continue
-    target = dst / rel
-    if p.is_dir():
-        target.mkdir(parents=True, exist_ok=True)
-    elif p.is_file():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(p, target)
-'
+cargo run --release --locked --manifest-path "$foundry_studio/core/Cargo.toml" --bin stamp-shell -- stage-dist "$shell_dir" "$dist_dir"
 for req in app.json q/pkg/holospaces_web.js q/pkg/holospaces_web_bg.wasm core.wasm host.bundle.js manifest.json sw.js standards-index.json v13/uor_foundry_v13_wasm.js v13/uor_foundry_v13_wasm_bg.wasm v86/libv86.js v86/v86.wasm v86/seabios.bin v86/vgabios.bin images/buildroot-bzimage.bin; do
     [ -f "$dist_dir/$req" ] || { echo "build_foundry_studio: missing required dist file $req" >&2; exit 1; }
 done

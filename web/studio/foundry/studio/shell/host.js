@@ -1,11 +1,15 @@
-import {chatModelRoute,LOCAL_MODEL,UOR_R4_PROVIDER,UOR_R4_DEFAULT_MODEL} from './chat-model-route.mjs';
+import {chatModelRoute,CUSTOM_API_PROVIDER,LOCAL_MODEL,UOR_R4_PROVIDER,UOR_R4_DEFAULT_MODEL,normalizeUorR4ModelName} from './chat-model-route.mjs';
+import {createCustomApiClient} from './custom-api-client.mjs';
 import * as uorR4 from './uor-r4-runtime.mjs';
 import {createMvmHost} from './mvm-host.mjs';
 import {createLinuxVmHost} from './linux-vm-host.mjs';
 import {createStitchNetwork} from './stitch-network.mjs';
 import {createGitHubVault} from './github-vault.mjs';
 import {createGitHubClient} from './github-client.mjs';
-import {runUorR4AgentTurn} from './r4-agent-loop.mjs';
+import {createSpiralCoreRelayClient} from './spiralcore-relay.mjs';
+import {createVramStore} from './vram-store.mjs';
+import {VERDANT_3D_TEMPLATE_ID,VERDANT_3D_TEMPLATE_META,VERDANT_3D_PRISM_CONSTANTS,buildVerdant3dProjectFiles} from './verdant-3d-template.mjs';
+import {runUorR4AgentTurn,FOUNDRY_SYSTEM_PROMPT,FOUNDRY_CHAT_SYSTEM_PROMPT,FOUNDRY_BUILD_SYSTEM_PROMPT} from './r4-agent-loop.mjs';
 import {createThemeLibrary} from "./theme-library.mjs";
 import {themesData} from "./builtin-themes.mjs";
 import {changeUserSettings} from "./settings-transactions.mjs";
@@ -65,7 +69,7 @@ import { invokeHost, unwrapHost } from "./host-boundary.mjs";
 import * as inference from "./inference.js";
 import { r4Decide, r4Refusal, r4Request, r4Spec } from "./r4.mjs";
 import { viewReady } from "./inference.js";
-import { install, installed, encodeView, b64, unb64, sha256 } from "./holo.js";
+import { install, installed, inspect, stored, encodeView, b64, unb64, sha256 } from "./holo.js";
 import { admitPublication } from "./publication-identity.mjs";
 import * as prism from "./prism.js";
 import * as live from "./live/project.mjs";
@@ -110,6 +114,14 @@ const keys = (store) => tx(store, "readonly", (s) => s.getAllKeys());
 const appRange = (appId) => IDBKeyRange.bound(appId + ":", appId + ":￿");
 
 const themeLibrary=createThemeLibrary(dbReady,themesData);
+
+const customApiClient = createCustomApiClient({
+  coreReady: coreReady.then(() => core),
+  prismFrame: inference.prismFrame,
+  getRef: (k) => get("refs", k),
+  putRef: (k, v) => put("refs", k, v),
+  deleteRef: (k) => del("refs", k),
+});
 handlers.set("get-themes", () => themeLibrary("catalog"));
 handlers.set("get-custom-themes", () => themeLibrary("list"));
 handlers.set("create-custom-theme", input => themeLibrary("create",input));
@@ -125,8 +137,8 @@ handlers.set("prompts:delete", input => promptLibrary("delete",input));
 
 // ---- settings
 const DEFAULT_SETTINGS = {
-  // Default to the real UOR-R4 V13 Qwen3-0.6B Foundry integer WASM engine in this browser.
-  selectedModel: { name: "uor-r4:qwen3-0.6b-foundry", provider: "uor-r4" }, providerSettings: {}, telemetryConsent: "opted_out", telemetryUserId: "web",
+  // Default to the real UOR-R4 V13 Qwen3-0.6B pure-integer WASM engine in this browser.
+  selectedModel: { name: "uor-r4:qwen3-0.6b", provider: "uor-r4" }, providerSettings: {}, telemetryConsent: "opted_out", telemetryUserId: "web",
   hasRunBefore: true, experiments: {}, enableProLazyEditsMode: false, enableProSmartFilesContextMode: false, selectedChatMode: "build",
   enableAppBlueprint: false, enableTestingForNewApps: false, enableAutoUpdate: false, releaseChannel: "stable", isRunning: false,
   enableSandboxScriptExecution: false, enableMcpToolSearch: false, enableCodeExplorer: false, runTypeScriptForWholeProject: false,
@@ -143,15 +155,28 @@ const DEFAULT_SETTINGS = {
 // tool calls this host does not make.
 handlers.set("get-user-settings", async () => {
   const stored = (await inference.settingsGet()) || {};
-  // Migrate removed dummy/legacy models (e.g. local foundry:reader, synthetic-seed-5, or cloud models)
-  // onto the real UOR-R4 V13 Qwen3-0.6B Foundry model once per stored settings record.
-  if (
-    stored.selectedModel &&
-    (stored.selectedModel.provider !== "uor-r4" ||
-      stored.selectedModel.name === "uor-r4:synthetic-seed-5" ||
-      stored.selectedModel.name === "synthetic-seed-5")
-  ) {
-    return changeUserSettings(dbReady, { selectedModel: DEFAULT_SETTINGS.selectedModel }, (current, captured) => browserSettings(browserChatModeSettings({ ...DEFAULT_SETTINGS, ...current, ...captured })));
+  // Migrate removed dummy/legacy/M1/Foundry-LoRA models or deleted custom endpoints onto current UOR-R4 V13 models.
+  const sel = stored.selectedModel;
+  let migratedSelection = null;
+  if (sel) {
+    if (sel.provider === UOR_R4_PROVIDER) {
+      const normalized = normalizeUorR4ModelName(sel.name);
+      if (!normalized) {
+        migratedSelection = DEFAULT_SETTINGS.selectedModel;
+      } else if (sel.name !== normalized) {
+        migratedSelection = { provider: UOR_R4_PROVIDER, name: normalized };
+      }
+    } else if (sel.provider === CUSTOM_API_PROVIDER) {
+      const endpoints = await customApiClient.listEndpoints();
+      if (!endpoints.some((ep) => ep.id === sel.name)) {
+        migratedSelection = DEFAULT_SETTINGS.selectedModel;
+      }
+    } else {
+      migratedSelection = DEFAULT_SETTINGS.selectedModel;
+    }
+  }
+  if (migratedSelection) {
+    return changeUserSettings(dbReady, { selectedModel: migratedSelection }, (current, captured) => browserSettings(browserChatModeSettings({ ...DEFAULT_SETTINGS, ...current, ...captured })));
   }
   return browserSettings(browserChatModeSettings({ ...DEFAULT_SETTINGS, ...stored }));
 });
@@ -179,7 +204,7 @@ handlers.set("window-infrastructure:set-focused", () => windowCoordination.setFo
 handlers.set("window-infrastructure:set-visible-entities", input => windowCoordination.setVisible(input));
 handlers.set("window-infrastructure:set-chat-tab-ownership", input => windowCoordination.setTabs(input));
 for (const c of ["add-log", "renderer:error-toast-ready", "clear-logs"]) handlers.set(c, () => undefined);
-relayWindowEvent=(channel,payload)=>{windowCoordination.relay(channel,payload);if(channel==="version-created"&&Number.isSafeInteger(payload?.appId))void windowCoordination.invalidate([{family:"apps"},{family:"app",appId:payload.appId},{family:"versions",appId:payload.appId}]).catch(()=>{});if(channel==="chat:stream:end"&&Number.isSafeInteger(payload?.chatId))void windowCoordination.invalidate([{family:"chat",chatId:payload.chatId},{family:"chats"}]).catch(()=>{});};
+relayWindowEvent=(channel,payload)=>{windowCoordination.relay(channel,payload);if(channel==="version-created"&&Number.isSafeInteger(payload?.appId))void windowCoordination.invalidate([{family:"apps"},{family:"app",appId:payload.appId},{family:"versions",appId:payload.appId},{family:"problems",appId:payload.appId}]).catch(()=>{});if(channel==="chat:stream:end"&&Number.isSafeInteger(payload?.chatId))void windowCoordination.invalidate([{family:"chat",chatId:payload.chatId},{family:"chats"}]).catch(()=>{});};
 window.addEventListener("pagehide",()=>windowCoordination.dispose(),{once:true});
 handlers.set("does-release-note-exist", () => ({ exists: false }));
 handlers.set("get-user-budget", () => null);
@@ -196,18 +221,41 @@ handlers.set("get-system-debug-info", async () => {
   return { nodeVersion: null, pnpmVersion: null, nodePath: "esbuild in the tab", telemetryId: "web", telemetryConsent: "opted_out", telemetryUrl: "", prismVersion: "1.15.0-web", platform: "web", architecture: navigator.userAgent.includes("WOW64") || navigator.userAgent.includes("x86_64") ? "x86_64" : "unknown", logs: "", updaterLogs: null, selectedLanguageModel: (m.provider ? m.provider + "/" : "") + (m.name || "") };
 });
 const UOR_R4 = { id: UOR_R4_PROVIDER, name: "UOR-R4 Integer WASM", type: "custom", hasFreeTier: true, envVarName: "UOR_R4_WASM" };
+const CUSTOM_API = { id: CUSTOM_API_PROVIDER, name: "Custom AI API", type: "custom", isCustom: true };
 async function getUorR4Models() {
   const cat = await uorR4.getCatalog();
   return (cat.models || []).map((m) => ({
     apiName: m.apiName,
     displayName: m.label || m.id,
     description: m.note || "In-browser UOR-R4 integer WASM model",
-    contextWindow: m.id === "m1-discrete-trunk-seed-1" ? 512 : 4096,
+    contextWindow: m.context_window || 2048,
   }));
 }
-handlers.set("get-language-model-providers", () => [UOR_R4]);
-handlers.set("get-language-models", async ({ providerId }) => (providerId === UOR_R4_PROVIDER ? await getUorR4Models() : []));
-handlers.set("get-language-models-by-providers", async () => ({ [UOR_R4_PROVIDER]: await getUorR4Models() }));
+async function getCustomApiModels() {
+  const endpoints = await customApiClient.listEndpoints();
+  return endpoints.map((ep) => ({
+    apiName: ep.id,
+    displayName: ep.name,
+    description: `${ep.model} · ${ep.baseUrl}`,
+    contextWindow: ep.contextWindow || 32768,
+    type: "custom",
+  }));
+}
+handlers.set("get-language-model-providers", async () => {
+  const customModels = await getCustomApiModels();
+  return customModels.length ? [UOR_R4, CUSTOM_API] : [UOR_R4];
+});
+handlers.set("get-language-models", async ({ providerId }) => {
+  if (providerId === UOR_R4_PROVIDER) return getUorR4Models();
+  if (providerId === CUSTOM_API_PROVIDER) return getCustomApiModels();
+  return [];
+});
+handlers.set("get-language-models-by-providers", async () => {
+  const out = { [UOR_R4_PROVIDER]: await getUorR4Models() };
+  const customModels = await getCustomApiModels();
+  if (customModels.length) out[CUSTOM_API_PROVIDER] = customModels;
+  return out;
+});
 
 // ---- apps and files. A file is stored under "<appId>:<path>"; the app record carries no files,
 // get-app lists them. Every edit seals a version: the address of the project state.
@@ -226,12 +274,17 @@ async function loadScaffold() {
 handlers.set("list-apps", async () => ({ apps: (await all("apps")).map(withDates) }));
 handlers.set("get-app", async (id) => { const a = await get("apps", id); if (!a) throw new Error("no app " + id); return { ...withDates(a), files: await filesOf(id), frameworkType: "vite", supabaseProjectName: null, vercelTeamSlug: null }; });
 handlers.set("check-app-name", async ({ appName }) => ({ exists: (await all("apps")).some((a) => a.name === appName) }));
-handlers.set("preview-app-folder-name", async ({ appName }) => ({ folderName: appName }));
+handlers.set("preview-app-folder-name", async ({ name, appName } = {}) => ({ folderName: String(name ?? appName ?? "").trim() || "app" }));
 const pendingCreations = new Map();
-handlers.set("create-app", async ({ name, initialChatMode, firstPromptCreationOperationId }) => {
+handlers.set("create-app", async ({ name, initialChatMode, firstPromptCreationOperationId, templateId }) => {
   await coreReady;
-  const capturedMode = browserChatMode(initialChatMode,await get("settings","user"));
-  const prepared = await prepareNewProject({ name, initialChatMode: capturedMode, files: await loadScaffold() }, { core, derive: kappa });
+  const settings = await get("settings", "user");
+  const capturedMode = browserChatMode(initialChatMode, settings);
+  const resolvedTemplate = (templateId ?? settings?.selectedTemplateId) || "react";
+  const baseFiles = await loadScaffold();
+  const projectFiles =
+    resolvedTemplate === VERDANT_3D_TEMPLATE_ID ? buildVerdant3dProjectFiles(baseFiles) : baseFiles;
+  const prepared = await prepareNewProject({ name, initialChatMode: capturedMode, files: projectFiles }, { core, derive: kappa });
   const created = await createStoredProject(await dbReady, prepared, nulls, themesData);
   if (typeof firstPromptCreationOperationId === "string" && firstPromptCreationOperationId) {
     pendingCreations.set(firstPromptCreationOperationId, { kind: "app", appId: created.app.id, chatId: created.chatId });
@@ -271,6 +324,7 @@ handlers.set("edit-app-file", async (input) => {
     }
   }
   const oid = await editStoredProject(await dbReady, input, { core, derive: kappa });
+  if (!(await hasRules(input.appId))) liveShown.delete(input.appId);
   emit("version-created", { appId: input.appId, oid });
   return {};
 });
@@ -278,7 +332,13 @@ handlers.set("delete-app", async ({ appId }) => { const deletedChats=(await all(
 handlers.set("rename-app", async (input) => {
   await coreReady;
   await renameStoredProject(await dbReady, input, { core, derive: kappa, onCommit: oid => emit("version-created", { appId: input.appId, oid }) });
-  return { app: withDates(await get("apps", input.appId)) };
+  const app = await get("apps", input.appId);
+  if (!app) throw new Error("no app " + input.appId);
+  const nextPath = typeof input?.appPath === "string" && input.appPath.trim() ? input.appPath.trim() : app.path;
+  if (nextPath !== app.path) {
+    await put("apps", input.appId, { ...app, path: nextPath, updatedAt: new Date().toISOString() });
+  }
+  return { name: app.name, path: nextPath };
 });
 // A search matches a project by name, by the title of one of its chats, or by a line in one of their
 // messages, and says which: the renderer shows the matched title and message under the project's name.
@@ -319,7 +379,7 @@ handlers.set("search-app-files", async ({ appId, query }) => {
   }
   return out;
 });
-handlers.set("app:get-current-commit-hash", async ({ appId }) => (await get("refs", appId + ":main")) || null);
+handlers.set("app:get-current-commit-hash", async ({ appId }) => ({ commitHash: (await get("refs", appId + ":main")) || null }));
 
 // ---- moving in. A browser keeps this store per origin, so apps made on the site Forge was served from
 // before stay there; its moved page writes them to a file (hologram-forge/export/1) and Import App on the
@@ -412,7 +472,22 @@ handlers.set("revert-version", async ({appId,previousVersionId,expectedHeadOid,c
 
 // ---- chats as records; the stream is the next slice
 handlers.set("get-chats", async (appId) => (await all("chats")).filter((c) => appId == null || c.appId === appId).map((c) => chatRow(c)));
-handlers.set("get-chat", async (id) => { const c = await get("chats", id); if (!c) throw new Error("no chat " + id); return { ...c, chatMode: c.chatMode ?? null, referencedApps: c.referencedApps || [], messages: (c.messages || []).map((x) => ({ ...x, createdAt: x.createdAt || now() })) }; });
+handlers.set("get-chat", async (id) => {
+  const c = await get("chats", id);
+  if (!c) throw new Error("no chat " + id);
+  let nextChat = c;
+  if (
+    c.modelSelection?.provider === CUSTOM_API_PROVIDER &&
+    !(await customApiClient.listEndpoints()).some((ep) => ep.id === c.modelSelection.name)
+  ) {
+    nextChat = {
+      ...c,
+      modelSelection: { ...DEFAULT_SETTINGS.selectedModel, effortLevel: c.modelSelection?.effortLevel || "medium" },
+    };
+    await put("chats", id, nextChat);
+  }
+  return { ...nextChat, chatMode: nextChat.chatMode ?? null, referencedApps: nextChat.referencedApps || [], messages: (nextChat.messages || []).map((x) => ({ ...x, createdAt: x.createdAt || now() })) };
+});
 const chatRow = (c) => ({ id: c.id, appId: c.appId, title: c.title, createdAt: new Date(c.createdAt || Date.now()), chatMode: c.chatMode ?? null, isFavorite: !!c.isFavorite });
 handlers.set("get-chat-metadata", async (id) => { const c = await get("chats", id); return c ? chatRow(c) : null; });
 handlers.set("create-chat", async (input) => {
@@ -425,6 +500,26 @@ handlers.set("create-chat", async (input) => {
   return chatId;
 });
 handlers.set("update-chat", input => updateChatPreferences(dbReady,input));
+handlers.set("set-chat-favorite", async ({ chatId, isFavorite } = {}) => {
+  const id = Number(chatId);
+  const chat = await get("chats", id);
+  if (!chat) throw new Error("no chat " + id);
+  const fav = Boolean(isFavorite);
+  await put("chats", id, { ...chat, isFavorite: fav });
+  void windowCoordination.invalidate([{ family: "chats" }, { family: "chat", chatId: id }]).catch(() => {});
+  return { isFavorite: fav };
+});
+handlers.set("remove-chat-referenced-app", async ({ chatId, appId } = {}) => {
+  const cid = Number(chatId), aid = Number(appId);
+  const chat = await get("chats", cid);
+  if (!chat) throw new Error("no chat " + cid);
+  const nextRefs = Array.isArray(chat.referencedApps)
+    ? chat.referencedApps.filter((r) => Number(r?.id ?? r) !== aid)
+    : [];
+  await put("chats", cid, { ...chat, referencedApps: nextRefs });
+  void windowCoordination.invalidate([{ family: "chat", chatId: cid }, { family: "chats" }]).catch(() => {});
+  return undefined;
+});
 handlers.set("delete-chat", async (id) => { await deleteStoredChat(await dbReady, id); queueChannel?.postMessage({chatId:id}); await chatQueue.refresh(id).catch(()=>{}); });
 // The sidebar's search: a chat matches by title or by the text of one of its messages, and the line
 // that matched is what the renderer shows under it.
@@ -445,8 +540,11 @@ handlers.set("chat:count-tokens", async ({ chatId, input }) => {
   const chat = chatId != null ? await get("chats", chatId) : null;
   const settings = (await get("settings", "user")) || DEFAULT_SETTINGS;
   const route = chatModelRoute(chat?.modelSelection,settings.selectedModel);
-  const availableModels = await getUorR4Models();
-  const contextWindow = (availableModels.find((m) => m.apiName === route.model) || availableModels[0]).contextWindow;
+  let availableModels = route.provider === CUSTOM_API_PROVIDER ? await getCustomApiModels() : await getUorR4Models();
+  if (route.provider === CUSTOM_API_PROVIDER && !availableModels.some((m) => m.apiName === route.model)) {
+    availableModels = await getUorR4Models();
+  }
+  const contextWindow = (availableModels.find((m) => m.apiName === route.model) || availableModels[0])?.contextWindow || 4096;
   const tokens = (text) => Math.ceil(String(text || "").length / 4);
   const captured = chat && chat.appId != null ? await captureProjectSource(await dbReady,chat.appId) : null;
   const moduleNow = captured ? activeApplicationModule(captured, lexlean.canonicalSource) : null;
@@ -636,8 +734,87 @@ async function verifiedBuildSource(appId) {
     admit: async (derived, expected) => core.run({ op: "restore", derived, expected }).decision === "Accept",
   });
 }
+async function readSafeAppEnvVars(appId) {
+  const stored = await get("refs", `app-env:${Number(appId)}`);
+  if (!Array.isArray(stored)) return [];
+  const out = [];
+  for (const entry of stored) {
+    if (out.length >= 64) break;
+    const key = String(entry?.key || "").trim();
+    if (!/^VITE_[A-Za-z0-9_]{1,64}$/.test(key)) continue;
+    const value = String(entry?.value ?? "").slice(0, 4096);
+    out.push({ key, value });
+  }
+  return out;
+}
+async function appEnvDefine(appId) {
+  const out = {};
+  for (const { key, value } of await readSafeAppEnvVars(appId)) {
+    const jsonVal = JSON.stringify(value);
+    out[`import.meta.env.${key}`] = jsonVal;
+    out[`process.env.${key}`] = jsonVal;
+  }
+  return out;
+}
+function transformProjectSource(path, src) {
+  if ((path !== "src/App.tsx" && path !== "src/App.jsx") || typeof src !== "string") return src;
+  const stripped = src.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, "");
+  const importDecls = [...stripped.matchAll(/\bimport\b[\s\S]*?(?:from\s+["'][^"']+["']|["'][^"']+["'])/g)]
+    .map((m) => m[0])
+    .join(" ");
+  const REACT_HOOKS = ["useState", "useEffect", "useRef", "useMemo", "useCallback", "useReducer", "useContext", "createContext", "Fragment"];
+  const missingHooks = REACT_HOOKS.filter((h) => {
+    const used = new RegExp(`(?<!\\.)\\b${h}\\b`).test(stripped);
+    if (!used) return false;
+    const imported = new RegExp(`\\b${h}\\b`).test(importDecls);
+    const declared = new RegExp(`(?:\\bfunction\\s+${h}\\b|\\b(?:const|let|var)\\s+(?:\\{[^}]*\\b)?${h}\\b)`).test(stripped);
+    return !imported && !declared;
+  });
+  let out = src;
+  if (missingHooks.length) {
+    out = `import { ${missingHooks.join(", ")} } from "react";\n${out}`;
+  }
+  if (/\bReact\./.test(stripped) && !/\bReact\b/.test(importDecls) && !/\b(?:const|let|var)\s+React\b/.test(stripped)) {
+    out = `import * as React from "react";\n${out}`;
+  }
+  if (!/\bexport\s+default\b/.test(stripped)) {
+    if (/\b(?:function|const|class)\s+App\b/.test(stripped)) {
+      out = `${out}\nexport default App;\n`;
+    } else {
+      const named = stripped.match(/\bexport\s+(?:function|const|class)\s+([A-Z]\w*)/);
+      if (named) out = `${out}\nexport default ${named[1]};\n`;
+    }
+  }
+  return out;
+}
+function createProjectResolverPlugin(files, { name = "project", externalBare = true } = {}) {
+  const exts = ["", ".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts"];
+  const resolveFile = (p) => { for (const e of exts) if (files.has(p + e)) return p + e; return null; };
+  return {
+    name,
+    setup(b) {
+      b.onResolve({ filter: /.*/ }, (args) => {
+        if (args.kind === "entry-point") { const r = resolveFile(args.path); if (r) return { path: r, namespace: "project" }; }
+        if (args.path.startsWith("@/")) { const r = resolveFile("src/" + args.path.slice(2)); if (r) return { path: r, namespace: "project" }; }
+        if (/^\.\.?\//.test(args.path) || args.path.startsWith("/")) {
+          const base = args.importer ? args.importer.split("/").slice(0, -1).join("/") : "src";
+          const norm = new URL(args.path, "file:///" + base + "/").pathname.slice(1);
+          const r = resolveFile(norm); if (r) return { path: r, namespace: "project" };
+          return { errors: [{ text: "not in project: " + norm }] };
+        }
+        return externalBare ? { path: args.path, external: true } : undefined;
+      });
+      b.onLoad({ filter: /.*/, namespace: "project" }, (args) => {
+        const raw = files.get(args.path);
+        if (args.path.endsWith(".css")) return { contents: raw.replace(/@tailwind[^;]*;/g, ""), loader: "css" };
+        return { contents: transformProjectSource(args.path, raw), loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
+      });
+    },
+  };
+}
 async function buildPreview(appId) {
   await coreReady;
+  await workerActive;
   const source = await verifiedBuildSource(appId);
   if (applicationShape(source) === 'stateful') throw shapeFailure('statefulBuildUnsupported');
   const { path } = core.run({ op: "preview", kappa: source.reference });
@@ -659,29 +836,11 @@ async function buildPreview(appId) {
   const tw = await (await fetch(new URL("scaffold/tailwind.config.ts", BASE))).text();
   const m = tw.match(/theme:\s*(\{[\s\S]*\n  \}),\n  plugins/);
   const tailwindConfig = m ? "{darkMode:['class'],theme:" + m[1] + "}" : "{}";
-  const exts = ["", ".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts"];
-  const resolveFile = (p) => { for (const e of exts) if (files.has(p + e)) return p + e; return null; };
-  const plugin = { name: "project", setup(b) {
-    b.onResolve({ filter: /.*/ }, (args) => {
-      if (args.kind === "entry-point") { const r = resolveFile(args.path); if (r) return { path: r, namespace: "project" }; }
-      if (args.path.startsWith("@/")) { const r = resolveFile("src/" + args.path.slice(2)); if (r) return { path: r, namespace: "project" }; }
-      if (/^\.\.?\//.test(args.path) || args.path.startsWith("/")) {
-        const base = args.importer ? args.importer.split("/").slice(0, -1).join("/") : "src";
-        const norm = new URL(args.path, "file:///" + base + "/").pathname.slice(1);
-        const r = resolveFile(norm); if (r) return { path: r, namespace: "project" };
-        return { errors: [{ text: "not in project: " + norm }] };
-      }
-      return { path: args.path, external: true };
-    });
-    b.onLoad({ filter: /.*/, namespace: "project" }, (args) => {
-      const src = files.get(args.path);
-      if (args.path.endsWith(".css")) return { contents: src.replace(/@tailwind[^;]*;/g, ""), loader: "css" };
-      return { contents: src, loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
-    });
-  } };
+  const plugin = createProjectResolverPlugin(files);
+  const envDefine = await appEnvDefine(appId);
   const es = await esbuild();
   const r = await es.build({ entryPoints: ["src/main.tsx"], bundle: true, write: false, format: "esm", target: "es2022", jsx: "automatic", plugins: [plugin], outdir: "out", logLevel: "silent",
-    define: { "import.meta.env.DEV": "true", "import.meta.env.MODE": '"development"', "import.meta.env.BASE_URL": JSON.stringify(appUrl.pathname), "process.env.NODE_ENV": '"development"' } });
+    define: { ...envDefine, "import.meta.env.DEV": "true", "import.meta.env.MODE": '"development"', "import.meta.env.BASE_URL": JSON.stringify(appUrl.pathname), "process.env.NODE_ENV": '"development"' } });
   const js = r.outputFiles.find((f) => f.path.endsWith(".js")).text;
   const css = (r.outputFiles.find((f) => f.path.endsWith(".css")) || { text: "" }).text;
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -924,7 +1083,7 @@ async function showBuilt(appId) {
   if (liveShown.has(appId)) return;
   const m = machineOf(appId);
   publish(appId, { phase: "starting", operation: "restart", invocationRef: { kind: "app-run", entityKey: appId, operationId: "built-" + appId + "-" + Date.now() }, startedAt: Date.now(), operationError: null, exit: null });
-  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "cloud" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
+  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "host" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
 }
 // Point the app's preview at the live frame. The iframe loads once: after this, the address it shows
 // never changes for this app, so the preview never reloads.
@@ -938,7 +1097,7 @@ async function showLive(appId) {
   // a dev server per app), and every preview here shares this origin; so a preview already showing
   // another page is first announced as restarting, the renderer's own signal to forget that route.
   if (m.state.url) publish(appId, { phase: "starting", operation: "restart", invocationRef: { kind: "app-run", entityKey: appId, operationId: "live-" + appId + "-" + Date.now() }, startedAt: Date.now(), operationError: null, exit: null });
-  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "cloud" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
+  publish(appId, { phase: "ready", operation: null, invocationRef: null, startedAt: Date.now(), operationError: null, exit: null, url: { appUrl, originalUrl: appUrl, mode: "host" }, previewReloadEpoch: m.state.previewReloadEpoch + 1 });
   return appUrl;
 }
 // An app whose preview is the live frame: one with rules, or one that is a running module.
@@ -970,9 +1129,52 @@ function warmLive() {
 (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(warmLive, { timeout: 4000 });
 window.__live = { liveFrame, showLive, pushLive, pushApp, appFrames: appFramesReady, refreshLive: refreshPreview, patchSpec, stepSpec, pointed: livePointed, times: liveTimes, project: live.project };
 
+const githubOpsStates = new Map();
+function getGithubOpsMachine(appId) {
+  if (!githubOpsStates.has(appId)) {
+    githubOpsStates.set(appId, { revision: 0, state: { type: "idle", banner: null }, activeInvocationRef: null });
+  }
+  return githubOpsStates.get(appId);
+}
+function publishGithubOps(appId, patch) {
+  const m = getGithubOpsMachine(appId);
+  m.revision += 1;
+  Object.assign(m, patch);
+  const encodedState = {
+    appId,
+    revision: m.revision,
+    state: m.state,
+    activeInvocationRef: m.activeInvocationRef,
+    conflictResolutionClaimed: false,
+  };
+  emit("distributed-machine:snapshot", {
+    protocolVersion: 1,
+    machineId: "github_ops",
+    encodedKey: { appId },
+    actorInstanceId: "web-github_ops-" + appId,
+    revision: m.revision,
+    encodedState,
+  });
+  return encodedState;
+}
 handlers.set("distributed-machine:subscribe", async ({ machineId, encodedKey }) => {
   if (machineId === "version_preview") return previewEnvelope(encodedKey.appId);
   if (machineId === "chat_stream") return chatSubscribe({ machineId, encodedKey });
+  if (machineId === "image_generation") {
+    return { protocolVersion: 1, machineId, encodedKey: { scope: "jobs" }, actorInstanceId: "web-image_generation-jobs", revision: 0, encodedState: { jobs: [], revision: 0 } };
+  }
+  if (machineId === "github_ops") {
+    const appId = Number(encodedKey?.appId ?? 0);
+    const m = getGithubOpsMachine(appId);
+    return {
+      protocolVersion: 1,
+      machineId,
+      encodedKey: { appId },
+      actorInstanceId: "web-github_ops-" + appId,
+      revision: m.revision,
+      encodedState: { appId, revision: m.revision, state: m.state, activeInvocationRef: m.activeInvocationRef, conflictResolutionClaimed: false },
+    };
+  }
   if (machineId !== "app_run") throw new Error("no browser machine " + machineId);
   const m = machineOf(encodedKey.appId);
   return { protocolVersion: 1, machineId, encodedKey, actorInstanceId: "web-app_run-" + encodedKey.appId, revision: m.revision, encodedState: m.state };
@@ -982,6 +1184,84 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
   const { machineId, encodedKey, messageId, encodedEvent } = envelope;
   if (machineId === "version_preview") return previewDispatch(envelope);
   if (machineId === "chat_stream") return chatDispatch(envelope);
+  if (machineId === "image_generation") {
+    return { kind: "ignored", actorInstanceId: "web-image_generation-jobs", revision: 0, transactionSequence: 0, messageId, reason: "image-generation-unavailable" };
+  }
+  if (machineId === "github_ops") {
+    const appId = Number(encodedKey?.appId ?? 0);
+    const actorInstanceId = "web-github_ops-" + appId;
+    const m = getGithubOpsMachine(appId);
+    const evType = encodedEvent?.type;
+    if (evType === "BANNER_DISMISSED") {
+      publishGithubOps(appId, { state: { type: "idle", banner: null }, activeInvocationRef: null });
+      return { kind: "applied", actorInstanceId, revision: m.revision, transactionSequence: m.revision, messageId };
+    }
+    if (evType === "OP_REQUESTED" && encodedEvent?.op) {
+      if (!(Number.isSafeInteger(appId) && appId > 0)) {
+        return { kind: "rejected", messageId, reason: "invalid-key" };
+      }
+      const op = encodedEvent.op;
+      if (m.state.type === "running") {
+        return { kind: "ignored", actorInstanceId, revision: m.revision, transactionSequence: m.revision, messageId, reason: "operation-in-progress" };
+      }
+      const rawRef = encodedEvent.activeInvocationRef;
+      const invRef = rawRef && Number.isSafeInteger(rawRef.entityKey) && rawRef.entityKey > 0
+        ? rawRef
+        : { kind: "github-operation", entityKey: appId, operationId: encodedEvent.operationId || messageId };
+      publishGithubOps(appId, { state: { type: "running", op, banner: null }, activeInvocationRef: invRef });
+      void (async () => {
+        try {
+          if (op.type === "push") {
+            const res = await githubClient.push({ appId, force: op.mode === "force" });
+            if (res && res.ok === false) {
+              throw new Error(res.error || (res.conflict ? "GitHub push conflict: pull remote changes first." : "GitHub push failed."));
+            }
+          } else if (op.type === "pull" || op.type === "fetch") {
+            const res = await githubClient.pull({ appId });
+            if (res && res.ok === false) {
+              throw new Error(res.error || "GitHub pull failed.");
+            }
+          } else if (op.type === "disconnect") {
+            await githubClient.unlinkRepo({ appId });
+          } else if (op.type === "connect-repo") {
+            if (op.mode === "create") {
+              const created = await githubClient.createRepo({
+                name: op.repo,
+                isPrivate: true,
+                org: typeof op.org === "string" && op.org.trim() ? op.org.trim() : null,
+              });
+              await githubClient.linkRepo({
+                appId,
+                owner: created.owner,
+                repo: created.name,
+                branch: op.branch || created.default_branch || "main",
+              });
+            } else {
+              await githubClient.linkRepo({ appId, owner: op.owner, repo: op.repo, branch: op.branch || "main" });
+            }
+            if (op.thenAutoPush) {
+              const pushRes = await githubClient.push({ appId });
+              if (pushRes && pushRes.ok === false) {
+                throw new Error(pushRes.error || (pushRes.conflict ? "GitHub auto-push conflict." : "GitHub auto-push failed."));
+              }
+            }
+          }
+          publishGithubOps(appId, {
+            state: { type: "idle", banner: { kind: "success", completedOperation: op.type, message: `GitHub ${op.type} completed.` } },
+            activeInvocationRef: null,
+          });
+        } catch (err) {
+          publishGithubOps(appId, {
+            state: { type: "idle", banner: { kind: "error", completedOperation: op.type, message: String(err?.message || err).slice(0, 400) } },
+            activeInvocationRef: null,
+          });
+        }
+      })();
+      return { kind: "applied", actorInstanceId, revision: m.revision, transactionSequence: m.revision, messageId };
+    }
+    publishGithubOps(appId, { state: { type: "idle", banner: null }, activeInvocationRef: null });
+    return { kind: "applied", actorInstanceId, revision: m.revision, transactionSequence: m.revision, messageId };
+  }
   if (machineId !== "app_run") throw new Error("no browser machine " + machineId);
   const appId = encodedKey.appId, type = encodedEvent && encodedEvent.type;
   const receipt = (m) => ({ kind: "applied", actorInstanceId: "web-app_run-" + appId, revision: m.revision, transactionSequence: m.revision, messageId });
@@ -1010,7 +1290,7 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
         // answered still settles, or the renderer keeps waiting on it.
         if (liveShown.has(appId)) { await showLive(appId).catch(() => {}); publish(appId, { phase: "ready", operation: null, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "succeeded" } }); return; }
         const cur = machineOf(appId);
-        publish(appId, { phase: "ready", operation: null, url: { appUrl, originalUrl: appUrl, mode: "cloud" }, previewReloadEpoch: cur.state.previewReloadEpoch + 1, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "succeeded" } });
+        publish(appId, { phase: "ready", operation: null, url: { appUrl, originalUrl: appUrl, mode: "host" }, previewReloadEpoch: cur.state.previewReloadEpoch + 1, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "succeeded" } });
       } catch (e) {
         publish(appId, { phase: "errored", operation: null, operationError: { message: String((e && e.message) || e) }, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "run", outcome: "failed", error: { message: String((e && e.message) || e) } } });
       }
@@ -1021,7 +1301,8 @@ handlers.set("distributed-machine:dispatch", async (envelope) => {
     const m = publish(appId, { phase: "stopped", operation: null, url: null, exit: { exitCode: 0, timestamp: Date.now() }, lastSettlement: { operationId: encodedEvent.operationId || messageId, kind: "stop", outcome: "succeeded" } });
     return receipt(m);
   }
-  return { kind: "ignored", actorInstanceId: "web-app_run-" + appId, revision: machineOf(appId).revision, messageId, reason: "unknown intent " + type };
+  const curRev = machineOf(appId).revision;
+  return { kind: "ignored", actorInstanceId: "web-app_run-" + appId, revision: curRev, transactionSequence: curRev, messageId, reason: "unknown intent " + type };
 });
 handlers.set("connection-flow:get-states", async () => ({
   github: await githubClient.getFlowState(),
@@ -1104,26 +1385,128 @@ window.__preview = buildPreview;
 // ---- the renderer's tags: what the model writes becomes files. The grammar is the renderer's: a block per
 // file, attributes path and description, content verbatim between the tags; delete and rename are
 // single tags; add-dependency names packages the import map must carry.
-function parsePrismTags(text) {
-  const writes = [], deletes = [], renames = [], deps = [];
-  const attr = (s, name) => { const m = s.match(new RegExp(name + '="([^"]*)"')); return m ? m[1] : null; };
-  for (const m of text.matchAll(/<prism-write\s+([^>]*)>([\s\S]*?)<\/prism-write>/g)) {
-    let content = m[2]; if (content.startsWith("\n")) content = content.slice(1); if (content.endsWith("\n")) content = content.slice(0, -1);
-    const fence = content.match(/^```[\w-]*\n([\s\S]*?)\n```\s*$/); if (fence) content = fence[1];
-    writes.push({ path: attr(m[1], "path"), description: attr(m[1], "description"), content });
+function applySearchReplaceHunk(fileContent, searchBlock, replaceBlock) {
+  const src = String(fileContent ?? "").replace(/\r\n/g, "\n");
+  const needle = String(searchBlock ?? "").replace(/\r\n/g, "\n");
+  const replacement = String(replaceBlock ?? "").replace(/\r\n/g, "\n");
+  if (!needle) return null;
+  const exactIdx = src.indexOf(needle);
+  if (exactIdx >= 0 && src.indexOf(needle, exactIdx + needle.length) < 0) {
+    return src.slice(0, exactIdx) + replacement + src.slice(exactIdx + needle.length);
   }
-  for (const m of text.matchAll(/<prism-delete\s+([^>]*?)\s*\/?>/g)) deletes.push({ path: attr(m[1], "path") });
-  for (const m of text.matchAll(/<prism-rename\s+([^>]*?)\s*\/?>/g)) renames.push({ from: attr(m[1], "from"), to: attr(m[1], "to") });
-  for (const m of text.matchAll(/<prism-add-dependency\s+([^>]*?)\s*\/?>/g)) { const p = attr(m[1], "packages") || attr(m[1], "package"); if (p) deps.push(...p.split(/\s+/).filter(Boolean)); }
-  return { writes, deletes, renames, deps };
+  const srcLines = src.split("\n");
+  const needleLines = needle.replace(/\n$/, "").split("\n");
+  if (!needleLines.length) return null;
+  let matchStart = -1;
+  for (let i = 0; i <= srcLines.length - needleLines.length; i += 1) {
+    let ok = true;
+    for (let j = 0; j < needleLines.length; j += 1) {
+      if (srcLines[i + j].trim() !== needleLines[j].trim()) { ok = false; break; }
+    }
+    if (ok) {
+      if (matchStart >= 0) return null;
+      matchStart = i;
+    }
+  }
+  if (matchStart < 0) return null;
+  const repLines = replacement.replace(/\n$/, "").split("\n");
+  return [...srcLines.slice(0, matchStart), ...repLines, ...srcLines.slice(matchStart + needleLines.length)].join("\n");
+}
+function parsePrismTags(text) {
+  text = String(text ?? "")
+    .replace(/<tool_response>[\s\S]*?<\/tool_response>/g, "\n")
+    .replace(/<tool_call>[\s\S]*?<\/tool_call>/g, "\n");
+  const writesByPath = new Map(), patchesByPath = new Map(), deletes = [], renames = [], deps = [];
+  const stripOuterFences = (raw) => {
+    const out = String(raw ?? "").replace(/^\r?\n/, "").replace(/\r?\n$/, "");
+    const paired = out.match(/^```[\w-]*\r?\n([\s\S]*?)\r?\n```\s*$/);
+    if (paired) return paired[1];
+    return out.replace(/^```[\w-]*\r?\n/, "").replace(/\r?\n```\s*$/, "");
+  };
+  const parseSearchReplaceHunks = (body) => {
+    const hunks = [];
+    const block = String(body ?? "");
+    for (const hm of block.matchAll(/<search>\r?\n?([\s\S]*?)\r?\n?<\/search>\s*<replace>\r?\n?([\s\S]*?)\r?\n?<\/replace>/g)) {
+      hunks.push({ search: stripOuterFences(hm[1]), replace: stripOuterFences(hm[2]) });
+    }
+    if (hunks.length) return hunks;
+    for (const hm of block.matchAll(/<<<<<<<\s*SEARCH\r?\n([\s\S]*?)\r?\n=======\r?\n([\s\S]*?)\r?\n>>>>>>>\s*REPLACE/g)) {
+      hunks.push({ search: stripOuterFences(hm[1]), replace: stripOuterFences(hm[2]) });
+    }
+    return hunks;
+  };
+  const attr = (s, name) => {
+    const dq = s.match(new RegExp(name + '="([^"]*)"'));
+    if (dq) return dq[1];
+    const sq = s.match(new RegExp(name + "='([^']*)'"));
+    return sq ? sq[1] : null;
+  };
+  const safeRel = (raw) => {
+    try { return cleanWorkspacePath(raw, false); } catch { return null; }
+  };
+  const src = String(text ?? "");
+  for (const m of src.matchAll(/<prism-write\s+([^>]*)>([\s\S]*?)<\/prism-write>/g)) {
+    const path = safeRel(attr(m[1], "path"));
+    if (!path) continue;
+    const content = stripOuterFences(m[2]);
+    writesByPath.set(path, { path, description: attr(m[1], "description"), content });
+  }
+  for (const m of src.matchAll(/<prism-search-replace\s+([^>]*)>([\s\S]*?)<\/prism-search-replace>/g)) {
+    const path = safeRel(attr(m[1], "path"));
+    if (!path) continue;
+    const hunks = parseSearchReplaceHunks(m[2]);
+    if (!hunks.length) continue;
+    const prev = patchesByPath.get(path)?.hunks || [];
+    patchesByPath.set(path, { path, description: attr(m[1], "description"), hunks: [...prev, ...hunks] });
+  }
+  for (const m of src.matchAll(/<prism-delete\s+([^>]*?)\s*\/?>/g)) {
+    const path = safeRel(attr(m[1], "path"));
+    if (path) deletes.push({ path });
+  }
+  for (const m of src.matchAll(/<prism-rename\s+([^>]*?)\s*\/?>/g)) {
+    const from = safeRel(attr(m[1], "from")), to = safeRel(attr(m[1], "to"));
+    if (from && to) renames.push({ from, to });
+  }
+  for (const m of src.matchAll(/<prism-add-dependency\s+([^>]*?)\s*\/?>/g)) { const p = attr(m[1], "packages") || attr(m[1], "package"); if (p) deps.push(...p.split(/\s+/).filter(Boolean)); }
+  const openedWrites = (src.match(/<prism-write\b/g) || []).length;
+  const closedWrites = (src.match(/<\/prism-write>/g) || []).length;
+  return { writes: [...writesByPath.values()], patches: [...patchesByPath.values()], deletes, renames, deps, unclosedWrites: Math.max(0, openedWrites - closedWrites) };
 }
 async function applyPrismTags(appId, tags, options = {}) {
-  const copied = copyGenerationInput(tags, options.source), { signal, onCommit } = options;
+  const { signal, onCommit } = options;
+  const copied = copyGenerationInput(tags, options.source);
   await coreReady;
   assertGenerationActive(signal);
-  const source = copied.source || await captureProjectSource(await dbReady, appId);
-  assertCanonicalGeneration(source, copied.tags, lexlean);
-  return applyStoredProjectPatch(await dbReady, appId, copied.tags, { core, derive: kappa, source, signal, onCommit });
+  const resolvedSource = copied.source || await captureProjectSource(await dbReady, appId);
+  const rawPatches = Array.isArray(copied.tags?.patches) ? copied.tags.patches : [];
+  const rawWrites = Array.isArray(copied.tags?.writes) ? [...copied.tags.writes] : [];
+  if (rawPatches.length) {
+    const fileMap = new Map(resolvedSource.files);
+    const writeMap = new Map(rawWrites.map((w) => [w.path, w]));
+    for (const patch of rawPatches) {
+      let cur = writeMap.get(patch.path)?.content ?? fileMap.get(patch.path);
+      if (typeof cur !== "string") continue;
+      let updated = cur;
+      let ok = true;
+      for (const hunk of patch.hunks || []) {
+        const next = applySearchReplaceHunk(updated, hunk.search, hunk.replace);
+        if (next === null) { ok = false; break; }
+        updated = next;
+      }
+      if (ok && updated !== cur) {
+        writeMap.set(patch.path, { path: patch.path, description: patch.description || "Surgical patch", content: updated.endsWith("\n") ? updated : updated + "\n" });
+      }
+    }
+    rawWrites.splice(0, rawWrites.length, ...writeMap.values());
+  }
+  const normalizedTags = {
+    writes: rawWrites,
+    deletes: copied.tags?.deletes,
+    renames: copied.tags?.renames,
+    deps: copied.tags?.deps,
+  };
+  assertCanonicalGeneration(resolvedSource, normalizedTags, lexlean);
+  return applyStoredProjectPatch(await dbReady, appId, normalizedTags, { core, derive: kappa, source: resolvedSource, signal, onCommit });
 }
 window.__chat = { parsePrismTags, applyPrismTags };
 
@@ -1136,24 +1519,102 @@ async function loadStandardsIndex() {
   }
   return standardsCache;
 }
-async function lookupStandards(query, limit = 5) {
+const FOUNDRY_DOMAIN_RE = /\b(uor|uor-r4|r4|foundry|prism|prismpm|holo|lexlean|mvm|rv64|v86|wasm|opfs|indexeddb|stitch|spiralcore|esbuild|v13|qwen|service\s*worker|container_sha256|tool_call|prism-write|prism-search-replace|non-transformer|integer[- ]only)\b|\.(holo|lex\.tex)\b|\b(who|what)\s+are\s+you\b|\bare\s+you\s+a?\s*transformer\b|\b(your|uor)\s+(architecture|model|geometry|charter|standards)\b|\bhow\s+do\s+you\s+work\b/i;
+const STANDARDS_STOP_WORDS = new Set([
+  "the", "and", "for", "are", "but", "not", "you", "all", "can", "her", "was", "one", "our", "out",
+  "day", "get", "has", "him", "his", "how", "man", "new", "now", "old", "see", "two", "way", "who",
+  "did", "its", "let", "put", "say", "she", "too", "use", "what", "when", "where", "which", "why",
+  "with", "this", "that", "from", "have", "they", "will", "your", "about", "there", "their", "would",
+  "could", "should", "hello", "hey", "please", "make", "build", "create", "app", "list", "todo",
+  "filter", "active", "completed", "edit", "update", "add", "tell", "joke", "capital", "france",
+]);
+
+function looksLikeCompleteComponent(code) {
+  const s = String(code || "").trimEnd();
+  if (s.trim().length < 40) return false;
+  const hasComponent = /\b(?:export\s+default\s+|function\s+[A-Z]\w*|const\s+[A-Z]\w*\s*=|import\s+[^;\n]*\bfrom\s+['"]react['"])/.test(s);
+  const hasJsx = /\breturn\s*(?:\(|<)/.test(s) && /(?:<\/\w+>|<\/>|\/>)/.test(s);
+  const hasTopLevelClosure = /(?:^|\n)(?:export\s+default\s+[A-Za-z_]\w*;?|\}\s*;?)\s*$/.test(s);
+  return hasComponent && hasJsx && hasTopLevelClosure;
+}
+
+function extractFallbackCodeWrites(rawText) {
+  const src = String(rawText || "")
+    .replace(/<tool_response>[\s\S]*?<\/tool_response>/g, "\n")
+    .replace(/<tool_call>[\s\S]*?<\/tool_call>/g, "\n");
+  if (!src) return [];
+  const openTag = src.match(/<prism-write\s+([^>]*)>([\s\S]*)$/);
+  if (openTag) {
+    const pathAttr = openTag[1].match(/path=["']([^"']+)["']/);
+    const descAttr = openTag[1].match(/description=["']([^"']+)["']/);
+    let path = "src/App.tsx";
+    if (pathAttr) {
+      try { path = cleanWorkspacePath(pathAttr[1], false); } catch { return []; }
+    }
+    let body = openTag[2];
+    const closedInner = body.match(/```(?:tsx|typescriptreact|jsx|ts|js)?\n([\s\S]+?)\n```/);
+    if (closedInner) {
+      body = closedInner[1];
+    } else {
+      const bareBeforeFence = body.match(/^([\s\S]+?)\n```\s*(?:\n[\s\S]*)?$/);
+      body = bareBeforeFence ? bareBeforeFence[1] : body.replace(/^\s*```[\w-]*\n/, "");
+    }
+    if (looksLikeCompleteComponent(body)) {
+      return [{ path, description: descAttr ? descAttr[1] : "Recovered component write", content: body.trimEnd() + "\n" }];
+    }
+  }
+  const blocks = [];
+  for (const m of src.matchAll(/```(tsx|typescriptreact|jsx)\n([\s\S]+?)\n```/g)) {
+    const candidate = m[2].trimEnd();
+    if (looksLikeCompleteComponent(candidate)) {
+      blocks.push(candidate + "\n");
+    }
+  }
+  if (!blocks.length) return [];
+  blocks.sort((a, b) => b.length - a.length);
+  return [{ path: "src/App.tsx", description: "Recovered React component block", content: blocks[0] }];
+}
+
+function compactBuildHistory(history) {
+  if (!Array.isArray(history) || !history.length) return [];
+  const recent = history.slice(-4);
+  return recent.map((msg) => {
+    if (!msg || typeof msg.content !== "string" || msg.role !== "assistant") return msg;
+    let compacted = msg.content
+      .replace(/<prism-write\s+[^>]*path=["']([^"']+)["'][^>]*>[\s\S]*?<\/prism-write>/g, "[Updated $1]")
+      .replace(/<prism-write\s+[^>]*path=["']([^"']+)["'][^>]*>[\s\S]*$/g, "[Updated $1]")
+      .replace(/<prism-search-replace\s+[^>]*path=["']([^"']+)["'][^>]*>[\s\S]*?<\/prism-search-replace>/g, "[Patched $1]")
+      .replace(/```(?:tsx|typescriptreact|jsx|ts|js)?\n[\s\S]{350,}?\n```/g, "[Updated code block]");
+    if (compacted.length > 480) compacted = compacted.slice(0, 480) + "…";
+    return { ...msg, content: compacted };
+  });
+}
+
+async function lookupStandards(query, limit = 5, { filterStopWords = false } = {}) {
   const index = await loadStandardsIndex();
   const sections = Array.isArray(index?.sections) ? index.sections : [];
   const q = String(query || "").trim().toLowerCase();
-  const terms = q.split(/\s+/).filter(Boolean);
-  if (!terms.length) return { ok: true, count: sections.length, matches: sections.slice(0, limit) };
+  if (!q) return { ok: true, count: sections.length, matches: sections.slice(0, limit) };
+  const terms = [...new Set(
+    q.replace(/[^a-z0-9._-]+/g, " ")
+      .split(/\s+/)
+      .map((w) => w.replace(/^\.+|\.+$/g, ""))
+      .filter((w) => w.length >= 3 && (!filterStopWords || !STANDARDS_STOP_WORDS.has(w))),
+  )];
+  if (!terms.length) return { ok: true, query, matches: [] };
   const scored = sections
     .map((sec) => {
       const id = String(sec.id || "").toLowerCase();
       const title = String(sec.title || "").toLowerCase();
-      const tags = Array.isArray(sec.tags) ? sec.tags.join(" ") : "";
+      const tags = Array.isArray(sec.tags) ? sec.tags.join(" ").toLowerCase() : "";
       const hay = `${id} ${title} ${sec.topic || ""} ${tags} ${sec.source || ""} ${sec.summary || ""} ${sec.content || sec.body || ""}`.toLowerCase();
       let score = 0;
       for (const term of terms) {
-        if (id.includes(term)) score += 6;
-        if (title.includes(term)) score += 4;
-        if (tags.toLowerCase().includes(term)) score += 4;
-        if (hay.includes(term)) score += 2;
+        const re = new RegExp(`(?:^|[^a-z0-9_])${term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^a-z0-9_])`, "i");
+        if (re.test(id)) score += 6;
+        if (re.test(title)) score += 4;
+        if (re.test(tags)) score += 4;
+        if (re.test(hay)) score += 2;
       }
       return { sec, score };
     })
@@ -1161,6 +1622,89 @@ async function lookupStandards(query, limit = 5) {
     .sort((a, b) => b.score - a.score)
     .slice(0, limit);
   return { ok: true, query, matches: scored.map((x) => x.sec) };
+}
+const BARE_TOOL_PROMPT_RE = /\b(workspace_read|workspace_write|workspace_list|linux_exec|mvm_exec|github_status|github_list_repos|github_clone|github_pull|github_push|prismpm_verify|holo_publish|holo_inspect|lexlean_check|lexlean_verify|standards_lookup|stitch_fetch|stitch_peer_status|web_search|verdant_plan)\b/i;
+async function buildTurnGroundingContext({ appId = null, chatMode = "build", prompt = "" } = {}) {
+  const q = String(prompt || "").trim();
+  if (!q) return "";
+  if (/^\/(mvm|linux|bash|sh)\b/i.test(q)) return "";
+  if (q.length <= 120 && BARE_TOOL_PROMPT_RE.test(q)) return "";
+  const parts = [];
+  const isBuildMode = chatMode === "build" || chatMode === "local-agent";
+  if (isBuildMode && appId) {
+    const wsLines = [];
+    try {
+      const files = (await filesOf(appId)).slice().sort();
+      if (files.length) {
+        const header = `Workspace files (${files.length}): `;
+        let joined = "";
+        for (const f of files) {
+          const next = joined ? `${joined}, ${f}` : f;
+          if ((header + next).length > 320) break;
+          joined = next;
+        }
+        if (!joined && files[0]) joined = files[0].slice(0, Math.max(0, 320 - header.length));
+        if (joined) wsLines.push(header + joined);
+      }
+    } catch {}
+    try {
+      const envVars = await readSafeAppEnvVars(appId);
+      const envKeys = envVars.map((v) => v.key).filter(Boolean);
+      if (envKeys.length) {
+        const envLine = `Env keys: ${envKeys.join(", ")}`;
+        const candidate = [...wsLines, envLine].join("\n");
+        if (candidate.length <= 450) {
+          wsLines.push(envLine);
+        } else {
+          const room = 450 - wsLines.join("\n").length - (wsLines.length ? 1 : 0);
+          if (room > 16) wsLines.push(envLine.slice(0, room));
+        }
+      }
+    } catch {}
+    const wsBlock = wsLines.join("\n").slice(0, 450).trim();
+    if (wsBlock) parts.push(wsBlock);
+    try {
+      const appSrc = await get("files", `${appId}:src/App.tsx`);
+      const isStarter = typeof appSrc === "string" && appSrc.includes('import Index from "./pages/Index"') && appSrc.includes("new QueryClient()");
+      if (isStarter) {
+        parts.push("Current src/App.tsx is the starter template (replace completely).");
+      } else if (typeof appSrc === "string" && appSrc.trim()) {
+        parts.push(`Current src/App.tsx:\n<current-file path="src/App.tsx">\n${appSrc.slice(0, 2600)}\n</current-file>`);
+      }
+    } catch {}
+    try {
+      const opErr = machineOf(appId)?.state?.operationError;
+      const errMsg = typeof opErr === "string" ? opErr : (opErr?.message || "");
+      if (errMsg) {
+        parts.push(`Last preview build error: ${errMsg.slice(0, 400)}`);
+      }
+    } catch {}
+  }
+  const ragTerms = q.replace(/[^a-z0-9._-]+/gi, " ").split(/\s+/).filter((w) => w.length >= 3 && !STANDARDS_STOP_WORDS.has(w.toLowerCase()));
+  if (FOUNDRY_DOMAIN_RE.test(q) && (q.length >= 12 || ragTerms.length >= 2)) {
+    try {
+      const rag = await lookupStandards(q, 2, { filterStopWords: true });
+      const matches = Array.isArray(rag?.matches) ? rag.matches : [];
+      if (matches.length) {
+        let stdText = "[Standards]";
+        for (const sec of matches) {
+          const snippet = String(sec.summary || sec.content || "").replace(/\s+/g, " ").trim();
+          const line = `\n- ${sec.id || sec.title}: ${snippet}`;
+          if ((stdText + line).length > 550) {
+            const rem = 550 - stdText.length;
+            if (rem > 24) stdText += line.slice(0, rem - 3) + "...";
+            break;
+          }
+          stdText += line;
+        }
+        if (stdText !== "[Standards]") {
+          parts.push(stdText.slice(0, 550));
+        }
+      }
+    } catch {}
+  }
+  if (!parts.length) return "";
+  return `[Foundry Context]\n${parts.join("\n")}`;
 }
 function cleanWorkspacePath(raw, allowEmpty = false) {
   let s = String(raw ?? "").trim().replace(/\\/g, "/");
@@ -1172,6 +1716,8 @@ function cleanWorkspacePath(raw, allowEmpty = false) {
   return s;
 }
 function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit }) {
+  const isBuildMode = chatMode === "build" || chatMode === "local-agent";
+  const vmTargetAppId = isBuildMode ? (appId ?? null) : null;
   return {
     workspace_list: async ({ dir } = {}) => {
       if (!appId) {
@@ -1193,7 +1739,7 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       return { ok: true, path: rel, total_lines: lines.length, start_line: start + 1, end_line: Math.min(end, lines.length), content: lines.slice(start, end).join("\n") };
     },
     workspace_write: async ({ path: rawPath, content } = {}) => {
-      if (!appId || (chatMode !== "build" && chatMode !== "local-agent")) {
+      if (!appId || !isBuildMode) {
         return { ok: false, error: "Read-only mode; switch to Build or promote to Studio to write files." };
       }
       const rel = cleanWorkspacePath(rawPath, false);
@@ -1204,13 +1750,13 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
     linux_exec: async ({ command, cwd } = {}) => {
       const cmd = String(command ?? "").trim();
       if (!cmd) return { ok: false, error: "command is required" };
-      const res = await linuxVmHost.execCommand(appId ?? null, cmd, { echoToSession: Boolean(appId), cwd });
-      return { ok: res.exit_code === 0, runtime: "linux-6.18.7-v86", kernel: "6.18.7", ...res };
+      const res = await linuxVmHost.execCommand(vmTargetAppId, cmd, { echoToSession: Boolean(appId && isBuildMode), cwd });
+      return { ok: res.exit_code === 0, runtime: "linux-6.18.7-v86", kernel: "6.18.7", ...res, updatedFiles: Boolean(res.updatedFiles && isBuildMode) };
     },
     mvm_exec: async ({ command } = {}) => {
       const cmd = String(command ?? "").trim();
       if (!cmd) return { ok: false, error: "command is required" };
-      const res = await mvmHost.execCommand(appId ?? null, cmd, { echoToSession: Boolean(appId) });
+      const res = await mvmHost.execCommand(vmTargetAppId, cmd, { echoToSession: Boolean(appId && isBuildMode) });
       return { ok: res.exit_code === 0, ...res };
     },
     github_status: async () => ({ ok: true, ...(await githubClient.getStatus()) }),
@@ -1219,6 +1765,9 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       return { ok: true, count: repos.length, repos };
     },
     github_clone: async ({ url, owner, repo, repository, branch, app_name, appName } = {}) => {
+      if (!isBuildMode) {
+        return { ok: false, error: "Read-only mode; switch to Build mode to clone repositories into Studio." };
+      }
       return githubClient.cloneRepoFromUrl({
         url,
         owner,
@@ -1229,10 +1778,12 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
     },
     github_pull: async ({ branch } = {}) => {
       if (!appId) return { ok: false, error: "Open a Studio app before pulling from GitHub." };
+      if (!isBuildMode) return { ok: false, error: "Read-only mode; switch to Build mode to pull changes into workspace." };
       return githubClient.pull({ appId, branch });
     },
     github_push: async ({ message, branch } = {}) => {
       if (!appId) return { ok: false, error: "Open a Studio app before pushing to GitHub." };
+      if (!isBuildMode) return { ok: false, error: "Read-only mode; switch to Build mode to push changes to GitHub." };
       return githubClient.push({ appId, message, branch });
     },
     prismpm_verify: async ({ target, action } = {}) => {
@@ -1242,10 +1793,20 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       const shape = applicationShape(source);
       const rules = await rulesOf(appId);
       if (action === "publish") {
+        if (!isBuildMode) return { ok: false, error: "Read-only mode; switch to Build mode to publish." };
         const pub = await handlers.get("holo:publish")({ appId });
         return { ok: Boolean(pub?.kappa), target, shape, rules, publication: pub };
       }
       return { ok: true, target: target || shape, shape, rules, applicationState: source.applicationState || null };
+    },
+    holo_publish: async () => {
+      if (!appId) return { ok: false, error: "Open a Studio app before publishing as a .holo application." };
+      if (!isBuildMode) return { ok: false, error: "Read-only mode; switch to Build mode to publish." };
+      const pub = await handlers.get("holo:publish")({ appId });
+      return { ok: Boolean(pub?.kappa), ...pub };
+    },
+    holo_inspect: async ({ kappa: targetKappa } = {}) => {
+      return handlers.get("holo:inspect")({ kappa: targetKappa || undefined, appId: appId ?? undefined });
     },
     lexlean_check: async ({ path: rawPath } = {}) => {
       if (!appId) return { ok: false, error: "Open a Studio app to check a LexLean module." };
@@ -1362,7 +1923,117 @@ function createFoundryTools({ appId = null, chatMode = "build", signal, onCommit
       xor_2_of_3_ready: true,
       stitch: await stitchNetwork.getStatus(),
     }),
+    web_search: async ({ query, limit } = {}) => {
+      const q = String(query || "").trim();
+      if (!q) return { ok: false, code: "MissingQuery", error: "query is required" };
+      try {
+        const data = await spiralCoreRelay.webSearch({ query: q, limit });
+        return { ok: true, ...data };
+      } catch (err) {
+        return {
+          ok: false,
+          code: err?.code || "RelayUnavailable",
+          error: String(err?.message || err),
+          relay: spiralCoreRelay.getStatus(),
+        };
+      }
+    },
+    verdant_plan: async ({ op, args = [], input, auto_init = true } = {}) => {
+      const res = await runVerdantPlanInCore({ op, args, input, autoInit: auto_init, appId });
+      if (!res?.ok) return res;
+      const { written_files: rawWrittenFiles, deleted_files: rawDeletedFiles, ...summary } = res;
+      const writtenEntries = Object.entries(rawWrittenFiles || {});
+      const deletedList = Array.isArray(rawDeletedFiles) ? rawDeletedFiles : [];
+      if (!appId || !isBuildMode) {
+        return {
+          ...summary,
+          readOnly: true,
+          applied: false,
+          written_paths: writtenEntries.map(([p]) => p),
+          deleted_paths: deletedList,
+        };
+      }
+      if (!writtenEntries.length && !deletedList.length) {
+        return { ...summary, applied: true, updatedFiles: false, written_paths: [], deleted_paths: [] };
+      }
+      const writes = writtenEntries.map(([rawPath, content]) => ({
+        path: cleanWorkspacePath(rawPath, false),
+        description: `verdant_plan ${String(op || "").trim()}`,
+        content: String(content ?? ""),
+      }));
+      const deletes = deletedList.map((rawPath) => ({ path: cleanWorkspacePath(rawPath, false) }));
+      await applyPrismTags(appId, { writes, patches: [], deletes, renames: [], deps: [] }, { signal, onCommit });
+      return {
+        ...summary,
+        applied: true,
+        updatedFiles: true,
+        written_paths: writes.map((w) => w.path),
+        deleted_paths: deletes.map((d) => d.path),
+      };
+    },
   };
+}
+
+const VERDANT_PLAN_OPS = new Set([
+  "check",
+  "next",
+  "agenda",
+  "admit",
+  "record-decision",
+  "propose-encoding",
+  "stage-bindings",
+  "stage-mappings",
+  "stage-matrix",
+  "stage-encodings",
+  "stage-admissions",
+  "stage-decisions",
+  "admit-encoding",
+  "merge-gate",
+  "ingest-index",
+  "read-xml",
+  "read-xsd",
+]);
+
+const VERDANT_WORKSPACE_PREFIX_RE = /^(model|catalog|app|studio|stdlib|encodings|target)\//;
+
+function normalizeVerdantArgPath(raw) {
+  const s = String(raw ?? "").replace(/\\/g, "/").replace(/^\/workspace(?:\/|$)/, "");
+  return s.split("/").filter((seg) => seg && seg !== ".").join("/");
+}
+
+async function runVerdantPlanInCore({ op, args = [], input, autoInit = true, appId = null } = {}) {
+  const cleanOp = String(op || "").trim();
+  if (!VERDANT_PLAN_OPS.has(cleanOp)) {
+    return {
+      ok: false,
+      code: "DisallowedVerdantOp",
+      error: `Unsupported verdant_plan op ${JSON.stringify(cleanOp)}. Allowed: ${[...VERDANT_PLAN_OPS].join(", ")}`,
+    };
+  }
+  const c = await coreReady;
+  const extraArgs = Array.isArray(args) ? args.map((a) => String(a ?? "")) : [];
+  const referencedPaths = new Set(extraArgs.map(normalizeVerdantArgPath));
+  const files = {};
+  if (appId != null) {
+    for (const rel of await filesOf(appId)) {
+      if (!VERDANT_WORKSPACE_PREFIX_RE.test(rel) && !referencedPaths.has(rel)) continue;
+      const content = await get("files", `${appId}:${rel}`);
+      if (typeof content === "string") files[rel] = content;
+    }
+  }
+  const inlineInput = typeof input === "string" ? input : input != null ? JSON.stringify(input) : undefined;
+  try {
+    return await c.run({
+      op: "verdant-studio",
+      args: [cleanOp, ...extraArgs],
+      files,
+      inline_input: inlineInput,
+      auto_init: Boolean(autoInit),
+    });
+  } catch (err) {
+    const message = String(err?.message || err || "verdant-studio core execution failed");
+    return { ok: false, status: 1, error: message, stderr: message };
+  }
 }
 
 // ---- the chat stream machine. the renderer submits a turn only here: SUBMIT on the chat_stream
@@ -1392,10 +2063,11 @@ function publishChat(chatId, patch) {
 // leaving the page while one runs asks first; and a turn a reload did cut is marked as cut, not left as a
 // silent half message.
 function turnRunning() { return [...chatMachines.values()].some((m) => ["admitting", "streaming", "finalizing", "cancelling"].includes(m.state.phase)) || Boolean(homeChatAbort); }
+const drawnByWorker = Boolean(navigator.serviceWorker && navigator.serviceWorker.controller);
 var shellUpdate = { waiting: false };
 function reloadIfIdle() { if (shellUpdate.waiting && !turnRunning()) location.reload(); }
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "shell-updated") { shellUpdate.waiting = true; reloadIfIdle(); }
+  if (drawnByWorker && e.data && e.data.type === "shell-updated") { shellUpdate.waiting = true; reloadIfIdle(); }
 });
 addEventListener("beforeunload", (e) => { if (turnRunning()) { e.preventDefault(); e.returnValue = ""; } });
 // A turn a reload cut: the last message of a chat left as an open reasoning block or empty. Nothing runs
@@ -1923,7 +2595,7 @@ async function publishTurn(chatId, appId, messages, userId, ref, intentId) {
   if (!current) { await row("stale", out.kappa); await show(`${head}\n\nThe holo was made from earlier rules, so the current rules are not marked published. Approve them, then say publish.`); return finish(); }
   await row("granted", out.kappa);
   const run = machineOf(appId);
-  publish(appId, { phase: "ready", operation: null, url: { appUrl: out.url, originalUrl: out.url, mode: "local" }, previewReloadEpoch: run.state.previewReloadEpoch + 1 });
+  publish(appId, { phase: "ready", operation: null, url: { appUrl: out.url, originalUrl: out.url, mode: "host" }, previewReloadEpoch: run.state.previewReloadEpoch + 1 });
   await show(`${head}\n\n**Published:** [open it](${out.url}) · holo \`${out.kappa}\`, ${Math.round(out.byteLength / 1024)} KB, in ${Math.max(1, Math.round(out.ms / 1000))} s.\n\nShare the file from Publish, under Download; anyone opens it in any browser with holo.html, which checks it byte for byte before it runs.`);
   finish();
 }
@@ -1941,6 +2613,7 @@ async function chatTurn(chatId, intent) {
   const V = await viewReady();
   const route = chatModelRoute(chat.modelSelection,settings.selectedModel);
   const {model,provider} = route;
+  const isR4OrCustom = provider === UOR_R4_PROVIDER || provider === CUSTOM_API_PROVIDER;
   if (tm.turn === chatId) tm.model = model;
   // T2: the user message, accepted
   const messages = await messagesOf(chatId);
@@ -1949,10 +2622,10 @@ async function chatTurn(chatId, intent) {
   await saveMessages(chatId, messages);
   publishChat(chatId, { phase: "streaming", lastAcceptance: { intentId: intent.intentId, acceptance: "message-accepted", acceptedMessageId: userId } });
   emit("chat:stream:start", { chatId, invocationRef: ref });
-  if (provider !== UOR_R4_PROVIDER && execution.sourceEffects && (prism.isApproval(intent.prompt) || prism.isPublish(intent.prompt))) tmCancel(chatId);
-  if (provider !== UOR_R4_PROVIDER && execution.sourceEffects && prism.isApproval(intent.prompt)) return approveTurn(chatId, appId, messages, userId, ref, intent.intentId);
-  if (provider !== UOR_R4_PROVIDER && execution.sourceEffects && prism.isPublish(intent.prompt)) return publishTurn(chatId, appId, messages, userId, ref, intent.intentId);
-  const speculativeLive = provider !== UOR_R4_PROVIDER && execution.sourceEffects && !(await hasRules(appId)) && messages.filter((x) => x.role === "user").length === 1;
+  if (!isR4OrCustom && execution.sourceEffects && (prism.isApproval(intent.prompt) || prism.isPublish(intent.prompt))) tmCancel(chatId);
+  if (!isR4OrCustom && execution.sourceEffects && prism.isApproval(intent.prompt)) return approveTurn(chatId, appId, messages, userId, ref, intent.intentId);
+  if (!isR4OrCustom && execution.sourceEffects && prism.isPublish(intent.prompt)) return publishTurn(chatId, appId, messages, userId, ref, intent.intentId);
+  const speculativeLive = !isR4OrCustom && execution.sourceEffects && !(await hasRules(appId)) && messages.filter((x) => x.role === "user").length === 1;
   if (speculativeLive) showLive(appId).catch(() => liveShown.delete(appId));
   // T3: the assistant placeholder
   const projectSource = await captureProjectSource(await dbReady, appId);
@@ -1961,16 +2634,22 @@ async function chatTurn(chatId, intent) {
   messages.push({ id: asstId, role: "assistant", content: "", approvalState: "approved", commitHash: null, sourceCommitHash: head, model, createdAt: now() });
   await saveMessages(chatId, messages);
   emit("chat:response:chunk", { chatId, invocationRef: ref, messages });
-  let full = "", lastSent = "", updatedFiles = false, summary, error = null;
+  let full = "", lastSent = "", updatedFiles = false, unclosedWrites = 0, summary, error = null;
   const abort = new AbortController(); m.abort = abort; if(m.queueSignal?.aborted){abort.abort();assertGenerationActive(abort.signal);}
   let provenance = null;
   const committed = [];
   const onCommit = (oid) => { committed.push(oid); updatedFiles = true; emit("version-created", { appId, oid }); };
   try {
     let uorR4StatusBefore = null;
+    let customEndpoint = null;
     if (provider === UOR_R4_PROVIDER) {
       await uorR4.ensureModelLoaded(model, { signal: abort.signal });
       uorR4StatusBefore = uorR4.getStatus();
+    } else if (provider === CUSTOM_API_PROVIDER) {
+      customEndpoint = await customApiClient.resolveEndpoint(model);
+      if (!customEndpoint) {
+        throw new Error("Selected custom AI API endpoint no longer exists. Pick UOR-R4 or configure an endpoint in Settings.");
+      }
     }
     // R4 decides the route before the request is made: a route to any model outside Foundry is
     // ungranted, so it is refused here and no byte of the request leaves the tab.
@@ -1978,6 +2657,7 @@ async function chatTurn(chatId, intent) {
       provider,
       engine: "match",
       weights: provider === UOR_R4_PROVIDER ? (uorR4StatusBefore?.weightsMatched ? "match" : "mismatch") : "none",
+      routeGranted: provider === CUSTOM_API_PROVIDER && Boolean(customEndpoint),
     });
     const allowed = await r4Decide(before);
     if (allowed.outcome !== "answer") throw new Error(r4Refusal(allowed, before));
@@ -1989,7 +2669,7 @@ async function chatTurn(chatId, intent) {
         if (!tm.token && t && !t.startsWith("<think>")) tmOnce("token");
         if (!tm.complete && (t.includes("\\end{semanticmodule}") || t.includes("</prism-lexlean>") || t.includes("</prism-spec>"))) tmOnce("complete");
       }
-      const shown = provider === UOR_R4_PROVIDER
+      const shown = isR4OrCustom
         ? prism.withoutThinking(full)
         : (execution.sourceEffects ? prism.shownText(full) : readOnlyChatText(prism.withoutThinking(full)));
       let lcp = 0; while (lcp < lastSent.length && lcp < shown.length && lastSent[lcp] === shown[lcp]) lcp++;
@@ -1997,7 +2677,7 @@ async function chatTurn(chatId, intent) {
       else emit("chat:response:chunk", { chatId, invocationRef: ref, streamingMessageId: asstId, streamingPatch: { offset: lcp, content: shown.slice(lcp), ...(lcp > 0 ? { prefixHash: djb2(shown.slice(0, lcp)) } : {}) } });
       lastSent = shown;
       // The rules as far as the model has written them go to the live frame now, not after the turn.
-      if (provider !== UOR_R4_PROVIDER && execution.sourceEffects && full.includes("<prism-spec>")) {
+      if (!isR4OrCustom && execution.sourceEffects && full.includes("<prism-spec>")) {
         const raw = live.partialSpec(full);
         if (raw) { if (!liveShown.has(appId)) { liveShown.add(appId); showLive(appId).catch(() => liveShown.delete(appId)); } tmOnce("declaration"); pushLive(appId, raw, "draft"); }
       }
@@ -2011,18 +2691,29 @@ async function chatTurn(chatId, intent) {
       void textWork.catch(() => {});
       return textWork;
     };
-    if (provider === UOR_R4_PROVIDER) {
+    if (isR4OrCustom) {
       await enqueueText("");
       const tools = createFoundryTools({ appId, chatMode: execution.mode, signal: abort.signal, onCommit });
+      const groundingContext = await buildTurnGroundingContext({ appId, chatMode: execution.mode, prompt: intent.prompt }).catch(() => "");
+      const historyForModel = execution.sourceEffects ? compactBuildHistory(messages.slice(0, -2)) : messages.slice(0, -2);
+      const rawPromptChars = String(intent.prompt || "").length + String(groundingContext || "").length + historyForModel.reduce((n, m) => n + String(m?.content || "").length, 0);
+      const estPromptTokens = Math.ceil(rawPromptChars / 3.5) + 220;
+      const modelMaxSeq = Number(uorR4StatusBefore?.capabilities?.max_seq) || 2048;
+      const budgetRemaining = Math.max(384, modelMaxSeq - estPromptTokens - 32);
+      const computedMaxNew = customEndpoint ? 2048 : (execution.sourceEffects ? Math.min(1536, Math.max(512, budgetRemaining)) : Math.min(768, Math.max(384, budgetRemaining)));
       const uorTurn = await runUorR4AgentTurn({
         appId,
         chatId,
-        modelId: model,
-        messages: messages.slice(0, -1),
+        modelId: customEndpoint ? customEndpoint.model : model,
+        messages: historyForModel,
         userPrompt: intent.prompt,
+        groundingContext,
         chatMode: execution.mode,
+        maxNewTokens: computedMaxNew,
+        maxToolRounds: Number.isInteger(settings?.maxToolCallSteps) ? settings.maxToolCallSteps : undefined,
         signal: abort.signal,
         uorR4Runtime: uorR4,
+        generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
         mvmHost,
         tools,
         onText: enqueueText,
@@ -2031,11 +2722,12 @@ async function chatTurn(chatId, intent) {
       const made = r4Request({
         provider,
         engine: "match",
-        weights: uorTurn.weightsMatched ? "match" : "mismatch",
+        weights: provider === UOR_R4_PROVIDER ? (uorTurn.weightsMatched ? "match" : "mismatch") : "none",
+        routeGranted: provider === CUSTOM_API_PROVIDER && Boolean(customEndpoint),
       });
       const shown = await r4Decide(made);
       if (shown.outcome !== "answer") throw new Error(r4Refusal(shown, made));
-      const rawTurn = uorTurn.fullText || full;
+      let rawTurn = uorTurn.fullText || full;
       const sm = rawTurn.match(/<prism-chat-summary>([\s\S]*?)<\/prism-chat-summary>/);
       summary = sm ? sm[1].trim() : summary;
       if (summary && (!chat.title || chat.title === "New chat")) {
@@ -2046,24 +2738,71 @@ async function chatTurn(chatId, intent) {
         await settleAppFrames(appId, abort.signal);
         assertGenerationActive(abort.signal);
         const wrote = parsePrismTags(rawTurn);
+        const fallbackWrites = (!wrote.writes.length && !wrote.patches.length && !uorTurn.updatedFiles) ? extractFallbackCodeWrites(rawTurn) : [];
+        const allWrites = wrote.writes.length ? wrote.writes : fallbackWrites;
         let changed = 0;
-        if (wrote.writes.length || wrote.deletes.length || wrote.renames.length || wrote.deps.length) {
-          const applied = await applyPrismTags(appId, wrote, { signal: abort.signal, onCommit });
+        if (allWrites.length || wrote.patches.length || wrote.deletes.length || wrote.renames.length || wrote.deps.length) {
+          const applied = await applyPrismTags(appId, { writes: allWrites, patches: wrote.patches, deletes: wrote.deletes, renames: wrote.renames, deps: wrote.deps }, { signal: abort.signal, onCommit });
           changed += applied.changed || 0;
         }
-        const specResult = await afterTurn(appId, rawTurn, [], { signal: abort.signal, onCommit }).catch(() => null);
+        if ((changed > 0 || uorTurn.updatedFiles) && !abort.signal.aborted) {
+          try {
+            const firstCheck = await checkProjectProblems(appId);
+            const firstErr = firstCheck?.problems?.[0];
+            if (firstCheck?.outcome === "errors" && firstErr) {
+              const badPath = firstErr.file || "src/App.tsx";
+              const badSrc = String((await get("files", `${appId}:${badPath}`)) || "");
+              const lines = badSrc.split("\n");
+              const errLine = Math.max(1, Number(firstErr.line) || 1);
+              const snippet = badSrc.length <= 2600
+                ? badSrc
+                : lines.slice(Math.max(0, errLine - 20), Math.min(lines.length, errLine + 20)).join("\n");
+              const repairPrompt = `Fix this compile error in ${badPath} at line ${errLine}: ${firstErr.message}\n\n<current-file path="${badPath}">\n${snippet}\n</current-file>\n\nEmit ONLY a fixed <prism-search-replace path="${badPath}"><search>...</search><replace>...</replace></prism-search-replace> or complete <prism-write path="${badPath}">...</prism-write>.`;
+              const repairTurn = await runUorR4AgentTurn({
+                appId,
+                chatId: `${chatId}-repair`,
+                modelId: customEndpoint ? customEndpoint.model : model,
+                messages: [],
+                userPrompt: repairPrompt,
+                groundingContext: "",
+                chatMode: "build",
+                maxNewTokens: customEndpoint ? 1024 : 768,
+                maxToolRounds: 1,
+                signal: abort.signal,
+                uorR4Runtime: uorR4,
+                generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
+                mvmHost,
+                tools,
+                onText: () => {},
+              });
+              const repairTags = parsePrismTags(repairTurn.fullText || "");
+              const repairFallback = (!repairTags.writes.length && !repairTags.patches.length) ? extractFallbackCodeWrites(repairTurn.fullText || "") : [];
+              const repairWrites = repairTags.writes.length ? repairTags.writes : repairFallback;
+              if (repairWrites.length || repairTags.patches.length) {
+                const repApplied = await applyPrismTags(appId, { writes: repairWrites, patches: repairTags.patches, deletes: repairTags.deletes, renames: repairTags.renames, deps: repairTags.deps }, { signal: abort.signal, onCommit });
+                if ((repApplied.changed || 0) > 0) {
+                  changed += repApplied.changed;
+                  rawTurn = `${rawTurn}\n${repairTurn.fullText || ""}`.trim();
+                }
+              }
+            }
+          } catch {}
+        }
+        const specRawTurn = String(rawTurn || "")
+          .replace(/<tool_response>[\s\S]*?<\/tool_response>/g, "\n")
+          .replace(/<tool_call>[\s\S]*?<\/tool_call>/g, "\n");
+        const specResult = await afterTurn(appId, specRawTurn, [], { signal: abort.signal, onCommit }).catch(() => null);
         if (specResult) {
           changed += specResult.changed || 0;
           card = specResult.card || null;
         }
+        if (!fallbackWrites.length && wrote.unclosedWrites > 0) unclosedWrites += wrote.unclosedWrites;
         updatedFiles = updatedFiles || Boolean(uorTurn.updatedFiles) || changed > 0;
         if (await hasRules(appId)) {
           await showLive(appId).catch(() => {});
           await refreshPreview(appId, { signal: abort.signal });
         } else if (updatedFiles) {
-          if (speculativeLive && liveShown.has(appId)) liveShown.delete(appId);
-          await showBuilt(appId).catch(() => {});
-          await refreshPreview(appId, { signal: abort.signal });
+          liveShown.delete(appId);
         }
       }
       const commit = committed.at(-1) || null;
@@ -2076,7 +2815,7 @@ async function chatTurn(chatId, intent) {
         commitHash: commit,
         approvalState: execution.sourceEffects ? "approved" : null,
         requestId: null,
-        model,
+        model: customEndpoint ? customEndpoint.model : model,
       };
     } else {
       // Foundry's own language model reads the idea: IdeaReader, compiled with Prism into the kernel guest, reads
@@ -2156,7 +2895,11 @@ async function chatTurn(chatId, intent) {
   }
   m.abort = null;
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
-  const completion = { intentId: intent.intentId, invocationRef: ref, outcome, updatedFiles, suppressAutoReview: true, targetAppId: appId, ...(summary ? { chatSummary: summary } : {}), ...(error ? { error } : {}), ...(provenance && provenance.cut ? { warningMessages: ["The model ran out of room before it finished; an unfinished file was not written."] } : {}), ...(provenance && provenance.receipt ? { warningMessages: [(provenance.served ? V.servedLabel : V.sealedLabel) + " · " + provenance.receipt.replace(/^blake3:/, "").slice(0, 12) + "…"] } : {}) };
+  const warningMessages = [];
+  if (provenance && provenance.cut) warningMessages.push("The model ran out of room before it finished; an unfinished file was not written.");
+  if (provenance && provenance.receipt) warningMessages.push((provenance.served ? V.servedLabel : V.sealedLabel) + " · " + provenance.receipt.replace(/^blake3:/, "").slice(0, 12) + "…");
+  if (unclosedWrites > 0) warningMessages.push("The model stopped before closing a <prism-write> tag; any unclosed file block was skipped.");
+  const completion = { intentId: intent.intentId, invocationRef: ref, outcome, updatedFiles, suppressAutoReview: true, targetAppId: appId, ...(summary ? { chatSummary: summary } : {}), ...(error ? { error } : {}), ...(warningMessages.length ? { warningMessages } : {}) };
   publishChat(chatId, { phase: "finalizing", error, lastCompletion: completion });
   publishChat(chatId, { phase: outcome === "errored" ? "errored" : "idle", invocationRef: null });
   emit("chat:stream:end", { chatId });
@@ -2194,7 +2937,7 @@ async function chatDispatch(raw){
   await chatQueue.dispatch(chatId,encodedEvent);const m=chatMachineOf(chatId);return {kind:"applied",actorInstanceId:aid,revision:m.revision,transactionSequence:m.revision,messageId};
 }
 handlers.set("chat:observe-submission-stop-policy",async chatId=>(await readStoredChatQueue(await dbReady,chatId)).journal.state.stopPolicy);
-handlers.set("chat:cancel",chatId=>chatQueue.cancelCurrent(chatId));
+handlers.set("chat:cancel",async chatId=>Boolean(await chatQueue.cancelCurrent(chatId)));
 
 // ---- the typed host boundary (FoundrySpecification.hostResponseBoundary)
 function dispatch(channel, args) {
@@ -2271,12 +3014,13 @@ async function buildPortable(appId, captured) {
     b.onLoad({ filter: /.*/, namespace: "project" }, (args) => {
       const src = files.get(args.path);
       if (args.path.endsWith(".css")) return { contents: src.replace(/@tailwind[^;]*;/g, ""), loader: "css" };
-      return { contents: src, loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
+      return { contents: transformProjectSource(args.path, src), loader: args.path.endsWith(".tsx") ? "tsx" : args.path.endsWith(".ts") ? "ts" : "jsx" };
     });
   } };
+  const envDefine = await appEnvDefine(appId);
   const es = await esbuild();
   const r = await es.build({ entryPoints: ["src/main.tsx"], bundle: true, write: false, format: "esm", target: "es2022", jsx: "automatic", plugins: [plugin], outdir: "out", logLevel: "silent", minify: true,
-    define: { "import.meta.env.DEV": "false", "import.meta.env.MODE": '"production"', "import.meta.env.BASE_URL": "__HOLO_BASE__", "process.env.NODE_ENV": '"production"' } });
+    define: { ...envDefine, "import.meta.env.DEV": "false", "import.meta.env.MODE": '"production"', "import.meta.env.BASE_URL": "__HOLO_BASE__", "process.env.NODE_ENV": '"production"' } });
   const js = r.outputFiles.find((f) => f.path.endsWith(".js")).text;
   const css = (r.outputFiles.find((f) => f.path.endsWith(".css")) || { text: "" }).text;
   // Tailwind, compiled once at publish: the play build cannot be fetched (its CDN sends no CORS
@@ -2326,6 +3070,8 @@ async function compileTailwind(page, lease) {
   const at = page.lastIndexOf("</body>");
   const reporting = page.slice(0, at) + `<script>(${tailwindReporter})();<\/script>` + page.slice(at);
   await lease.check();
+  await workerActive;
+  await lease.check();
   const cache = await caches.open("previews");
   await cache.put(path, new Response(reporting, { headers: { "content-type": "text/html; charset=utf-8" } }));
   const frame = document.createElement("iframe");
@@ -2367,6 +3113,69 @@ let lastPublish = null;
 const holoUrl = (k) => new URL(core.run({ op: "holo-path", kappa: k }).path.slice(1), BASE).href;
 handlers.set("holo:view", async () => { await coreReady; return core.run({ op: "view" }); });
 handlers.set("holo:list", async (appId) => { await coreReady; return (await installed()).filter((r) => r.appId === appId).map((r) => ({ ...r, url: holoUrl(r.kappa) })); });
+handlers.set("holo:inspect", async ({ kappa: targetKappa, bytesBase64, appId } = {}) => {
+  await coreReady;
+  let bytes = null;
+  if (typeof bytesBase64 === "string" && bytesBase64.trim()) {
+    if (bytesBase64.length > 96 * 1024 * 1024) throw new Error("Holo archive exceeds maximum size");
+    bytes = unb64(bytesBase64.trim());
+  } else if (typeof targetKappa === "string" && targetKappa.trim()) {
+    bytes = await stored(targetKappa.trim());
+  } else if (appId != null) {
+    const list = (await installed()).filter((r) => r.appId === Number(appId));
+    if (list.length) bytes = await stored(list[0].kappa);
+  }
+  if (!(bytes instanceof Uint8Array) || !bytes.length) {
+    throw new Error("No .holo archive found to inspect");
+  }
+  const info = await inspect(bytes);
+  return {
+    ok: true,
+    valid: info.valid,
+    kappa: info.kappa,
+    fingerprint: info.fingerprint,
+    byteLength: info.byteLength,
+    url: holoUrl(info.kappa),
+    application: info.model?.application ?? null,
+    version: info.model?.version ?? null,
+    layers: info.directory?.layers ?? [],
+    files: info.view.files.map((f) => ({ path: f.path, bytes: f.bytes.length })),
+    provenance: info.provenance,
+    model: info.model,
+    sections: info.sections,
+  };
+});
+handlers.set("holo:import", async ({ bytesBase64, filename } = {}) => {
+  await coreReady;
+  const raw = typeof bytesBase64 === "string" ? bytesBase64.trim() : "";
+  if (!raw) throw new Error("Empty .holo archive payload");
+  if (raw.length > 96 * 1024 * 1024) throw new Error(".holo archive exceeds 64 MiB limit");
+  const bytes = unb64(raw);
+  const info = await install(bytes, filename ? { importedFrom: String(filename) } : {});
+  return {
+    ok: true,
+    valid: info.valid,
+    kappa: info.kappa,
+    fingerprint: info.fingerprint,
+    byteLength: info.byteLength,
+    url: info.url,
+    application: info.model?.application ?? filename ?? "application",
+    version: info.model?.version ?? null,
+    files: info.view.files.map((f) => f.path),
+    provenance: info.provenance,
+    model: info.model,
+    ms: info.ms,
+  };
+});
+handlers.set("forge:export", async ({ appId } = {}) => {
+  const id = Number(appId);
+  if (!Number.isSafeInteger(id) || id < 1) throw new Error("Invalid appId");
+  const app = await get("apps", id);
+  if (!app) throw new Error("no app " + id);
+  const safeName = String(app.name || `app-${id}`).replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || `app-${id}`;
+  const json = await exportApp(id);
+  return { appId: id, filename: `${safeName}.forge-export.json`, json };
+});
 handlers.set("holo:publish", async ({ appId }) => {
   await coreReady;
   const t0 = performance.now();
@@ -2460,6 +3269,7 @@ const mvmHost = createMvmHost({
 let linuxVmHost = null;
 let stitchNetwork = null;
 let syncFromLinuxActive = false;
+const spiralCoreRelay = createSpiralCoreRelayClient();
 
 const githubVault = createGitHubVault({
   coreReady: coreReady.then(() => core),
@@ -2487,8 +3297,10 @@ const githubClient = createGitHubClient({
     return created;
   },
   applyWorkspacePatch: async (appId, patch) => {
-    await applyPrismTags(appId, patch, {});
-    void windowCoordination.invalidate([{ family: "apps" }, { family: "versions", appId }]).catch(() => {});
+    await applyPrismTags(appId, patch, { onCommit: (oid) => emit("version-created", { appId, oid }) });
+    if (!(await hasRules(appId))) liveShown.delete(appId);
+    else void refreshPreview(appId).catch(() => {});
+    void windowCoordination.invalidate([{ family: "apps" }, { family: "app", appId }, { family: "versions", appId }, { family: "problems", appId }]).catch(() => {});
   },
   onWorkspaceSynced: async (appId) => {
     const st = linuxVmHost?.getStatus?.();
@@ -2529,13 +3341,16 @@ linuxVmHost = createLinuxVmHost({
   applyWorkspaceChanges: async (appId, patch) => {
     syncFromLinuxActive = true;
     try {
-      await applyPrismTags(appId, patch, {});
-      void windowCoordination.invalidate([{ family: "apps" }, { family: "versions", appId }]).catch(() => {});
+      await applyPrismTags(appId, patch, { onCommit: (oid) => emit("version-created", { appId, oid }) });
+      if (!(await hasRules(appId))) liveShown.delete(appId);
+      else void refreshPreview(appId).catch(() => {});
+      void windowCoordination.invalidate([{ family: "apps" }, { family: "app", appId }, { family: "versions", appId }, { family: "problems", appId }]).catch(() => {});
     } finally {
       syncFromLinuxActive = false;
     }
   },
   getEthBridge: () => stitchNetwork,
+  getAppEnvVars: (appId) => readSafeAppEnvVars(appId),
 });
 
 function getTerminalRuntime() {
@@ -2644,24 +3459,405 @@ inference.onWorkspaceWrite((store, key) => {
 });
 uorR4.onProgress((progress) => emit("uor-r4:progress", progress));
 handlers.set("standards:lookup", ({ query, limit } = {}) => lookupStandards(query, limit));
-handlers.set("uor-r4:status", () => uorR4.getCatalog({ refresh: true }));
-handlers.set("uor-r4:test-stitch-recover", ({ groupIndex = 0, dropped = 2 } = {}) => uorR4.testStitchRecover({ groupIndex, dropped }));
-handlers.set("uor-r4:select-model", ({ modelId }) => uorR4.ensureModelLoaded(modelId));
-handlers.set("uor-r4:load-local-file", async ({ fileName, bytes, bytesBase64, tokenizerJson }) => {
-  let rawBytes;
-  if (bytes instanceof Uint8Array) {
-    rawBytes = bytes;
-  } else if (Array.isArray(bytes)) {
-    rawBytes = new Uint8Array(bytes);
-  } else if (typeof bytesBase64 === "string") {
-    rawBytes = unb64(bytesBase64);
-  } else {
-    throw new Error("bytes or bytesBase64 is required");
+async function resolveSelectedUorR4ModelId() {
+  const settings = (await inference.settingsGet()) || {};
+  const sel = settings.selectedModel;
+  if (sel?.provider === CUSTOM_API_PROVIDER) return null;
+  return (sel?.provider === UOR_R4_PROVIDER ? normalizeUorR4ModelName(sel.name) : null) || DEFAULT_SETTINGS.selectedModel.name;
+}
+handlers.set("uor-r4:status", (opts) => {
+  if (opts && (opts.prewarmMode === "build" || opts.prewarmMode === "chat")) {
+    const sys = opts.prewarmMode === "build" ? FOUNDRY_BUILD_SYSTEM_PROMPT : FOUNDRY_CHAT_SYSTEM_PROMPT;
+    void resolveSelectedUorR4ModelId().then((modelId) => {
+      if (modelId) {
+        return uorR4.prewarmIfCached({ modelId, systemPrompt: sys });
+      }
+      return null;
+    }).catch(() => {});
   }
-  const tokenizerBytes = typeof tokenizerJson === "string" && tokenizerJson ? enc.encode(tokenizerJson) : null;
-  return uorR4.loadLocalArtifact({ fileName, bytes: rawBytes, tokenizerBytes });
+  return uorR4.getCatalog({ refresh: true });
 });
-handlers.set("uor-r4:predict-discrete", ({ modelId, prompt, tokenIds }) => uorR4.predictDiscrete({ modelId, prompt, tokenIds }));
+handlers.set("uor-r4:test-stitch-recover", ({ groupIndex = 0, dropped = 2 } = {}) => uorR4.testStitchRecover({ groupIndex, dropped }));
+handlers.set("uor-r4:select-model", async ({ modelId, prewarmMode } = {}) => {
+  const res = await uorR4.ensureModelLoaded(modelId);
+  const sys = prewarmMode === "build" ? FOUNDRY_BUILD_SYSTEM_PROMPT : FOUNDRY_CHAT_SYSTEM_PROMPT;
+  void uorR4.prewarmIfCached({ modelId: res?.modelId || modelId, systemPrompt: sys }).catch(() => {});
+  return res;
+});
+handlers.set("custom-api:list", () => customApiClient.listEndpoints());
+handlers.set("custom-api:save", async (input) => {
+  const res = await customApiClient.saveEndpoint(input);
+  void windowCoordination.invalidate([{ family: "token-count" }]).catch(() => {});
+  return res;
+});
+handlers.set("custom-api:delete", async (input) => {
+  const deletedId = String(input?.id ?? "").trim();
+  const res = await customApiClient.deleteEndpoint(input);
+  const settings = await inference.settingsGet();
+  if (settings?.selectedModel?.provider === CUSTOM_API_PROVIDER && settings.selectedModel.name === deletedId) {
+    await changeUserSettings(dbReady, { selectedModel: DEFAULT_SETTINGS.selectedModel }, (current, captured) => browserSettings(browserChatModeSettings({ ...DEFAULT_SETTINGS, ...current, ...captured })));
+  }
+  const migratedChatIds = [];
+  for (const chat of await all("chats")) {
+    if (chat?.modelSelection?.provider === CUSTOM_API_PROVIDER && chat.modelSelection.name === deletedId) {
+      await put("chats", chat.id, {
+        ...chat,
+        modelSelection: { ...DEFAULT_SETTINGS.selectedModel, effortLevel: chat.modelSelection?.effortLevel || "medium" },
+      });
+      if (Number.isSafeInteger(chat.id) && chat.id > 0) migratedChatIds.push(chat.id);
+    }
+  }
+  void windowCoordination
+    .invalidate([
+      { family: "chats" },
+      { family: "token-count" },
+      ...migratedChatIds.map((chatId) => ({ family: "chat", chatId })),
+    ])
+    .catch(() => {});
+  return res;
+});
+handlers.set("custom-api:test", (input) => customApiClient.testEndpoint(input));
+
+// ---- Browser adapters for Studio UI internal controls (matching src/ipc/types/* contracts)
+const COLLECTIONS_REF = "app-collections:list";
+async function readRawCollections() {
+  const raw = await get("refs", COLLECTIONS_REF);
+  return Array.isArray(raw) ? raw.filter((c) => c && Number.isSafeInteger(c.id)) : [];
+}
+const formatCollectionDto = (c) => ({
+  id: Number(c.id),
+  name: String(c.name || ""),
+  appIds: Array.isArray(c.appIds) ? c.appIds.map(Number) : [],
+  createdAt: new Date(c.createdAt || Date.now()),
+  updatedAt: new Date(c.updatedAt || Date.now()),
+});
+handlers.set("get-app-upgrades", () => []);
+handlers.set("app:list-screenshots", () => ({ screenshots: [] }));
+handlers.set("app:list-thumbnails", ({ appIds = [] } = {}) => ({
+  thumbnails: (Array.isArray(appIds) ? appIds : []).map((appId) => ({ appId: Number(appId), thumbnailUrl: null })),
+}));
+handlers.set("add-to-favorite", async (input) => {
+  const appId = Number(typeof input === "object" ? input?.appId : input);
+  const app = await get("apps", appId);
+  if (!app) throw new Error("no app " + appId);
+  const isFavorite = !app.isFavorite;
+  await put("apps", appId, { ...app, isFavorite, updatedAt: new Date().toISOString() });
+  return { isFavorite };
+});
+handlers.set("copy-app", async ({ appId, newAppName, withHistory } = {}) => {
+  await coreReady;
+  const existing = await get("apps", appId);
+  if (!existing) throw new Error("no app " + appId);
+  const filePaths = await filesOf(appId);
+  const fileMap = {};
+  for (const p of filePaths) {
+    const content = await get("files", `${appId}:${p}`);
+    if (typeof content === "string") fileMap[p] = content;
+  }
+  const capturedMode = browserChatMode(undefined, await get("settings", "user"));
+  const prepared = await prepareNewProject({ name: newAppName, initialChatMode: capturedMode, files: fileMap }, { core, derive: kappa });
+  const created = await createStoredProject(await dbReady, prepared, nulls, themesData);
+  if (withHistory) {
+    const sourceChats = (await all("chats")).filter((c) => c.appId === appId);
+    const initialChat = await get("chats", created.chatId);
+    if (initialChat && sourceChats.length && Array.isArray(sourceChats[0].messages)) {
+      await put("chats", created.chatId, { ...initialChat, title: sourceChats[0].title || initialChat.title, messages: structuredClone(sourceChats[0].messages) });
+    }
+    for (let i = 1; i < sourceChats.length; i += 1) {
+      const cid = await createStoredChat(await dbReady, created.app.id, now(), sourceChats[i].chatMode || capturedMode);
+      const cloned = await get("chats", cid);
+      if (cloned) {
+        await put("chats", cid, { ...cloned, title: sourceChats[i].title || cloned.title, messages: structuredClone(sourceChats[i].messages || []) });
+      }
+    }
+  }
+  emit("version-created", { appId: created.app.id, oid: created.oid });
+  return { app: withDates(created.app) };
+});
+handlers.set("delete-apps", async ({ appIds = [] } = {}) => {
+  const results = [];
+  for (const appId of appIds) {
+    try {
+      await handlers.get("delete-app")({ appId });
+      results.push({ appId, success: true });
+    } catch (err) {
+      results.push({ appId, success: false, error: String(err?.message || err) });
+    }
+  }
+  return { results };
+});
+handlers.set("appCollections:list", async () => (await readRawCollections()).map(formatCollectionDto));
+handlers.set("appCollections:create", async ({ name, appIds = [] } = {}) => {
+  const list = await readRawCollections();
+  const nextCollectionId = (list.reduce((mx, c) => Math.max(mx, Number(c.id) || 0), 0) || 0) + 1;
+  const ts = now();
+  const cleanIds = Array.isArray(appIds) ? [...new Set(appIds.map(Number).filter(Number.isSafeInteger))] : [];
+  for (const col of list) {
+    col.appIds = (col.appIds || []).filter((id) => !cleanIds.includes(Number(id)));
+  }
+  const entry = { id: nextCollectionId, name: String(name || "").trim(), appIds: cleanIds, createdAt: ts, updatedAt: ts };
+  list.push(entry);
+  await put("refs", COLLECTIONS_REF, list);
+  for (const appId of cleanIds) {
+    const app = await get("apps", appId);
+    if (app) await put("apps", appId, { ...app, collectionId: nextCollectionId });
+  }
+  return formatCollectionDto(entry);
+});
+handlers.set("appCollections:update", async ({ id, name, appIds } = {}) => {
+  const cid = Number(id);
+  const list = await readRawCollections();
+  const col = list.find((c) => Number(c.id) === cid);
+  if (!col) throw new Error("Collection not found");
+  col.name = String(name || "").trim();
+  const prevIds = Array.isArray(col.appIds) ? col.appIds.map(Number) : [];
+  if (Array.isArray(appIds)) {
+    const cleanIds = [...new Set(appIds.map(Number).filter(Number.isSafeInteger))];
+    for (const other of list) {
+      if (Number(other.id) !== cid) {
+        other.appIds = (other.appIds || []).filter((aid) => !cleanIds.includes(Number(aid)));
+      }
+    }
+    col.appIds = cleanIds;
+    const removed = prevIds.filter((aid) => !cleanIds.includes(aid));
+    for (const appId of removed) {
+      const app = await get("apps", appId);
+      if (app && app.collectionId === cid) await put("apps", appId, { ...app, collectionId: null });
+    }
+    for (const appId of cleanIds) {
+      const app = await get("apps", appId);
+      if (app) await put("apps", appId, { ...app, collectionId: cid });
+    }
+  }
+  col.updatedAt = now();
+  await put("refs", COLLECTIONS_REF, list);
+});
+handlers.set("appCollections:delete", async (collectionId) => {
+  const cid = Number(collectionId);
+  const list = await readRawCollections();
+  const next = list.filter((c) => Number(c.id) !== cid);
+  await put("refs", COLLECTIONS_REF, next);
+  for (const app of await all("apps")) {
+    if (app.collectionId === cid) {
+      await put("apps", app.id, { ...app, collectionId: null });
+    }
+  }
+});
+handlers.set("appCollections:assignApps", async ({ collectionId, appIds = [] } = {}) => {
+  const list = await readRawCollections();
+  const cleanIds = [...new Set((appIds || []).map(Number).filter(Number.isSafeInteger))];
+  const ts = now();
+  for (const col of list) {
+    const filtered = (col.appIds || []).filter((id) => !cleanIds.includes(Number(id)));
+    if (collectionId != null && Number(col.id) === Number(collectionId)) {
+      col.appIds = [...new Set([...filtered, ...cleanIds])];
+      col.updatedAt = ts;
+    } else if (filtered.length !== (col.appIds || []).length) {
+      col.appIds = filtered;
+      col.updatedAt = ts;
+    }
+  }
+  await put("refs", COLLECTIONS_REF, list);
+  for (const appId of cleanIds) {
+    const app = await get("apps", appId);
+    if (app) await put("apps", appId, { ...app, collectionId: collectionId ?? null });
+  }
+});
+handlers.set("get-app-env-vars", async ({ appId } = {}) => {
+  const stored = await get("refs", `app-env:${Number(appId)}`);
+  return Array.isArray(stored) ? stored.map((v) => ({ key: String(v?.key || ""), value: String(v?.value || "") })) : [];
+});
+handlers.set("set-app-env-vars", async ({ appId, envVars = [] } = {}) => {
+  const id = Number(appId);
+  const clean = (Array.isArray(envVars) ? envVars : []).map((v) => ({ key: String(v?.key || ""), value: String(v?.value || "") }));
+  await put("refs", `app-env:${id}`, clean);
+  if (Number.isSafeInteger(id) && id > 0) {
+    void windowCoordination.invalidate([{ family: "app", appId: id }, { family: "problems", appId: id }]).catch(() => {});
+    const st = linuxVmHost.getStatus();
+    if (st.state === "online" && st.activeAppId === id) {
+      void linuxVmHost.syncEnvToVm(id, await readSafeAppEnvVars(id)).catch(() => {});
+    }
+  }
+});
+handlers.set("update-app-commands", async ({ appId, installCommand, startCommand } = {}) => {
+  const app = await get("apps", appId);
+  if (!app) throw new Error("no app " + appId);
+  await put("apps", appId, { ...app, installCommand: installCommand ?? null, startCommand: startCommand ?? null, updatedAt: now() });
+});
+async function checkProjectProblems(appId) {
+  const id = Number(appId);
+  const app = await get("apps", id);
+  if (!app) throw new Error("no app " + appId);
+  const source = await captureProjectSource(await dbReady, id);
+  const files = new Map(source.files);
+  const problems = [];
+  if (files.has("prism/spec.json")) {
+    try {
+      const checked = prism.checkSpec(JSON.parse(files.get("prism/spec.json")));
+      if (!checked?.ok) {
+        problems.push({
+          file: "prism/spec.json",
+          line: 1,
+          column: 1,
+          message: String((checked?.issues || []).join("; ") || "Invalid prism/spec.json"),
+          code: 1001,
+          snippet: "",
+        });
+      }
+    } catch (e) {
+      problems.push({
+        file: "prism/spec.json",
+        line: 1,
+        column: 1,
+        message: String(e?.message || e),
+        code: 1001,
+        snippet: "",
+      });
+    }
+  }
+  const entry = ["src/main.tsx", "src/main.ts", "src/index.tsx", "src/App.tsx"].find((p) => files.has(p));
+  if (!entry) {
+    return { problems, outcome: problems.length ? "errors" : "passed" };
+  }
+  try {
+    const es = await esbuild();
+    const envDefine = await appEnvDefine(id);
+    await es.build({
+      entryPoints: [entry],
+      bundle: true,
+      write: false,
+      format: "esm",
+      target: "es2022",
+      jsx: "automatic",
+      plugins: [createProjectResolverPlugin(files)],
+      outdir: "out",
+      logLevel: "silent",
+      define: {
+        ...envDefine,
+        "import.meta.env.DEV": "true",
+        "import.meta.env.MODE": '"development"',
+        "import.meta.env.BASE_URL": '"/"',
+        "process.env.NODE_ENV": '"development"',
+      },
+    });
+  } catch (err) {
+    if (Array.isArray(err?.errors) && err.errors.length > 0) {
+      for (const e of err.errors) {
+        const rawFile = String(e?.location?.file || entry).replace(/^project:/, "");
+        problems.push({
+          file: rawFile || entry,
+          line: Number.isInteger(e?.location?.line) && e.location.line > 0 ? e.location.line : 1,
+          column: Number.isInteger(e?.location?.column) && e.location.column >= 0 ? e.location.column : 0,
+          message: String(e?.text || "Compilation error"),
+          code: 1002,
+          snippet: String(e?.location?.lineText || ""),
+        });
+      }
+      return { problems, outcome: "errors" };
+    }
+    problems.push({
+      file: entry,
+      line: 1,
+      column: 1,
+      message: String(err?.message || err),
+      code: 1000,
+      snippet: "",
+    });
+    return { problems, outcome: "incomplete" };
+  }
+  return { problems, outcome: problems.length ? "errors" : "passed" };
+}
+handlers.set("check-problems", async ({ appId } = {}) => checkProjectProblems(appId));
+handlers.set("clear-session-data", async () => {
+  try {
+    if (typeof caches !== "undefined") {
+      await caches.delete("previews").catch(() => {});
+    }
+  } catch {}
+  liveFrameReady = null;
+  liveFrameUrl = null;
+  coverSources.clear();
+  try {
+    sessionStorage.clear();
+  } catch {}
+  try {
+    const keep = new Set(["holo.theme.v1", "holo.sidebar.v1"]);
+    for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+      const k = localStorage.key(i);
+      if (k && !keep.has(k)) localStorage.removeItem(k);
+    }
+  } catch {}
+  if (typeof caches !== "undefined" && typeof fetch !== "undefined" && workerActive) {
+    try {
+      liveFrameUrl = await liveFrame();
+    } catch {}
+  }
+  return undefined;
+});
+handlers.set("list-all-media", () => ({ apps: [] }));
+handlers.set("free-agent-quota:get-status", () => ({
+  messagesUsed: 0,
+  messagesLimit: 5,
+  isQuotaExceeded: false,
+  windowStartTime: null,
+  resetTime: null,
+  hoursUntilReset: null,
+}));
+handlers.set("get-templates", () => [
+  {
+    id: "react",
+    title: "React + Vite (UOR-R4 Foundry)",
+    description: "Browser-native React, TypeScript, and Tailwind CSS workspace running inside Foundry.",
+    imageUrl: new URL("mark.svg", BASE).href,
+    isOfficial: true,
+  },
+  {
+    ...VERDANT_3D_TEMPLATE_META,
+    imageUrl: new URL("mark.svg", BASE).href,
+  },
+]);
+handlers.set("open-external-url", (url) => {
+  let parsed;
+  try {
+    parsed = new URL(String(url ?? ""));
+  } catch {
+    throw new Error("Invalid external URL");
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    throw new Error("Only http(s) URLs can be opened");
+  }
+  try {
+    window.open(parsed.href, "_blank", "noopener,noreferrer");
+  } catch {}
+});
+handlers.set("reset-all", async () => {
+  homeChatEpoch += 1;
+  if (homeChatAbort) {
+    homeChatAbort.abort(new Error("Reset"));
+    homeChatAbort = null;
+  }
+  for (const s of ["settings", "apps", "chats", "files", "objects", "refs", "versions", "audit", "seals"]) {
+    await tx(s, "readwrite", (st) => st.clear()).catch(() => {});
+  }
+  await put("settings", "user", DEFAULT_SETTINGS);
+  try {
+    localStorage.removeItem("uor.terminal.runtime");
+  } catch {}
+  emit("home-chat:chunk", { messages: [] });
+  void windowCoordination
+    .invalidate([
+      { family: "apps" },
+      { family: "chats" },
+      { family: "app-collections" },
+      { family: "token-count" },
+    ])
+    .catch(() => {});
+});
+handlers.set("mcp:list-servers", () => []);
+handlers.set("mcp:list-catalog", () => ({ entries: [], addedSlugs: [] }));
+handlers.set("mcp:get-tool-consents", () => []);
+handlers.set("mcp:probe-callback-port", () => ({ port: 53682 }));
+handlers.set("mcp:is-oauth-storage-encrypted", () => ({ available: true }));
 
 let homeChatAbort = null;
 let homeChatEpoch = 0;
@@ -2687,7 +3883,7 @@ handlers.set("home-chat:cancel", async () => {
   }
   return { cancelled: true };
 });
-handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
+handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProvider } = {}) => {
   const text = String(prompt ?? "").trim();
   if (!text) throw new Error("Prompt is required");
   homeChatEpoch += 1;
@@ -2700,16 +3896,24 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
   homeChatAbort = abort;
 
   const settings = (await get("settings", "user")) || DEFAULT_SETTINGS;
+  const sel = settings.selectedModel;
+  const normalizedSelected = sel?.provider === UOR_R4_PROVIDER ? normalizeUorR4ModelName(sel.name) : null;
   const fallbackModel =
-    !settings.selectedModel ||
-    settings.selectedModel.provider !== UOR_R4_PROVIDER ||
-    settings.selectedModel.name === "uor-r4:synthetic-seed-5" ||
-    settings.selectedModel.name === "synthetic-seed-5"
+    !sel ||
+    (sel.provider !== UOR_R4_PROVIDER && sel.provider !== CUSTOM_API_PROVIDER) ||
+    (sel.provider === UOR_R4_PROVIDER && !normalizedSelected)
       ? { provider: UOR_R4_PROVIDER, name: UOR_R4_DEFAULT_MODEL }
-      : settings.selectedModel;
-  const requested = modelId ? { provider: UOR_R4_PROVIDER, name: modelId } : null;
+      : (normalizedSelected ? { provider: UOR_R4_PROVIDER, name: normalizedSelected } : sel);
+  const requested = modelId
+    ? { provider: requestedProvider === CUSTOM_API_PROVIDER ? CUSTOM_API_PROVIDER : UOR_R4_PROVIDER, name: modelId }
+    : null;
   const homeRoute = chatModelRoute(requested, fallbackModel);
   const activeModel = homeRoute.model;
+  let customEndpoint = null;
+  if (homeRoute.provider === CUSTOM_API_PROVIDER) {
+    customEndpoint = await customApiClient.resolveEndpoint(activeModel);
+  }
+  const displayModel = customEndpoint ? customEndpoint.model : activeModel;
   if (myEpoch !== homeChatEpoch) {
     return { outcome: "cancelled", messages: [] };
   }
@@ -2719,7 +3923,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
   }
   const nextId = prior.length ? Math.max(...prior.map((x) => Number(x.id) || 0)) + 1 : 1;
   const userMsg = { id: nextId, role: "user", content: text, createdAt: now() };
-  const asstMsg = { id: nextId + 1, role: "assistant", content: "", model: activeModel, createdAt: now() };
+  const asstMsg = { id: nextId + 1, role: "assistant", content: "", model: displayModel, createdAt: now() };
   const messages = [...prior, userMsg, asstMsg];
   await put("refs", "home-chat:history", messages);
   if (myEpoch !== homeChatEpoch) {
@@ -2747,24 +3951,39 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
   };
 
   try {
-    await uorR4.ensureModelLoaded(activeModel, { signal: abort.signal });
-    const status = uorR4.getStatus();
+    let statusBefore = null;
+    if (homeRoute.provider === UOR_R4_PROVIDER) {
+      await uorR4.ensureModelLoaded(activeModel, { signal: abort.signal });
+      statusBefore = uorR4.getStatus();
+    } else if (homeRoute.provider === CUSTOM_API_PROVIDER && !customEndpoint) {
+      throw new Error("Selected custom AI API endpoint no longer exists. Pick UOR-R4 or configure an endpoint in Settings.");
+    }
     const before = r4Request({
       provider: homeRoute.provider,
       engine: "match",
-      weights: status?.weightsMatched ? "match" : "mismatch",
+      weights: homeRoute.provider === UOR_R4_PROVIDER ? (statusBefore?.weightsMatched ? "match" : "mismatch") : "none",
+      routeGranted: homeRoute.provider === CUSTOM_API_PROVIDER && Boolean(customEndpoint),
     });
     const allowed = await r4Decide(before);
     if (allowed.outcome !== "answer") throw new Error(r4Refusal(allowed, before));
+    const groundingContext = await buildTurnGroundingContext({ appId: null, chatMode: "chat", prompt: text }).catch(() => "");
+    const rawHomeChars = text.length + String(groundingContext || "").length + prior.reduce((n, m) => n + String(m?.content || "").length, 0);
+    const estHomePromptTokens = Math.ceil(rawHomeChars / 3.5) + 180;
+    const homeMaxSeq = Number(statusBefore?.capabilities?.max_seq) || 2048;
+    const homeBudgetRemaining = Math.max(512, homeMaxSeq - estHomePromptTokens - 32);
+    const computedHomeMaxNew = customEndpoint ? 2048 : Math.min(1024, Math.max(512, homeBudgetRemaining));
     const result = await runUorR4AgentTurn({
       appId: null,
       chatId: "home-chat",
-      modelId: activeModel,
+      modelId: displayModel,
       messages: prior,
       userPrompt: text,
+      groundingContext,
       chatMode: "chat",
+      maxNewTokens: computedHomeMaxNew,
       signal: abort.signal,
       uorR4Runtime: uorR4,
+      generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
       mvmHost,
       tools: createFoundryTools({ appId: null, chatMode: "chat", signal: abort.signal }),
       onText: enqueueHomeText,
@@ -2775,7 +3994,8 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
       const made = r4Request({
         provider: homeRoute.provider,
         engine: "match",
-        weights: result.weightsMatched ? "match" : "mismatch",
+        weights: homeRoute.provider === UOR_R4_PROVIDER ? (result.weightsMatched ? "match" : "mismatch") : "none",
+        routeGranted: homeRoute.provider === CUSTOM_API_PROVIDER && Boolean(customEndpoint),
       });
       const shown = await r4Decide(made);
       if (shown.outcome !== "answer") throw new Error(r4Refusal(shown, made));
@@ -2783,7 +4003,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId } = {}) => {
         ...messages[messages.length - 1],
         content: latest,
         toolExecutions: result.toolExecutions || 0,
-        model: activeModel,
+        model: displayModel,
       };
     }
   } catch (e) {
@@ -2859,9 +4079,15 @@ window.__host = { handlers, emit, seen, get, put, all, kappa, core: () => core, 
 window.__uorR4 = Object.freeze({
   getCatalog: uorR4.getCatalog,
   getStatus: uorR4.getStatus,
+  getWasmCapabilities: uorR4.detectWasmCapabilities,
   ensureModelLoaded: uorR4.ensureModelLoaded,
-  loadLocalArtifact: uorR4.loadLocalArtifact,
-  predictDiscrete: uorR4.predictDiscrete,
+  prewarmIfCached: (opts = {}) => uorR4.prewarmIfCached({ systemPrompt: FOUNDRY_CHAT_SYSTEM_PROMPT, ...opts }),
+  configure: uorR4.configure,
+  generate: uorR4.generate,
+  buildTurnGroundingContext,
+  systemPrompt: FOUNDRY_SYSTEM_PROMPT,
+  chatSystemPrompt: FOUNDRY_CHAT_SYSTEM_PROMPT,
+  listCustomApiEndpoints: customApiClient.listEndpoints,
   mvmExec: (cmd, appId = null) => mvmHost.execCommand(appId, cmd),
   mvmIdentity: (appId = null) => mvmHost.getIdentity(appId),
   linuxExec: (cmd, appId = null, opts = {}) => linuxVmHost.execCommand(appId, cmd, opts),
@@ -2870,6 +4096,20 @@ window.__uorR4 = Object.freeze({
   stitchStatus: () => stitchNetwork.getStatus(),
   stitchConnect: (opts = {}) => stitchNetwork.joinChannel(opts),
   stitchDisconnect: () => stitchNetwork.disconnect(),
+  spiralCoreRelay,
+  verdantPlan: (opts = {}) => runVerdantPlanInCore(opts),
+  verdantEngine: Object.freeze({
+    templateId: VERDANT_3D_TEMPLATE_ID,
+    meta: VERDANT_3D_PRISM_CONSTANTS,
+    buildProjectFiles: async () => buildVerdant3dProjectFiles(await loadScaffold()),
+  }),
+  vram: Object.freeze({
+    selfTest: async () => (await coreReady).run({ op: 'vram', action: 'self_test' }),
+    createStore: async (opts = {}) => {
+      const c = await coreReady;
+      return createVramStore(c.vramExports, opts);
+    },
+  }),
   githubStatus: () => githubClient.getStatus(),
   submitPrompt: async (chatId, appId, prompt) => {
     const intentId = 'uor-' + crypto.randomUUID();
@@ -2979,7 +4219,6 @@ if ("serviceWorker" in navigator) {
   // A page an older worker drew reloads once when a newer worker takes control, so no visitor keeps running
   // a build Foundry has replaced (a removed screen stays removed). The worker's script is always fetched
   // fresh, and checked on every load.
-  const drawnByWorker = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => { if (drawnByWorker && !reloading) { reloading = true; location.reload(); } });
   // A first visit has no worker running yet; previews wait until it runs, or until its install fails.
@@ -2990,6 +4229,17 @@ if ("serviceWorker" in navigator) {
 if ("serviceWorker" in navigator) {
   const idle = (fn) => (self.requestIdleCallback ? requestIdleCallback(fn, { timeout: 10000 }) : setTimeout(fn, 3000));
   addEventListener("load", () => idle(() => navigator.serviceWorker.ready.then((r) => r.active && r.active.postMessage("fill")).catch(() => {})), { once: true });
+}
+{
+  const idlePrewarm = (fn) => (self.requestIdleCallback ? requestIdleCallback(fn, { timeout: 10000 }) : setTimeout(fn, 3000));
+  const runIdlePrewarm = () => idlePrewarm(() => void resolveSelectedUorR4ModelId().then((modelId) => {
+    if (modelId) {
+      return uorR4.prewarmIfCached({ modelId, systemPrompt: FOUNDRY_CHAT_SYSTEM_PROMPT });
+    }
+    return null;
+  }).catch(() => {}));
+  if (document.readyState === "complete") runIdlePrewarm();
+  else addEventListener("load", runIdlePrewarm, { once: true });
 }
 // After a deployment a page can run an entry that names a chunk the origin no longer serves: the worker has
 // already revalidated the entry, so one reload runs the new build whole.
