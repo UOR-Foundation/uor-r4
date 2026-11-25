@@ -115,3 +115,59 @@ What I expect:
   exist, since the coded ladder step was read on the GPU only alone (row
   106). A prompt with no kept form is not read by the kernel and makes
   `equal` false without a word differing; I count those apart.
+
+## Result (row 109)
+
+Wick, binary `conjunction-probe-v85` (`6ee1c41d49b4`, no rebuild), run
+`runs/c447/ladder1`: 48 host replays and 48 reads on the RTX 4090, four
+readers on twelve panels (512 prompts each; my plan commit said ten, it is
+twelve). The readers read unrouted, as `reader-replay` and `reader-gpu` do;
+the panels were made for the routed reader, so reply counts here do not
+compare with earlier rows on them and none is given.
+
+Steps under a kept form that no held row answered (the ladder names the
+token), by reader, and prompts no kept form meets:
+
+| panel | token | `hwar` | `hwarq` | `hwarp` | prompts with no form |
+|---|---|---|---|---|---|
+| blind q | 10,724 | 10,724 | 9,596 | 4,024 | 256 |
+| blind qs | 4,269 | 4,269 | 4,158 | 2,689 | 256 |
+| blind s | 4,096 | 4,279 | 4,279 | 2,657 | 0 |
+| blind untold | 4,056 | 4,352 | 4,352 | 2,688 | 0 |
+| blind same, swapped | 0 | 0 | 0 | 0 | 0 |
+| third q | 11,712 | 11,712 | 11,400 | 3,264 | 256 |
+| third qs | 4,303 | 4,303 | 4,225 | 2,639 | 256 |
+| third s | 3,698 | 4,001 | 4,001 | 2,346 | 0 |
+| third untold | 4,056 | 4,352 | 4,352 | 2,688 | 0 |
+| third same, swapped | 0 | 0 | 0 | 0 | 0 |
+
+- Host, all 48: TRAIN in memory is the file; 0 prompts whose served words
+  differ from the trained; 0 whose forced read differs from the served.
+  164,264 ladder steps under a kept form in all, 385,706 reply ids.
+- GPU, all 48: 0 prompts read by the kernel differ from the host in any
+  word; ladder steps 164,264 on the GPU and 164,264 on the host; 0 prompts
+  stopped at the ladder; the ladder alone differs from the host ladder on 0
+  prompts. On the 32 reads of panels where every prompt meets a form, the
+  words hash is the host's and `equal` is true.
+- `hwarp` gives other words than `hwar` on all eight panels with ladder
+  steps; `hwarq` on the four q and qs panels only.
+
+What did not hold, and limits:
+
+- On the 16 reads of the q and qs panels, 256 prompts meet no kept form.
+  The kernel does not read them, `equal` is false, and the report counts
+  them as 256 prompts whose words differ (I wrote "without a word
+  differing"). On the host the ladder alone names their 103,193 tokens;
+  nothing on the GPU is compared with those.
+- The forced read does not run the ladder: at a ladder step it carries the
+  given token. So "forced is the served" tests the step's address and
+  cursor there, and the ladder's choice is tested only by memory against
+  file and by GPU against host.
+- On the s and untold panels `hwarq` gives the words of `hwar`, so its
+  coded pair rows decide no step there. The control that swaps the pair
+  trust changes 0 prompts on the untold panels for the token reader, `hwar`
+  and `hwarq`, and 2 to 17 on the others without the q word.
+- Another lab's job was on the card during my reads (5,258 MiB in use at
+  the start, under the 6 GB I wait at). My reads are kernels of a few
+  milliseconds; I did not measure whether theirs slowed.
+- No source change, no new test, the 94 tests were not run again.
