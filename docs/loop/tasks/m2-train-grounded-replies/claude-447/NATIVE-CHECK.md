@@ -396,3 +396,33 @@ Limits: exact rows, not pairs, and not the fresh panel's grader; one turn
 by one id, no other permutation tried; the composition table is not turned;
 no unit test of the command; development panels read many times, so no
 reply count of the reader is claimed; one lab.
+
+## Reworded questions and the frame-keyed forms: plan and expectations (before any read)
+
+After the owner's "Trace frame forms". Row 112: on the four panels with
+reworded questions, 256 of 512 prompts meet a kept form of `hwarq` and none
+of those replies is exact. This asks what names the first wrong id there.
+
+Plan, no source change and no GPU: the host command `reader-replies`
+(binary v87, already built) writes for every prompt what named each reply
+id. It is run on wick's host for `hwarq` beside the trunk tables on the
+four q and qs panels, the two same panels and `m2-reply512`. The GPU read
+equals the host's words on all of these (row 112), so the host trace speaks
+for it. The traces are counted with jq on wick: per prompt, whether a form
+is met, the place of the first id that is not the reference's, and what
+named it. Ids and counts only leave wick.
+
+Expectations, written before any trace is read:
+
+1. Of the 256 prompts of blind q that meet a form, the first wrong id is
+   the reply's first id on at least 200, and a held row names it, not the
+   ladder. About five in ten. My guess at the cause: the frame has 64
+   values, so a reworded question lands on the kept frame of another
+   question and that form's rows answer.
+2. On the same panels the first id is named by a held row on all 512 and
+   is right. About eight in ten.
+3. The 256 prompts that meet no form are the ones row 112's count of 256
+   first ids right comes from. About five in ten.
+
+If 1 fails the cause is elsewhere (the tail, the stand or the word key) and
+the trace should say which place and which kind of step.
