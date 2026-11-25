@@ -271,3 +271,17 @@ panel (the other 32 not resolved). Its 0 of 1,024 on swapped is the
 control passing. The untold panels are the same kind of control. The
 gaps that stand are the reworded panels: 60 of 1,024 on s and 104 of
 2,048 on q and qs. Development panels. [claude]
+
+After the owner's "Score stated values" (row 126), no line above was
+changed. For the approver, not reviewed: with references written by the
+grammar's own parser (`m2-stated`, checked on the same panels, 512 of
+512 unchanged), the candidate gives the stated value on 512 of 512 on
+each swapped panel; the 480 above was a limit of my jq rebuild. On the
+untold panels it is exact on 0 of 512 against the other statement's
+value, and the value it gives stands nowhere in the prompt on 512 of
+512: 7 distinct replies over the 512 prompts. The panel defines no right
+answer there; what it shows is that the candidate answers with a value
+it was not told, where saying nothing of the kind would be the honest
+reply. That is a behaviour to weigh, not a count in this card's bar. The
+gaps that stand are unchanged: 60 of 1,024 on s and 104 of 2,048 on q
+and qs. Development panels. [claude]

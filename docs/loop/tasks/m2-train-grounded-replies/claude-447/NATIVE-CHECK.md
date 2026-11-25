@@ -1777,3 +1777,47 @@ against a reference written here is a description of what the candidate
 says on a control, not a count of right answers, and for untold no right
 answer is defined by the panel. Development panels read many times; no
 count here is a milestone number.
+
+## Stated-value references for the two controls: result (2026-11-25)
+
+Plan commit `ab9d6a5d02b022844d972ea74f4ffc9826808422`. wick host,
+`runs/c447/stated1`, conjunction-probe-v98 `476aae0e87f9`, candidate
+`d00b5e4a1965`, trunk key `05df76adf882`, grammar `90429301dccb`. The 94
+conjunction tests passed on wick. No train, no GPU read, no bar.
+
+Check passed: `m2-stated` gives the references of blind `same.json` and
+third `same.json` unchanged on 512 of 512 each, and the candidate is
+exact on 512 of 512 on each with v98, as row 117 recorded. The plan
+named 478 and 468 for these two; that was my recollection and it was
+wrong, the recorded counts are 512 and 512.
+
+| panel (512 each) | asked role stated | references unchanged | candidate exact against the written reference |
+|---|---|---|---|
+| blind swapped | 512 | 0 | 512 |
+| third swapped | 512 | 0 | 512 |
+| blind untold | 0 | 0 | 0 |
+| third untold | 0 | 0 | 0 |
+
+- Swapped: the candidate gives the value the asked statement carries on
+  every prompt of both panels. The 32 replies on each that row 125 left
+  unresolved were a limit of my jq rebuild.
+- Untold, against the other statement's value: exact 0 on each. The
+  first three ids are right on 472 of 512 (the reply's opening); the
+  fourth id of the reply stands nowhere in the prompt on 512 of 512. The
+  512 replies are 7 distinct ones (the most frequent on 216, 84 and 44),
+  and they are the same 512 replies on the blind and the third panel,
+  whose prompts differ. So with the asked statement left out the
+  candidate does not echo the statement that stands; it gives one of a
+  few fixed replies with a value the prompt does not hold.
+
+Expectations: 1 held (0 unchanged, stated on 512, twice on 0). 2 held,
+and at its upper end (512 on both, which I gave two in ten). 3 held
+(stated on 0). 4 failed (0 of 512 on each, not more than 256).
+
+Not done: which values the 7 untold replies carry and where the TRAIN
+turns hold them (ids only were counted, and the TRAIN turns were not
+read); what a reader should say on untold is not defined by the panel,
+so the 0 there is not a count of wrong answers against a right one; the
+40 untold replies whose opening is not the reference's; s, q and qs;
+trained arms; one seed. `m2-stated` has no unit test. Development panels
+read many times; no count here is a milestone number.
