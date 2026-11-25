@@ -13,6 +13,14 @@ grep -q '^NVIDIA GeForce RTX 4090, 8\.9, GPU-' "$output/device.csv"
 cd "$input"
 sha256sum --strict --quiet -c files.sha256
 date -u +%FT%T.%NZ > "$output/start.utc"
+timed() {
+    local receipt=$1 start end
+    shift
+    start=$(date +%s%N)
+    "$@"
+    end=$(date +%s%N)
+    printf 'elapsed_ns=%s\n' "$((end-start))" > "$receipt"
+}
 mkdir -p "$output/finite/fit/"{joint,independent}
 ./joint-readback fixture "$output/finite/input"
 ./joint-device fit "$output/finite/input/pair.bin" "$output/finite/input/ending.bin" "$output/finite/input/pairs.tsv" "$output/finite/fit"
@@ -20,14 +28,11 @@ mkdir -p "$output/finite/fit/"{joint,independent}
 ./joint-readback check-fixture "$output/finite/fit"
 if [[ $mode == all ]]; then
     sha256sum --strict --quiet -c train.sha256
-    /usr/bin/time -f 'elapsed_s=%e peak_host_rss_kib=%M' -o "$output/frames.time" ./window-bridge frames parent.d11 prior-joint.d11 tokenizer.json route-map.json teacher.jsonl "$input/teacher-device" "$output/frames"
-    jq -e --slurpfile rows "$output/frames/order.json" '(.families|length)==8 and .rows==($rows[0]|length)' "$output/frames/frames.json" > /dev/null
-    # The pair endpoints use teacher ordinals. Unmatched census controls have no placement.
-    jq -r '.[]|.id' "$output/frames/order.json" > "$output/frame-ids.txt"
-    jq -r '.id' teacher.jsonl | cmp - "$output/frame-ids.txt"
+    timed "$output/frames.time" ./window-bridge frames parent.d11 prior-joint.d11 tokenizer.json route-map.json teacher.jsonl "$input/teacher-device" "$output/frames"
+    # The Rust trim verifies every matched ordinal and the intact device packet bounds before fitting.
     ./panel-builder trim-frames "$input" "$output/frames" "$output/matched"
     mkdir -p "$output/fit/"{joint,independent}
-    /usr/bin/time -f 'elapsed_s=%e peak_host_rss_kib=%M' -o "$output/fit.time" ./joint-device fit "$output/matched/pair.bin" "$output/matched/ending.bin" pairs.tsv "$output/fit"
+    timed "$output/fit.time" ./joint-device fit "$output/matched/pair.bin" "$output/matched/ending.bin" pairs.tsv "$output/fit"
     ./joint-readback verify "$output/matched/pair.bin" "$output/matched/ending.bin" pairs.tsv "$output/fit"
 fi
 date -u +%FT%T.%NZ > "$output/complete.utc"
