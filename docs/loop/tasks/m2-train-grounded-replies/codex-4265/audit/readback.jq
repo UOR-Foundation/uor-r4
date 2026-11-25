@@ -7,7 +7,11 @@ def wrong($gold; $sent):
     | {offset:$position,expected:$gold[$position],emitted:$sent[$position]}) // null;
 def clean_end($ids): $ids[-1]==1 and ([$ids[]|select(.==1)]|length)==1;
 def legacy($steps): [$steps[]? | {id:.words[22],address:.words[21],event:.ordinary_cursor.transition}];
-def learned($steps): [$steps[]? |
+def learned($steps): [range(0; $steps|length) as $i | $steps[$i] |
+  (if $i==0 then [0,4294967295,4294967295,4294967295,4294967295]
+   else $steps[$i-1].words[6:11] end) as $prior |
+  need([.before.completed,.before.recent[0],.before.recent[1],.before.cursor,.before.period]==$prior;
+    "writer predecessor differs from actual preceding emission") |
   need((.words|length)==11 and .words[3]==.candidate.token and .words[4]==.candidate.source;
     "learned writer receipt disagrees with emitted ID or address") |
   {id:.words[3],address:.words[4],kind:.words[0],end:.words[5],completed:.words[6],

@@ -25,3 +25,19 @@ All three splits have distinct fact-pair head IDs across 32 fact pairs. Each pai
 The ordinary signed parent's first response to `Hello.` is “You live in hurt dangerous agreed learned th veil disgust attic.” Its generated IDs, including EOS, are `[617,2097,315,896,1843,1251,694,312,3387,3017,3684,16,1]`. TRAIN uses the resulting actual history. During evaluation the executing client supplies its own first response and the evaluator compares the actual second prompt to those generated IDs. The conversation evaluation scores the second turn.
 
 Pre-exposure controls used one TRAIN action pair plus the actual signed greeting. They verified authenticated trajectories, exact visible replies with no source, an equal-ID read from the wrong address, a genuine early EOS, losing an initially exact stop on retry, and rejection of a falsely claimed EOS, duplicate EOS, contradictory physical source, and stale history. Capture and grading remain separate processes. The capture receives two literal user messages and reads the prescribed D11 and tokenizer. The grade process cross-checks raw emitted words, current-user ranges, physical tape, cursor acquisition and release, and actual EOS against the references. [Panel, procedure and data contract](README.md)
+
+## Signed ordinary parent
+
+The signed ordinary parent reached the second turn in all 544 conversations. Plain and traced transcripts agreed on every input after removal of diagnostics. Twenty traced replays matched byte for byte. The combined `grades/stock/stock.sha256` digest is `c682fbebbb9cfb91f2893fc18dc4deb15ca10df60fdc341e1257978518fde7c3`.
+
+| Cohort | Issued | First exact | Returned exact | Actual retries |
+|---|---:|---:|---:|---:|
+| Retained regressions | 16 | 16 | 16 | 12 |
+| Historical stops | 16 | 0 | 0 | 16 |
+| Primary fresh action | 256 | 0 | 0 | 256 |
+| Fresh requested role order | 128 | 0 | 0 | 128 |
+| Spent prior comparison | 128 | 0 | 0 | 128 |
+
+On the primary panel the signed parent achieved zero of 128 complete action pairs. On role transfer it achieved zero of 64 complete requested-order pairs and zero of 64 pairs with both correct openings on return. Neither new panel had a reply that reached the expected third period. Both new panels hit the token cap on every returned reply. The most frequent first returned error was token 259 in place of 435 at offset 2: all 256 primary replies and all 64 job-first requested-role replies. The 64 requested-home-first replies first diverged at offset 0, with token 2997 in place of 617. The 256 cold plain processes together used 161.90 seconds of user CPU and 56.86 seconds of system CPU, with a maximum resident set of 916,992 KiB. The complete primary capture took 112.710 seconds of wall time with four workers and included plain, traced and four traced replay processes.
+
+The final ordinary executable `abbf1725677aca8fbd0bf590c2970ff622ff4397fc8a2ccd2ffc34a767fce09e` reproduced all 16 signed regressions on the parent D11. Plain and traced stdout, stderr and exit codes, the four traced replays, raw JSONL and independent row and summary grades were byte-identical. The Wick comparison manifest `comparison-stock-final/comparison.sha256` has digest `b3dbfb883104baadd64b690be7df668f6c11ba5ec9f41fed33b803f1cb302d7a`. [Parent compatibility replay](compare-parent-wick.sh)

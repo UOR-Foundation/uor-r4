@@ -14,6 +14,13 @@ for name in good no_source rival early_eos lost_stop bogus_eos extra_eos false_c
         *) test "$code" -eq 0 && test "$(wc -l < "$out/$name.jsonl")" -eq 2 ;;
     esac
 done
+jq -c '.record.turns[1].role_action_trace.steps[0].before.completed=3' \
+    "$controls/good.jsonl" > "$out/stale-before.jsonl"
+if jq -nc --slurpfile refs "$controls/reference.json" -f "$recipe/readback.jq" \
+       "$out/stale-before.jsonl" > "$out/stale-before.readback" 2> "$out/stale-before.stderr"; then
+    exit 1
+fi
+rg -q 'writer predecessor differs' "$out/stale-before.stderr"
 jq -sen --slurpfile good "$out/good.jsonl" --slurpfile unbound "$out/no_source.jsonl" \
     --slurpfile rival "$out/rival.jsonl" --slurpfile short "$out/early_eos.jsonl" \
     --slurpfile retry "$out/lost_stop.jsonl" '
