@@ -1518,6 +1518,17 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
     let shifted_count = counted(gpu.iter().map(|read| &read.reply).collect(), &shifted);
     let [host_words, gpu_words, host_ids, gpu_ids] = hashes;
     let equal = differ == [0; 3] && status[1] == 0 && status[2] == 0;
+    // What of the trunk the tables hold, and the control over them.
+    let trunk_keys = serde_json::json!({
+        "forms_keyed_by_one_trunk_frame": flat.frame,
+        "forms_keyed_by_a_trunk_code_a_kept_id": flat.trunk,
+        "reply_so_far_keyed_by_a_trunk_frame": flat.framed_history,
+        "reply_so_far_coded_an_id": !flat.history_codes.is_empty(),
+        "tail_coded": !flat.tail_codes.is_empty(),
+        "pointer_word_coded": !flat.word_codes.is_empty(),
+        "trunk_tables_turned_in_the_control": turned_tables,
+        "control_prompts_differ_with_trunk_tables_turned": turned_differs,
+    });
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-read/1",
         "reader_sha256": hex({ let mut hash = Sha256::new(); hash.update(&file); hash }),
@@ -1544,14 +1555,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "host_ladder_steps": host_ladder_steps,
         "gpu_ladder_steps": gpu_ladder_steps,
         "control_prompts_differ_with_pair_trust_swapped": swapped_differs,
-        "forms_keyed_by_one_trunk_frame": flat.frame,
-        "forms_keyed_by_a_trunk_code_a_kept_id": flat.trunk,
-        "reply_so_far_keyed_by_a_trunk_frame": flat.framed_history,
-        "reply_so_far_coded_an_id": !flat.history_codes.is_empty(),
-        "tail_coded": !flat.tail_codes.is_empty(),
-        "pointer_word_coded": !flat.word_codes.is_empty(),
-        "trunk_tables_turned_in_the_control": turned_tables,
-        "control_prompts_differ_with_trunk_tables_turned": turned_differs,
+        "trunk_keys": trunk_keys,
         "first_difference": first,
         "host_words_sha256": hex(host_words),
         "gpu_words_sha256": hex(gpu_words),
