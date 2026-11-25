@@ -1404,3 +1404,127 @@ fn embedded_uorknc03_deployment_streaming_roundtrip_parity_and_refusal() {
 
     let _ = fs::remove_dir_all(&dir);
 }
+
+#[cfg(feature = "p1-count-serving")]
+#[test]
+fn uors3t01_e8_parity_starling_miss_equal_byte_arms_and_refusals() {
+    use uor_r4_count_runtime::s3_state::{
+        build_equal_byte_s3_table, e8_root_coords_2x, e8_root_neighbours_56, e8_snap_240,
+        output_pick_score_q16, starling_k_neighbours, S3AddressArm, S3HitKind, S3StateTable,
+        S3_Q48_ONE, S3_VOCABULARY,
+    };
+    use uor_r4_integer::fbs_address::{e8_cell, ADDRESS_SHARED_BLOCKS};
+
+    // 1. Bit-exact Conway-Sloane E8 parity against uor_r4_integer::fbs_address::e8_cell
+    // across all 12 shared boundary blocks and 10,000 deterministic pseudo-random blocks.
+    for block in &ADDRESS_SHARED_BLOCKS {
+        assert_eq!(u32::from(e8_snap_240(block)), e8_cell(block));
+    }
+    let mut rng = 0xD85_5300_2026_1125u64;
+    for round in 0..10_000 {
+        let range = match round % 3 {
+            0 => i64::from(u16::MAX),
+            1 => 1i64 << 20,
+            _ => 9i64,
+        };
+        let mut block = [0i32; 8];
+        for dst in &mut block {
+            rng = rng.wrapping_add(0x9E37_79B9_7F4A_7C15);
+            let mut z = rng;
+            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+            let v = z ^ (z >> 31);
+            *dst = ((v % (range as u64 + 1)) as i64 - range / 2) as i32;
+        }
+        assert_eq!(u32::from(e8_snap_240(&block)), e8_cell(&block));
+    }
+
+    // 2. UORS3T01 round-trip, Starling miss read, output Pick expert, and equal-byte arms.
+    let mut token_roots = [0u8; S3_VOCABULARY];
+    for (i, slot) in token_roots.iter_mut().enumerate() {
+        *slot = (i * 7 % 240) as u8;
+    }
+    let train_sha = [0xA5u8; 32];
+    let blk_a = ADDRESS_SHARED_BLOCKS[1];
+    let blk_b = ADDRESS_SHARED_BLOCKS[2];
+    let ra = e8_snap_240(&blk_a);
+    let nb = e8_root_neighbours_56(ra).unwrap()[0];
+    let nb_coords = e8_root_coords_2x(nb).unwrap();
+    let mut blk_a_miss = [0i32; 8];
+    for (dst, (&orig, &alt)) in blk_a_miss
+        .iter_mut()
+        .zip(blk_a.iter().zip(nb_coords.iter()))
+    {
+        *dst = orig / 8 + i32::from(alt) * 32_768;
+    }
+    assert!(
+        starling_k_neighbours(&blk_a_miss, e8_snap_240(&blk_a_miss), 7)
+            .unwrap()
+            .contains(&ra)
+    );
+
+    let obs = [
+        (&blk_a, &blk_b, &[0u16, 10][..], 50u16),
+        (&blk_a, &blk_b, &[0u16, 10][..], 50u16),
+        (&blk_a, &blk_b, &[0u16, 11][..], 50u16),
+        (&blk_a_miss, &blk_b, &[0u16, 12][..], 60u16),
+    ];
+    let budget = 72 + 4096 + 128;
+    for arm in [
+        S3AddressArm::E8Product,
+        S3AddressArm::TokenContext { k: 6 },
+        S3AddressArm::RandomTransport { seed: 42 },
+        S3AddressArm::SplitMixPrefix { seed: 42 },
+    ] {
+        let bytes = build_equal_byte_s3_table(arm, train_sha, token_roots, &obs, budget).unwrap();
+        assert!(bytes.len() <= budget);
+        let decoded =
+            S3StateTable::from_bytes(&bytes, train_sha, Sha256::digest(&bytes).into()).unwrap();
+        assert_eq!(decoded.arm(), arm);
+    }
+
+    let full_e8 = build_equal_byte_s3_table(
+        S3AddressArm::E8Product,
+        train_sha,
+        token_roots,
+        &obs[..3],
+        8192,
+    )
+    .unwrap();
+    let table =
+        S3StateTable::from_bytes(&full_e8, train_sha, Sha256::digest(&full_e8).into()).unwrap();
+    let exact = table.lookup_q48(&blk_a, &blk_b, &[0, 10], 50).unwrap();
+    assert_eq!(exact.hit_kind, S3HitKind::ExactPrimary);
+    assert_eq!(exact.mass_q48, S3_Q48_ONE);
+    assert_eq!(
+        exact.output_pick_q16,
+        output_pick_score_q16(exact.predicted_root, token_roots[50]).unwrap()
+    );
+    let starling = table.lookup_q48(&blk_a_miss, &blk_b, &[0, 99], 50).unwrap();
+    assert_eq!(starling.hit_kind, S3HitKind::StarlingMiss);
+    assert_eq!(starling.mass_q48, S3_Q48_ONE);
+
+    // 3. Six planted fail-closed refusals.
+    assert!(S3StateTable::from_bytes(&full_e8, train_sha, [0u8; 32]).is_err());
+    assert!(
+        S3StateTable::from_bytes(&full_e8, [0u8; 32], Sha256::digest(&full_e8).into()).is_err()
+    );
+    let mut bad_magic = full_e8.clone();
+    bad_magic[0] ^= 1;
+    assert!(
+        S3StateTable::from_bytes(&bad_magic, train_sha, Sha256::digest(&bad_magic).into()).is_err()
+    );
+    let mut trailing = full_e8.clone();
+    trailing.push(0);
+    assert!(
+        S3StateTable::from_bytes(&trailing, train_sha, Sha256::digest(&trailing).into()).is_err()
+    );
+    let mut bad_root = full_e8.clone();
+    bad_root[72] = 240;
+    assert!(
+        S3StateTable::from_bytes(&bad_root, train_sha, Sha256::digest(&bad_root).into()).is_err()
+    );
+    let mut trunc = full_e8.clone();
+    trunc.pop();
+    assert!(S3StateTable::from_bytes(&trunc, train_sha, Sha256::digest(&trunc).into()).is_err());
+}
