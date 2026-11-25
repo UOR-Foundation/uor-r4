@@ -39,6 +39,10 @@ pub use rival_admission::pack_rival_admission;
 mod question_reader;
 #[cfg(feature = "reader-serving")]
 pub use question_reader::pack_question_reader;
+#[cfg(feature = "reader-serving")]
+mod action_reader;
+#[cfg(feature = "reader-serving")]
+pub use action_reader::{pack_role_action, RoleActionBinding};
 
 /// Container magic (`UORLUT01`).
 pub const MAGIC: &[u8; 8] = b"UORLUT01";
@@ -1231,6 +1235,8 @@ pub struct IntegerDiscreteModel {
     /// The saved question reader (conjunction rows) this artifact carries.
     #[cfg(feature = "reader-serving")]
     question_reader: Option<question_reader::Carried>,
+    #[cfg(feature = "reader-serving")]
+    role_action: Option<action_reader::Carried>,
     assertion_arm: Option<crate::relation_retrieval::Arm>,
     tokenizer_sha256: Option<String>,
     shape: DiscreteLutShape,
@@ -1960,6 +1966,10 @@ impl IntegerDiscreteModel {
             return rival_admission::read(bytes, encoded_header, end_header, allow_role);
         }
         #[cfg(feature = "reader-serving")]
+        if schema == action_reader::SCHEMA {
+            return action_reader::read(bytes, encoded_header, end_header, allow_role);
+        }
+        #[cfg(feature = "reader-serving")]
         if schema == question_reader::SCHEMA {
             return question_reader::read(bytes, encoded_header, end_header, allow_role);
         }
@@ -2550,6 +2560,8 @@ impl IntegerDiscreteModel {
             pair_rank: None,
             #[cfg(feature = "reader-serving")]
             question_reader: None,
+            #[cfg(feature = "reader-serving")]
+            role_action: None,
             assertion_arm: None,
             tokenizer_sha256: header.tokenizer_sha256,
             shape: header.shape,
@@ -2625,6 +2637,10 @@ impl IntegerDiscreteModel {
 
     /// Schema of the artifact loaded by this instance.
     pub fn artifact_schema(&self) -> &'static str {
+        #[cfg(feature = "reader-serving")]
+        if self.role_action.is_some() {
+            return action_reader::SCHEMA;
+        }
         if let Some(bindings) = self.pair_rank_bindings() {
             return bindings.geometry.schema();
         }

@@ -262,25 +262,46 @@ impl CursorInput<'_> {
     pub(super) fn is_sentence_end(&self, token: u32) -> bool {
         token == self.period || self.other_sentence_ends.contains(&token)
     }
+
+    /// Read the successor of the last physical emission inside its original
+    /// current-user span. The prompt ends before this reply's first token.
+    pub fn next_in_span(
+        &self,
+        prompt: &[u32],
+        previous: (usize, u32),
+        period: usize,
+    ) -> Option<(usize, u32)> {
+        let (last_source, last_token) = previous;
+        if last_source >= period
+            || !self.user_content.contains(&last_source)
+            || !self.user_content.contains(&period)
+            || prompt.get(last_source) != Some(&last_token)
+            || prompt.get(period) != Some(&self.period)
+        {
+            return None;
+        }
+        let source = last_source + 1;
+        let token = *prompt.get(source)?;
+        (source == period || !self.is_sentence_end(token)).then_some((source, token))
+    }
 }
 
 impl Claim {
     fn next(self, input: &CursorInput<'_>, at: &Place<'_>) -> Option<Named> {
-        if at.cursor != Some(self.last)
-            || self.last < at.floor
-            || self.last >= self.period
-            || self.period >= at.start
-            || !input.user_content.contains(&self.last)
-            || !input.user_content.contains(&self.period)
-            || at.tokens.get(self.period) != Some(&input.period)
-            || at.tokens.get(at.start..)?.last() != at.tokens.get(self.last)
-        {
+        if at.cursor != Some(self.last) || self.last < at.floor {
             return None;
         }
-        let next = Entry::Next.name(at)?;
-        let source = next.source?;
-        (source <= self.period && (source == self.period || !input.is_sentence_end(next.token)))
-            .then_some(next)
+        let emitted = *at.tokens.get(at.start..)?.last()?;
+        let (source, token) = input.next_in_span(
+            at.tokens.get(..at.start)?,
+            (self.last, emitted),
+            self.period,
+        )?;
+        Some(Named {
+            by: Entry::Next,
+            source: Some(source),
+            token,
+        })
     }
 }
 
@@ -425,6 +446,44 @@ mod tests {
             source: Some(source),
             by: Entry::Next,
         }
+    }
+
+    #[test]
+    fn stored_source_witness_reaches_only_its_original_period() {
+        let bounds = input();
+        assert_eq!(
+            bounds.next_in_span(&PROMPT, (SOURCE_FIRST, FIRST), SOURCE_PERIOD),
+            Some((SOURCE_SECOND, SECOND))
+        );
+        assert_eq!(
+            bounds.next_in_span(&PROMPT, (SOURCE_SECOND, SECOND), SOURCE_PERIOD),
+            Some((SOURCE_PERIOD, PERIOD))
+        );
+        assert_eq!(
+            bounds.next_in_span(&PROMPT, (SOURCE_PERIOD, PERIOD), SOURCE_PERIOD),
+            None
+        );
+        assert_eq!(
+            bounds.next_in_span(&PROMPT, (SOURCE_FIRST, DECOY), SOURCE_PERIOD),
+            None
+        );
+        assert_eq!(bounds.next_in_span(&PROMPT, (3, FIRST), 5), None);
+        assert_eq!(
+            bounds.next_in_span(&PROMPT, (SOURCE_SECOND, SECOND), 16),
+            None
+        );
+        assert_eq!(
+            bounds.next_in_span(&PROMPT, (SOURCE_FIRST, FIRST), SOURCE_SECOND),
+            None
+        );
+        assert_eq!(
+            bounds.next_in_span(
+                &PROMPT[..SOURCE_PERIOD],
+                (SOURCE_FIRST, FIRST),
+                SOURCE_PERIOD
+            ),
+            None
+        );
     }
 
     #[test]

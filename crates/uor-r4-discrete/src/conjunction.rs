@@ -47,6 +47,7 @@ mod ordinary_role;
 pub mod saved;
 pub mod trained;
 pub use ordinary::{ReaderReply, ReaderSelection, ReaderTurn};
+pub use ordinary_cursor::CursorInput;
 #[cfg(feature = "home-release-dev")]
 pub use ordinary_job_anchor::FirstJobAnchorPolicy;
 #[cfg(feature = "home-release-dev")]
@@ -55,6 +56,12 @@ pub use ordinary_release::{
 };
 #[cfg(not(feature = "home-release-dev"))]
 pub use ordinary_release_disabled::{HomeActionPolicy, HomeWords};
+
+/// Commit the chosen integer ID, including an emitted end token.
+pub fn write_token(output: &mut Vec<u32>, token: u32, eos: u32) -> bool {
+    output.push(token);
+    token == eos
+}
 
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(format!("conjunction: {}", message.into()))
@@ -1966,8 +1973,7 @@ impl Asked {
             }
             cursor = named.source;
             history.push(named.token, cursor);
-            tokens.push(named.token);
-            if named.token == self.eos {
+            if write_token(&mut tokens, named.token, self.eos) {
                 #[cfg(feature = "home-release-dev")]
                 {
                     repeat_end = "eos";

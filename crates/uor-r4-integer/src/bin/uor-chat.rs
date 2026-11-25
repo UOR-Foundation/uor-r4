@@ -24,6 +24,8 @@ use uor_r4_integer::model::{IntegerModel, IntegerSession, IntegerStep};
 use uor_r4_integer::openai::OpenAiServing;
 use uor_r4_integer::pair_experts::{Check, PairExperts, Ratio, Setting, Verdict};
 use uor_r4_integer::paired_role::{DetachedWordSites, RequestedReplayArm, RoleSpan};
+#[cfg(feature = "reader-serving")]
+use uor_r4_integer::role_action;
 use uor_r4_integer::sampling::SamplePolicy;
 use uor_r4_integer::stack::{
     is_dialogue_query, recall_from_dialogue, ContentReadout, CopyRule, IntegerStackModel,
@@ -40,7 +42,7 @@ use uor_r4_reader_runtime::conjunction::{
     ThirdReleasePolicy,
 };
 #[cfg(feature = "reader-serving")]
-use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderSelection, ReaderTurn};
+use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderReply, ReaderSelection, ReaderTurn};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -2383,6 +2385,17 @@ fn question_reader_turn(
     } else {
         None
     };
+    let (period, other_sentence_ends) = reader_punctuation(tokenizer)?;
+    let turn = ReaderTurn {
+        user_content: start..(suffix_start + range.end),
+        period,
+        other_sentence_ends,
+    };
+    Ok((Some(turn), home_words))
+}
+
+#[cfg(feature = "reader-serving")]
+fn reader_punctuation(tokenizer: &ByteBpeTokenizer) -> Result<(u32, [u32; 2])> {
     let punctuation = |text: &str| -> Result<u32> {
         let ids = tokenizer.encode(text);
         match ids.as_slice() {
@@ -2392,12 +2405,73 @@ fn question_reader_turn(
             ))),
         }
     };
-    let turn = ReaderTurn {
-        user_content: start..(suffix_start + range.end),
-        period: punctuation(".")?,
-        other_sentence_ends: [punctuation("?")?, punctuation("!")?],
-    };
-    Ok((Some(turn), home_words))
+    Ok((punctuation(".")?, [punctuation("?")?, punctuation("!")?]))
+}
+
+#[cfg(feature = "reader-serving")]
+struct DiscreteTextFrame<'a> {
+    tokenizer: &'a ByteBpeTokenizer,
+    protocol: &'a DialogueProtocol,
+    user: std::ops::Range<usize>,
+}
+
+#[cfg(feature = "reader-serving")]
+fn discrete_reader_reply(
+    cli: &CliArgs,
+    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
+    prompt: &[u32],
+    limit: usize,
+    text: Option<DiscreteTextFrame<'_>>,
+    frame: Option<&ReaderTurn>,
+    home_words: Option<&HomeWords>,
+) -> Result<(ReaderReply, Option<role_action::Trace>)> {
+    let mut action_trace = None;
+    if let Some(text) = text.as_ref().filter(|_| model.role_action().is_some()) {
+        if cli.protocol != 2 || cli.question_reader_selection != ReaderSelection::Saved {
+            return Err(IntegerError::Invalid(
+                "role action artifacts use ordinary reader selection and literal dialogue protocol 2".into(),
+            ));
+        }
+        let (period, other_sentence_ends) = reader_punctuation(text.tokenizer)?;
+        let turn = role_action::Turn {
+            prompt,
+            user_content: text.user.clone(),
+            period,
+            other_sentence_ends,
+            eos: text.protocol.eos_id,
+        };
+        let action = model.role_action_reply(&turn, limit, cli.question_reader_trace)?;
+        action_trace = action.trace;
+        if !action.tokens.is_empty() || limit == 0 {
+            let reply = ReaderReply {
+                tokens: action.tokens,
+                trace: None,
+            };
+            return Ok((reply, action_trace));
+        }
+        if let Some(trace) = &mut action_trace {
+            trace.fallback = true;
+        }
+    }
+    let reply = model.question_reply_with_home_source(
+        prompt,
+        limit,
+        cli.question_reader_selection,
+        cli.question_reader_trace,
+        frame,
+        home_words,
+    )?;
+    if let (Some(trace), Some(text)) = (&mut action_trace, text) {
+        trace.retries = u32::from(
+            reply.trace.as_ref().is_some_and(|data| !data["retry"].is_null()),
+        );
+        trace.stop = reader_stop(
+            reply.tokens.last() == Some(&text.protocol.eos_id),
+            reply.tokens.len(),
+            limit,
+        );
+    }
+    Ok((reply, action_trace))
 }
 
 #[cfg(feature = "reader-serving")]
@@ -2442,6 +2516,9 @@ fn run_discrete_question_script(
     for turn in &script.turns {
         let has_history = completed_turns > 0;
         let (suffix, range) = encoder.encode_user_prefix_with_range(&turn.user, has_history);
+        let user = range.as_ref().map_or(0..0, |range| {
+            (history.len() + range.start)..(history.len() + range.end)
+        });
         let (frame, home_words) = question_reader_turn(
             cli.question_reader_selection,
             &tokenizer,
@@ -2455,11 +2532,16 @@ fn run_discrete_question_script(
                 "discrete script exceeds model context".into(),
             ));
         }
-        let response = model.question_reply_with_home_source(
+        let (response, action_trace) = discrete_reader_reply(
+            cli,
+            model,
             &history,
             cli.max_tokens,
-            cli.question_reader_selection,
-            cli.question_reader_trace,
+            Some(DiscreteTextFrame {
+                tokenizer: &tokenizer,
+                protocol: &protocol,
+                user,
+            }),
             frame.as_ref(),
             home_words.as_ref(),
         )?;
@@ -2476,6 +2558,9 @@ fn run_discrete_question_script(
         if let Some(trace) = response.trace {
             record["question_reader_trace"] = trace;
         }
+        if let Some(trace) = action_trace {
+            record["role_action_trace"] = serde_json::to_value(trace)?;
+        }
         transcript.push(record);
         if visible.is_none() {
             break;
@@ -2483,19 +2568,21 @@ fn run_discrete_question_script(
         history.extend(reply);
         completed_turns += 1;
     }
-    println!(
-        "{}",
-        serde_json::to_string_pretty(&serde_json::json!({
-            "schema": "uor-r4.uor-chat-discrete-script/1",
-            "artifact_sha256": model.artifact_sha256(),
-            "question_reader_sha256": reader_sha,
-            "tokenizer_sha256": digest,
-            "protocol": protocol.schema,
-            "requested_turns": script.turns.len(),
-            "completed_turns": completed_turns,
-            "turns": transcript,
-        }))?
-    );
+    let mut record = serde_json::json!({
+        "schema": "uor-r4.uor-chat-discrete-script/1",
+        "artifact_sha256": model.artifact_sha256(),
+        "question_reader_sha256": reader_sha,
+        "tokenizer_sha256": digest,
+        "protocol": protocol.schema,
+        "requested_turns": script.turns.len(),
+        "completed_turns": completed_turns,
+        "turns": transcript,
+    });
+    if let Some(digest) = model.role_action_sha256() {
+        record["role_action_sha256"] = digest.into();
+        record["model_schema"] = model.artifact_schema().into();
+    }
+    println!("{}", serde_json::to_string_pretty(&record)?);
     Ok(())
 }
 
@@ -2594,6 +2681,8 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let mut reader_turn = None;
     #[cfg(feature = "reader-serving")]
     let mut home_words = None;
+    #[cfg(feature = "reader-serving")]
+    let mut action_user = 0..0;
     let encoded;
     let prompt = if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
         let bytes = std::fs::read(path)?;
@@ -2607,6 +2696,9 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             .encode_user_prefix_with_range(text, false);
         #[cfg(feature = "reader-serving")]
         {
+            action_user = _range.as_ref().map_or(0..0, |range| {
+                (1 + range.start)..(1 + range.end)
+            });
             (reader_turn, home_words) = question_reader_turn(
                 cli.question_reader_selection,
                 &tokenizer,
@@ -2703,19 +2795,25 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     #[cfg(not(feature = "reader-serving"))]
     let mut generated_ids = Vec::with_capacity(decode_tokens);
     #[cfg(feature = "reader-serving")]
-    let (decode_tokens, mut generated_ids, question_reader_trace) = if carried_question_reply {
-        let response = model.question_reply_with_home_source(
-            prompt,
-            decode_tokens,
-            cli.question_reader_selection,
-            cli.question_reader_trace,
-            reader_turn.as_ref(),
-            home_words.as_ref(),
-        )?;
-        (0, response.tokens, response.trace)
-    } else {
-        (decode_tokens, Vec::with_capacity(decode_tokens), None)
-    };
+    let (decode_tokens, mut generated_ids, question_reader_trace, role_action_trace) =
+        if carried_question_reply {
+            let (response, action_trace) = discrete_reader_reply(
+                cli,
+                &model,
+                prompt,
+                decode_tokens,
+                text_mode.as_ref().map(|(tokenizer, protocol, _)| DiscreteTextFrame {
+                    tokenizer,
+                    protocol,
+                    user: action_user,
+                }),
+                reader_turn.as_ref(),
+                home_words.as_ref(),
+            )?;
+            (0, response.tokens, response.trace, action_trace)
+        } else {
+            (decode_tokens, Vec::with_capacity(decode_tokens), None, None)
+        };
     let mut count_masses = Vec::new();
     #[cfg(feature = "p1-count-serving")]
     let mut p1_steps = Vec::new();
@@ -2916,6 +3014,17 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     #[cfg(feature = "reader-serving")]
     if let Some(trace) = question_reader_trace {
         record["question_reader_trace"] = trace;
+    }
+    #[cfg(feature = "reader-serving")]
+    if let Some(digest) = model.role_action_sha256() {
+        record["role_action_sha256"] = digest.into();
+        if carried_question_reply && text_mode.is_some() {
+            record["decoding"] = "greedy carried role action reader with ordinary parent fallback".into();
+        }
+    }
+    #[cfg(feature = "reader-serving")]
+    if let Some(trace) = role_action_trace {
+        record["role_action_trace"] = serde_json::to_value(trace)?;
     }
     if let Some((tokenizer, protocol, digest)) = text_mode {
         let visible = generated_ids.strip_suffix(&[protocol.eos_id]);
