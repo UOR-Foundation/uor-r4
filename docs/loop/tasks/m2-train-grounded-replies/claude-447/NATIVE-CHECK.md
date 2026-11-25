@@ -1224,3 +1224,69 @@ not run on them, so no arm here is a candidate until both are; one seed of
 trunk tables; development panels read many times, no count here is a
 milestone number; `with_reach` has no unit test beyond the byte check of
 `base`; training time and file size are reported, not bounded.
+
+## A reader trained with wider pointer limits: result (2026-11-25)
+
+Plan and source `5a782b3d9f7f861f5bc661ac2846242863bc4304`. wick host,
+conjunction-probe-v94 `118f2f31211a` (94 conjunction tests pass with cuda),
+`reader-save` and `reader-replies` (limit 48), folder `runs/c447/wide1`.
+No GPU read, no bar. The check passed: `base` is byte-equal to the
+candidate file (`d00b5e4a1965`) and its thirteen exact counts equal the
+candidate's.
+
+Exact replies of 512 a panel:
+
+| panel | base (16 back, 4 ahead) | a10 (16, 10) | b64 (64, 4) | a10b64 (64, 10) |
+|---|---|---|---|---|
+| m2-reply512 | 512 | 512 | 512 | 512 |
+| blind same | 512 | 512 | 512 | 512 |
+| third same | 512 | 512 | 512 | 512 |
+| blind s | 19 | 19 | 23 | 24 |
+| third s | 41 | 46 | 59 | 50 |
+| blind swapped | 0 | 0 | 0 | 0 |
+| third swapped | 0 | 0 | 0 | 0 |
+| blind untold | 0 | 0 | 0 | 0 |
+| third untold | 0 | 0 | 0 | 0 |
+| blind q | 76 | 76 | 76 | 76 |
+| third q | 16 | 16 | 16 | 16 |
+| blind qs | 11 | 11 | 11 | 11 |
+| third qs | 1 | 1 | 1 | 1 |
+
+| arm | file | rows in memory | rows saved | bytes | TRAIN replies with an empty read | train ms |
+|---|---|---|---|---|---|---|
+| base | `d00b5e4a1965` | 494,733 | 376,192 | 37,440,114 | 3,578 | 7,489 |
+| a10 | `2e45d685d772` | 513,912 | 385,038 | 38,383,694 | 3,217 | 9,306 |
+| b64 | `aef0ccb5335f` | 496,498 | 375,925 | 37,971,620 | 3,578 | 9,079 |
+| a10b64 | `a199a204a52e` | 536,568 | 392,850 | 39,299,878 | 3,217 | 10,906 |
+
+Wider limits do not move swapped at all, and move s by at most 18 of 512
+(third s, `b64`). Why, from `slot-trace` of `a10b64` on blind swapped
+and blind s: on swapped the id at the fourth place is still named by
+shared next 318, own copy 156, own next 22, own pointer 16, and on all 512
+neither the answering row nor any other row read holds a slot that names
+the right id. The wider pointers were not written into those rows. In
+TRAIN a row gains reads only at a target none of its slots named
+(`HeldRow`'s add returns once a read slot hit); on the turns TRAIN told,
+the next or copy read of those rows is right, so no pointer is ever added
+beside it, whatever its reach. On blind s the first wrong id is named by a
+token slot on 286 and the ladder on 202 (candidate 212 and 281), no row
+read holds the right id but the 40 at place 0, and no row is read at all
+on 158.
+
+So row 120's finding stands as a necessary condition only: the right id
+is out of reach of the pointers TRAIN writes, and putting it in reach
+changes nothing on swapped because TRAIN never writes a pointer where a
+next or copy read already answers.
+
+Expectations: 1 failed (`a10b64` exact on 0 of 1,024 swapped, not more
+than 100). 2 failed (`a10b64` 74 of 1,024 on s against the candidate's
+60, a gain of 14, not more than 50; the best arm is `b64` with 82). 3
+held (no arm loses a reply on m2-reply512 or a same panel). 4 held.
+
+Not done: no arm was trained where a row also gains the reads that name a
+target a read slot already named (the `explain` read choice adds reads
+only where token slots alone named it); no GPU train or GPU read of a wide
+arm, the GPU train kernel keeps 16 and 4; the s gains were not traced by
+reply; one seed of trunk tables; `with_reach` has no unit test beyond the
+byte check. Development panels read many times; no count here is a
+milestone number and no arm is a candidate.

@@ -218,3 +218,13 @@ has its anchor 16 or more back (the rest but 14 and 6). On the same
 panels, where the candidate is right, the value is within reach on 508 of
 512. No reader with wider limits was trained; whether that helps and what
 it costs is not known. Development panels. [claude]
+
+After the owner's "Train wider limits" (row 121), no line above was
+changed. For the approver, not reviewed: readers trained on the host with
+pointers reaching 10 places ahead, 64 question tokens back, or both, are
+exact on 0 of 1,024 swapped replies, as the candidate is, and on at most 82
+of 1,024 s replies against its 60; none loses a reply on m2-reply512 or a
+same panel. The reach of row 120 is a necessary condition only: TRAIN
+writes a pointer into a row only at a target none of its slots named, and
+where a next or copy read already answers none is written. No wide arm is
+a candidate (no GPU train or read of one). Development panels. [claude]
