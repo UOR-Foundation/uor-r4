@@ -19,6 +19,8 @@ p1-count-serving = ["serving-wasm", "dep:uor-r4-count-runtime"]
 # Carry the discrete crate's saved question reader (conjunction rows) in a D11
 # artifact and answer from it with the reader's own source (claude-443).
 reader-serving = ["serving-wasm", "dep:uor-r4-reader-runtime"]
+# Explicit development build for the experimental ordinary home-release action.
+home-release-dev = ["reader-serving", "uor-r4-reader-runtime/home-release-dev"]
 # Serve the preserved D11 integer/stack runtime to WebAssembly (#1172). The
 # native qualification graph never selects this feature; with it, the facade's
 # compile_error! stands down and the preserved serving root compiles (see the

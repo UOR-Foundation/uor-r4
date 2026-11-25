@@ -165,6 +165,9 @@ pub(super) fn entry_fields(entry: Entry) -> [u32; 5] {
         ],
         Entry::Next => [3, 0, 0, 0, 0],
         Entry::Copy => [4, 0, 0, 0, 0],
+        // Runtime trace kind only. entry_of deliberately refuses this as a saved row.
+        #[cfg(feature = "home-release-dev")]
+        Entry::PriorOpening => [5, 0, 0, 0, 0],
     }
 }
 
@@ -409,6 +412,10 @@ impl Reader {
     }
 
     /// The same read with user-content coordinates from dialogue serialization.
+    /// A release-action selection returns an empty refusal here because this
+    /// entry point has no tokenizer metadata. The optional trace names the
+    /// refusal. The `home-release-dev` feature and [`Self::reply_with_home_source`]
+    /// are required for release actions.
     pub fn reply_on_turn(
         &self,
         prompt: &[u32],
@@ -417,8 +424,70 @@ impl Reader {
         observe: bool,
         turn: Option<&super::ReaderTurn>,
     ) -> super::ReaderReply {
-        self.asked
-            .reply_selected(&self.ladder, prompt, limit, selection, observe, turn)
+        if selection.home_action().is_some() {
+            let reason = if cfg!(feature = "home-release-dev") {
+                "missing_home_source"
+            } else {
+                "home_release_dev_disabled"
+            };
+            return super::ReaderReply {
+                tokens: Vec::new(),
+                trace: observe.then(|| serde_json::json!({
+                    "schema": "uor-r4.question-reader-trace/1",
+                    "requested_selection": selection,
+                    "refusal": reason,
+                    "first": [],
+                    "retry": null,
+                })),
+            };
+        }
+        self.asked.reply_selected(
+            &self.ladder,
+            prompt,
+            limit,
+            selection,
+            observe,
+            (turn, None),
+        )
+    }
+
+    /// Supplies addressed tokenizer metadata for the development release action.
+    /// All action policies require `home-release-dev` and the exact current-user
+    /// tape and coordinates.
+    pub fn reply_with_home_source(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: super::ReaderSelection,
+        observe: bool,
+        turn: Option<&super::ReaderTurn>,
+        home_words: Option<&super::HomeWords>,
+    ) -> Result<super::ReaderReply> {
+        #[cfg(not(feature = "home-release-dev"))]
+        if selection.home_action().is_some() {
+            return Err(invalid(
+                "home release actions require the home-release-dev Cargo feature",
+            ));
+        }
+        #[cfg(feature = "home-release-dev")]
+        if selection.home_action().is_some() {
+            let (turn, words) = turn.zip(home_words).ok_or_else(|| {
+                invalid("home release action requires current-user tokenizer metadata")
+            })?;
+            if !words.matches_tape(prompt, turn.user_content.clone()) {
+                return Err(invalid(
+                    "home release metadata does not match current-user token addresses",
+                ));
+            }
+        }
+        Ok(self.asked.reply_selected(
+            &self.ladder,
+            prompt,
+            limit,
+            selection,
+            observe,
+            (turn, home_words),
+        ))
     }
 
     /// As [`Reader::reply`], with what named each token.

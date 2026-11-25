@@ -19,6 +19,7 @@ pub enum ReaderSelection {
     VerifiedEntryAndOpening,
     WrongEntry,
     WrongEntryAndOpening,
+    HomeRelease(HomeActionPolicy),
 }
 
 impl ReaderSelection {
@@ -63,11 +64,21 @@ impl ReaderSelection {
         Some(match self {
             Self::VerifiedEntry => ordinary_handoff::Policy::new(true, false, false),
             Self::RetainedOpening => ordinary_handoff::Policy::new(false, true, false),
-            Self::VerifiedEntryAndOpening => ordinary_handoff::Policy::new(true, true, false),
+            Self::VerifiedEntryAndOpening | Self::HomeRelease(_) => {
+                ordinary_handoff::Policy::new(true, true, false)
+            }
             Self::WrongEntry => ordinary_handoff::Policy::new(true, false, true),
             Self::WrongEntryAndOpening => ordinary_handoff::Policy::new(true, true, true),
             _ => return None,
         })
+    }
+
+    /// Explicit development-only action at the combined reader's home release.
+    pub fn home_action(self) -> Option<HomeActionPolicy> {
+        match self {
+            Self::HomeRelease(policy) => Some(policy),
+            _ => None,
+        }
     }
 
     fn uses_role(self) -> bool {
@@ -143,8 +154,12 @@ pub(super) struct Recording<'a> {
     pub opening_forms: Option<&'a [u32]>,
     pub cursor_input: Option<&'a ordinary_cursor::CursorInput<'a>>,
     pub handoff: Option<&'a mut ordinary_handoff::Handoff>,
+    #[cfg(feature = "home-release-dev")]
+    pub home_action: Option<&'a ordinary_release::Prepared<'a>>,
     pub words: Option<&'a mut Vec<u32>>,
     pub steps: Option<&'a mut Vec<Value>>,
+    #[cfg(feature = "home-release-dev")]
+    pub end: Option<&'a mut Option<Value>>,
 }
 
 impl Asked {
@@ -155,7 +170,7 @@ impl Asked {
         limit: usize,
         selection: ReaderSelection,
         observe: bool,
-        turn: Option<&ReaderTurn>,
+        input: (Option<&ReaderTurn>, Option<&HomeWords>),
     ) -> ReaderReply {
         if selection == ReaderSelection::Saved && !observe {
             return ReaderReply {
@@ -163,6 +178,7 @@ impl Asked {
                 trace: None,
             };
         }
+        let turn = input.0;
         let native_forms = self.read_under(prompt, prompt.len());
         let acquired = turn
             .filter(|_| selection.uses_role())
@@ -180,7 +196,13 @@ impl Asked {
                 });
         let mut first = Vec::new();
         let mut retry = Vec::new();
+        #[cfg(feature = "home-release-dev")]
+        let (mut first_end, mut retry_end) = (None, None);
         let mut handoff = selection.handoff().map(ordinary_handoff::Handoff::new);
+        #[cfg(feature = "home-release-dev")]
+        let home_action = selection
+            .home_action()
+            .map(|policy| ordinary_release::Prepared::new(policy, input.1));
         let (tokens, missed) =
             if forms.is_empty() && opening_forms.is_none_or(|forms| forms.is_empty()) {
                 let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);
@@ -210,8 +232,12 @@ impl Asked {
                         opening_forms,
                         cursor_input: cursor_input.as_ref(),
                         handoff: handoff.as_mut(),
+                        #[cfg(feature = "home-release-dev")]
+                        home_action: home_action.as_ref(),
                         words: None,
                         steps: observe.then_some(&mut first),
+                        #[cfg(feature = "home-release-dev")]
+                        end: observe.then_some(&mut first_end),
                     },
                 );
                 if missed {
@@ -229,8 +255,12 @@ impl Asked {
                             opening_forms,
                             cursor_input: cursor_input.as_ref(),
                             handoff: handoff.as_mut(),
+                            #[cfg(feature = "home-release-dev")]
+                            home_action: home_action.as_ref(),
                             words: None,
                             steps: observe.then_some(&mut retry),
+                            #[cfg(feature = "home-release-dev")]
+                            end: observe.then_some(&mut retry_end),
                         },
                     );
                     (reply, true)
@@ -253,6 +283,10 @@ impl Asked {
             }
             if let Some(handoff) = handoff {
                 trace["home_handoff"] = handoff.observation(&tokens);
+            }
+            #[cfg(feature = "home-release-dev")]
+            if first_end.is_some() || retry_end.is_some() {
+                trace["home_release_no_read"] = json!({ "first": first_end, "retry": retry_end });
             }
             trace
         });

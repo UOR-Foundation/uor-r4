@@ -10,7 +10,7 @@
 use super::*;
 use std::sync::Arc;
 use uor_r4_reader_runtime::conjunction::saved::Reader;
-use uor_r4_reader_runtime::conjunction::{ReaderReply, ReaderSelection, ReaderTurn};
+use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderReply, ReaderSelection, ReaderTurn};
 
 pub(super) const SCHEMA: &str = "uor-r4.lut-discrete-question-reader/1";
 
@@ -123,6 +123,8 @@ impl IntegerDiscreteModel {
     }
 
     /// Read the requested turn against its original serialized user range.
+    /// Release actions require [`Self::question_reply_with_home_source`] and
+    /// matching tokenizer metadata.
     pub fn question_reply_on_turn(
         &self,
         prompt: &[u32],
@@ -131,6 +133,26 @@ impl IntegerDiscreteModel {
         observe: bool,
         turn: Option<&ReaderTurn>,
     ) -> Result<ReaderReply> {
+        self.question_reply_with_home_source(prompt, limit, selection, observe, turn, None)
+    }
+
+    /// Supplies addressed tokenizer metadata to the opt-in development action.
+    /// Release actions require the `home-release-dev` Cargo feature.
+    pub fn question_reply_with_home_source(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: ReaderSelection,
+        observe: bool,
+        turn: Option<&ReaderTurn>,
+        home_words: Option<&HomeWords>,
+    ) -> Result<ReaderReply> {
+        #[cfg(not(feature = "home-release-dev"))]
+        if selection.home_action().is_some() {
+            return Err(invalid(
+                "home release actions require the home-release-dev Cargo feature",
+            ));
+        }
         let reader = self
             .question_reader()
             .ok_or_else(|| invalid("this artifact carries no question reader"))?;
@@ -154,14 +176,16 @@ impl IntegerDiscreteModel {
                 return Err(invalid("invalid question reader turn boundaries"));
             }
         }
-        Ok(reader.reply_on_turn(prompt, limit, selection, observe, turn))
+        reader
+            .reply_with_home_source(prompt, limit, selection, observe, turn, home_words)
+            .map_err(|error| invalid(error.to_string()))
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use uor_r4_reader_runtime::conjunction::{bind::BindTable, Reads, StandBy};
+    use uor_r4_reader_runtime::conjunction::{bind::BindTable, HomeActionPolicy, Reads, StandBy};
 
     /// Told: BOS x IS v DOT EOS WHAT x QM MARK | YOU GREW v DOT EOS
     fn told(x: u32, v: u32) -> Vec<u32> {
@@ -246,5 +270,72 @@ mod tests {
         assert!(pack_question_reader(&route_artifact(2), &file).is_err());
         assert!(pack_question_reader(&packed, &file).is_err());
         assert!(pack_question_reader(&parent, &file[..file.len() - 1]).is_err());
+    }
+
+    #[test]
+    fn carried_home_release_requires_the_feature_and_exact_metadata_on_every_mode() {
+        let packed = pack_question_reader(&route_artifact(64), &reader_file()).unwrap();
+        let model = IntegerDiscreteModel::from_bytes(&packed).unwrap();
+        let prompt = &told(60, 61)[..10];
+        let turn = ReaderTurn {
+            user_content: 1..9,
+            period: 3,
+            other_sentence_ends: [5, 6],
+        };
+        #[cfg(feature = "home-release-dev")]
+        let (exact, stale) = {
+            let exact_ids = &prompt[turn.user_content.clone()];
+            let mut stale_ids = exact_ids.to_vec();
+            stale_ids[0] -= 1;
+            let words =
+                |ids| HomeWords::from_tokens(1, ids, |id| vec![b'a' + id as u8 % 26]).unwrap();
+            (words(exact_ids), words(&stale_ids))
+        };
+        for action in [
+            HomeActionPolicy::Wording,
+            HomeActionPolicy::Stop,
+            HomeActionPolicy::Repeat,
+        ] {
+            let mode = ReaderSelection::HomeRelease(action);
+            let missing = model
+                .question_reply_on_turn(prompt, 8, mode, false, Some(&turn))
+                .unwrap_err();
+            #[cfg(not(feature = "home-release-dev"))]
+            {
+                assert!(missing.to_string().contains("home-release-dev"));
+                let explicit = model
+                    .question_reply_with_home_source(prompt, 8, mode, false, Some(&turn), None)
+                    .unwrap_err();
+                assert!(explicit.to_string().contains("home-release-dev"));
+            }
+            #[cfg(feature = "home-release-dev")]
+            {
+                assert!(missing.to_string().contains("tokenizer metadata"));
+                assert!(model
+                    .question_reply_with_home_source(
+                        prompt,
+                        8,
+                        mode,
+                        false,
+                        Some(&turn),
+                        Some(&stale)
+                    )
+                    .is_err());
+                assert!(model
+                    .question_reply_with_home_source(
+                        prompt,
+                        8,
+                        mode,
+                        false,
+                        Some(&turn),
+                        Some(&exact)
+                    )
+                    .is_ok());
+            }
+        }
+        assert_eq!(
+            model.question_reply(prompt, 8).unwrap(),
+            vec![8, 9, 61, 3, 1]
+        );
     }
 }
