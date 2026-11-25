@@ -28,6 +28,14 @@ The ordered reader's eight served role reversals all came from catalogue wording
 
 Switching ordered → permuted on the same 256 positive prompts moved the first visible error later on 72, earlier on 32 and kept its position/error unchanged on 152. The 72 include 36 answers that became exact through EOS; the 32 include 16 that lost exactness. The previous signed reader already had 64 exact replies. Relative to it the permuted reader gained 52 exact answers and lost 48, for a net four. The 13 lost historical successes are a separate regression. The row-level file gives zero-based output offset, expected and emitted IDs, and the first copied token with a correct ID at a wrong physical address. For negative commands the comparison stream is the signed parent. [Paired first errors](evidence/first-wrong.tsv)
 
+| First visible error on each grounded command | Previous | Ordered | Permuted |
+| --- | ---: | ---: | ---: |
+| Wrong first token, offset 0 | 100 | 132 | 108 |
+| Emitted EOS when the next sentence was requested | 32 | 52 | 70 |
+| Started another sentence when EOS was requested | 52 | 4 | 4 |
+| Another token error after offset 0 | 8 | 20 | 6 |
+| Exact through EOS | 64 | 48 | 68 |
+
 - In the noticeboard pair, “Start the replacement with my work” requires “ Your” (2997). Ordered emitted “ You” (617) at offset 0. At offset 3 its visible “ clear” (2723) came from the home at address 50 instead of the job at 37. Permutation recovered the job and all three original-source periods. Its first visible error moved to offset 25, where it emitted “ You” rather than EOS (1). The dwelling twin was exact through EOS in both arms.
 - In the catalogue pair, “Place my trade in the initial sentence” with a total of three had been exact under ordered. Permutation moved the first error to offset 0 (expected 2997, emitted 617). At offset 3 both addresses held “ young” (2132); permutation read home address 50 in place of job address 37.
 - On a four-sentence catalogue request with the right opening, the ordered reader copied job, home and job. It then emitted EOS at offset 25 where the fourth sentence required “ You” (617). The three-sentence twin emitted EOS at that position as requested. The ending classifier abstained on both. [Raw transcript evidence](readback/RESULT.md)
