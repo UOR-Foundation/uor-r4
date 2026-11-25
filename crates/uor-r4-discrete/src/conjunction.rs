@@ -36,6 +36,7 @@ pub mod flat;
 pub mod free;
 mod ordinary;
 mod ordinary_cursor;
+mod ordinary_handoff;
 mod ordinary_role;
 pub mod saved;
 pub mod trained;
@@ -1718,11 +1719,32 @@ impl Asked {
                     })
                 }
             };
-            let (named, event) = if let Some(input) = recording.cursor_input {
+            let (mut named, mut event) = if let Some(input) = recording.cursor_input {
                 let (read, event) = value_cursor.step(input, &at, proposal, agreed);
                 (read, Some(event))
             } else {
                 (proposal, None)
+            };
+            let handoff_step = match (
+                recording.handoff.as_deref_mut(),
+                recording.cursor_input,
+                event,
+            ) {
+                (Some(handoff), Some(input), Some(cursor_event)) => {
+                    let step = handoff.step(
+                        &mut value_cursor,
+                        input,
+                        &at,
+                        &history,
+                        self.eos,
+                        named,
+                        cursor_event,
+                    );
+                    named = step.read;
+                    event = Some(step.cursor);
+                    Some(step)
+                }
+                _ => None,
             };
             let Some(named) = named else { break };
             if held.is_none() {
@@ -1740,6 +1762,9 @@ impl Asked {
                     step["ordinary_cursor"] = serde_json::json!(event);
                     step["before_cursor"] =
                         serde_json::json!(proposal.map(|read| (read.token, read.source)));
+                }
+                if let Some(handoff) = handoff_step {
+                    handoff.observe(&mut step);
                 }
                 steps.push(step);
             }

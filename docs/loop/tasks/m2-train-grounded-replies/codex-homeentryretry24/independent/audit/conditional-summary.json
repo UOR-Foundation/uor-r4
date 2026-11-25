@@ -1,0 +1,104 @@
+{
+  "opener": {
+    "bindings": [
+      {
+        "targeted": false,
+        "disposition": "correct",
+        "count": 20,
+        "missed_by_conditional": 0
+      },
+      {
+        "targeted": true,
+        "disposition": "correct",
+        "count": 48,
+        "missed_by_conditional": 0
+      }
+    ],
+    "comparison": {
+      "conditional": {
+        "issued": 96,
+        "retried": 96,
+        "exact_first": 0,
+        "exact_retained": 0,
+        "exact_first_pairs": 0,
+        "exact_retained_pairs": 0,
+        "first_job_stops": 0,
+        "first_job_stops_overwritten": 0,
+        "saved_checkpoints": 68,
+        "physically_complete_home_first": 0,
+        "physically_complete_home_retained": 40
+      },
+      "revised": {
+        "issued": 96,
+        "retried": 96,
+        "exact_first": 0,
+        "exact_retained": 0,
+        "exact_first_pairs": 0,
+        "exact_retained_pairs": 0,
+        "first_job_stops": 0,
+        "first_job_stops_overwritten": 0,
+        "saved_checkpoints": 68,
+        "physically_complete_home_first": 0,
+        "physically_complete_home_retained": 40
+      },
+      "same_actual_history": 96,
+      "same_first_tokens": 96,
+      "same_retained_tokens": 96,
+      "regained_retained_replies": [],
+      "lost_retained_replies": [],
+      "regained_retained_pairs": [],
+      "lost_retained_pairs": []
+    }
+  },
+  "both": {
+    "bindings": [
+      {
+        "targeted": false,
+        "disposition": "correct",
+        "count": 24,
+        "missed_by_conditional": 0
+      },
+      {
+        "targeted": true,
+        "disposition": "correct",
+        "count": 48,
+        "missed_by_conditional": 0
+      }
+    ],
+    "comparison": {
+      "conditional": {
+        "issued": 96,
+        "retried": 96,
+        "exact_first": 0,
+        "exact_retained": 0,
+        "exact_first_pairs": 0,
+        "exact_retained_pairs": 0,
+        "first_job_stops": 0,
+        "first_job_stops_overwritten": 0,
+        "saved_checkpoints": 72,
+        "physically_complete_home_first": 40,
+        "physically_complete_home_retained": 40
+      },
+      "revised": {
+        "issued": 96,
+        "retried": 96,
+        "exact_first": 0,
+        "exact_retained": 0,
+        "exact_first_pairs": 0,
+        "exact_retained_pairs": 0,
+        "first_job_stops": 0,
+        "first_job_stops_overwritten": 0,
+        "saved_checkpoints": 72,
+        "physically_complete_home_first": 40,
+        "physically_complete_home_retained": 40
+      },
+      "same_actual_history": 96,
+      "same_first_tokens": 96,
+      "same_retained_tokens": 96,
+      "regained_retained_replies": [],
+      "lost_retained_replies": [],
+      "regained_retained_pairs": [],
+      "lost_retained_pairs": []
+    }
+  }
+}
