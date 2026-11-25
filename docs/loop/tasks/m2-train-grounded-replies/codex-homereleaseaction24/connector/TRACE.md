@@ -9,8 +9,9 @@ row already contained a usable read of the original declaration's ` is`.
 
 The comparison matches action, wording family and job/home tuple across the two
 declaration orders. The terminal question, previously generated assistant IDs,
-opening marker, acquired form 1223 and selected form list
-`[907,178,123,67,33,9]` agreed in all 64 matches. The table shows the two ordered
+assistant framing IDs `[201,35,560,652,714,28]`, opening marker, acquired form
+1223 and selected form list `[907,178,123,67,33,9]` agreed in all 64 matches.
+The table shows the two ordered
 home-stop cases for pink velvet upholsterer and pink cedar terrace. Addresses
 are absolute token positions in each real second-turn tape.
 
@@ -34,6 +35,16 @@ changed the own-row tail and whether pair agreement could retarget the next
 pointer. The observed failure comes from the selection among available
 candidates and the current retargeting condition. No read override was used in
 this trace.
+
+## Cross-arm readback
+
+All four candidate arms matched the signed anchor on the first three steps of
+both attempts for every one of the 128 fresh scripts. The comparison includes
+the actual earlier assistant IDs, held forms, row slot candidates and their
+addresses, selected route and source, emitted IDs, and cursor transition.
+Each arm has 64/64 home-first cases with the original ` is` still available in
+the winning row and the narrow pointer selecting the later label address.
+The action studied after home release did not change the first job connector.
 
 ## Archived comparison
 

@@ -44,3 +44,16 @@ All 64 job-first fresh cases copied the original home through its period with th
 | Fresh | `d3538eaefa515784105e3c5bc9d338b23db8f1d82b7609d1fba75347cedd376e` | `e2952c5d4eb27458a13832c1e8d6f93030299c8894a973881217528221111230` |
 | Regression | `deec5d2ccc3987617323f2f97b12ba2fe8ca8b8c3358f3e259f14b98d9a6797e` | `978c4c0dd83d2e1ec7dca2e7bfbab442547264652b5aca8c73c4da64ee2b5c90` |
 | Historical | `80a6f5eb899b9d6e38e8a02edaeb3b4aef65aed8d871bdb1c593376a05ed9730` | `2ef3439d3b70d06bc6f8bd865247871bfeb95d9a6b4e2652f4233ed8bd139738` |
+
+## Candidate grade verification
+
+All 12 candidate grade manifests and their linked raw, panel and comparison inputs verified. The index `grades/candidate.sha256` has digest `c6f800a47a436424198493f76689d508d14fd17c651ae88f02306b2f49777443`. Candidate grading finished on 25 November 2026 at 05:06:10.064136517 UTC.
+
+| Arm | Fresh first / returned exact (128) | Fresh first / returned pairs (64) | Fresh first exact stops kept on retry | Regression first / returned exact (16) | Historical first / returned exact (4) |
+|---|---:|---:|---:|---:|---:|
+| Native | 0 / 0 | 0 / 0 | 0 / 0 | 16 / 16 | 4 / 0 |
+| Wording | 8 / 8 | 0 / 0 | 8 / 8 | 16 / 16 | 4 / 2 |
+| Correct | 32 / 32 | 0 / 0 | 32 / 32 | 16 / 16 | 4 / 4 |
+| Swapped | 0 / 0 | 0 / 0 | 0 / 0 | 16 / 16 | 0 / 0 |
+
+Every fresh and historical case retried in each arm. Twelve of 16 regressions retried in each arm, and none of their raw first or retry steps recorded a release action. Wording bound the explicit ordered family and abstained on the other three fresh families. Of the four older stops, wording retained the form and readback cases and abstained on verification and records. The successful repeat opener in the wording and correct arms always came from the first generated job. On both attempts every such opener exhausted the reader one step later, where the target expected ` job` ID 1541.
