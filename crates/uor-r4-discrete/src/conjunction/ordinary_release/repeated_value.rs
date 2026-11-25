@@ -34,10 +34,19 @@ struct Opening {
     repeated_at: usize,
 }
 
+const HOME_OPENING_LEN: usize = 3;
+
+#[derive(Clone, Copy)]
+struct HomeOpening {
+    generated: usize,
+    earlier: usize,
+    observed: usize,
+}
+
 pub(in crate::conjunction) struct Attempt {
     entry_policy: RepeatValuePolicy,
     release_policy: ThirdReleasePolicy,
-    home_opening: Option<(usize, Named)>,
+    home_opening: Option<HomeOpening>,
     opening: Option<Opening>,
     authenticated_successor: bool,
     entry: Option<EntryDecision>,
@@ -72,6 +81,7 @@ pub(in crate::conjunction) struct ReleaseDecision {
     output: usize,
     release: Release,
     home_opening: Option<Named>,
+    home_opening_earlier: Option<usize>,
     candidate: Option<Named>,
     native: Option<Named>,
     result: Result<Option<Named>, ReleaseRefusal>,
@@ -93,10 +103,38 @@ impl Attempt {
     }
 
     pub(super) fn witness_home_opening(&mut self, at: &Place<'_>, read: Named, job: Release) {
-        if job.generated_period.checked_add(1) == Some(at.tokens.len())
-            && (read.source.is_none() || physical_read(at, read))
-        {
-            self.home_opening = Some((at.tokens.len(), read));
+        let generated = job.generated_period + 1;
+        let Some(index) = at
+            .tokens
+            .len()
+            .checked_sub(generated)
+            .filter(|&index| index < HOME_OPENING_LEN)
+        else {
+            return;
+        };
+        let Some(earlier) = read
+            .source
+            .filter(|&source| source < at.start && physical_read(at, read))
+        else {
+            self.home_opening = None;
+            return;
+        };
+        if index == 0 {
+            self.home_opening = (at.cursor == Some(job.origin.period)).then_some(HomeOpening {
+                generated,
+                earlier,
+                observed: 1,
+            });
+        } else {
+            self.home_opening = self.home_opening.and_then(|opening| {
+                (opening.generated == generated
+                    && opening.observed == index
+                    && opening.earlier.checked_add(index) == Some(earlier))
+                .then_some(HomeOpening {
+                    observed: index + 1,
+                    ..opening
+                })
+            });
         }
     }
 
@@ -231,13 +269,15 @@ impl Attempt {
 
     pub(in crate::conjunction) fn release(
         &mut self,
+        input: &CursorInput<'_>,
         at: &Place<'_>,
         eos: u32,
         native: Option<Named>,
     ) -> Option<ReleaseDecision> {
         let period = self.period.take()?;
         let opening = self.opening?;
-        let home_opening = self.verify_home_opening(at, opening.boundary, eos);
+        let home = self.verify_home_opening(input, at, opening.boundary, eos);
+        let home_opening = home.map(|(read, _)| read);
         let result = if at.cursor != Some(period.origin.period)
             || period.generated_period.checked_add(1) != Some(at.tokens.len())
             || at.tokens.last() != at.tokens.get(period.origin.period)
@@ -257,6 +297,7 @@ impl Attempt {
             output: at.tokens.len() - at.start,
             release: period,
             home_opening,
+            home_opening_earlier: home.map(|(_, source)| source),
             candidate: Entry::Copy.name(at),
             native,
             result,
@@ -265,25 +306,40 @@ impl Attempt {
         Some(decision)
     }
 
-    fn verify_home_opening(&self, at: &Place<'_>, boundary: Boundary, eos: u32) -> Option<Named> {
-        let (source, witness) = self.home_opening?;
+    fn verify_home_opening(
+        &self,
+        input: &CursorInput<'_>,
+        at: &Place<'_>,
+        boundary: Boundary,
+        eos: u32,
+    ) -> Option<(Named, usize)> {
+        let opening = self
+            .home_opening
+            .filter(|opening| opening.observed == HOME_OPENING_LEN)?;
+        let source = opening.generated;
         let home = boundary.home;
         let read = Entry::Addressed(source).name(at)?;
+        let preamble = at.tokens.get(source..home.generated_value)?;
+        let [_, role, connector] = preamble else {
+            return None;
+        };
+        let earlier_end = opening.earlier.checked_add(preamble.len())?;
         if boundary.job.generated_period.checked_add(1) != Some(source)
             || source < at.start
-            || source >= home.generated_value
-            || home.generated_period >= at.tokens.len()
-            || read.token != witness.token
-            || read.token == eos
-            || witness
-                .source
-                .is_some_and(|source| at.tokens.get(source) != Some(&read.token))
-            || at.tokens.get(home.generated_value..=home.generated_period)
-                != at.tokens.get(home.origin.source..=home.origin.period)
+            || earlier_end > at.start
+            || at.tokens.get(opening.earlier..earlier_end) != Some(preamble)
+            || preamble
+                .iter()
+                .any(|&token| token == eos || input.is_sentence_end(token))
+            || value_origins(input, at, [*role, *connector]) != Some(home.origin)
+            || at
+                .tokens
+                .get(home.generated_value..=home.generated_period)?
+                != at.tokens.get(home.origin.source..=home.origin.period)?
         {
             return None;
         }
-        Some(read)
+        Some((read, opening.earlier))
     }
 
     pub(in crate::conjunction) fn observe(&self, end: &str, steps: usize) -> Value {
@@ -341,6 +397,7 @@ impl ReleaseDecision {
             "output": self.output,
             "release": self.release,
             "home_opening": self.home_opening.map(read_observation),
+            "home_opening_earlier": self.home_opening_earlier,
             "candidate": self.candidate.map(read_observation),
             "native": self.native.map(read_observation),
             "selected": self.selected().map(read_observation),
@@ -366,6 +423,7 @@ mod tests {
     const VALUE_HEAD: u32 = 10;
     const JOB_TAIL: u32 = 11;
     const HOME_TAIL: u32 = 12;
+    const ASSISTANT_MARKER: u32 = 13;
     const USER_END: usize = 14;
     const START: usize = 15;
     const JOB_SOURCE: usize = 4;
@@ -410,7 +468,7 @@ mod tests {
         HOME_TAIL,
         PERIOD,
         STOP_QUESTION,
-        0,
+        ASSISTANT_MARKER,
         YOUR,
         JOB,
         IS,
@@ -442,9 +500,19 @@ mod tests {
 
     fn fixture(asked: &Asked, entry: RepeatValuePolicy, release: ThirdReleasePolicy) -> Attempt {
         let mut attempt = Attempt::new(entry, release);
-        let home_at = place(asked, &TAPE[..HOME_OPENING], Some(ORIGINAL.period));
-        let home = Entry::Token(YOU).name(&home_at).unwrap();
-        attempt.witness_home_opening(&home_at, home, BOUNDARY.job);
+        let mut cursor = Some(ORIGINAL.period);
+        for index in 0..HOME_OPENING_LEN {
+            let home_at = place(asked, &TAPE[..HOME_OPENING + index], cursor);
+            let home = if index == 0 {
+                Entry::Addressed(HOME_SOURCE - 3)
+            } else {
+                Entry::Next
+            }
+            .name(&home_at)
+            .unwrap();
+            attempt.witness_home_opening(&home_at, home, BOUNDARY.job);
+            cursor = home.source;
+        }
         let repeat_at = place(asked, &TAPE[..REPEATED_OPENING], Some(RIVAL.period));
         let opener = Entry::PriorOpening.name(&repeat_at).unwrap();
         let decision = Decision {
@@ -555,11 +623,12 @@ mod tests {
             assert_eq!(&tape[REPEATED_VALUE..], &[VALUE_HEAD, JOB_TAIL, PERIOD]);
             let at = place(&asked, &tape, source);
             let native = Entry::Copy.name(&at);
-            let release = attempt.release(&at, EOS, native).unwrap();
+            let release = attempt.release(&input(), &at, EOS, native).unwrap();
             assert_eq!(release.candidate, native);
             assert_eq!(release.release.origin, ORIGINAL);
             assert_eq!(release.release.generated_period, REPEATED_VALUE + 2);
             assert_eq!(release.home_opening.unwrap().source, Some(HOME_OPENING));
+            assert_eq!(release.home_opening_earlier, Some(HOME_SOURCE - 3));
             let selected = release.selected();
             match policy {
                 ThirdReleasePolicy::Native => assert_eq!(selected, None),
@@ -569,7 +638,7 @@ mod tests {
                     assert_eq!(selected.unwrap().token, YOU);
                 }
             }
-            assert!(attempt.release(&at, EOS, native).is_none());
+            assert!(attempt.release(&input(), &at, EOS, native).is_none());
             let raw = saved::entry_fields(Entry::Addressed(HOME_OPENING));
             assert!(saved::entry_of(raw, 64).is_err());
         }
@@ -598,7 +667,7 @@ mod tests {
         let (mut tape, _) = enter_original_and_copy(&asked, &mut bad, true);
         tape.push(PERIOD);
         assert!(bad
-            .release(&place(&asked, &tape, None), EOS, None)
+            .release(&input(), &place(&asked, &tape, None), EOS, None)
             .is_none());
 
         let mut bad = fixture(
@@ -609,7 +678,7 @@ mod tests {
         let (tape, source) = enter_original_and_copy(&asked, &mut bad, false);
         bad.home_opening = None;
         let release = bad
-            .release(&place(&asked, &tape, source), EOS, None)
+            .release(&input(), &place(&asked, &tape, source), EOS, None)
             .unwrap();
         assert_eq!(release.observation()["reason"], "unverified_home_opening");
         assert!(release.observation()["emitted"].is_null());
@@ -636,5 +705,42 @@ mod tests {
         assert!(attempt
             .enter(&input(), &at, EOS, None, &mut cursor, &mut event)
             .is_none());
+    }
+
+    #[test]
+    fn copied_home_value_cannot_authenticate_a_wrong_or_displaced_opening() {
+        let asked = Asked::new(64, 0, EOS);
+        for damage in [
+            Some((HOME_OPENING, YOUR)),
+            Some((HOME_OPENING + 2, IS)),
+            None,
+        ] {
+            let mut attempt = fixture(
+                &asked,
+                RepeatValuePolicy::Original,
+                ThirdReleasePolicy::Home,
+            );
+            let (mut tape, source) = enter_original_and_copy(&asked, &mut attempt, false);
+            if let Some((address, token)) = damage {
+                tape[address] = token;
+            } else {
+                attempt.home_opening.as_mut().unwrap().observed -= 1;
+            }
+            let at = place(&asked, &tape, source);
+            let release = attempt.release(&input(), &at, EOS, None).unwrap();
+            assert_eq!(release.observation()["reason"], "unverified_home_opening");
+        }
+        let attempt = fixture(
+            &asked,
+            RepeatValuePolicy::Original,
+            ThirdReleasePolicy::Home,
+        );
+        for shift in [-1, 1] {
+            let mut boundary = BOUNDARY;
+            boundary.home.generated_value = HOME_VALUE.checked_add_signed(shift).unwrap();
+            assert!(attempt
+                .verify_home_opening(&input(), &place(&asked, &TAPE, None), boundary, EOS)
+                .is_none());
+        }
     }
 }

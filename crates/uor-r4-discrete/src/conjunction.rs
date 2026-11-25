@@ -1863,7 +1863,7 @@ impl Asked {
             #[cfg(feature = "home-release-dev")]
             let third_release = repeated_value
                 .as_mut()
-                .and_then(|repeat| repeat.release(&at, self.eos, named));
+                .and_then(|repeat| repeat.release(recording.cursor_input?, &at, self.eos, named));
             #[cfg(feature = "home-release-dev")]
             if let Some(selected) = third_release.and_then(|step| step.selected()) {
                 named = Some(selected);
