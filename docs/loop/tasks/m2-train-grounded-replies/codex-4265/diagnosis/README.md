@@ -8,7 +8,7 @@ A learned third decision begins immediately after the cursor releases its third 
 
 ## Held wording
 
-Each row describes 32 independent cases. The observed opening and actual third choice agree across learned arms. The token-only arm reaches the target boundary in zero rows because its earlier copy source is wrong even when its opening is correct.
+Each row describes 32 cases in the matched panel. The observed opening and actual third choice agree across learned arms. The token-only arm reaches the target boundary in zero rows because its earlier copy source is wrong even when its opening is correct.
 
 | Held wording | Target | Nearest TRAIN wording / first role / horizon | L1 | Observed opening / actual release action | First joint error |
 |---|---|---|---:|---|---|
@@ -54,4 +54,4 @@ The 16 unseen instruction variants have 16 distinct vectors in each learned arm.
 
 ## One falsifying test
 
-Use one stored joint proceedings horizon-four tape and its authenticated state immediately after the third release. In a new bounded diagnostic, hold the tape, artifact and phase fixed and call the normal selector with each of two exact TRAIN keys from the map. Announcement / job / 3 should select stop, and bulletin / job / 4 should select home. Their distances from the unaltered held key are 220 and 224. If the selector fails this exact-key action flip, the projection-only explanation is incomplete. An intact flip would isolate the observed error to which existing neighborhood the unchanged held key selects. This diagnostic would exercise one decision and would leave the frozen panel grades alone.
+On the stored proceedings continuation, we held the fitted artifact, tape and authenticated state after the third release fixed. The normal selector returned EOS with the exact announcement / job / 3 key and the home opener with the exact bulletin / job / 4 key. Their distances from the held instruction were 220 and 224. The original instruction chose the closer stop action. This one-decision test locates the observed error in the held instruction's choice between two available actions. [Probe, inputs and output](SELECTOR-PROBE.md)

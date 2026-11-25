@@ -1,6 +1,6 @@
 # Train source and action credit in the integer D11 reader
 
-Codex. [Grounded student](../../../../roadmap/items/m2-train-grounded-replies.md), #2853 and M2 #2030. Base `3efbb2d642b6b78ea03c9284a7bb5d66f8127390` on the research integration carrying [the control experiment](../codex-4259/REPORT.md). Main at entry is `7d52854e783e10bdcea41faa358c0a8995881f9b`.
+Lab: codex. Item: [m2-train-grounded-replies](../../../../roadmap/items/m2-train-grounded-replies.md), #2853 and M2 #2030. Base `3efbb2d642b6b78ea03c9284a7bb5d66f8127390` on the research integration carrying [the control experiment](../codex-4259/REPORT.md). Main at entry is `7d52854e783e10bdcea41faa358c0a8995881f9b`.
 
 ## Goal
 
