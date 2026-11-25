@@ -29,6 +29,13 @@ arm. Development panel, no bar; nothing here can be a headline.
 - htw gives the same reader digest as arm F (`8395842fad8b`) and 400. If it does
   not, the per-key source is faulty and no arm of this page is a result.
 
+## Result (row 101)
+
+Read on wick after this page was committed (`runs/c447/keys1`). The main expectation
+missed: the reply so far alone loses 0 of 512, the tail alone loses all 112, a pointer's
+word alone 0. `htw` gives arm F's file byte for byte and 400. Every arm with the tail
+gives arm F's replies row for row. All 112 lost replies are the reference ended early.
+
 ## What a result does not show
 
 Which key loses replies is not why it does: a lost reply is not traced to its
