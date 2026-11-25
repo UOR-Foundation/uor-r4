@@ -13,8 +13,8 @@ Lab: antigravity. Item: [`written-state-count-model`](../../../../roadmap/items/
 
 ## What changed
 
-- [`docs/loop/tasks/written-state-count-model/antigravity-7/`](.): Added standalone `#![forbid(unsafe_code)]` Rust crate [`p2-s3/`](p2-s3/Cargo.toml) (`build.rs`, `src/main.rs`, `src/builder.rs`, `src/cuda.rs`, `src/eval.rs`, `src/transport.rs`, `src/s3_kernels.cu`), [`ORDER.md`](ORDER.md), [`SHEET.md`](SHEET.md), [`dispatch.sh`](dispatch.sh), non-author [`FIT.md`](FIT.md) (`5` review rounds -> `TEST FITNESS: FIT`, `0` post-FIT source changes across all `13` `GO.json`-pinned files), [`PRE-RUN.md`](PRE-RUN.md), [`GO.json`](GO.json), and [`evidence/`](evidence/receipts.sha256).
-- [`docs/research/notebook/m4-serving.md`](../../../research/notebook/m4-serving.md) & [`docs/roadmap/items/written-state-count-model.md`](../../../../roadmap/items/written-state-count-model.md): Recorded the Stage B2b `DEV-tune` `P2` negative result, exact equal-byte control numbers, pod spend/archive, and transition to `DECISION.md` Fallback Arm 1 (`VSA SplitMix`).
+- [`docs/loop/tasks/written-state-count-model/antigravity-7/`](.): Added standalone Rust crate [`p2-s3/`](p2-s3/Cargo.toml) (`#![cfg_attr(not(feature = "cuda"), forbid(unsafe_code))]` in `src/main.rs` with two `// SAFETY:`-annotated `launch` calls in `src/cuda.rs`, and unconditional `#![forbid(unsafe_code)]` in `build.rs`, `src/builder.rs`, `src/eval.rs`, `src/transport.rs`, plus `src/s3_kernels.cu`), [`ORDER.md`](ORDER.md), [`SHEET.md`](SHEET.md), [`dispatch.sh`](dispatch.sh), non-author [`FIT.md`](FIT.md) (`5` review rounds -> `TEST FITNESS: FIT`, `0` post-FIT source changes across all `13` `GO.json`-pinned files), [`PRE-RUN.md`](PRE-RUN.md), [`GO.json`](GO.json), and [`evidence/`](evidence/receipts.sha256).
+- [`docs/research/notebook/m4-serving.md`](../../../../research/notebook/m4-serving.md) & [`docs/roadmap/items/written-state-count-model.md`](../../../../roadmap/items/written-state-count-model.md): Recorded the Stage B2b `DEV-tune` `P2` negative result, exact equal-byte control numbers, pod spend/archive, and transition to `DECISION.md` Fallback Arm 1 (`VSA SplitMix`).
 
 ## Native-space cycle verification (D85)
 
@@ -30,7 +30,7 @@ Lab: antigravity. Item: [`written-state-count-model`](../../../../roadmap/items/
 ## Measurements (`DEV-tune`, Vast.ai RTX 5090 `vast-62563028`, est. `~$0.38`)
 
 Baselines on `DEV-tune` ([`devtune-p2.json`](evidence/devtune-p2.json), `eval.time = 5:25.00`, `2,152,408 KiB` RSS):
-- `U_count` (`claude-438`, `m4-serving.md:38`): `128,614,178,256` Q12 (`1,431,925` micro-BPB all)
+- `U_count` (`claude-438`, `m4-serving.md:39`): `128,614,178,256` Q12 (`1,431,925` micro-BPB all)
 - `P1(A1s)` standalone: `125,750,699,315` Q12 (`1,400,045` micro-BPB all / `1,684,543` novel / `1,506,724` response / `1,687,913` novel_response)
 - `e8` `oracle_u_geo_subset`: `125,749,877,450` Q12 (`1,400,035` micro-BPB all; `delta_bits_q12 = -2,864,300,806`, `ratio_milli = 977` vs `U_count`)
 
@@ -58,7 +58,7 @@ Baselines on `DEV-tune` ([`devtune-p2.json`](evidence/devtune-p2.json), `eval.ti
 ## Checks run at the head
 
 - `rustfmt --edition 2021 --check build.rs src/*.rs`, `cargo test --offline`, `cargo clippy --offline --all-targets -- -D warnings` (`p2-s3`) — **PASS**.
-- `GO.json` `13/13` pinned SHAs match working tree; `evidence/receipts.sha256` (`55/55` files) `100%` `OK`; `scripts/pod/uor-pod status` (`0` running pods, `$0/h`).
+- `GO.json` `13/13` pinned SHAs match working tree; `evidence/receipts.sha256` (`54/54` hashed entries, `55` files total in `evidence/`) `100%` `OK`; `scripts/pod/uor-pod status` (`0` running pods, `$0/h`).
 - `uor-harness check --staged`, `check --only harness.native_space_contract`, `ratchet d23|d25|d32`, `claim-wording`, `prep-check`, `loop report --check`, `loop pr-check --local` — **PASS**.
 
 ## Skills used
