@@ -268,3 +268,39 @@ differ, not a graded reply count, so it does not give the card's "under 13
 of 128 pairs"; all tables are turned together, so it does not say which
 table matters; and a renaming of ids passes it, so it does not show the
 trunk takes part.
+
+## The turned-tables control on `hwarq`: result
+
+Read from the 52 reports of `runs/c447/noform1` on wick (binary v86
+`96e3264f56c3`, kernel `ec9f33ca9213`, row 110's run), field
+`trunk_keys.control_prompts_differ_with_trunk_tables_turned`. No build and
+no GPU read was made for this; the report of `hwarq` on `m2-reply512` is
+`8aa565e3b97b`. Every panel holds 512 prompts.
+
+| Reader | Tables turned | `m2-reply512` | q and qs panels (4) | other panels (8) |
+|---|---|---|---|---|
+| `hwarq` | 5 | 512 of 512 | 512 of 512 each | 512 of 512 each |
+| `hwarp` | 5 | 512 of 512 | 512 of 512 each | 512 of 512 each |
+| `hwar` | 4 | 512 of 512 | 256 of 512 each | 512 of 512 each |
+| token | 0 | none | none | none |
+
+- Expectation 1 held: 512 of 512, five tables (the step table, and the
+  tail, word, stand and pair codes; the reply so far is keyed by the frame,
+  so there is no history code table, and the 64 by 64 composition table is
+  not turned).
+- Expectation 2 held as "every prompt", but I wrote 256 of 256: the panels
+  hold 512 prompts, 256 was the count of prompts no kept form meets.
+- Expectation 3 held.
+- Not expected: `hwar` on the four q and qs panels differs on 256 of 512.
+  Those panels have 256 prompts no kept form meets, and `hwar`'s pair rows
+  are keyed by token ids, so I read the 256 unchanged prompts as those; I
+  did not check prompt by prompt that they are the same 256.
+- My card and its review were both off on one point: the review's fix says
+  row 110 "has no such control". The row records none, but row 110's run
+  made it for every reader; so did the runs of rows 106 to 109.
+
+Limits, unchanged by the count: prompts that differ, not graded replies, so
+this is not the card's "under 13 of 128 pairs" and no reply count under
+turned tables exists; five tables turned together, so it does not say which
+one matters; a renaming passes it, so it does not show the trunk takes
+part; development panels read many times.

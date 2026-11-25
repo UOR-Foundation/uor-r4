@@ -15,7 +15,7 @@
 - **The address code is close to a renaming.** 4,008 addresses stand for 4,096 tokens (row 99). The tail, the pointer's stand and the pair rows of the candidate are keyed by it. What the trunk's transport adds is the form and the reply so far, each keyed by one transported frame. [claude]
 - **The drawer would be a fresh-context agent of this lab**, as for `m2-fresh256b` and `m2-fresh256c`, not another lab. [claude]
 - **Same-lab work throughout.** No other lab has read rows 99 to 110, the kernels or this card. [claude]
-- **The turned-tables control is not recorded for the candidate.** It is in rows 103 and 104, for arms made before the pair rows were coded; no row records it for `hwarq`. [claude]
+- **The turned-tables control on the candidate is a count of prompts that differ, not of replies.** Row 111: with five tables turned by one id the kernel's words differ on 512 of 512 prompts of `m2-reply512` for `hwarq`. No reply count under turned tables exists, so the control's "under 13 of 128 pairs" is still unread. [claude]
 - **A turned table does not show the trunk takes part.** The address code is close to a renaming, and turning a renaming changes the replies too. Only the two keys read from the transported frame can carry that claim, and they need a control of their own (decision 4). [claude]
 - **On `m2-reply512` no ladder step is read**, so the coded pair rows, which are what sets `hwarq` apart from `hwar`, decide nothing on that panel. [claude]
 - **One lab end to end.** The drawer, the read, the grade and the review of the result would all be this lab's. [claude]
@@ -44,7 +44,7 @@ What it has, all on development panels [claude]:
 - CUDA TRAIN writes the file byte for byte, and the same bytes on a second run (row 106).
 - `m2-reply512`: 512 of 512, the kernel's words equal to the host's (rows 106, 110).
 - Replay: TRAIN in memory is the file, served equals trained, the file is refused without its trunk (row 108).
-- Not recorded for this file: the trunk tables turned by one id. For the earlier arms the kernel's words then differ on 512 of 512 prompts (rows 103, 104). It is read on `hwarq` before the sheet is committed.
+- The trunk tables turned by one id (five tables, all at once): the kernel's words differ on 512 of 512 prompts of `m2-reply512` and of each of the twelve development panels (row 111, read from row 110's reports). This is prompts that differ; the graded count under turned tables is not read.
 - Ladder steps and prompts no form meets: the kernel equals the host on 164,264 and 103,193 steps (rows 109, 110).
 
 `hwar` (`eb0b7ac9…12f279`, pair rows by token id) and `hwarp` (`8c815fde…822919`, pair rows by one of 287 rest codes) are read beside it as comparisons and are not the number. [claude]
@@ -122,3 +122,13 @@ The grade runs on the laptop CPU as a comparison of the kernel's ids with the se
 - **Found supported by the reviewer:** 4,008 for 4,096 (row 99); `hwarp` ending 508 (row 106); `hwarq` differing from `hwar` on four of eight panels (row 109); 164,264 and 103,193 steps (rows 109, 110); refused without the trunk (row 108); G1 called unmet; decision 2 labelled a scope change.
 - **Not checked by the reviewer:** the claude-443 card (the source of "437 of 512 to 0 of 128", which I checked there at lines 12 and 121, and its "What M2 still needs"); the registration comment; the `secondary` and `status` text of `milestones.json`; row 109's wording claim; `NATIVE-SPACE.md`, `NATIVE-CHECK.md`, CHARTER §4.5 and §5.1, L-007, L-010; the key table's rows 100 to 102. It stopped at its context budget. [claude]
 - **The fixes themselves have had no second read.** [claude]
+
+### Changed after the review (not re-read)
+
+After the owner's "Read hwarq control" (row 111), two lines of this card
+were changed: the line under "What this card does not claim" and the line
+under the candidate, both about the turned-tables control. The control's
+count for `hwarq` is now recorded (512 of 512 prompts differ, five tables).
+Fix 1 above says row 110 "has no such control": the row records none, but
+its run made the control for every reader. The bar and the order of work
+are unchanged. No reviewer has read these changes. [claude]
