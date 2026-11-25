@@ -197,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "fee3bc2eb61f3d6d44509476358fa84fcb4114955b3cafe1a0feb2970c269c93",
-      "bytes": 279691
+      "sha256": "9c31bdd3d53fa882f75f5f73c3018e2a9c0f95874844951966a35c806dd6575a",
+      "bytes": 279744
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -487,8 +487,8 @@
     },
     {
       "path": "uor-r4-runtime.mjs",
-      "sha256": "e7decec46b84539b5e58f9941b638b80c3cb9f565095bbd163a6dd852b75b9f7",
-      "bytes": 28473
+      "sha256": "1390df97f1edba15cb59232c6cb1b18794b6452b90bbf85a0d8f79889b1d14fa",
+      "bytes": 30503
     },
     {
       "path": "verdant-3d-template.mjs",
@@ -552,7 +552,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "e24036d309741a689b4456bb107e4ad6c68d698d64a560889022004143c60654",
-    "bytes": 1105131
+    "sha256": "8e35f52e6e978837287cb3eb971b14134564ab0ff5ad8fafdb86ee05f80fad4f",
+    "bytes": 1106137
   }
 }
