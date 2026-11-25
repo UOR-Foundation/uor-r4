@@ -1,0 +1,50 @@
+# Inventory: where the reader is keyed by token ids (claude-447, step 1)
+
+Lab: claude. Read of the source at the ORDER's base; no model trained or read. [claude]
+
+## Keys and values that are token ids
+
+Places are in `crates/uor-r4-discrete/src/`.
+
+| # | What | Where | Width | Saved | Trunk-keyed today |
+|---|---|---|---|---|---|
+| 1 | Question form: the kept tokens of the asked turn | `conjunction.rs` `Form::of`, `Form::open` | 12 bits a token, 30 tokens | yes | yes: frame, path or address (`trunk_key::Keyed`) |
+| 2 | Reply so far: the last 16 symbols, a run of copied tokens as one symbol | `conjunction.rs` `History::address` | 13 bits a symbol | yes, in every row key | no |
+| 3 | Tail: the token a copy would read next | `conjunction.rs` `History::tails`, `HeldKey.tail` | one token id | yes, in every row key | no |
+| 4 | A slot's token | `conjunction.rs` `Entry::Token` | one token id | yes | no; it is the output and stays a token id |
+| 5 | The word a pointer's value follows | `conjunction.rs` `Entry::Pointer.before` | 16 bits | yes | no |
+| 6 | A pointer's stand: the question token compared with the tokens before it | `conjunction.rs` `Place`, `StandBy` | compared, not stored | no | no; `StandBy::Octonion` compares a bind address of four block vectors |
+| 7 | Pair rows and suffix rows of the ladder | `conjunction.rs` `Conjunction::address`, `Ladder` | a prime a token; 12 bits a token | yes | no |
+| 8 | Class codes of the forms over classes | `conjunction.rs` `Asked.codes` | one writer cell a token | yes | no |
+| 9 | Frames of told turns, the told key, placements | `conjunction/route.rs` `Frame`, `Asked::told_key` | token lists | no, read out of 1 to 5 | no |
+| 10 | Kin grams and the told table | `conjunction/kin.rs`, `conjunction/told.rs` | token grams | beside the reader, not in it | no |
+
+M2's `base_artifact` reader is keyed by tokens in all ten. Readers with a trunk-keyed form (1)
+exist as development files only.
+
+## What is already recorded (claude-443, `NATIVE-SPACE.md`)
+
+`seed1.d11`: 4,096 tokens, 4,008 distinct trunk addresses, 6 distinct step frames a block, so
+287 step classes. A form keyed by one frame: on the M2 stream 1,994 forms become 1,959 and 0 of
+512 `m2-reply512` replies differ; on the corpus panels replies are lost. Path key: corpus
+replies lost. Address key: none lost.
+
+## The count, and what I expect (written before it is run)
+
+Host, wick's CPU, read-only, `jq`, `od` and `awk` over `data/seed1-trunk-key.json`,
+`data/m2fmt-work/tokens.u16` with its `response_mask.u8`, and `data/m2fmt/panel.json`.
+
+- Distinct tokens that stand in M2's TRAIN stream, in its replies, and in the panel's prompts
+  and references.
+- Of each set: how many share a trunk address with another token of the set, and how many
+  share a path code (the four step frames) with another. The share of stream places they hold.
+
+Expected: 300 to 900 distinct tokens in TRAIN and fewer in the panel, nearly all of them TRAIN's.
+Sharing an address with another: 0 to 6. Sharing a path code: over half, there being 287 classes
+for 4,096 tokens. Among reply tokens: sharing a path code, over a third.
+
+What each outcome means. No address shared among the tokens M2 uses: an address code is a
+renaming of them, one for one, and moving keys 2, 3 and 5 to it changes no read and adds
+nothing of the trunk. Path codes shared by most: a key read from the transported frame merges
+tokens the reader now tells apart, and whether a reply is lost is the question of step 4, which
+only a read answers.
