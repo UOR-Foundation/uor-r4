@@ -968,6 +968,9 @@ mod tests {
         tokens.extend([bos, 19, is, 39, dot, eos, what, 19, qm, mark]);
         tokens.extend([you, grew, 39, dot, 10, eos]);
         eligible.extend(at + 10..at + 16);
+        // Pair codes are for a ladder with no order above the pair.
+        let coded = crate::conjunction::KEY_PAIR | crate::conjunction::KEY_PAIR_ADDRESS;
+        let orders: &[usize] = if keys & coded == 0 { &[3] } else { &[] };
         let (reader, trained) = Reader::train_rest(
             &tokens,
             &eligible,
@@ -976,7 +979,7 @@ mod tests {
             bos,
             eos,
             2,
-            &[3],
+            orders,
             8,
             &[],
             StandBy::Latest,

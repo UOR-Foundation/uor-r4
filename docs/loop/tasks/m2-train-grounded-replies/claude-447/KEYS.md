@@ -346,3 +346,64 @@ a decision card and a fresh draw; a reply's ids, a slot's token and a
 pointer's value compare in training are still token ids; why the tail read
 from the frame ends replies early is still not traced; the native-space check
 was not run; same-lab work.
+
+### Result (row 106)
+
+Wick's RTX 4090, bare metal, binary `conjunction-probe-v83` (`b64a508bc626`),
+`runs/c447/pair1` (script `3d2c0666c4fe`); the first build built.
+
+Negatives first. One conjunction test failed on the first run, a fault of
+mine: `each_of_the_other_keys_is_moved_alone_and_the_file_names_which` loops
+over every allowed mark, its helper builds a ladder with a suffix order of 3,
+and the new marks `p` and `q` are refused on such a ladder, as written above.
+I gave the helper a ladder with no order above the pair for those two marks
+(test code only, `runs/c447/pair1-test2`): 94 of 94 pass. Every count below
+is from the binary built before that change; no reader source changed. Not a
+headline: the panel reads no ladder step, so 512 of 512 says only that the
+coded pair rows did no harm on `m2-reply512`. The ladder-alone counts are
+development counts on the same panel. Two of my guesses about them were
+wrong: I wrote that `p` alone would be right on no more prompts than the
+token ladder, and it is right on 62 against 0; and that `q` would stay within
+16 prompts of the token ladder's replies, and at least 72 differ (72 of its
+replies end, none of the token ladder's do). Why a coded ladder ends replies
+that the token ladder runs to the cap is not traced. The GPU train of the
+coded arms is slower than the host (about 75 s of kernel time against 7.8 to
+11.8 s). A reply's ids, a slot's token and a pointer's value compare in
+training are still token ids. Why the tail read from the frame ends replies
+early is still not traced; the native-space check was not run; same-lab work.
+
+| file | marks | held rows | pair rows | replies exact, host and GPU | GPU words |
+|---|---|---|---|---|---|
+| token reader (check) | - | 487,057 | 116,076 | 512 | `440d7cd0df34` |
+| `hwar` `eb0b7ac9abc8` (the file of row 104) | 45 | 494,733 | 116,076 | 512 | `96db1d40a0f8` |
+| `hwarq` `d00b5e4a1965` | 173 | 494,733 | 116,012 | 512 | `96db1d40a0f8` |
+| `hwarp` `8c815fdecec0` | 109 | 494,733 | 30,208 | 512 | `96db1d40a0f8` |
+| `q` `b83caac3602e` | 128 | 496,603 | 116,012 | 512 | `a3697b829bb6` |
+| `p` `4ebc600872e6` | 64 | 496,603 | 30,208 | 512 | `a3697b829bb6` |
+
+Every file: `equal` true, 0 prompts whose step words differ, 0 ladder steps,
+0 reply rows differing from the token reader's.
+
+The ladder alone (the kernel over the tables with every held row gone, 512
+prompts, 48 ids at most), GPU against the host ladder: 0 prompts differ for
+every file.
+
+| ladder | exact of 512 | replies ended | reply ids | first id right |
+|---|---|---|---|---|
+| token ids (token reader, `hwar`) | 0 | 0 | 24,576 | 256 |
+| `q` (`hwarq`, `q`) | 34 | 72 | 22,052 | 256 |
+| `p` (`hwarp`, `p`) | 62 | 508 | 6,952 | 256 |
+
+Controls: the pair trust swapped differs on 512 of 512 for every file; one
+pair code for every id differs on 512 of 512 for the four coded files.
+
+GPU train against the host file: `hwarq` GPU reader `d00b5e4a1965`, `hwarp`
+`8c815fdecec0`; for both `equal` true, the host in memory is the file, the
+GPU bytes are the file, the same bytes on a second GPU run, 0 forms, held
+rows or pair rows added, missing or in another slot, the last-first control
+another file; kernel 74,603 ms and 74,949 ms, host 11,809 ms and 7,770 ms.
+
+Against the table above: tests missed on the first run (93 and one failed),
+94 after the test fix; the `hwar` file, the replies, the pair-row counts, GPU
+against host on the ladder alone, the exact range 0 to 64, both controls and
+both GPU trains held; the two guesses named above did not.
