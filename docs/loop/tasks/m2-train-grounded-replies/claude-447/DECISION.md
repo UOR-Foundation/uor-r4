@@ -207,3 +207,14 @@ the right id on 326 and 310 of 512. On s the value is in the prompt and a
 pointer would name it on 116 of 450 and 162 of 400. On untold the value is
 not in the prompt on 444 and 440 of 472. Development panels; the exact
 counts repeat rows 111 and 112. [claude]
+
+After the owner's "Trace pointer reach" (row 120), no line above was
+changed. For the approver, not reviewed: on the swapped and s replies
+where the right id is in the prompt and no pointer names it, the reason is
+the reader's two pointer limits: the nearest of the last 16 question
+tokens stands more than 4 places before the id (253 of 334 and 182 of 238
+on s, 102 of 186 and 94 of 178 on swapped), or a token within 4 of the id
+has its anchor 16 or more back (the rest but 14 and 6). On the same
+panels, where the candidate is right, the value is within reach on 508 of
+512. No reader with wider limits was trained; whether that helps and what
+it costs is not known. Development panels. [claude]

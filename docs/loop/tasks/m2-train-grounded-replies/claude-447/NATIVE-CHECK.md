@@ -1113,3 +1113,64 @@ so "in reach" is necessary for a pointer and not sufficient; it does not
 say which TRAIN turns would write such a pointer; `reach_of` has no unit
 test; development panels read many times, no reply count is claimed; one
 reader.
+
+## Why no pointer reaches the right id: result (2026-11-25)
+
+Plan and source `e522da78bf7de018e2345b4d8aef5232659e9ed5`. wick host,
+conjunction-probe-v93 `93b608805bfd` (94 conjunction tests pass with cuda),
+`slot-trace` with control place 3 for `hwarq` `d00b5e4a1965` beside trunk
+tables `05df76adf882`, limit 48, folder `runs/c447/reach1` (tally
+`reach.jq`). No GPU read, no training, no bar. The three checks passed:
+exact counts and first wrong places equal row 119's; the replies a pointer
+names the id on equal row 119's (116; 162 and 5 at places 3 and 2 of third
+s with 10 later; 326; 302 and 8; 2; 16); every reply a pointer names the
+id on is in reach by the trace (0 exceptions on the eight panels). The
+candidate picks the stand by pair on every reply.
+
+Replies where the right id stands in the window and no pointer names it,
+by why (place 3 unless said):
+
+| panel | replies | the nearest question token (anchor below 16) stands more than 4 before the id | a token stands within 4 before the id and its anchor is 16 or more back | a stand is in reach, no pointer names the id |
+|---|---|---|---|---|
+| blind s | 334 | 253 | 81 (16 to 31 back: 24; 32 or more: 57) | 0 |
+| third s | 238 | 182 | 42 (16; 26) | 14 |
+| blind swapped | 186 | 102 | 84 (25; 59) | 0 |
+| third swapped | 178 | 94 | 78 (50; 28) | 6 |
+| third swapped, place 4 | 24 | 11 | 13 | 0 |
+| blind untold | 26 | 0 | 26 | 0 |
+| third untold | 16 | 0 | 16 | 0 |
+
+The first two columns are the two limits of a pointer, `POINTER_AHEAD` 4
+and `POINTER_BACK` 16. A reply is in the second column whenever some token
+stands within 4 before the id, whatever stands farther. On every one of
+these replies some token an anchor below 16 holds stands before the id;
+the least reach ahead it would need: blind s 5 to 17 (5 to 8 on 153 of
+334), third s 5 to 13 on 224, blind swapped 5 to 10 (8 or 9 on 156 of
+186), third swapped 5 to 10 on 172 (8 or 9 on 146). None of the ids lies
+before the window the reads see, and none lies among the last 16 prompt
+tokens (the latest stand is 24 to 87 tokens before the reply). On untold
+the id is not in the window on 444 and 440 of 472 (row 119).
+
+Control, the fourth id where the reply is right there: on the same panels
+(512 each, read by next 380, copy 116, pointer 16) the least reach ahead
+under an anchor below 16 is at most 4 on 508 and 508, and 5 on 4 and 4.
+So where the candidate is right the value stands within a pointer's reach
+of a question token, and on the swapped and s replies above it stands
+just past it or behind an anchor too far back.
+
+Expectations: 1 failed (swapped: a stand is in reach on 0 of 186 and 6 of
+202, not more than half; the limits are the reason, not a stand that reads
+the other value). 2 held (s: past the reach or none in reach on 334 of 334
+and 224 of 238). 3 failed (the anchor limit is the reason on 81 of 334, 42
+of 238, 84 of 186 and 91 of 202, more than one in five on three of the
+four). 4 held (508 of 512 on each same panel).
+
+Not done: no reader was trained with wider limits, so whether reach 10 or
+anchors past 16 would make these replies right, and what they would cost
+the same panels and the TRAIN rows, is not known; the 14 and 6 replies in
+reach with no pointer were not traced further (the word before the value
+or the wide pair); the trace ignores the wide pair and the word before the
+value; `reach_of` has no unit test; the panels' construction was not
+re-read, so that s rewords the told turn is still my reading. One reader.
+Development panels read many times; no reply count is claimed beyond rows
+111 and 112.
