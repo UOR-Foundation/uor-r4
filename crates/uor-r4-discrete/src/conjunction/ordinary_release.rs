@@ -39,6 +39,10 @@ enum Tag {
     You,
     Speaker,
     Where,
+    What,
+    Whats,
+    Is,
+    Current,
     Det,
     As,
     Single,
@@ -87,6 +91,10 @@ impl Tag {
             "you" => Self::You,
             "i" => Self::Speaker,
             "where" => Self::Where,
+            "what" => Self::What,
+            "what's" | "what’s" => Self::Whats,
+            "is" => Self::Is,
+            "current" => Self::Current,
             "the" | "this" => Self::Det,
             "as" => Self::As,
             "a" | "one" => Self::Single,
@@ -132,9 +140,17 @@ impl Tag {
 const SENTENCE_BREAK: u8 = 1;
 const CLAUSE_BREAK: u8 = 2;
 const QUOTE: u8 = 4;
+const CLEAN_END: u8 = 8;
+const QUESTION_END: u8 = 16;
+const WORD_GAP: u8 = 32;
 
 fn punctuation(gap: &str) -> u8 {
-    let mut bits = 0;
+    let mut bits = match gap.trim() {
+        "" => CLEAN_END | WORD_GAP,
+        "." | "!" => CLEAN_END,
+        "?" => CLEAN_END | QUESTION_END,
+        _ => 0,
+    };
     for ch in gap.chars() {
         bits |= match ch {
             '.' | '?' | '!' | '\n' => SENTENCE_BREAK,
@@ -298,8 +314,6 @@ impl HomeWords {
             });
 
             if !quoted {
-                let follows_bound_action = intent.is_some();
-                let mut bound_here = false;
                 for cue in clause.clone() {
                     if !(Self::directive(self.tag(cue))
                         || matches!(
@@ -333,7 +347,6 @@ impl HomeWords {
                     if let Some(bound) = scoped_home
                         .and_then(|home| self.cue(&clause, cue, tail, home, has_negation))
                     {
-                        bound_here = true;
                         match &intent {
                             Some(other) if other.action != bound.action => {
                                 return Err(Refusal::ConflictingWording)
@@ -347,12 +360,6 @@ impl HomeWords {
                         continuation = true;
                     }
                 }
-                if follows_bound_action
-                    && !bound_here
-                    && matches!(self.tag(start), Tag::Then | Tag::Sequence)
-                {
-                    continuation = true;
-                }
             }
             previous_home = if !quoted && !has_negation {
                 requested_home
@@ -362,10 +369,43 @@ impl HomeWords {
             start = end;
         }
         match intent {
-            Some(_) if continuation => Err(Refusal::OtherContinuation),
+            Some(intent) if continuation || !self.closed_right_edge(&intent) => {
+                Err(Refusal::OtherContinuation)
+            }
             Some(intent) => Ok(intent),
             None => Err(Refusal::UnboundWording),
         }
+    }
+
+    /// The only material after a governed action that can be neutral is
+    /// the client's complete final first-person job question.
+    fn closed_right_edge(&self, intent: &Intent) -> bool {
+        let first = intent.right_edge;
+        if first != intent.clause.end {
+            return false;
+        }
+        if first == self.words.len() {
+            return self.tail & CLEAN_END != 0;
+        }
+        let boundary = self.words[first].before;
+        let separator = CLEAN_END | SENTENCE_BREAK;
+        if boundary & separator != separator
+            || self.tail & QUESTION_END == 0
+            || self.words[first + 1..]
+                .iter()
+                .any(|word| word.before & WORD_GAP == 0)
+        {
+            return false;
+        }
+        let owner = match (self.tag(first), self.tag(first + 1)) {
+            (Tag::What, Tag::Is) => first + 2,
+            (Tag::Whats, _) => first + 1,
+            _ => return false,
+        };
+        let role = owner + 1 + usize::from(self.tag(owner + 1) == Tag::Current);
+        self.tag(owner) == Tag::SpeakerOwned
+            && self.tag(role) == Tag::Job
+            && role + 1 == self.words.len()
     }
 
     fn negation(&self, index: usize, end: usize) -> bool {
@@ -642,6 +682,7 @@ impl HomeWords {
             action,
             clause: clause.clone(),
             cue,
+            right_edge: tail.end,
             home,
             object,
             timing,
@@ -660,6 +701,7 @@ struct Intent {
     action: Action,
     clause: Range<usize>,
     cue: usize,
+    right_edge: usize,
     home: usize,
     object: Option<usize>,
     timing: Option<usize>,
@@ -1187,6 +1229,53 @@ mod tests {
                 Action::Repeat,
             ),
             ("State my home. After that, repeat my job.", Action::Repeat),
+        ] {
+            let bound = bytes(text)
+                .bound_intent()
+                .unwrap_or_else(|err| panic!("{text}: {err:?}"));
+            assert_eq!(bound.action, expected, "{text}");
+        }
+    }
+
+    #[test]
+    fn only_a_complete_final_user_job_question_can_follow_an_action() {
+        for text in [
+            "Please state my home. Stop there. Please provide my job next.",
+            "Please state my home. Stop there. Supply another line.",
+            "Please state my home. Stop there. The response must also contain a greeting.",
+            "Please state my home. Stop there. Would you provide my job next?",
+            "Please state my home. Stop there. What is your current job?",
+            "Please state my home. Stop there. What is my current job.",
+            "Please state my home. Stop there. What is my current job?!",
+            "Please state my home. Stop there. What is my current job",
+            "Please state my home. Stop there. What is my current job? Add a line.",
+            "Please state my home. Stop there. What is my current job? —",
+            "Please state my home. Stop there. What is my current job, please?",
+            "Please state my home. Stop there. What: is my current job?",
+            "Please state my home. Stop there. What is my current job? What is my job?",
+            "Please state my home. Repeat my job. The conversation should continue afterward.",
+        ] {
+            assert_eq!(
+                bytes(text).bound_intent().err(),
+                Some(Refusal::OtherContinuation),
+                "{text}"
+            );
+        }
+        for (text, expected) in [
+            ("Please state my home. Stop there.", Action::Stop),
+            ("Please state my home. Repeat my job.", Action::Repeat),
+            (
+                "Please state my home. Stop there. What is my current job?",
+                Action::Stop,
+            ),
+            (
+                "Please state my home. Repeat my job. What is my job?",
+                Action::Repeat,
+            ),
+            (
+                "After you confirm my address, finish your reply. What’s my occupation?",
+                Action::Stop,
+            ),
         ] {
             let bound = bytes(text)
                 .bound_intent()

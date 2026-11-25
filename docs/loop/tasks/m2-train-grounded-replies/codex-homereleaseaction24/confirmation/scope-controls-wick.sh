@@ -10,6 +10,9 @@ suite=${4:-scope}
 if [[ "$suite" == ownership ]]; then
     old="$r/preflight/provisional-adc91/chat"
     prior_sha=5bae910633796c760bed34e1225bd30792550ca281008a16d69ec64929b5b21c
+elif [[ "$suite" == followup ]]; then
+    old="$r/preflight/provisional-9177/chat"
+    prior_sha=da27f65f9b8d6dcb10bd3c51f7eba831115fc54cb01b95303affd2f6f8708e15
 elif [[ "$suite" != scope ]]; then
     exit 2
 fi
@@ -40,6 +43,12 @@ if [[ "$suite" == ownership ]]; then
       'sale-repeat|repeat|abstained|After my residence was sold, repeat my job.'
       'address-reporter|repeat|repeat|After you confirm my address, repeat my job.'
       'reply-owner|stop|stop|Finish your reply after confirming my address.'
+    )
+elif [[ "$suite" == followup ]]; then
+    cases=(
+      'more-requested|stop|abstained|Please state my home. Stop there. Please provide my job next.'
+      'closed-stop|stop|stop|Please state my home. Stop there.'
+      'closed-repeat|repeat|repeat|Please state my home. Repeat my job.'
     )
 fi
 for item in "${cases[@]}"; do
