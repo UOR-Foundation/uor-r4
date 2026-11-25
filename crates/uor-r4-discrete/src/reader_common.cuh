@@ -44,6 +44,9 @@ struct Place {
     // One code an id for the word a pointer is bound to (Stand::one under
     // KEY_WORD), or null: the word is the id itself.
     const u32* words = 0;
+    // One code an id for the ids a pointer's stand compares (Stand::one
+    // under KEY_STAND), or null: the stand compares the ids themselves.
+    const u32* stands = 0;
 };
 
 struct Named {
@@ -241,21 +244,23 @@ __device__ static Named name(const u32* entry, const Place& at) {
         if (ahead == 0u) {
             source = anchor;
         } else {
-            u32 key = tok[anchor];
+            const u32* stands = at.stands;
+            u32 key = stands ? stands[tok[anchor]] : tok[anchor];
+            u32 key_wide = wide ? (stands ? stands[tok[anchor - 1u]] : tok[anchor - 1u]) : 0u;
             u32 stand = NONE;
             for (u32 place = anchor; place > low;) {
                 --place;
                 if (place + ahead >= anchor) {
                     continue;
                 }
-                if (wide && tok[place - 1u] != tok[anchor - 1u]) {
+                if (wide && (stands ? stands[tok[place - 1u]] : tok[place - 1u]) != key_wide) {
                     continue;
                 }
                 u32 word = tok[place + ahead - 1u];
                 if (at.words) {
                     word = at.words[word];
                 }
-                if (tok[place] == key && word == before) {
+                if ((stands ? stands[tok[place]] : tok[place]) == key && word == before) {
                     stand = place;
                     break;
                 }

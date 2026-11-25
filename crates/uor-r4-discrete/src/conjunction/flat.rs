@@ -18,7 +18,9 @@
 //! rows stay keyed by the two token ids.
 use super::saved::{entry_fields, Reader};
 use super::trunk_key::{Keyed, BLOCKS, ROOTS};
-use super::{invalid, Reads, StandBy, KEY_HISTORY, KEY_TAIL, KEY_WORD, MAX_SLOTS, ROW_RIGHT};
+use super::{
+    invalid, Reads, StandBy, KEY_HISTORY, KEY_STAND, KEY_TAIL, KEY_WORD, MAX_SLOTS, ROW_RIGHT,
+};
 use crate::Result;
 
 /// A form: its three key words as twelve `u32`, the gap's place, its length.
@@ -64,6 +66,10 @@ pub struct Flat {
     pub history_codes: Vec<u32>,
     pub tail_codes: Vec<u32>,
     pub word_codes: Vec<u32>,
+    /// One code a token for the tokens a pointer's stand compares (the
+    /// question token and the token before it with those before them);
+    /// empty where the stand compares token ids.
+    pub stand_codes: Vec<u32>,
     /// The ladder's pair rows that have an output, `4096 * a + b` for the
     /// pair `a`, `b` (`b` the nearer token), rising.
     pub pair_keys: Vec<u32>,
@@ -172,6 +178,7 @@ impl Flat {
         };
         let tail_codes = coded(KEY_TAIL);
         let word_codes = coded(KEY_WORD);
+        let stand_codes = coded(KEY_STAND);
         let (steps, compose): (Vec<u32>, Vec<u32>) = match asked.trunk() {
             Some(trunk) if frame || framed_history => (
                 (0..reader.vocabulary as usize)
@@ -273,6 +280,7 @@ impl Flat {
             history_codes,
             tail_codes,
             word_codes,
+            stand_codes,
             pair_keys,
             pair_reads,
             ladder,
@@ -345,6 +353,10 @@ impl Flat {
     /// A token as a pointer's word holds it.
     pub fn word_of(&self, token: u32) -> u32 {
         code_of(&self.word_codes, token)
+    }
+    /// A token as a pointer's stand compares it.
+    pub fn stand_of(&self, token: u32) -> u32 {
+        code_of(&self.stand_codes, token)
     }
     /// The ladder's next id after `window` from the pair table, as the read
     /// kernel takes it (`ladder_next` of `reader_read.cu`): the pair row's
@@ -523,7 +535,7 @@ mod tests {
         assert!(flat.frame && !flat.trunk && flat.codes.is_empty());
         assert!(!flat.framed_history);
         assert!(flat.history_codes.is_empty() && flat.tail_codes.is_empty());
-        assert!(flat.word_codes.is_empty());
+        assert!(flat.word_codes.is_empty() && flat.stand_codes.is_empty());
         assert_eq!((flat.steps.len(), flat.compose.len()), (64, 64 * 64));
         assert_eq!(flat.form_count(), plain.form_count());
         for kept in [vec![], vec![5], vec![5, 2, 6], vec![9, 9, 40, 63, 0, 1]] {
@@ -559,7 +571,9 @@ mod tests {
     #[test]
     fn the_other_keys_are_laid_out_as_the_stand_codes_them() -> Result<()> {
         use crate::conjunction::trunk_key::tests::toy;
-        use crate::conjunction::{History, KEYS_ANY, KEY_TAIL_ADDRESS};
+        use crate::conjunction::{
+            keys_allowed, History, KEYS_ANY, KEY_STAND_ADDRESS, KEY_TAIL_ADDRESS,
+        };
         let run = History::COPIED;
         let replies: [Vec<u32>; 5] = [
             vec![],
@@ -573,7 +587,7 @@ mod tests {
         let arms = Keyed::ALL
             .into_iter()
             .flat_map(|rest| (1..=KEYS_ANY).map(move |keys| (rest, keys)))
-            .filter(|&(_, keys)| keys & 10 != 10);
+            .filter(|&(_, keys)| keys_allowed(keys));
         for (rest, keys) in arms {
             let reader = train_rest(READS, toy(64).keyed(rest)?, rest, keys)?;
             let flat = Flat::of(&reader)?;
@@ -591,10 +605,15 @@ mod tests {
                 keys & (KEY_TAIL | KEY_TAIL_ADDRESS) != 0
             );
             assert_eq!(!flat.word_codes.is_empty(), keys & KEY_WORD != 0);
+            assert_eq!(
+                !flat.stand_codes.is_empty(),
+                keys & (KEY_STAND | KEY_STAND_ADDRESS) != 0
+            );
             assert_eq!(flat.steps.is_empty(), !framed);
             for token in 0..64 {
                 assert_eq!(flat.tail_of(token), stand.one(token, KEY_TAIL));
                 assert_eq!(flat.word_of(token), stand.one(token, KEY_WORD));
+                assert_eq!(flat.stand_of(token), stand.one(token, KEY_STAND));
             }
             for symbols in &replies {
                 let history = History {
@@ -628,6 +647,24 @@ mod tests {
             .map(u32::from)
             .collect();
         assert_eq!(by_address.tail_codes, ranks);
+        assert!(by_address.stand_codes.is_empty());
+        // The stand by the address is the same table, and by the frame it is
+        // the table a pointer's word has.
+        let stood = Flat::of(&train_rest(
+            READS,
+            toy(64),
+            Keyed::Frame,
+            KEY_STAND_ADDRESS,
+        )?)?;
+        assert_eq!(stood.stand_codes, ranks);
+        assert!(stood.tail_codes.is_empty() && stood.word_codes.is_empty());
+        let both = Flat::of(&train_rest(
+            READS,
+            toy(64),
+            Keyed::Frame,
+            KEY_STAND | KEY_WORD,
+        )?)?;
+        assert_eq!(both.stand_codes, both.word_codes);
         Ok(())
     }
 

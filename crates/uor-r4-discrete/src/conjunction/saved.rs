@@ -805,7 +805,7 @@ impl Reader {
                 for rest in [None, Some(Keyed::Frame), Some(Keyed::Address)] {
                     // With no other key read from the trunk the marks are not
                     // named, so the first that matches is taken.
-                    for keys in 1..=super::KEYS_ANY {
+                    for keys in (1..=super::KEYS_ANY).filter(|&keys| super::keys_allowed(keys)) {
                         if found.is_none() && Asked::digest_of(tables, rest, keys) == named {
                             found = Some((keyed.clone(), rest, keys));
                         }
@@ -1891,7 +1891,8 @@ mod tests {
         use crate::conjunction::KEYS_ALL;
         let tables = crate::conjunction::trunk_key::tests::toy(64);
         let mut files: Vec<Vec<u8>> = Vec::new();
-        let marks = (1..=crate::conjunction::KEYS_ANY).filter(|keys| keys & 10 != 10);
+        let marks = (1..=crate::conjunction::KEYS_ANY)
+            .filter(|&keys| crate::conjunction::keys_allowed(keys));
         for keys in marks {
             let (reader, prompts) = train_keys(Some(tables.clone()), Some(Keyed::Frame), keys)?;
             assert_eq!(reader.asked.rest_keys(), keys);
@@ -1910,7 +1911,8 @@ mod tests {
         }
         assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 0).is_err());
         assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 10).is_err());
-        assert!(train_keys(Some(tables), Some(Keyed::Frame), 16).is_err());
+        assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 48).is_err());
+        assert!(train_keys(Some(tables), Some(Keyed::Frame), 64).is_err());
         Ok(())
     }
 

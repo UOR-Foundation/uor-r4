@@ -76,7 +76,12 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
     // after another in one buffer; a key that holds the id has no table.
     let vocabulary = flat.vocabulary as usize;
     let framed = flat.frame || flat.framed_history;
-    let a_code_an_id = [&flat.history_codes, &flat.tail_codes, &flat.word_codes];
+    let a_code_an_id = [
+        &flat.history_codes,
+        &flat.tail_codes,
+        &flat.word_codes,
+        &flat.stand_codes,
+    ];
     if (framed && (flat.steps.len() != vocabulary || flat.compose.len() != 64 * 64))
         || (!framed && !(flat.steps.is_empty() && flat.compose.is_empty()))
         || flat.steps.iter().any(|&stepped| stepped >= 1 << 24)
@@ -93,13 +98,14 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
         ));
     }
     let mut keyed: Vec<u32> = Vec::new();
-    let mut placed = [u32::MAX; 5];
+    let mut placed = [u32::MAX; 6];
     let tables = [
         &flat.steps,
         &flat.compose,
         &flat.history_codes,
         &flat.tail_codes,
         &flat.word_codes,
+        &flat.stand_codes,
     ];
     for (place, table) in placed.iter_mut().zip(tables) {
         if !table.is_empty() {
@@ -135,6 +141,7 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
         placed[2],
         placed[3],
         placed[4],
+        placed[5],
     ];
     let mut work = vec![0u32; count * stride];
     let mut lengths = Vec::with_capacity(count);

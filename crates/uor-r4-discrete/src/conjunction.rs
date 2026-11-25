@@ -675,7 +675,8 @@ pub struct Stand {
     /// Which of the three are read so ([`KEY_HISTORY`], [`KEY_TAIL`],
     /// [`KEY_WORD`]); the others stay token ids.
     keys: u8,
-    /// A token's address code, for a tail under [`KEY_TAIL_ADDRESS`].
+    /// A token's address code, for a tail under [`KEY_TAIL_ADDRESS`] and a
+    /// stand under [`KEY_STAND_ADDRESS`].
     tails: Vec<u16>,
 }
 
@@ -688,8 +689,21 @@ pub const KEYS_ALL: u8 = KEY_HISTORY | KEY_TAIL | KEY_WORD;
 /// The tail read from the trunk address of its token, whatever `rest` is; not
 /// with [`KEY_TAIL`].
 pub const KEY_TAIL_ADDRESS: u8 = 8;
+/// A pointer's stand, the question token compared with the tokens before it,
+/// compared as `rest` codes a token; or, whatever `rest` is, as the trunk
+/// address does. Not both.
+pub const KEY_STAND: u8 = 16;
+pub const KEY_STAND_ADDRESS: u8 = 32;
 /// Every mark [`Asked::with_rest_keys`] takes.
-pub const KEYS_ANY: u8 = KEYS_ALL | KEY_TAIL_ADDRESS;
+pub const KEYS_ANY: u8 = KEYS_ALL | KEY_TAIL_ADDRESS | KEY_STAND | KEY_STAND_ADDRESS;
+
+/// Whether `keys` marks at least one key, none past [`KEYS_ANY`], and no key
+/// read two ways.
+pub fn keys_allowed(keys: u8) -> bool {
+    let tails = KEY_TAIL | KEY_TAIL_ADDRESS;
+    let stands = KEY_STAND | KEY_STAND_ADDRESS;
+    keys != 0 && keys & !KEYS_ANY == 0 && keys & tails != tails && keys & stands != stands
+}
 
 impl Stand {
     /// The key the reply so far is read from, where it is read from the
@@ -701,7 +715,12 @@ impl Stand {
     /// its trunk code under `rest`, else itself. A token past the table has
     /// the code of token zero.
     fn one(&self, token: u32, key: u8) -> u32 {
-        if let (KEY_TAIL, Some(first)) = (key, self.tails.first()) {
+        let by_address = match key {
+            KEY_TAIL => self.keys & KEY_TAIL_ADDRESS != 0,
+            KEY_STAND => self.keys & KEY_STAND_ADDRESS != 0,
+            _ => false,
+        };
+        if let (true, Some(first)) = (by_address, self.tails.first()) {
             return u32::from(*self.tails.get(token as usize).unwrap_or(first));
         }
         match self.ones.first() {
@@ -761,15 +780,17 @@ fn pointer_source(
     }
     let reach = usize::from(ahead);
     let key = tokens[anchor];
-    let wide_holds = |place: usize| !wide || tokens[place - 1] == tokens[anchor - 1];
+    // The stand compares tokens as the reader's stand codes them.
+    let coded = |place: usize| at.stand.one(tokens[place], KEY_STAND);
+    let stood = |place: usize| coded(place) == coded(anchor);
+    let wide_holds = |place: usize| !wide || coded(place - 1) == coded(anchor - 1);
     let by = match before {
         Some(_) => at.stand.by,
         None => StandBy::Latest,
     };
     let holds = |place: usize| match (by, before) {
         (StandBy::Pair, Some(word)) => {
-            tokens[place] == key
-                && at.stand.one(tokens[place + reach - 1], KEY_WORD) == u32::from(word)
+            stood(place) && at.stand.one(tokens[place + reach - 1], KEY_WORD) == u32::from(word)
         }
         // One place ahead the word before the value is the stand itself.
         (StandBy::Octonion, Some(_)) if reach == 1 => tokens[place] == key,
@@ -782,14 +803,14 @@ fn pointer_source(
                     .address(tokens[place], tokens[place + reach - 1])
                     == wanted
         }
-        _ => tokens[place] == key,
+        _ => stood(place),
     };
     let source = match by {
         // The latest stand of the token, even one too near the question.
         StandBy::Latest => {
             let stand = (low..anchor)
                 .rev()
-                .find(|&place| wide_holds(place) && tokens[place] == key)?;
+                .find(|&place| wide_holds(place) && stood(place))?;
             stand + reach
         }
         _ => {
@@ -834,8 +855,9 @@ impl Entry {
                 .rev()
                 .filter(|&place| place + reach < anchor)
                 .find(|&place| {
-                    tokens[place] == tokens[anchor]
-                        && (!wide || tokens[place - 1] == tokens[anchor - 1])
+                    let coded = |place: usize| at.stand.one(tokens[place], KEY_STAND);
+                    coded(place) == coded(anchor)
+                        && (!wide || coded(place - 1) == coded(anchor - 1))
                         && tokens[place + reach] == target
                 })?
                 + reach;
@@ -1416,10 +1438,9 @@ impl Asked {
     }
     /// As [`Asked::with_rest`], for those of the three keys `keys` marks.
     pub fn with_rest_keys(mut self, rest: Option<trunk_key::Keyed>, keys: u8) -> Result<Self> {
-        let both = KEY_TAIL | KEY_TAIL_ADDRESS;
-        if keys == 0 || keys & !KEYS_ANY != 0 || keys & both == both {
+        if !keys_allowed(keys) {
             return Err(invalid(
-                "the keys read from the trunk are one to three of three",
+                "the keys read from the trunk are at least one of four, none read two ways",
             ));
         }
         let (ones, trunk) = match (rest, self.trunk.as_ref()) {
@@ -1432,7 +1453,9 @@ impl Asked {
             (Some(by), Some(trunk)) => (trunk.ones(by)?, Some(std::sync::Arc::clone(trunk))),
         };
         let tails = match trunk.as_deref() {
-            Some(trunk) if keys & KEY_TAIL_ADDRESS != 0 => trunk.ones(trunk_key::Keyed::Address)?,
+            Some(trunk) if keys & (KEY_TAIL_ADDRESS | KEY_STAND_ADDRESS) != 0 => {
+                trunk.ones(trunk_key::Keyed::Address)?
+            }
             _ => Vec::new(),
         };
         if rest.is_some() && self.stand.by == StandBy::Octonion {

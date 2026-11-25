@@ -133,3 +133,55 @@ token reader 512, `htw`, arm F and `t` 400; the token reader's words are the sam
 the old kernel and the new; the new control differs on 512 of 512 wherever a trunk
 table is laid out. Every expectation held. The pair-trust control differs on 0 prompts
 for every file and the wrong-counts control on 0 for the token reader, as before.
+
+## A pointer's stand read from the trunk (owner: "Pointer stand first")
+
+Written before any build, test or read on wick.
+
+A pointer finds its value by a stand: the nearest earlier place where the
+question token stands again (and, for a wide stand, the token before it too),
+with the word before the value matching. Until now the question token and the
+token before it were compared as token ids, on the host and in the kernel. Two
+new key marks let the stand compare them as the trunk codes them:
+
+| letter | mark | the stand compares |
+|---|---|---|
+| `s` | 16 | a token's code under the reader's `rest` (for `frame+frame`, the frame of the one token) |
+| `r` | 32 | a token's trunk address, whatever `rest` is |
+
+Not both. The same compare is used when a pointer is searched for in training
+(the value compare there stays the target id). The octonion stand is refused
+with a `rest` as before and is unchanged. On the GPU the codes are a sixth
+table in the one buffer; the kernel compares through it. A new control gives
+every id one stand code, so a stand is the nearest place the word before the
+value stands whatever the question token; the older turned-tables control keeps
+which ids are equal wherever the codes are distinct and so does not test a
+stand by itself.
+
+Expected on `m2-reply512`, host and GPU alike (exact of 512):
+
+| arm | keys from the trunk | expected |
+|---|---|---|
+| `r` | the stand, by address | 512: no two of the panel's 123 tokens share an address |
+| `hwar` | reply so far, word, tail by address, stand by address | 512 |
+| `s` | the stand, by the frame of the one token | fewer than 512; my estimate 262 to 482. 4,096 tokens have 287 such codes, so question tokens merge, though a wrong stand also needs the word before the value to match |
+| `hwas` | reply so far, word, tail by address, stand by frame | what `s` gives, within a few |
+| `hwa` (check) | as row 102 | 512, the same replies file as before (`595e2e1cf5f1`), GPU words `96db1d40a0f8` |
+| token reader (check) | none | 512, words `440d7cd0df34` under the new kernel |
+
+For every file on the GPU: `equal` true, 0 prompts whose step words differ.
+The one-stand-code control differs on more than 0 prompts for `r`, `hwar`, `s`
+and `hwas`, and is absent for the two checks. Two tests changed and the count
+of tests stays 93 with new assertions in both.
+
+If `s` gives 512 my estimate was wrong and I say so; it would mean the panel's
+question tokens do not merge by frame inside a prompt, not that 287 codes are
+enough off this panel. I could not compile the kernel, the GPU probe command or
+the tests on the laptop, so a first build that fails is likely and is no result.
+
+Not shown by a pass: these readers are written on the host and the train kernel
+cannot write them, so nothing here can be a headline; the pair rows (INVENTORY
+item 7) stay token ids, and so do a pointer's value compare in training and the
+ids a reply is written in; off this panel an address stand can merge tokens (42
+tokens of TRAIN share an address); why the tail read from the frame ends replies
+early is still not traced; one development panel; same-lab work.

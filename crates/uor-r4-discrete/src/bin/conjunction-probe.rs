@@ -923,7 +923,11 @@ fn reader(args: &[String]) -> Result<(), String> {
                             't' => conjunction::KEY_TAIL,
                             'w' => conjunction::KEY_WORD,
                             'a' => conjunction::KEY_TAIL_ADDRESS,
-                            _ => return Err(format!("{letters}: the keys are h, t, w and a")),
+                            's' => conjunction::KEY_STAND,
+                            'r' => conjunction::KEY_STAND_ADDRESS,
+                            _ => {
+                                return Err(format!("{letters}: the keys are h, t, w, a, s and r"))
+                            }
                         };
                     }
                 }
@@ -1431,6 +1435,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         &mut turned.history_codes,
         &mut turned.tail_codes,
         &mut turned.word_codes,
+        &mut turned.stand_codes,
     ] {
         if !table.is_empty() {
             table.rotate_left(1);
@@ -1441,6 +1446,25 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         None
     } else {
         let (control, _) = device::read(&turned, &prompts, limit).map_err(|e| e.to_string())?;
+        let differs = host
+            .iter()
+            .zip(&control)
+            .filter(|((_, words, _), read)| *words != read.words)
+            .count();
+        Some(differs)
+    };
+    // A control for a pointer's stand read from the trunk: the same kernel
+    // with every id given one stand code, so a stand is the nearest place the
+    // word before the value stands, whatever the question token. (Turning the
+    // table by one id keeps which ids are equal wherever the codes are
+    // distinct, so the control above does not test a stand.) None where the
+    // stand compares ids.
+    let stand_merged_differs = if flat.stand_codes.is_empty() {
+        None
+    } else {
+        let mut merged = flat.clone();
+        merged.stand_codes.fill(0);
+        let (control, _) = device::read(&merged, &prompts, limit).map_err(|e| e.to_string())?;
         let differs = host
             .iter()
             .zip(&control)
@@ -1526,6 +1550,8 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "reply_so_far_coded_an_id": !flat.history_codes.is_empty(),
         "tail_coded": !flat.tail_codes.is_empty(),
         "pointer_word_coded": !flat.word_codes.is_empty(),
+        "pointer_stand_coded": !flat.stand_codes.is_empty(),
+        "control_prompts_differ_with_one_stand_code_for_every_id": stand_merged_differs,
         "trunk_tables_turned_in_the_control": turned_tables,
         "control_prompts_differ_with_trunk_tables_turned": turned_differs,
     });

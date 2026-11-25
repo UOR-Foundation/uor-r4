@@ -90,8 +90,8 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // for a reader keyed by a trunk beyond a code a kept id: whether the forms are
 // keyed by one frame, whether the reply so far is, and where in `keyed` stand
 // the step frames of each id, the composition table, and one code an id for
-// an id of the reply so far, for the tail and for a pointer's word (NONE:
-// that key holds the id itself).
+// an id of the reply so far, for the tail, for a pointer's word and for the
+// ids a pointer's stand compares (NONE: that key holds the id itself).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -153,6 +153,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
     const u32* history_codes = params[18] != NONE ? keyed + params[18] : 0;
     const u32* tail_codes = params[19] != NONE ? keyed + params[19] : 0;
     const u32* word_codes = params[20] != NONE ? keyed + params[20] : 0;
+    const u32* stand_codes = params[21] != NONE ? keyed + params[21] : 0;
     u32 vocabulary = params[0];
     if ((frame || framed_history) && (!steps || !compose)) {
         return;
@@ -211,6 +212,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
             at.cursor = cursor;
             at.stay = params[13];
             at.words = word_codes;
+            at.stands = stand_codes;
             bool has_ahead = cursor != NONE && cursor + 1u < start;
             u32 ahead = has_ahead ? tok[cursor + 1u] : NONE;
             bool copying = symbol_count > 0u && symbols[symbol_count - 1u] == COPIED;
