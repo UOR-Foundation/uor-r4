@@ -1,0 +1,17 @@
+# A copied instruction can be classified as a job fact
+
+On eight confirmation replies the action hook ran after the answer had already gone wrong. All eight asked to repeat, declared the home first and used the terminal wording family. Each first attempt began ` Your job a` (2997, 1541, 261), with ` is` (435) expected at offset 2. The reader copied the rest of a user instruction under the job role, then copied the real home through its source period. The action hook ran at output offsets 38, 38, 39, 40, 40, 41, 41 and 43. The first panel had no such action events. The frozen score already records all eight as failures. [Cases and both attempts](late-witness.jsonl) · [All arms in both panels](late-counts.tsv)
+
+| Policy | First attempt at that later position | Complete first-attempt token sequences changed from native |
+|---|---|---:|
+| Native | Four EOS (1) and four ` My` (2496) | 0/8 |
+| Original wording | Selected and emitted EOS on all eight | 4/8 |
+| Revised wording | Abstained on all eight and followed native | 0/8 |
+| Correct supplied action | Selected and emitted ` Your` (2997) from the malformed generated opening on all eight | 8/8 |
+| Swapped supplied action | Selected and emitted EOS on all eight | 4/8 |
+
+Each arm's tokens matched native up to the later position on all eight scripts. All eight actually retried in every arm. All eight retry token sequences matched native, with zero action events. This explains how an arm can select eight times yet change only four outputs. These first attempts are separate from the 64 job-first replies whose entire prefix and intended home source were intact. [Frozen scored records](../measured/fresh-correct.jsonl) · [Exact-head finding](https://github.com/UOR-Foundation/uor-r4/pull/4256#issuecomment-7154649321)
+
+In the dark linen mender case (`93419f85…`), ` a` came from instruction address 117. The region treated as the job value ran from 118 to 135, reading “second time after the home sentence, and end the reply there.” The actual home occupied 38–44 and released at 44. At offset 41 the supplied repeat selected ` Your` at 151, the start of the malformed generated sentence. The source checks establish that the cursor physically copied those tokens from the user, including their period. The role test examines the two tokens before the source, so a nearby occurrence of “job” in an instruction can label the span as a fact. A verified role-to-fact span is a separate requirement for this hook. [Role classification and release code](https://github.com/UOR-Foundation/uor-r4/blob/668c359e044af8c7dc4725e3b7a175773b758601/crates/uor-r4-discrete/src/conjunction/ordinary_release.rs#L251) · [Physical witness](https://github.com/UOR-Foundation/uor-r4/blob/668c359e044af8c7dc4725e3b7a175773b758601/crates/uor-r4-discrete/src/conjunction/ordinary_release.rs#L888)
+
+The [Wick readback](late-witness-wick.sh) enumerates every recorded release action outside the target position, intact prefix and physical home criteria in the two sealed fresh panels. It then reads all five raw process traces for every such first-attempt case in the supplied-correct arm. The count file columns are panel, policy, attempt, scripts, total outside events, selections and abstentions. The eight per-case records include physical source ranges, decisions, emitted IDs and both token-sequence comparisons. Wick retains the new readback at `/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-homerelease-witness.BbgoHbTa/verified`. [Readback program](late-witness.jq) · [Checksums](late.sha256)

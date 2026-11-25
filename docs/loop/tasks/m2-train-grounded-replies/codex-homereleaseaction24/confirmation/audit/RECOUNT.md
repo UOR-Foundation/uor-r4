@@ -28,7 +28,7 @@ complete reply, so every one stays outside the 64-pair score.
 | Correct supplied action | 32 / 32 | 32 of 32 | 56 / 32 | 0 / 0 | 3,932 + 4,416 |
 | Swapped supplied action | 0 / 0 | No eligible stops | 64 / 32 | 0 / 0 | 3,932 + 4,416 |
 
-Original wording selected 16 actions on each attempt, all in the terminal
+At the intact releases, original wording selected 16 actions on each attempt, all in the terminal
 family. It correctly stopped eight requests and incorrectly stopped all eight
 eligible repeat requests in that family. Its returned exact stops include four
 from the native anchor’s 16 exact first stops and four additional cases.
@@ -73,6 +73,8 @@ actions in this group and had zero positive selection coverage in the fresh
 normal group. The positive controls cover the explicit spent grammar.
 
 ## First-job connector
+
+Eight home-first first attempts later triggered an action check after copying words from the instruction under the job role. These events occur beyond the failed reference prefix and are outside the 64 intact job-first releases scored above. [Post-hoc source and action readback](LATE-WITNESS.md)
 
 The first-job connector remained an independent readout. The signed anchor
 first diverged at the source of the correctly emitted ` job` at offset 1 in
