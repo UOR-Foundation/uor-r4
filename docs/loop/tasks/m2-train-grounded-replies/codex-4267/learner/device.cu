@@ -275,6 +275,7 @@ void run(const char *request, const char *output, const char *projection_file) {
 }
 } // namespace instruction
 
+#ifndef UOR_INSTRUCTION_DEVICE_NO_MAIN
 int main(int argc, char **argv) {
     try {
         if (argc != 4) {
@@ -291,3 +292,4 @@ int main(int argc, char **argv) {
         return 1;
     }
 }
+#endif
