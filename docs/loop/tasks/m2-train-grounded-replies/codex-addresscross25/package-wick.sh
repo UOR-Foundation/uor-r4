@@ -9,6 +9,7 @@ cd "$run"
 (cd grades && sha256sum --strict --quiet -c grades.sha256)
 (cd audit && sha256sum --strict --quiet -c audit.sha256)
 (cd reconciliation && sha256sum --strict --quiet -c agreement.sha256)
+(cd published && sha256sum --strict --quiet -c published.sha256)
 mkdir "$archive" "$run/portable"
 mapfile -t fixed < <(sed 's/.*  //' panel/frozen/fixed.sha256)
 cp --reflink=auto "${fixed[1]}" portable/model.d11
@@ -17,9 +18,9 @@ cp --reflink=auto "$(sed 's/.*  //' panel/frozen/anchor-executable.sha256)" port
 cp --reflink=auto "$(sed 's/.*  //' panel/frozen/anchor-correct-executable.sha256)" portable/signed-development
 (cd portable && sha256sum model.d11 tokenizer.json signed-stock signed-development > portable.sha256)
 {
-    find raw grades results reconciliation anchor.ordinary anchor.correct binaries checks logs portable audit audit-source audit-control \
-        panel/frozen controls-source controls-v1 evidence -type f
-    ls build-wick.sh check-build-wick.sh run-wick.sh measure-wick.sh cases.jq counts.jq reconcile.jq reconcile-wick.sh package-wick.sh source.sha256 workspace.git-blobs build.sha256
+    find raw grades results reconciliation published anchor.ordinary anchor.correct binaries checks logs portable audit audit-source audit-control \
+        panel preparation controls-source controls-v1 evidence -type f
+    ls build-wick.sh check-build-wick.sh run-wick.sh measure-wick.sh cases.jq counts.jq reconcile.jq contrast.jq reconcile-wick.sh examples.jq publish-wick.sh package-wick.sh source.sha256 workspace.git-blobs build.sha256
 } | LC_ALL=C sort -u > "$archive/paths.txt"
 xargs -d '\n' sha256sum < "$archive/paths.txt" > "$archive/files.sha256"
 tar -cf - -T "$archive/paths.txt" | zstd -q -T2 -3 -o "$archive/evidence.tar.zst"

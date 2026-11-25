@@ -12,6 +12,16 @@ for group in fresh regress historical; do
             > "reconciliation/$group.$arm.json"
     done
 done
+for anchor in native question declaration; do
+    for successor in generated wrong-user; do
+        jq -s --slurpfile baseline "results/fresh/$anchor-native.cases.jsonl" -f contrast.jq \
+          "results/fresh/$anchor-$successor.cases.jsonl" > "reconciliation/contrast-$anchor-$successor.json"
+    done
+done
+for anchor in question declaration; do
+    jq -s --slurpfile baseline results/fresh/native-native.cases.jsonl -f contrast.jq \
+      "results/fresh/$anchor-native.cases.jsonl" > "reconciliation/contrast-$anchor-native.json"
+done
 jq -es '{streams:length,checked:(map(.checked)|add),failures:map(.failures[])|length}' \
     reconciliation/{fresh,regress,historical}.*.json > reconciliation/totals.json
 jq -e '.streams==33 and .checked==1628 and .failures==0' reconciliation/totals.json > reconciliation/agreement.check
