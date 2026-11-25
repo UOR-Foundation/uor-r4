@@ -9,7 +9,7 @@ mkdir "$out"
 jq -r '.[] | [.family,.wrapper,.placement] | @tsv' "$reference" > "$out/metadata.tsv"
 for arm in independent joint; do
     for split in oof train-full; do
-        awk -F '\t' -v OFS='\t' -v arm="$arm" -v split="$split" '
+        awk -F '\t' -v OFS='\t' -v arm="$arm" -v cohort="$split" '
             NR==FNR { family[FNR-1]=$1; wrap[FNR-1]=$2; placement[FNR-1]=$3; next }
             FNR==1 { next }
             {
@@ -19,7 +19,7 @@ for arm in independent joint; do
                 count[key]++; win[key]+=($15=="double_win")
                 tie[key]+=($15=="abstains"); unavailable[key]+=($15=="unobserved")
             }
-            END {for (key in count) print arm,split,key,count[key],win[key],tie[key],unavailable[key]}
+            END {for (key in count) print arm,cohort,key,count[key],win[key],tie[key],unavailable[key]}
         ' "$out/metadata.tsv" "$fit/$arm/pairs-$split.tsv"
     done
 done | LC_ALL=C sort > "$out/strata.tsv"
