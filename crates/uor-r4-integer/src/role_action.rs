@@ -13,6 +13,7 @@ use crate::{
     invalid, Result,
 };
 
+pub mod clause_relation;
 pub mod instruction;
 pub mod window_pair;
 pub mod window_policy;
@@ -30,6 +31,7 @@ pub const MAX_GROUP_ROWS: usize = 512;
 const MAGIC: &[u8; 8] = b"UORACT01";
 const ROUTING_MAGIC: &[u8; 8] = b"UORACT02";
 const WINDOW_MAGIC: &[u8; 8] = b"UORACT03";
+const RELATION_MAGIC: &[u8; 8] = b"UORACT04";
 const HEADER_BYTES: usize = 20;
 const ROW_BYTES: usize = 92;
 
@@ -469,6 +471,38 @@ impl Reader {
         self.routing.as_ref()?.windows.as_ref()
     }
 
+    pub fn with_clause_relation(mut self, policy: clause_relation::Policy) -> Result<Self> {
+        let routing = self
+            .routing
+            .as_mut()
+            .filter(|routing| routing.windows.is_some())
+            .ok_or_else(|| invalid("clause relation requires the paired instruction carrier"))?;
+        if !policy.validate() {
+            return Err(invalid("invalid role action clause relation bank"));
+        }
+        routing.clause = Some(policy);
+        Ok(self)
+    }
+
+    pub fn clause_relation(&self) -> Option<&clause_relation::Policy> {
+        self.routing.as_ref()?.clause.as_ref()
+    }
+
+    pub fn clause_candidates(
+        &self,
+        turn: &Turn<'_>,
+        packed_roots: &[u32],
+        tokenizer: &uor_r4_tokenizer::ByteBpeTokenizer,
+        attachment: clause_relation::Attachment,
+    ) -> Result<clause_relation::Candidates> {
+        clause_relation::candidates(
+            turn.instruction_ids(&self.signatures)?,
+            packed_roots,
+            tokenizer,
+            attachment,
+        )
+    }
+
     pub fn vocabulary(&self) -> u32 {
         self.vocabulary
     }
@@ -531,6 +565,17 @@ impl Reader {
         limit: usize,
         observe: bool,
     ) -> Result<Reply> {
+        self.reply_on_tape(turn, packed_roots, limit, observe, None)
+    }
+
+    pub(crate) fn reply_on_tape(
+        &self,
+        turn: &Turn<'_>,
+        packed_roots: &[u32],
+        limit: usize,
+        observe: bool,
+        tokenizer: Option<&uor_r4_tokenizer::ByteBpeTokenizer>,
+    ) -> Result<Reply> {
         let mut prepared = [None; MAX_SIGNATURES];
         self.prepare(turn, &mut prepared);
         let start = prepared
@@ -561,10 +606,29 @@ impl Reader {
             )?),
             (None, _) => None,
         };
+        let clause = self
+            .clause_relation()
+            .map(|policy| {
+                let tokenizer = tokenizer
+                    .ok_or_else(|| invalid("bound tokenizer required for clause relation"))?;
+                let relation = clause_relation::candidates(
+                    turn.instruction_ids_from(start.unwrap_or(turn.user_content.start))?,
+                    packed_roots,
+                    tokenizer,
+                    policy.attachment,
+                )?;
+                Ok::<_, crate::IntegerError>(clause_relation::Read {
+                    attachment: policy.attachment,
+                    candidates: relation.entries().len(),
+                    score: (!relation.entries().is_empty())
+                        .then(|| relation.score(&policy.admission)),
+                })
+            })
+            .transpose()?;
         let mut routing = self
             .routing
             .as_ref()
-            .map(|routing| routing.read(features.as_ref(), start.is_some()));
+            .map(|routing| routing.read(features.as_ref(), start.is_some(), clause));
         let mut reply = Reply {
             tokens: Vec::new(),
             trace: observe.then(|| Trace {
@@ -661,6 +725,13 @@ impl Reader {
                 write_u32(&mut outer, [routed.len() as u32]);
                 outer.append(&mut routed);
                 windows.write(&mut outer);
+                if let Some(clause) = &routing.clause {
+                    let mut relation = RELATION_MAGIC.to_vec();
+                    write_u32(&mut relation, [outer.len() as u32]);
+                    relation.append(&mut outer);
+                    clause.write(&mut relation);
+                    return relation;
+                }
                 return outer;
             }
             bytes = routed;
@@ -703,6 +774,19 @@ impl Reader {
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
+        if let Some(mut outer) = bytes.strip_prefix(RELATION_MAGIC) {
+            let len = read_u32(&mut outer)? as usize;
+            let (core, extra) = outer
+                .split_at_checked(len)
+                .ok_or_else(|| invalid("truncated clause relation words"))?;
+            if !core.starts_with(WINDOW_MAGIC) {
+                return Err(invalid(
+                    "clause relation requires the paired instruction carrier",
+                ));
+            }
+            return Self::from_bytes(core)?
+                .with_clause_relation(clause_relation::Policy::read(extra)?);
+        }
         if let Some(mut outer) = bytes.strip_prefix(WINDOW_MAGIC) {
             let len = read_u32(&mut outer)? as usize;
             let (core, extra) = outer

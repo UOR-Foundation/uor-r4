@@ -1,0 +1,310 @@
+{
+  "joint": {
+    "enrolled": 512,
+    "reached": 512,
+    "take_exact": 52,
+    "defer_stock_eos": 56,
+    "defer_explicit_eos": 24,
+    "false_take": 156,
+    "false_take_with_original": 156,
+    "route_abstentions": 0,
+    "explicit_route_defers": 0,
+    "absent_relation": 0,
+    "changed_returned_first_error": 0,
+    "gained_active_exact": 0,
+    "lost_active_exact": 0,
+    "first_attempt_take_exact": 52,
+    "first_attempt_defer_stock_eos": 56,
+    "retry_before": 68,
+    "retry_after": 144,
+    "pairs": [
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 12
+      }
+    ]
+  },
+  "matched": {
+    "enrolled": 512,
+    "reached": 512,
+    "take_exact": 46,
+    "defer_stock_eos": 96,
+    "defer_explicit_eos": 88,
+    "false_take": 112,
+    "false_take_with_original": 112,
+    "route_abstentions": 32,
+    "explicit_route_defers": 224,
+    "absent_relation": 0,
+    "changed_returned_first_error": 226,
+    "gained_active_exact": 20,
+    "lost_active_exact": 26,
+    "first_attempt_take_exact": 46,
+    "first_attempt_defer_stock_eos": 96,
+    "retry_before": 128,
+    "retry_after": 128,
+    "pairs": [
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 6
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 2
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 4
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 4
+      }
+    ]
+  },
+  "displaced": {
+    "enrolled": 512,
+    "reached": 512,
+    "take_exact": 8,
+    "defer_stock_eos": 120,
+    "defer_explicit_eos": 72,
+    "false_take": 64,
+    "false_take_with_original": 64,
+    "route_abstentions": 128,
+    "explicit_route_defers": 272,
+    "absent_relation": 0,
+    "changed_returned_first_error": 200,
+    "gained_active_exact": 2,
+    "lost_active_exact": 46,
+    "first_attempt_take_exact": 8,
+    "first_attempt_defer_stock_eos": 120,
+    "retry_before": 200,
+    "retry_after": 200,
+    "pairs": [
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 8
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 2
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      }
+    ]
+  },
+  "signed": {
+    "enrolled": 512,
+    "reached": 512,
+    "take_exact": 60,
+    "defer_stock_eos": 0,
+    "defer_explicit_eos": 0,
+    "false_take": 256,
+    "false_take_with_original": 256,
+    "route_abstentions": 0,
+    "explicit_route_defers": 0,
+    "absent_relation": 0,
+    "changed_returned_first_error": 330,
+    "gained_active_exact": 42,
+    "lost_active_exact": 34,
+    "first_attempt_take_exact": 60,
+    "first_attempt_defer_stock_eos": 0,
+    "retry_before": 0,
+    "retry_after": 0,
+    "pairs": [
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "negated",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "admission",
+        "subtype": "quoted",
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "release",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "after",
+        "pairs": 64,
+        "strict": 0
+      },
+      {
+        "axis": "role",
+        "subtype": null,
+        "placement": "before",
+        "pairs": 64,
+        "strict": 0
+      }
+    ]
+  }
+}

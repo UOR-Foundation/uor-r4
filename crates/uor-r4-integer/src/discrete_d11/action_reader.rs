@@ -119,6 +119,17 @@ impl IntegerDiscreteModel {
     /// Run the learned writer from the ordinary text frame. An empty reply
     /// signals that the parent can handle the turn.
     pub fn role_action_reply(&self, turn: &Turn<'_>, limit: usize, observe: bool) -> Result<Reply> {
+        self.role_action_reply_on_tape(turn, limit, observe, None)
+    }
+
+    /// Run an action reader with the codec already authenticated by its literal text frame.
+    pub fn role_action_reply_on_tape(
+        &self,
+        turn: &Turn<'_>,
+        limit: usize,
+        observe: bool,
+        tokenizer: Option<&uor_r4_tokenizer::ByteBpeTokenizer>,
+    ) -> Result<Reply> {
         let carried = self
             .role_action
             .as_ref()
@@ -141,6 +152,6 @@ impl IntegerDiscreteModel {
         }
         carried
             .reader
-            .reply(turn, &carried.packed_roots, limit, observe)
+            .reply_on_tape(turn, &carried.packed_roots, limit, observe, tokenizer)
     }
 }

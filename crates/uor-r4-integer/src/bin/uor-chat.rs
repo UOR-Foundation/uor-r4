@@ -2440,7 +2440,12 @@ fn discrete_reader_reply(
             other_sentence_ends,
             eos: text.protocol.eos_id,
         };
-        let action = model.role_action_reply(&turn, limit, cli.question_reader_trace)?;
+        let action = model.role_action_reply_on_tape(
+            &turn,
+            limit,
+            cli.question_reader_trace,
+            Some(text.tokenizer),
+        )?;
         action_trace = action.trace;
         if !action.tokens.is_empty() || limit == 0 {
             let reply = ReaderReply {

@@ -1,0 +1,112 @@
+--- window-device.cu
++++ window-device.cu
+@@ -2,6 +2,7 @@
+ #define UOR_INSTRUCTION_DEVICE_NO_MAIN
+ #include "../../codex-4267/learner/device.cu"
+ #include "../pair/window_pair.cuh"
++#include "../../codex-4276/relation_replay/clause.cuh"
+ #include <cstdlib>
+
+ namespace bridge {
+@@ -82,7 +83,10 @@
+ __global__ void verify(HeaderWords h, const Example *examples, const uint32_t *tape,
+                        const uint32_t *signatures, const Projections *projected,
+                        const Bank *banks, const RouteWords *routes, const Row *rows,
+-                       Policy policy, Trajectory *output, Slots *locations) {
++                       Policy policy, Trajectory *output, Slots *locations,
++                       relation_replay::Policy clause = {},
++                       const relation_replay::Row *clause_rows = nullptr,
++                       relation_replay::Read *clause_reads = nullptr) {
+     const uint32_t index = blockIdx.x * blockDim.x + threadIdx.x;
+     if (index >= h.cases) return;
+     const TurnCase turn = frame(examples[index]);
+@@ -97,8 +101,14 @@
+         Candidate source;
+         out.has_declaration = resolve(turn, tape, {COPY, signatures[2 * s], signatures[2 * s + 1]}, source);
+     }
+-    out.admission = policy.entry == NATIVE ? select_bank(banks[0], features, 3)
+-        : pair_score(policy.admission, features, policy.entry, slots.admission);
++    if (clause_rows) clause_reads[index] = relation_replay::read_clause(clause, clause_rows[index]);
++    if (clause_rows && clause_rows[index].count) {
++        out.admission = relation_replay::effective(clause_reads[index]);
++        slots.admission = clause_reads[index].score.slot;
++    } else {
++        out.admission = policy.entry == NATIVE ? select_bank(banks[0], features, 3)
++            : pair_score(policy.admission, features, policy.entry, slots.admission);
++    }
+     out.admitted = out.admission.target == 1;
+     if (!out.admitted || !out.has_declaration) return;
+     if (policy.entry != NATIVE) {
+@@ -217,7 +227,8 @@
+     if (present != allowed) throw std::runtime_error("missing locator target");
+ }
+
+-void run(const char *request, const char *output, const char *projection_file, const char *extension) {
++void run(const char *request, const char *output, const char *projection_file, const char *extension,
++         const char *clause_words, const char *clause_packet) {
+     std::ifstream extra(extension, std::ios::binary);
+     const Policy policy = read<Policy>(extra, 1)[0];
+     if (extra.peek() != std::ifstream::traits_type::eof() || policy.entry > PERMUTED || policy.ending > LEFT) {
+@@ -244,6 +255,8 @@
+     const auto routes = read<RouteWords>(input, LABELS);
+     const auto rows = read<Row>(input, h.rows);
+     if (input.peek() != std::ifstream::traits_type::eof()) throw std::runtime_error("unexpected replay trailer");
++    const auto clause = relation_replay::load_policy(clause_words);
++    const auto clause_rows = relation_replay::load_candidates(clause_packet, request, h.cases, clause.attachment);
+     check_packet(h, cases, tape);
+     check_source(h, signatures, rows, routes);
+     check_bank(banks[0], 3);
+@@ -266,6 +279,8 @@
+     DeviceArray<Row> d_rows(rows.size());
+     DeviceArray<Trajectory> result(cases.size());
+     DeviceArray<Slots> locations(cases.size());
++    DeviceArray<relation_replay::Row> d_clause(clause_rows.size());
++    DeviceArray<relation_replay::Read> clause_reads(cases.size());
+     d_cases.upload(cases);
+     d_tape.upload(tape);
+     d_packed.upload(packed);
+@@ -275,6 +290,7 @@
+     d_banks.upload(banks);
+     d_routes.upload(routes);
+     d_rows.upload(rows);
++    d_clause.upload(clause_rows);
+     projected.clear();
+     result.clear();
+
+@@ -283,7 +299,7 @@
+     checked(cudaGetLastError(), "launch independent window projection");
+     verify<<<(h.cases + THREADS - 1) / THREADS, THREADS>>>(h, d_cases.data(), d_tape.data(),
+         d_signatures.data(), projected.data(), d_banks.data(), d_routes.data(), d_rows.data(),
+-        policy, result.data(), locations.data());
++        policy, result.data(), locations.data(), clause, d_clause.data(), clause_reads.data());
+     checked(cudaGetLastError(), "launch independent window replay");
+     const auto trajectories = result.download();
+     const auto slots = locations.download();
+@@ -291,6 +307,7 @@
+     write_new(output, trajectories);
+     write_new(projection_file, projections);
+     write_new((std::string(output) + ".window-slots").c_str(), slots);
++    write_new((std::string(output) + ".clause-reads").c_str(), clause_reads.download());
+ }
+ #include "finite.cuh"
+ } // namespace bridge
+@@ -299,6 +316,7 @@
+     try {
+         if (argc == 2 && std::string(argv[1]) == "finite") {
+             bridge::finite();
++            relation_replay::finite();
+             return 0;
+         }
+         if (argc != 4) throw std::runtime_error("usage: window-device REQUEST NEW_WORDS NEW_PROJECTIONS");
+@@ -306,7 +324,10 @@
+         if (*reinterpret_cast<const uint8_t *>(&endian) != 1) throw std::runtime_error("expected little-endian host");
+         const char *extension = std::getenv("UOR_WINDOW_WORDS");
+         if (!extension || !*extension) throw std::runtime_error("missing UOR_WINDOW_WORDS readback path");
+-        bridge::run(argv[1], argv[2], argv[3], extension);
++        const char *clause = std::getenv("UOR_RELATION_WORDS");
++        const char *frames = std::getenv("UOR_RELATION_ROWS");
++        if (!clause || !*clause || !frames || !*frames) throw std::runtime_error("missing clause sidecar paths");
++        bridge::run(argv[1], argv[2], argv[3], extension, clause, frames);
+         return 0;
+     } catch (const std::exception &error) {
+         std::fprintf(stderr, "%s\n", error.what());

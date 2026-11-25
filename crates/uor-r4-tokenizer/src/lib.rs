@@ -319,24 +319,43 @@ impl ByteBpeTokenizer {
     pub fn decode_bytes(&self, ids: &[u32]) -> Vec<u8> {
         let mut bytes = Vec::new();
         for &id in ids {
-            let Some(token) = self.vocab.get(id as usize) else {
-                continue;
-            };
-            if self.added_ids.contains(&id) {
-                bytes.extend_from_slice(token.as_bytes());
-                continue;
-            }
-            for ch in token.chars() {
-                match self.byte_decoder.get(&ch) {
-                    Some(&byte) => bytes.push(byte),
-                    None => {
-                        let mut utf8 = [0u8; 4];
-                        bytes.extend_from_slice(ch.encode_utf8(&mut utf8).as_bytes());
-                    }
-                }
+            if let Some(token) = self.vocab.get(id as usize) {
+                self.decoded_pieces(id, token, |piece| bytes.extend_from_slice(piece));
             }
         }
         bytes
+    }
+
+    fn decoded_pieces(&self, id: u32, token: &str, mut write: impl FnMut(&[u8])) {
+        if self.added_ids.contains(&id) {
+            write(token.as_bytes());
+            return;
+        }
+        for ch in token.chars() {
+            match self.byte_decoder.get(&ch) {
+                Some(byte) => write(std::slice::from_ref(byte)),
+                None => write(ch.encode_utf8(&mut [0; 4]).as_bytes()),
+            }
+        }
+    }
+
+    /// Write one token's exact raw bytes into caller storage, returning the count.
+    /// An absent token or short destination leaves the destination intact.
+    pub fn decode_token_into(&self, id: u32, destination: &mut [u8]) -> Option<usize> {
+        let token = self.vocab.get(id as usize)?;
+        // Each byte-decoder mapping consumes one Unicode scalar and emits one byte.
+        // The stored UTF-8 length is therefore an upper bound for every token.
+        if token.is_empty()
+            || (token.len() > destination.len() && self.token_byte_len(id)? > destination.len())
+        {
+            return None;
+        }
+        let mut end = 0;
+        self.decoded_pieces(id, token, |piece| {
+            destination[end..end + piece.len()].copy_from_slice(piece);
+            end += piece.len();
+        });
+        Some(end)
     }
 
     /// Number of id slots (max assigned id + 1, added tokens included).
@@ -974,6 +993,24 @@ mod tests {
         assert_eq!(adapter.adapter_digest, adapter.declared_digest());
         assert_eq!(adapter.family, "hf-byte-bpe");
         assert_eq!(adapter.version, 1);
+    }
+
+    #[test]
+    fn bounded_token_bytes_preserve_raw_pieces_and_reject_short_destinations() {
+        let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(FIXTURE.as_bytes()).unwrap();
+        for id in 0..tokenizer.vocab_size() as u32 {
+            let expected = tokenizer.decode_bytes(&[id]);
+            let mut buffer = [0xab; 12];
+            let count = expected.len();
+            assert_eq!(tokenizer.decode_token_into(id, &mut buffer[..count - 1]), None);
+            assert_eq!(buffer, [0xab; 12]);
+            assert_eq!(tokenizer.decode_token_into(id, &mut buffer[..count]), Some(count));
+            assert_eq!(&buffer[..count], expected);
+            assert!(buffer[count..].iter().all(|&byte| byte == 0xab));
+        }
+        let mut untouched = [0x91; 4];
+        assert_eq!(tokenizer.decode_token_into(u32::MAX, &mut untouched), None);
+        assert_eq!(untouched, [0x91; 4]);
     }
 
     #[test]

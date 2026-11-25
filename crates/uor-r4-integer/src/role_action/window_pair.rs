@@ -98,6 +98,10 @@ pub struct Score {
 
 impl Bank {
     pub fn validate(&self, targets: [u32; 2]) -> bool {
+        self.validate_bound(targets, 2)
+    }
+
+    pub(super) fn validate_bound(&self, targets: [u32; 2], limit: u16) -> bool {
         self.points.iter().zip(targets).all(|(point, target)| {
             point.target == target
                 && point.votes > 0
@@ -106,17 +110,25 @@ impl Bank {
                     .first
                     .iter()
                     .chain(&point.pair.second)
-                    .all(|value| value.unsigned_abs() <= 2)
+                    .all(|value| value.unsigned_abs() <= limit)
         })
     }
 
     pub fn score(&self, windows: &[Feature], mode: Mode) -> Score {
+        self.score_pairs(candidates(windows), mode)
+    }
+
+    pub(super) fn score_pairs(
+        &self,
+        pairs: impl IntoIterator<Item = (usize, Pair)>,
+        mode: Mode,
+    ) -> Score {
         let mut distances = [ABSENT; 2];
         let mut slots = [ABSENT; 2];
-        for (slot, pair) in candidates(windows) {
+        for (slot, pair) in pairs {
             for (index, point) in self.points.iter().enumerate() {
                 let distance = pair.distance(point.pair, mode);
-                if distance < distances[index] {
+                if (distance, slot as u32) < (distances[index], slots[index]) {
                     distances[index] = distance;
                     slots[index] = slot as u32;
                 }
