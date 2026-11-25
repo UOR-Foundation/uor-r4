@@ -747,3 +747,35 @@ Together with row 115 every kept form without a row is accounted for:
 Not traced or measured: how often a prompt of any panel is read under a
 form without a row, beyond the `job` turn of row 114. No unit test of
 `form_census` or of `reader-form-rows`. One reader, one TRAIN stream.
+
+## Panel prompts read under a form without a row: plan and expectations
+
+Written before any read, after the owner's "Count on panels". No source
+change and no build: the host command `key-trace` of conjunction-probe-v91
+(the command of row 114, unchanged since v88) is run for `hwarq` beside the
+trunk tables on `m2-reply512` and all twelve development panels (q, qs, s,
+same, swapped, untold of the blind and third draws), in a new folder
+`runs/c447/emp1`. Host only, no GPU read, no bar. Sealed panels are not
+read. Row 114 read seven of these panels; the s, swapped and untold panels
+are read by this trace for the first time.
+
+Counted on each panel, at the reply's first place: prompts read under no
+form; prompts read under forms that all hold no row; prompts read under
+some form with rows and some without; prompts whose forms all hold rows;
+form reads in all and those of a form without a row; distinct forms without
+a row; prompts a held row answers.
+
+Expectations:
+
+1. On the four q and qs panels: 256 prompts under no form, 256 under forms
+   that all hold no row (6 form reads each, 6 distinct forms). Nine in ten;
+   it is row 114 counted again.
+2. On blind same, third same and `m2-reply512`: 0 prompts under forms that
+   all hold no row and 0 reads of a form without a row. Eight in ten.
+3. On the s, swapped and untold panels: of the prompts that meet a form, at
+   least half meet only forms without a row. A guess, five in ten.
+
+Negatives known before the read: the count is of the reply's first place
+only, later places are not traced; development panels read many times, no
+reply count of a reader is claimed; `key_trace` has no unit test; the host
+is taken as equal to the GPU on row 112's evidence.
