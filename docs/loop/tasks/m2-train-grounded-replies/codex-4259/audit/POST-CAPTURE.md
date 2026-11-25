@@ -4,7 +4,7 @@ The first independent audit reached all eleven fresh streams, then stopped on th
 
 The v5 runner accepts an optional `prior-` or `current-` prefix followed by exactly 64 lowercase hexadecimal characters. It reports the cohort and filename if that check fails. The change is confined to filename validation in `audit-wick.sh`. The raw capture, frozen targets, integer grading, visibility rules and scoring are byte-identical. Wick preserves the v4 recipe in `audit-source/v4` and the partial audit in `audit-control/rejected-v4-id-whitelist`.
 
-The corrected reader graded all 1,760 processes and passed its structural controls. A genuine `current-` regression replay produced exact replies ending in EOS in both phases. The amended check rejected ten near-miss IDs. All eleven fresh row streams and the fresh projected-baseline comparison were byte-identical between v4 and v5.
+The corrected reader graded all 1,760 cases and passed its structural controls. A genuine `current-` regression replay produced exact replies ending in EOS in both phases. The amended check rejected ten near-miss IDs. All eleven fresh row streams and the fresh projected-baseline comparison were byte-identical between v4 and v5.
 
 | Wick result under `20261125-codex-repeated-value-release` | SHA-256 |
 |---|---|

@@ -1,0 +1,28 @@
+[
+  {
+    "phase": "first",
+    "issued": 128,
+    "generated_same_id_job_proposed": 128,
+    "original_address_mismatch": 128,
+    "selected_literal_job_entry": 128,
+    "requested_fourth": 64,
+    "spelled_home_opening": 56,
+    "emitted_you_with_source": 0,
+    "emitted_you_without_source": 56,
+    "spelled_opening_all_three_literals": 56,
+    "spelled_opening_all_three_sourceless": 56
+  },
+  {
+    "phase": "retry",
+    "issued": 128,
+    "generated_same_id_job_proposed": 128,
+    "original_address_mismatch": 128,
+    "selected_literal_job_entry": 128,
+    "requested_fourth": 64,
+    "spelled_home_opening": 56,
+    "emitted_you_with_source": 0,
+    "emitted_you_without_source": 56,
+    "spelled_opening_all_three_literals": 56,
+    "spelled_opening_all_three_sourceless": 56
+  }
+]
