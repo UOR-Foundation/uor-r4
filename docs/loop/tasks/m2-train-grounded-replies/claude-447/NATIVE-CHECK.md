@@ -951,3 +951,107 @@ writing them would hurt other prompts; rows kept under any history
 development panels have been read many times, no new reply count is
 claimed; `slot_trace` has no unit test, its checks are the two above; one
 reader.
+
+## The right slot at the first wrong place: result (2026-11-25)
+
+Plan and source `cedef8a40dadf47b0bb2c4fc78ad33452e231a21`. wick host,
+conjunction-probe-v92 `ca0f530d08d7` (94 conjunction tests pass with cuda),
+`slot-trace` for `hwarq` `d00b5e4a1965` beside trunk tables `05df76adf882`,
+limit 48, folder `runs/c447/slot1` (tally `slot.jq`). No GPU read, no
+training, no bar. Both checks passed: the trace's exact counts equal the
+reader's own and row 118's (512, 512, 19, 41, 0, 0, 0, 0) and its first
+wrong places equal row 118's.
+
+**A correction to row 118 first.** Row 118's column "named there by" is
+wrong on the s and untold panels. Its tally read the trace of
+`reader-replies` at the index of the place, and a reply read again for an
+empty read carries one marker line ("empty read") ahead of its steps, so on
+those replies the tally read the step before the wrong place. That is also
+all the "empty read at place 0" was: the marker. Replies read again for an
+empty read: blind s 494 of 512, third s 446, untold 512 each, swapped 8
+each, same 8 each. Row 118's tally run again with the marker skipped gives
+what this trace gives. Corrected, what names the id at the first wrong
+place:
+
+| panel | row 118 said | corrected |
+|---|---|---|
+| blind s (493) | own token 366; own pointer 84; "empty read" 40; ladder 3 | ladder 281; own token 212 |
+| third s (471) | own token 325; own pointer 100; "empty read" 36; ladder 10 | ladder 257; own token 189; own pointer 25 |
+| blind swapped (512) | shared next 358; own copy 116; own next 22; own pointer 14; own token 2 | shared next 358; own copy 116; own next 22; own pointer 16 |
+| third swapped (512) | shared next 344; own copy 116; own next 36; own pointer 14; own token 2 | shared next 344; own copy 116; own next 36; own pointer 16 |
+| blind untold (512) | own token 388; own pointer 84; "empty read" 40 | ladder 300; own token 212 |
+| third untold (512) | the same | ladder 300; own token 212 |
+
+So row 118's sentence "a held row of the question names the wrong id
+there" does not hold on s and untold: at the fourth id the ladder names it
+on 278 of 450 (blind s), 247 of 400 (third s) and 300 of 472 (each
+untold), and a token slot of a held row on 172, 153, 172 and 172. Row
+118's third expectation, recorded as held on s and untold, fails there
+too (a token slot names 212 of 493, 189 of 471, 212 and 212 of 512). Row
+118's exact counts and places stand. Row 118 is not rewritten.
+
+**What would have named the reference's id** (places from 0):
+
+| panel, place | replies | a slot of the answering row | a slot of another row read | `Next` or `Copy` | some pointer TRAIN's builder makes | the id stands in the prompt |
+|---|---|---|---|---|---|---|
+| blind s, 3 | 450 | 0 | 0 | 0 | 116 | 450 |
+| third s, 3 | 400 | 0 | 32 | 0 | 162 | 400 |
+| third s, 2 | 25 | 25 (a token slot ranked below the pointer that won: second on 21, fourth on 4) | 25 | 0 | 5 | 8 |
+| blind swapped, 3 | 512 | 0 | 0 | 0 | 326 | 512 |
+| third swapped, 3 | 480 | 0 | 0 | 0 | 302 | 480 |
+| third swapped, 4 | 32 | 0 | 0 | 0 | 8 | 32 |
+| blind untold, 3 | 472 | 0 | 0 | 0 | 2 | 28 |
+| third untold, 3 | 472 | 0 | 0 | 0 | 16 | 32 |
+| s and untold, 0 | 40, 36, 40, 40 | 0 | all (the best slot, a token, of a row of the place's own tail not kept for an empty read) | 0 | 0 | 0 |
+
+Rows read at place 3 where the ladder names the id: none at all on 194 of
+278 (blind s), 173 of 247 (third s), 216 of 300 and 216 of 300 (untold);
+on the others 6 or 12 rows are read and none holds a slot that names
+anything. The id the ladder or the token slot gives at place 3 on s and
+untold is one of six ids on every reply (896, 1502, 1301, 3639, 3794,
+2830). At place 0 the wanted id is 617 and the id named is 2997 on all
+156.
+
+On the same panels (row 118's trace, marker skipped) the fourth id is read
+by shared next 358, own copy 116, own next 22, own pointer 16 (blind) and
+364, 116, 16, 16 (third): the same slots that name the wrong id on
+swapped. On swapped the ids named at place 3 and the ids wanted there have
+the same counts for the 18 most frequent ids of each panel.
+
+Reading (mine):
+
+- swapped: the rows hold the reads that are right on the same panels
+  (`Next`, `Copy`), and here those reads land on an id of the other told
+  value. Nothing the place reads holds the right slot. A pointer the
+  builder can make names the right id on 326 and 310 of 512; on 186 and
+  202 the id is in the prompt and no such pointer reaches it.
+- s: the wanted id is in the prompt on every reply, `Next` and `Copy` do
+  not name it, no row read holds a slot naming it (but 32 on third s), and
+  on most replies no row is read at all, so the ladder gives a stock id. A
+  pointer names it on 116 of 450 and 162 of 400.
+- untold: the wanted id is not in the prompt on 444 and 440 of 472, so no
+  read of the prompt can name it; only a token could and no row read holds
+  it. That untold cannot be answered by reading the prompt is my reading
+  of these counts; the panel's construction was not re-read.
+- place 0 on 156 `home` replies: the first pass has a held row for the
+  place (row 117); the reply is read again for an empty read met later,
+  and on that pass place 0 is named 2997 while a row read on the same pass
+  holds 617 as its best slot. Row 117 and row 118 are reconciled by this.
+  Whether the row that answers is one kept for an empty read is not
+  recorded by the trace; the read order makes it likely.
+
+Expectations: 1 held (the answering row holds no slot naming the
+reference's id on 172, 153, 172 and 172 of the token-named place-3
+replies, all of them). 2 failed (116 of 450, 162 of 400, 2 and 16 of 472,
+not nine in ten). 3 half: `Next` or `Copy` names it on 0, held; a pointer
+names it on 326 and 310 of 512, not nine in ten, failed. 4 held on blind s
+(40 of 493), untold (40 of 512) and swapped (0), failed on third s (93 of
+471).
+
+Not done: which TRAIN turns would have written a right pointer and what
+writing it would cost the same panels; why 186 and 202 swapped replies and
+334 and 238 s replies have the id in the prompt beyond every pointer the
+builder makes (distance or anchor, not traced); which row answers place 0
+on the pass for an empty read; no unit test for `slot_trace`. One reader.
+Development panels read many times; no reply count of a reader is claimed
+beyond the counts of rows 111 and 112, which these repeat.

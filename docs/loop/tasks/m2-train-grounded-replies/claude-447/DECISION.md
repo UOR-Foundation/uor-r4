@@ -192,3 +192,18 @@ candidate's replies leave the reference at the fourth id of the reply on
 token TRAIN wrote on s and untold, an id read by a next or copy slot on
 swapped. What the right slot would have been is not traced. Development
 panels; the exact counts repeat rows 111 and 112. [claude]
+
+After the owner's "Trace the right slot" (row 119), no line above was
+changed, and the note above it is corrected here. For the approver, not
+reviewed: the note after row 118 says a held row of the question names the
+wrong id at the fourth id; on s and untold that is wrong, the ladder names
+it on 278 of 450, 247 of 400 and 300 of 472 and a token slot on the rest
+(row 118's tally read its trace one step early on replies read again for
+an empty read). At that place nothing the candidate reads holds a slot
+naming the right id (32 replies on third s excepted). On swapped the rows
+hold the next and copy reads that are right on the same panels and they
+land on the other told value; a pointer TRAIN's builder makes would name
+the right id on 326 and 310 of 512. On s the value is in the prompt and a
+pointer would name it on 116 of 450 and 162 of 400. On untold the value is
+not in the prompt on 444 and 440 of 472. Development panels; the exact
+counts repeat rows 111 and 112. [claude]
