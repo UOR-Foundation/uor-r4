@@ -7,9 +7,19 @@ All denominators are frozen before ordinary serving. The held panel has 256 posi
 | Stock | 0 / 0 | 256 / 0 / 0 | 0 / 0 | 0 | 0 / 0 / 0 | 16 / 0 |
 | Previous | 64 / 64 | 32 / 16 / 16 | 0 / 0 | 28 | 0 / 0 / 0 | 16 / 0 |
 | Native all | 64 / 64 | 32 / 16 / 16 | 0 / 0 | 28 | 128 / 60 / 0 | 16 / 0 |
+| Native right | 64 / 64 | 32 / 16 / 16 | 0 / 0 | 28 | 128 / 60 / 0 | 16 / 0 |
+| Native left | 64 / 64 | 32 / 16 / 16 | 0 / 0 | 28 | 128 / 60 / 0 | 16 / 0 |
 | Ordered all | 48 / 48 | 104 / 48 / 56 | 0 / 0 | 8 | 96 / 48 / 0 | 3 / 0 |
 | Ordered right | 48 / 48 | 104 / 48 / 56 | 0 / 0 | 8 | 96 / 48 / 0 | 3 / 0 |
+| Ordered left | 48 / 48 | 104 / 48 / 56 | 0 / 0 | 8 | 96 / 48 / 0 | 3 / 0 |
 | Permuted all | 68 / 68 | 80 / 32 / 48 | 0 / 0 | 20 | 104 / 52 / 0 | 3 / 0 |
+
+| Against signed stock, positive mismatch | Later or resolved | Earlier | Identical error | Wrong origin appeared |
+| --- | ---: | ---: | ---: | ---: |
+| Previous, native all, left and right | 156 | 96 | 4 | 108 |
+| Ordered all, left and right | 104 | 48 | 104 | 112 |
+| Permuted all | 140 | 60 | 56 | 92 |
+
 
 Ordered all improved the first visible mismatch on 104 of 256 positive rows, moved it earlier on 48 and left the same mismatch on 104. Forty-eight replies became exact through EOS and authenticated through original-source copy. At least one expected copy position had a same-ID wrong physical source in 112 positive replies. Across the separately labeled 64 single-role negatives, stock and ordered all returned 4 and 2 exact replies through EOS, respectively. The corresponding totals over all 320 optional text targets were 4 and 50.
 
@@ -17,9 +27,13 @@ Against previous, ordered all moves the visible first mismatch later on 88 posit
 
 Permuted all gains 36 positive exact replies and loses 16 against ordered all. Its first visible errors move later on 72 positives and earlier on 32, with 120 identical first errors and 32 remaining exact. It gains 20 strict role pairs and loses 8. Both arms cover 80 of the same horizon pairs at runtime and reach original authenticated releases on both sides of 32 common pairs. Neither arm matches the ending reader or shows a strict change on those common pairs.
 
-Native all reproduces all 512 held payloads, 16 regression payloads and 16 stop payloads from previous, including generated history, returned text, IDs and stop reason. It reproduces all 320 target-bearing first mismatch and same-ID wrong-origin outcomes. Its ending instrument covers all 128 horizon pairs, with both original releases verified on 60. Native all, ordered all and permuted all share 20 pairs with original releases verified on both members, and none of those pairs has a matched ending.
+Native all reproduces all 512 held payloads, 16 regression payloads and 16 stop payloads from previous, including generated history, returned text, IDs and stop reason. It reproduces all 320 target-bearing first mismatch and same-ID wrong-origin outcomes. Its ending instrument covers all 128 horizon pairs, with both original releases verified on 60. Native all, ordered all and permuted all share 20 pairs with original releases verified on both members, and none of those pairs has a matched ending. Within each entry family, left and right reproduce the corresponding all arm on every held, regression and stop payload. The observed left/right score differences never produce an ending match.
 
 The [separate label-masked diagnosis](../diagnosis/README.md) found that the full ending fit uses identical stop and continue vectors for each role. The shared fitted span is “sentence” at TRAIN prompt offsets 144–146, outside the distinguishing numeral. The 128 held-pair ranks show a tie within each prompt. This explains the zero ending matches even where ordinary serving verifies both releases. The score-level role comparison and the ordinary strict role comparison measure different events. On the ordinary catalogue role witness below, the home-side opening bank is unmatched and the existing writer still emits the correct home opening.
+
+Ordered all preserves the signed payload on 64 fact-only, 32 single-role and eight quoted negatives, with zero negated negatives preserved. All eight preserved quoted negatives have a missed positive counterpart. Of the 64 negated pairs, 48 take over on both sides and 16 abstain on the positive while taking over on the negative. Of the 64 quoted pairs, 56 take over on both sides, four explicitly defer on the positive and abstain on the negative, and four abstain on both.
+
+All 27 arm-by-cohort reductions used four independently checked raw cases, for 108 case checks. The Wick readback directory contains the raw word checks and 87 sealed same-ID comparisons.
 
 ### Direct trace examples
 

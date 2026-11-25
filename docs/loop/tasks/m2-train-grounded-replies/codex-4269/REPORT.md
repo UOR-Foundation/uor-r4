@@ -1,12 +1,14 @@
 # Which parts of an instruction select a grounded reply?
 
-## What did not work
+## What did not work, first
 
 The two-window opening reader failed every two-sided quoted and negated admission comparison on four fresh wording families. Preserving the order of the two windows also reduced complete grounded replies. The full ending fit chose the *same* native width-three vector for stop and continue within each physical role. Both class distances therefore coincide on every possible search region under the frozen fit. This is an identified failure of this trained classifier. It leaves the merit of other ending features open. [Learned points and score distributions](diagnosis/README.md)
 
-## What Wick measured
+## What changed
 
 One signed 376-row source/action writer and one tokenizer served all comparisons. CUDA fitted the native integer banks on 1,024 TRAIN conversations, excluding whole families for transfer diagnostics. The seven new D11s carry identical model words apart from two arm selectors; each is 120,792,394 bytes. Canonical permutation preserves the geometric windows, learned points and candidate count and adds comparisons to order their endpoints. All fresh prompts were generated after the models were sealed. The ordinary client generated the first assistant turn itself and received the next user text through protocol 2. Each arm used the same 48-token cap. [Artifact identities and enrollment](evidence/identities.json) · [Preregistration](../../../../harness/prep/m2-train-grounded-replies-codex-4269.md) · [Dispatch record](DISPATCH.md)
+
+## Measurements
 
 The 512 fresh prompts include 256 grounded commands and 256 expected deferrals. The admission contrasts pair 64 quoted and 64 negated requests with affirmative twins of equal token multiset. Each of the 128 role pairs or ending pairs requires both directions to be correct. Eight different fact pairs and both fact orders are crossed inside each of four fresh wording families. Numbers below describe those families. A signed deferral is a reply that matches the fixed parent's visible result. A strict first-role flip also requires copy from the original physical fact on both members. [Independent grading and raw examples](readback/RESULT.md)
 
@@ -17,6 +19,8 @@ The 512 fresh prompts include 256 grounded commands and 256 expected deferrals. 
 | Canonically permuted windows | 68 | 80 | 0 / 0 | 20 / 20 | 3 |
 
 Among quoted negatives, ordered windows still took over on 56/64. The other eight were ties. All 64 negated negatives triggered takeover. Permutation took over on all 64 quoted and all 64 negated negatives. The signed deferral gain came largely from bare facts and single-role questions. The independent role score and actual first copy can differ because ties retain the original instruction key, and a deferred request reaches the signed parent.
+
+Requiring both role-reversal replies to be complete through EOS gave 0/128 for previous and 4/128 each for ordered and permuted. Both replies in an ending-reversal pair were exact on 0/128 pairs in every arm. The stock writer alone returned 0/256 exact grounded commands. All nine arms scored 0/16 on the additional historical stops. [All nine captures, retries and costs](evidence/ordinary.json)
 
 ## Where the first error moved
 
@@ -30,6 +34,22 @@ Switching ordered → permuted on the same 256 positive prompts moved the first 
 
 All four full-fit medoids point to the pieces ` s` (262), `ent` (380), `ence` (1691). The evidence on all 128 ending pairs is a tie on all starts, the final eight and the first eight. An independent post-run comparison of the actual masked width-three features found that the ending intervention changed the set of available windows on 128/128 pairs across the full instruction, 96/128 in the right edge and 0/128 in the left edge. Every right-edge miss was in the noticeboard family. Thus 96 right-edge pairs provided some potential discriminating information even though the trained read returned no class. The paired post-run analysis has access to both prompts; each served reader had access to one. [Window diagnosis](diagnosis/README.md)
 
-## Next decision
+On fresh ordinary conversations, both members reached the ending lookup in 128/128 pairs for native entry, 96/128 for ordered and 104/128 for permuted. Both members reached it after the three original fact periods in 60, 48 and 52 pairs respectively. All matched zero opposite endings. In a common witness, the third period came from tape address 55 on both prompts. Native continued on both. Ordered and permuted stopped on both. Switching the locator between all starts and the left or right edge changed zero returned payloads or writer steps across all 544 conversations for each entry family tested (native and ordered). The hashes cover both generated turns, stop reason and all source/cursor/retry steps. [Trace comparison](stream-compare-wick.sh) · [Reached-pair grading](readback/RESULT.md)
+
+## Still open
 
 Keep the signed writer and previous default. Fit the two class points jointly using the count or worst margin of *two-sided* reversals on the matched TRAIN pairs. A linear average of single-row distances can still reward a shared span such as “sentence.” Require actual leave-one-wording-family-out flips in both directions for admission, first role and ending, then repeat the ordinary test on wording with a neutral trailing clause independently moved. This proposes a supervised geometric objective and a new experiment; the present run measures no general chat or throughput milestone.
+
+## Checks run at the head
+
+The Wick build passed all 11 focused role/action tests and all three saved question-reader tests. Both the serving library feature check and the reduced serving feature check completed. Independent grading fixtures reject a wrong selected release rescued by fallback, or a correct action for the wrong physical source group. The 1,024 original TRAIN frames were reprojected on the clean GPU path, both fits were repeated and every D11 was repacked. All seven reproduced the previously frozen bytes. CUDA and the native Rust reader agreed on 49,152 out-of-family pair score words on TRAIN and 24,576 label-masked score words on held, including distances, selected labels, support and offsets. Three ending regions agreed for every TRAIN and every masked held row. [Build and machine-code checks](bridge/BUILD-AND-CHECK.md)
+
+The measured integer pair and ending fits took 0.26 and 0.14 seconds on the Wick RTX 4090 after frame projection. The cold CLI capture for the 512 fresh prompts took 299.54 seconds for previous, 293.04 for ordered and 304.34 for permuted, with the plain and traced captures sharing the host with other work. The plain processes peaked at about 897 MiB RSS. Across the 256 valid commands, previous, ordered and permuted used 0, 40 and 24 retries and returned 8,300, 7,328 and 7,168 token steps. Their exact totals were the same before and after retry. Candidate count and model size are controlled. These concurrent cold process measurements cannot rank inference throughput. [Per-arm costs](evidence/ordinary.json)
+
+## Skills used
+
+The native-space cycle supplied the integer-state and train/serve replay checks. The UOR research architect skill supplied the original-source, project-goal and artifact checks. The scope and exposure decisions are recorded in the ORDER and the two independent FIT reviews.
+
+## Plain summary
+
+A better first word can still copy the wrong fact or end the reply a sentence early. In this experiment, physically correct copies exposed which instruction decision remained unresolved. The surviving research question is how to train a geometric read that distinguishes the action the user asks for from the same words appearing elsewhere in the turn.
