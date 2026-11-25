@@ -22,6 +22,8 @@ Among quoted negatives, ordered windows still took over on 56/64. The other eigh
 
 Requiring both role-reversal replies to be complete through EOS gave 0/128 for previous and 4/128 each for ordered and permuted. Both replies in an ending-reversal pair were exact on 0/128 pairs in every arm. The stock writer alone returned 0/256 exact grounded commands. All nine arms scored 0/16 on the additional historical stops. [All nine captures, retries and costs](evidence/ordinary.json)
 
+The ordered reader's eight served role reversals all came from catalogue wording. Permutation lost those eight and recovered 12 noticeboard and eight placard pairs. Neither reader grounded both first roles on a rehearsal pair. Of the net 20 additional exact replies under permutation, 16 came from placard (0 to 16 of 64). Noticeboard and rehearsal gained four apiece, and catalogue lost four. [Counts by wording and paired source](evidence/wording-families.json)
+
 ## Where the first error moved
 
 Switching ordered → permuted on the same 256 positive prompts moved the first visible error later on 72, earlier on 32 and kept its position/error unchanged on 152. The 72 include 36 answers that became exact through EOS; the 32 include 16 that lost exactness. The previous signed reader already had 64 exact replies. Relative to it the permuted reader gained 52 exact answers and lost 48, for a net four. The 13 lost historical successes are a separate regression. The row-level file gives zero-based output offset, expected and emitted IDs, and the first copied token with a correct ID at a wrong physical address. For negative commands the comparison stream is the signed parent. [Paired first errors](evidence/first-wrong.tsv)
