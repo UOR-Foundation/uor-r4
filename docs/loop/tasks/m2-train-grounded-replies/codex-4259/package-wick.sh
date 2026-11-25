@@ -18,7 +18,7 @@ check_relocated() {
 
 verify_restore() {
     local archive=$1 restored=$2 group arm raw grades reference count total=0 streams=0
-    local id home third mode code cases=0 trace_count=0 view binary script extension
+    local id home third dispatch mode code cases=0 trace_count=0 view binary script extension
     local options=() checks=() action=() flags=()
     local model=portable/model.d11 codec=portable/tokenizer.json
     local panel=panel/frozen
@@ -28,6 +28,7 @@ verify_restore() {
     zstd -dq -c evidence.tar.zst | tar -C "$restored" -xf -
     cd "$restored"
     sha256sum --strict --quiet -c "$archive/files.sha256"
+    sha256sum --strict --quiet -c evidence/dispatch.sha256
     mkdir -p readback/{grades,replay}
     check_seal portable portable.sha256
     check_seal "$panel" freeze.sha256
@@ -99,7 +100,8 @@ verify_restore() {
         mapfile -t options < "$raw/ablation.txt"
         options=("${options[@]:1:${#options[@]}-3}")
         while IFS= read -r id; do
-            read -r _ home third < <(awk -v id="$id" '$1==id { print; rows++ } END { if (rows!=1) exit 1 }' "$raw/dispatch.tsv")
+            dispatch=$(awk -v id="$id" '$1==id { print; rows++ } END { if (rows!=1) exit 1 }' "$raw/dispatch.tsv")
+            read -r _ home third <<< "$dispatch"
             script="$panel/fresh/scripts/$id.json"
             action=()
             case "$home" in
@@ -147,7 +149,10 @@ verify_restore() {
 }
 
 if [[ ${1:-} == --verify ]]; then
-    verify_restore "$(realpath "${2:?archive directory}")" "$(realpath -m "${3:?new extraction directory}")"
+    archive=$(realpath "${2:?archive directory}")
+    restored=$(realpath -m "${3:?new extraction directory}")
+    verify_restore "$archive" "$restored"
+    cmp "$archive/readback.sha256" "$restored/readback/readback.sha256"
     exit
 fi
 
@@ -156,7 +161,7 @@ archive=$(realpath -m "${2:?new Wick archive directory}")
 manifest=$(realpath "${3:?pre-run manifest inside the study}")
 cd "$run"
 test "$(findmnt -n -o FSTYPE --target "$(dirname "$archive")")" = zfs
-case "$manifest" in "$run"/*) ;; *) exit 2 ;; esac
+test "$manifest" = "$run/evidence/dispatch.sha256"
 case "$archive" in "$run"|"$run"/*) exit 2 ;; esac
 sha256sum --strict --quiet -c "$manifest"
 for dir in raw grades results audit reconciliation published; do
@@ -183,10 +188,12 @@ cp --reflink=auto "$(sed 's/.*  //' "$panel/recovered.sha256")" "$archive/portab
 
 {
     find raw grades results audit reconciliation published anchor.stock anchor.recovered binaries checks logs \
-        panel preparation attempts controls-source controls-* audit-source audit-control evidence \
+        panel preparation attempts controls-source controls-* audit-source audit-control evidence delivery \
         \( -name '.*' -o -name target \) -prune -o -type f -print
     printf '%s\n' panel/build/target/release/post-home-ordinary-capture
     printf '%s\n' ./*.sh ./*.jq source.sha256 workspace.git-blobs build.sha256 "${manifest#"$run"/}"
+    # Archive every input to the original dispatch, including its registered Markdown.
+    cut -c67- "$manifest"
     # The recorded Cargo inputs include specific tracked dotfiles, such as .cargo/config.toml.
     cut -d' ' -f2- workspace.git-blobs | sed 's|^|build/source/|'
     printf '%s\n' build/source/rust-toolchain.toml
@@ -199,6 +206,7 @@ cp --reflink=auto "$(sed 's/.*  //' "$panel/recovered.sha256")" "$archive/portab
     sha256sum --strict --quiet -c "$run/source.sha256"
 )
 while IFS= read -r file; do
+    case "$file" in ''|/*|../*|*/../*|*/..) exit 2 ;; esac
     test -f "$file" && test ! -L "$file"
 done < "$archive/paths.txt"
 xargs -d '\n' sha256sum < "$archive/paths.txt" > "$archive/files.sha256"
