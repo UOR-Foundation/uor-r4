@@ -4,11 +4,17 @@ r=$(realpath "${1:?run root}")
 out=$(realpath -m "${2:?new measurement directory}")
 helpers=$(realpath "$(dirname "$0")")
 codec=$(sed -n '3s/.*  //p' "$r/panel/frozen/fixed.sha256")
+arms=(baseline entry opener both wrong_entry wrong_opener)
+expected=1248
+if [[ ${3:-} == independent ]]; then
+    arms+=(conditional_opener conditional_both)
+    expected=896
+fi
 test -s "$r/raw/end.utc"
 (cd "$r/raw" && sha256sum --strict --quiet -c streams.sha256)
 mkdir "$out"; cd "$out"
 for group in fresh regress; do
-    for arm in baseline entry opener both wrong_entry wrong_opener; do
+    for arm in "${arms[@]}"; do
         jq -ce --arg arm "$arm" --slurpfile records "$r/raw/$group-$arm/rows.jsonl" --slurpfile codec "$codec" \
           -f "$helpers/boundaries.jq" "$r/panel/frozen/$group/reference.json" > "$group-$arm.jsonl"
         jq -ens --slurpfile got "$group-$arm.jsonl" --slurpfile scored "$r/grades/$group-$arm/rows.json" '
@@ -21,8 +27,12 @@ for group in fresh regress; do
           then ($got|length) else error("per-attempt score mismatch") end' > "$group-$arm.check"
     done
 done
-jq -es 'add|select(.==1248)' ./*.check > verified-records.txt
+jq -es --argjson n "$expected" 'add|select(.==$n)' ./*.check > verified-records.txt
 for group in fresh regress; do
     jq -cs --slurpfile old "$group-baseline.jsonl" -f "$helpers/summary.jq" "$group"-*.jsonl > "$group-summary.json"
+    for arm in "${arms[@]}"; do
+        jq -ce --arg arm "$arm" -f "$helpers/readout.jq" "$r/grades/$group-$arm/rows.json"
+    done > "$group-cases.jsonl"
+    jq -cs -f "$helpers/effects.jq" "$group-cases.jsonl" > "$group-effects.json"
 done
 sha256sum *.json *.jsonl *.check *.txt > measured.sha256

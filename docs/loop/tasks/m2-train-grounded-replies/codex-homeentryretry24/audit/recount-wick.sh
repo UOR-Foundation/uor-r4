@@ -4,13 +4,13 @@ set -euo pipefail
 review=$(realpath "$(dirname "$0")")
 root=$(realpath "${1:?Wick run root}")
 setname=${2:?fresh or regress}
-arm=${3:?baseline, entry, opener, both, wrong_entry, wrong_opener or anchor}
+arm=${3:?candidate arm, conditional comparison or anchor}
 panel=$root/panel/frozen
 
 case "$setname" in fresh) paired=true ;; regress) paired=false ;; *) exit 2 ;; esac
 case "$arm" in
     anchor) raw=$root/panel/anchor-$setname; grade=$raw-grade ;;
-    baseline|entry|opener|both|wrong_entry|wrong_opener)
+    baseline|entry|opener|both|wrong_entry|wrong_opener|conditional_opener|conditional_both)
         raw=$root/raw/$setname-$arm; grade=$root/grades/$setname-$arm ;;
     *) exit 2 ;;
 esac

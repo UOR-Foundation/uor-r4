@@ -1,0 +1,130 @@
+[
+  {
+    "id": "8aff91769eef851223d9cb2eeecd4bce7da85a0641325289af9aa686b8a3a965",
+    "fact": 0,
+    "opening_pair": [
+      2097,
+      315
+    ],
+    "expected_source": 51,
+    "period_candidates": [
+      {
+        "pair_start": 49,
+        "source": 51,
+        "token": 2551,
+        "period": 56
+      },
+      {
+        "pair_start": 125,
+        "source": 127,
+        "token": 731,
+        "period": 135
+      }
+    ],
+    "later_proposal": {
+      "source": 127,
+      "token": 731
+    },
+    "first_reason": "missing_or_ambiguous_origin",
+    "first_ids_identical": true,
+    "retry_ids_identical": true,
+    "original_checkpoint": null,
+    "revised_checkpoint": null
+  },
+  {
+    "id": "68f6de7a736b32a9d037aeed81b306478b3204b74166f041dde936cd8af9e86b",
+    "fact": 1,
+    "opening_pair": [
+      2097,
+      315
+    ],
+    "expected_source": 50,
+    "period_candidates": [
+      {
+        "pair_start": 48,
+        "source": 50,
+        "token": 1400,
+        "period": 54
+      },
+      {
+        "pair_start": 123,
+        "source": 125,
+        "token": 731,
+        "period": 133
+      }
+    ],
+    "later_proposal": {
+      "source": 125,
+      "token": 731
+    },
+    "first_reason": "missing_or_ambiguous_origin",
+    "first_ids_identical": true,
+    "retry_ids_identical": true,
+    "original_checkpoint": null,
+    "revised_checkpoint": null
+  },
+  {
+    "id": "0b52b5e6e461ac14a5a6002102163bd78b3faad741924f42d0849a006a68af4f",
+    "fact": 2,
+    "opening_pair": [
+      2097,
+      315
+    ],
+    "expected_source": 51,
+    "period_candidates": [
+      {
+        "pair_start": 49,
+        "source": 51,
+        "token": 1881,
+        "period": 56
+      },
+      {
+        "pair_start": 125,
+        "source": 127,
+        "token": 731,
+        "period": 135
+      }
+    ],
+    "later_proposal": {
+      "source": 127,
+      "token": 731
+    },
+    "first_reason": "missing_or_ambiguous_origin",
+    "first_ids_identical": true,
+    "retry_ids_identical": true,
+    "original_checkpoint": null,
+    "revised_checkpoint": null
+  },
+  {
+    "id": "0fac174550a3054a0d6eb6bb457fdb32f7fe381e1812444e335d0400118dd896",
+    "fact": 3,
+    "opening_pair": [
+      2097,
+      315
+    ],
+    "expected_source": 53,
+    "period_candidates": [
+      {
+        "pair_start": 51,
+        "source": 53,
+        "token": 4065,
+        "period": 57
+      },
+      {
+        "pair_start": 126,
+        "source": 128,
+        "token": 731,
+        "period": 136
+      }
+    ],
+    "later_proposal": {
+      "source": 128,
+      "token": 731
+    },
+    "first_reason": "missing_or_ambiguous_origin",
+    "first_ids_identical": true,
+    "retry_ids_identical": true,
+    "original_checkpoint": null,
+    "revised_checkpoint": null
+  }
+]

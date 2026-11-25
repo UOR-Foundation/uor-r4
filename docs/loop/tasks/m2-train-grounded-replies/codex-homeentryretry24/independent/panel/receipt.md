@@ -34,3 +34,24 @@ The 96 fresh rows all emitted first-attempt EOS at an incorrect sequence and hit
 | `anchor-regress/raw.sha256` | `26ca4d20595af106c85ba1e395acc52f5fa6ab052b3ef30899d37f89024752b9` |
 | `anchor-fresh-grade/summary.json` | `29d3014332d5299269346af0caad5ee2947d28e8d7a5d308e73deb34fa202c60` |
 | `anchor-regress-grade/summary.json` | `499ae12d1e750b58b646a7d2884fa323cd8cc516920002fcffad1eedb878dd4e` |
+
+## Secondary primary grade
+
+Candidate baseline replay was byte-identical to the signed anchor for 96 fresh and 16 historical traced records. All 16 raw groups passed the manifest-backed primary grader. Every arm had 0/96 fresh exact replies on either attempt and 0/16 complete distinct pairs at each horizon on either attempt. Every arm preserved all 16 historical replies exactly on both attempts. All retained fresh replies reached the 48-token limit.
+
+| Arm | First exact home source through period of 80 | Retained exact home source through period of 80 |
+|---|---:|---:|
+| Baseline | 0 | 0 |
+| Verified entry | 40 | 0 |
+| Independent opening retention | 0 | 40 |
+| Both independent changes | 40 | 40 |
+| Wrong address | 0 | 0 |
+| Wrong address and independent opening retention | 0 | 40 |
+| Conditional opening retention | 0 | 40 |
+| Both with conditional opening retention | 40 | 40 |
+
+Each independent versus conditional comparison matched the earlier model reply, first IDs and stop, and retained IDs and stop on all 96 fresh and 16 regression scripts. The opening-only comparison had 68 checkpoints in each implementation. The combined comparison had 72 in each. Every saved independent checkpoint in those arms had an exact subsequent lower proposal. The live panel supplied zero checkpoint opportunities with a wrong or absent next proposal. On both independent retained arms the next token after all 40 exact-prefix home copies was ` A`, versus EOS in 16 cases and ` Your` in 24.
+
+Wrong-address with opening retention refused 48 injected same-ID different-address proposals in the first attempt and 48 in retry. All used the logged native fallback. The retained fallback chose the actual true-home address on each of those 48 cases, and no injected rival was used.
+
+Secondary raw capture ended at 04:32:14.515112544Z. The 16 primary grade exits are bound at `grades/watch-exits.sha256`.

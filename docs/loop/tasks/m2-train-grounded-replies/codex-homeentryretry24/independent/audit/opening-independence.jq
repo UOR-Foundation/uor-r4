@@ -29,10 +29,10 @@
   first_later_proposal:$later,
   disposition:(if $later==null then "absent" elif $later.source==$source
     and $later.token==$token then "correct" else "wrong" end),
-  played_opening:[$trace.retry[$opening_start:$at][] | .retained_opening.action],
+  played_opening:[($trace.retry // [])[$opening_start:$at][] | .retained_opening.action],
   preceding_conditional_checkpoint:($before.home_handoff.checkpoint as $conditional_checkpoint |
     $conditional_checkpoint != null and $conditional_checkpoint.prefix == $checkpoint.prefix
     and $conditional_checkpoint.opening == $checkpoint.opening),
-  same_first_reply:([$trace.first[].words[22]]==[$before.first[].words[22]])}]
+  same_first_reply:([$trace.first[].words[22]]==[($before.first // [])[].words[22]])}]
 | {cases:.,by_later_proposal:(group_by([.targeted,.disposition]) | map({targeted:.[0].targeted,disposition:.[0].disposition,count:length,
     missed_by_conditional:([.[]|select(.preceding_conditional_checkpoint|not)]|length)}))}

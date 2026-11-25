@@ -36,3 +36,20 @@ All 16 historical regressions were exact in both attempts, with 12 cases tracing
 | `anchor-regress/raw.sha256` | `c46cc1088936b8648cc0081d27da88739efb5fd9ce363a1d2f6eef7dc6059c14` |
 | `anchor-fresh-grade/summary.json` | `db934945eb01701cfab54190b9d222458136f831711e8a374cbd3c47b77fc6fc` |
 | `anchor-regress-grade/summary.json` | `499ae12d1e750b58b646a7d2884fa323cd8cc516920002fcffad1eedb878dd4e` |
+
+## Six-arm primary grade
+
+All candidate baseline rows were byte-identical to the signed anchor's fresh and regression traced JSONL. All twelve raw groups passed the manifest-backed primary grader and all arms preserved 16/16 exact historical replies in both attempts.
+
+| Arm | First exact of 192 | Retained exact of 192 | First exact home source through period of 160 | Retained exact home source through period of 160 |
+|---|---:|---:|---:|---:|
+| Baseline | 0 | 0 | 0 | 0 |
+| Verified entry | 7 | 0 | 76 | 0 |
+| Opening retention | 0 | 0 | 0 | 76 |
+| Both | 7 | 0 | 76 | 76 |
+| Wrong address | 0 | 0 | 0 | 0 |
+| Wrong address and opening retention | 0 | 0 | 0 | 76 |
+
+Every arm returned 0/32 distinct exact pairs at every horizon, first and retained. All 192 retained fresh replies reached the 48-token cap in every arm. Each entry-enabled arm's seven first exacts consisted of three shortest-horizon continuation replies and four middle-horizon stops, all on the job-first lime tuple. Every one of those exact replies was lost on retry. In opener-only and both, the 76 correct retained home copies all emit ` A` immediately after the home period. The expected next token there is EOS in 28 cases and ` Your` in 48.
+
+Wrong-address-only refused 92 injected same-ID different-address proposals on the first attempt, and emitted the logged ordinary fallback all 92 times. Wrong-address with opening retention refused 92 such proposals first and 92 on retry. Every refusal emitted the ordinary fallback. On retry that fallback selected the true original home value address in those 92 probes, including 76 where the registered reply requests a second home sentence. No injected rival was selected in those probes.
