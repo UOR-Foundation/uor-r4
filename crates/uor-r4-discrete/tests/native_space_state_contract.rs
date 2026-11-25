@@ -31,8 +31,8 @@ use uor_r4_integer::session_codec;
 use uor_r4_integer::stack::synthetic::synthetic_fbs_trunk;
 use uor_r4_integer::stack::{
     add_q31_read_uorlut01, export_fbs_trunk_uorlut01, export_fbs_trunk_uorlut01_with_lane_gates,
-    export_fbs_trunk_uorlut01_with_q31, FbsExportSnaps, IntegerStackModel, NativeQ31Carry,
-    Q31ReadStep, Q31SessionRead,
+    export_fbs_trunk_uorlut01_with_q31, read_q31_read_uorlut01, FbsExportSnaps, IntegerStackModel,
+    NativeQ31Carry, Q31ReadStep, Q31SessionRead,
 };
 use uor_r4_native_vector::contract::{
     canonical_boundary_inventory, canonical_native_operator_registry,
@@ -288,7 +288,6 @@ struct Q31ReplaySummary {
     read_picks_compared: usize,
     address_words_compared: usize,
     read_out_words_compared: usize,
-    emitted_tokens_compared: usize,
     mismatches: Vec<ReplayMismatch>,
 }
 
@@ -351,9 +350,8 @@ fn compare_q31_hamilton_replay(
     session.set_native_q31_trace(true).expect("enable trace");
     let mut prev: Option<Vec<NativeQ31Carry>> = None;
     for (step_idx, &tok) in prompt.iter().enumerate() {
-        let step = session.step_native(tok).expect("step_native");
+        session.step_native(tok).expect("step_native");
         summary.steps += 1;
-        summary.emitted_tokens_compared += 1;
         let carries = session.take_native_q31_trace().expect("q31 carries");
         for carry in &carries {
             let expected_transport =
@@ -388,7 +386,6 @@ fn compare_q31_hamilton_replay(
             }
         }
         prev = Some(carries);
-        let _ = step.token;
     }
     summary
 }
@@ -400,6 +397,11 @@ fn compare_q31_read_replay(
     writer_table: &[i64],
 ) -> Q31ReplaySummary {
     let mut summary = Q31ReplaySummary::default();
+    let served_read = read_q31_read_uorlut01(serve_artifact)
+        .expect("parse q31.read")
+        .expect("q31.read present")
+        .read()
+        .clone();
     let served = IntegerStackModel::parse(serve_artifact).expect("parse /14 artifact");
     let mut session = served.session();
     session
@@ -421,9 +423,27 @@ fn compare_q31_read_replay(
     let width = train_read.width();
     for (t, step) in trace.iter().enumerate() {
         let row = &stream[t * width..(t + 1) * width];
-        let oracle_query = q31_read_address(train_read.query_gates(), row).expect("query address");
-        let oracle_key = q31_read_address(train_read.key_gates(), row).expect("key address");
-        summary.address_words_compared += oracle_query.len() + oracle_key.len();
+        let train_query = q31_read_address(train_read.query_gates(), row).expect("train query");
+        let train_key = q31_read_address(train_read.key_gates(), row).expect("train key");
+        let served_query = q31_read_address(served_read.query_gates(), row).expect("served query");
+        let served_key = q31_read_address(served_read.key_gates(), row).expect("served key");
+        summary.address_words_compared += train_query.len() + train_key.len();
+        if served_query != train_query {
+            summary.mismatches.push(ReplayMismatch {
+                field: ParityField::MemoryAddresses,
+                location: format!("q31.read query address t={t}"),
+                expected: format!("{train_query:?}"),
+                actual: format!("{served_query:?}"),
+            });
+        }
+        if served_key != train_key {
+            summary.mismatches.push(ReplayMismatch {
+                field: ParityField::MemoryAddresses,
+                location: format!("q31.read key address t={t}"),
+                expected: format!("{train_key:?}"),
+                actual: format!("{served_key:?}"),
+            });
+        }
 
         let (step_pick, step_out) = train_read
             .step(&mut step_history, row, prompt[t], writer_table)
@@ -514,6 +534,31 @@ fn contract_registry_files_and_symbols_exist_in_workspace() {
             covered_schema_fields.contains(parity.label()),
             "schema lacks parity field {}",
             parity.label()
+        );
+    }
+    for field in schema.fields {
+        let (file, sym_path) = field.source_anchor.split_once("::").unwrap_or_else(|| {
+            panic!(
+                "field {} anchor lacks `::`: {}",
+                field.name, field.source_anchor
+            )
+        });
+        let full = root.join(file);
+        assert!(
+            full.exists(),
+            "field {} references missing anchor file {}",
+            field.name,
+            file
+        );
+        let contents =
+            fs::read_to_string(&full).unwrap_or_else(|e| panic!("failed reading {}: {e}", file));
+        let leaf = sym_path.rsplit("::").next().expect("leaf symbol");
+        assert!(
+            contents.contains(leaf),
+            "field {} references missing symbol `{}` in {}",
+            field.name,
+            leaf,
+            file
         );
     }
 
@@ -925,8 +970,40 @@ fn planted_faults_fail_through_shared_replay_comparator() {
         "F4b Q31 carry gate fault went undetected"
     );
 
-    // F5a: Read-choice fault (Q31FirstPickRead 1-LSB key gate nudge flips tie-breaking pick
-    // between training-mode `apply` and serving-mode incremental `step`).
+    // F5a: Read-choice & key-address fault through shared `compare_q31_read_replay` comparator,
+    // plus a 1-LSB key-gate tie-sensitivity check on `Q31FirstPickRead`.
+    let fault_key_gates: Vec<Q31Quaternion> = (0..8)
+        .map(|j| {
+            let mut g = [0_i64; 4];
+            g[(j + 1) % 4] = Q31_ONE;
+            g[j % 4] = -(1_i64 << 28);
+            g
+        })
+        .collect();
+    let fault_key_read = Q31FirstPickRead::new(
+        vec![Q31_IDENTITY; 8],
+        fault_key_gates,
+        vec![1_i64 << 24; 32],
+        4,
+    )
+    .expect("fault key read");
+    let fault_pick_artifact =
+        add_q31_read_uorlut01(&plain, &Q31SessionRead::new(1, fault_key_read))
+            .expect("export F5a /14");
+    let f5a = compare_q31_read_replay(&base_read, &fault_pick_artifact, &prompt, &writer_table);
+    assert!(
+        f5a.mismatches
+            .iter()
+            .any(|m| m.field == ParityField::ReadChoices),
+        "F5a Q31 read-choice fault went undetected in shared comparator"
+    );
+    assert!(
+        f5a.mismatches
+            .iter()
+            .any(|m| m.field == ParityField::MemoryAddresses),
+        "F5a Q31 key-address fault went undetected in shared comparator"
+    );
+
     let near = 3_i64 << 29;
     let mut row_a = vec![0_i64; 16];
     row_a[0] = near + 1000;
@@ -971,7 +1048,7 @@ fn planted_faults_fail_through_shared_replay_comparator() {
     assert_eq!(fault_picks, vec![0, 1, 1]);
     assert_ne!(
         clean_picks, fault_picks,
-        "F5a read-choice fault must move pick"
+        "F5a 1-LSB tie-sensitivity check must move pick"
     );
 
     // F5b: Read-choice fault on Flock active trace (distinct root alters kept/action read trace).
@@ -1030,12 +1107,14 @@ fn planted_faults_fail_through_shared_replay_comparator() {
     );
 
     println!(
-        "native_space_state_contract_faults F1_operator={} F2_scale={} F3_route={} F4a_flock={} F4b_q31={} F5a_q31_pick={:?}->{:?} F5b_flock_read={} F6_cell_refused=true F7_token={}",
+        "native_space_state_contract_faults F1_operator={} F2_scale={} F3_route={} F4a_flock={} F4b_q31={} F5a_q31_pick_mismatches={} F5a_q31_addr_mismatches={} F5a_tie={:?}->{:?} F5b_flock_read={} F6_cell_refused=true F7_token={}",
         f1.mismatches.len(),
         f2.mismatches.len(),
         f3.mismatches.len(),
         f4a.mismatches.len(),
         f4b.mismatches.len(),
+        f5a.mismatches.iter().filter(|m| m.field == ParityField::ReadChoices).count(),
+        f5a.mismatches.iter().filter(|m| m.field == ParityField::MemoryAddresses).count(),
         clean_picks,
         fault_picks,
         f5b.mismatches.iter().filter(|m| m.field == ParityField::ReadChoices).count(),

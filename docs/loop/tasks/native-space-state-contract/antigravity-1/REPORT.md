@@ -1,6 +1,6 @@
 # REPORT: native-space-state-contract, antigravity-1
 
-Lab: antigravity. Item: [`native-space-state-contract`](../../../roadmap/items/native-space-state-contract.md) (Issue `#3973`, D85). Order: [ORDER.md](ORDER.md). Decision: [DECISION.md](DECISION.md).
+Lab: antigravity. Item: [`native-space-state-contract`](../../../../roadmap/items/native-space-state-contract.md) (Issue `#3973`, D85). Order: [ORDER.md](ORDER.md). Decision: [DECISION.md](DECISION.md).
 
 ## What did not work, first
 
@@ -10,13 +10,13 @@ Lab: antigravity. Item: [`native-space-state-contract`](../../../roadmap/items/n
 
 ## What changed
 
-- [`crates/uor-r4-native-vector/src/contract.rs`](../../../../crates/uor-r4-native-vector/src/contract.rs) & [`crates/uor-r4-native-vector/src/lib.rs`](../../../../crates/uor-r4-native-vector/src/lib.rs): Added dependency-free versioned contract types and canonical tables:
+- [`crates/uor-r4-native-vector/src/contract.rs`](../../../../../crates/uor-r4-native-vector/src/contract.rs) & [`crates/uor-r4-native-vector/src/lib.rs`](../../../../../crates/uor-r4-native-vector/src/lib.rs): Added dependency-free versioned contract types and canonical tables:
   - `NATIVE_STATE_SCHEMA_ID` (`"uor-r4.native-state-schema/1"`, `24` carried fields across `DiscreteSpiralCore`, `WrittenStateCount`, and `NativeQ31Vector`);
   - `NATIVE_OPERATOR_REGISTRY_ID` (`"uor-r4.native-operator-registry/1"`, `11` operators across CUDA training, integer serving, CPU oracle, and WASM);
   - `NATIVE_BOUNDARY_INVENTORY_ID` (`"uor-r4.native-boundary-inventory/1"`, `15` classified paths separating native default/runtime files from legacy `uor-r4-float-train` and `fbs-export.rs`);
   - `validate_contract()` plus unit test `canonical_native_space_contract_is_complete_and_valid`.
-- [`crates/uor-r4-discrete/tests/native_space_state_contract.rs`](../../../../crates/uor-r4-discrete/tests/native_space_state_contract.rs): Added `4` integration tests verifying (1) workspace file & symbol presence for every registry & boundary entry, (2) raw-word replay across discrete Route (before & after native `Table` move `epoch 0 -> 1`), Flock (`126` kept/action slots), Pick, and `ExactCopyState`, (3) raw-word replay across Q31 `/12` (`Q31HamiltonModel` + `UR4SESS` save/restore), `/13` (`Q31LaneGates`), and `/14` (`Q31FirstPickRead` `apply` vs `step` vs `ServedQ31Read`), and (4) planted faults `F1`–`F7` failing through the shared replay comparators.
-- [`docs/model/native-space-state-contract.md`](../../../model/native-space-state-contract.md), [DECISION.md](DECISION.md), [`docs/roadmap/items/native-space-state-contract.md`](../../../roadmap/items/native-space-state-contract.md), and [`docs/research/notebook/float-training.md`](../../../research/notebook/float-training.md): Documented the contract, closed item `#3973` (`status: done`, `done_class: host`), and recorded one notebook row.
+- [`crates/uor-r4-discrete/tests/native_space_state_contract.rs`](../../../../../crates/uor-r4-discrete/tests/native_space_state_contract.rs): Added `4` integration tests verifying (1) workspace file & symbol presence for every registry & boundary entry, (2) raw-word replay across discrete Route (before & after native `Table` move `epoch 0 -> 1`), Flock (`126` kept/action slots), Pick, and `ExactCopyState`, (3) raw-word replay across Q31 `/12` (`Q31HamiltonModel` + `UR4SESS` save/restore), `/13` (`Q31LaneGates`), and `/14` (`Q31FirstPickRead` `apply` vs `step` vs `ServedQ31Read`), and (4) planted faults `F1`–`F7` failing through the shared replay comparators.
+- [`docs/model/native-space-state-contract.md`](../../../../model/native-space-state-contract.md), [DECISION.md](DECISION.md), [`docs/roadmap/items/native-space-state-contract.md`](../../../../roadmap/items/native-space-state-contract.md), and [`docs/research/notebook/float-training.md`](../../../../research/notebook/float-training.md): Documented the contract, closed item `#3973` (`status: done`, `done_class: host`), and recorded one notebook row.
 
 ## Measurements (`$0.00` pod spend)
 

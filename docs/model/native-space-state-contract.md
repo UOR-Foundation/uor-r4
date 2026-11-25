@@ -46,8 +46,8 @@ Every operator ID below is checked at workspace path and symbol level by `contra
 | `discrete_action_and_compose` | `discrete.cu::action` | `discrete_d11.rs` (`fn action`) | `discrete_route.rs::CpuDiscreteRoute` | `wasm_serve.rs::wasm_discrete_predict` |
 | `discrete_route_read` | `discrete.cu::route_vector` | `discrete_d11.rs::evaluate_prefix_traced` | `discrete_route.rs::CpuDiscreteProposalScorer` | `wasm_serve.rs::wasm_discrete_predict` |
 | `discrete_flock_and_relation_read` | `discrete.cu::flock_vector` | `discrete_d11.rs::evaluate_prefix_traced` | `discrete_route.rs::CpuDiscreteFlock` | `wasm_serve.rs::wasm_discrete_predict` |
-| `discrete_pick_read` | `discrete.cu::pick_vector` | `discrete_d11.rs::observe_identity_pick` | `discrete_route.rs::CpuDiscretePick` | `wasm_serve.rs::wasm_discrete_predict` |
-| `discrete_writer_admission_and_emission` | `discrete.cu::writer` | `discrete_d11.rs::ExactCopyState` | `discrete_route.rs::CpuDiscreteProposalScorer` | `wasm_serve.rs::wasm_discrete_predict` |
+| `discrete_pick_read` | `discrete.cu::pick_vector` | `discrete_d11.rs::pick_row` | `discrete_route.rs::CpuDiscretePick` | `wasm_serve.rs::wasm_discrete_predict` |
+| `discrete_writer_admission_and_emission` | `discrete.cu::writer` | `discrete_d11.rs::evaluate_prefix_internal` | `discrete_route.rs::CpuDiscreteProposalScorer` | `wasm_serve.rs::wasm_discrete_predict` |
 | `discrete_counterfactual_choose_apply` | `discrete.cu::discrete_apply` | — | `discrete_route.rs::CpuDiscreteProposalApplier` | — |
 | `written_state_s2_count_and_mix` | `ngram_count.cu::ngram_s2_freeze` | `discrete_count.rs::DiscreteCountModel` | `ngram_count_oracle.rs::oracle_adjusted` | — |
 | `q31_hamilton_rotate` | `native_vector.cu::native_q31_hamilton_rotate` | `q31_serving.rs::Q31ServingSession` | `uor-r4-native-vector::q31_hamilton_rotate` | `wasm_serve.rs::wasm_step` |
@@ -57,16 +57,16 @@ Every operator ID below is checked at workspace path and symbol level by `contra
 
 ## 3. Unified raw-word replay & planted-fault matrix
 
-Executed on host CPU via `cargo test --locked -p uor-r4-discrete --test native_space_state_contract -- --nocapture` (`4/4` passed):
+Executed on host CPU (`needs_gpu: false`, `$0.00` GPU spend) via `cargo test --locked -p uor-r4-discrete --test native_space_state_contract -- --nocapture` (`4/4` passed). CUDA kernels (`.cu`) did not execute on this macOS host; their GPU parity relies on existing `#[cfg(feature = "cuda")]` tests (`cpu_oracle_parity.rs`, `native_vector_cuda.rs`, `pick_read_cuda.rs`).
 
-- **Discrete replay (39 prefixes over 3 tokens × 2 blocks, context 3):**
+- **Discrete replay (`39` prefixes over `3` tokens × `2` blocks, context `3`):**
   - Route: `1,248` raw `u32` route trace words, `624` raw `i32` carry words, `78` admitted cell `u32` words, `312` `top8` + `39` `prediction` `u32` IDs match bit-identically before and after one native `Table` move (`epoch 0 -> 1`).
   - Flock: `4,680` raw `u32` active trace words (`126` kept node slots, `126` transport action slots), `624` carry words, `78` cell words, `312` `top8` + `39` `prediction` IDs match bit-identically.
-  - Pick + `ExactCopyState`: `624` raw `i32` carry words, `CpuDiscretePick::read_traced` `[1]` block match on `[0, 1, 2]`, and `[active, source, cursor, prompt_end, emitted, exact_id, copied, release] = [1, 0, 1, 2, 0, 0, 1, 0]` round-trip exactly.
+  - Pick + `ExactCopyState`: `IntegerDiscreteModel::evaluate_prefix_traced` leaves `trace_words` empty on `DiscreteReadMode::Pick` as designed (`discrete_d11.rs:4480`), so Pick runs with `compare_trace_words = false` (`pick`/`distance`/`ties` are not emitted on `IntegerDiscreteModel`), comparing `624` raw `i32` carry words (`read_vector`), `78` cell words, `312` `top8`, `39` `prediction` IDs, and `CpuDiscretePick::read_traced` (`pick == Some(1)` and `blocks == read_vector` on `[0, 1, 2]`), plus `[active, source, cursor, prompt_end, emitted, exact_id, copied, release] = [1, 0, 1, 2, 0, 0, 1, 0]`.
 - **Native Q31 replay (`/12`, `/13`, `/14`, 8-token prompt `[3, 5, 8, 13, 21, 34, 55, 89]`):**
-  - `/12` `Q31HamiltonModel` (`step_reference` 16 steps) + `UR4SESS` codec save/restore: `4` gate words, `128` layer/lane transitions (`512+` transport/continuity `i64` words) and emitted tokens match bit-identically.
+  - `/12` `Q31HamiltonModel` (`step_reference` 16 steps): `4` gate words and `128` layer/lane transitions (`1,016` transport + continuity `i64` words) match bit-identically; `Q31HamiltonModel` is a transport layer with no token head, while `UR4SESS` save/restore separately preserves all `4` continuation tokens (`prompt[4..]`) and post-restore carries bit-identically.
   - `/13` `Q31LaneGates`: `8` lane gates × `2` layers × `8` steps match `Q31LaneGates::transition` raw `i64[4]` words bit-identically.
-  - `/14` `Q31FirstPickRead`: batch `apply` and incremental `step` (`q31_read_address` `256` address words, `8` `u32` picks, `256` `i64` out words) match `IntegerStackSession` (`ServedQ31Read`) bit-identically.
+  - `/14` `Q31FirstPickRead`: `compare_q31_read_replay` decodes served `q31.read` via `read_q31_read_uorlut01` and verifies bit-identical `q31_read_address` `query`/`key` vectors (`256` `i64` address words), `8` `u32` picks, and `256` `i64` out words across `Q31FirstPickRead::{apply, step}` and `IntegerStackSession` (`ServedQ31Read`).
 - **Recorded planted faults (all detected through the shared replay comparators):**
 
 | Fault ID | Planted mutation | Failure site | Observed count / refusal |
@@ -76,7 +76,7 @@ Executed on host CPU via `cargo test --locked -p uor-r4-discrete --test native_s
 | `F3_route` | Single `discrete.routes` port `1 -> 2` | `RouteChoices` raw `trace_words` | `39` row mismatches |
 | `F4a_flock` | Flock gate trit `1 -> -1` | `CarryState` raw words | `64` mismatches |
 | `F4b_q31` | Q31 gate coord `+ 2^24` on `/12` | `CarryState` raw `q31.state` | `1` state-header mismatch |
-| `F5a_q31_pick` | `Q31FirstPickRead` 1-LSB key gate nudge | `ReadChoices` raw picks (`apply` vs `step`) | `[0, 1, 2] -> [0, 1, 1]` |
+| `F5a_q31_pick` | Rotated/perturbed `/14` `key_gates` in `q31.read` (+ 1-LSB tie-sensitivity check) | `ReadChoices` + `MemoryAddresses` via `compare_q31_read_replay` | `3` pick + `8` address mismatches (tie `[0, 1, 2] -> [0, 1, 1]`) |
 | `F5b_flock_read` | Flock token-0 block-0 root changed (`0 -> 6`) | `ReadChoices` active trace slots | `25` row mismatches |
 | `F6_cell_refused` | Bit-flip `discrete.cells[0]` (`^1 -> 99`) | Fail-closed loader check | Refused (`cells != table`) |
 | `F7_token` | Token `0 <-> 1` rows & cells swapped | `TokenIds` (`top8` & `prediction`) | `15` row mismatches |

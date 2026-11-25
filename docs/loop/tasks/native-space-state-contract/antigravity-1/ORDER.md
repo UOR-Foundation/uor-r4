@@ -1,6 +1,6 @@
 # ORDER: native-space-state-contract, antigravity-1
 
-Lab: antigravity. Item: [`native-space-state-contract`](../../../roadmap/items/native-space-state-contract.md) (Issue `#3973`, D85).
+Lab: antigravity. Item: [`native-space-state-contract`](../../../../roadmap/items/native-space-state-contract.md) (Issue `#3973`, D85).
 
 ## Task
 

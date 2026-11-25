@@ -389,7 +389,7 @@ static STATE_FIELDS_V1: [NativeStateFieldSpec; 24] = [
         lifetime: StateLifetime::SessionCarry,
         parity_field: Some(ParityField::ReadChoices),
         serialization: "derived from trunk uor-r4.lut-discrete-trunk/1",
-        source_anchor: "crates/uor-r4-discrete/count-runtime/src/lib.rs::code_pick",
+        source_anchor: "crates/uor-r4-discrete/src/kn_ceiling/runtime/code_pick.rs::code_pick",
     },
     NativeStateFieldSpec {
         name: "count.s6_mixer_weights_and_floor",
@@ -584,8 +584,8 @@ static OPERATOR_REGISTRY_V1: [NativeOperatorSpec; 11] = [
         }),
         integer_serving: Some(BackendBinding {
             file: "crates/uor-r4-integer/src/discrete_d11.rs",
-            symbol: "observe_identity_pick",
-            notes: "Shared internal pick_read helper over token_blocks and gates",
+            symbol: "pick_row",
+            notes: "pick_row -> pick_read over token_blocks and gates; discrete_count.rs::code_pick for A1",
         }),
         cpu_oracle: Some(BackendBinding {
             file: "crates/uor-r4-cpu-train/src/discrete_route.rs",
@@ -611,8 +611,8 @@ static OPERATOR_REGISTRY_V1: [NativeOperatorSpec; 11] = [
         }),
         integer_serving: Some(BackendBinding {
             file: "crates/uor-r4-integer/src/discrete_d11.rs",
-            symbol: "ExactCopyState",
-            notes: "evaluate_prefix_internal and evaluate_prefix_with_exact_copy",
+            symbol: "evaluate_prefix_internal",
+            notes: "Shared internal path backing evaluate_prefix_with_exact_copy (ExactCopyState)",
         }),
         cpu_oracle: Some(BackendBinding {
             file: "crates/uor-r4-cpu-train/src/discrete_route.rs",
