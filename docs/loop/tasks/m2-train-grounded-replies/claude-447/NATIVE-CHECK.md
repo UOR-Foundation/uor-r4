@@ -204,3 +204,35 @@ What I expect:
   and 108; anything else is a fault of this change.
 - The pair-trust control changes some no-form prompts on every q and qs
   read (about three in five).
+
+## Result (row 110)
+
+Wick's RTX 4090, binary `conjunction-probe-v86` (`96e3264f56c3`), kernel
+`ec9f33ca9213`, run `runs/c447/noform1`; 94 conjunction tests pass. 52 reads:
+four readers on the twelve panels of row 109 and on `m2-reply512`.
+
+- All 52 reads `equal`: 0 prompts differ from the host in words, in reply
+  ids or in the empty mark; 0 stopped at the ladder; 0 left unread.
+- The 16 reads of the q and qs panels: 256 prompts each read from the
+  ladder alone, 0 of them differing from the host. Steps of such prompts:
+  103,193 on the host and 103,193 on the GPU. The words hash of each of the
+  16 is now the host's of row 109.
+- Ladder steps under a kept form: 164,264 and 164,264, as in row 109.
+- The other 32 reads and `m2-reply512` give the hashes of rows 109 and 108
+  (`440d7cd0df34`, `96db1d40a0f8`).
+- Control: the pair trust swapped changes all 256 no-form prompts on each
+  of the 16 reads.
+
+All three expectations held. Limits:
+
+- No host code mirrors the kernel's loop and there is no unit test of it;
+  the check is these reads.
+- A reader whose ladder has a suffix order above the pair still stops at
+  such a prompt; none of the four readers is one, so that path was not read.
+- The routed command still does not compare the steps of such a prompt, and
+  the routed reader leaves such a reply unread: no routed reply changes.
+- Another lab's job held the card when the run began (17,034 MiB in use);
+  the script waited for under 6 GB before each read. I did not record how
+  long it waited or whether their job slowed.
+- The panels are development panels read many times; no reply count is
+  given.
