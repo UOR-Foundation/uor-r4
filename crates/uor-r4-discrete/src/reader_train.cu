@@ -43,6 +43,20 @@
 #define CFG_TRUNK 11
 // A copy slot stays on the place the id before was read from.
 #define CFG_STAY 12
+// A reader keyed by a trunk beyond a code a kept id, its tables in `keyed`:
+// whether the forms are keyed by one frame, whether the reply so far is, and
+// where in `keyed` stand the step frames of each id, the composition table,
+// and one code an id for an id of the reply so far, for the tail, for a
+// pointer's word and for the ids a pointer's stand compares (NONE: that key
+// holds the id itself).
+#define CFG_FRAME 13
+#define CFG_FRAMED_HISTORY 14
+#define CFG_STEPS 15
+#define CFG_COMPOSE 16
+#define CFG_HISTORY_CODES 17
+#define CFG_TAIL_CODES 18
+#define CFG_WORD_CODES 19
+#define CFG_STAND_CODES 20
 
 // flags: the form table is full, the row table is full, more forms were kept
 // than the buffer holds, a prompt is longer than its work row.
@@ -50,6 +64,36 @@
 #define FLAG_ROWS 1
 #define FLAG_KEPT 2
 #define FLAG_WORK 3
+
+struct Trunk {
+    const u32* steps;
+    const u32* compose;
+    const u32* history;
+    const u32* tail;
+    const u32* words;
+    const u32* stands;
+    u32 frame;
+    u32 framed_history;
+};
+
+__device__ static const u32* trunk_table(const u32* cfg, const u32* keyed, u32 which) {
+    return cfg[which] != NONE ? keyed + cfg[which] : 0;
+}
+
+__device__ static Trunk trunk_of(const u32* cfg, const u32* keyed) {
+    Trunk trunk;
+    trunk.steps = trunk_table(cfg, keyed, CFG_STEPS);
+    trunk.compose = trunk_table(cfg, keyed, CFG_COMPOSE);
+    trunk.history = trunk_table(cfg, keyed, CFG_HISTORY_CODES);
+    trunk.tail = trunk_table(cfg, keyed, CFG_TAIL_CODES);
+    trunk.words = trunk_table(cfg, keyed, CFG_WORD_CODES);
+    trunk.stands = trunk_table(cfg, keyed, CFG_STAND_CODES);
+    // A frame is read only where its two tables are laid out.
+    bool laid = trunk.steps && trunk.compose;
+    trunk.frame = laid && cfg[CFG_FRAME] ? 1u : 0u;
+    trunk.framed_history = laid && cfg[CFG_FRAMED_HISTORY] ? 1u : 0u;
+    return trunk;
+}
 
 __device__ static u32 hash_words(const u32* key, u32 width) {
     u32 hash = 2166136261u;
@@ -154,8 +198,8 @@ __device__ static void count_form(const u32* cfg, u32* state, u32* keys, u32* co
 
 // First pass (Asked::count): a thread a reply counts every form of its turn.
 extern "C" __global__ void train_count(const u32* cfg, const u32* tok, const u32* run_start,
-                                       const u32* trunk_codes, u32* state, u32* keys, u32* counts,
-                                       u32* flags, u32 runs) {
+                                       const u32* trunk_codes, const u32* keyed, u32* state, u32* keys,
+                                       u32* counts, u32* flags, u32 runs) {
     u32 run = blockIdx.x * blockDim.x + threadIdx.x;
     if (run >= runs) {
         return;
@@ -165,14 +209,16 @@ extern "C" __global__ void train_count(const u32* cfg, const u32* tok, const u32
     const u32* turn = tok + first;
     u32 len = start - first;
     u32 key[FORM_WORDS];
-    const u32* codes = cfg[CFG_TRUNK] ? trunk_codes : 0;
-    u32 mark = cfg[CFG_TRUNK] ? TRUNK_FORM : 0u;
-    form_key(turn, 0u, 0u, len, codes, 0u, mark, key);
+    Trunk trunk = trunk_of(cfg, keyed);
+    const u32* codes = trunk.frame ? trunk.steps : (cfg[CFG_TRUNK] ? trunk_codes : 0);
+    const u32* compose = trunk.frame ? trunk.compose : 0;
+    u32 mark = (cfg[CFG_TRUNK] || trunk.frame) ? TRUNK_FORM : 0u;
+    form_key(turn, 0u, 0u, len, codes, 0u, mark, key, compose);
     count_form(cfg, state, keys, counts, flags, key);
     u32 longest = len < FORM_GAP ? len : FORM_GAP;
     for (u32 gap = 1; gap <= longest; ++gap) {
         for (u32 at = 0; at + gap <= len; ++at) {
-            form_key(turn, at, at + gap, len, codes, at, gap | mark, key);
+            form_key(turn, at, at + gap, len, codes, at, gap | mark, key, compose);
             count_form(cfg, state, keys, counts, flags, key);
         }
     }
@@ -188,7 +234,7 @@ extern "C" __global__ void train_count(const u32* cfg, const u32* tok, const u32
         for (u32 tail = 0; tail <= (u32)OPEN_TAIL; ++tail) {
             if (head + tail + FORM_GAP < all) {
                 form_key(tok + whole, head, all - tail, all, codes, head, OPEN_FORM | tail | mark,
-                         key);
+                         key, compose);
                 count_form(cfg, state, keys, counts, flags, key);
             }
         }
@@ -238,8 +284,8 @@ extern "C" __global__ void train_rank(const u32* kept, u32* forms, u32 kept_coun
 // The kept forms a reply is written under: its token forms (count, six ids)
 // and its open forms (count, six ids). Asked::held, Asked::held_open.
 extern "C" __global__ void train_forms(const u32* cfg, const u32* tok, const u32* run_start,
-                                       const u32* trunk_codes, const u32* forms, u32* out,
-                                       u32 form_count, u32 runs) {
+                                       const u32* trunk_codes, const u32* keyed, const u32* forms,
+                                       u32* out, u32 form_count, u32 runs) {
     u32 run = blockIdx.x * blockDim.x + threadIdx.x;
     if (run >= runs) {
         return;
@@ -247,13 +293,16 @@ extern "C" __global__ void train_forms(const u32* cfg, const u32* tok, const u32
     u32 start = run_start[run];
     u32* mine = out + (u64)run * RUN_WORDS;
     u32 first = turn_first(tok, start, cfg[CFG_CONTEXT], cfg[CFG_BOS], cfg[CFG_EOS]);
-    const u32* codes = cfg[CFG_TRUNK] ? trunk_codes : 0;
-    u32 mark = cfg[CFG_TRUNK] ? TRUNK_FORM : 0u;
-    mine[0] = held_forms(tok + first, start - first, codes, mark, forms, form_count, mine + 1);
+    Trunk trunk = trunk_of(cfg, keyed);
+    const u32* codes = trunk.frame ? trunk.steps : (cfg[CFG_TRUNK] ? trunk_codes : 0);
+    const u32* compose = trunk.frame ? trunk.compose : 0;
+    u32 mark = (cfg[CFG_TRUNK] || trunk.frame) ? TRUNK_FORM : 0u;
+    mine[0] = held_forms(tok + first, start - first, codes, mark, forms, form_count, mine + 1,
+                         compose);
     u32 whole = long_first(tok, start, cfg[CFG_CONTEXT], cfg[CFG_BOS], cfg[CFG_EOS]);
     mine[7] = whole == NONE ? 0u
                             : open_forms(tok + whole, start - whole, codes, mark, forms,
-                                         form_count, mine + 8);
+                                         form_count, mine + 8, compose);
 }
 
 struct Rows {
@@ -270,13 +319,33 @@ struct Hist {
     u32 symbol[HISTORY];
     u32 count;
     u32 last;
+    // Every symbol the reply has had, up to 0xFFFF, and the frames the trunk
+    // holds after its ids that were not copied (read only where the reply so
+    // far is keyed by a frame).
+    u32 total;
+    u32 frames[4];
 };
+
+__device__ static void hist_start(Hist& hist) {
+    hist.count = 0u;
+    hist.last = NONE;
+    hist.total = 0u;
+    for (u32 block = 0; block < 4u; ++block) {
+        hist.frames[block] = 0u;
+    }
+}
 
 __device__ static bool hist_copying(const Hist& hist) {
     return hist.count > 0u && hist.symbol[hist.count - 1u] == COPIED;
 }
 
-__device__ static void hist_add(Hist& hist, u32 symbol) {
+__device__ static void hist_add(Hist& hist, u32 symbol, const Trunk& trunk) {
+    if (hist.total < 0xFFFFu) {
+        ++hist.total;
+    }
+    if (trunk.framed_history && symbol != COPIED) {
+        frame_step(hist.frames, trunk.steps[symbol], trunk.compose);
+    }
     if (hist.count == HISTORY) {
         for (u32 place = 1; place < HISTORY; ++place) {
             hist.symbol[place - 1u] = hist.symbol[place];
@@ -286,25 +355,43 @@ __device__ static void hist_add(Hist& hist, u32 symbol) {
     hist.symbol[hist.count++] = symbol;
 }
 
-__device__ static void hist_push(Hist& hist, u32 token, u32 source) {
+__device__ static void hist_push(Hist& hist, u32 token, u32 source, const Trunk& trunk) {
     if (source == NONE) {
-        hist_add(hist, token);
+        hist_add(hist, token, trunk);
     } else {
         bool follows = hist.last != NONE && hist.last + 1u == source;
         if (!(hist_copying(hist) && follows)) {
-            hist_add(hist, COPIED);
+            hist_add(hist, COPIED, trunk);
         }
     }
     hist.last = source;
 }
 
-// Thirteen bits a symbol under a leading one, eight symbols a word.
-__device__ static void hist_address(const Hist& hist, u32* history) {
+// Thirteen bits a symbol under a leading one, eight symbols a word, an id as
+// the reader's stand codes it. Keyed by a frame, it is the frame the trunk
+// holds after the reply's ids that were not copied, under the count of
+// symbols and a mark of which of the last sixteen were copied runs
+// (History::address).
+__device__ static void hist_address(const Hist& hist, const Trunk& trunk, u32* history) {
     for (u32 word = 0; word < 8u; ++word) {
         history[word] = (word % 4u == 3u) ? 1u : 0u;
     }
+    if (trunk.framed_history) {
+        u32 copied = 0u;
+        for (u32 place = 0; place < hist.count; ++place) {
+            copied = (copied << 1u) | (hist.symbol[place] == COPIED ? 1u : 0u);
+        }
+        history[1] = 1u;
+        history[2] = (hist.total << 8u) | (copied >> 8u);
+        history[3] = ((copied & 0xFFu) << 24u) | frame_word(hist.frames);
+        return;
+    }
     for (u32 place = 0; place < hist.count; ++place) {
-        push_bits(history + 4u * (place / 8u), 13u, hist.symbol[place]);
+        u32 symbol = hist.symbol[place];
+        if (trunk.history && symbol != COPIED) {
+            symbol = trunk.history[symbol];
+        }
+        push_bits(history + 4u * (place / 8u), 13u, symbol);
     }
 }
 
@@ -406,6 +493,11 @@ __device__ static bool names(const u32* entry, const Place& at, u32 target) {
     return named.ok && named.token == target;
 }
 
+// An id as a pointer's stand compares it (Stand::one under KEY_STAND).
+__device__ static u32 stood(const Place& at, u32 id) {
+    return at.stands ? at.stands[id] : id;
+}
+
 // The pointer of this back, ahead and width that reads `target` here, bound
 // to the id before it (Entry::pointer under the pair stand).
 __device__ static bool pointer_to(const Place& at, u32 back, u32 ahead, u32 wide, u32 target,
@@ -425,10 +517,10 @@ __device__ static bool pointer_to(const Place& at, u32 back, u32 ahead, u32 wide
         u32 stand = NONE;
         for (u32 place = anchor; place > low;) {
             --place;
-            if (place + ahead >= anchor || tok[place] != tok[anchor]) {
+            if (place + ahead >= anchor || stood(at, tok[place]) != stood(at, tok[anchor])) {
                 continue;
             }
-            if (wide && tok[place - 1u] != tok[anchor - 1u]) {
+            if (wide && stood(at, tok[place - 1u]) != stood(at, tok[anchor - 1u])) {
                 continue;
             }
             if (tok[place + ahead] == target) {
@@ -440,6 +532,9 @@ __device__ static bool pointer_to(const Place& at, u32 back, u32 ahead, u32 wide
             return false;
         }
         before = tok[stand + ahead - 1u];
+        if (at.words) {
+            before = at.words[before];
+        }
     }
     entry[0] = 2u;
     entry[1] = back;
@@ -540,15 +635,16 @@ __device__ static u32 row_source(const u32* row, const Place& at, u32 target) {
 
 // The tails of a place's own row and, after a copied id, of the shared row
 // (History::tails over Place::ahead).
-__device__ static void tails(const Hist& hist, const Place& at, u32* own, u32* shared,
-                             bool* has_shared) {
+__device__ static void tails(const Hist& hist, const Place& at, const Trunk& trunk, u32* own,
+                             u32* shared, bool* has_shared) {
     bool has_ahead = at.cursor != NONE && at.cursor + 1u < at.start;
     bool copying = hist_copying(hist);
     *own = AT_START;
     *shared = 0u;
     *has_shared = false;
     if (copying && has_ahead) {
-        *own = at.tok[at.cursor + 1u];
+        u32 ahead = at.tok[at.cursor + 1u];
+        *own = trunk.tail ? trunk.tail[ahead] : ahead;
         *shared = AFTER_COPY;
         *has_shared = true;
     } else if (copying) {
@@ -560,7 +656,7 @@ __device__ static void tails(const Hist& hist, const Place& at, u32* own, u32* s
 // under its forms, place by place, each place read before it is written.
 // jobs: start, end, form count, six form ids. `order` lists the level's jobs.
 extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32* jobs,
-                                       const u32* order, u32* state, u32* keys, u32* slots,
+                                       const u32* order, const u32* keyed, u32* state, u32* keys, u32* slots,
                                        u32* flags, u32 first, u32 count, u32 empty) {
     u32 mine = blockIdx.x * blockDim.x + threadIdx.x;
     if (mine >= count) {
@@ -576,9 +672,9 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
     rows.keys = keys;
     rows.slots = slots;
     rows.capacity = cfg[CFG_ROW_SLOTS];
+    Trunk trunk = trunk_of(cfg, keyed);
     Hist hist;
-    hist.count = 0u;
-    hist.last = NONE;
+    hist_start(hist);
     u32 cursor = NONE;
     for (u32 position = start; position < end; ++position) {
         u32 target = tok[position];
@@ -589,12 +685,14 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
         at.start = start;
         at.cursor = cursor;
         at.stay = cfg[CFG_STAY];
+        at.words = trunk.words;
+        at.stands = trunk.stands;
         u32 own;
         u32 shared;
         bool has_shared;
-        tails(hist, at, &own, &shared, &has_shared);
+        tails(hist, at, trunk, &own, &shared, &has_shared);
         u32 history[8];
-        hist_address(hist, history);
+        hist_address(hist, trunk, history);
         u32 unused = 0u;
         Answer read = place_answer(rows, held, held_count, history, own, shared, has_shared,
                                    empty, at, &unused);
@@ -619,7 +717,7 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
             }
         }
         cursor = read.found && read.named.token == target ? read.named.source : written;
-        hist_push(hist, target, cursor);
+        hist_push(hist, target, cursor, trunk);
     }
 }
 
@@ -749,7 +847,7 @@ __device__ static u32 ladder_next(const u32* tok, u32 floor, u32 len, const u32*
 // reports whether any place met an empty read. work: one row of `stride` ids
 // a job. out: 1 where a read came up empty.
 extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u32* jobs,
-                                        u32* state, u32* keys, u32* slots, const u32* pair_keys,
+                                        const u32* keyed, u32* state, u32* keys, u32* slots, const u32* pair_keys,
                                         const u32* pair_rows, u32* work, u32* out, u32* flags,
                                         u32 pairs, u32 job_count) {
     u32 mine = blockIdx.x * blockDim.x + threadIdx.x;
@@ -780,9 +878,9 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
     rows.keys = keys;
     rows.slots = slots;
     rows.capacity = cfg[CFG_ROW_SLOTS];
+    Trunk trunk = trunk_of(cfg, keyed);
     Hist hist;
-    hist.count = 0u;
-    hist.last = NONE;
+    hist_start(hist);
     u32 cursor = NONE;
     u32 missed = 0u;
     u32 len = start;
@@ -794,12 +892,14 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
         at.start = start;
         at.cursor = cursor;
         at.stay = cfg[CFG_STAY];
+        at.words = trunk.words;
+        at.stands = trunk.stands;
         u32 own;
         u32 shared;
         bool has_shared;
-        tails(hist, at, &own, &shared, &has_shared);
+        tails(hist, at, trunk, &own, &shared, &has_shared);
         u32 history[8];
-        hist_address(hist, history);
+        hist_address(hist, trunk, history);
         Answer answer = place_answer(rows, held, held_count, history, own, shared, has_shared, 0u,
                                      at, &missed);
         u32 token;
@@ -813,7 +913,7 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
             }
             cursor = NONE;
         }
-        hist_push(hist, token, cursor);
+        hist_push(hist, token, cursor, trunk);
         reply[len++] = token;
         if (token == eos) {
             break;
@@ -863,7 +963,7 @@ __device__ static u64 standing(u32 count, const u32* entry) {
 // offer). mode 1 counts every kept slot of those rows right or wrong (`data`:
 // the new rows).
 extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* jobs,
-                                     const u32* order, u32* old_state, u32* old_keys,
+                                     const u32* order, const u32* keyed, u32* old_state, u32* old_keys,
                                      u32* old_slots, u32* state, u32* keys, u32* data, u32* flags,
                                      u32 old_capacity, u32 capacity, u32 count, u32 empty,
                                      u32 mode) {
@@ -881,9 +981,9 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
     old.keys = old_keys;
     old.slots = old_slots;
     old.capacity = old_capacity;
+    Trunk trunk = trunk_of(cfg, keyed);
     Hist hist;
-    hist.count = 0u;
-    hist.last = NONE;
+    hist_start(hist);
     u32 cursor = NONE;
     for (u32 position = start; position < end; ++position) {
         u32 target = tok[position];
@@ -894,12 +994,14 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
         at.start = start;
         at.cursor = cursor;
         at.stay = cfg[CFG_STAY];
+        at.words = trunk.words;
+        at.stands = trunk.stands;
         u32 own;
         u32 shared;
         bool has_shared;
-        tails(hist, at, &own, &shared, &has_shared);
+        tails(hist, at, trunk, &own, &shared, &has_shared);
         u32 history[8];
-        hist_address(hist, history);
+        hist_address(hist, trunk, history);
         u32 unused = 0u;
         Answer read = place_answer(old, held, held_count, history, own, shared, has_shared,
                                    empty, at, &unused);
@@ -965,7 +1067,7 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
             }
         }
         cursor = read.found && read.named.token == target ? read.named.source : written;
-        hist_push(hist, target, cursor);
+        hist_push(hist, target, cursor, trunk);
     }
 }
 

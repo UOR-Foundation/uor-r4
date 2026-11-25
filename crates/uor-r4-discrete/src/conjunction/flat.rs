@@ -122,6 +122,81 @@ fn rises(table: &[u32], width: usize) -> bool {
         .all(|(before, after)| before < after)
 }
 
+/// The tables of a reader keyed by a trunk beyond a code a kept token, as the
+/// read kernel and the train kernels take them.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TrunkTables {
+    /// Forms are keyed by one frame.
+    pub frame: bool,
+    /// The reply so far is keyed by one frame.
+    pub framed_history: bool,
+    /// A token's four step frames, six bits a block, where a frame is read;
+    /// else empty.
+    pub steps: Vec<u32>,
+    /// `compose[a * 64 + b]`, the frame `a` after `b`, where a frame is
+    /// read; else empty.
+    pub compose: Vec<u32>,
+    /// One code a token for a token of the reply so far, for the tail, for a
+    /// pointer's word and for the tokens a pointer's stand compares, as the
+    /// stand codes each; empty where the key holds the token id.
+    pub history_codes: Vec<u32>,
+    pub tail_codes: Vec<u32>,
+    pub word_codes: Vec<u32>,
+    pub stand_codes: Vec<u32>,
+}
+
+impl TrunkTables {
+    /// The tables `asked` reads its keys by, for a vocabulary of `vocabulary`
+    /// tokens.
+    pub fn of(asked: &super::Asked, vocabulary: u32) -> Self {
+        let frame = asked.trunk().is_some_and(|trunk| trunk.codes.is_empty());
+        // The reply so far, the tail, a pointer's word and its stand, each
+        // as the reader's own stand codes a token, so a kernel reads the key
+        // the host reads. A key that holds the token id has no table.
+        let stand = &asked.stand;
+        let framed_history = stand.framed() == Some(Keyed::Frame) && stand.trunk.is_some();
+        let coded = |key: u8| -> Vec<u32> {
+            let codes: Vec<u32> = (0..vocabulary).map(|token| stand.one(token, key)).collect();
+            let plain = codes.iter().zip(0u32..).all(|(&code, token)| code == token);
+            if plain {
+                Vec::new()
+            } else {
+                codes
+            }
+        };
+        let history_codes = if framed_history {
+            Vec::new()
+        } else {
+            coded(KEY_HISTORY)
+        };
+        let (steps, compose): (Vec<u32>, Vec<u32>) = match asked.trunk() {
+            Some(trunk) if frame || framed_history => (
+                (0..vocabulary as usize)
+                    .map(|token| {
+                        let roots = trunk.roots.get(token).unwrap_or(&trunk.roots[0]);
+                        (0..BLOCKS).fold(0u32, |word, block| {
+                            let step = trunk.steps[block * ROOTS + usize::from(roots[block])];
+                            word | (u32::from(step) << (6 * block))
+                        })
+                    })
+                    .collect(),
+                trunk.compose.iter().map(|&held| u32::from(held)).collect(),
+            ),
+            _ => (Vec::new(), Vec::new()),
+        };
+        Self {
+            frame,
+            framed_history,
+            steps,
+            compose,
+            history_codes,
+            tail_codes: coded(KEY_TAIL),
+            word_codes: coded(KEY_WORD),
+            stand_codes: coded(KEY_STAND),
+        }
+    }
+}
+
 impl Flat {
     /// The tables of `reader`, with the slots a read can reach (right at
     /// least [`ROW_RIGHT`] times), as its file holds them.
@@ -155,45 +230,16 @@ impl Flat {
             _ => Vec::new(),
         };
         let trunk = !trunk_codes.is_empty();
-        // The reply so far, the tail and a pointer's word, each as the
-        // reader's own stand codes a token, so the kernel reads the key the
-        // host reads. A key that holds the token id has no table.
-        let stand = &asked.stand;
-        let framed_history = stand.framed() == Some(Keyed::Frame) && stand.trunk.is_some();
-        let coded = |key: u8| -> Vec<u32> {
-            let codes: Vec<u32> = (0..reader.vocabulary)
-                .map(|token| stand.one(token, key))
-                .collect();
-            let plain = codes.iter().zip(0u32..).all(|(&code, token)| code == token);
-            if plain {
-                Vec::new()
-            } else {
-                codes
-            }
-        };
-        let history_codes = if framed_history {
-            Vec::new()
-        } else {
-            coded(KEY_HISTORY)
-        };
-        let tail_codes = coded(KEY_TAIL);
-        let word_codes = coded(KEY_WORD);
-        let stand_codes = coded(KEY_STAND);
-        let (steps, compose): (Vec<u32>, Vec<u32>) = match asked.trunk() {
-            Some(trunk) if frame || framed_history => (
-                (0..reader.vocabulary as usize)
-                    .map(|token| {
-                        let roots = trunk.roots.get(token).unwrap_or(&trunk.roots[0]);
-                        (0..BLOCKS).fold(0u32, |word, block| {
-                            let step = trunk.steps[block * ROOTS + usize::from(roots[block])];
-                            word | (u32::from(step) << (6 * block))
-                        })
-                    })
-                    .collect(),
-                trunk.compose.iter().map(|&held| u32::from(held)).collect(),
-            ),
-            _ => (Vec::new(), Vec::new()),
-        };
+        let TrunkTables {
+            frame: _,
+            framed_history,
+            steps,
+            compose,
+            history_codes,
+            tail_codes,
+            word_codes,
+            stand_codes,
+        } = TrunkTables::of(asked, reader.vocabulary);
         let mut by_id: Vec<(u32, [u32; FORM_WORDS])> = asked.forms_by_id().into_iter().collect();
         by_id.sort_by_key(|&(id, _)| id);
         let mut forms = Vec::with_capacity(by_id.len() * FORM_WORDS);
@@ -592,6 +638,21 @@ mod tests {
             let reader = train_rest(READS, toy(64).keyed(rest)?, rest, keys)?;
             let flat = Flat::of(&reader)?;
             let stand = &reader.asked.stand;
+            // The tables a TRAIN is given before any reader stands are the
+            // tables of the reader it trains.
+            let before = crate::conjunction::trained::trunk_tables(
+                64,
+                192,
+                0,
+                1,
+                Some(toy(64).keyed(rest)?),
+                Some(rest),
+                keys,
+            )?;
+            assert_eq!(before, TrunkTables::of(&reader.asked, 64));
+            assert_eq!(before.steps, flat.steps);
+            assert_eq!(before.stand_codes, flat.stand_codes);
+            assert_eq!(before.frame, flat.frame);
             let framed = rest == Keyed::Frame;
             assert_eq!(flat.frame, framed);
             assert_eq!(flat.trunk, !framed);

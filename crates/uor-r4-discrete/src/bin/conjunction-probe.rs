@@ -916,20 +916,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                         None => (head, None, file),
                     });
                 if let Some((_, Some(letters), _)) = split {
-                    rest_keys = 0;
-                    for letter in letters.chars() {
-                        rest_keys |= match letter {
-                            'h' => conjunction::KEY_HISTORY,
-                            't' => conjunction::KEY_TAIL,
-                            'w' => conjunction::KEY_WORD,
-                            'a' => conjunction::KEY_TAIL_ADDRESS,
-                            's' => conjunction::KEY_STAND,
-                            'r' => conjunction::KEY_STAND_ADDRESS,
-                            _ => {
-                                return Err(format!("{letters}: the keys are h, t, w, a, s and r"))
-                            }
-                        };
-                    }
+                    rest_keys = key_letters(letters)?;
                 }
                 let (by, path) = match split.map(|(arm, _, file)| (arm, file)) {
                     Some(("path", file)) => (Keyed::Path, file),
@@ -1860,6 +1847,26 @@ fn reader_gpu_train(_: &[String]) -> Result<(), String> {
     Err("reader-gpu-train needs the cuda feature".into())
 }
 
+/// The keys the letters after `/` mark as read from the trunk: `h` the reply so
+/// far, `t` the tail, `w` a pointer's word, `a` the tail by the trunk address,
+/// `s` a pointer's stand, `r` the stand by the trunk address.
+fn key_letters(letters: &str) -> Result<u8, String> {
+    use uor_r4_discrete::conjunction;
+    let mut keys = 0;
+    for letter in letters.chars() {
+        keys |= match letter {
+            'h' => conjunction::KEY_HISTORY,
+            't' => conjunction::KEY_TAIL,
+            'w' => conjunction::KEY_WORD,
+            'a' => conjunction::KEY_TAIL_ADDRESS,
+            's' => conjunction::KEY_STAND,
+            'r' => conjunction::KEY_STAND_ADDRESS,
+            _ => return Err(format!("{letters}: the keys are h, t, w, a, s and r")),
+        };
+    }
+    Ok(keys)
+}
+
 /// The trunk tables of `question-reader-d11 trunk-key`; `path:` or `address:`
 /// before the file keys a form a kept token at a time, the bare file by the
 /// last frame.
@@ -1896,7 +1903,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
 
     if !(12..=14).contains(&args.len()) {
         return Err(
-            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|free2|free3][,stay] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|free2|free3][,stay] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON|TRUNK_KEY_JSON|frame+frame[/LETTERS]:TRUNK_KEY_JSON|address+address[/LETTERS]:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -1946,18 +1953,58 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
         "free3" => Update::Free { passes: 3 },
         other => return Err(format!("unknown update {other}")),
     };
-    // The trunk tables the forms are keyed by, a kept token at a time.
-    let trunk = args.get(13).map(|path| trunk_key_file(path)).transpose()?;
+    // The trunk tables the forms are keyed by: a kept token at a time
+    // (`path:`, `address:`), or by one frame (the bare file). `frame+frame:`
+    // keys the forms by one frame and reads the reply so far, the tail and a
+    // pointer's word from the trunk as well, or the keys the letters after
+    // `/` mark (as `reader-save`).
+    let mut rest = None;
+    let mut rest_keys = uor_r4_discrete::conjunction::KEYS_ALL;
+    let trunk = match args.get(13) {
+        None => None,
+        Some(text) => {
+            use uor_r4_discrete::conjunction::trunk_key::Keyed;
+            let (arm, letters, file) = match text.split_once(':') {
+                Some((head, file)) => match head.split_once('/') {
+                    Some((arm, letters)) => (arm, Some(letters), file),
+                    None => (head, None, file),
+                },
+                None => ("", None, text.as_str()),
+            };
+            let file = match arm {
+                "frame+frame" => {
+                    rest = Some(Keyed::Frame);
+                    file.to_string()
+                }
+                "address+address" => {
+                    rest = Some(Keyed::Address);
+                    format!("address:{file}")
+                }
+                _ => text.clone(),
+            };
+            if let (Some(_), Some(letters)) = (rest, letters) {
+                rest_keys = key_letters(letters)?;
+            }
+            Some(trunk_key_file(&file)?)
+        }
+    };
     let trunk_codes: Vec<u32> = trunk
         .iter()
         .flat_map(|key| key.codes.iter().map(|&code| u32::from(code)))
         .collect();
-    if trunk.is_some() && trunk_codes.is_empty() {
-        return Err("the GPU keys forms by path: or address:, not by a single frame".into());
-    }
+    let keyed = uor_r4_discrete::conjunction::trained::trunk_tables(
+        vocabulary,
+        window,
+        bos,
+        eos,
+        trunk.clone(),
+        rest,
+        rest_keys,
+    )
+    .map_err(|e| e.to_string())?;
 
     let started = Instant::now();
-    let (host, trained) = Reader::train_by(
+    let (host, trained) = Reader::train_rest(
         &tokens,
         &eligible,
         vocabulary,
@@ -1974,6 +2021,8 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
         reads,
         update,
         trunk.clone(),
+        rest,
+        rest_keys,
     )
     .map_err(|e| e.to_string())?;
     let host_ms = started.elapsed().as_millis() as u64;
@@ -1995,11 +2044,12 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
             update,
             &trunk_codes,
             stay,
+            &keyed,
         )
         .map_err(|e| e.to_string())?;
         let ms = started.elapsed().as_millis() as u64;
         let reader = tables
-            .reader(
+            .reader_rest(
                 vocabulary,
                 window,
                 bos,
@@ -2008,6 +2058,8 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
                 true,
                 trunk.clone(),
                 stay,
+                rest,
+                rest_keys,
             )
             .map_err(|e| e.to_string())?;
         let found = differences(&reader, &host);
@@ -2025,6 +2077,11 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-train/1",
         "copy_stays": stay,
+        "trunk_keys": serde_json::json!({
+            "forms_keyed_by_one_trunk_frame": keyed.frame,
+            "reply_so_far_keyed_by_a_trunk_frame": keyed.framed_history,
+            "other_keys_marks": if rest.is_some() { Some(rest_keys) } else { None },
+        }),
         "tokens_sha256": sha(&stream),
         "mask_sha256": sha(&mask),
         "host_reader_file_sha256": sha(&file),

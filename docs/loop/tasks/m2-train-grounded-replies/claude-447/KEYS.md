@@ -199,3 +199,55 @@ My estimate for `s` and `hwas` was wrong: I expected 262 to 482 and both are 512
 The panel's question tokens do not merge by frame inside a prompt where the word
 before the value also matches. That is a fact about this panel; I have not counted
 merges in TRAIN, and 287 codes for 4,096 tokens must merge somewhere.
+
+## The GPU train kernels for these readers (owner: "GPU train kernel")
+
+Written before any build, test or run on wick.
+
+Until now `reader_train.cu` could key forms by token ids or by one trunk code a
+kept token; every reader keyed by one frame, or with the reply so far, the
+tail, a pointer's word or a pointer's stand read from the trunk, was written
+on the host. The train kernels now take the same tables the read kernel takes
+(`TrunkTables`, one buffer): the count and forms kernels key a form by one
+frame; the write, missed-read and order-free walk kernels key the reply so far
+by one frame or code its ids, code the tail and a pointer's word, and compare a
+pointer's stand through the stand codes, in the search for a pointer as well as
+in its read. The pair rows are unchanged (token ids).
+
+`reader-gpu-train` now takes the bare trunk file (forms by one frame) and
+`frame+frame[/LETTERS]:` or `address+address[/LETTERS]:` as `reader-save` does.
+It trains on the host in memory, trains on the GPU three times (twice in order,
+once with the replies written last first), and fails unless the GPU reader's
+bytes are the file `reader-save` wrote.
+
+Expected on the M2 stream (`data/m2fmt`), in order unless said:
+
+| arm | host file | expected |
+|---|---|---|
+| token reader (check) | `arms1/token.uorrdr` | bytes the file, as before this source |
+| forms by one frame | `arms1/forms.uorrdr` | bytes the file |
+| all keys from the frame (arm F) | `arms1/armF.uorrdr` | bytes the file |
+| all by address (arm A) | `arms1/armA.uorrdr` | bytes the file |
+| `hwa` | `stand1/hwa.uorrdr` | bytes the file |
+| `hwar` | `stand1/hwar.uorrdr` | bytes the file |
+| `hwas` | `stand1/hwas.uorrdr` | bytes the file |
+| `hwar`, order-free count, one pass | a file `reader-save` writes in this run | bytes the file, and the last-first control the same bytes |
+
+For each: `equal` true, every row and slot the host's, the same bytes on a
+second run, and for the in-order arms the last-first control a different file.
+Then the read kernel over the GPU-written `hwar` file gives 512 of 512 on
+`m2-reply512` with step words `96db1d40a0f8` (it is the same file, so this
+checks only that the file the GPU wrote is the one read).
+
+How sure I am: the kernel source passes a C++ syntax check on the laptop and
+the device and probe code type-check against a stub compiler, but no kernel has
+run. Seven arms matching byte for byte on the first run is less likely than
+not. A mismatch is a fault in my kernel, is reported as one, and no count is
+recorded from a reader that is not the host's. An arm whose host file cannot be
+reproduced by the host in memory is a fault in the command, not the kernel.
+
+Not shown by a pass: a GPU-trained reader read on the GPU is still read on the
+development panel `m2-reply512`, which TRAIN was built beside; no milestone
+number moves without a decision card and a fresh draw; the pair rows are still
+token ids; why the tail read from the frame ends replies early is still not
+traced; the native-space check was not run; same-lab work.

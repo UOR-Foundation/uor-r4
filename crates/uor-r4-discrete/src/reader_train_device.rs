@@ -2,7 +2,7 @@
 //! (`reader_train.cu`): the pair rows, the form counts, the kept forms and
 //! the held rows are computed on device 0; the host lays the work out
 //! ([`crate::conjunction::trained`]) and reads the tables back.
-use crate::conjunction::flat::{FORM_WORDS, KEY_WORDS, ROW_WORDS};
+use crate::conjunction::flat::{TrunkTables, FORM_WORDS, KEY_WORDS, ROW_WORDS};
 use crate::conjunction::free::Update;
 use crate::conjunction::trained::{self, Tables, FORMS_A_TURN, JOB_WORDS, PAIR_WORDS, RUN_WORDS};
 use crate::conjunction::MAX_SLOTS;
@@ -70,7 +70,8 @@ fn grid(threads: usize, block: u32) -> LaunchConfig {
 
 /// TRAIN on device 0 with the choices of the saved M2 readers (no class
 /// codes, no suffix orders, the pair stand, `precise,across`, and `stay`
-/// where asked). `reversed`
+/// where asked). `keyed` holds the tables of a reader keyed by a trunk beyond
+/// a code a kept id (none of them for any other reader). `reversed`
 /// writes the replies last first: a control whose reader must differ where
 /// the order of writing matters, and must not differ under
 /// [`Update::Free`], whose passes count the replies in no order.
@@ -89,7 +90,52 @@ pub fn train(
     update: Update,
     trunk_codes: &[u32],
     stay: bool,
+    keyed: &TrunkTables,
 ) -> Result<(Tables, Stats)> {
+    // The tables of a reader keyed by a trunk beyond a code a kept id, as the
+    // read kernel takes them (reader_read_device): one entry for every id.
+    let framed = keyed.frame || keyed.framed_history;
+    let a_code_an_id = [
+        &keyed.history_codes,
+        &keyed.tail_codes,
+        &keyed.word_codes,
+        &keyed.stand_codes,
+    ];
+    if (framed && (keyed.steps.len() != vocabulary as usize || keyed.compose.len() != 64 * 64))
+        || (!framed && !(keyed.steps.is_empty() && keyed.compose.is_empty()))
+        || keyed.steps.iter().any(|&stepped| stepped >= 1 << 24)
+        || keyed.compose.iter().any(|&held| held >= 64)
+        || a_code_an_id
+            .iter()
+            .any(|codes| !codes.is_empty() && codes.len() != vocabulary as usize)
+        || keyed.history_codes.iter().any(|&code| code >= 4_096)
+        || keyed
+            .word_codes
+            .iter()
+            .any(|&code| code > u32::from(u16::MAX))
+        || (keyed.frame && !trunk_codes.is_empty())
+        || (keyed.framed_history && !keyed.history_codes.is_empty())
+    {
+        return Err(invalid(
+            "the trunk tables of the TRAIN are not of their stated shape",
+        ));
+    }
+    let mut keyed_words: Vec<u32> = Vec::new();
+    let mut placed = [u32::MAX; 6];
+    let tables = [
+        &keyed.steps,
+        &keyed.compose,
+        &keyed.history_codes,
+        &keyed.tail_codes,
+        &keyed.word_codes,
+        &keyed.stand_codes,
+    ];
+    for (place, table) in placed.iter_mut().zip(tables) {
+        if !table.is_empty() {
+            *place = u32::try_from(keyed_words.len()).map_err(|_| invalid("a size is past u32"))?;
+            keyed_words.extend_from_slice(table);
+        }
+    }
     // One trunk code a token keys the forms by the trunk; none keys them by
     // token ids.
     if !trunk_codes.is_empty()
@@ -151,7 +197,7 @@ pub fn train(
             .map_err(cuda)
     };
     let zeros = |words: usize| stream.alloc_zeros::<u32>(words.max(1)).map_err(cuda);
-    let cfg = |row_slots: usize| -> Result<[u32; 13]> {
+    let cfg = |row_slots: usize| -> Result<[u32; 21]> {
         Ok([
             vocabulary,
             small(window)?,
@@ -166,6 +212,14 @@ pub fn train(
             u32::from(open),
             u32::from(!trunk_codes.is_empty()),
             u32::from(stay),
+            u32::from(keyed.frame),
+            u32::from(keyed.framed_history),
+            placed[0],
+            placed[1],
+            placed[2],
+            placed[3],
+            placed[4],
+            placed[5],
         ])
     };
     let mut stats = Stats {
@@ -180,6 +234,7 @@ pub fn train(
     let tokens_gpu = put(tokens)?;
     let run_start_gpu = put(&run_start)?;
     let trunk_codes_gpu = put(trunk_codes)?;
+    let keyed_gpu = put(&keyed_words)?;
     let pair_keys_gpu = put(&pairs.keys)?;
     let offsets_gpu = put(&pairs.offsets)?;
     let positions_gpu = put(&pairs.positions)?;
@@ -219,6 +274,7 @@ pub fn train(
             .arg(&tokens_gpu)
             .arg(&run_start_gpu)
             .arg(&trunk_codes_gpu)
+            .arg(&keyed_gpu)
             .arg(&mut form_state)
             .arg(&mut form_keys)
             .arg(&mut form_counts)
@@ -279,6 +335,7 @@ pub fn train(
             .arg(&tokens_gpu)
             .arg(&run_start_gpu)
             .arg(&trunk_codes_gpu)
+            .arg(&keyed_gpu)
             .arg(&forms_gpu)
             .arg(&mut run_forms_gpu)
             .arg(&kept_count)
@@ -386,6 +443,7 @@ pub fn train(
                     .arg(&tokens_gpu)
                     .arg(&jobs_gpu)
                     .arg(&order_gpu)
+                    .arg(&keyed_gpu)
                     .arg(&old.state)
                     .arg(&old.keys)
                     .arg(&old.rows)
@@ -525,6 +583,7 @@ pub fn train(
                     .arg(&tokens_gpu)
                     .arg(&jobs_gpu)
                     .arg(&order_gpu)
+                    .arg(&keyed_gpu)
                     .arg(&old.state)
                     .arg(&old.keys)
                     .arg(&old.rows)
@@ -587,6 +646,7 @@ pub fn train(
                 .arg(&missed_cfg)
                 .arg(&tokens_gpu)
                 .arg(&jobs_gpu)
+                .arg(&keyed_gpu)
                 .arg(&held.state)
                 .arg(&held.keys)
                 .arg(&held.rows)
@@ -692,6 +752,7 @@ pub fn train(
                         .arg(&tokens_gpu)
                         .arg(&jobs_gpu)
                         .arg(order_gpu)
+                        .arg(&keyed_gpu)
                         .arg(&mut *row_state)
                         .arg(&mut *row_keys)
                         .arg(&mut *row_rows)
@@ -723,6 +784,7 @@ pub fn train(
                 .arg(&cfg_gpu)
                 .arg(&tokens_gpu)
                 .arg(&jobs_gpu)
+                .arg(&keyed_gpu)
                 .arg(&mut row_state)
                 .arg(&mut row_keys)
                 .arg(&mut row_rows)

@@ -196,6 +196,25 @@ fn wide(words: &[u32]) -> u128 {
         .fold(0u128, |wide, &word| (wide << 32) | u128::from(word))
 }
 
+/// The trunk tables a TRAIN with these choices reads its keys by, before any
+/// reader stands: what [`Tables::reader_rest`] of the same `trunk`, `rest` and
+/// `keys` would lay out.
+pub fn trunk_tables(
+    vocabulary: u32,
+    window: usize,
+    bos: u32,
+    eos: u32,
+    trunk: Option<super::trunk_key::TrunkKey>,
+    rest: Option<super::trunk_key::Keyed>,
+    keys: u8,
+) -> Result<super::flat::TrunkTables> {
+    let asked = Asked::new(window, bos, eos)
+        .with_stand(StandBy::Pair, BindTable::default())?
+        .with_trunk(trunk)?
+        .with_rest_keys(rest, keys)?;
+    Ok(super::flat::TrunkTables::of(&asked, vocabulary))
+}
+
 impl Tables {
     /// The reader these tables are, as `Reader::train` would hold it, read
     /// with [`READS`] and, where the tables were trained so, `stay`.
@@ -209,6 +228,36 @@ impl Tables {
         open: bool,
         trunk: Option<super::trunk_key::TrunkKey>,
         stay: bool,
+    ) -> Result<Reader> {
+        self.reader_rest(
+            vocabulary,
+            window,
+            bos,
+            eos,
+            slots,
+            open,
+            trunk,
+            stay,
+            None,
+            super::KEYS_ALL,
+        )
+    }
+
+    /// As [`Tables::reader`], for tables trained with the keys `keys` marks
+    /// read from the trunk as `rest` says ([`Asked::with_rest_keys`]).
+    #[allow(clippy::too_many_arguments)]
+    pub fn reader_rest(
+        &self,
+        vocabulary: u32,
+        window: usize,
+        bos: u32,
+        eos: u32,
+        slots: usize,
+        open: bool,
+        trunk: Option<super::trunk_key::TrunkKey>,
+        stay: bool,
+        rest: Option<super::trunk_key::Keyed>,
+        keys: u8,
     ) -> Result<Reader> {
         if self.forms.len() % FORM_WORDS != 0
             || self.row_keys.len() % KEY_WORDS != 0
@@ -239,7 +288,8 @@ impl Tables {
             .with_stand(StandBy::Pair, BindTable::default())?
             .with_open_forms(open)
             .with_reads(Reads { stay, ..READS })
-            .with_trunk(trunk)?;
+            .with_trunk(trunk)?
+            .with_rest_keys(rest, keys)?;
         for (id, words) in self.forms.chunks_exact(FORM_WORDS).enumerate() {
             let form = Form {
                 words: [wide(&words[..4]), wide(&words[4..8]), wide(&words[8..12])],
