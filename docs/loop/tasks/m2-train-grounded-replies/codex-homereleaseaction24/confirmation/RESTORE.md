@@ -1,6 +1,6 @@
 # Restore the scoped action confirmation
 
-The first four-arm study and this confirmation have distinct immutable Wick ZFS directories. The [original receipt](../evidence/RESTORE.md) restores the reader that failed the scope probes during review. The new archive contains the signed native anchor, the four-arm study's wording executable, the revised executable, the same D11 and tokenizer, and the inputs and ordinary outputs for this confirmation. The [build-source manifest](source.sha256) identifies the model-facing files. [Measured source](https://github.com/UOR-Foundation/uor-r4/commit/9177ba2db67b243d6a3dbb983e14e00a5291576b)
+The first four-arm study and this confirmation have distinct immutable Wick ZFS directories. The [original receipt](../evidence/RESTORE.md) restores the reader that failed the scope probes during review. The new archive contains the signed native anchor, the four-arm study's wording executable, the revised executable, the same D11 and tokenizer, and the inputs and ordinary outputs for this confirmation. The [build-source manifest](source.sha256) identifies the model-facing files. [Measured source](https://github.com/UOR-Foundation/uor-r4/commit/dd77e745fd645a89fb6b77585c94e49622cf62f6)
 
 On Wick, start in a checkout containing this confirmation.
 
