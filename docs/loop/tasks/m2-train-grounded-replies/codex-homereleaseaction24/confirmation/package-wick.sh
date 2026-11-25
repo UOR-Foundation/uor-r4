@@ -17,7 +17,7 @@ cp --reflink=auto "$first/build/target/release/uor-chat" "$port/previous-wording
 (cd "$port" && sha256sum --strict --quiet -c "$first/portable/inputs.sha256" &&
  echo 'c03916be53a807ffdf580668570ccfbbe6686d7a9378dad526673dc276533612  previous-wording' | sha256sum --strict --quiet -c -)
 {
-  find raw grades evidence preflight published review connector smoke scope-controls -type f -print0
+  find raw grades evidence preflight published review connector smoke scope-controls ownership-controls -type f -print0
   find panel -path '*/build' -prune -o -type f -print0
   printf '%s\0' panel/frozen/build/{Cargo.toml,Cargo.lock,main.rs,target/release/post-home-ordinary-capture}
   printf '%s\0' build/target/release/uor-chat build/*.log build/BINARY.sha256

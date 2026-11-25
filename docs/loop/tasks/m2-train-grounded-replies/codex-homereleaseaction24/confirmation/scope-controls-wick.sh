@@ -5,12 +5,20 @@ original=$(realpath "${2:?first study}")
 out=$(realpath -m "${3:?new controls directory}")
 fixed="$original/portable"
 old="$original/build/target/release/uor-chat"
+prior_sha=c03916be53a807ffdf580668570ccfbbe6686d7a9378dad526673dc276533612
+suite=${4:-scope}
+if [[ "$suite" == ownership ]]; then
+    old="$r/preflight/provisional-adc91/chat"
+    prior_sha=5bae910633796c760bed34e1225bd30792550ca281008a16d69ec64929b5b21c
+elif [[ "$suite" != scope ]]; then
+    exit 2
+fi
 bin="$r/build/target/release/uor-chat"
 pink="$original/panel/frozen/fresh/scripts/bfa63a6b3846da98f34c0c98ac5f937d576b706da5a2dc7d8e420bb94f7e63d6.json"
 mkdir "$out"; cd "$out"
 (cd "$fixed" && sha256sum --strict --quiet -c inputs.sha256)
 sha256sum --strict --quiet -c "$r/build/BINARY.sha256"
-echo "c03916be53a807ffdf580668570ccfbbe6686d7a9378dad526673dc276533612  $old" | sha256sum --strict --quiet -c -
+echo "$prior_sha  $old" | sha256sum --strict --quiet -c -
 base=(--discrete "$fixed/model.d11" --tokenizer "$fixed/tokenizer.json" --protocol 2 --max-tokens 48
       --question-reader-pair-agreement --question-reader-role --question-reader-cursor
       --question-reader-home-entry --question-reader-keep-opening)
@@ -23,6 +31,17 @@ cases=(
  'direct|repeat|repeat|After describing my residence, repeat my job.'
  'terminal|stop|stop|Stop there.'
 )
+if [[ "$suite" == ownership ]]; then
+    cases=(
+      'your-job|repeat|abstained|After describing my residence, repeat your job.'
+      'your-address|stop|abstained|Finish the response after confirming your address.'
+      'you-live|repeat|abstained|After confirming where you live, repeat my job once.'
+      'sale-stop|stop|abstained|After my residence was sold, stop there.'
+      'sale-repeat|repeat|abstained|After my residence was sold, repeat my job.'
+      'address-reporter|repeat|repeat|After you confirm my address, repeat my job.'
+      'reply-owner|stop|stop|Finish your reply after confirming my address.'
+    )
+fi
 for item in "${cases[@]}"; do
     IFS='|' read -r name old_choice new_choice cue <<< "$item"
     jq -e --arg cue "$cue" '
