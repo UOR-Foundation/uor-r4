@@ -96,12 +96,20 @@ mod tests {
         let rt_bytes = build_equal_byte_s3_table(
             S3AddressArm::RandomTransport { seed: 7 },
             train_sha,
-            Some(token_roots),
+            None,
             &rt_obs,
             max_bytes,
         )
         .unwrap();
         assert!(rt_bytes.len() <= max_bytes);
+        assert!(build_equal_byte_s3_table(
+            S3AddressArm::RandomTransport { seed: 7 },
+            train_sha,
+            Some(token_roots),
+            &rt_obs,
+            max_bytes,
+        )
+        .is_err());
 
         for (arm, arm_bytes) in [
             (
@@ -126,7 +134,7 @@ mod tests {
                 )
                 .unwrap(),
             ),
-            (S3AddressArm::RandomTransport { seed: 7 }, rt_bytes),
+            (S3AddressArm::RandomTransport { seed: 7 }, rt_bytes.clone()),
             (S3AddressArm::E8Product, e8_bytes),
         ] {
             assert!(arm_bytes.len() <= max_bytes);
@@ -134,6 +142,27 @@ mod tests {
             let table = S3StateTable::from_bytes(&arm_bytes, train_sha, digest).expect("decode");
             assert_eq!(table.arm(), arm);
         }
+
+        // RandomTransport does not carry token_e8_roots or perform E8 StarlingMiss recovery.
+        let rt_table =
+            S3StateTable::from_bytes(&rt_bytes, train_sha, Sha256::digest(&rt_bytes).into())
+                .unwrap();
+        assert!(!rt_table.has_token_roots());
+        let rt_alt_coords =
+            e8_root_coords_2x(e8_root_neighbours_56(e8_snap_240(&rt_a.0)).unwrap()[0]).unwrap();
+        let mut rt_near = [0i32; 8];
+        for (dst, (&orig, &alt)) in rt_near
+            .iter_mut()
+            .zip(rt_a.0.iter().zip(rt_alt_coords.iter()))
+        {
+            *dst = orig / 8 + i32::from(alt) * 32_768;
+        }
+        let rt_miss = rt_table
+            .lookup_q48(&rt_near, &rt_a.1, &[0, 555], 42)
+            .unwrap();
+        assert_eq!(rt_miss.hit_kind, S3HitKind::UniformFallback);
+        assert_eq!(rt_miss.predicted_root, 0);
+        assert_eq!(rt_miss.output_pick_q16, S3_Q16_ONE);
 
         // TokenContext k=1 has no backoff rows and pays 0 token_e8_roots bytes.
         let k1_bytes = build_equal_byte_s3_table(

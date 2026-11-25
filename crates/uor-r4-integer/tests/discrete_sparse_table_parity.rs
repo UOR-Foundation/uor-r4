@@ -1411,9 +1411,9 @@ fn uors3t01_e8_parity_starling_miss_equal_byte_arms_and_refusals() {
     use sha2::{Digest, Sha256};
     use uor_r4_count_runtime::s3_state::{
         build_equal_byte_s3_table, e8_root_coords_2x, e8_root_neighbours_56, e8_snap_240,
-        encoded_s3_bytes, output_pick_score_q16, random_transport_blocks, s3_primary_key,
-        starling_k_neighbours, S3AddressArm, S3HitKind, S3StateTable, S3_Q16_ONE, S3_Q48_ONE,
-        S3_VOCABULARY,
+        encode_uors3t01, encoded_s3_bytes, output_pick_score_q16, random_transport_blocks,
+        s3_primary_key, starling_k_neighbours, S3AddressArm, S3HitKind, S3StateTable, S3_Q16_ONE,
+        S3_Q48_ONE, S3_VOCABULARY,
     };
     use uor_r4_integer::fbs_address::{e8_cell, ADDRESS_SHARED_BLOCKS};
 
@@ -1565,7 +1565,7 @@ fn uors3t01_e8_parity_starling_miss_equal_byte_arms_and_refusals() {
             build_equal_byte_s3_table(
                 S3AddressArm::RandomTransport { seed: 42 },
                 train_sha,
-                Some(token_roots),
+                None,
                 &rt_obs,
                 budget,
             )
@@ -1589,7 +1589,50 @@ fn uors3t01_e8_parity_starling_miss_equal_byte_arms_and_refusals() {
         assert_eq!(decoded.arm(), arm);
     }
 
-    // SplitMixPrefix position invariance across distinct prefixes sharing 16 trailing tokens.
+    // RandomTransport rejects Some(token_roots) and exercises ExactPrimary / ExactBackoff / UniformFallback without StarlingMiss.
+    assert!(build_equal_byte_s3_table(
+        S3AddressArm::RandomTransport { seed: 42 },
+        train_sha,
+        Some(token_roots),
+        &rt_obs,
+        budget,
+    )
+    .is_err());
+    let full_rt = build_equal_byte_s3_table(
+        S3AddressArm::RandomTransport { seed: 42 },
+        train_sha,
+        None,
+        &rt_obs[..3],
+        4096,
+    )
+    .unwrap();
+    let rt_tab =
+        S3StateTable::from_bytes(&full_rt, train_sha, Sha256::digest(&full_rt).into()).unwrap();
+    assert!(!rt_tab.has_token_roots());
+    let rt_prim = rt_tab.lookup_q48(&rt0.0, &rt0.1, p0, 50).unwrap();
+    assert_eq!(rt_prim.hit_kind, S3HitKind::ExactPrimary);
+    assert_eq!(rt_prim.predicted_root, 0);
+    assert_eq!(rt_prim.output_pick_q16, S3_Q16_ONE);
+    let rt_back = rt_tab.lookup_q48(&rt0.0, &rt0.1, &[0, 99], 50).unwrap();
+    assert_eq!(rt_back.hit_kind, S3HitKind::ExactBackoff);
+    assert_eq!(rt_back.output_pick_q16, S3_Q16_ONE);
+    let rt0_nb_coords =
+        e8_root_coords_2x(e8_root_neighbours_56(e8_snap_240(&rt0.0)).unwrap()[0]).unwrap();
+    let mut rt0_miss_blk = [0i32; 8];
+    for (dst, (&orig, &alt)) in rt0_miss_blk
+        .iter_mut()
+        .zip(rt0.0.iter().zip(rt0_nb_coords.iter()))
+    {
+        *dst = orig / 8 + i32::from(alt) * 32_768;
+    }
+    let rt_unif = rt_tab
+        .lookup_q48(&rt0_miss_blk, &rt0.1, &[0, 99], 50)
+        .unwrap();
+    assert_eq!(rt_unif.hit_kind, S3HitKind::UniformFallback);
+    assert_eq!(rt_unif.predicted_root, 0);
+    assert_eq!(rt_unif.output_pick_q16, S3_Q16_ONE);
+
+    // SplitMixPrefix position invariance across distinct prefixes sharing 16 trailing tokens + lookup_q48 checks.
     let suffix16: Vec<u16> = (100..116).collect();
     let mut padded = vec![5u16, 7u16, 9u16];
     padded.extend_from_slice(&suffix16);
@@ -1601,8 +1644,24 @@ fn uors3t01_e8_parity_starling_miss_equal_byte_arms_and_refusals() {
             .context_keys(&blk_a, &blk_b, &padded)
             .unwrap()
     );
+    let full_sm = build_equal_byte_s3_table(
+        S3AddressArm::SplitMixPrefix { seed: 42 },
+        train_sha,
+        None,
+        &obs[..3],
+        4096,
+    )
+    .unwrap();
+    let sm_tab =
+        S3StateTable::from_bytes(&full_sm, train_sha, Sha256::digest(&full_sm).into()).unwrap();
+    let sm_prim = sm_tab.lookup_q48(&blk_a, &blk_b, p0, 50).unwrap();
+    assert_eq!(sm_prim.hit_kind, S3HitKind::ExactPrimary);
+    assert_eq!(sm_prim.output_pick_q16, S3_Q16_ONE);
+    let sm_unif = sm_tab.lookup_q48(&blk_a, &blk_b, &[999, 888], 50).unwrap();
+    assert_eq!(sm_unif.hit_kind, S3HitKind::UniformFallback);
+    assert_eq!(sm_unif.output_pick_q16, S3_Q16_ONE);
 
-    // TokenContext k=1 and k=2 collision-free keying and zero token_e8_roots tax.
+    // TokenContext k=1, k=2 (including &[42] vs &[0, 42] sentinel 4096), k=6 collision-free & zero token_e8_roots tax.
     let tc1 = S3AddressArm::TokenContext { k: 1 };
     let tc2 = S3AddressArm::TokenContext { k: 2 };
     let k1_keys = tc1.context_keys(&blk_a, &blk_b, &[9, 42]).unwrap();
@@ -1611,6 +1670,62 @@ fn uors3t01_e8_parity_starling_miss_equal_byte_arms_and_refusals() {
     let k2_keys = tc2.context_keys(&blk_a, &blk_b, &[9, 42]).unwrap();
     assert_eq!(k2_keys.0, s3_primary_key(9, 42));
     assert_eq!(k2_keys.1, Some(42));
+    let k2_short = tc2.context_keys(&blk_a, &blk_b, &[42]).unwrap();
+    let k2_bos = tc2.context_keys(&blk_a, &blk_b, &[0, 42]).unwrap();
+    assert_ne!(k2_short.0, k2_bos.0);
+    assert_eq!(k2_short.0, s3_primary_key(S3_VOCABULARY as u16, 42));
+    assert_eq!(k2_bos.0, s3_primary_key(0, 42));
+
+    let full_tc2 = build_equal_byte_s3_table(tc2, train_sha, None, &obs[..3], 4096).unwrap();
+    let tc2_tab =
+        S3StateTable::from_bytes(&full_tc2, train_sha, Sha256::digest(&full_tc2).into()).unwrap();
+    let tc2_prim = tc2_tab.lookup_q48(&blk_a, &blk_b, p0, 50).unwrap();
+    assert_eq!(tc2_prim.hit_kind, S3HitKind::ExactPrimary);
+    assert_eq!(tc2_prim.output_pick_q16, S3_Q16_ONE);
+    let tc2_back = tc2_tab.lookup_q48(&blk_a, &blk_b, &[55, 10], 50).unwrap();
+    assert_eq!(tc2_back.hit_kind, S3HitKind::ExactBackoff);
+    let tc2_unif = tc2_tab.lookup_q48(&blk_a, &blk_b, &[55, 777], 50).unwrap();
+    assert_eq!(tc2_unif.hit_kind, S3HitKind::UniformFallback);
+
+    let full_tc6 = build_equal_byte_s3_table(
+        S3AddressArm::TokenContext { k: 6 },
+        train_sha,
+        None,
+        &obs[..3],
+        4096,
+    )
+    .unwrap();
+    let tc6_tab =
+        S3StateTable::from_bytes(&full_tc6, train_sha, Sha256::digest(&full_tc6).into()).unwrap();
+    assert_eq!(
+        tc6_tab.lookup_q48(&blk_a, &blk_b, p0, 50).unwrap().hit_kind,
+        S3HitKind::ExactPrimary
+    );
+    assert_eq!(
+        tc6_tab
+            .lookup_q48(&blk_a, &blk_b, &[88, 10], 50)
+            .unwrap()
+            .hit_kind,
+        S3HitKind::ExactBackoff
+    );
+
+    // snap_i64_accum high-count scaling (count = u32::MAX forces right-shift > 0 without i32 overflow).
+    let (big_pk, _, _, _) = S3AddressArm::E8Product
+        .context_keys(&blk_a, &blk_b, &[0, 10])
+        .unwrap();
+    let big_bytes = encode_uors3t01(
+        S3AddressArm::E8Product,
+        train_sha,
+        Some(token_roots),
+        &[(big_pk, &[(50, u32::MAX, 0)])],
+        &[],
+    )
+    .unwrap();
+    let big_tab =
+        S3StateTable::from_bytes(&big_bytes, train_sha, Sha256::digest(&big_bytes).into()).unwrap();
+    let big_res = big_tab.lookup_q48(&blk_a, &blk_b, &[0, 10], 50).unwrap();
+    assert_eq!(big_res.predicted_root, token_roots[50]);
+    assert_eq!(big_res.output_pick_q16, S3_Q16_ONE);
 
     let full_e8 = build_equal_byte_s3_table(
         S3AddressArm::E8Product,

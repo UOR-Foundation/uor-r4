@@ -328,11 +328,7 @@ impl S3AddressArm {
     }
 
     pub fn allows_token_roots_flag(self, has_token_roots: bool) -> bool {
-        match self {
-            Self::E8Product => has_token_roots,
-            Self::TokenContext { .. } | Self::SplitMixPrefix { .. } => !has_token_roots,
-            Self::RandomTransport { .. } => true,
-        }
+        matches!(self, Self::E8Product) == has_token_roots
     }
 
     /// Derive `(primary_key, backoff_key, ra, rb)` for each arm without E8 geometry leakage
@@ -374,7 +370,7 @@ impl S3AddressArm {
                         }
                         t
                     } else {
-                        0
+                        S3_VOCABULARY as u16
                     };
                     return Ok((s3_primary_key(prev_tok, last_tok), Some(last_tok), 0, 0));
                 }
@@ -1091,10 +1087,7 @@ impl S3StateTable {
             }
         }
 
-        if matches!(
-            self.arm,
-            S3AddressArm::E8Product | S3AddressArm::RandomTransport { .. }
-        ) {
+        if matches!(self.arm, S3AddressArm::E8Product) {
             let na = starling_k_neighbours(block_a, ra, STARLING_NEIGHBOURS)?;
             let nb = starling_k_neighbours(block_b, rb, STARLING_NEIGHBOURS)?;
             let block_dot = |blk: &[i32; E8_BLOCK_LEN], coords: &[i8; E8_BLOCK_LEN]| -> i64 {
@@ -1302,4 +1295,15 @@ pub fn build_equal_byte_s3_table(
         .map(|(k, r)| (*k, r.as_slice()))
         .collect();
     S3StateTable::encode_bytes(arm, train_sha, token_e8_roots, &prim_refs, &back_refs)
+}
+
+/// Lossless `UORS3T01` serializer wrapper delegating to `S3StateTable::encode_bytes`.
+pub fn encode_uors3t01(
+    arm: S3AddressArm,
+    train_sha: [u8; 32],
+    token_e8_roots: Option<[u8; S3_VOCABULARY]>,
+    primary: &[(u32, &[(u16, u32, i8)])],
+    backoff: &[(u16, &[(u16, u32, i8)])],
+) -> Result<Vec<u8>> {
+    S3StateTable::encode_bytes(arm, train_sha, token_e8_roots, primary, backoff)
 }
