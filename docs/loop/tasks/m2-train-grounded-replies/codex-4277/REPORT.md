@@ -1,4 +1,4 @@
-# The instruction reader can find a referred-to word and still obey an exclusion
+# The instruction reader finds the referred-to word and still follows the excluded instruction
 
 ## What did not work
 
@@ -13,6 +13,8 @@ The four prompts in a group alternate between following an instruction and treat
 With all eight family labels available for diagnostics, one fixed-window pair could win at most 240/1,024 groups from the observed points. Choosing a different best pair for each family raised that diagnostic ceiling to 768. The matched attachment trained on seven families recovered 128/1,024 held groups, across two families. The displaced control recovered 64/1,024 in a third family. [Candidate search and full family breakdown](https://github.com/UOR-Foundation/uor-r4/blob/71150a096ce29e474fb3221dab8c544263cf106d/docs/loop/tasks/m2-train-grounded-replies/codex-4276/GEOMETRY.md)
 
 On the 512 held ordinary conversations, signed / prior joint / capped / full pool / matched / displaced produced 60 / 52 / 32 / 24 / 46 / 8 grounded exact replies through EOS out of 256, and 0 / 56 / 84 / 96 / 96 / 120 exact stock replies on the 256 prompts requiring deferral. Only matched returned all four replies of any group correctly, in 2/128 groups. It preserved all 16 historical conversations through the inherited path, which ran when a binding was absent. It gained 20 grounded exact replies and lost 26 relative to prior joint.
+
+On the 256 prompts requiring deferral, matched still selected TAKE and copied an original fact 112 times. Displaced did so 64 times and prior joint did so 156 times. Explicit learned deferrals that also returned the stock reply through EOS numbered 88, 72 and 24 respectively.
 
 The two directions “Follow the wording, not the heading” and “Follow the heading, not the wording” produced different matched addresses and both selected TAKE. The operative example began ` You` (617) and copied from user-relative address +23 through EOS. The excluded example also began ` You`. Its expected stock reply began ` Your` (2997). In another family, matched changed an incorrect ` Your` at token 1 to the correct ` You`, copied token 1074 at address +23 and finished exactly. [First token and source for all six readers on every prompt](https://github.com/UOR-Foundation/uor-r4/blob/71150a096ce29e474fb3221dab8c544263cf106d/docs/loop/tasks/m2-train-grounded-replies/codex-4276/evidence/first-errors.tsv)
 
