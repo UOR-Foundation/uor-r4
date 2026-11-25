@@ -206,6 +206,8 @@ export function createVramStore(
     });
   };
 
+  // Note: transfers > 16 MiB loop over sequential chunks; callers needing cross-chunk atomicity
+  // (such as putBlob) allocate disjoint pages and discard the allocated span on error.
   const writeBytes = (offset, data) => {
     ensureAlive();
     const baseOffset = requireSafeNonNegInt(offset, 'offset');

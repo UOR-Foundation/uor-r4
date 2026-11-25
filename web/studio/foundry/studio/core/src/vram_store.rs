@@ -519,7 +519,7 @@ impl LiteralPool {
         &self,
         hash: u64,
         data: &[u8; PAGE],
-        exclusive_incumbent_ptr: Option<usize>,
+        skip_residual_ptrs: &[usize],
     ) -> Option<Value> {
         if self.buckets.is_empty() {
             return None;
@@ -539,7 +539,8 @@ impl LiteralPool {
             if *page.bytes == *data {
                 return Some(Value::Shared(page));
             }
-            if exclusive_incumbent_ptr == Some(Arc::as_ptr(&page) as usize) {
+            let page_ptr = Arc::as_ptr(&page) as usize;
+            if skip_residual_ptrs.contains(&page_ptr) {
                 continue;
             }
             let max_edits = best_residual
@@ -990,9 +991,11 @@ impl VramStore {
             }
         }
         let mut rollback_dead_bytes = 0usize;
-        for (arc, rb_c) in rb_map.values() {
+        let mut skip_residual_ptrs: Vec<usize> = Vec::new();
+        for (&ptr, (arc, rb_c)) in &rb_map {
             if Arc::strong_count(arc) == *rb_c {
                 rollback_dead_bytes = rollback_dead_bytes.saturating_add(PAGE);
+                skip_residual_ptrs.push(ptr);
             }
         }
         let rb_count_of = |ptr: usize| rb_map.get(&ptr).map_or(0usize, |(_, c)| *c);
@@ -1008,10 +1011,15 @@ impl VramStore {
             let prior = self.prior_selector(page).cloned();
             (was_occ, non_pool, sole_ptr, prior)
         };
+        if let Some(sole_ptr) = incumbent_sole_ptr {
+            if !skip_residual_ptrs.contains(&sole_ptr) {
+                skip_residual_ptrs.push(sole_ptr);
+            }
+        }
 
         let structured = pick_best_structured(prior.as_ref(), data);
         let hash = fnv1a_page_sample(data);
-        let pool_cand = self.pool.find_candidate(hash, data, incumbent_sole_ptr);
+        let pool_cand = self.pool.find_candidate(hash, data, &skip_residual_ptrs);
         let effective_pool_bytes = self.pool.live_bytes().saturating_sub(rollback_dead_bytes);
         let freed_on_replace = if incumbent_sole_ptr.is_some() { PAGE } else { 0 };
 
@@ -1054,12 +1062,16 @@ impl VramStore {
             }
             (Some(s), None) => Some(s),
             (None, Some(p)) => {
-                hit_kind = match &p {
-                    Value::Shared(_) => 1,
-                    Value::Residual(_) => 2,
-                    _ => 0,
-                };
-                Some(p)
+                if matches!(&p, Value::Residual(_)) && candidate_pool_cost(&p) >= PAGE {
+                    None
+                } else {
+                    hit_kind = match &p {
+                        Value::Shared(_) => 1,
+                        Value::Residual(_) => 2,
+                        _ => 0,
+                    };
+                    Some(p)
+                }
             }
             (None, None) => None,
         };
@@ -1346,11 +1358,15 @@ impl VramRegistry {
         if handle <= 0 {
             return None;
         }
-        let low = (handle & 0x1f) as usize;
+        let raw = handle as u32;
+        if (raw >> 29) != 0 {
+            return None;
+        }
+        let low = (raw & 0x1f) as usize;
         if low == 0 || low > MAX_STORES {
             return None;
         }
-        let gen = ((handle as u32) >> 5) & 0x00ff_ffff;
+        let gen = (raw >> 5) & 0x00ff_ffff;
         Some((low - 1, gen))
     }
 
@@ -1628,18 +1644,33 @@ fn json_i32(value: &JsonValue, key: &str) -> Result<i32, JsonValue> {
         .map_err(|_| json!({ "ok": false, "error": format!("{key} out of i32 range") }))
 }
 
+fn json_optional_nonneg_i32(value: &JsonValue, key: &str) -> Result<i32, JsonValue> {
+    let field = &value[key];
+    if field.is_null() {
+        return Ok(0);
+    }
+    let raw = field
+        .as_i64()
+        .ok_or_else(|| json!({ "ok": false, "error": format!("{key} must be a non-negative integer") }))?;
+    if raw < 0 {
+        return Err(json!({ "ok": false, "error": format!("{key} must be non-negative") }));
+    }
+    i32::try_from(raw)
+        .map_err(|_| json!({ "ok": false, "error": format!("{key} out of i32 range") }))
+}
+
 pub fn run_from_json(value: &JsonValue) -> JsonValue {
     let action = value["action"].as_str().unwrap_or("");
     match action {
         "self_test" => run_self_test(),
         "create" => {
-            let max_pages = value["max_pages"].as_u64().unwrap_or(0);
-            let max_backing = value["max_backing_bytes"].as_u64().unwrap_or(0);
-            let Ok(mp) = i32::try_from(max_pages) else {
-                return json!({ "ok": false, "error": "max_pages out of range" });
+            let mp = match json_optional_nonneg_i32(value, "max_pages") {
+                Ok(v) => v,
+                Err(resp) => return resp,
             };
-            let Ok(mb) = i32::try_from(max_backing) else {
-                return json!({ "ok": false, "error": "max_backing_bytes out of range" });
+            let mb = match json_optional_nonneg_i32(value, "max_backing_bytes") {
+                Ok(v) => v,
+                Err(resp) => return resp,
             };
             let handle = ffi_create(mp, mb);
             if handle <= 0 {

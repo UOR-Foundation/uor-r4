@@ -268,7 +268,35 @@ fn sole_owner_overwrite_in_place_range_write_and_json_handle_guards() {
         assert_eq!(ffi_destroy(h), 0);
     }
 
-    // JSON overflow casts (> i32::MAX / > MAX_TRANSFER_BYTES) must be rejected cleanly.
+    // Reserved upper bits on handle (bits 29..30) must be rejected cleanly.
+    assert_eq!(ffi_write_page(0x2000_0001, 0, &[0x22u8; PAGE]), ERR_INVALID_HANDLE);
+
+    // Multi-page write_range where page 0 drops sole-owner `lit_a` into rollback_dead
+    // and page 1 writes a near-duplicate of `lit_a` must skip `Residual(rollback_dead)`
+    // so page 1 encodes cleanly as Shared (`1 + PAGE <= PAGE + 1`) rather than failing ERR_CAPACITY
+    // or shadowing another live page literal.
+    let mut dead_skip_store = VramStore::new(8, PAGE + 1).expect("tight dead-skip store");
+    let lit_a = prng_page(909);
+    assert_eq!(dead_skip_store.write_page(0, &lit_a).unwrap(), TAG_SHARED);
+    let mut lit_a_mut = lit_a;
+    lit_a_mut[100] ^= 0x55;
+    let mut range_payload = Vec::with_capacity(2 * PAGE);
+    range_payload.extend_from_slice(&[0u8; PAGE]);
+    range_payload.extend_from_slice(&lit_a_mut);
+    dead_skip_store
+        .write_range(0, &range_payload)
+        .expect("multi-page range must not fit Residual against rollback_dead literal");
+    assert_eq!(dead_skip_store.stats_json()["residual_hits"], 0);
+    let mut verify_p1 = [0u8; PAGE];
+    dead_skip_store.read_page(1, &mut verify_p1).unwrap();
+    assert_eq!(verify_p1, lit_a_mut);
+
+    // JSON overflow / invalid-type casts must be rejected cleanly.
+    let bad_create = run_from_json(&json!({
+        "action": "create",
+        "max_pages": -1,
+    }));
+    assert_eq!(bad_create["ok"], false);
     let bad_len = run_from_json(&json!({
         "action": "read_hex",
         "handle": 1,

@@ -1052,7 +1052,7 @@ test('Stage A3 core.wasm executes pure-integer 4 KiB vRAM store and blob allocat
     assert.equal(defaultStore.maxPages, 65536);
     const chunkedLen = 18 * 1024 * 1024 + 137;
     const largeShard = new Uint8Array(chunkedLen);
-    // Repeated periodic fill compresses to ~2 bytes per page so 18 MiB easily fits default backing.
+    // 64 KiB periodic pattern deduplicates via Shared literals across >16 MiB chunks within default backing.
     for (let i = 0; i < largeShard.length; i += 1) {
       largeShard[i] = (i * 7 + (i >>> 8)) & 0xff;
     }
