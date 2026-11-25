@@ -39,3 +39,5 @@ Do not expose a configuration that fails its TRAIN gate to the fresh panel. Alwa
 ## Cost
 
 Wick's owned 4090 was idle at entry. Take its existing shared flock and verify live processes before each device operation. An already-authorized short Vast rental is the alternative within four pods and $8/h. Budget 15 minutes of GPU work for the small sparse fit and differential, allow up to 90 minutes of product service with at most four Wick workers and 15 GiB new ZFS. Record elapsed fit/device and cold serving cost, openers, first error/offset, exact EOS, physical source, retries, emitted/executed token steps, model bytes and fallbacks separately. A two-hour active review is a check-in. All model execution takes place remotely.
+
+TEST FITNESS: FIT for the registered TRAIN comparison. The [independent fitness review](../../loop/tasks/m2-train-grounded-replies/codex-4267/audit/FIT.md) and [pre-run decision](../../loop/tasks/m2-train-grounded-replies/codex-4267/PRE-RUN.md) precede the fit. The frozen ordinary instrument may be used only on arms released by the observed gates.
