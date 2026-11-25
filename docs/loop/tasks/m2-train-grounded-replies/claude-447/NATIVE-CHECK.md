@@ -236,3 +236,35 @@ All three expectations held. Limits:
   long it waited or whether their job slowed.
 - The panels are development panels read many times; no reply count is
   given.
+
+## The turned-tables control on `hwarq`: plan and expectations (before reading)
+
+After the owner's "Read hwarq control". The decision card needs the
+turned-tables control recorded for the candidate `hwarq` `d00b5e4a1965`; it
+is in rows 103 and 104 for earlier arms only.
+
+What is found before reading: `reader-gpu` runs this control on every read
+and writes it in its report (`trunk_tables_turned_in_the_control`,
+`control_prompts_differ_with_trunk_tables_turned`), so the 13 `hwarq`
+reports of `runs/c447/noform1` (binary v86, row 110) already hold it. I
+never copied the field into a row. No new build and no new GPU read: the
+fields are read from those reports, for all four readers.
+
+What the control is: every trunk table the reader lays out (steps, history,
+tail, word, stand and pair codes) is turned by one id, all at once, and the
+same kernel reads the panel; it counts the prompts whose step words differ
+from the host's read of the unturned reader.
+
+Expectations, written before the fields are read:
+
+1. `hwarq` on `m2-reply512`: 512 of 512 prompts differ, with five or six
+   tables turned. About eight in ten.
+2. `hwarq` on each of the twelve panels: 256 of 256 differ. About seven in
+   ten; a prompt read from the ladder alone with no coded key could stay.
+3. The token reader has no such table: the field is null.
+
+What this cannot show, whatever the count: it is a count of prompts that
+differ, not a graded reply count, so it does not give the card's "under 13
+of 128 pairs"; all tables are turned together, so it does not say which
+table matters; and a renaming of ids passes it, so it does not show the
+trunk takes part.
