@@ -10,6 +10,7 @@
 use super::*;
 use std::sync::Arc;
 use uor_r4_reader_runtime::conjunction::saved::Reader;
+use uor_r4_reader_runtime::conjunction::{ReaderReply, ReaderSelection};
 
 pub(super) const SCHEMA: &str = "uor-r4.lut-discrete-question-reader/1";
 
@@ -105,13 +106,26 @@ impl IntegerDiscreteModel {
     /// Answers a prompt from the carried reader's rows: at most `limit`
     /// token ids, ending at the reader's end token when it is reached.
     pub fn question_reply(&self, prompt: &[u32], limit: usize) -> Result<Vec<u32>> {
+        Ok(self
+            .question_reply_selected(prompt, limit, ReaderSelection::Saved, false)?
+            .tokens)
+    }
+
+    /// Answers with an explicit frozen-state read policy and optional raw steps.
+    pub fn question_reply_selected(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: ReaderSelection,
+        observe: bool,
+    ) -> Result<ReaderReply> {
         let reader = self
             .question_reader()
             .ok_or_else(|| invalid("this artifact carries no question reader"))?;
         if prompt.iter().any(|&id| id >= reader.vocabulary) {
             return Err(invalid("a prompt id is past the vocabulary"));
         }
-        Ok(reader.reply(prompt, limit))
+        Ok(reader.reply_selected(prompt, limit, selection, observe))
     }
 }
 

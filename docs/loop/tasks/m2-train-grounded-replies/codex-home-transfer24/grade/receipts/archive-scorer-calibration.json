@@ -1,0 +1,128 @@
+{
+  "issued": 64,
+  "matched_pairs": 32,
+  "unchanged_prefixes": 64,
+  "unchanged_stops": 32,
+  "stock": [
+    [
+      "home",
+      0
+    ],
+    [
+      "stop",
+      0
+    ]
+  ],
+  "arms": [
+    {
+      "arm": "both",
+      "paired_literal_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "exact": 0,
+          "fourth_period": 28,
+          "physical_period": 0,
+          "steps": 1428,
+          "retried": 0
+        },
+        {
+          "action": "stop",
+          "exact": 32,
+          "fourth_period": 0,
+          "physical_period": 0,
+          "steps": 892,
+          "retried": 0
+        }
+      ]
+    },
+    {
+      "arm": "decoy",
+      "paired_literal_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "exact": 0,
+          "fourth_period": 28,
+          "physical_period": 0,
+          "steps": 1428,
+          "retried": 0
+        },
+        {
+          "action": "stop",
+          "exact": 32,
+          "fourth_period": 0,
+          "physical_period": 0,
+          "steps": 892,
+          "retried": 0
+        }
+      ]
+    },
+    {
+      "arm": "entry",
+      "paired_literal_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "exact": 0,
+          "fourth_period": 28,
+          "physical_period": 0,
+          "steps": 1428,
+          "retried": 0
+        },
+        {
+          "action": "stop",
+          "exact": 32,
+          "fourth_period": 0,
+          "physical_period": 0,
+          "steps": 892,
+          "retried": 0
+        }
+      ]
+    },
+    {
+      "arm": "eos",
+      "paired_literal_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "exact": 0,
+          "fourth_period": 28,
+          "physical_period": 0,
+          "steps": 1428,
+          "retried": 0
+        },
+        {
+          "action": "stop",
+          "exact": 32,
+          "fourth_period": 0,
+          "physical_period": 0,
+          "steps": 892,
+          "retried": 0
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "paired_literal_exact": 0,
+      "directions": [
+        {
+          "action": "home",
+          "exact": 0,
+          "fourth_period": 28,
+          "physical_period": 0,
+          "steps": 1428,
+          "retried": 0
+        },
+        {
+          "action": "stop",
+          "exact": 32,
+          "fourth_period": 0,
+          "physical_period": 0,
+          "steps": 892,
+          "retried": 0
+        }
+      ]
+    }
+  ]
+}

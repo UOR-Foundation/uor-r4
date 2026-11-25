@@ -34,8 +34,10 @@ use std::collections::HashMap;
 pub mod bind;
 pub mod flat;
 pub mod free;
+mod ordinary;
 pub mod saved;
 pub mod trained;
+pub use ordinary::{ReaderReply, ReaderSelection};
 
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(format!("conjunction: {}", message.into()))
@@ -1648,7 +1650,29 @@ impl Asked {
         prompt: &[u32],
         limit: usize,
         empty: bool,
-        mut words: Option<&mut Vec<u32>>,
+        words: Option<&mut Vec<u32>>,
+    ) -> (Vec<u32>, Vec<String>, bool) {
+        self.generate_selected(
+            ladder,
+            forms,
+            prompt,
+            limit,
+            empty,
+            ordinary::Recording {
+                words,
+                ..Default::default()
+            },
+        )
+    }
+
+    fn generate_selected(
+        &self,
+        ladder: &Ladder,
+        forms: &[u32],
+        prompt: &[u32],
+        limit: usize,
+        empty: bool,
+        mut recording: ordinary::Recording<'_>,
     ) -> (Vec<u32>, Vec<String>, bool) {
         let start = prompt.len();
         let mut trace = Vec::new();
@@ -1670,7 +1694,12 @@ impl Asked {
                         named.by,
                         at.ahead()
                     ));
-                    named
+                    match recording.selection {
+                        ReaderSelection::Saved => named,
+                        ReaderSelection::PairAgreement => {
+                            ordinary::pair_agreement(ladder, &at, named).unwrap_or(named)
+                        }
+                    }
                 }
                 None => {
                     let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
@@ -1685,8 +1714,13 @@ impl Asked {
                     }
                 }
             };
-            if let Some(words) = words.as_deref_mut() {
+            if let Some(words) = recording.words.as_deref_mut() {
                 step_words(words, forms, held, empty, &history, &at, named);
+            }
+            if let Some(steps) = recording.steps.as_deref_mut() {
+                steps.push(ordinary::observe_step(
+                    self, ladder, forms, held, empty, &history, &at, named,
+                ));
             }
             cursor = named.source;
             history.push(named.token, cursor);
@@ -1780,6 +1814,10 @@ pub struct Scored {
 /// place where its last two tokens stood together gives the token that
 /// followed them there.
 pub fn copy_at(window: &[u32]) -> Option<u32> {
+    copy_address(window).map(|source| window[source])
+}
+
+fn copy_address(window: &[u32]) -> Option<usize> {
     if window.len() < 3 {
         return None;
     }
@@ -1787,7 +1825,7 @@ pub fn copy_at(window: &[u32]) -> Option<u32> {
     (1..t)
         .rev()
         .find(|&p| window[p - 1] == window[t - 1] && window[p] == window[t])
-        .map(|p| window[p + 1])
+        .map(|p| p + 1)
 }
 
 /// The window the copy read sees for the target at `position`: up to

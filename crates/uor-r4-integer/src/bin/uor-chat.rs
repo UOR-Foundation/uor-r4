@@ -34,6 +34,8 @@ use uor_r4_integer::stack::{
 const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
 use uor_r4_integer::{IntegerError, Result};
+#[cfg(feature = "reader-serving")]
+use uor_r4_reader_runtime::conjunction::ReaderSelection;
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
@@ -65,6 +67,10 @@ struct CliArgs {
     p1_path: Option<PathBuf>,
     #[cfg(feature = "p1-count-serving")]
     p1_trace: bool,
+    #[cfg(feature = "reader-serving")]
+    question_reader_selection: ReaderSelection,
+    #[cfg(feature = "reader-serving")]
+    question_reader_trace: bool,
     ordered_role_trace: bool,
     role_replay: Option<RoleReplay>,
     pair_replay: pair_rank::Replay,
@@ -319,6 +325,10 @@ impl Default for CliArgs {
             p1_path: None,
             #[cfg(feature = "p1-count-serving")]
             p1_trace: false,
+            #[cfg(feature = "reader-serving")]
+            question_reader_selection: ReaderSelection::Saved,
+            #[cfg(feature = "reader-serving")]
+            question_reader_trace: false,
             ordered_role_trace: false,
             role_replay: None,
             pair_replay: pair_rank::Replay::default(),
@@ -382,6 +392,12 @@ fn print_usage() {
     #[cfg(feature = "p1-count-serving")]
     eprintln!("      --p1-trace              Record per-token Pick and count decisions and full mass hashes");
     eprintln!("      --discrete <ARTIFACT>   UORLUT01 discrete artifact; one-shot");
+    #[cfg(feature = "reader-serving")]
+    eprintln!("      --question-reader-pair-agreement  experimental pointer agreement for a carried reader");
+    #[cfg(feature = "reader-serving")]
+    eprintln!(
+        "      --question-reader-trace  record initial and retry decode steps for a carried reader"
+    );
     #[cfg(feature = "p1-count-serving")]
     eprintln!("                              Counts may be embedded in the artifact");
     eprintln!("      --ordered-role-trace   include full-prefix ordered-role candidate details");
@@ -639,6 +655,12 @@ fn parse_cli_args() -> CliArgs {
                 };
             }
             "--contextual-source-trace" => args.contextual_source_trace = true,
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-pair-agreement" => {
+                args.question_reader_selection = ReaderSelection::PairAgreement;
+            }
+            #[cfg(feature = "reader-serving")]
+            "--question-reader-trace" => args.question_reader_trace = true,
             "--discrete" => {
                 idx += 1;
                 if idx < raw.len() {
@@ -1107,6 +1129,13 @@ fn parse_cli_args() -> CliArgs {
     if args.ordered_role_trace && args.discrete_path.is_none() {
         eprintln!("--ordered-role-trace requires --discrete");
         process::exit(1);
+    }
+    #[cfg(feature = "reader-serving")]
+    if (args.question_reader_selection != ReaderSelection::Saved || args.question_reader_trace)
+        && (args.discrete_path.is_none() || args.read_mode != ReadMode::Enabled)
+    {
+        eprintln!("question reader options require --discrete with reads enabled");
+        process::exit(2);
     }
     if args.role_replay.is_some()
         && (args.discrete_path.is_none() || args.read_mode != ReadMode::Enabled)
@@ -2159,18 +2188,30 @@ fn run_discrete_question_script(
         let has_history = completed_turns > 0;
         history.extend(encoder.encode_user_prefix(&turn.user, has_history).tokens);
         if history.len() > model.shape().context as usize {
-            return Err(IntegerError::Invalid("discrete script exceeds model context".into()));
+            return Err(IntegerError::Invalid(
+                "discrete script exceeds model context".into(),
+            ));
         }
-        let reply = model.question_reply(&history, cli.max_tokens)?;
+        let response = model.question_reply_selected(
+            &history,
+            cli.max_tokens,
+            cli.question_reader_selection,
+            cli.question_reader_trace,
+        )?;
+        let reply = response.tokens;
         let visible = reply.strip_suffix(&[protocol.eos_id]);
         let stop = reader_stop(visible.is_some(), reply.len(), cli.max_tokens);
-        transcript.push(serde_json::json!({
+        let mut record = serde_json::json!({
             "user": turn.user,
             "prompt_ids": history,
             "reply_ids": reply,
             "reply_text": tokenizer.decode(visible.unwrap_or(&reply)),
             "stop": stop,
-        }));
+        });
+        if let Some(trace) = response.trace {
+            record["question_reader_trace"] = trace;
+        }
+        transcript.push(record);
         if visible.is_none() {
             break;
         }
@@ -2340,7 +2381,16 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let read_enabled = cli.read_mode == ReadMode::Enabled;
     #[cfg(feature = "reader-serving")]
     let carried_question_reply = read_enabled && model.question_reader().is_some();
-    if read_enabled && model.pair_rank_bindings().is_some()
+    #[cfg(feature = "reader-serving")]
+    if !carried_question_reply
+        && (cli.question_reader_selection != ReaderSelection::Saved || cli.question_reader_trace)
+    {
+        return Err(IntegerError::Invalid(
+            "this artifact carries no question reader".into(),
+        ));
+    }
+    if read_enabled
+        && model.pair_rank_bindings().is_some()
         && !matches!(cli.role_replay, Some(RoleReplay::Detached))
     {
         return Err(IntegerError::Invalid(
@@ -2374,10 +2424,16 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     #[cfg(not(feature = "reader-serving"))]
     let mut generated_ids = Vec::with_capacity(decode_tokens);
     #[cfg(feature = "reader-serving")]
-    let (decode_tokens, mut generated_ids) = if carried_question_reply {
-        (0, model.question_reply(prompt, decode_tokens)?)
+    let (decode_tokens, mut generated_ids, question_reader_trace) = if carried_question_reply {
+        let response = model.question_reply_selected(
+            prompt,
+            decode_tokens,
+            cli.question_reader_selection,
+            cli.question_reader_trace,
+        )?;
+        (0, response.tokens, response.trace)
     } else {
-        (decode_tokens, Vec::with_capacity(decode_tokens))
+        (decode_tokens, Vec::with_capacity(decode_tokens), None)
     };
     let mut count_masses = Vec::new();
     #[cfg(feature = "p1-count-serving")]
@@ -2575,6 +2631,10 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         if carried_question_reply {
             record["decoding"] = "greedy carried question reader".into();
         }
+    }
+    #[cfg(feature = "reader-serving")]
+    if let Some(trace) = question_reader_trace {
+        record["question_reader_trace"] = trace;
     }
     if let Some((tokenizer, protocol, digest)) = text_mode {
         let visible = generated_ids.strip_suffix(&[protocol.eos_id]);

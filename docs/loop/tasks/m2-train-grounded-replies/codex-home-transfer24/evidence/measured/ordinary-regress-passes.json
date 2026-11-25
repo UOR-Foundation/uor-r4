@@ -1,0 +1,46 @@
+[
+  {
+    "mode": "stock",
+    "n": 16,
+    "first_exact": 16,
+    "returned_exact": 16,
+    "retries": 12,
+    "first_steps": 159,
+    "retry_steps": 127,
+    "changed_retained": 0,
+    "first_errors": [
+      {
+        "offset": null,
+        "n": 16
+      }
+    ],
+    "returned": [
+      {
+        "offset": null,
+        "n": 16
+      }
+    ]
+  },
+  {
+    "mode": "candidate",
+    "n": 16,
+    "first_exact": 16,
+    "returned_exact": 16,
+    "retries": 12,
+    "first_steps": 159,
+    "retry_steps": 127,
+    "changed_retained": 0,
+    "first_errors": [
+      {
+        "offset": null,
+        "n": 16
+      }
+    ],
+    "returned": [
+      {
+        "offset": null,
+        "n": 16
+      }
+    ]
+  }
+]

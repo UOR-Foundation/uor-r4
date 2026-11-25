@@ -1,0 +1,112 @@
+{
+  "issued": 64,
+  "selected_original_is": 64,
+  "original_value_entry": 64,
+  "reread_same_original_start": 48,
+  "repeat_same_token": 48,
+  "retained_first_offsets": [
+    {
+      "offset": 4,
+      "n": 48
+    },
+    {
+      "offset": 5,
+      "n": 16
+    }
+  ],
+  "example": {
+    "job": "pink glass polisher",
+    "home": "pink moss glen",
+    "job_start": 37,
+    "job_period": 42,
+    "stock": {
+      "token": 1225,
+      "address": 128,
+      "prior": {
+        "entry": [
+          2,
+          7,
+          1,
+          0,
+          1541
+        ],
+        "source": 128,
+        "token": 1225
+      },
+      "rule": false,
+      "pair_proposal": 435,
+      "copy": {
+        "source": 83,
+        "token": 259
+      }
+    },
+    "candidate": {
+      "token": 435,
+      "address": 36,
+      "prior": {
+        "entry": [
+          2,
+          7,
+          1,
+          0,
+          1541
+        ],
+        "source": 128,
+        "token": 1225
+      },
+      "rule": true,
+      "pair_proposal": 435,
+      "copy": {
+        "source": 83,
+        "token": 259
+      }
+    },
+    "entry": {
+      "token": 1481,
+      "address": 37,
+      "prior": {
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "source": 37,
+        "token": 1481
+      },
+      "rule": false,
+      "pair_proposal": 1481,
+      "copy": {
+        "source": 37,
+        "token": 1481
+      }
+    },
+    "next": {
+      "token": 1481,
+      "address": 37,
+      "prior": {
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "source": 37,
+        "token": 1481
+      },
+      "rule": false,
+      "pair_proposal": 2640,
+      "copy": {
+        "source": 38,
+        "token": 2537
+      }
+    },
+    "wrong": {
+      "at": 4,
+      "want": 2537,
+      "got": 1481
+    }
+  }
+}

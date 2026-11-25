@@ -1,0 +1,683 @@
+{
+  "id": "05109d41a7bc1f95b1c34a40bc72c16989f081053d277ab1d8c58a3016f7f3c2",
+  "stock_first": {
+    "words": [
+      0,
+      4,
+      33,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      91664384,
+      0,
+      0,
+      0,
+      1,
+      149,
+      33,
+      2,
+      13,
+      0,
+      0,
+      0,
+      143,
+      435
+    ],
+    "held_before_agreement": {
+      "entry": [
+        2,
+        13,
+        0,
+        0,
+        0
+      ],
+      "source": 143,
+      "token": 435
+    },
+    "agreement": false,
+    "held_rows": [
+      {
+        "branch": "own",
+        "empty": false,
+        "form": 33,
+        "history": [
+          "0000000000000000000000000576b000",
+          "00000000000000000000000000000001"
+        ],
+        "slots": [
+          {
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "right": 380,
+            "slot": 0,
+            "source": null,
+            "token": null,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "right": 380,
+            "slot": 1,
+            "source": 143,
+            "token": 435,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "right": 380,
+            "slot": 2,
+            "source": null,
+            "token": 435,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              0,
+              1541
+            ],
+            "right": 178,
+            "slot": 3,
+            "source": 120,
+            "token": 602,
+            "wrong": 202
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              1,
+              1541
+            ],
+            "right": 178,
+            "slot": 4,
+            "source": 36,
+            "token": 435,
+            "wrong": 202
+          }
+        ],
+        "tail": 33
+      }
+    ],
+    "ladder": {
+      "copy": {
+        "source": 83,
+        "token": 259
+      },
+      "rows": [
+        {
+          "key": 1524587549,
+          "order": 2,
+          "row": {
+            "output": 435,
+            "slots": [
+              [
+                0,
+                435,
+                9958
+              ]
+            ],
+            "trust": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "token": 435
+    }
+  },
+  "stock_retry": {
+    "words": [
+      0,
+      4,
+      33,
+      1,
+      1,
+      33,
+      0,
+      0,
+      0,
+      91664384,
+      0,
+      0,
+      0,
+      1,
+      149,
+      33,
+      2,
+      7,
+      1,
+      0,
+      1541,
+      120,
+      602
+    ],
+    "held_before_agreement": {
+      "entry": [
+        2,
+        7,
+        1,
+        0,
+        1541
+      ],
+      "source": 120,
+      "token": 602
+    },
+    "agreement": false,
+    "held_rows": [
+      {
+        "branch": "own",
+        "empty": true,
+        "form": 33,
+        "history": [
+          "0000000000000000000000000576b000",
+          "00000000000000000000000000000001"
+        ],
+        "slots": [
+          {
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "right": 178,
+            "slot": 0,
+            "source": null,
+            "token": null,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              0,
+              1541
+            ],
+            "right": 178,
+            "slot": 1,
+            "source": 120,
+            "token": 602,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              1,
+              1541
+            ],
+            "right": 178,
+            "slot": 2,
+            "source": 36,
+            "token": 435,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "right": 178,
+            "slot": 3,
+            "source": null,
+            "token": 435,
+            "wrong": 0
+          }
+        ],
+        "tail": 33
+      }
+    ],
+    "ladder": {
+      "copy": {
+        "source": 83,
+        "token": 259
+      },
+      "rows": [
+        {
+          "key": 1524587549,
+          "order": 2,
+          "row": {
+            "output": 435,
+            "slots": [
+              [
+                0,
+                435,
+                9958
+              ]
+            ],
+            "trust": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "token": 435
+    }
+  },
+  "candidate_first": {
+    "words": [
+      0,
+      4,
+      33,
+      0,
+      0,
+      33,
+      0,
+      0,
+      0,
+      91664384,
+      0,
+      0,
+      0,
+      1,
+      149,
+      33,
+      2,
+      13,
+      0,
+      0,
+      0,
+      143,
+      435
+    ],
+    "held_before_agreement": {
+      "entry": [
+        2,
+        13,
+        0,
+        0,
+        0
+      ],
+      "source": 143,
+      "token": 435
+    },
+    "agreement": false,
+    "held_rows": [
+      {
+        "branch": "own",
+        "empty": false,
+        "form": 33,
+        "history": [
+          "0000000000000000000000000576b000",
+          "00000000000000000000000000000001"
+        ],
+        "slots": [
+          {
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "right": 380,
+            "slot": 0,
+            "source": null,
+            "token": null,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              13,
+              0,
+              0,
+              0
+            ],
+            "right": 380,
+            "slot": 1,
+            "source": 143,
+            "token": 435,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "right": 380,
+            "slot": 2,
+            "source": null,
+            "token": 435,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              0,
+              1541
+            ],
+            "right": 178,
+            "slot": 3,
+            "source": 120,
+            "token": 602,
+            "wrong": 202
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              1,
+              1541
+            ],
+            "right": 178,
+            "slot": 4,
+            "source": 36,
+            "token": 435,
+            "wrong": 202
+          }
+        ],
+        "tail": 33
+      }
+    ],
+    "ladder": {
+      "copy": {
+        "source": 83,
+        "token": 259
+      },
+      "rows": [
+        {
+          "key": 1524587549,
+          "order": 2,
+          "row": {
+            "output": 435,
+            "slots": [
+              [
+                0,
+                435,
+                9958
+              ]
+            ],
+            "trust": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "token": 435
+    }
+  },
+  "candidate_retry": {
+    "words": [
+      0,
+      4,
+      33,
+      1,
+      1,
+      33,
+      0,
+      0,
+      0,
+      91664384,
+      0,
+      0,
+      0,
+      1,
+      149,
+      33,
+      2,
+      7,
+      1,
+      0,
+      1541,
+      36,
+      435
+    ],
+    "held_before_agreement": {
+      "entry": [
+        2,
+        7,
+        1,
+        0,
+        1541
+      ],
+      "source": 120,
+      "token": 602
+    },
+    "agreement": true,
+    "held_rows": [
+      {
+        "branch": "own",
+        "empty": true,
+        "form": 33,
+        "history": [
+          "0000000000000000000000000576b000",
+          "00000000000000000000000000000001"
+        ],
+        "slots": [
+          {
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "right": 178,
+            "slot": 0,
+            "source": null,
+            "token": null,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              0,
+              1541
+            ],
+            "right": 178,
+            "slot": 1,
+            "source": 120,
+            "token": 602,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              2,
+              7,
+              1,
+              1,
+              1541
+            ],
+            "right": 178,
+            "slot": 2,
+            "source": 36,
+            "token": 435,
+            "wrong": 0
+          },
+          {
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              435
+            ],
+            "right": 178,
+            "slot": 3,
+            "source": null,
+            "token": 435,
+            "wrong": 0
+          }
+        ],
+        "tail": 33
+      }
+    ],
+    "ladder": {
+      "copy": {
+        "source": 83,
+        "token": 259
+      },
+      "rows": [
+        {
+          "key": 1524587549,
+          "order": 2,
+          "row": {
+            "output": 435,
+            "slots": [
+              [
+                0,
+                435,
+                9958
+              ]
+            ],
+            "trust": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "token": 435
+    }
+  },
+  "candidate_value_entries": [
+    {
+      "words": [
+        1,
+        4,
+        33,
+        1,
+        1,
+        4294967294,
+        0,
+        0,
+        174,
+        3590328320,
+        0,
+        0,
+        0,
+        1,
+        36,
+        1605,
+        2,
+        7,
+        2,
+        0,
+        435,
+        37,
+        1605
+      ],
+      "held_before_agreement": {
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "source": 37,
+        "token": 1605
+      }
+    },
+    {
+      "words": [
+        1,
+        4,
+        33,
+        1,
+        1,
+        4294967294,
+        0,
+        0,
+        174,
+        3590328320,
+        0,
+        0,
+        0,
+        1,
+        37,
+        1972,
+        2,
+        7,
+        2,
+        0,
+        435,
+        37,
+        1605
+      ],
+      "held_before_agreement": {
+        "entry": [
+          2,
+          7,
+          2,
+          0,
+          435
+        ],
+        "source": 37,
+        "token": 1605
+      }
+    }
+  ],
+  "actual_prompt_address_tokens": [
+    {
+      "address": 36,
+      "token": 435
+    },
+    {
+      "address": 37,
+      "token": 1605
+    },
+    {
+      "address": 38,
+      "token": 1972
+    },
+    {
+      "address": 83,
+      "token": 259
+    },
+    {
+      "address": 120,
+      "token": 602
+    },
+    {
+      "address": 143,
+      "token": 435
+    },
+    {
+      "address": 149,
+      "token": 1541
+    }
+  ]
+}

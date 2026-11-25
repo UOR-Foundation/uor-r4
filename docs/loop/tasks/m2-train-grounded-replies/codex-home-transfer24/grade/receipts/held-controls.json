@@ -1,0 +1,7 @@
+{
+  "native_matches_predecessor": true,
+  "unchanged_stop_streams": 5,
+  "equal_steps_before_home_value": 64,
+  "first_issued_decoy_same_token_and_other_source": 32,
+  "first_issued_decoy_diagnostic_eos": 0
+}

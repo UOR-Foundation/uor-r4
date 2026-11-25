@@ -397,6 +397,18 @@ impl Reader {
         reply
     }
 
+    /// Selects an experimental read policy over the same immutable reader.
+    pub fn reply_selected(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: super::ReaderSelection,
+        observe: bool,
+    ) -> super::ReaderReply {
+        self.asked
+            .reply_selected(&self.ladder, prompt, limit, selection, observe)
+    }
+
     /// As [`Reader::reply`], with what named each token.
     pub fn reply_traced(&self, prompt: &[u32], limit: usize) -> (Vec<u32>, Vec<String>) {
         let (reply, _, trace) = self.asked.reply_traced(&self.ladder, prompt, limit);
