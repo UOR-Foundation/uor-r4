@@ -1268,6 +1268,79 @@ pub struct SlotTrace {
     pub copy_names_it: bool,
     pub a_pointer_names_it: bool,
     pub it_stands_in_the_prompt: bool,
+    /// How far the wanted id stands from what a pointer anchors on.
+    pub reach: Option<Reach>,
+    /// The same for the reference's id at a place the reply got right, and
+    /// the slot that named it there (a control).
+    pub reach_at_the_control_place: Option<Reach>,
+    pub control_by_slot: &'static str,
+}
+
+/// Where an id stands against the pointers of a place: a pointer anchors on
+/// the token `back` places before the reply, finds an earlier stand of that
+/// token and reads the token `ahead` places after it.
+#[derive(Debug, Clone, Copy, Default, serde::Serialize)]
+pub struct Reach {
+    /// `latest`, `pair` or `octonion`: how the reader picks the stand.
+    pub stand_by: &'static str,
+    /// Times the id stands in the window the reads may see, before the reply.
+    pub stands: usize,
+    /// Times it stands in the prompt before that window.
+    pub stands_before_the_window: usize,
+    /// Places the latest of them lies before the reply (0 the last prompt
+    /// token); a pointer with no reach ahead reads it below [`POINTER_BACK`].
+    pub back_of_the_latest: Option<usize>,
+    /// Least reach ahead from an earlier stand of a token that an anchor
+    /// below [`POINTER_BACK`] holds; a pointer exists up to [`POINTER_AHEAD`].
+    pub least_ahead_within_back: Option<usize>,
+    /// Least `back` of an anchor whose token stands within
+    /// [`POINTER_AHEAD`] places before the id.
+    pub least_back_within_ahead: Option<usize>,
+    /// Least reach ahead from an earlier stand of any token of the prompt
+    /// that also stands later, before the reply.
+    pub least_ahead_any_back: Option<usize>,
+}
+
+fn least(held: &mut Option<usize>, new: usize) {
+    *held = Some(held.map_or(new, |old| old.min(new)));
+}
+
+fn reach_of(at: &Place, wanted: u32) -> Reach {
+    let tokens = at.tokens;
+    let coded = |place: usize| at.stand.one(tokens[place], KEY_STAND);
+    let stands: Vec<usize> = (at.floor..at.start)
+        .filter(|&place| tokens[place] == wanted)
+        .collect();
+    let mut out = Reach {
+        stand_by: match at.stand.by {
+            StandBy::Latest => "latest",
+            StandBy::Pair => "pair",
+            StandBy::Octonion => "octonion",
+        },
+        stands: stands.len(),
+        stands_before_the_window: tokens[..at.floor]
+            .iter()
+            .filter(|&&token| token == wanted)
+            .count(),
+        back_of_the_latest: stands.last().map(|&place| at.start - 1 - place),
+        ..Reach::default()
+    };
+    for anchor in at.floor..at.start {
+        let back = at.start - 1 - anchor;
+        for &value in stands.iter().filter(|&&value| value < anchor) {
+            for place in (at.floor..value).filter(|&place| coded(place) == coded(anchor)) {
+                let ahead = value - place;
+                least(&mut out.least_ahead_any_back, ahead);
+                if back < POINTER_BACK {
+                    least(&mut out.least_ahead_within_back, ahead);
+                }
+                if ahead <= POINTER_AHEAD {
+                    least(&mut out.least_back_within_ahead, back);
+                }
+            }
+        }
+    }
+    out
 }
 
 /// A slot that names the wanted id, in a row a place reads.
@@ -1940,6 +2013,7 @@ impl Asked {
         prompt: &[u32],
         reference: &[u32],
         limit: usize,
+        control: Option<usize>,
     ) -> SlotTrace {
         let mut out = SlotTrace::default();
         let forms = self.read_under(prompt, prompt.len());
@@ -1973,6 +2047,10 @@ impl Asked {
             };
             let wanted = reference.get(place).copied();
             if wanted == Some(named.token) {
+                if control == Some(place) {
+                    out.reach_at_the_control_place = Some(reach_of(&at, named.token));
+                    out.control_by_slot = slot_kind(named.by);
+                }
                 cursor = named.source;
                 history.push(named.token, cursor);
                 tokens.push(named.token);
@@ -1995,6 +2073,7 @@ impl Asked {
                 return out;
             };
             out.it_stands_in_the_prompt = prompt.contains(&wanted);
+            out.reach = Some(reach_of(&at, wanted));
             let names = |entry: Entry| entry.name(&at).is_some_and(|read| read.token == wanted);
             out.next_names_it = names(Entry::Next);
             out.copy_names_it = names(Entry::Copy);

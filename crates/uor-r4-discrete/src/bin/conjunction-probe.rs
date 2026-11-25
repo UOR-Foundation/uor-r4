@@ -1834,18 +1834,27 @@ fn key_trace(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// `slot-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON LIMIT`: for
+/// `slot-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON LIMIT [CONTROL_PLACE]`: for
 /// every panel prompt, the first place the reader's reply leaves the
 /// reference and the slots there (`Asked::slot_trace`). Host only.
 fn slot_trace(args: &[String]) -> Result<(), String> {
     use uor_r4_discrete::conjunction::{self, saved::Reader};
 
-    if args.len() != 6 {
+    if args.len() != 6 && args.len() != 7 {
         return Err(
-            "usage: conjunction-probe slot-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON LIMIT"
+            "usage: conjunction-probe slot-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON LIMIT [CONTROL_PLACE]"
                 .into(),
         );
     }
+    // A place whose pointer reach is recorded where the reply is right there.
+    let control = match args.get(6) {
+        Some(place) => Some(
+            place
+                .parse::<usize>()
+                .map_err(|e| format!("{place}: {e}"))?,
+        ),
+        None => None,
+    };
     if std::path::Path::new(&args[4]).exists() {
         return Err(format!("{} already exists", args[4]));
     }
@@ -1873,7 +1882,7 @@ fn slot_trace(args: &[String]) -> Result<(), String> {
         .map(|row| {
             reader
                 .asked
-                .slot_trace(&reader.ladder, &row.prompt, &row.reference, limit)
+                .slot_trace(&reader.ladder, &row.prompt, &row.reference, limit, control)
         })
         .collect();
     // The trace must agree with the reader's own reply on which are exact.

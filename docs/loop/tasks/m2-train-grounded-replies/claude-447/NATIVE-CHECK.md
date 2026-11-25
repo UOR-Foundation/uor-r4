@@ -1055,3 +1055,61 @@ builder makes (distance or anchor, not traced); which row answers place 0
 on the pass for an empty read; no unit test for `slot_trace`. One reader.
 Development panels read many times; no reply count of a reader is claimed
 beyond the counts of rows 111 and 112, which these repeat.
+
+## Why no pointer reaches the right id: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace pointer reach". Row 119 left open why, on 186 and
+202 swapped replies and 334 and 238 s replies, the right id stands in the
+prompt and no pointer TRAIN's builder makes names it.
+
+How a pointer reads (`pointer_source`): it anchors on the question token
+`back` places before the reply (`back` below 16), finds an earlier stand of
+that token, and reads the token `ahead` places after the stand (`ahead` up
+to 4; 0 reads the anchor itself). The candidate picks the stand by pair:
+the latest stand of the token whose word before the value is the one the
+slot holds. So a pointer can fail for four reasons: no question token
+stands before the id at all; one stands, more than 4 places before it; one
+stands near it and the anchor is 16 or more places before the reply; or a
+stand is in reach and the latest stand with that word reads another id.
+
+Source: `Reach` and `reach_of` in `conjunction.rs`, added to
+`Asked::slot_trace`, and an optional last argument `CONTROL_PLACE` of the
+probe's `slot-trace`. At the first wrong place it records, for the
+reference's id: how often it stands in the window the reads see and before
+it; how far the latest lies before the reply; the least reach ahead from an
+earlier stand of a token an anchor below 16 holds; the least `back` of an
+anchor whose token stands within 4 places before the id; the least reach
+ahead with any anchor. With `CONTROL_PLACE` the same is recorded where the
+reply is right at that place, with the slot that named it. Host only, no
+GPU read, no training, no bar.
+
+Run: `hwarq` beside the trunk key, limit 48, control place 3, the eight
+panels of row 119; wick host, binary v93, folder `runs/c447/reach1`.
+
+Checks before the counts are used: exact counts and first wrong places
+equal row 119's; the replies a pointer names the id on equal row 119's
+(116, 162, 326, 310, 2, 16 at their places); and wherever a pointer names
+the id, the least reach ahead under an anchor below 16 is at most 4 or the
+id itself lies fewer than 16 places before the reply.
+
+Expectations (my guesses, rated):
+
+1. Swapped, the 186 and 202 replies with no pointer: a stand in reach
+   exists (least reach ahead at most 4 under an anchor below 16) on more
+   than half; the latest stand with the word reads the other value (six in
+   ten).
+2. s, the 334 and 238 replies with no pointer at place 3: on more than
+   half the least reach ahead under an anchor below 16 is more than 4 or
+   there is none (six in ten).
+3. The anchor limit alone (a token within 4 before the id whose anchor is
+   16 or more back, and none nearer) is the reason on fewer than one in
+   five of those replies on any of the four panels (five in ten).
+4. Control: on the same panels at place 3 the least reach ahead under an
+   anchor below 16 is at most 4 on at least nine in ten (six in ten).
+
+Limits known before the run: the trace compares tokens as the reader's
+stand codes them and ignores the wide pair and the word before the value,
+so "in reach" is necessary for a pointer and not sufficient; it does not
+say which TRAIN turns would write such a pointer; `reach_of` has no unit
+test; development panels read many times, no reply count is claimed; one
+reader.
