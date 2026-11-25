@@ -13,6 +13,10 @@ use crate::{
     invalid, Result,
 };
 
+pub mod instruction;
+
+use instruction::{feature_distance, Decision, Feature, Features, Mode, Policy, Routing};
+
 pub const ABSENT: u32 = u32::MAX;
 pub const LITERAL: u32 = 1;
 pub const COPY: u32 = 2;
@@ -21,8 +25,8 @@ pub const ADVANCE: u32 = 4;
 pub const MAX_SIGNATURES: usize = 16;
 pub const MAX_ROWS: usize = 8192;
 pub const MAX_GROUP_ROWS: usize = 512;
-const INSTRUCTION_LIMIT: usize = 128;
 const MAGIC: &[u8; 8] = b"UORACT01";
+const ROUTING_MAGIC: &[u8; 8] = b"UORACT02";
 const HEADER_BYTES: usize = 20;
 const ROW_BYTES: usize = 92;
 
@@ -283,48 +287,76 @@ impl Turn<'_> {
         })
     }
 
-    pub fn instruction(&self, packed_roots: &[u32], signatures: &[[u32; 2]]) -> Result<[i16; 32]> {
-        let start = signatures
+    fn instruction_start(&self, signatures: &[[u32; 2]]) -> usize {
+        signatures
             .iter()
             .filter_map(|&signature| self.span(signature).map(|(_, period)| period as usize + 1))
             .max()
-            .unwrap_or(self.user_content.start);
-        self.project_instruction(packed_roots, start)
+            .unwrap_or(self.user_content.start)
     }
 
-    fn project_instruction(&self, packed_roots: &[u32], start: usize) -> Result<[i16; 32]> {
-        let start = start.max(self.user_content.end.saturating_sub(INSTRUCTION_LIMIT));
-        let ids = self
-            .prompt
+    pub fn instruction_ids(&self, signatures: &[[u32; 2]]) -> Result<&[u32]> {
+        self.instruction_ids_from(self.instruction_start(signatures))
+    }
+
+    fn instruction_ids_from(&self, start: usize) -> Result<&[u32]> {
+        let start = start.max(
+            self.user_content
+                .end
+                .saturating_sub(instruction::INSTRUCTION_LIMIT),
+        );
+        self.prompt
             .get(start..self.user_content.end)
-            .ok_or_else(|| invalid("role action instruction is outside the user tape"))?;
-        let mut features = [0i16; 32];
-        for (slot, &id) in ids.iter().rev().enumerate() {
-            let roots = *packed_roots
-                .get(id as usize)
-                .ok_or_else(|| invalid("role action token has no D11 roots"))?;
-            let phase = 1 + slot % 63;
-            for (block, coords) in features.chunks_exact_mut(8).enumerate() {
-                let root = ((roots >> (block * 4)) & 15) as usize;
-                let anchor = spiralcore_orbit_roots()[root].map(i32::from);
-                for (sum, coordinate) in coords.iter_mut().zip(cl06_action(phase, &anchor)) {
-                    *sum += coordinate as i16;
-                }
-            }
-        }
-        Ok(features)
+            .ok_or_else(|| invalid("role action instruction is outside the user tape"))
+    }
+
+    pub fn instruction(&self, packed_roots: &[u32], signatures: &[[u32; 2]]) -> Result<Feature> {
+        project_ids(self.instruction_ids(signatures)?, packed_roots)
+    }
+
+    pub fn instruction_features(
+        &self,
+        packed_roots: &[u32],
+        signatures: &[[u32; 2]],
+    ) -> Result<Features> {
+        instruction_features(
+            self.instruction_ids(signatures)?,
+            packed_roots,
+            instruction::ALL_WIDTHS,
+        )
     }
 }
 
+fn instruction_features(ids: &[u32], packed_roots: &[u32], widths: u32) -> Result<Features> {
+    let mut features = Features::new(ids.len(), widths, project_ids(ids, packed_roots)?);
+    for width in (1..=instruction::MAX_WIDTH).filter(|&width| widths & (1 << width) != 0) {
+        for (offset, span) in ids.windows(width as usize).enumerate() {
+            features.set_window(width, offset, project_ids(span, packed_roots)?);
+        }
+    }
+    Ok(features)
+}
+
+fn project_ids(ids: &[u32], packed_roots: &[u32]) -> Result<Feature> {
+    let mut features = [0i16; 32];
+    for (slot, &id) in ids.iter().rev().enumerate() {
+        let roots = *packed_roots
+            .get(id as usize)
+            .ok_or_else(|| invalid("role action token has no D11 roots"))?;
+        let phase = 1 + slot % 63;
+        for (block, coords) in features.chunks_exact_mut(8).enumerate() {
+            let root = ((roots >> (block * 4)) & 15) as usize;
+            let anchor = spiralcore_orbit_roots()[root].map(i32::from);
+            for (sum, coordinate) in coords.iter_mut().zip(cl06_action(phase, &anchor)) {
+                *sum += coordinate as i16;
+            }
+        }
+    }
+    Ok(features)
+}
+
 pub fn key_distance(query: &Key, row: &Key) -> Option<u32> {
-    (query.group() == row.group()).then(|| {
-        query
-            .instruction
-            .iter()
-            .zip(row.instruction)
-            .map(|(&left, right)| u32::from(left.abs_diff(right)))
-            .sum()
-    })
+    (query.group() == row.group()).then(|| feature_distance(&query.instruction, &row.instruction))
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
@@ -352,6 +384,7 @@ pub struct Reader {
     vocabulary: u32,
     signatures: Vec<[u32; 2]>,
     rows: Vec<Row>,
+    routing: Option<Routing>,
 }
 
 impl Reader {
@@ -407,7 +440,17 @@ impl Reader {
             vocabulary,
             signatures,
             rows,
+            routing: None,
         })
+    }
+
+    pub fn with_instruction_policy(mut self, policy: Policy) -> Result<Self> {
+        self.routing = Some(Routing::new(&self, policy)?);
+        Ok(self)
+    }
+
+    pub fn instruction_policy(&self) -> Option<&Policy> {
+        self.routing.as_ref().map(|routing| &routing.policy)
     }
 
     pub fn vocabulary(&self) -> u32 {
@@ -479,9 +522,33 @@ impl Reader {
             .flatten()
             .map(|candidate| candidate.period as usize + 1)
             .max();
-        let instruction = start
-            .map(|start| turn.project_instruction(packed_roots, start))
+        let features = self
+            .routing
+            .as_ref()
+            .filter(|routing| {
+                routing.policy.learned_admission
+                    || (start.is_some() && routing.policy.mode != Mode::Legacy)
+            })
+            .map(|routing| {
+                instruction_features(
+                    turn.instruction_ids_from(start.unwrap_or(turn.user_content.start))?,
+                    packed_roots,
+                    routing.widths(),
+                )
+            })
             .transpose()?;
+        let instruction = match (start, &features) {
+            (Some(_), Some(features)) => Some(features.whole),
+            (Some(start), None) => Some(project_ids(
+                turn.instruction_ids_from(start)?,
+                packed_roots,
+            )?),
+            (None, _) => None,
+        };
+        let mut routing = self
+            .routing
+            .as_ref()
+            .map(|routing| routing.read(features.as_ref(), start.is_some()));
         let mut reply = Reply {
             tokens: Vec::new(),
             trace: observe.then(|| Trace {
@@ -492,16 +559,25 @@ impl Reader {
                 steps: Vec::new(),
                 fallback: false,
                 retries: 0,
+                routing: routing.as_ref().map(|read| read.decision),
                 stop: if limit == 0 {
                     "max_tokens"
+                } else if routing.as_ref().is_some_and(|read| !read.decision.admitted) {
+                    "admission_deferred"
                 } else {
                     "reader_exhausted"
                 },
             }),
         };
+        if routing.as_ref().is_some_and(|read| !read.decision.admitted) {
+            return Ok(reply);
+        }
         let Some(instruction) = instruction else {
             return Ok(reply);
         };
+        let mut instruction = routing
+            .as_ref()
+            .map_or(instruction, |read| read.initial_key(instruction));
         reply
             .tokens
             .try_reserve_exact(limit)
@@ -536,11 +612,15 @@ impl Reader {
                     words: step.words(),
                 });
             }
+            if let Some(selected) = routing.as_mut().and_then(|read| read.observe(before, step)) {
+                instruction = selected;
+            }
             if stopped {
                 break;
             }
         }
         if let Some(trace) = &mut reply.trace {
+            trace.routing = routing.as_ref().map(|read| read.decision);
             trace.stop = if reply.tokens.last() == Some(&turn.eos) {
                 "eos"
             } else if reply.tokens.len() == limit {
@@ -553,6 +633,19 @@ impl Reader {
     }
 
     pub fn to_bytes(&self) -> Vec<u8> {
+        let mut bytes = self.legacy_bytes();
+        if let Some(routing) = &self.routing {
+            let mut routed = Vec::with_capacity(12 + bytes.len());
+            routed.extend_from_slice(ROUTING_MAGIC);
+            write_u32(&mut routed, [bytes.len() as u32]);
+            routed.append(&mut bytes);
+            routing.policy.write(&mut routed);
+            bytes = routed;
+        }
+        bytes
+    }
+
+    fn legacy_bytes(&self) -> Vec<u8> {
         let mut bytes = Vec::with_capacity(
             HEADER_BYTES + 8 * self.signatures.len() + ROW_BYTES * self.rows.len(),
         );
@@ -569,9 +662,7 @@ impl Reader {
             write_u32(&mut bytes, signature);
         }
         for row in &self.rows {
-            for value in row.key.instruction {
-                bytes.extend_from_slice(&value.to_le_bytes());
-            }
+            write_feature(&mut bytes, row.key.instruction);
             write_u32(
                 &mut bytes,
                 [
@@ -588,7 +679,18 @@ impl Reader {
         bytes
     }
 
-    pub fn from_bytes(mut bytes: &[u8]) -> Result<Self> {
+    pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
+        if let Some(mut routed) = bytes.strip_prefix(ROUTING_MAGIC) {
+            let len = read_u32(&mut routed)? as usize;
+            let (legacy, policy) = routed
+                .split_at_checked(len)
+                .ok_or_else(|| invalid("truncated original role action reader"))?;
+            return Self::from_legacy_bytes(legacy)?.with_instruction_policy(Policy::read(policy)?);
+        }
+        Self::from_legacy_bytes(bytes)
+    }
+
+    fn from_legacy_bytes(mut bytes: &[u8]) -> Result<Self> {
         if bytes.len() < HEADER_BYTES || &bytes[..8] != MAGIC {
             return Err(invalid("missing UORACT01 reader magic"));
         }
@@ -608,17 +710,9 @@ impl Reader {
         }
         let mut actions = Vec::with_capacity(rows);
         for _ in 0..rows {
-            let mut instruction = [0; 32];
-            for coordinate in &mut instruction {
-                let (word, remainder) = bytes
-                    .split_at_checked(2)
-                    .ok_or_else(|| invalid("truncated role action coordinates"))?;
-                *coordinate = i16::from_le_bytes([word[0], word[1]]);
-                bytes = remainder;
-            }
             actions.push(Row {
                 key: Key {
-                    instruction,
+                    instruction: read_feature(&mut bytes)?,
                     completed: read_u32(&mut bytes)?,
                     recent: [read_u32(&mut bytes)?, read_u32(&mut bytes)?],
                 },
@@ -640,6 +734,24 @@ impl Reader {
         }
         Self::new(vocabulary, origins, actions)
     }
+}
+
+fn write_feature(bytes: &mut Vec<u8>, feature: Feature) {
+    for coordinate in feature {
+        bytes.extend_from_slice(&coordinate.to_le_bytes());
+    }
+}
+
+fn read_feature(bytes: &mut &[u8]) -> Result<Feature> {
+    let (words, remainder) = bytes
+        .split_at_checked(2 * 32)
+        .ok_or_else(|| invalid("truncated role action coordinates"))?;
+    *bytes = remainder;
+    let mut feature = [0; 32];
+    for (coordinate, word) in feature.iter_mut().zip(words.chunks_exact(2)) {
+        *coordinate = i16::from_le_bytes([word[0], word[1]]);
+    }
+    Ok(feature)
 }
 
 fn write_u32(bytes: &mut Vec<u8>, words: impl IntoIterator<Item = u32>) {
@@ -671,6 +783,8 @@ pub struct Trace {
     pub steps: Vec<TraceStep>,
     pub fallback: bool,
     pub retries: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub routing: Option<Decision>,
     pub stop: &'static str,
 }
 
@@ -796,5 +910,178 @@ mod tests {
             turn(&right, 0..right.len()).instruction(&roots, &signatures)?,
         );
         Ok(())
+    }
+
+    #[test]
+    fn routed_reader_keeps_the_signed_rows_and_switches_only_after_release() -> Result<()> {
+        use instruction::{Bank, Phase, Prototype, Route, ADMIT, DEFER};
+
+        let prompt = [7, 8, 11, 2, 9, 10, 11, 12, 2, 14, 15, 3];
+        let alternate = [7, 8, 11, 2, 9, 10, 11, 12, 2, 14, 16, 3];
+        let query = turn(&prompt, 0..prompt.len());
+        let other = turn(&alternate, 0..alternate.len());
+        let roots: Vec<_> = (0..32).map(|root| (root % 16) * 0x1111).collect();
+        let signatures = [SIGNATURE_A, SIGNATURE_B];
+        let features = query.instruction_features(&roots, &signatures)?;
+        let other_features = other.instruction_features(&roots, &signatures)?;
+        let stop = features.whole;
+        let continue_ = other_features.whole;
+        assert_ne!(stop, continue_);
+        let mut rows = Vec::new();
+        for completed in 0..3 {
+            let state = State {
+                completed,
+                ..State::default()
+            };
+            for instruction in [stop, continue_] {
+                rows.push(row(state, instruction, Action::copy(SIGNATURE_A), 1));
+            }
+        }
+        let release = State {
+            completed: 3,
+            ..State::default()
+        };
+        rows.extend([
+            row(release, stop, Action::stop(), 1),
+            row(release, continue_, Action::copy(SIGNATURE_B), 1),
+            row(
+                State {
+                    completed: 4,
+                    ..State::default()
+                },
+                continue_,
+                Action::stop(),
+                1,
+            ),
+        ]);
+        let joint = Reader::new(32, signatures.to_vec(), rows)?;
+        let signed = joint.to_bytes();
+        let nearest = |feature, target| Prototype {
+            feature,
+            target,
+            votes: 1,
+        };
+        let policy = Policy {
+            mode: Mode::Phased,
+            learned_admission: true,
+            admission: Bank {
+                width: 0,
+                prototypes: vec![nearest(continue_, DEFER), nearest(stop, ADMIT)],
+            },
+            whole: Bank {
+                width: 0,
+                prototypes: vec![nearest(stop, 0), nearest(continue_, 1)],
+            },
+            opening: Bank {
+                width: 3,
+                prototypes: vec![nearest(features.windows(3)[0], 0)],
+            },
+            released: vec![Phase {
+                opening: 0,
+                bank: Bank {
+                    width: 3,
+                    prototypes: vec![
+                        nearest(other_features.windows(3)[0], 0),
+                        nearest(features.windows(3)[0], 1),
+                    ],
+                },
+            }],
+            routes: vec![Route { key: stop }, Route { key: continue_ }],
+        };
+        let mut mode = policy.clone();
+        mode.mode = Mode::Whole;
+        let whole = joint.clone().with_instruction_policy(mode)?;
+        let mut mode = policy.clone();
+        mode.mode = Mode::Legacy;
+        mode.learned_admission = false;
+        let legacy = joint.clone().with_instruction_policy(mode)?;
+        let original = joint.reply(&query, &roots, 16, true)?;
+        let passthrough = legacy.reply(&query, &roots, 16, true)?;
+        assert_eq!(passthrough.tokens, original.tokens);
+        assert_eq!(
+            whole.reply(&query, &roots, 16, true)?.tokens,
+            original.tokens
+        );
+
+        let phased = joint.with_instruction_policy(policy.clone())?;
+        let bytes = phased.to_bytes();
+        assert_eq!(bytes.len(), whole.to_bytes().len());
+        assert_eq!(bytes.len(), legacy.to_bytes().len());
+        assert_eq!(&bytes[12..12 + signed.len()], signed);
+        let restored = Reader::from_bytes(&bytes)?;
+        assert_eq!(restored.instruction_policy(), Some(&policy));
+        assert_eq!(restored.to_bytes(), bytes);
+        assert!(Reader::from_bytes(&bytes[..bytes.len() - 1]).is_err());
+
+        let reply = restored.reply(&query, &roots, 16, true)?;
+        assert_eq!(reply.tokens, [11, 2, 11, 2, 11, 2, 11, 12, 2, 1]);
+        let trace = reply.trace.ok_or_else(|| invalid("missing routed trace"))?;
+        assert_eq!(trace.instruction, Some(stop));
+        assert!(trace.steps[..6]
+            .iter()
+            .all(|step| step.key.instruction == stop));
+        assert!(trace.steps[6..]
+            .iter()
+            .all(|step| step.key.instruction == continue_));
+        assert_eq!(
+            trace.steps[6..9]
+                .iter()
+                .map(|step| step.candidate.source)
+                .collect::<Vec<_>>(),
+            [6, 7, 8],
+        );
+        let observed = trace
+            .routing
+            .ok_or_else(|| invalid("missing routing trace"))?;
+        assert_eq!(observed.opening.map(|matched| matched.target), Some(0));
+        assert_eq!(
+            observed.verified_first_copy.map(|copy| copy.source),
+            Some(2)
+        );
+        assert!(observed.release_reached);
+        assert_eq!(observed.released.map(|matched| matched.target), Some(1));
+
+        let deferred = restored.reply(&other, &roots, 16, true)?;
+        assert!(deferred.tokens.is_empty());
+        let trace = deferred
+            .trace
+            .ok_or_else(|| invalid("missing deferred trace"))?;
+        assert_eq!(trace.stop, "admission_deferred");
+        assert!(trace.steps.is_empty());
+        assert!(trace.routing.is_some_and(|routing| {
+            !routing.admitted
+                && routing
+                    .admission
+                    .is_some_and(|matched| matched.target == DEFER)
+        }));
+        Ok(())
+    }
+
+    #[test]
+    fn equal_distances_across_targets_decline_regardless_of_support() {
+        use instruction::{Bank, Prototype, ADMIT, DEFER};
+        let features = Features::new(0, instruction::ALL_WIDTHS, [0; 32]);
+        let bank = Bank {
+            width: 0,
+            prototypes: vec![
+                Prototype {
+                    feature: [0; 32],
+                    target: DEFER,
+                    votes: 1,
+                },
+                Prototype {
+                    feature: [0; 32],
+                    target: ADMIT,
+                    votes: 99,
+                },
+            ],
+        };
+        assert_eq!(bank.select(&features), None);
+        assert_eq!(
+            bank.distance_by_target(&features, ADMIT)
+                .map(|value| value.votes),
+            Some(99)
+        );
+        assert!(features.windows(1).is_empty());
     }
 }
