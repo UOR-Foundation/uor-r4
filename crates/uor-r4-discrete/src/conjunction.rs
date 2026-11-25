@@ -780,6 +780,11 @@ pub struct Stand {
     /// [`POINTER_AHEAD`]. A TRAIN choice, not saved: a slot holds its own.
     back: usize,
     ahead: usize,
+    /// Whether TRAIN also writes a row its pointers at a target a next or
+    /// copy slot already named and no pointer slot did
+    /// ([`Asked::with_beside`]): 0 no, 1 yes, 2 yes and above the slot that
+    /// named it. A TRAIN choice, not saved.
+    beside: u8,
 }
 
 /// The reply so far, the tail and a pointer's word, as marks of
@@ -1162,9 +1167,13 @@ impl HeldRow {
             .and_then(|named| named.source)
     }
     fn insert(&mut self, entry: Entry) {
+        self.insert_from(entry, 1);
+    }
+    /// As [`HeldRow::insert`], the slot starting at `count` times right.
+    fn insert_from(&mut self, entry: Entry, count: u32) {
         if let Some(slot) = (0..MAX_SLOTS).find(|&slot| self.count[slot] == 0) {
             self.entry[slot] = entry;
-            self.count[slot] = 1;
+            self.count[slot] = count;
             self.wrong[slot] = 0;
             return;
         }
@@ -1175,7 +1184,7 @@ impl HeldRow {
         self.count[weakest] -= 1;
         if self.count[weakest] == 0 {
             self.entry[weakest] = entry;
-            self.count[weakest] = 1;
+            self.count[weakest] = count;
             self.wrong[weakest] = 0;
         }
     }
@@ -1190,6 +1199,9 @@ impl HeldRow {
         let right = |entry: Entry| entry.name(at).is_some_and(|named| named.token == target);
         let mut hit = false;
         let mut read_hit = false;
+        let mut pointer_hit = false;
+        // The most a next or copy slot that named the target has been right.
+        let mut lead = 0u32;
         for slot in 0..MAX_SLOTS {
             if self.count[slot] == 0 {
                 continue;
@@ -1199,6 +1211,10 @@ impl HeldRow {
                     self.count[slot] = self.count[slot].saturating_add(1);
                     hit = true;
                     read_hit |= !matches!(self.entry[slot], Entry::Token(_));
+                    pointer_hit |= matches!(self.entry[slot], Entry::Pointer { .. });
+                    if matches!(self.entry[slot], Entry::Next | Entry::Copy) {
+                        lead = lead.max(self.count[slot]);
+                    }
                 }
                 Some(_) if reads.precise => {
                     self.wrong[slot] = self.wrong[slot].saturating_add(1);
@@ -1206,17 +1222,28 @@ impl HeldRow {
                 _ => {}
             }
         }
-        if hit && (read_hit || !reads.explain) {
+        // Under `beside` a target a next or copy slot named, and no pointer
+        // slot did, still gains its pointers: the row then holds a read that
+        // finds the value where the question says, not only where it lay.
+        let beside = at.stand.beside != 0 && lead > 0 && !pointer_hit;
+        if hit && (read_hit || !reads.explain) && !beside {
             return;
         }
-        if !hit {
-            self.insert(Entry::Token(target));
-        }
-        for entry in [Entry::Next, Entry::Copy] {
-            if right(entry) {
-                self.insert(entry);
+        if !beside {
+            if !hit {
+                self.insert(Entry::Token(target));
+            }
+            for entry in [Entry::Next, Entry::Copy] {
+                if right(entry) {
+                    self.insert(entry);
+                }
             }
         }
+        let from = if beside && at.stand.beside == 2 {
+            lead.saturating_add(1)
+        } else {
+            1
+        };
         // A wide pointer with no reach ahead is the narrow one; it is skipped.
         let reach = at.stand.pointer_ahead();
         let found = pointers.get_or_insert_with(|| {
@@ -1233,7 +1260,7 @@ impl HeldRow {
                 .collect()
         });
         for &entry in found.iter() {
-            self.insert(entry);
+            self.insert_from(entry, from);
         }
     }
 }
@@ -1917,6 +1944,24 @@ impl Asked {
             ..(*self.stand).clone()
         });
         Ok(self)
+    }
+    /// Sets whether TRAIN also writes a row its pointers at a target a next
+    /// or copy slot already named and no pointer slot did: 0 no, 1 yes, each
+    /// new pointer right once, 2 yes, each new pointer right once more than
+    /// that slot, so the row reads the pointer first until it is wrong. Not
+    /// saved; the rows a pass wrote carry it.
+    pub fn with_beside(mut self, beside: u8) -> Result<Self> {
+        if beside > 2 {
+            return Err(invalid("beside is 0, 1 or 2"));
+        }
+        self.stand = std::sync::Arc::new(Stand {
+            beside,
+            ..(*self.stand).clone()
+        });
+        Ok(self)
+    }
+    pub fn beside(&self) -> u8 {
+        self.stand.beside
     }
     /// The reach of the pointers TRAIN writes: tokens back, places ahead.
     pub fn reach(&self) -> [usize; 2] {

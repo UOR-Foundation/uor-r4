@@ -886,8 +886,14 @@ fn reader(args: &[String]) -> Result<(), String> {
         let mut update = conjunction::free::Update::InOrder;
         // A TRAIN choice, not saved: how far the pointers written may reach
         // (`back16` and `ahead4` are the reader's own).
-        let mut reach = [0usize; 2];
+        // Third, `beside` (1) or `besidefirst` (2): a row also gains its
+        // pointers where a next or copy slot answered.
+        let mut reach = [0usize; 3];
         for choice in args.get(15).map(String::as_str).unwrap_or("").split(',') {
+            if choice == "beside" || choice == "besidefirst" {
+                reach[2] = if choice == "beside" { 1 } else { 2 };
+                continue;
+            }
             if let Some(back) = choice.strip_prefix("back") {
                 reach[0] = number(&back.to_string())? as usize;
                 continue;
@@ -1070,6 +1076,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "open_forms": open,
                 "reads": reads,
                 "pointer_reach_back_ahead": reader.asked.reach(),
+                "pointers_beside_a_read": reach[2],
                 "update": update,
                 "trained": trained,
                 "saved": saved,

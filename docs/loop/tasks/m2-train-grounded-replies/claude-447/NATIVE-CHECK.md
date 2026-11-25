@@ -1290,3 +1290,59 @@ arm, the GPU train kernel keeps 16 and 4; the s gains were not traced by
 reply; one seed of trunk tables; `with_reach` has no unit test beyond the
 byte check. Development panels read many times; no count here is a
 milestone number and no arm is a candidate.
+
+## Pointers written beside a next or copy read: plan and expectations (2026-11-25, before any train or read)
+
+After the owner's "Train that arm". Row 121 left one cause standing: in
+TRAIN a row gains pointers only at a target none of its slots named, so
+where a next or copy read answers on the told turns no pointer is written
+beside it, and on the swapped panels the same row then reads next or copy
+and names the wrong id.
+
+What is added (host trainer only, a TRAIN choice, not saved, off unless
+asked): `Asked::with_beside`, the third number of `Reader::train_reach`,
+probe read choices `beside` and `besidefirst`. Under either, at a target a
+next or copy slot of the row named and no pointer slot of it did, the row
+also gains the pointers that name the target (at most three, the same
+search and the same reach as before). Under `beside` each new pointer
+starts right once. Under `besidefirst` it starts right once more than the
+next or copy slot that named the target.
+
+Why two: a row ranks its slots by times right of times it named anything
+plus one, then a read before a token, then the larger count, then the
+lower slot. A pointer added beside a next slot that is always right starts
+behind it and both gain one a visit, so the next slot stays first and the
+row reads as before; `beside` can change a reply only in a row whose next
+or copy slot was sometimes wrong in TRAIN. `besidefirst` puts the pointer
+first until it names a wrong id. The read path is not changed, a loaded
+file reads as any other. `besidefirst` is a count the row did not earn: it
+is a research arm, not a proposal for the candidate.
+
+Arms (wick host, `reader-save` and `reader-replies`, limit 48, the
+candidate's other choices): `base` (no choice), `bs` (`beside`), `bf`
+(`besidefirst`), `bsw` (`beside,back64,ahead10`), `bfw`
+(`besidefirst,back64,ahead10`). Thirteen development panels each. Check
+before any count is read: `base` is byte-equal to the candidate file
+`d00b5e4a1965`. If swapped is still 0 on `bfw`, `slot-trace` of it on
+blind swapped.
+
+Expectations, written before any run:
+
+1. `bs` exact on swapped (1,024): more than 0 — three in ten. The next
+   and copy slots that answer there are, I expect, never wrong in TRAIN.
+2. `bfw` exact on swapped: more than 100 of 1,024 — four in ten; more
+   than 0 — six in ten. Against: the right pointer of a swapped reply
+   anchors on a question token whose TRAIN pointer is written for the
+   told order, and may name the told id again.
+3. `bf` or `bfw` loses at least one reply on m2-reply512 or a same panel
+   (3 x 512) — six in ten: a pointer put first that later names a wrong
+   id answers until its record falls.
+4. Untold stays 0 of 1,024 on every arm — nine in ten.
+5. Rows saved grow on every arm against `base` (376,192) — nine in ten.
+
+Not covered by this plan: the GPU train kernel does not take the choice
+and the GPU read is not run on an arm, so no arm is a candidate; the
+order-free update (`free`) does not take it; `with_beside` and the changed
+`HeldRow` add have no unit test of their own, the checks are the 94
+conjunction tests and the byte-equal `base`; one seed of trunk tables;
+development panels read many times, no count is a milestone number.
