@@ -4,6 +4,8 @@ The Wick ZFS archive seals 19,130 files under `payload/`. That includes the sign
 
 Use a new destination on Wick. The verifier requires Bash, GNU coreutils, GNU findutils, jq, ripgrep, and a Linux environment compatible with the measured executables.
 
+The later reader-parent validation has its own Wick replay. Its receipt records both client hashes, the three original artifact identities, a check of every ordinary capture and commands to repeat the comparison in a fresh location. [Post-review loader replay](evidence/loader-compatibility.json)
+
 ```bash
 runs=/mnt/plexpool/uor-r4-corpus/runs
 archive="$runs/20261125-codex-learned-role-action-archive"
