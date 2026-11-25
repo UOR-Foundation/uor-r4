@@ -115,3 +115,26 @@ Both instruction streams use integer operators with no device divide or
 floating-point/tensor/special-function opcodes. The executable's
 `cuobjdump --dump-ptx` shows only ELF metadata. Its readback executable
 hash is `257ea22c29d44313587c2d1dce3d9445535151591ae38658146f3cefc36604df`.
+
+## Supplemental fixed bank audit
+
+Build the updated readback with a separate target directory, preserving the
+binary that ran in the GPU evidence packet. The supplemental command scores
+only the chosen banks against their exact in-fold matched members. It uses
+the served portable operators and never searches the pool or changes a bank.
+
+```sh
+joint-readback audit-selected MATCHED/pair.bin MATCHED/ending.bin MATCHED/pairs.tsv FIT NEW_RECEIPT
+```
+
+The audit reads the emitted candidate-pool manifest. It verifies eligibility,
+pool bounds, ordering and deduplication, then matches each reported selected
+index to its original row and slot. It reprojects that slot through the
+served candidate iterator, or reads the original width-three start, and
+checks exact signed integer coordinates against the bank. For each arm,
+fold and head it recomputes support by family, unavailable pair count,
+strict double wins, clipped minimum margin sum and abstentions from fixed
+bank ranks. For the independent arm it also checks both selected
+within-minus-between costs. The new directory preserves
+`selected-points.tsv`, `objective-receipt.tsv` and `issues.tsv`. A mismatch
+returns an error with the receipts retained.

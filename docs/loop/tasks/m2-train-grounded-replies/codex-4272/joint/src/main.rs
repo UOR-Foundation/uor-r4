@@ -1,4 +1,6 @@
 //! Exact readback against the existing served Rust operators.
+mod audit;
+
 use serde::Deserialize;
 use std::{
     collections::BTreeSet,
@@ -538,8 +540,15 @@ fn main() -> Result<()> {
         ),
         [mode, out] if mode == "fixture" => fixture(Path::new(out)),
         [mode, out] if mode == "check-fixture" => check_fixture(Path::new(out)),
+        [mode, entry, ending, pairs, fit, out] if mode == "audit-selected" => audit::run(
+            Path::new(entry),
+            Path::new(ending),
+            Path::new(pairs),
+            Path::new(fit),
+            Path::new(out),
+        ),
         _ => Err(
-            "use verify PAIR.bin ENDING.bin PAIRS.tsv OUT, fixture OUT, or check-fixture OUT"
+            "use verify PAIR.bin ENDING.bin PAIRS.tsv OUT, fixture OUT, check-fixture OUT, or audit-selected PAIR.bin ENDING.bin PAIRS.tsv FIT OUT"
                 .into(),
         ),
     }
