@@ -185,3 +185,17 @@ item 7) stay token ids, and so do a pointer's value compare in training and the
 ids a reply is written in; off this panel an address stand can merge tokens (42
 tokens of TRAIN share an address); why the tail read from the frame ends replies
 early is still not traced; one development panel; same-lab work.
+
+### Result (row 104)
+
+Read on wick, host and RTX 4090 (`runs/c447/stand1`, binary v81); the first build
+built and 93 tests pass. `r`, `hwar`, `s` and `hwas` are each 512 of 512 on the host
+and on the GPU, `equal` true with 0 prompts differing on every file, and each gives
+the token reader's replies row for row. The two checks held (`hwa` the same reader
+file and replies, GPU words `96db1d40a0f8`; the token reader's words `440d7cd0df34`).
+The one-stand-code control differs on 512 of 512 for all four stand arms.
+
+My estimate for `s` and `hwas` was wrong: I expected 262 to 482 and both are 512.
+The panel's question tokens do not merge by frame inside a prompt where the word
+before the value also matches. That is a fact about this panel; I have not counted
+merges in TRAIN, and 287 codes for 4,096 tokens must merge somewhere.
