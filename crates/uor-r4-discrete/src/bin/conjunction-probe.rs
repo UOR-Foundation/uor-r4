@@ -792,7 +792,12 @@ fn reader(args: &[String]) -> Result<(), String> {
         );
         return Ok(());
     }
-    let replay = args[0] == "reader-replay";
+    // `reader-form-rows` takes the arguments of `reader-replay` with `-` for
+    // the panel: it trains the reader again and counts, by form, the rows
+    // TRAIN leaves in memory against the rows the file keeps
+    // (`Asked::form_census`). The trained bytes must be the file.
+    let form_rows = args[0] == "reader-form-rows";
+    let replay = args[0] == "reader-replay" || form_rows;
     if replay && args.len() != 18 && args.len() != 19 {
         return Err(
             "usage: conjunction-probe reader-replay TOKENS_U16 MASK_U8 READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST CODEBOOK_TABLE_JSON|- latest|pair|octonion:CODEBOOK_TABLE_JSON open|- READS_CSV PANEL_JSON OUT_JSON [TRUNK_KEY_ARGUMENT] (the arguments of reader-save that wrote READER_FILE, then the panel; the trunk argument of reader-save last, for a reader keyed by a trunk)"
@@ -978,6 +983,26 @@ fn reader(args: &[String]) -> Result<(), String> {
             // The reader TRAIN leaves in memory must be the file, byte for
             // byte; the served reader is read from the file alone.
             let file = read(&args[3])?;
+            if form_rows {
+                if bytes != file {
+                    return Err("the reader trained again is not the file".into());
+                }
+                let census = reader.asked.form_census(&tokens, &eligible, &[]);
+                let report = serde_json::json!({
+                    "schema": "uor-r4.discrete-reader-form-rows/1",
+                    "tokens_sha256": sha(&stream),
+                    "mask_sha256": sha(&mask),
+                    "reader_sha256": sha(&file),
+                    "trained_bytes_are_the_file": true,
+                    "trained": trained,
+                    "saved": saved,
+                    "census_of_the_reader_in_memory": census,
+                });
+                std::fs::write(&args[17], report.to_string())
+                    .map_err(|e| format!("{}: {e}", args[17]))?;
+                println!("{report}");
+                return Ok(());
+            }
             // A reader keyed by a trunk is served beside the trunk tables as
             // `reader-replies` reads them, with no word of how TRAIN keyed
             // it: the file names that. Without the tables it must be refused.
@@ -2812,7 +2837,9 @@ fn main() -> ExitCode {
         reader_gpu_train(&args)
     } else if matches!(
         args.first().map(String::as_str),
-        Some("reader-save" | "reader-replies" | "reader-replay" | "bind-census")
+        Some(
+            "reader-save" | "reader-replies" | "reader-replay" | "reader-form-rows" | "bind-census",
+        )
     ) {
         reader(&args)
     } else {

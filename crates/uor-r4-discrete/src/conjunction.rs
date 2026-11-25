@@ -1267,13 +1267,22 @@ pub struct FormGroup {
     /// Tokens left out (for an open form, the tail it keeps).
     pub gap: u8,
     pub kept: u32,
-    /// Forms that hold no row.
+    /// Forms that hold no row a saved reader keeps: none with a slot right
+    /// [`ROW_RIGHT`] times.
     pub no_row: u32,
     pub no_row_met_only_past_them: u32,
     pub no_row_met_among_the_first: u32,
     pub no_row_met_by_no_turn: u32,
-    /// Forms that hold a row though no TRAIN turn has them among the first.
+    /// Forms that hold a row, kept or not, though no TRAIN turn has them
+    /// among the first.
     pub rows_though_never_among_the_first: u32,
+    /// Forms with rows written and none a saved reader keeps (seen only in
+    /// the reader TRAIN leaves in memory), and the TRAIN turns that have
+    /// them among the first.
+    pub no_row_though_written: u32,
+    pub no_row_though_written_turns: u64,
+    /// Forms among some turn's first with no row written at all.
+    pub no_row_among_the_first_never_written: u32,
 }
 
 /// One kept form and the TRAIN turns that meet it.
@@ -1284,6 +1293,7 @@ pub struct FormTurns {
     pub gap: u8,
     pub gap_at: u8,
     pub rows: u32,
+    pub rows_written: u32,
     pub turns_among_the_first: u32,
     pub turns_past_them: u32,
 }
@@ -1876,10 +1886,20 @@ impl Asked {
     pub fn form_census(&self, tokens: &[u32], eligible: &[usize], ids: &[u32]) -> FormCensus {
         let runs = trained::replies(tokens, eligible, self.bos, self.eos);
         let kept = self.seen.len();
+        // Rows a saved reader keeps (a slot right [`ROW_RIGHT`] times) and
+        // every row written, which differ only in the reader TRAIN leaves
+        // in memory.
         let mut rows = vec![0u32; kept];
-        for key in self.rows.keys() {
-            if let Some(count) = rows.get_mut(key.form as usize) {
+        let mut written = vec![0u32; kept];
+        for (key, row) in &self.rows {
+            let at = key.form as usize;
+            if let Some(count) = written.get_mut(at) {
                 *count += 1;
+            }
+            if row.count.iter().any(|&count| count >= ROW_RIGHT) {
+                if let Some(count) = rows.get_mut(at) {
+                    *count += 1;
+                }
             }
         }
         let mut among = vec![0u32; kept];
@@ -1936,8 +1956,9 @@ impl Asked {
         let mut named = Vec::new();
         for (form, &id) in &self.seen {
             let at = id as usize;
-            let (held, met_among, met_past) = (
+            let (held, any, met_among, met_past) = (
                 rows.get(at).copied().unwrap_or(0),
+                written.get(at).copied().unwrap_or(0),
                 among.get(at).copied().unwrap_or(0),
                 past.get(at).copied().unwrap_or(0),
             );
@@ -1957,8 +1978,16 @@ impl Asked {
                 } else {
                     group.no_row_met_by_no_turn += 1;
                 }
-            } else if met_among == 0 {
+            }
+            if any > 0 && met_among == 0 {
                 group.rows_though_never_among_the_first += 1;
+            }
+            if held == 0 && any > 0 {
+                group.no_row_though_written += 1;
+                group.no_row_though_written_turns += u64::from(met_among);
+            }
+            if held == 0 && any == 0 && met_among > 0 {
+                group.no_row_among_the_first_never_written += 1;
             }
             if ids.contains(&id) {
                 named.push(FormTurns {
@@ -1967,6 +1996,7 @@ impl Asked {
                     gap,
                     gap_at: form.gap_at,
                     rows: held,
+                    rows_written: any,
                     turns_among_the_first: met_among,
                     turns_past_them: met_past,
                 });

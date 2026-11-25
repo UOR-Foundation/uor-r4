@@ -674,3 +674,39 @@ write; the third pass and the free update were not read). Not measured:
 how often a prompt of any panel is read under a form without a row, beyond
 the `job` turn of row 114. No unit test of `form_census`. One reader, one
 TRAIN stream.
+
+## The 813 empty forms among a turn's first six: plan and expectations
+
+Written before any build or run on wick, after the owner's "Trace the 813".
+Host only, no GPU read, no panel read, no bar.
+
+Read in the source, not yet observed: `Reader::to_bytes` writes a held row
+only where a slot of it has been right `ROW_RIGHT` (2) times
+(`saved.rs`, the filter before `held_order`). Row 115 read the saved file.
+So a form TRAIN wrote under, none of whose rows had a slot right twice,
+holds rows in TRAIN's memory and none in the file.
+
+Source: `Asked::form_census` now counts, by form, every row written apart
+from the rows a saved reader keeps; `conjunction-probe reader-form-rows`
+takes the arguments of `reader-replay` (`-` for the panel), trains the
+reader again on the host, refuses unless the trained bytes are the file,
+and runs the census on the reader TRAIN leaves in memory. `hwarq` is
+trained as it was saved (`4096 192 48 0 1 8 - 1 - pair open
+precise,across`, trunk `frame+frame/hwarq:` the seed-1 key).
+
+Expectations:
+
+1. The bytes trained again are the file `d00b5e4a1965`. Nine in ten.
+2. In memory the forms with no kept row are again 13,695, of which 813 are
+   among some turn's first six (138 token, 675 open). Nine in ten given 1.
+3. All 813 have rows written and none kept, and no form among a turn's
+   first six has no row written at all. Eight in ten.
+4. No form has a row written though no TRAIN turn has it among its first
+   six. Nine in ten.
+5. The 813 are among the first six of few turns: under 4 turns a form on
+   average (under 3,252 in all). A guess, five in ten.
+
+Negatives known before the run: no unit test of `form_census` or of the new
+command; compiled on the laptop without the cuda feature only; a second
+text replace of mine failed on braces and changed nothing, the edits were
+made with the editor; one reader, one TRAIN stream.
