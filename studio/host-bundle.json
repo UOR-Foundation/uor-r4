@@ -197,8 +197,8 @@
     },
     {
       "path": "host.js",
-      "sha256": "64b24c2af945f991742be414cfde2ab6b6e9d00e43282dae79438d17340d03a3",
-      "bytes": 273968
+      "sha256": "b23f39c7e52fa33f5a75fd5c65fb239bd85595756a673b98e9160a7b8c6b2529",
+      "bytes": 275110
     },
     {
       "path": "in-tab-verdict-codec.mjs",
@@ -407,8 +407,8 @@
     },
     {
       "path": "r4-agent-loop.mjs",
-      "sha256": "8f65d00ce05e5a5bcbff62f57640fcf6f59861f48b1585404ded57230ebbe4c4",
-      "bytes": 17658
+      "sha256": "e78a2f0786001dde5eb85ceed6faa7aaf00aa1c972898549e9e7938848d80a2f",
+      "bytes": 17874
     },
     {
       "path": "r4.mjs",
@@ -439,6 +439,11 @@
       "path": "snapshot-restore.mjs",
       "sha256": "bea0d2be10425aa3fa148da898fa6f5e10185eaef0b9279d5997a6bce44448ec",
       "bytes": 4531
+    },
+    {
+      "path": "spiralcore-relay.mjs",
+      "sha256": "4e2eee8b38d566b828b44b69d88ae8c5ce81231992382a1daf7ccec8a59cf7ba",
+      "bytes": 5138
     },
     {
       "path": "stitch-network.mjs",
@@ -482,8 +487,8 @@
     },
     {
       "path": "uor-r4-runtime.mjs",
-      "sha256": "b837545322d4a3c842546614fd3a58c3a08e85a32ee1f9137a4807504806cf94",
-      "bytes": 21504
+      "sha256": "e7decec46b84539b5e58f9941b638b80c3cb9f565095bbd163a6dd852b75b9f7",
+      "bytes": 28473
     },
     {
       "path": "version-history.mjs",
@@ -537,7 +542,7 @@
   ],
   "output": {
     "path": "host.bundle.js",
-    "sha256": "46a8ce8e32274d747a2eec48ad03651724967ba9d0cde56b6e91f38501fd28e6",
-    "bytes": 1047805
+    "sha256": "267e07d7565829dc947abe433e1ce84ae84e09a462b3d7658e15deef417e90de",
+    "bytes": 1055323
   }
 }
