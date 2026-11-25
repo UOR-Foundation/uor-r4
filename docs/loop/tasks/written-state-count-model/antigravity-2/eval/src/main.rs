@@ -12,7 +12,6 @@ use std::{
 use uor_r4_discrete::kn_ceiling::{CeilingTable, CompactCountLookup, PickTarget};
 #[cfg(any(test, feature = "cuda"))]
 use uor_r4_discrete::kn_ceiling::{FrozenPickMixture, PickClassRule};
-#[cfg(any(test, feature = "cuda"))]
 use uor_r4_integer::lawful_likelihood::bits_q12;
 
 #[path = "../../../../../../labs/kn-reference/instrument/src/pick_arms.rs"]

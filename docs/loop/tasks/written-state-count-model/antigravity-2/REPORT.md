@@ -11,7 +11,7 @@ Lab: antigravity. Order: [ORDER.md](ORDER.md). Sheet: [SHEET.md](SHEET.md). FIT:
 ## What changed
 
 - [`docs/labs/kn-reference/instrument/src/main.rs`](../../../../labs/kn-reference/instrument/src/main.rs): added `--write-masses PATH` (refusing `--count-only`, `--extension-census`, `--fit-frame`, `--pick-arms`, duplicate flags, and pre-existing files via `symlink_metadata` + `OpenOptions::create_new(true)`) to persist canonical little-endian `u64` Q48 target masses after `--check-host` parity passes, plus unit test `write_masses_flag_parses_and_refuses_conflicts`.
-- [`docs/loop/tasks/written-state-count-model/antigravity-2/`](.): added `ORDER.md`, `SHEET.md`, non-author `FIT.md` (with Phase C addendum), `PRE-RUN.md`, `GO.json`, `dispatch.sh`, standalone `#![forbid(unsafe_code)]` Rust crate `eval/` (`Cargo.toml`, `Cargo.lock`, `src/main.rs`, `src/score.rs`), compact Wick receipts under `evidence/`, and updated [`docs/research/notebook/m4-serving.md`](../../../research/notebook/m4-serving.md) + [`docs/roadmap/items/written-state-count-model.md`](../../../roadmap/items/written-state-count-model.md).
+- [`docs/loop/tasks/written-state-count-model/antigravity-2/`](.): added `ORDER.md`, `SHEET.md`, non-author `FIT.md` (with Phase C addendum), `PRE-RUN.md`, `GO.json`, `dispatch.sh`, standalone `#![forbid(unsafe_code)]` Rust crate `eval/` (`Cargo.toml`, `Cargo.lock`, `src/main.rs`, `src/score.rs`; post-Wick host-compile fix removed `#[cfg(any(test, feature = "cuda"))]` on the `bits_q12` import in `eval/src/main.rs`, moving its SHA-256 from Wick-evaluated `010a58b875fb51ff87473839345adf7b7568474a90bf837f7866cb98317a06b0` to `e354f1042d07f0e8c8dec3adb15a6b726fe43be3f0bf90fa49df21fa0cb897ad` with zero AST/binary change under `--features cuda` or `cfg(test)`), compact Wick receipts under `evidence/`, and updated [`docs/research/notebook/m4-serving.md`](../../../../research/notebook/m4-serving.md) + [`docs/roadmap/items/written-state-count-model.md`](../../../../roadmap/items/written-state-count-model.md).
 
 ## Native-space cycle verification (D85)
 
@@ -45,7 +45,7 @@ Sealed D87 `DEV-test` (`5,321` records, `21,354,897` tokens, `21,349,576` target
 
 - `rustfmt --check docs/loop/tasks/written-state-count-model/antigravity-2/eval/src/main.rs docs/loop/tasks/written-state-count-model/antigravity-2/eval/src/score.rs` — PASS.
 - `cargo test --locked --manifest-path docs/labs/kn-reference/instrument/Cargo.toml` — PASS.
-- `cargo test --locked --manifest-path docs/loop/tasks/written-state-count-model/antigravity-2/eval/Cargo.toml` — **9 passed, 0 failed**.
+- `cargo test --locked --manifest-path docs/loop/tasks/written-state-count-model/antigravity-2/eval/Cargo.toml`, non-CUDA `cargo check --locked`, and `cargo clippy --locked --bins -- -D warnings` — **9 passed, 0 failed**.
 - Wick finite controls (`validate.json`, `finite-scorer.json`: `49,158` words across `8,193` rows × 2 arms `0` divergent, `kn-1pm.json` 1‰ `--check-host --write-masses` + overwrite refusal `kn-overwrite.stderr`) — PASS.
 - Wick Phases A (`rstar.sha256`), B (`count.sha256`, `cmp 65536.features 65521.features`, `d37-count-replay` `16,507` probes), and C (`eval.sha256`, `13,607` probes × 2 arms `0` divergent) — PASS.
 - `local/harness-target/debug/uor-harness check --staged`, `check --only harness.native_space_contract`, `loop report --check`, `loop pr-check --base origin/main --head HEAD --local`, `cargo run -q --locked -p uor-r4-claim-wording -- .`, and `scripts/pod/uor-pod status` (`Running: 0 pod(s)`) — PASS.
