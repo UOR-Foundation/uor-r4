@@ -47,8 +47,8 @@
 // whether the forms are keyed by one frame, whether the reply so far is, and
 // where in `keyed` stand the step frames of each id, the composition table,
 // and one code an id for an id of the reply so far, for the tail, for a
-// pointer's word and for the ids a pointer's stand compares (NONE: that key
-// holds the id itself).
+// pointer's word, for the ids a pointer's stand compares and for the two ids
+// a pair row is addressed by (NONE: that key holds the id itself).
 #define CFG_FRAME 13
 #define CFG_FRAMED_HISTORY 14
 #define CFG_STEPS 15
@@ -57,6 +57,7 @@
 #define CFG_TAIL_CODES 18
 #define CFG_WORD_CODES 19
 #define CFG_STAND_CODES 20
+#define CFG_PAIR_CODES 21
 
 // flags: the form table is full, the row table is full, more forms were kept
 // than the buffer holds, a prompt is longer than its work row.
@@ -72,6 +73,7 @@ struct Trunk {
     const u32* tail;
     const u32* words;
     const u32* stands;
+    const u32* pairs;
     u32 frame;
     u32 framed_history;
 };
@@ -88,6 +90,7 @@ __device__ static Trunk trunk_of(const u32* cfg, const u32* keyed) {
     trunk.tail = trunk_table(cfg, keyed, CFG_TAIL_CODES);
     trunk.words = trunk_table(cfg, keyed, CFG_WORD_CODES);
     trunk.stands = trunk_table(cfg, keyed, CFG_STAND_CODES);
+    trunk.pairs = trunk_table(cfg, keyed, CFG_PAIR_CODES);
     // A frame is read only where its two tables are laid out.
     bool laid = trunk.steps && trunk.compose;
     trunk.frame = laid && cfg[CFG_FRAME] ? 1u : 0u;
@@ -721,15 +724,23 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
     }
 }
 
-// The exact copy read on the window [floor, len) (copy_at).
-__device__ static u32 copy_read(const u32* tok, u32 floor, u32 len) {
+// An id as a pair row is addressed by it (`pairs`: one code an id, or none).
+__device__ static u32 paired(const u32* pairs, u32 id) {
+    return pairs ? pairs[id] : id;
+}
+
+// The exact copy read on the window [floor, len), the pair compared as the
+// pair rows hold it (copy_coded).
+__device__ static u32 copy_read(const u32* tok, u32 floor, u32 len, const u32* pairs) {
     if (len - floor < 3u) {
         return NONE;
     }
     u32 last = len - 1u;
+    u32 near = paired(pairs, tok[last]);
+    u32 far = paired(pairs, tok[last - 1u]);
     for (u32 place = last; place > floor + 1u;) {
         --place;
-        if (tok[place - 1u] == tok[last - 1u] && tok[place] == tok[last]) {
+        if (paired(pairs, tok[place - 1u]) == far && paired(pairs, tok[place]) == near) {
             return tok[place + 1u];
         }
     }
@@ -754,11 +765,13 @@ __device__ static u32 pair_output(const u32* row) {
 // pair replays that pair's TRAIN targets in stream order. Each target judges
 // the row against the copy read, then the row takes it.
 extern "C" __global__ void train_pairs(const u32* cfg, const u32* tok, const u32* offsets,
-                                       const u32* positions, u32* pair_rows, u32 pairs) {
+                                       const u32* positions, const u32* keyed, u32* pair_rows,
+                                       u32 pairs) {
     u32 pair = blockIdx.x * blockDim.x + threadIdx.x;
     if (pair >= pairs) {
         return;
     }
+    const u32* pair_codes = trunk_table(cfg, keyed, CFG_PAIR_CODES);
     u32 ladder_slots = cfg[CFG_LADDER_SLOTS];
     u32 row[PAIR_WORDS];
     for (u32 word = 0; word < PAIR_WORDS; ++word) {
@@ -775,7 +788,7 @@ extern "C" __global__ void train_pairs(const u32* cfg, const u32* tok, const u32
             continue;
         }
         u32 floor = window_floor(tok, position, cfg[CFG_CONTEXT], cfg[CFG_BOS]);
-        u32 copy = copy_read(tok, floor, position);
+        u32 copy = copy_read(tok, floor, position, pair_codes);
         u32 output = pair_output(row);
         if (copy != NONE && output != NONE && copy != output) {
             u32 side = copy == target ? 0u : (output == target ? 1u : NONE);
@@ -822,11 +835,11 @@ extern "C" __global__ void train_pairs(const u32* cfg, const u32* tok, const u32
 // The next id after the window [floor, len) from the pair row and the copy
 // read (Ladder::next with no order above the pair). NONE: nothing answers.
 __device__ static u32 ladder_next(const u32* tok, u32 floor, u32 len, const u32* pair_keys,
-                                  const u32* pair_rows, u32 pairs) {
-    u32 copy = copy_read(tok, floor, len);
+                                  const u32* pair_rows, u32 pairs, const u32* pair_codes) {
+    u32 copy = copy_read(tok, floor, len, pair_codes);
     const u32* row = 0;
     if (len - floor >= 2u) {
-        u32 key = tok[len - 2u] * 4096u + tok[len - 1u];
+        u32 key = paired(pair_codes, tok[len - 2u]) * 4096u + paired(pair_codes, tok[len - 1u]);
         u32 found = find(pair_keys, pairs, 1u, &key);
         if (found != NONE) {
             row = pair_rows + (u64)found * PAIR_WORDS;
@@ -907,7 +920,7 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
             token = answer.named.token;
             cursor = answer.named.source;
         } else {
-            token = ladder_next(reply, at.floor, len, pair_keys, pair_rows, pairs);
+            token = ladder_next(reply, at.floor, len, pair_keys, pair_rows, pairs, trunk.pairs);
             if (token == NONE) {
                 break;
             }

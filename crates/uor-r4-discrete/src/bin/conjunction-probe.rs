@@ -1423,6 +1423,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         &mut turned.tail_codes,
         &mut turned.word_codes,
         &mut turned.stand_codes,
+        &mut turned.pair_codes,
     ] {
         if !table.is_empty() {
             table.rotate_left(1);
@@ -1456,6 +1457,58 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
             .iter()
             .zip(&control)
             .filter(|((_, words, _), read)| *words != read.words)
+            .count();
+        Some(differs)
+    };
+    // The pair rows and the copy read alone, which no prompt of a panel the
+    // held rows answer reads: the same kernel over the tables with every held
+    // row gone, so each place is a ladder step, against the host ladder's
+    // reply. A control: the pair trust swapped; and, where the pair is
+    // coded, every id given one pair code.
+    let mut bare = flat.clone();
+    bare.row_keys.clear();
+    bare.row_slots.clear();
+    let ladder_host: Vec<Vec<u32>> = prompts
+        .iter()
+        .map(|prompt| {
+            let (context, bos, eos) = (flat.context as usize, flat.bos, flat.eos);
+            reader.ladder.reply(prompt, true, context, bos, eos, limit)
+        })
+        .collect();
+    let (ladder_gpu, _) = device::read(&bare, &prompts, limit).map_err(|e| e.to_string())?;
+    let ladder_read = ladder_gpu
+        .iter()
+        .filter(|read| read.status == device::STATUS_READ)
+        .count();
+    let ladder_differs = ladder_host
+        .iter()
+        .zip(&ladder_gpu)
+        .filter(|(host, read)| read.status == device::STATUS_READ && **host != read.reply)
+        .count();
+    let ladder_ids: usize = ladder_gpu.iter().map(|read| read.reply.len()).sum();
+    let mut bare_swapped = bare.clone();
+    for row in bare_swapped
+        .pair_reads
+        .chunks_exact_mut(conjunction::flat::PAIR_READ_WORDS)
+    {
+        row.swap(1, 2);
+    }
+    let (control, _) = device::read(&bare_swapped, &prompts, limit).map_err(|e| e.to_string())?;
+    let ladder_swapped_differs = ladder_gpu
+        .iter()
+        .zip(&control)
+        .filter(|(read, other)| read.reply != other.reply)
+        .count();
+    let ladder_merged_differs = if flat.pair_codes.is_empty() {
+        None
+    } else {
+        let mut merged = bare.clone();
+        merged.pair_codes.fill(0);
+        let (control, _) = device::read(&merged, &prompts, limit).map_err(|e| e.to_string())?;
+        let differs = ladder_gpu
+            .iter()
+            .zip(&control)
+            .filter(|(read, other)| read.reply != other.reply)
             .count();
         Some(differs)
     };
@@ -1523,6 +1576,8 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
     };
     let gpu_count = counted(gpu.iter().map(|read| &read.reply).collect(), &panel);
     let host_count = counted(host.iter().map(|(reply, _, _)| reply).collect(), &panel);
+    let ladder_count = counted(ladder_gpu.iter().map(|read| &read.reply).collect(), &panel);
+    let ladder_host_count = counted(ladder_host.iter().collect(), &panel);
     let mut shifted = panel.clone();
     let turn = usize::from(!shifted.is_empty());
     shifted.rotate_left(turn);
@@ -1538,6 +1593,7 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "tail_coded": !flat.tail_codes.is_empty(),
         "pointer_word_coded": !flat.word_codes.is_empty(),
         "pointer_stand_coded": !flat.stand_codes.is_empty(),
+        "pair_coded": !flat.pair_codes.is_empty(),
         "control_prompts_differ_with_one_stand_code_for_every_id": stand_merged_differs,
         "trunk_tables_turned_in_the_control": turned_tables,
         "control_prompts_differ_with_trunk_tables_turned": turned_differs,
@@ -1569,6 +1625,15 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "gpu_ladder_steps": gpu_ladder_steps,
         "control_prompts_differ_with_pair_trust_swapped": swapped_differs,
         "trunk_keys": trunk_keys,
+        "ladder_alone": serde_json::json!({
+            "prompts_read_on_the_gpu": ladder_read,
+            "prompts_gpu_reply_differs_from_the_host_ladder": ladder_differs,
+            "gpu_reply_ids": ladder_ids,
+            "gpu_count": ladder_count,
+            "host_count": ladder_host_count,
+            "control_prompts_differ_with_pair_trust_swapped": ladder_swapped_differs,
+            "control_prompts_differ_with_one_pair_code_for_every_id": ladder_merged_differs,
+        }),
         "first_difference": first,
         "host_words_sha256": hex(host_words),
         "gpu_words_sha256": hex(gpu_words),
@@ -1849,7 +1914,8 @@ fn reader_gpu_train(_: &[String]) -> Result<(), String> {
 
 /// The keys the letters after `/` mark as read from the trunk: `h` the reply so
 /// far, `t` the tail, `w` a pointer's word, `a` the tail by the trunk address,
-/// `s` a pointer's stand, `r` the stand by the trunk address.
+/// `s` a pointer's stand, `r` the stand by the trunk address, `p` the two
+/// tokens of a pair row, `q` the pair by the trunk address.
 fn key_letters(letters: &str) -> Result<u8, String> {
     use uor_r4_discrete::conjunction;
     let mut keys = 0;
@@ -1861,7 +1927,9 @@ fn key_letters(letters: &str) -> Result<u8, String> {
             'a' => conjunction::KEY_TAIL_ADDRESS,
             's' => conjunction::KEY_STAND,
             'r' => conjunction::KEY_STAND_ADDRESS,
-            _ => return Err(format!("{letters}: the keys are h, t, w, a, s and r")),
+            'p' => conjunction::KEY_PAIR,
+            'q' => conjunction::KEY_PAIR_ADDRESS,
+            _ => return Err(format!("{letters}: the keys are h, t, w, a, s, r, p and q")),
         };
     }
     Ok(keys)

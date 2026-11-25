@@ -82,20 +82,26 @@ pub fn replies(tokens: &[u32], eligible: &[usize], bos: u32, eos: u32) -> Vec<[u
 /// `positions[offsets[p]..offsets[p + 1]]`.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Pairs {
-    /// `4096 * a + b` for the pair `a`, `b` (`b` the nearer token).
+    /// `4096 * a + b` for the pair `a`, `b` (`b` the nearer token), each as
+    /// the pair holds it (its code, else its id).
     pub keys: Vec<u32>,
     pub offsets: Vec<u32>,
     pub positions: Vec<u32>,
 }
 
 /// Groups the targets a pair row is written from: those with at least two
-/// tokens in their window (`Ladder::write`).
-pub fn pairs(tokens: &[u32], eligible: &[usize], window: usize, bos: u32) -> Pairs {
+/// tokens in their window (`Ladder::write`). `codes` is the pair code table
+/// (`Ladder::pair_codes`), empty where the pair holds token ids.
+pub fn pairs(tokens: &[u32], eligible: &[usize], window: usize, bos: u32, codes: &[u32]) -> Pairs {
+    let code = |token: u32| match codes.is_empty() {
+        true => token,
+        false => codes[token as usize],
+    };
     let mut keyed: Vec<(u32, u32)> = eligible
         .iter()
         .filter_map(
             |&position| match *window_at(tokens, position, window, bos) {
-                [.., a, b] => Some((a * 4096 + b, position as u32)),
+                [.., a, b] => Some((code(a) * 4096 + code(b), position as u32)),
                 _ => None,
             },
         )
@@ -274,7 +280,7 @@ impl Tables {
         {
             let address = ladder
                 .pair
-                .address(key >> 12, key & 4095)
+                .address_of(key >> 12, key & 4095)
                 .ok_or_else(|| invalid("a pair key past the vocabulary"))?;
             let mut row = Row::default();
             row.pointer.copy_from_slice(&words[..MAX_SLOTS]);
@@ -290,6 +296,9 @@ impl Tables {
             .with_reads(Reads { stay, ..READS })
             .with_trunk(trunk)?
             .with_rest_keys(rest, keys)?;
+        // The rows above stand at their coded addresses; the table is what a
+        // read codes a pair by.
+        ladder.set_pair_codes(asked.pair_codes(vocabulary))?;
         for (id, words) in self.forms.chunks_exact(FORM_WORDS).enumerate() {
             let form = Form {
                 words: [wide(&words[..4]), wide(&words[4..8]), wide(&words[8..12])],
@@ -470,7 +479,7 @@ mod tests {
                 let held = reader
                     .ladder
                     .pair
-                    .address(a, b)
+                    .address_of(a, b)
                     .and_then(|address| reader.ladder.pair.rows.get(&address));
                 if let Some(row) = held {
                     found.pair_keys.push(a * 4096 + b);
@@ -528,7 +537,7 @@ mod tests {
     fn pair_groups_are_the_rows_the_ladder_wrote() -> Result<()> {
         let (tokens, eligible) = stream();
         let host = train()?;
-        let found = pairs(&tokens, &eligible, 192, 0);
+        let found = pairs(&tokens, &eligible, 192, 0, &[]);
         assert_eq!(found.keys.len(), host.ladder.pair.rows.len());
         assert!(found.keys.windows(2).all(|pair| pair[0] < pair[1]));
         for (index, &key) in found.keys.iter().enumerate() {

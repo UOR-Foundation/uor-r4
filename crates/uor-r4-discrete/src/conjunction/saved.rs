@@ -408,10 +408,6 @@ impl Reader {
         {
             return Err(invalid("eligible targets must rise and lie in TRAIN"));
         }
-        let mut ladder = Ladder::new(vocabulary, slots, orders)?;
-        for &position in eligible {
-            ladder.write(window_at(tokens, position, window, bos), tokens[position]);
-        }
         // A told turn's EOS is a reply of one token: its forms are kept and
         // the EOS is written under them (`Asked::frames`).
         let runs = super::trained::replies(tokens, eligible, bos, eos);
@@ -422,6 +418,12 @@ impl Reader {
             .with_rest_keys(rest, keys)?
             .with_open_forms(open)
             .with_reads(reads);
+        // The pair rows are addressed as the stand codes a pair.
+        let mut ladder = Ladder::new(vocabulary, slots, orders)?
+            .with_pair_codes(asked.pair_codes(vocabulary))?;
+        for &position in eligible {
+            ladder.write(window_at(tokens, position, window, bos), tokens[position]);
+        }
         for run in &runs {
             asked.count(tokens, run[0]);
         }
@@ -816,6 +818,7 @@ impl Reader {
                 .filter(|(trunk, _, _)| trunk.roots.len() == vocabulary as usize)
                 .ok_or_else(|| invalid("the reader file was written beside another trunk key"))?;
             asked = asked.with_trunk(Some(trunk))?.with_rest_keys(rest, keys)?;
+            ladder = ladder.with_pair_codes(asked.pair_codes(vocabulary))?;
         }
 
         let form_count = input.u32()?;
@@ -1912,7 +1915,7 @@ mod tests {
         assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 0).is_err());
         assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 10).is_err());
         assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 48).is_err());
-        assert!(train_keys(Some(tables), Some(Keyed::Frame), 64).is_err());
+        assert!(train_keys(Some(tables), Some(Keyed::Frame), 192).is_err());
         Ok(())
     }
 

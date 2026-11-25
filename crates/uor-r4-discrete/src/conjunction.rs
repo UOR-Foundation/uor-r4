@@ -204,6 +204,9 @@ pub struct Conjunction {
     order: Order,
     primes: Vec<u32>,
     rows: HashMap<u32, Row>,
+    /// One code a token the pair is addressed by ([`Ladder::with_pair_codes`]);
+    /// empty: the token ids.
+    codes: Vec<u32>,
 }
 
 impl Conjunction {
@@ -234,6 +237,7 @@ impl Conjunction {
             order,
             primes,
             rows: HashMap::new(),
+            codes: Vec::new(),
         })
     }
     pub fn len(&self) -> usize {
@@ -242,8 +246,22 @@ impl Conjunction {
     pub fn is_empty(&self) -> bool {
         self.rows.is_empty()
     }
-    /// The address of the pair `a`, `b` (`b` the nearer token).
+    /// A token as the pair holds it: its code, else itself. A token past
+    /// the table has no code.
+    fn code(&self, token: u32) -> Option<u32> {
+        match self.codes.is_empty() {
+            true => Some(token),
+            false => self.codes.get(token as usize).copied(),
+        }
+    }
+    /// The address of the pair `a`, `b` (`b` the nearer token), each as the
+    /// pair holds it.
     pub fn address(&self, a: u32, b: u32) -> Option<u32> {
+        self.address_of(self.code(a)?, self.code(b)?)
+    }
+    /// The address of a pair of codes (of token ids where the pair has no
+    /// code table).
+    pub fn address_of(&self, a: u32, b: u32) -> Option<u32> {
         let (a, b) = (a as usize, b as usize);
         if a >= self.vocabulary || b >= self.vocabulary {
             return None;
@@ -256,6 +274,10 @@ impl Conjunction {
     }
     pub fn read(&self, a: u32, b: u32) -> Option<Row> {
         self.rows.get(&self.address(a, b)?).copied()
+    }
+    /// The row of a pair of codes ([`Conjunction::address_of`]).
+    pub fn read_of(&self, a: u32, b: u32) -> Option<Row> {
+        self.rows.get(&self.address_of(a, b)?).copied()
     }
     /// The row's output when the pair has one, else the model's output.
     pub fn output(&self, a: u32, b: u32, model: Option<u32>) -> Option<u32> {
@@ -328,6 +350,48 @@ impl Ladder {
             pair: Conjunction::new(vocabulary, slots, Order::Ordered)?,
         })
     }
+    /// Addresses the pair rows by one code a token (`codes`, one a token of
+    /// the vocabulary, each below it) and compares the copy read by the
+    /// same codes; the rows still name token ids. Empty leaves token ids.
+    /// Before the first write, and with no suffix order above the pair.
+    pub fn with_pair_codes(mut self, codes: Vec<u32>) -> Result<Self> {
+        if codes.is_empty() {
+            return Ok(self);
+        }
+        if !self.is_empty() {
+            return Err(invalid("pair codes are set before the first write"));
+        }
+        self.set_pair_codes(codes)?;
+        Ok(self)
+    }
+    /// As [`Ladder::with_pair_codes`], for a ladder whose pair rows already
+    /// stand at the addresses of their codes (rows laid out from tables).
+    pub fn set_pair_codes(&mut self, codes: Vec<u32>) -> Result<()> {
+        if codes.is_empty() {
+            return Ok(());
+        }
+        let vocabulary = self.pair.vocabulary;
+        if !self.orders.is_empty() {
+            return Err(invalid(
+                "pair codes are for a ladder with no order above the pair",
+            ));
+        }
+        if codes.len() != vocabulary || codes.iter().any(|&code| code as usize >= vocabulary) {
+            return Err(invalid(
+                "pair codes are one a token, each below the vocabulary",
+            ));
+        }
+        self.pair.codes = codes;
+        Ok(())
+    }
+    /// The pair code table; empty where the pair holds token ids.
+    pub fn pair_codes(&self) -> &[u32] {
+        &self.pair.codes
+    }
+    /// The copy read on `window`, the pair compared as the pair rows hold it.
+    fn copy(&self, window: &[u32]) -> Option<u32> {
+        copy_coded(window, &self.pair.codes)
+    }
     pub fn len(&self) -> usize {
         self.rows.len() + self.pair.len()
     }
@@ -365,7 +429,7 @@ impl Ladder {
     /// BOS past its first place). Every row is judged against the copy read
     /// before it takes the target. Returns the trust counts moved.
     pub fn write(&mut self, window: &[u32], target: u32) -> u64 {
-        let copy = copy_at(window);
+        let copy = self.copy(window);
         let mut judged = 0u64;
         let slots = self.slots;
         for &k in &self.orders {
@@ -389,7 +453,7 @@ impl Ladder {
     /// any trust count decides (the output on a tie or with no count at all).
     /// With no row the copy read answers. `use_copy` off reads the rows alone.
     pub fn next(&self, window: &[u32], use_copy: bool) -> Option<u32> {
-        let copy = if use_copy { copy_at(window) } else { None };
+        let copy = if use_copy { self.copy(window) } else { None };
         let held = self.held(window);
         let Some(output) = held.iter().find_map(Row::output) else {
             return copy;
@@ -694,15 +758,26 @@ pub const KEY_TAIL_ADDRESS: u8 = 8;
 /// address does. Not both.
 pub const KEY_STAND: u8 = 16;
 pub const KEY_STAND_ADDRESS: u8 = 32;
+/// The two tokens a pair row is addressed by and the copy read compares,
+/// coded as `rest` codes a token; or, whatever `rest` is, as the trunk
+/// address does. Not both. The row still names token ids.
+pub const KEY_PAIR: u8 = 64;
+pub const KEY_PAIR_ADDRESS: u8 = 128;
 /// Every mark [`Asked::with_rest_keys`] takes.
-pub const KEYS_ANY: u8 = KEYS_ALL | KEY_TAIL_ADDRESS | KEY_STAND | KEY_STAND_ADDRESS;
+pub const KEYS_ANY: u8 =
+    KEYS_ALL | KEY_TAIL_ADDRESS | KEY_STAND | KEY_STAND_ADDRESS | KEY_PAIR | KEY_PAIR_ADDRESS;
 
 /// Whether `keys` marks at least one key, none past [`KEYS_ANY`], and no key
 /// read two ways.
 pub fn keys_allowed(keys: u8) -> bool {
     let tails = KEY_TAIL | KEY_TAIL_ADDRESS;
     let stands = KEY_STAND | KEY_STAND_ADDRESS;
-    keys != 0 && keys & !KEYS_ANY == 0 && keys & tails != tails && keys & stands != stands
+    let pairs = KEY_PAIR | KEY_PAIR_ADDRESS;
+    keys != 0
+        && keys & !KEYS_ANY == 0
+        && keys & tails != tails
+        && keys & stands != stands
+        && keys & pairs != pairs
 }
 
 impl Stand {
@@ -718,6 +793,7 @@ impl Stand {
         let by_address = match key {
             KEY_TAIL => self.keys & KEY_TAIL_ADDRESS != 0,
             KEY_STAND => self.keys & KEY_STAND_ADDRESS != 0,
+            KEY_PAIR => self.keys & KEY_PAIR_ADDRESS != 0,
             _ => false,
         };
         if let (true, Some(first)) = (by_address, self.tails.first()) {
@@ -1453,7 +1529,9 @@ impl Asked {
             (Some(by), Some(trunk)) => (trunk.ones(by)?, Some(std::sync::Arc::clone(trunk))),
         };
         let tails = match trunk.as_deref() {
-            Some(trunk) if keys & (KEY_TAIL_ADDRESS | KEY_STAND_ADDRESS) != 0 => {
+            Some(trunk)
+                if keys & (KEY_TAIL_ADDRESS | KEY_STAND_ADDRESS | KEY_PAIR_ADDRESS) != 0 =>
+            {
                 trunk.ones(trunk_key::Keyed::Address)?
             }
             _ => Vec::new(),
@@ -1476,6 +1554,20 @@ impl Asked {
     }
     pub fn rest_keys(&self) -> u8 {
         self.stand.keys
+    }
+    /// One code a token of a vocabulary of `vocabulary` for the two tokens
+    /// of a pair row, as the stand codes them ([`KEY_PAIR`],
+    /// [`KEY_PAIR_ADDRESS`]); empty where the pair holds the token ids.
+    pub fn pair_codes(&self, vocabulary: u32) -> Vec<u32> {
+        let codes: Vec<u32> = (0..vocabulary)
+            .map(|token| self.stand.one(token, KEY_PAIR))
+            .collect();
+        let plain = codes.iter().zip(0u32..).all(|(&code, token)| code == token);
+        if plain {
+            Vec::new()
+        } else {
+            codes
+        }
     }
     /// What a file written beside a trunk names: the SHA-256 of the tables
     /// and the form key, and under [`Asked::with_rest`] of that and the key
@@ -2652,6 +2744,24 @@ pub fn copy_at(window: &[u32]) -> Option<u32> {
         .map(|p| window[p + 1])
 }
 
+/// The copy read with the pair compared by one code a token (`codes`; empty:
+/// [`copy_at`]): the token after the latest earlier place where the codes of
+/// the last two tokens stood. A token past the table is compared as itself.
+pub fn copy_coded(window: &[u32], codes: &[u32]) -> Option<u32> {
+    if codes.is_empty() {
+        return copy_at(window);
+    }
+    if window.len() < 3 {
+        return None;
+    }
+    let code = |token: u32| codes.get(token as usize).copied().unwrap_or(token);
+    let t = window.len() - 1;
+    (1..t)
+        .rev()
+        .find(|&p| code(window[p - 1]) == code(window[t - 1]) && code(window[p]) == code(window[t]))
+        .map(|p| window[p + 1])
+}
+
 /// The window the copy read sees for the target at `position`: up to
 /// `context` tokens before it, starting no earlier than its record's BOS.
 pub fn window_at(tokens: &[u32], position: usize, context: usize, bos: u32) -> &[u32] {
@@ -3715,6 +3825,52 @@ mod tests {
                 reply_ids: 4,
             }
         );
+        Ok(())
+    }
+
+    /// A pair row addressed by codes is one row for every pair of tokens
+    /// with those codes, and the copy read compares the pair the same way;
+    /// what a row names is still a token id.
+    #[test]
+    fn pair_codes_address_the_pair_rows_and_the_copy_read() -> Result<()> {
+        // Tokens 5 and 9 share a code, and so do 6 and 10.
+        let mut codes: Vec<u32> = (0..64).collect();
+        codes[9] = 5;
+        codes[10] = 6;
+        let mut ladder = Ladder::new(64, 2, &[])?.with_pair_codes(codes.clone())?;
+        assert_eq!(ladder.pair_codes(), &codes[..]);
+        ladder.write(&[9, 10], 7);
+        assert_eq!(ladder.len(), 1);
+        assert_eq!(ladder.next(&[5, 6], false), Some(7));
+        assert_eq!(ladder.next(&[5, 10], false), Some(7));
+        assert_eq!(ladder.next(&[6, 5], false), None);
+        ladder.write(&[5, 6], 7);
+        assert_eq!(ladder.len(), 1);
+        // By token ids the two pairs have a row each.
+        let mut plain = Ladder::new(64, 2, &[])?;
+        plain.write(&[9, 10], 7);
+        assert_eq!(plain.next(&[5, 6], false), None);
+        plain.write(&[5, 6], 7);
+        assert_eq!(plain.len(), 2);
+        // The copy read finds where the coded pair stood and names the
+        // token that followed there.
+        assert_eq!(copy_coded(&[9, 10, 3, 5, 6], &codes), Some(3));
+        assert_eq!(copy_at(&[9, 10, 3, 5, 6]), None);
+        assert_eq!(copy_coded(&[9, 10, 3, 5, 6], &[]), None);
+        assert_eq!(ladder.next(&[9, 10, 3, 5, 6], true), Some(7));
+        assert_eq!(ladder.next(&[9, 10, 3, 6, 5], true), None);
+        // Codes are set on an empty ladder with no order above the pair, one
+        // a token, each below the vocabulary.
+        assert!(Ladder::new(64, 2, &[3])?
+            .with_pair_codes(codes.clone())
+            .is_err());
+        assert!(Ladder::new(64, 2, &[])?
+            .with_pair_codes(vec![0; 63])
+            .is_err());
+        assert!(Ladder::new(64, 2, &[])?
+            .with_pair_codes(vec![64; 64])
+            .is_err());
+        assert!(plain.with_pair_codes(codes).is_err());
         Ok(())
     }
 

@@ -70,8 +70,12 @@ pub struct Flat {
     /// question token and the token before it with those before them);
     /// empty where the stand compares token ids.
     pub stand_codes: Vec<u32>,
+    /// One code a token for the two tokens a pair row is addressed by and
+    /// the copy read compares; empty where the pair holds token ids.
+    pub pair_codes: Vec<u32>,
     /// The ladder's pair rows that have an output, `4096 * a + b` for the
-    /// pair `a`, `b` (`b` the nearer token), rising.
+    /// pair `a`, `b` (`b` the nearer token, each its pair code where there
+    /// is a table), rising.
     pub pair_keys: Vec<u32>,
     /// [`PAIR_READ_WORDS`] a pair row: its output and its two trust counts.
     pub pair_reads: Vec<u32>,
@@ -143,6 +147,9 @@ pub struct TrunkTables {
     pub tail_codes: Vec<u32>,
     pub word_codes: Vec<u32>,
     pub stand_codes: Vec<u32>,
+    /// One code a token for the two tokens a pair row is addressed by and
+    /// the copy read compares; empty where the pair holds the token ids.
+    pub pair_codes: Vec<u32>,
 }
 
 impl TrunkTables {
@@ -193,6 +200,7 @@ impl TrunkTables {
             tail_codes: coded(KEY_TAIL),
             word_codes: coded(KEY_WORD),
             stand_codes: coded(KEY_STAND),
+            pair_codes: asked.pair_codes(vocabulary),
         }
     }
 }
@@ -239,6 +247,7 @@ impl Flat {
             tail_codes,
             word_codes,
             stand_codes,
+            pair_codes,
         } = TrunkTables::of(asked, reader.vocabulary);
         let mut by_id: Vec<(u32, [u32; FORM_WORDS])> = asked.forms_by_id().into_iter().collect();
         by_id.sort_by_key(|&(id, _)| id);
@@ -290,7 +299,8 @@ impl Flat {
         if reader.vocabulary <= 4_096 {
             for a in 0..reader.vocabulary {
                 for b in 0..reader.vocabulary {
-                    let Some(row) = pair.read(a, b) else {
+                    // Pairs of codes where the pair has a code table.
+                    let Some(row) = pair.read_of(a, b) else {
                         continue;
                     };
                     let Some(output) = row.output() else {
@@ -327,6 +337,7 @@ impl Flat {
             tail_codes,
             word_codes,
             stand_codes,
+            pair_codes,
             pair_keys,
             pair_reads,
             ladder,
@@ -404,14 +415,19 @@ impl Flat {
     pub fn stand_of(&self, token: u32) -> u32 {
         code_of(&self.stand_codes, token)
     }
+    /// A token as a pair row is addressed by it.
+    pub fn pair_of(&self, token: u32) -> u32 {
+        code_of(&self.pair_codes, token)
+    }
     /// The ladder's next id after `window` from the pair table, as the read
     /// kernel takes it (`ladder_next` of `reader_read.cu`): the pair row's
     /// output, against the copy read where the two differ and the row trusts
     /// the copy more; the copy read alone where the pair has no row.
     pub fn ladder_next(&self, window: &[u32]) -> Option<u32> {
-        let copy = super::copy_at(window);
+        let copy = super::copy_coded(window, &self.pair_codes);
         if let [.., a, b] = *window {
-            if let Some(found) = find(&self.pair_keys, 1, &[4_096 * a + b]) {
+            let key = 4_096 * self.pair_of(a) + self.pair_of(b);
+            if let Some(found) = find(&self.pair_keys, 1, &[key]) {
                 let row = &self.pair_reads[found * PAIR_READ_WORDS..][..PAIR_READ_WORDS];
                 return Some(match copy {
                     Some(copy) if copy != row[0] && row[1] > row[2] => copy,
@@ -618,7 +634,8 @@ mod tests {
     fn the_other_keys_are_laid_out_as_the_stand_codes_them() -> Result<()> {
         use crate::conjunction::trunk_key::tests::toy;
         use crate::conjunction::{
-            keys_allowed, History, KEYS_ANY, KEY_STAND_ADDRESS, KEY_TAIL_ADDRESS,
+            keys_allowed, History, KEYS_ANY, KEY_PAIR, KEY_PAIR_ADDRESS, KEY_STAND_ADDRESS,
+            KEY_TAIL_ADDRESS,
         };
         let run = History::COPIED;
         let replies: [Vec<u32>; 5] = [
@@ -670,8 +687,29 @@ mod tests {
                 !flat.stand_codes.is_empty(),
                 keys & (KEY_STAND | KEY_STAND_ADDRESS) != 0
             );
+            assert_eq!(before.pair_codes, flat.pair_codes);
+            assert_eq!(flat.pair_codes, reader.ladder.pair_codes());
+            assert_eq!(
+                !flat.pair_codes.is_empty(),
+                keys & (KEY_PAIR | KEY_PAIR_ADDRESS) != 0
+            );
+            // The pair table reads what the host ladder reads, whatever the
+            // pair is coded by.
+            assert!(flat.ladder);
+            for a in 0..64u32 {
+                for b in [2u32, 5, 6, 9, 20, 41] {
+                    for window in [vec![a, b], vec![b, a, 7, b, a], vec![a, b, 9, a, b]] {
+                        assert_eq!(
+                            flat.ladder_next(&window),
+                            reader.ladder.next(&window, true),
+                            "{rest:?} {keys} {window:?}"
+                        );
+                    }
+                }
+            }
             assert_eq!(flat.steps.is_empty(), !framed);
             for token in 0..64 {
+                assert_eq!(flat.pair_of(token), stand.one(token, KEY_PAIR));
                 assert_eq!(flat.tail_of(token), stand.one(token, KEY_TAIL));
                 assert_eq!(flat.word_of(token), stand.one(token, KEY_WORD));
                 assert_eq!(flat.stand_of(token), stand.one(token, KEY_STAND));

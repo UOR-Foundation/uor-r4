@@ -18,22 +18,27 @@
 // order, Flat::ladder_next): the pair row's output, against the copy read
 // where the two differ and the row trusts the copy more; the copy read alone
 // where the pair has no row; NONE where neither names an id.
+// `pairs`: one code an id the pair is addressed and compared by, or none.
 __device__ static u32 ladder_next(const u32* tok, u32 floor, u32 len, const u32* pair_keys,
-                                  const u32* pair_reads, u32 pair_count) {
+                                  const u32* pair_reads, u32 pair_count, const u32* pairs) {
     u32 size = len - floor;
     u32 copy = NONE;
     if (size >= 3u) {
         // The latest earlier place the last two ids stood together (copy_at).
         u32 last = len - 1u;
+        u32 near = pairs ? pairs[tok[last]] : tok[last];
+        u32 far = pairs ? pairs[tok[last - 1u]] : tok[last - 1u];
         for (u32 place = last - 1u; place > floor; --place) {
-            if (tok[place - 1u] == tok[last - 1u] && tok[place] == tok[last]) {
+            if ((pairs ? pairs[tok[place - 1u]] : tok[place - 1u]) == far &&
+                (pairs ? pairs[tok[place]] : tok[place]) == near) {
                 copy = tok[place + 1u];
                 break;
             }
         }
     }
     if (size >= 2u) {
-        u32 key = 4096u * tok[len - 2u] + tok[len - 1u];
+        u32 key = pairs ? 4096u * pairs[tok[len - 2u]] + pairs[tok[len - 1u]]
+                        : 4096u * tok[len - 2u] + tok[len - 1u];
         u32 found = find(pair_keys, pair_count, 1u, &key);
         if (found != NONE) {
             const u32* row = pair_reads + (u64)found * PAIR_READ_WORDS;
@@ -91,7 +96,8 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // keyed by one frame, whether the reply so far is, and where in `keyed` stand
 // the step frames of each id, the composition table, and one code an id for
 // an id of the reply so far, for the tail, for a pointer's word and for the
-// ids a pointer's stand compares (NONE: that key holds the id itself).
+// ids a pointer's stand compares, and for the two ids a pair row is addressed
+// by (NONE: that key holds the id itself).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -154,6 +160,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
     const u32* tail_codes = params[19] != NONE ? keyed + params[19] : 0;
     const u32* word_codes = params[20] != NONE ? keyed + params[20] : 0;
     const u32* stand_codes = params[21] != NONE ? keyed + params[21] : 0;
+    const u32* pair_codes = params[22] != NONE ? keyed + params[22] : 0;
     u32 vocabulary = params[0];
     if ((frame || framed_history) && (!steps || !compose)) {
         return;
@@ -295,7 +302,8 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
                     meta[3] = missed | first_row;
                     return;
                 }
-                u32 token = ladder_next(tok, at.floor, len, pair_keys, pair_reads, params[11]);
+                u32 token =
+                    ladder_next(tok, at.floor, len, pair_keys, pair_reads, params[11], pair_codes);
                 if (token == NONE) {
                     break;
                 }

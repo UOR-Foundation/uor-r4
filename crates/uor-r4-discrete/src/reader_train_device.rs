@@ -100,6 +100,7 @@ pub fn train(
         &keyed.tail_codes,
         &keyed.word_codes,
         &keyed.stand_codes,
+        &keyed.pair_codes,
     ];
     if (framed && (keyed.steps.len() != vocabulary as usize || keyed.compose.len() != 64 * 64))
         || (!framed && !(keyed.steps.is_empty() && keyed.compose.is_empty()))
@@ -109,6 +110,7 @@ pub fn train(
             .iter()
             .any(|codes| !codes.is_empty() && codes.len() != vocabulary as usize)
         || keyed.history_codes.iter().any(|&code| code >= 4_096)
+        || keyed.pair_codes.iter().any(|&code| code >= 4_096)
         || keyed
             .word_codes
             .iter()
@@ -121,7 +123,7 @@ pub fn train(
         ));
     }
     let mut keyed_words: Vec<u32> = Vec::new();
-    let mut placed = [u32::MAX; 6];
+    let mut placed = [u32::MAX; 7];
     let tables = [
         &keyed.steps,
         &keyed.compose,
@@ -129,6 +131,7 @@ pub fn train(
         &keyed.tail_codes,
         &keyed.word_codes,
         &keyed.stand_codes,
+        &keyed.pair_codes,
     ];
     for (place, table) in placed.iter_mut().zip(tables) {
         if !table.is_empty() {
@@ -164,7 +167,7 @@ pub fn train(
     small(tokens.len())?;
     let runs = trained::replies(tokens, eligible, bos, eos);
     let run_start: Vec<u32> = runs.iter().map(|run| run[0] as u32).collect();
-    let pairs = trained::pairs(tokens, eligible, window, bos);
+    let pairs = trained::pairs(tokens, eligible, window, bos, &keyed.pair_codes);
     let stride = window + limit;
     // Room for every form every turn could have, up to the largest table.
     // Turns share most of their forms, so a longer stream is tried in the
@@ -197,7 +200,7 @@ pub fn train(
             .map_err(cuda)
     };
     let zeros = |words: usize| stream.alloc_zeros::<u32>(words.max(1)).map_err(cuda);
-    let cfg = |row_slots: usize| -> Result<[u32; 21]> {
+    let cfg = |row_slots: usize| -> Result<[u32; 22]> {
         Ok([
             vocabulary,
             small(window)?,
@@ -220,6 +223,7 @@ pub fn train(
             placed[3],
             placed[4],
             placed[5],
+            placed[6],
         ])
     };
     let mut stats = Stats {
@@ -259,6 +263,7 @@ pub fn train(
             .arg(&tokens_gpu)
             .arg(&offsets_gpu)
             .arg(&positions_gpu)
+            .arg(&keyed_gpu)
             .arg(&mut pair_rows_gpu)
             .arg(&pair_count)
             .launch(grid(pairs.keys.len(), 128))

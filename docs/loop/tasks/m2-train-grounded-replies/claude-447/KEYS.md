@@ -287,3 +287,62 @@ a different file for the seven in-order arms and the same bytes for the
 order-free arm, as expected. The read kernel over the GPU-written `hwar` gives
 512 of 512 on `m2-reply512`, `equal` true, 0 prompts whose step words differ,
 words `96db1d40a0f8`, and the one-stand-code control differs on 512 of 512.
+
+## The pair rows read from the trunk (owner: "Pair rows next")
+
+Written before any build, test or run on wick.
+
+The pair rows of the ladder (INVENTORY item 7) are addressed by the two tokens
+before a place, each a token id, and the copy read beside them compares the
+same two token ids. Two new key marks move both to the trunk: `p` (64) codes
+each of the two tokens as `rest` codes one token (for `frame+frame` its frame,
+287 codes for 4,096 tokens), `q` (128) by its trunk address (4,008 codes); not
+both. A row's address is the product of the primes of the two codes, the copy
+read looks for the latest earlier place where the two codes stood, and what a
+row or the copy read names is still a token id (INVENTORY item 4). Codes are
+refused on a ladder with a suffix order above the pair, which M2's reader does
+not have.
+
+The same table goes to the kernels as a seventh trunk table (`pair_codes`):
+the read kernel's ladder step, and in the train kernels the pair groups, the
+pair kernel's copy read and the ladder step of the empty-read pass.
+
+The panel cannot show this by itself: on `m2-reply512` no prompt reads the
+ladder (0 ladder steps in rows 103 to 105, the pair-trust control differs on 0
+prompts). So `reader-gpu` gains a read of the ladder alone: the same kernel
+over the tables with every held row gone, so every place is a ladder step,
+against the host ladder's reply to the same prompt, with the pair trust
+swapped as one control and, where the pair is coded, one pair code for every
+id as another.
+
+Arms, `frame+frame`, on the M2 stream and `m2-reply512`: `hwarq`, `hwarp`,
+`q` alone, `p` alone; checks `hwar` and the token reader.
+
+Expected:
+
+| what | expected |
+|---|---|
+| conjunction tests on wick | 94 pass (93 and one new) |
+| `hwar` saved again | the file of row 104, `eb0b7ac9abc8` |
+| replies, every arm, host and GPU | 512 of 512, `equal` true, 0 prompts whose step words differ. Less sure of `hwarp` and `p`: the ladder answers the empty-read pass of TRAIN, so a ladder that merges most tokens can change which held rows are written; 480 to 512 |
+| pair rows saved | `q` and `hwarq` a little fewer than the token pair rows (42 TRAIN tokens share an address); `p` and `hwarp` far fewer, under 82,369 (287 squared) |
+| ladder alone, GPU against the host ladder | 0 prompts differ, for every file |
+| ladder alone, exact of 512 | low for every file, 0 to 64; `q` within 16 prompts of the token reader's replies; `p` differs from them on most prompts and is right on no more |
+| ladder-alone controls | one pair code for every id differs on more than 400 prompts where the pair is coded; the trust swap differs on at least one |
+| GPU train of `hwarq` and `hwarp` | the GPU reader's bytes are the host file, the same on a second run, the last-first control another file |
+
+How sure I am: the kernels pass a C++ syntax check on the laptop and the Rust
+type-checks against a stub compiler; nothing has run. The change follows the
+stand table of row 104, so I rate both GPU trains matching on the first run as
+more likely than not, about three in five. The ladder-alone counts are guesses:
+I have never read the ladder alone on this panel. A read of the bare tables
+that the kernel refuses or that differs from the host ladder is a fault of
+mine and is reported as one.
+
+Not shown by a pass: the panel does not read the ladder, so 512 of 512 says
+only that the coded pair rows did no harm there; the ladder-alone read is a
+development count on the same panel and no milestone number; a headline needs
+a decision card and a fresh draw; a reply's ids, a slot's token and a
+pointer's value compare in training are still token ids; why the tail read
+from the frame ends replies early is still not traced; the native-space check
+was not run; same-lab work.
