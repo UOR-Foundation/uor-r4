@@ -36,6 +36,20 @@ All three ending locators produced zero correct and reversed flips on TRAIN's 25
 
 The next discriminating fit would use the opposing matched TRAIN prompt directly in its medoid objective. An occurrence shared by the two prompts should contribute zero separation. Require distinct stop/continue points and strict two-sided switches on whole-family-excluded TRAIN pairs before freezing another held experiment. This keeps serving on a single prompt and tests whether the fit or support can produce discriminative points before testing another location rule.
 
+## Native support before medoid scoring
+
+A [read-only counter](src/bin/ending-support.rs) joined the archived masked width-three projection words to horizon pairs by ID. All 128 pairs have the same window count on both members. The table counts pairs whose members differ at one or more matching window offsets.
+
+| Family | Opposite horizon pairs | Rightmost 8 | Leftmost 8 | All starts |
+| --- | ---: | ---: | ---: | ---: |
+| Catalogue | 32 | 32 | 0 | 32 |
+| Noticeboard | 32 | 0 | 0 | 32 |
+| Placard | 32 | 32 | 0 | 32 |
+| Rehearsal | 32 | 32 | 0 | 32 |
+| **Total** | **128** | **96** | **0** | **128** |
+
+Every differing pair still differed after sorting its windows and after deduplicating them. A minimum over candidate distances is insensitive to order or duplicate multiplicity. The right-edge support therefore exposes a difference for 96 pairs, but receives identical input on all 32 noticeboard pairs. The full support exposes a difference on every pair. The identical fitted stop and continue points explain why these available differences produced no strict selection. Different window sets alone do not establish that a single pair of distinct medoids will separate the two targets.
+
 ## Wick receipts
 
 All paths are relative to `/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-window-pair-ending/diagnosis-v1/`. The [origin utility](src/main.rs) and [pair reduction](ranks.jq) read archived evidence. They perform no model training or writer evaluation.
@@ -45,3 +59,4 @@ All paths are relative to `/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-windo
 | `origins.json` | `a497e2073f3c46dad12dcef6ad50883df49d7353373a061c6a404a81d39eae55` |
 | `train-ranks-v3.json` | `dcb2c316f50bbe911b326ff1057e1303df75efce1454f353db477915450cc83f` |
 | `held-ranks-v2.json` | `03ee7b5690954ea03c696cbccd10e984042a42d75fdb620401a279ffb1b4019c` |
+| `ending-support-v2.json` | `9004b5af16a695e4ac1fd928145c7b32c007e5fef5bf5c406062b220bec05d69` |
