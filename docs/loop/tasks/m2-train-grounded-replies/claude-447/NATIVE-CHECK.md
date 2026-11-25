@@ -849,3 +849,51 @@ Negatives known before the read: the trace says what named the wrong id,
 not what the right slot would have been; development panels read many
 times, no reply count of a reader is claimed; the host is taken as equal to
 the GPU on row 112's evidence; one reader.
+
+### Where the s, swapped and untold replies go wrong: result
+
+Run `runs/c447/late1` on wick (conjunction-probe-v91 `0598b09a120e`,
+`reader-replies`, limit 48, host only, no build). `hwarq` `d00b5e4a1965`
+beside trunk tables `05df76adf882`. The first place where a reply leaves
+its reference, counted with `runs/c447/late1/late.jq`.
+
+| panel | exact of 512 | first wrong place (replies) | named there by (replies) |
+|---|---|---|---|
+| blind same | 512 | none | none |
+| third same | 512 | none | none |
+| blind s | 19 | place 3: 450; 0: 40; 7, 11, 13: 1 each | own token 366; own pointer 84; "empty read" 40; ladder 3 |
+| third s | 41 | 3: 400; 0: 36; 2: 25; 9: 4; 7: 3; 8: 2; 4: 1 | own token 325; own pointer 100; "empty read" 36; ladder 10 |
+| blind swapped | 0 | 3: 512 | shared next 358; own copy 116; own next 22; own pointer 14; own token 2 |
+| third swapped | 0 | 3: 480; 4: 32 | shared next 344; own copy 116; own next 36; own pointer 14; own token 2 |
+| blind untold | 0 | 3: 472; 0: 40 | own token 388; own pointer 84; "empty read" 40 |
+| third untold | 0 | 3: 472; 0: 40 | own token 388; own pointer 84; "empty read" 40 |
+
+Places count from 0. Almost every departure is a wrong id (blind s 490 of
+493, third s 462 of 471, the other four all); the rest run on past the
+reference's end (3 and 9). None ends early. By question: the "empty read"
+replies are all `home` questions; the pointer slots on s and untold are
+`job` questions but for 25 on third s; on swapped the copy and pointer
+slots are all `job`.
+
+Expectations: 1 held. 2 held on all six panels, on third s barely: a held
+row names the id at the first wrong place on 450 of 493, 425 of 471, 512,
+512, 472 and 472 (the "empty read" places are not counted as a held row).
+3 held on s and untold (a token slot on 366 of 493, 325 of 471, 388 and
+388 of 512) and failed on swapped, where a token slot names 2 of 512 and
+the id is read by a next, copy or pointer slot on 510.
+
+So after the form is met these replies leave the reference at one place,
+the fourth id of the reply (place 3) on 2,786 of the 3,000 replies that are
+not exact, and a held row of the question names the id there. On s and
+untold the row gives a token TRAIN wrote; on swapped it reads an id (next
+or copy) and the id read is not the reference's.
+
+Not traced: what the right slot at place 3 would have been, and which id
+the next and copy slots read on swapped; what the trace's "empty read" at
+place 0 is on 40 `home` replies, where row 117 found a held row answering
+the first place (key_trace's first pass; the two were not reconciled); the
+three panels' construction was not re-read, so what place 3 holds in the
+reference (I take it to be where the told value starts) is my reading and
+not checked. One reader. Development panels read many times; no reply
+count of a reader is claimed beyond the counts of rows 111 and 112, which
+these repeat.

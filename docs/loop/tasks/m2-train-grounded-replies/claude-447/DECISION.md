@@ -184,3 +184,11 @@ the same, s, swapped and untold panels every prompt is read under forms
 with rows. So the empty forms cost the candidate only where the question is
 reworded, and what the s, swapped and untold panels lose is lost after the
 form is met. Development panels; first place only. [claude]
+
+After the owner's "Trace later places" (row 118), no line above was changed.
+For the approver, not reviewed: on the s, swapped and untold panels the
+candidate's replies leave the reference at the fourth id of the reply on
+2,786 of 3,000, and a held row of the question names the wrong id there: a
+token TRAIN wrote on s and untold, an id read by a next or copy slot on
+swapped. What the right slot would have been is not traced. Development
+panels; the exact counts repeat rows 111 and 112. [claude]
