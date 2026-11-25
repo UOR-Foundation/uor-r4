@@ -63,9 +63,15 @@ pub enum Admission {
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq)]
 pub struct Span {
     pub role: Role,
+    pub fact: String,
+    pub value: String,
     pub source: u32,
     pub period: u32,
     pub rival: u32,
+    pub source_start: usize,
+    pub source_period: usize,
+    pub rival_offset: usize,
+    pub decoy_offsets: Vec<usize>,
     pub rival_next_id: u32,
     pub output_start: usize,
     pub opener: Vec<u32>,
@@ -261,40 +267,88 @@ impl Source {
                 .delimiters
                 .frame(row.prompt_ids.clone(), row.user_start, row.user_end);
             frame.validate(self.roots.len())?;
-            validate_source(row, &frame.turn(), self.reader()?)?;
+            validate_source(row, &frame.turn(), &self.codec, second_start)?;
             frames.push(frame);
         }
         Ok(frames)
     }
 }
 
-fn validate_source(row: &Row, turn: &Turn<'_>, reader: &Reader) -> Result<()> {
-    let [first, second] = row.fact_spans.as_slice() else {
-        return Err("new TRAIN requires two authenticated declaration origins".into());
+fn validate_origin(
+    turn: &Turn<'_>,
+    second_start: usize,
+    unit: &Span,
+    rival: &Span,
+    assertion: &[u32],
+    body: &[u32],
+) -> bool {
+    let start = unit.source as usize;
+    let end = unit.period as usize + 1;
+    let Some(assertion_start) = end.checked_sub(assertion.len()) else {
+        return false;
     };
-    if first.role == second.role || first.source == second.source {
-        return Err("new TRAIN declarations alias roles or source addresses".into());
+    let Some(suffix) = turn.prompt.get(second_start..) else {
+        return false;
+    };
+    if body.len() < 3
+        || rival.body.len() < 3
+        || assertion.len() <= body.len()
+        || !assertion.ends_with(body)
+        || body != unit.body
+        || unit.opener.len() != 3
+        || start < turn.user_content.start
+        || start >= end
+        || end > turn.user_content.end
+        || assertion_start < turn.user_content.start
+        || turn.prompt.get(assertion_start..end) != Some(assertion)
+        || turn.prompt.get(start..end) != Some(body)
+        || body.last() != Some(&turn.period)
+        || body[..body.len() - 1].iter().any(|&id| {
+            id == turn.period || id == turn.eos || turn.other_sentence_ends.contains(&id)
+        })
+        || second_start.checked_add(unit.source_start) != Some(start)
+        || second_start.checked_add(unit.source_period) != Some(end - 1)
+        || second_start.checked_add(unit.rival_offset) != Some(unit.rival as usize)
+        || unit.rival != rival.source
+        || body[0] != rival.body[0]
+        || unit.rival_next_id != rival.body[1]
+        || body[1] == rival.body[1]
+        || unit.decoy_offsets != [unit.rival_offset]
+    {
+        return false;
+    }
+    let matching_facts = suffix
+        .windows(assertion.len())
+        .filter(|&ids| ids == assertion)
+        .count();
+    let actual_rivals = suffix
+        .iter()
+        .enumerate()
+        .filter(|&(offset, id)| *id == body[0] && offset != unit.source_start)
+        .map(|(offset, _)| offset);
+    matching_facts == 1 && actual_rivals.eq(unit.decoy_offsets.iter().copied())
+}
+
+fn validate_source(
+    row: &Row,
+    turn: &Turn<'_>,
+    codec: &ByteBpeTokenizer,
+    second_start: usize,
+) -> Result<()> {
+    let [first, second] = row.fact_spans.as_slice() else {
+        return Err("new TRAIN requires two labelled declaration origins".into());
+    };
+    if first.role == second.role || (first.period >= second.source && second.period >= first.source)
+    {
+        return Err("new TRAIN declarations alias roles or physical spans".into());
     }
     for (unit, rival) in [(first, second), (second, first)] {
-        let copy = reader
-            .signatures()
-            .iter()
-            .filter_map(|&signature| turn.resolve(Action::copy(signature)))
-            .filter(|candidate| candidate.source == unit.source && candidate.period == unit.period)
-            .count();
-        let actual = turn
-            .prompt
-            .get(unit.source as usize..=(unit.period as usize));
-        if unit.body.len() < 3
-            || rival.body.len() < 3
-            || copy != 1
-            || unit.body.first() != rival.body.first()
-            || unit.body[1] == rival.body[1]
-            || actual != Some(unit.body.as_slice())
-            || unit.rival != rival.source
-            || unit.rival_next_id != rival.body[1]
-            || unit.body.last() != Some(&turn.period)
-        {
+        let assertion = codec.encode(&format!(" {}", unit.fact));
+        let body = codec.encode(&format!(" {}.", unit.value));
+        // The CUDA witness measures whether the frozen reader can acquire the
+        // labelled source. A valid literal declaration may have a repeated
+        // native signature elsewhere in the same user turn.
+        if !validate_origin(turn, second_start, unit, rival, &assertion, &body) {
             return Err(format!(
                 "{} does not contain the predeclared physical same-ID rival",
                 row.id
@@ -302,7 +356,7 @@ fn validate_source(row: &Row, turn: &Turn<'_>, reader: &Reader) -> Result<()> {
             .into());
         }
     }
-    if row.is_take() {
+    let first_role = if row.is_take() {
         let role = row.first.ok_or("TAKE missing first role")?;
         let category = row.category();
         if category == ABSENT || row.units.len() != 3 + (category % 2) as usize {
@@ -312,36 +366,39 @@ fn validate_source(row: &Row, turn: &Turn<'_>, reader: &Reader) -> Result<()> {
             )
             .into());
         }
-        let mut expected = Vec::new();
-        for (index, unit) in row.units.iter().enumerate() {
-            let expected_role = (role.index() + index as u32) % 2;
-            let facts = if unit.role == first.role {
-                first
-            } else {
-                second
-            };
-            if unit.role.index() != expected_role
-                || unit.output_start != expected.len()
-                || unit.source != facts.source
-                || unit.period != facts.period
-                || unit.body != facts.body
-                || unit.opener != facts.opener
-            {
-                return Err(format!("{} supplied mismatched phase output units", row.id).into());
-            }
-            expected.extend(&unit.opener);
-            expected.extend(&unit.body);
+        Some(role)
+    } else {
+        if row.first.is_some() || row.remaining.is_some() {
+            return Err("DEFER cannot supply supervised route or horizon".into());
         }
+        None
+    };
+    let mut expected = Vec::new();
+    for (index, unit) in row.units.iter().enumerate() {
+        let mut facts = if unit.role == first.role {
+            first
+        } else {
+            second
+        }
+        .clone();
+        facts.output_start = expected.len();
+        if first_role.is_some_and(|role| unit.role.index() != (role.index() + index as u32) % 2)
+            || unit != &facts
+        {
+            return Err(format!("{} supplied mismatched phase output units", row.id).into());
+        }
+        expected.extend(&unit.opener);
+        expected.extend(&unit.body);
+    }
+    if !row.units.is_empty() {
         expected.push(turn.eos);
-        if row.expected != expected {
-            return Err(format!(
-                "{} complete expected stream disagrees with copy units",
-                row.id
-            )
-            .into());
-        }
-    } else if row.first.is_some() || row.remaining.is_some() {
-        return Err("DEFER cannot supply supervised route or horizon".into());
+    }
+    if row.expected != expected {
+        return Err(format!(
+            "{} complete expected stream disagrees with copy units",
+            row.id
+        )
+        .into());
     }
     Ok(())
 }
@@ -572,5 +629,94 @@ pub fn policy(anchors: &[Anchor; 4], banks: [Bank; 5]) -> Policy {
             },
         ],
         routes: anchors.iter().map(|a| Route { key: a.key }).collect(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn literal_declarations_survive_a_repeated_native_signature() {
+        let turn = Turn {
+            prompt: &[99, 2, 3, 6, 7, 9, 4, 5, 6, 8, 9, 2, 3, 10, 9],
+            user_content: 1..15,
+            period: 9,
+            other_sentence_ends: [13, 14],
+            eos: 1,
+        };
+        let job = Span {
+            role: Role::Job,
+            fact: String::new(),
+            value: String::new(),
+            source: 3,
+            period: 5,
+            rival: 8,
+            source_start: 2,
+            source_period: 4,
+            rival_offset: 7,
+            decoy_offsets: vec![7],
+            rival_next_id: 8,
+            output_start: 0,
+            opener: vec![11, 2, 3],
+            body: vec![6, 7, 9],
+        };
+        let home = Span {
+            role: Role::Home,
+            source: 8,
+            period: 10,
+            rival: 3,
+            source_start: 7,
+            source_period: 9,
+            rival_offset: 2,
+            decoy_offsets: vec![2],
+            rival_next_id: 7,
+            opener: vec![12, 4, 5],
+            body: vec![6, 8, 9],
+            ..job.clone()
+        };
+        assert!(turn.resolve(Action::copy([2, 3])).is_none());
+        assert!(validate_origin(
+            &turn,
+            1,
+            &job,
+            &home,
+            &[2, 3, 6, 7, 9],
+            &job.body
+        ));
+        assert!(validate_origin(
+            &turn,
+            1,
+            &home,
+            &job,
+            &[4, 5, 6, 8, 9],
+            &home.body
+        ));
+
+        let forged = Span {
+            rival: 13,
+            rival_offset: 12,
+            ..job.clone()
+        };
+        assert!(!validate_origin(
+            &turn,
+            1,
+            &forged,
+            &home,
+            &[2, 3, 6, 7, 9],
+            &job.body
+        ));
+        let outside = Turn {
+            user_content: 2..15,
+            ..turn
+        };
+        assert!(!validate_origin(
+            &outside,
+            1,
+            &job,
+            &home,
+            &[2, 3, 6, 7, 9],
+            &job.body
+        ));
     }
 }
