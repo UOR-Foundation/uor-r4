@@ -1,0 +1,69 @@
+{
+  "captures": 1088,
+  "reached_turns": 2172,
+  "unreached_turns": 4,
+  "learned_steps": 37203,
+  "fallback_turns": 1172,
+  "arms": [
+    {
+      "artifact_sha256": "455171569986e5a5271244b68bc548b765638ab1b9d10a59870255b5e6e5ae8e",
+      "captured": 512,
+      "reached_turns": 1024,
+      "unreached_turns": 0,
+      "learned_steps": 19166,
+      "fallback_turns": 512,
+      "trace_sha256": "de84f0e0183e954d44e5275dc86e7193d75e36c0879b53f1b9f1649900b540e7",
+      "learned_admission": false
+    },
+    {
+      "artifact_sha256": "455171569986e5a5271244b68bc548b765638ab1b9d10a59870255b5e6e5ae8e",
+      "captured": 16,
+      "reached_turns": 28,
+      "unreached_turns": 4,
+      "learned_steps": 346,
+      "fallback_turns": 12,
+      "trace_sha256": "95af4bfe9a2e094b7c6183568089f9e73cac14e08b32fa39e6cdbf89170dc17c",
+      "learned_admission": false
+    },
+    {
+      "artifact_sha256": "455171569986e5a5271244b68bc548b765638ab1b9d10a59870255b5e6e5ae8e",
+      "captured": 16,
+      "reached_turns": 32,
+      "unreached_turns": 0,
+      "learned_steps": 712,
+      "fallback_turns": 16,
+      "trace_sha256": "216bc043ab2a50e0f898b549cd3bd674fa8aafd562d27625e4d25d87ea8b6877",
+      "learned_admission": false
+    },
+    {
+      "artifact_sha256": "b3c1f532feb39f7eacd6dd34c970ec81a4d5cc86be39e92b30dc6608a42f753b",
+      "captured": 512,
+      "reached_turns": 1024,
+      "unreached_turns": 0,
+      "learned_steps": 16267,
+      "fallback_turns": 584,
+      "trace_sha256": "c285d13d3a323a56821cb38494a23d55c48ffc3e11b76cf5127793118b3327e6",
+      "learned_admission": true
+    },
+    {
+      "artifact_sha256": "b3c1f532feb39f7eacd6dd34c970ec81a4d5cc86be39e92b30dc6608a42f753b",
+      "captured": 16,
+      "reached_turns": 32,
+      "unreached_turns": 0,
+      "learned_steps": 0,
+      "fallback_turns": 32,
+      "trace_sha256": "e6072c0a3c466b3f348e414e0fc41fb6a9922133bb9f9e35887f636b13a477de",
+      "learned_admission": true
+    },
+    {
+      "artifact_sha256": "b3c1f532feb39f7eacd6dd34c970ec81a4d5cc86be39e92b30dc6608a42f753b",
+      "captured": 16,
+      "reached_turns": 32,
+      "unreached_turns": 0,
+      "learned_steps": 712,
+      "fallback_turns": 16,
+      "trace_sha256": "a712a36025626c0fc9d4bd1ec1f4a306240b61baf8f8926015c9927ce168ed45",
+      "learned_admission": true
+    }
+  ]
+}

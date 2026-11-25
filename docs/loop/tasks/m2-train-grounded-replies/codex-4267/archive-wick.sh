@@ -28,6 +28,7 @@ seal)
     cp -al "$run/delivery" "$data/delivery"
     cp -al "$run/launches" "$data/launches"
     cp -al "$run/panel/signed-stock-client-check-v1" "$data/stock-client-check"
+    cp -al "$run/held-readback-v1" "$data/independent-readback"
     cp -al "$fit" "$data/fit"
     cp -al "$finite" "$data/finite"
     cp -al "$instrument" "$data/instrument"

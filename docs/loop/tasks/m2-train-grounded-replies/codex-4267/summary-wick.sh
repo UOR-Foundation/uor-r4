@@ -27,7 +27,7 @@ for arm in stock original legacy legacy-admit; do
          first_exact:.first.exact,returned_exact:.returned.exact,retries};
       [$rows[0][]|select(.expected_admission=="take")] as $yes |
       [$rows[0][]|select(.expected_admission=="defer")] as $no |
-      {arm,positive:$moves[0].work_after,negative_issued:($no|length),
+      {arm:$arm,positive:$moves[0].work_after,negative_issued:($no|length),
        horizon_pairs:paired($yes;"pair"),role_pairs:paired($yes;"role_pair"),
        fourth_eos_all_cursors:count($yes;.returned.exact_authenticated and .returned.units[3].cursor_through_period==true),
        authenticated_third:count($yes;.returned.decision.eligible and .returned.decision.verified_period),
