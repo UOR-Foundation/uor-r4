@@ -1,0 +1,8 @@
+180555ce46ff1fa09022cee20d145b2b2cda75824b7131547a5021e46294b1a2  crates/uor-r4-discrete/src/conjunction.rs
+529215163a33eef7af4753dd877906ef3b44c05c2ed99e451c203c20575baeab  crates/uor-r4-discrete/src/conjunction/ordinary.rs
+3e928734f8eb9258d83a65664fc202fc6220eeda04043d08ea1ed37ab776af3b  crates/uor-r4-discrete/src/conjunction/ordinary_role.rs
+c86a60ae236aca2e82bef616427f483a834dd6a51e17c2e107c88e35669cae27  crates/uor-r4-discrete/src/conjunction/ordinary_cursor.rs
+76844938ec2cd2ca1c278ea62584f70a87c6d36e1a7e556acb282e9f472b0844  crates/uor-r4-discrete/src/conjunction/saved.rs
+661b341cabc80135e45e058ca503532c948e4920ebf52d1acea5f2d53a36bfdd  crates/uor-r4-integer/src/bin/uor-chat.rs
+f6d518f6b4d7b3eeed8f57576c3d41a18451cadb9efa1b2755edda011ce6cc71  crates/uor-r4-integer/src/discrete_d11/question_reader.rs
+7047c2323dd7c9277732adbf2899578af5661187451c7210d6af5fc17fab5b30  crates/uor-r4-tokenizer/src/dialogue.rs

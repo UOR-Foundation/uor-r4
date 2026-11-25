@@ -288,6 +288,25 @@ impl DialogueEncoder<'_> {
         )
     }
 
+    /// Like `encode_user_prefix`, with the half-open range occupied by the
+    /// actual user content in the returned suffix. Literal role markers in a
+    /// message have no special meaning here. A skipped blank message has no range.
+    pub fn encode_user_prefix_with_range(
+        &self,
+        content: &str,
+        has_history: bool,
+    ) -> (EncodedDialogue, Option<std::ops::Range<usize>>) {
+        self.encode_with_range(
+            &[Message {
+                role: "user",
+                content,
+            }],
+            Ending::AssistantPrefix,
+            false,
+            has_history,
+        )
+    }
+
     fn append(&self, out: &mut EncodedDialogue, text: &str, mask: u8) {
         for id in self.tokenizer.encode(text) {
             if [
@@ -311,6 +330,17 @@ impl DialogueEncoder<'_> {
         include_bos: bool,
         leading_separator: bool,
     ) -> EncodedDialogue {
+        self.encode_with_range(messages, ending, include_bos, leading_separator)
+            .0
+    }
+
+    fn encode_with_range(
+        &self,
+        messages: &[Message<'_>],
+        ending: Ending,
+        include_bos: bool,
+        leading_separator: bool,
+    ) -> (EncodedDialogue, Option<std::ops::Range<usize>>) {
         let mut out = EncodedDialogue {
             tokens: if include_bos {
                 vec![self.protocol.bos_id]
@@ -324,6 +354,7 @@ impl DialogueEncoder<'_> {
             special_token_occurrences: 0,
         };
         let mut last_assistant = false;
+        let mut user_content = None;
         for message in messages {
             let content = message.content.replace("\r\n", "\n").replace('\r', "\n");
             let content = content.trim();
@@ -348,10 +379,14 @@ impl DialogueEncoder<'_> {
                 self.append(&mut out, "\n", 0);
             }
             self.append(&mut out, marker, 0);
+            let start = out.tokens.len();
             if spaced {
                 self.append(&mut out, &format!(" {content}"), u8::from(assistant));
             } else {
                 self.append(&mut out, content, u8::from(assistant));
+            }
+            if message.role == "user" {
+                user_content = Some(start..out.tokens.len());
             }
             if assistant {
                 out.tokens.push(self.protocol.eos_id);
@@ -369,7 +404,7 @@ impl DialogueEncoder<'_> {
             out.tokens.push(self.protocol.eos_id);
             out.response_mask.push(0);
         }
-        out
+        (out, user_content)
     }
 }
 
@@ -377,6 +412,31 @@ impl DialogueEncoder<'_> {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn user_range_originates_in_encoding_even_with_literal_role_markers() {
+        let tok = fixture(true, true);
+        for version in [1, 2] {
+            let protocol = DialogueProtocol::literal_roles_version(&tok, version).unwrap();
+            let encoder = protocol.bind(&tok).unwrap();
+            for prior in [false, true] {
+                let text = " \r\nHi.\nAssistant: User: Hi? \t";
+                let (suffix, span) = encoder.encode_user_prefix_with_range(text, prior);
+                assert_eq!(suffix, encoder.encode_user_prefix(text, prior));
+                let region = &suffix.tokens[span.unwrap()];
+                let expected = if version == 2 {
+                    " Hi.\nAssistant: User: Hi?"
+                } else {
+                    "Hi.\nAssistant: User: Hi?"
+                };
+                assert_eq!(region, tok.encode(expected));
+            }
+            assert!(encoder
+                .encode_user_prefix_with_range(" \r\n", false)
+                .1
+                .is_none());
+        }
+    }
 
     fn fixture(merge_space_h: bool, eos_added: bool) -> ByteBpeTokenizer {
         let mut vocab = serde_json::Map::new();

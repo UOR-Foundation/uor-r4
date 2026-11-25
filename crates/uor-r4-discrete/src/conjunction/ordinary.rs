@@ -11,6 +11,90 @@ pub enum ReaderSelection {
     #[default]
     Saved,
     PairAgreement,
+    QuestionRole,
+    ValueCursor,
+    QuestionRoleAndCursor,
+}
+
+impl ReaderSelection {
+    pub fn with_role(self) -> Self {
+        if self.uses_cursor() {
+            Self::QuestionRoleAndCursor
+        } else {
+            Self::QuestionRole
+        }
+    }
+
+    pub fn with_cursor(self) -> Self {
+        if self.uses_role() {
+            Self::QuestionRoleAndCursor
+        } else {
+            Self::ValueCursor
+        }
+    }
+
+    pub fn needs_turn(self) -> bool {
+        self.uses_role() || self.uses_cursor()
+    }
+
+    fn uses_role(self) -> bool {
+        matches!(self, Self::QuestionRole | Self::QuestionRoleAndCursor)
+    }
+
+    fn uses_cursor(self) -> bool {
+        matches!(self, Self::ValueCursor | Self::QuestionRoleAndCursor)
+    }
+}
+
+/// Boundaries of the current user message on the actual encoded tape. The
+/// tokenizer supplies the three sentence delimiters. No fact address or
+/// semantic role is a field of this input.
+#[derive(Clone, Debug)]
+pub struct ReaderTurn {
+    pub user_content: std::ops::Range<usize>,
+    pub period: u32,
+    /// Question mark followed by exclamation mark.
+    pub other_sentence_ends: [u32; 2],
+}
+
+impl ReaderTurn {
+    fn acquire_role(
+        &self,
+        asked: &Asked,
+        ladder: &Ladder,
+        prompt: &[u32],
+        forms: &[u32],
+    ) -> Option<ordinary_role::RoleAcquisition> {
+        let content = prompt.get(self.user_content.clone())?;
+        let (&last, preceding) = content.split_last()?;
+        if last != self.other_sentence_ends[0] {
+            return None;
+        }
+        let mut declarations = Vec::new();
+        let mut start = self.user_content.start;
+        for (offset, &id) in preceding.iter().enumerate() {
+            let end = self.user_content.start + offset;
+            if id == self.period || self.other_sentence_ends.contains(&id) {
+                if id == self.period && start < end {
+                    declarations.push(start..end);
+                }
+                start = end + 1;
+            }
+        }
+        let question = start..self.user_content.end - 1;
+        if question.is_empty() {
+            return None;
+        }
+        ordinary_role::acquire(
+            asked,
+            ladder,
+            prompt,
+            forms,
+            self.user_content.clone(),
+            &declarations,
+            question,
+        )
+    }
 }
 
 /// A generated reply and its optional ordinary decode record.
@@ -23,6 +107,8 @@ pub struct ReaderReply {
 #[derive(Default)]
 pub(super) struct Recording<'a> {
     pub selection: ReaderSelection,
+    pub opening_forms: Option<&'a [u32]>,
+    pub cursor_input: Option<&'a ordinary_cursor::CursorInput<'a>>,
     pub words: Option<&'a mut Vec<u32>>,
     pub steps: Option<&'a mut Vec<Value>>,
 }
@@ -35,6 +121,7 @@ impl Asked {
         limit: usize,
         selection: ReaderSelection,
         observe: bool,
+        turn: Option<&ReaderTurn>,
     ) -> ReaderReply {
         if selection == ReaderSelection::Saved && !observe {
             return ReaderReply {
@@ -42,65 +129,89 @@ impl Asked {
                 trace: None,
             };
         }
-        let forms = self.read_under(prompt, prompt.len());
+        let native_forms = self.read_under(prompt, prompt.len());
+        let acquired = turn
+            .filter(|_| selection.uses_role())
+            .and_then(|frame| frame.acquire_role(self, ladder, prompt, &native_forms));
+        let forms = acquired
+            .as_ref()
+            .map_or(native_forms.as_slice(), |read| read.forms.as_slice());
+        let opening_forms = acquired.as_ref().map(|read| read.opening_forms.as_slice());
+        let cursor_input =
+            turn.filter(|_| selection.uses_cursor())
+                .map(|frame| ordinary_cursor::CursorInput {
+                    user_content: frame.user_content.clone(),
+                    period: frame.period,
+                    other_sentence_ends: &frame.other_sentence_ends,
+                });
         let mut first = Vec::new();
         let mut retry = Vec::new();
-        let (tokens, missed) = if forms.is_empty() {
-            let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);
-            if observe {
-                let mut prefix = prompt.to_vec();
-                for &token in &reply {
-                    let at = self.place(&self.stand, &prefix, prompt.len(), None);
-                    let mut words = Vec::new();
-                    no_form_words(&mut words, token);
-                    first.push(json!({
-                        "words": words,
-                        "ladder": ladder_observation(ladder, &at),
-                    }));
-                    prefix.push(token);
+        let (tokens, missed) =
+            if forms.is_empty() && opening_forms.is_none_or(|forms| forms.is_empty()) {
+                let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);
+                if observe {
+                    let mut prefix = prompt.to_vec();
+                    for &token in &reply {
+                        let at = self.place(&self.stand, &prefix, prompt.len(), None);
+                        let mut words = Vec::new();
+                        no_form_words(&mut words, token);
+                        first.push(json!({
+                            "words": words,
+                            "ladder": ladder_observation(ladder, &at),
+                        }));
+                        prefix.push(token);
+                    }
                 }
-            }
-            (reply, false)
-        } else {
-            let (reply, _, missed) = self.generate_selected(
-                ladder,
-                &forms,
-                prompt,
-                limit,
-                false,
-                Recording {
-                    selection,
-                    words: None,
-                    steps: observe.then_some(&mut first),
-                },
-            );
-            if missed {
-                let (reply, _, _) = self.generate_selected(
+                (reply, false)
+            } else {
+                let (reply, _, missed) = self.generate_selected(
                     ladder,
-                    &forms,
+                    forms,
                     prompt,
                     limit,
-                    true,
+                    false,
                     Recording {
                         selection,
+                        opening_forms,
+                        cursor_input: cursor_input.as_ref(),
                         words: None,
-                        steps: observe.then_some(&mut retry),
+                        steps: observe.then_some(&mut first),
                     },
                 );
-                (reply, true)
-            } else {
-                (reply, false)
-            }
-        };
+                if missed {
+                    let (reply, _, _) = self.generate_selected(
+                        ladder,
+                        forms,
+                        prompt,
+                        limit,
+                        true,
+                        Recording {
+                            selection,
+                            opening_forms,
+                            cursor_input: cursor_input.as_ref(),
+                            words: None,
+                            steps: observe.then_some(&mut retry),
+                        },
+                    );
+                    (reply, true)
+                } else {
+                    (reply, false)
+                }
+            };
         let trace = observe.then(|| {
-            json!({
+            let mut trace = json!({
                 "schema": "uor-r4.question-reader-trace/1",
                 "selection": selection,
                 "reads": self.stand.reads,
                 "forms": forms,
                 "first": first,
                 "retry": missed.then_some(retry),
-            })
+            });
+            if selection.uses_role() {
+                trace["native_forms"] = json!(native_forms);
+                trace["role_acquisition"] = json!(acquired);
+            }
+            trace
         });
         ReaderReply { tokens, trace }
     }

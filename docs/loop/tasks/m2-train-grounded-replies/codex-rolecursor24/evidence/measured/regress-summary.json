@@ -1,0 +1,1082 @@
+{
+  "issued": 16,
+  "overall": [
+    {
+      "arm": "baseline",
+      "n": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "retries": 12,
+      "retry_steps": 127,
+      "acquired_forms": 0,
+      "paired_openings": 0,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "kept_exact",
+          "n": 16
+        }
+      ],
+      "first": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      },
+      "returned": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "arm": "role_only",
+      "n": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "retries": 12,
+      "retry_steps": 127,
+      "acquired_forms": 12,
+      "paired_openings": 0,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "kept_exact",
+          "n": 16
+        }
+      ],
+      "first": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      },
+      "returned": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "arm": "cursor_only",
+      "n": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "retries": 12,
+      "retry_steps": 127,
+      "acquired_forms": 0,
+      "paired_openings": 0,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "kept_exact",
+          "n": 16
+        }
+      ],
+      "first": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      },
+      "returned": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      }
+    },
+    {
+      "arm": "combined",
+      "n": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "retries": 12,
+      "retry_steps": 127,
+      "acquired_forms": 12,
+      "paired_openings": 0,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "kept_exact",
+          "n": 16
+        }
+      ],
+      "first": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      },
+      "returned": {
+        "exact": 16,
+        "starts": 0,
+        "named_entry": 0,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 0,
+        "steps": 159,
+        "wrong_offsets": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ]
+      }
+    }
+  ],
+  "by_wording_and_role": [
+    {
+      "wording": null,
+      "role": "home",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 4,
+          "reached": 4,
+          "genuine_history": 4,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 4
+            }
+          ],
+          "first": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 4,
+          "reached": 4,
+          "genuine_history": 4,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 4
+            }
+          ],
+          "first": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 4,
+          "reached": 4,
+          "genuine_history": 4,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 4
+            }
+          ],
+          "first": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 4,
+          "reached": 4,
+          "genuine_history": 4,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 4
+            }
+          ],
+          "first": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          },
+          "returned": {
+            "exact": 4,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 32,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": null,
+      "role": "job",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 12,
+          "reached": 12,
+          "genuine_history": 12,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 12
+            }
+          ],
+          "first": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          },
+          "returned": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 12,
+          "reached": 12,
+          "genuine_history": 12,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 12,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 12
+            }
+          ],
+          "first": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          },
+          "returned": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 12,
+          "reached": 12,
+          "genuine_history": 12,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 12
+            }
+          ],
+          "first": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          },
+          "returned": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 12,
+          "reached": 12,
+          "genuine_history": 12,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 12,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 12
+            }
+          ],
+          "first": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          },
+          "returned": {
+            "exact": 12,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 127,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 12
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 12
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "by_style": [
+    {
+      "style": null,
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 12,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 12,
+          "retry_steps": 127,
+          "acquired_forms": 12,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "kept_exact",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 16,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 159,
+            "wrong_offsets": [
+              {
+                "value": null,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

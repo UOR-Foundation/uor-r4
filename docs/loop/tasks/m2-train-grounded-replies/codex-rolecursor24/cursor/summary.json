@@ -1,0 +1,34 @@
+{
+  "issued": 64,
+  "full_exact": 0,
+  "retried": 64,
+  "stops": {
+    "max_tokens": 64
+  },
+  "predecessor_stall": 48,
+  "predecessor_reversal": 16,
+  "first": {
+    "named": 64,
+    "copy": 64,
+    "released": 64,
+    "following_writer": 64,
+    "elapsed_steps": 1400,
+    "first_error": {
+      "11": 24,
+      "12": 32,
+      "14": 8
+    }
+  },
+  "returned": {
+    "named": 64,
+    "copy": 64,
+    "released": 64,
+    "following_writer": 64,
+    "elapsed_steps": 3072,
+    "first_error": {
+      "8": 24,
+      "9": 32,
+      "11": 8
+    }
+  }
+}

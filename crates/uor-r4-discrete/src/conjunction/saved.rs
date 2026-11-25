@@ -405,8 +405,20 @@ impl Reader {
         selection: super::ReaderSelection,
         observe: bool,
     ) -> super::ReaderReply {
+        self.reply_on_turn(prompt, limit, selection, observe, None)
+    }
+
+    /// The same read with user-content coordinates from dialogue serialization.
+    pub fn reply_on_turn(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: super::ReaderSelection,
+        observe: bool,
+        turn: Option<&super::ReaderTurn>,
+    ) -> super::ReaderReply {
         self.asked
-            .reply_selected(&self.ladder, prompt, limit, selection, observe)
+            .reply_selected(&self.ladder, prompt, limit, selection, observe, turn)
     }
 
     /// As [`Reader::reply`], with what named each token.

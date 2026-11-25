@@ -1,0 +1,3955 @@
+{
+  "issued": 128,
+  "overall": [
+    {
+      "arm": "baseline",
+      "n": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "retries": 128,
+      "retry_steps": 4294,
+      "acquired_forms": 0,
+      "paired_openings": 0,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "same_offset",
+          "n": 128
+        }
+      ],
+      "first": {
+        "exact": 0,
+        "starts": 48,
+        "named_entry": 16,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 32,
+        "full_body_then_missed_eos": 16,
+        "steps": 3569,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 64
+          },
+          {
+            "value": 2,
+            "n": 16
+          },
+          {
+            "value": 3,
+            "n": 16
+          },
+          {
+            "value": 7,
+            "n": 2
+          },
+          {
+            "value": 8,
+            "n": 8
+          },
+          {
+            "value": 9,
+            "n": 12
+          },
+          {
+            "value": 10,
+            "n": 6
+          },
+          {
+            "value": 11,
+            "n": 2
+          },
+          {
+            "value": 12,
+            "n": 2
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 80
+          },
+          {
+            "value": "max_tokens",
+            "n": 48
+          }
+        ]
+      },
+      "returned": {
+        "exact": 0,
+        "starts": 64,
+        "named_entry": 32,
+        "through_period": 16,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 16,
+        "value_reversals": 0,
+        "first_false_transfer": 16,
+        "full_body_then_missed_eos": 32,
+        "steps": 4294,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 64
+          },
+          {
+            "value": 3,
+            "n": 16
+          },
+          {
+            "value": 4,
+            "n": 16
+          },
+          {
+            "value": 8,
+            "n": 4
+          },
+          {
+            "value": 9,
+            "n": 12
+          },
+          {
+            "value": 10,
+            "n": 12
+          },
+          {
+            "value": 12,
+            "n": 4
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 64
+          },
+          {
+            "value": "max_tokens",
+            "n": 64
+          }
+        ]
+      }
+    },
+    {
+      "arm": "role_only",
+      "n": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "retries": 92,
+      "retry_steps": 2730,
+      "acquired_forms": 84,
+      "paired_openings": 36,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "later",
+          "n": 36
+        },
+        {
+          "value": "same_offset",
+          "n": 92
+        }
+      ],
+      "first": {
+        "exact": 0,
+        "starts": 84,
+        "named_entry": 16,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 32,
+        "full_body_then_missed_eos": 48,
+        "steps": 3593,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 28
+          },
+          {
+            "value": 2,
+            "n": 16
+          },
+          {
+            "value": 3,
+            "n": 20
+          },
+          {
+            "value": 7,
+            "n": 2
+          },
+          {
+            "value": 8,
+            "n": 12
+          },
+          {
+            "value": 9,
+            "n": 24
+          },
+          {
+            "value": 10,
+            "n": 18
+          },
+          {
+            "value": 11,
+            "n": 2
+          },
+          {
+            "value": 12,
+            "n": 6
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 80
+          },
+          {
+            "value": "max_tokens",
+            "n": 48
+          }
+        ]
+      },
+      "returned": {
+        "exact": 0,
+        "starts": 100,
+        "named_entry": 32,
+        "through_period": 16,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 16,
+        "value_reversals": 0,
+        "first_false_transfer": 16,
+        "full_body_then_missed_eos": 64,
+        "steps": 4318,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 28
+          },
+          {
+            "value": 3,
+            "n": 20
+          },
+          {
+            "value": 4,
+            "n": 16
+          },
+          {
+            "value": 8,
+            "n": 8
+          },
+          {
+            "value": 9,
+            "n": 24
+          },
+          {
+            "value": 10,
+            "n": 24
+          },
+          {
+            "value": 12,
+            "n": 8
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 64
+          },
+          {
+            "value": "max_tokens",
+            "n": 64
+          }
+        ]
+      }
+    },
+    {
+      "arm": "cursor_only",
+      "n": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "retries": 128,
+      "retry_steps": 4471,
+      "acquired_forms": 0,
+      "paired_openings": 0,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "later",
+          "n": 16
+        },
+        {
+          "value": "same_offset",
+          "n": 112
+        }
+      ],
+      "first": {
+        "exact": 0,
+        "starts": 48,
+        "named_entry": 16,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 32,
+        "full_body_then_missed_eos": 16,
+        "steps": 3569,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 64
+          },
+          {
+            "value": 2,
+            "n": 16
+          },
+          {
+            "value": 3,
+            "n": 16
+          },
+          {
+            "value": 7,
+            "n": 2
+          },
+          {
+            "value": 8,
+            "n": 8
+          },
+          {
+            "value": 9,
+            "n": 12
+          },
+          {
+            "value": 10,
+            "n": 6
+          },
+          {
+            "value": 11,
+            "n": 2
+          },
+          {
+            "value": 12,
+            "n": 2
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 80
+          },
+          {
+            "value": "max_tokens",
+            "n": 48
+          }
+        ]
+      },
+      "returned": {
+        "exact": 0,
+        "starts": 64,
+        "named_entry": 32,
+        "through_period": 32,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 48,
+        "steps": 4471,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 64
+          },
+          {
+            "value": 3,
+            "n": 16
+          },
+          {
+            "value": 8,
+            "n": 6
+          },
+          {
+            "value": 9,
+            "n": 18
+          },
+          {
+            "value": 10,
+            "n": 18
+          },
+          {
+            "value": 12,
+            "n": 6
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 48
+          },
+          {
+            "value": "max_tokens",
+            "n": 80
+          }
+        ]
+      }
+    },
+    {
+      "arm": "combined",
+      "n": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "retries": 92,
+      "retry_steps": 2907,
+      "acquired_forms": 84,
+      "paired_openings": 36,
+      "paired_distinct_exact": 0,
+      "incorrect_earlier_opener": 0,
+      "returned_movement": [
+        {
+          "value": "later",
+          "n": 52
+        },
+        {
+          "value": "same_offset",
+          "n": 76
+        }
+      ],
+      "first": {
+        "exact": 0,
+        "starts": 84,
+        "named_entry": 16,
+        "through_period": 0,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 32,
+        "full_body_then_missed_eos": 48,
+        "steps": 3593,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 28
+          },
+          {
+            "value": 2,
+            "n": 16
+          },
+          {
+            "value": 3,
+            "n": 20
+          },
+          {
+            "value": 7,
+            "n": 2
+          },
+          {
+            "value": 8,
+            "n": 12
+          },
+          {
+            "value": 9,
+            "n": 24
+          },
+          {
+            "value": 10,
+            "n": 18
+          },
+          {
+            "value": 11,
+            "n": 2
+          },
+          {
+            "value": 12,
+            "n": 6
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 80
+          },
+          {
+            "value": "max_tokens",
+            "n": 48
+          }
+        ]
+      },
+      "returned": {
+        "exact": 0,
+        "starts": 100,
+        "named_entry": 32,
+        "through_period": 32,
+        "entry_equal_id_wrong_source": 0,
+        "value_stalls": 0,
+        "value_reversals": 0,
+        "first_false_transfer": 0,
+        "full_body_then_missed_eos": 80,
+        "steps": 4495,
+        "wrong_offsets": [
+          {
+            "value": 0,
+            "n": 28
+          },
+          {
+            "value": 3,
+            "n": 20
+          },
+          {
+            "value": 8,
+            "n": 10
+          },
+          {
+            "value": 9,
+            "n": 30
+          },
+          {
+            "value": 10,
+            "n": 30
+          },
+          {
+            "value": 12,
+            "n": 10
+          }
+        ],
+        "terminations": [
+          {
+            "value": "eos",
+            "n": 48
+          },
+          {
+            "value": "max_tokens",
+            "n": 80
+          }
+        ]
+      }
+    }
+  ],
+  "by_wording_and_role": [
+    {
+      "wording": "current",
+      "role": "home",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "current",
+      "role": "job",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 362,
+            "wrong_offsets": [
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 11,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 362,
+            "wrong_offsets": [
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 11,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 362,
+            "wrong_offsets": [
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 11,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 362,
+            "wrong_offsets": [
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 11,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "recall",
+      "role": "home",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "recall",
+      "role": "job",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 407,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 407,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 407,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 407,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 407,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "short",
+      "role": "home",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 112,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 12,
+          "retry_steps": 84,
+          "acquired_forms": 4,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 4
+            },
+            {
+              "value": "same_offset",
+              "n": 12
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 4,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 136,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 12
+              },
+              {
+                "value": 3,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 4,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 136,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 12
+              },
+              {
+                "value": 3,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 112,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 12,
+          "retry_steps": 84,
+          "acquired_forms": 4,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 4
+            },
+            {
+              "value": "same_offset",
+              "n": 12
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 4,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 136,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 12
+              },
+              {
+                "value": 3,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 4,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 136,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 12
+              },
+              {
+                "value": 3,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "short",
+      "role": "job",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 112,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 112,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 112,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 112,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 112,
+            "wrong_offsets": [
+              {
+                "value": 3,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "specific",
+      "role": "home",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 0,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 0,
+          "retry_steps": 0,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "wording": "specific",
+      "role": "job",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 591,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 272,
+            "wrong_offsets": [
+              {
+                "value": 2,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 16,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 591,
+            "wrong_offsets": [
+              {
+                "value": 4,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 591,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 272,
+            "wrong_offsets": [
+              {
+                "value": 2,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 16,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 591,
+            "wrong_offsets": [
+              {
+                "value": 4,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 272,
+            "wrong_offsets": [
+              {
+                "value": 2,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 16,
+          "reached": 16,
+          "genuine_history": 16,
+          "retries": 16,
+          "retry_steps": 768,
+          "acquired_forms": 16,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 0,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 0,
+            "steps": 272,
+            "wrong_offsets": [
+              {
+                "value": 2,
+                "n": 16
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 768,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "by_style": [
+    {
+      "style": "acquisition",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 64,
+          "retry_steps": 2895,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 64
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 32,
+            "full_body_then_missed_eos": 0,
+            "steps": 2170,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 2,
+                "n": 16
+              },
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 11,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 32
+              },
+              {
+                "value": "max_tokens",
+                "n": 32
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 32,
+            "named_entry": 32,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 16,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 16,
+            "steps": 2895,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 4,
+                "n": 16
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              },
+              {
+                "value": "max_tokens",
+                "n": 48
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 32,
+          "retry_steps": 1359,
+          "acquired_forms": 64,
+          "paired_openings": 32,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 32
+            },
+            {
+              "value": "same_offset",
+              "n": 32
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 48,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 32,
+            "full_body_then_missed_eos": 32,
+            "steps": 2170,
+            "wrong_offsets": [
+              {
+                "value": 2,
+                "n": 16
+              },
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 10
+              },
+              {
+                "value": 9,
+                "n": 18
+              },
+              {
+                "value": 10,
+                "n": 12
+              },
+              {
+                "value": 11,
+                "n": 2
+              },
+              {
+                "value": 12,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 32
+              },
+              {
+                "value": "max_tokens",
+                "n": 32
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 64,
+            "named_entry": 32,
+            "through_period": 16,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 16,
+            "value_reversals": 0,
+            "first_false_transfer": 16,
+            "full_body_then_missed_eos": 48,
+            "steps": 2895,
+            "wrong_offsets": [
+              {
+                "value": 4,
+                "n": 16
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 18
+              },
+              {
+                "value": 10,
+                "n": 18
+              },
+              {
+                "value": 12,
+                "n": 6
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 16
+              },
+              {
+                "value": "max_tokens",
+                "n": 48
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 64,
+          "retry_steps": 3072,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 16
+            },
+            {
+              "value": "same_offset",
+              "n": 48
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 16,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 32,
+            "full_body_then_missed_eos": 0,
+            "steps": 2170,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 2,
+                "n": 16
+              },
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 6
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 11,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 32
+              },
+              {
+                "value": "max_tokens",
+                "n": 32
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 32,
+            "named_entry": 32,
+            "through_period": 32,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 32,
+            "steps": 3072,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 8,
+                "n": 4
+              },
+              {
+                "value": 9,
+                "n": 12
+              },
+              {
+                "value": 10,
+                "n": 12
+              },
+              {
+                "value": 12,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 64
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 32,
+          "retry_steps": 1536,
+          "acquired_forms": 64,
+          "paired_openings": 32,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 48
+            },
+            {
+              "value": "same_offset",
+              "n": 16
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 48,
+            "named_entry": 16,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 32,
+            "full_body_then_missed_eos": 32,
+            "steps": 2170,
+            "wrong_offsets": [
+              {
+                "value": 2,
+                "n": 16
+              },
+              {
+                "value": 7,
+                "n": 2
+              },
+              {
+                "value": 8,
+                "n": 10
+              },
+              {
+                "value": 9,
+                "n": 18
+              },
+              {
+                "value": 10,
+                "n": 12
+              },
+              {
+                "value": 11,
+                "n": 2
+              },
+              {
+                "value": 12,
+                "n": 4
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 32
+              },
+              {
+                "value": "max_tokens",
+                "n": 32
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 64,
+            "named_entry": 32,
+            "through_period": 32,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 64,
+            "steps": 3072,
+            "wrong_offsets": [
+              {
+                "value": 8,
+                "n": 8
+              },
+              {
+                "value": 9,
+                "n": 24
+              },
+              {
+                "value": 10,
+                "n": 24
+              },
+              {
+                "value": 12,
+                "n": 8
+              }
+            ],
+            "terminations": [
+              {
+                "value": "max_tokens",
+                "n": 64
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "style": "paraphrase",
+      "arms": [
+        {
+          "arm": "baseline",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 64,
+          "retry_steps": 1399,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 64
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 32,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1399,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 3,
+                "n": 16
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 32,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1399,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 3,
+                "n": 16
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "role_only",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 60,
+          "retry_steps": 1371,
+          "acquired_forms": 20,
+          "paired_openings": 4,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 4
+            },
+            {
+              "value": "same_offset",
+              "n": 60
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 36,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1423,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 28
+              },
+              {
+                "value": 3,
+                "n": 20
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 36,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1423,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 28
+              },
+              {
+                "value": 3,
+                "n": 20
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "cursor_only",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 64,
+          "retry_steps": 1399,
+          "acquired_forms": 0,
+          "paired_openings": 0,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "same_offset",
+              "n": 64
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 32,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1399,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 3,
+                "n": 16
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 32,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1399,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 32
+              },
+              {
+                "value": 3,
+                "n": 16
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        },
+        {
+          "arm": "combined",
+          "n": 64,
+          "reached": 64,
+          "genuine_history": 64,
+          "retries": 60,
+          "retry_steps": 1371,
+          "acquired_forms": 20,
+          "paired_openings": 4,
+          "paired_distinct_exact": 0,
+          "incorrect_earlier_opener": 0,
+          "returned_movement": [
+            {
+              "value": "later",
+              "n": 4
+            },
+            {
+              "value": "same_offset",
+              "n": 60
+            }
+          ],
+          "first": {
+            "exact": 0,
+            "starts": 36,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1423,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 28
+              },
+              {
+                "value": 3,
+                "n": 20
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          },
+          "returned": {
+            "exact": 0,
+            "starts": 36,
+            "named_entry": 0,
+            "through_period": 0,
+            "entry_equal_id_wrong_source": 0,
+            "value_stalls": 0,
+            "value_reversals": 0,
+            "first_false_transfer": 0,
+            "full_body_then_missed_eos": 16,
+            "steps": 1423,
+            "wrong_offsets": [
+              {
+                "value": 0,
+                "n": 28
+              },
+              {
+                "value": 3,
+                "n": 20
+              },
+              {
+                "value": 8,
+                "n": 2
+              },
+              {
+                "value": 9,
+                "n": 6
+              },
+              {
+                "value": 10,
+                "n": 6
+              },
+              {
+                "value": 12,
+                "n": 2
+              }
+            ],
+            "terminations": [
+              {
+                "value": "eos",
+                "n": 48
+              },
+              {
+                "value": "max_tokens",
+                "n": 16
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
