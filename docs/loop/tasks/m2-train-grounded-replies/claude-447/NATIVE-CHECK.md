@@ -426,3 +426,53 @@ Expectations, written before any trace is read:
 
 If 1 fails the cause is elsewhere (the tail, the stand or the word key) and
 the trace should say which place and which kind of step.
+
+## Reworded questions and the frame-keyed forms: result
+
+Wick's host, `reader-replies` of `conjunction-probe-v87` for `hwarq` beside
+the trunk tables, run `runs/c447/frm1` (trace of blind q `7e8b5d3bfa18`);
+no source change, no GPU read. Counts of the seven traces match row 112.
+
+| Panel | prompts with no form | first id named by a held row | first id from the ladder under a form | steps by own row | by shared row | by the ladder under a form |
+|---|---|---|---|---|---|---|
+| blind q | 256 | 0 | 256 | 0 | 0 | 9,596 |
+| third q | 256 | 0 | 256 | 0 | 0 | 11,400 |
+| blind qs | 256 | 0 | 256 | 0 | 0 | 4,158 |
+| third qs | 256 | 0 | 256 | 0 | 0 | 4,225 |
+| blind same | 0 | 512 | 0 | 3,344 | 2,928 | 0 |
+| third same | 0 | 512 | 0 | 2,824 | 1,896 | 0 |
+| `m2-reply512` | 0 | 512 | 0 | 2,790 | 3,874 | 0 |
+
+(On the three unreworded panels 8 prompts met an empty read and were
+answered again from the rows; their first id is by a row too.)
+
+What the trace says, on each of the four panels with reworded questions:
+
+- No reply id on these panels is named by a held row: 0 steps of 512
+  prompts. The frame-keyed forms contribute no exact row because they
+  answer nothing there.
+- The 256 prompts that meet no form are the `home` questions, all of them,
+  for every wording (q0 to q5) and both orders. They are read from the pair
+  rows and the copy read alone: the first id is right on 256, 76 are exact
+  on blind q, and the rest go wrong 6 to 16 ids in and run to the limit of
+  48.
+- The 256 prompts that do meet a form are the `job` questions, all of
+  them. A form is met, but no held row answers any place, so every id is
+  from the ladder under that form, and the first id is wrong on 256 of 256.
+
+Against the expectations: 1 half held (first id wrong on 256, more than
+200) and half failed: the ladder names it, not a held row, so my guess that
+another question's rows answer is wrong. 2 held (512 by a row; exact 512).
+3 held (the 256 first ids right are the no-form `home` prompts).
+
+Not traced: why every reworded `job` question meets a form while no
+reworded `home` question does (it follows the role for all six wordings, so
+I doubt it is chance among 64 frames, but I have not read which form is met
+or its frame); which part of a row's key fails under that form (reply so
+far, tail, word or stand); why the ladder's first id is wrong for `job` and
+right for `home`. The host trace does not hold a form's words; the step
+words of `reader-gpu` do and are not saved.
+
+Correction to row 112's wording: it said the form-met half "differ in
+words under the control and are exact in neither read". True, and now
+narrower: that half is never read from a row at all.

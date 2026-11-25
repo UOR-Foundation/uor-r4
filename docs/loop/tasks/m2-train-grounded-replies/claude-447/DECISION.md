@@ -142,3 +142,11 @@ the frame control on, `hwarq` still gives 76 of 512 exact rows on the blind
 same panel, above one in ten, so on a fresh panel this control may not stay
 under 13 of 128 pairs, and by this card's own rule that is a miss. The bar
 and the order of work are unchanged. [claude]
+
+After the owner's "Trace frame forms" (row 113), no line above was changed.
+One more thing for the approver, not reviewed: on the four development
+panels with reworded questions no reply id of `hwarq` is named by a held
+row. A fresh panel of the registered construction rewords questions, so
+there the candidate may be read from the pair rows and the copy read alone,
+and the form and reply-so-far keys this card narrows G1 for may take no
+part in any counted reply. [claude]
