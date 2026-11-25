@@ -83,6 +83,8 @@ fn rank(entry: Entry) -> u64 {
         Entry::Token(token) => (3 << 40) | u64::from(token),
         #[cfg(feature = "home-release-dev")]
         Entry::PriorOpening => 4 << 40,
+        #[cfg(feature = "home-release-dev")]
+        Entry::GeneratedNext => 5 << 40,
         Entry::Empty => u64::MAX,
     }
 }

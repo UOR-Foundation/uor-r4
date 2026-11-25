@@ -9,6 +9,10 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use std::ops::Range;
 
+mod successor;
+pub use successor::RepeatSuccessorPolicy;
+use successor::SuccessorState;
+
 /// Unset in the native arm. The supplied modes are diagnostic controls.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -242,6 +246,20 @@ impl HomeWords {
 
     pub(super) fn matches_tape(&self, tape: &[u32], content: Range<usize>) -> bool {
         content.start == self.start && tape.get(content) == Some(self.ids.as_slice())
+    }
+
+    pub(super) fn anchor_view(
+        &self,
+    ) -> (
+        &str,
+        impl Iterator<Item = (Range<usize>, Range<usize>)> + '_,
+    ) {
+        (
+            &self.text,
+            self.words
+                .iter()
+                .map(|word| (word.span.bytes.clone(), word.span.tokens.clone())),
+        )
     }
 
     fn tag(&self, index: usize) -> Tag {
@@ -752,6 +770,7 @@ struct Release {
     generated_period: usize,
 }
 
+#[derive(Clone, Copy, Serialize)]
 struct Boundary {
     job: Release,
     home: Release,
@@ -759,8 +778,9 @@ struct Boundary {
 
 pub(super) struct Prepared<'a> {
     policy: HomeActionPolicy,
-    words: Option<&'a HomeWords>,
+    pub(super) words: Option<&'a HomeWords>,
     intent: Result<Intent, Refusal>,
+    successor: Option<RepeatSuccessorPolicy>,
 }
 
 impl<'a> Prepared<'a> {
@@ -776,7 +796,13 @@ impl<'a> Prepared<'a> {
             policy,
             words,
             intent,
+            successor: None,
         }
+    }
+
+    pub(super) fn with_successor(mut self, policy: RepeatSuccessorPolicy) -> Self {
+        self.successor = Some(policy);
+        self
     }
 }
 
@@ -789,6 +815,7 @@ pub(super) struct Attempt<'a> {
     opening: Option<Named>,
     boundary: Option<Boundary>,
     consumed: bool,
+    successor: SuccessorState,
 }
 
 pub(super) struct Decision<'a> {
@@ -810,6 +837,7 @@ impl<'a> Attempt<'a> {
             opening: None,
             boundary: None,
             consumed: false,
+            successor: SuccessorState::default(),
         }
     }
 
