@@ -72,10 +72,8 @@ pub(super) fn read(
     }
     let reader = Reader::from_bytes(reader_file)
         .map_err(|error| invalid(format!("question reader file: {error}")))?;
-    let mut model = IntegerDiscreteModel::from_bytes(parent)?;
-    if model.question_reader.is_some() {
-        return Err(invalid("nested question reader carrier"));
-    }
+    let mut model =
+        IntegerDiscreteModel::read_container(parent, ContainerSlot::QuestionReaderParent)?;
     if reader.vocabulary != model.shape.vocabulary {
         return Err(invalid(
             "question reader and parent are over different vocabularies",
@@ -223,6 +221,28 @@ mod tests {
 
     fn route_artifact(vocabulary: u32) -> Vec<u8> {
         super::super::tests::plain_artifact(vocabulary)
+    }
+
+    #[test]
+    fn ordinary_question_reader_and_its_parent_load_in_their_declared_slots() {
+        let base = route_artifact(64);
+        let question = pack_question_reader(&base, &reader_file()).unwrap();
+        assert!(
+            IntegerDiscreteModel::read_container(&base, ContainerSlot::QuestionReaderParent)
+                .is_ok()
+        );
+        assert!(
+            IntegerDiscreteModel::read_container(&question, ContainerSlot::ActionReaderParent)
+                .is_ok()
+        );
+        assert!(
+            IntegerDiscreteModel::read_container(&base, ContainerSlot::ActionReaderParent).is_err()
+        );
+        assert!(IntegerDiscreteModel::read_container(
+            &question,
+            ContainerSlot::QuestionReaderParent
+        )
+        .is_err());
     }
 
     #[test]

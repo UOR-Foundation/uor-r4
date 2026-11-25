@@ -78,12 +78,8 @@ pub(super) fn read(
         return Err(invalid("role action reader or parent binding mismatch"));
     }
     let reader = Reader::from_bytes(reader_file)?;
-    let mut model = IntegerDiscreteModel::from_bytes(parent)?;
-    if model.role_action.is_some() || model.question_reader().is_none() {
-        return Err(invalid(
-            "role action reader needs one ordinary D11 question reader parent",
-        ));
-    }
+    let mut model =
+        IntegerDiscreteModel::read_container(parent, ContainerSlot::ActionReaderParent)?;
     if reader.vocabulary() != model.shape.vocabulary
         || model.shape.blocks != 4
         || model.codebook_roots.len() != reader.vocabulary() as usize

@@ -333,6 +333,16 @@ const MAX_KEPT: usize = 8;
 const MAX_SWEEPS: u32 = 5;
 const EDGE_TYPES: usize = 5;
 
+#[derive(Clone, Copy)]
+enum ContainerSlot {
+    Artifact,
+    BareBase,
+    #[cfg(feature = "reader-serving")]
+    ActionReaderParent,
+    #[cfg(feature = "reader-serving")]
+    QuestionReaderParent,
+}
+
 const AXES: [u8; 512] = [
     0, 1, 2, 3, 4, 5, 6, 7, 12, 10, 1, 14, 0, 7, 3, 13, 15, 11, 6, 1, 5, 12, 10, 0, 2, 12, 8, 13,
     1, 3, 15, 6, 14, 13, 15, 4, 11, 1, 0, 2, 5, 14, 11, 2, 7, 8, 1, 12, 13, 14, 11, 2, 15, 0, 1, 4,
@@ -1784,7 +1794,7 @@ fn read_onset_parent(bytes: &[u8]) -> Result<IntegerDiscreteModel> {
             "onset carrier requires its frozen paired-copy/1 parent",
         ));
     }
-    IntegerDiscreteModel::read_container(bytes, true)
+    IntegerDiscreteModel::read_container(bytes, ContainerSlot::Artifact)
 }
 
 fn validate_onset_bank(
@@ -1936,10 +1946,10 @@ impl IntegerDiscreteModel {
 
     /// Parse and validate a `UORLUT01` (`uor-r4.lut-discrete/1` or `uor-r4.lut-discrete-trunk/1`) byte buffer.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
-        Self::read_container(bytes, true)
+        Self::read_container(bytes, ContainerSlot::Artifact)
     }
 
-    fn read_container(bytes: &[u8], allow_role: bool) -> Result<Self> {
+    fn read_container(bytes: &[u8], slot: ContainerSlot) -> Result<Self> {
         if bytes.len() < 16 || &bytes[..8] != MAGIC {
             return Err(invalid("missing UORLUT01 magic"));
         }
@@ -1956,6 +1966,25 @@ impl IntegerDiscreteModel {
             schema: String,
         }
         let schema = serde_json::from_slice::<Schema>(encoded_header)?.schema;
+        // Check the immediate parent before dispatching to another reader.
+        #[cfg(feature = "reader-serving")]
+        match slot {
+            ContainerSlot::ActionReaderParent if schema != question_reader::SCHEMA => {
+                return Err(invalid(
+                    "role action reader needs one ordinary D11 question reader parent",
+                ));
+            }
+            ContainerSlot::QuestionReaderParent
+                if matches!(
+                    schema.as_str(),
+                    action_reader::SCHEMA | question_reader::SCHEMA
+                ) =>
+            {
+                return Err(invalid("nested question reader carrier"));
+            }
+            _ => {}
+        }
+        let allow_role = !matches!(slot, ContainerSlot::BareBase);
         if matches!(
             schema.as_str(),
             pair_rank::SCHEMA | pair_rank::CANDIDATE_SCHEMA
@@ -2051,7 +2080,7 @@ impl IntegerDiscreteModel {
             if hex::encode(Sha256::digest(state)) != env.state_sha256 {
                 return Err(invalid("count mixer digest mismatch"));
             }
-            let mut model = Self::read_container(base, false)?;
+            let mut model = Self::read_container(base, ContainerSlot::BareBase)?;
             if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
                 || model.artifact_sha256() != env.base_sha256
                 || model.tokenizer_sha256() != Some(env.tokenizer_sha256.as_str())
@@ -2150,7 +2179,7 @@ impl IntegerDiscreteModel {
             } else {
                 payload
             };
-            let mut model = Self::read_container(base, false)?;
+            let mut model = Self::read_container(base, ContainerSlot::BareBase)?;
             if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
                 || model.artifact_sha256() != envelope.base_sha256
                 || model.tokenizer_sha256() != Some(&envelope.tokenizer_sha256)
