@@ -96,6 +96,15 @@ impl Bank {
         features: &Features,
         includes: impl Fn(u32) -> bool,
     ) -> Option<Match> {
+        self.select_grouped(features, includes, |target| target)
+    }
+
+    fn select_grouped<L: Eq>(
+        &self,
+        features: &Features,
+        includes: impl Fn(u32) -> bool,
+        label: impl Fn(u32) -> L,
+    ) -> Option<Match> {
         let windows = features.windows(self.width);
         let mut winner: Option<Match> = None;
         let mut tied = false;
@@ -118,10 +127,12 @@ impl Bank {
             match winner.as_mut() {
                 Some(best) if distance >= best.distance => {
                     if distance == best.distance {
-                        if best.target == candidate.target {
-                            best.votes = best.votes.max(candidate.votes);
-                        } else {
+                        if label(best.target) != label(candidate.target) {
                             tied = true;
+                        } else if candidate.target < best.target {
+                            *best = candidate;
+                        } else if best.target == candidate.target {
+                            best.votes = best.votes.max(candidate.votes);
                         }
                     }
                 }
@@ -376,7 +387,13 @@ impl Routing {
     fn opening(&self, features: &Features) -> Option<Match> {
         match self.policy.mode {
             Mode::Legacy => None,
-            Mode::Whole => self.policy.whole.select(features),
+            // The opening chooses the first physical copy. Two routes can
+            // begin with that same copy and differ only at the third release.
+            Mode::Whole => self.policy.whole.select_grouped(
+                features,
+                |_| true,
+                |target| self.first_actions[target as usize],
+            ),
             Mode::Phased => self.policy.opening.select(features),
         }
     }
@@ -498,4 +515,35 @@ pub struct Decision {
     /// A release can be reached with no unambiguous route match.
     pub release_reached: bool,
     pub released: Option<Match>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn opening_ties_compare_first_copies_and_release_ties_compare_routes() {
+        let features = Features::new(1, 1, [0; 32]);
+        let prototype = |target, coordinate| Prototype {
+            target,
+            feature: [coordinate; 32],
+            votes: target + 1,
+        };
+        let mut bank = Bank {
+            width: 0,
+            prototypes: vec![prototype(1, 0), prototype(2, 1), prototype(0, 0)],
+        };
+        let first_copy = |target| target / 2;
+        assert_eq!(
+            bank.select_grouped(&features, |_| true, first_copy),
+            Some(Match {
+                target: 0,
+                distance: 0,
+                votes: 1,
+            })
+        );
+        assert_eq!(bank.select(&features), None);
+        bank.prototypes[1] = prototype(2, 0);
+        assert_eq!(bank.select_grouped(&features, |_| true, first_copy), None);
+    }
 }
