@@ -121,3 +121,15 @@ kernel cannot write them, so a count here is a GPU read of a host-trained
 reader and cannot be a headline; a pointer's stand and the pair rows stay token
 ids; why the tail read from the frame ends replies early is still not traced;
 one development panel; same-lab work.
+
+### Result (row 103)
+
+Two faults of mine first: the probe did not build (`8b27b904cc9422907450b909e5a00fb3eb9f485b`
+corrects it; `runs/c447/gpu1` is no result), and one assertion of the new test was
+wrong (the toy trunk gives a token one place by frame and by address); corrected,
+93 tests pass. Read on wick's RTX 4090 (`runs/c447/gpu2`, binary v80): `equal` true and 0
+prompts differing on every file; `hwa`, `a`, `hw`, `h`, `w`, forms alone, arm A and the
+token reader 512, `htw`, arm F and `t` 400; the token reader's words are the same under
+the old kernel and the new; the new control differs on 512 of 512 wherever a trunk
+table is laid out. Every expectation held. The pair-trust control differs on 0 prompts
+for every file and the wrong-counts control on 0 for the token reader, as before.

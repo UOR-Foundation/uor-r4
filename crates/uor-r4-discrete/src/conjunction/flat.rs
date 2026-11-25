@@ -618,10 +618,16 @@ mod tests {
                 assert_eq!(find(&flat.row_keys, KEY_WORDS, key), Some(index));
             }
         }
-        // The tail by the address is another table than the tail by the frame.
-        let by_frame = Flat::of(&train_rest(READS, toy(64), Keyed::Frame, KEY_TAIL)?)?;
+        // The tail by the address is the place of a token's roots among the
+        // distinct root rows. (On the toy trunk that is also its place by
+        // the frame, so the two tables are not told apart here.)
         let by_address = Flat::of(&train_rest(READS, toy(64), Keyed::Frame, KEY_TAIL_ADDRESS)?)?;
-        assert_ne!(by_frame.tail_codes, by_address.tail_codes);
+        let ranks: Vec<u32> = toy(64)
+            .ones(Keyed::Address)?
+            .into_iter()
+            .map(u32::from)
+            .collect();
+        assert_eq!(by_address.tail_codes, ranks);
         Ok(())
     }
 
