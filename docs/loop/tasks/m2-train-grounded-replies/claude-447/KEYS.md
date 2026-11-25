@@ -251,3 +251,39 @@ development panel `m2-reply512`, which TRAIN was built beside; no milestone
 number moves without a decision card and a fresh draw; the pair rows are still
 token ids; why the tail read from the frame ends replies early is still not
 traced; the native-space check was not run; same-lab work.
+
+### Result (row 105)
+
+Wick's RTX 4090, bare metal, binary `conjunction-probe-v82`, `runs/c447/train2`
+(script `a5e80f85d9c6`). 93 conjunction tests pass; the first build built.
+
+Negatives first. Not a headline: the readers the GPU wrote are read on the
+development panel `m2-reply512`, and no milestone number moves without a
+decision card and a fresh draw. My estimate was wrong again, the other way: I
+rated all arms matching on the first run as less likely than not, and all
+matched. A first start (`runs/c447/train1`) I stopped during its build, before
+any GPU use, because another lab's job held 22.7 of 24.5 GB; it is no result.
+The in-order GPU train is far slower than the host (45 to 116 s of kernel time
+in about 9,700 launches against 5.4 to 7.0 s), so the GPU is where these
+readers can be written, not yet where they are written fast. The pair rows are
+still token ids. Why the tail read from the frame ends replies early is still
+not traced. The native-space check was not run. Same-lab work.
+
+| arm | GPU reader | bytes the host file | forms kept | held rows | kernel ms | host ms |
+|---|---|---|---|---|---|---|
+| token reader (check) | `3de50f21a01c` | yes | 4,616 | 487,057 | 93,832 | 6,635 |
+| forms by one frame | `465496a2b9ec` | yes | 23,419 | 496,603 | 96,250 | 6,472 |
+| arm F | `8395842fad8b` | yes | 23,419 | 58,980 | 45,243 | 5,433 |
+| arm A | `5bb81e6cb891` | yes | 4,622 | 485,251 | 96,363 | 6,658 |
+| `hwa` | `595e2e1cf5f1` | yes | 23,419 | 494,733 | 99,750 | 6,410 |
+| `hwar` | `eb0b7ac9abc8` | yes | 23,419 | 494,733 | 109,283 | 6,481 |
+| `hwas` | `edbc3d960657` | yes | 23,419 | 509,374 | 116,219 | 6,980 |
+| `hwar`, order-free, one pass | `f87576b383bb` | yes | 23,419 | 565,405 | 873 (34 launches) | 6,317 |
+
+Every arm: 60,000 replies, `equal` true, the host in memory is the file, the
+GPU reader is the file, the same bytes on a second GPU run, and no form, held
+row or pair row added, missing or in another slot. The last-first control gives
+a different file for the seven in-order arms and the same bytes for the
+order-free arm, as expected. The read kernel over the GPU-written `hwar` gives
+512 of 512 on `m2-reply512`, `equal` true, 0 prompts whose step words differ,
+words `96db1d40a0f8`, and the one-stand-code control differs on 512 of 512.
