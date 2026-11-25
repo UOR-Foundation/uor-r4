@@ -170,6 +170,8 @@ pub(super) fn entry_fields(entry: Entry) -> [u32; 5] {
         Entry::PriorOpening => [5, 0, 0, 0, 0],
         #[cfg(feature = "home-release-dev")]
         Entry::GeneratedNext => [6, 0, 0, 0, 0],
+        #[cfg(feature = "home-release-dev")]
+        Entry::Addressed(_) => [7, 0, 0, 0, 0],
     }
 }
 

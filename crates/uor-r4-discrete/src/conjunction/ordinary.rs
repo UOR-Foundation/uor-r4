@@ -27,6 +27,13 @@ pub enum ReaderSelection {
         first_job: FirstJobAnchorPolicy,
         successor: RepeatSuccessorPolicy,
     },
+    /// Late controls on the fixed question-anchor and generated-successor path.
+    #[cfg(feature = "home-release-dev")]
+    RepeatedValue {
+        action: HomeActionPolicy,
+        entry: RepeatValuePolicy,
+        release: ThirdReleasePolicy,
+    },
 }
 
 impl ReaderSelection {
@@ -75,7 +82,9 @@ impl ReaderSelection {
                 ordinary_handoff::Policy::new(true, true, false)
             }
             #[cfg(feature = "home-release-dev")]
-            Self::AddressComparison { .. } => ordinary_handoff::Policy::new(true, true, false),
+            Self::AddressComparison { .. } | Self::RepeatedValue { .. } => {
+                ordinary_handoff::Policy::new(true, true, false)
+            }
             Self::WrongEntry => ordinary_handoff::Policy::new(true, false, true),
             Self::WrongEntryAndOpening => ordinary_handoff::Policy::new(true, true, true),
             _ => return None,
@@ -87,7 +96,9 @@ impl ReaderSelection {
         match self {
             Self::HomeRelease(policy) => Some(policy),
             #[cfg(feature = "home-release-dev")]
-            Self::AddressComparison { action, .. } => Some(action),
+            Self::AddressComparison { action, .. } | Self::RepeatedValue { action, .. } => {
+                Some(action)
+            }
             _ => None,
         }
     }
@@ -171,6 +182,8 @@ pub(super) struct Recording<'a> {
     pub steps: Option<&'a mut Vec<Value>>,
     #[cfg(feature = "home-release-dev")]
     pub end: Option<&'a mut Option<Value>>,
+    #[cfg(feature = "home-release-dev")]
+    pub repeat_end: Option<&'a mut Option<Value>>,
 }
 
 impl Asked {
@@ -209,17 +222,22 @@ impl Asked {
         let mut retry = Vec::new();
         #[cfg(feature = "home-release-dev")]
         let (mut first_end, mut retry_end) = (None, None);
+        #[cfg(feature = "home-release-dev")]
+        let (mut first_repeat_end, mut retry_repeat_end) = (None, None);
         let mut handoff = selection.handoff().map(ordinary_handoff::Handoff::new);
         #[cfg(feature = "home-release-dev")]
-        let home_action = selection
-            .home_action()
-            .map(|policy| {
-                let prepared = ordinary_release::Prepared::new(policy, input.1);
-                match selection {
-                    ReaderSelection::AddressComparison { successor, .. } => prepared.with_successor(successor),
-                    _ => prepared,
+        let home_action = selection.home_action().map(|policy| {
+            let prepared = ordinary_release::Prepared::new(policy, input.1);
+            match selection {
+                ReaderSelection::AddressComparison { successor, .. } => {
+                    prepared.with_successor(successor)
                 }
-            });
+                ReaderSelection::RepeatedValue { entry, release, .. } => prepared
+                    .with_successor(RepeatSuccessorPolicy::Generated)
+                    .with_repeated_value(entry, release),
+                _ => prepared,
+            }
+        });
         let (tokens, missed) =
             if forms.is_empty() && opening_forms.is_none_or(|forms| forms.is_empty()) {
                 let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);
@@ -255,6 +273,8 @@ impl Asked {
                         steps: observe.then_some(&mut first),
                         #[cfg(feature = "home-release-dev")]
                         end: observe.then_some(&mut first_end),
+                        #[cfg(feature = "home-release-dev")]
+                        repeat_end: observe.then_some(&mut first_repeat_end),
                     },
                 );
                 if missed {
@@ -278,6 +298,8 @@ impl Asked {
                             steps: observe.then_some(&mut retry),
                             #[cfg(feature = "home-release-dev")]
                             end: observe.then_some(&mut retry_end),
+                            #[cfg(feature = "home-release-dev")]
+                            repeat_end: observe.then_some(&mut retry_repeat_end),
                         },
                     );
                     (reply, true)
@@ -304,6 +326,24 @@ impl Asked {
             #[cfg(feature = "home-release-dev")]
             if first_end.is_some() || retry_end.is_some() {
                 trace["home_release_no_read"] = json!({ "first": first_end, "retry": retry_end });
+            }
+            #[cfg(feature = "home-release-dev")]
+            if matches!(selection, ReaderSelection::RepeatedValue { .. }) {
+                if first_repeat_end.is_none() {
+                    let end = if tokens.last() == Some(&self.eos) {
+                        "eos"
+                    } else if tokens.len() == limit {
+                        "limit"
+                    } else {
+                        "no_read"
+                    };
+                    first_repeat_end = Some(json!({
+                        "entry": null, "release": null, "end": end, "steps": tokens.len(),
+                    }));
+                }
+                trace["repeat_value_attempts"] = json!({
+                    "first": first_repeat_end, "retry": retry_repeat_end,
+                });
             }
             trace
         });

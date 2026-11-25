@@ -36,7 +36,8 @@ const STACK_DECODING: &str =
 use uor_r4_integer::{IntegerError, Result};
 #[cfg(feature = "home-release-dev")]
 use uor_r4_reader_runtime::conjunction::{
-    FirstJobAnchorPolicy, HomeActionPolicy, RepeatSuccessorPolicy,
+    FirstJobAnchorPolicy, HomeActionPolicy, RepeatSuccessorPolicy, RepeatValuePolicy,
+    ThirdReleasePolicy,
 };
 #[cfg(feature = "reader-serving")]
 use uor_r4_reader_runtime::conjunction::{HomeWords, ReaderSelection, ReaderTurn};
@@ -418,6 +419,10 @@ fn print_usage() {
     eprintln!("      --question-reader-job-anchor native|question|declaration  choose the source of the first job token");
     #[cfg(feature = "home-release-dev")]
     eprintln!("      --question-reader-repeat-next native|generated|wrong-user  test one successor of the repeated opener");
+    #[cfg(feature = "home-release-dev")]
+    eprintln!("      --question-reader-repeat-value native|original|rival  test entry after an authenticated repeated job opening");
+    #[cfg(feature = "home-release-dev")]
+    eprintln!("      --question-reader-third-release native|stop|home  test one action after the repeated value's physical period");
     #[cfg(feature = "reader-serving")]
     eprintln!(
         "      --question-reader-trace  record initial and retry decode steps for a carried reader"
@@ -517,6 +522,8 @@ fn parse_cli_args() -> CliArgs {
     let mut home_action = None;
     #[cfg(feature = "home-release-dev")]
     let (mut first_job_anchor, mut repeat_successor) = (None, None);
+    #[cfg(feature = "home-release-dev")]
+    let (mut repeat_value, mut third_release) = (None, None);
     let raw: Vec<String> = std::env::args().skip(1).collect();
     let mut idx = 0;
 
@@ -747,6 +754,47 @@ fn parse_cli_args() -> CliArgs {
             #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
             "--question-reader-job-anchor" | "--question-reader-repeat-next" => {
                 eprintln!("address comparison requires the home-release-dev Cargo feature");
+                process::exit(2);
+            }
+            #[cfg(feature = "home-release-dev")]
+            "--question-reader-repeat-value" => {
+                idx += 1;
+                let policy = match raw.get(idx).map(String::as_str) {
+                    Some("native") => RepeatValuePolicy::Native,
+                    Some("original") => RepeatValuePolicy::Original,
+                    Some("rival") => RepeatValuePolicy::Rival,
+                    _ => {
+                        eprintln!(
+                            "--question-reader-repeat-value requires native, original or rival"
+                        );
+                        process::exit(2);
+                    }
+                };
+                if repeat_value.replace(policy).is_some() {
+                    eprintln!("use --question-reader-repeat-value once");
+                    process::exit(2);
+                }
+            }
+            #[cfg(feature = "home-release-dev")]
+            "--question-reader-third-release" => {
+                idx += 1;
+                let policy = match raw.get(idx).map(String::as_str) {
+                    Some("native") => ThirdReleasePolicy::Native,
+                    Some("stop") => ThirdReleasePolicy::Stop,
+                    Some("home") => ThirdReleasePolicy::Home,
+                    _ => {
+                        eprintln!("--question-reader-third-release requires native, stop or home");
+                        process::exit(2);
+                    }
+                };
+                if third_release.replace(policy).is_some() {
+                    eprintln!("use --question-reader-third-release once");
+                    process::exit(2);
+                }
+            }
+            #[cfg(all(feature = "reader-serving", not(feature = "home-release-dev")))]
+            "--question-reader-repeat-value" | "--question-reader-third-release" => {
+                eprintln!("repeated value controls require the home-release-dev Cargo feature");
                 process::exit(2);
             }
             #[cfg(feature = "home-release-dev")]
@@ -1109,6 +1157,29 @@ fn parse_cli_args() -> CliArgs {
                 action,
                 first_job: first_job_anchor.unwrap_or(FirstJobAnchorPolicy::Native),
                 successor: repeat_successor.unwrap_or(RepeatSuccessorPolicy::Native),
+            };
+        }
+        #[cfg(feature = "home-release-dev")]
+        if repeat_value.is_some() || third_release.is_some() {
+            let Some(action @ (HomeActionPolicy::Stop | HomeActionPolicy::Repeat)) = home_action
+            else {
+                eprintln!(
+                    "repeated value controls require --question-reader-home-action stop or repeat"
+                );
+                process::exit(2);
+            };
+            if first_job_anchor.is_some_and(|policy| policy != FirstJobAnchorPolicy::Question)
+                || repeat_successor.is_some_and(|policy| policy != RepeatSuccessorPolicy::Generated)
+            {
+                eprintln!(
+                    "repeated value controls use the question job anchor and generated successor"
+                );
+                process::exit(2);
+            }
+            args.question_reader_selection = ReaderSelection::RepeatedValue {
+                action,
+                entry: repeat_value.unwrap_or(RepeatValuePolicy::Native),
+                release: third_release.unwrap_or(ThirdReleasePolicy::Native),
             };
         }
     }

@@ -50,7 +50,9 @@ pub use ordinary::{ReaderReply, ReaderSelection, ReaderTurn};
 #[cfg(feature = "home-release-dev")]
 pub use ordinary_job_anchor::FirstJobAnchorPolicy;
 #[cfg(feature = "home-release-dev")]
-pub use ordinary_release::{HomeActionPolicy, HomeWords, RepeatSuccessorPolicy};
+pub use ordinary_release::{
+    HomeActionPolicy, HomeWords, RepeatSuccessorPolicy, RepeatValuePolicy, ThirdReleasePolicy,
+};
 #[cfg(not(feature = "home-release-dev"))]
 pub use ordinary_release_disabled::{HomeActionPolicy, HomeWords};
 
@@ -570,6 +572,9 @@ pub enum Entry {
     /// Development read of the token following this attempt's witnessed opening.
     #[cfg(feature = "home-release-dev")]
     GeneratedNext,
+    /// Development-only physical address supplied to a serving guard.
+    #[cfg(feature = "home-release-dev")]
+    Addressed(usize),
 }
 
 /// A place in a reply: the tokens before the target, the first token the
@@ -801,6 +806,10 @@ impl Entry {
                 }
                 source
             }
+            #[cfg(feature = "home-release-dev")]
+            Entry::Addressed(source) if (at.floor..tokens.len()).contains(&source) => source,
+            #[cfg(feature = "home-release-dev")]
+            Entry::Addressed(_) => return None,
         };
         Some(Named {
             token: tokens[source],
@@ -1724,6 +1733,12 @@ impl Asked {
         let mut value_cursor = ordinary_cursor::ValueCursor::default();
         #[cfg(feature = "home-release-dev")]
         let mut home_action = recording.home_action.map(ordinary_release::Attempt::new);
+        #[cfg(feature = "home-release-dev")]
+        let mut repeated_value = recording
+            .home_action
+            .and_then(|action| action.repeated_value());
+        #[cfg(feature = "home-release-dev")]
+        let mut repeat_end = "limit";
         while tokens.len() - start < limit {
             let at = self.place(&self.stand, &tokens, start, cursor);
             let step_forms = if tokens.len() == start {
@@ -1788,8 +1803,19 @@ impl Asked {
             };
             #[cfg(feature = "home-release-dev")]
             let anchor_step = match recording.selection {
-                ReaderSelection::AddressComparison { first_job, .. } => ordinary_job_anchor::select(
-                    first_job,
+                ReaderSelection::AddressComparison { first_job, .. } => {
+                    ordinary_job_anchor::select(
+                        first_job,
+                        recording.home_action.and_then(|prepared| prepared.words),
+                        recording.cursor_input,
+                        &at,
+                        self.eos,
+                        held,
+                        named,
+                    )
+                }
+                ReaderSelection::RepeatedValue { .. } => ordinary_job_anchor::select(
+                    FirstJobAnchorPolicy::Question,
                     recording.home_action.and_then(|prepared| prepared.words),
                     recording.cursor_input,
                     &at,
@@ -1819,7 +1845,34 @@ impl Asked {
             if let Some(selected) = action_step.as_ref().and_then(|step| step.selected()) {
                 named = Some(selected);
             }
+            #[cfg(feature = "home-release-dev")]
+            let repeat_entry = repeated_value.as_mut().and_then(|repeat| {
+                repeat.enter(
+                    recording.cursor_input?,
+                    &at,
+                    self.eos,
+                    named,
+                    &mut value_cursor,
+                    &mut event,
+                )
+            });
+            #[cfg(feature = "home-release-dev")]
+            if let Some(selected) = repeat_entry.and_then(|step| step.selected()) {
+                named = Some(selected);
+            }
+            #[cfg(feature = "home-release-dev")]
+            let third_release = repeated_value
+                .as_mut()
+                .and_then(|repeat| repeat.release(&at, self.eos, named));
+            #[cfg(feature = "home-release-dev")]
+            if let Some(selected) = third_release.and_then(|step| step.selected()) {
+                named = Some(selected);
+            }
             let Some(named) = named else {
+                #[cfg(feature = "home-release-dev")]
+                {
+                    repeat_end = "no_read";
+                }
                 #[cfg(feature = "home-release-dev")]
                 if let Some(end) = recording.end.as_deref_mut() {
                     let mut step = serde_json::json!({});
@@ -1842,6 +1895,17 @@ impl Asked {
             if let (Some(action), Some(input), Some(event)) =
                 (home_action.as_mut(), recording.cursor_input, event)
             {
+                if let Some(repeat) = repeated_value.as_mut() {
+                    action.witness_home_opening(repeat, &at, named);
+                    repeat.witness(
+                        input,
+                        &at,
+                        named,
+                        event,
+                        action_step.as_ref(),
+                        successor_step.as_ref().and_then(|step| step.selected()),
+                    );
+                }
                 action.witness_repeat_opening(&at, named, action_step.as_ref());
                 action.witness(input, &at, named, event);
             }
@@ -1888,14 +1952,32 @@ impl Asked {
                     action.observe(&mut step, copy_source);
                     step["effective_read"] = ordinary_handoff::read_observation(named);
                 }
+                #[cfg(feature = "home-release-dev")]
+                if let Some(entry) = repeat_entry {
+                    step["repeat_value_entry"] = entry.observation();
+                    step["effective_read"] = ordinary_handoff::read_observation(named);
+                }
+                #[cfg(feature = "home-release-dev")]
+                if let Some(release) = third_release {
+                    step["third_release_action"] = release.observation();
+                    step["effective_read"] = ordinary_handoff::read_observation(named);
+                }
                 steps.push(step);
             }
             cursor = named.source;
             history.push(named.token, cursor);
             tokens.push(named.token);
             if named.token == self.eos {
+                #[cfg(feature = "home-release-dev")]
+                {
+                    repeat_end = "eos";
+                }
                 break;
             }
+        }
+        #[cfg(feature = "home-release-dev")]
+        if let Some((repeat, end)) = repeated_value.zip(recording.repeat_end) {
+            *end = Some(repeat.observe(repeat_end, tokens.len() - start));
         }
         (tokens.split_off(start), trace, missed)
     }
