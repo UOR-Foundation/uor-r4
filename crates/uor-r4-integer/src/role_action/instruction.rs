@@ -90,18 +90,6 @@ impl Bank {
         self.select_where(features, |_| true)
     }
 
-    pub fn select_range(
-        &self,
-        features: &Features,
-        range: std::ops::Range<usize>,
-    ) -> Option<Match> {
-        self.select_grouped_windows(
-            features.windows(self.width).get(range)?,
-            |_| true,
-            |target| target,
-        )
-    }
-
     pub fn distance_by_target(&self, features: &Features, target: u32) -> Option<Match> {
         self.select_where(features, |candidate| candidate == target)
     }

@@ -16,6 +16,38 @@ pub enum Entry {
     Permuted = 2,
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn rejects_trailing_window_policy_bytes() -> Result<()> {
+        let point = window_pair::Prototype {
+            pair: window_pair::Pair {
+                first: [0; 32],
+                second: [0; 32],
+            },
+            target: 0,
+            votes: 1,
+        };
+        let bank = |target| window_pair::Bank {
+            points: [point, window_pair::Prototype { target, ..point }],
+        };
+        let policy = WindowPolicy {
+            entry: Entry::Ordered,
+            ending: Locator::End,
+            admission: bank(1),
+            role: bank(2),
+        };
+        let mut bytes = Vec::new();
+        policy.write(&mut bytes);
+        assert_eq!(WindowPolicy::read(&bytes)?, policy);
+        bytes.push(0);
+        assert!(WindowPolicy::read(&bytes).is_err());
+        Ok(())
+    }
+}
+
 impl Entry {
     pub(super) fn pairs(self) -> Option<window_pair::Mode> {
         match self {
