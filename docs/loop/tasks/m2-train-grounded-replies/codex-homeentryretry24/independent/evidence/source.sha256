@@ -1,0 +1,9 @@
+fae8a54a502c28dc6fbc4843f3facfcef5d981e83725271087f54920da0d9def  crates/uor-r4-discrete/src/conjunction.rs
+e952c81ed5aaae34973719b2d8e107a5b70e43917d104fa978d307b7ede45acf  crates/uor-r4-discrete/src/conjunction/ordinary.rs
+cf5a7e7107908f27d8f88e0640b02be0d92d9a50c5fbee76c05725775224e136  crates/uor-r4-discrete/src/conjunction/ordinary_cursor.rs
+636128dc2b9c89392e4e22b7d30d65bb5899915f4f6182cbc81da75512fdf4b0  crates/uor-r4-discrete/src/conjunction/ordinary_handoff.rs
+3e928734f8eb9258d83a65664fc202fc6220eeda04043d08ea1ed37ab776af3b  crates/uor-r4-discrete/src/conjunction/ordinary_role.rs
+76844938ec2cd2ca1c278ea62584f70a87c6d36e1a7e556acb282e9f472b0844  crates/uor-r4-discrete/src/conjunction/saved.rs
+f6d518f6b4d7b3eeed8f57576c3d41a18451cadb9efa1b2755edda011ce6cc71  crates/uor-r4-integer/src/discrete_d11/question_reader.rs
+1c6318c83df0d40b680e6d8b7494f1ff198926bb67620e569d7e33d831c6f8e6  crates/uor-r4-integer/src/bin/uor-chat.rs
+7047c2323dd7c9277732adbf2899578af5661187451c7210d6af5fc17fab5b30  crates/uor-r4-tokenizer/src/dialogue.rs

@@ -53,7 +53,7 @@ struct Checkpoint {
     origin: ValueOrigin,
     prefix_len: usize,
     reads: [Witness; OPENING_LEN],
-    entry: (Named, ValueOrigin),
+    declaration: ValueOrigin,
 }
 
 #[derive(Clone, Copy, Serialize)]
@@ -233,50 +233,45 @@ impl Handoff {
         let Some(mut capture) = self.capture.take() else {
             return;
         };
-        let body = &at.tokens[at.start..];
-        let index = body.len() - capture.prefix_len;
-        if index < OPENING_LEN {
-            let Some(read) = selected.filter(|read| {
-                read.token != eos && !input.is_sentence_end(read.token) && physical_read(at, *read)
-            }) else {
-                return;
-            };
-            if let Some(previous) = index
-                .checked_sub(1)
-                .and_then(|index| capture.reads[index])
-                .and_then(|step| step.read.source)
-            {
-                if read.source != previous.checked_add(1) {
-                    return;
-                }
-            }
-            capture.reads[index] = Some(Witness {
-                read,
-                before: at.cursor,
-                history: history.address(),
-            });
-            self.capture = Some(capture);
-            return;
-        }
-        let Some(signature) = opening_signature(input, at, eos) else {
-            return;
-        };
-        let Ok(entry @ (_, origin)) =
-            entry_decision(input, at, signature, Some(capture.origin), false).result
+        let Some(index) = (at.tokens.len() - at.start)
+            .checked_sub(capture.prefix_len)
+            .filter(|&index| index < OPENING_LEN)
         else {
             return;
         };
-        if origin == capture.origin {
+        let Some(read) = selected.filter(|read| {
+            read.token != eos && !input.is_sentence_end(read.token) && physical_read(at, *read)
+        }) else {
             return;
+        };
+        if let Some(previous) = index.checked_sub(1) {
+            let next = capture.reads[previous]
+                .and_then(|step| step.read.source)
+                .and_then(|source| source.checked_add(1));
+            if read.source != next {
+                return;
+            }
         }
+        capture.reads[index] = Some(Witness {
+            read,
+            before: at.cursor,
+            history: history.address(),
+        });
         let [Some(first), Some(second), Some(third)] = capture.reads else {
+            self.capture = Some(capture);
+            return;
+        };
+        let signature = [second.read.token, third.read.token];
+        let Some(declaration) = value_origins(input, at, signature)
+            .filter(|origin| origin.period != capture.origin.period)
+        else {
             return;
         };
         self.checkpoint = Some(Checkpoint {
             origin: capture.origin,
             prefix_len: capture.prefix_len,
             reads: [first, second, third],
-            entry,
+            declaration,
         });
     }
 
@@ -354,8 +349,11 @@ impl Handoff {
                 "period": checkpoint.origin.period,
                 "prefix": prefix,
                 "opening": checkpoint.reads.map(Witness::observation),
-                "value_entry": read_observation(checkpoint.entry.0),
-                "value_period": checkpoint.entry.1.period,
+                "declaration_binding": {
+                    "ordered_pair": [checkpoint.reads[1].read.token, checkpoint.reads[2].read.token],
+                    "expected_value_source": checkpoint.declaration.source,
+                    "period": checkpoint.declaration.period,
+                },
             })
         });
         let replay = match self.replay {
@@ -633,13 +631,17 @@ mod tests {
     }
 
     fn reader(stop: bool) -> Result<saved::Reader> {
+        reader_on_tape(&TAPE, stop)
+    }
+
+    fn reader_on_tape(tape: &[u32], stop: bool) -> Result<saved::Reader> {
         let mut asked = Asked::new(64, 0, EOS);
-        asked.seen.insert(Form::of(&TAPE, 0, 0), 0);
+        asked.seen.insert(Form::of(tape, 0, 0), 0);
         let mut history = History::default();
-        let mut context = TAPE.to_vec();
+        let mut context = tape.to_vec();
         let mut last = None;
         let mut put = |at: &mut Asked, empty: bool, native: &[Entry], result, source| {
-            let place = at.place(&at.stand, &context, TAPE.len(), last);
+            let place = at.place(&at.stand, &context, tape.len(), last);
             let key = HeldKey {
                 form: 0,
                 history: history.address(),
@@ -869,6 +871,88 @@ mod tests {
     }
 
     #[test]
+    fn third_witness_seals_before_a_later_wrong_copy_with_or_without_entry() -> Result<()> {
+        // A newer interrogative pair wins the lower exact copy. The original
+        // period-terminated declaration is still the unique eligible binding.
+        let decoy_start = HOME.period + 1;
+        let tape = [
+            &TAPE[..decoy_start],
+            &[HOME_OPENING[1], HOME_OPENING[2], 51, QUESTION],
+            &TAPE[decoy_start..],
+        ]
+        .concat();
+        let turn = ReaderTurn {
+            user_content: user_turn().user_content.start..tape.len(),
+            ..user_turn()
+        };
+        let reader = reader_on_tape(&tape, false)?;
+        let (bytes, _) = reader.to_bytes(1);
+        let reader = saved::Reader::from_bytes(&bytes)?;
+        let run = |cap, selection, observe| {
+            reader.reply_on_turn(&tape, cap, selection, observe, Some(&turn))
+        };
+        let opening_end = job_prefix().len() + HOME_OPENING.len();
+        let binding = json!({
+            "ordered_pair": HOME_OPENING[1..],
+            "expected_value_source": HOME.source,
+            "period": HOME.period
+        });
+        let mut checkpoint = None;
+        for entry in [false, true] {
+            let mode = selection(entry, true, false);
+            let capped = run(opening_end, mode, true);
+            assert_eq!(
+                capped.tokens,
+                [job_prefix().as_slice(), &HOME_OPENING].concat()
+            );
+            let trace = capped.trace.unwrap();
+            assert_eq!(trace["first"].as_array().unwrap().len(), opening_end);
+            assert!(trace["retry"].is_null());
+            let capped_checkpoint = &trace["home_handoff"]["checkpoint"];
+            assert_eq!(capped_checkpoint["declaration_binding"], binding);
+            assert!(capped_checkpoint["value_entry"].is_null());
+            for (offset, source) in (2..=4).enumerate() {
+                assert_eq!(
+                    capped_checkpoint["opening"][offset]["read"]["source"],
+                    source
+                );
+            }
+            let full = run(16, mode, true);
+            assert_eq!(full.tokens, run(16, mode, false).tokens);
+            let trace = full.trace.unwrap();
+            assert_eq!(&trace["home_handoff"]["checkpoint"], capped_checkpoint);
+            assert_eq!(trace["home_handoff"]["retry"]["action"], "complete");
+            assert_eq!(
+                trace["retry"][job_prefix().len()]["retained_opening"]["action"],
+                "replayed"
+            );
+            let later = &trace["first"][opening_end];
+            assert_eq!(later["ladder"]["copy"]["source"], decoy_start + 2);
+            assert_eq!(later["ladder"]["copy"]["token"], 51);
+            assert_eq!(later["effective_read"]["token"], OLD_VALUE);
+            if entry {
+                assert_eq!(later["home_entry"]["reason"], "address_mismatch");
+            } else {
+                assert!(later["home_entry"].is_null());
+            }
+            if let Some(expected) = checkpoint.replace(capped_checkpoint.clone()) {
+                assert_eq!(*capped_checkpoint, expected);
+            }
+        }
+
+        let default = run(16, ReaderSelection::Saved, false);
+        assert_eq!(default.tokens, reader.reply(&tape, 16));
+        let default_traced = run(16, ReaderSelection::Saved, true);
+        assert_eq!(default_traced.tokens, default.tokens);
+        assert!(default_traced.trace.unwrap()["home_handoff"].is_null());
+        let legacy = run(16, ReaderSelection::QuestionRoleAndCursor, true);
+        let all_off = run(16, selection(false, false, false), true);
+        assert_eq!(legacy.tokens, all_off.tokens);
+        assert_eq!(legacy.trace, all_off.trace);
+        Ok(())
+    }
+
+    #[test]
     fn retry_rejects_prefix_difference_and_revalidates_each_carried_address() {
         let asked = Asked::new(64, 0, EOS);
         let mut prefix = TAPE.to_vec();
@@ -908,14 +992,7 @@ mod tests {
                 origin: JOB,
                 prefix_len: job_prefix().len(),
                 reads,
-                entry: (
-                    Named {
-                        token: SHARED_FIRST,
-                        source: Some(HOME.source),
-                        by: Entry::Copy,
-                    },
-                    HOME,
-                ),
+                declaration: HOME,
             });
             handoff.begin_retry(job_prefix().to_vec());
             handoff.released = Some(JOB);
