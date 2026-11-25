@@ -665,6 +665,25 @@ pub struct Stand {
     by: StandBy,
     bind: bind::BindTable,
     reads: Reads,
+    /// What of the trunk the reply so far, the tail and a pointer's word
+    /// are read from ([`Asked::with_rest`]); none: they are token ids.
+    rest: Option<trunk_key::Keyed>,
+    /// One trunk code a token under `rest`, or empty.
+    ones: Vec<u16>,
+    /// The trunk tables under `rest`.
+    trunk: Option<std::sync::Arc<trunk_key::TrunkKey>>,
+}
+
+impl Stand {
+    /// A token as the reply so far, the tail and a pointer's word hold it:
+    /// its trunk code under `rest`, else itself. A token past the table has
+    /// the code of token zero.
+    fn one(&self, token: u32) -> u32 {
+        match self.ones.first() {
+            None => token,
+            Some(first) => u32::from(*self.ones.get(token as usize).unwrap_or(first)),
+        }
+    }
 }
 
 /// The held row that answered a place: its key apart from the form.
@@ -723,7 +742,7 @@ fn pointer_source(
     };
     let holds = |place: usize| match (by, before) {
         (StandBy::Pair, Some(word)) => {
-            tokens[place] == key && tokens[place + reach - 1] == u32::from(word)
+            tokens[place] == key && at.stand.one(tokens[place + reach - 1]) == u32::from(word)
         }
         // One place ahead the word before the value is the stand itself.
         (StandBy::Octonion, Some(_)) if reach == 1 => tokens[place] == key,
@@ -758,7 +777,11 @@ fn pointer_source(
         return None;
     }
     match before {
-        Some(word) if by == StandBy::Latest && tokens[source - 1] != u32::from(word) => None,
+        Some(word)
+            if by == StandBy::Latest && at.stand.one(tokens[source - 1]) != u32::from(word) =>
+        {
+            None
+        }
         _ => Some(source),
     }
 }
@@ -774,7 +797,7 @@ impl Entry {
             0
         } else if at.stand.by == StandBy::Latest {
             let source = pointer_source(at, back, ahead, wide, None)?;
-            u16::try_from(tokens[source - 1]).ok()?
+            u16::try_from(at.stand.one(tokens[source - 1])).ok()?
         } else {
             let anchor = at.start.checked_sub(1 + usize::from(back))?;
             let low = at.floor + usize::from(wide);
@@ -788,7 +811,7 @@ impl Entry {
                         && tokens[place + reach] == target
                 })?
                 + reach;
-            u16::try_from(tokens[source - 1]).ok()?
+            u16::try_from(at.stand.one(tokens[source - 1])).ok()?
         };
         Some(Entry::Pointer {
             back,
@@ -1083,11 +1106,32 @@ impl History {
         }
         self.last = source;
     }
-    /// The last sixteen symbols, thirteen bits each under a leading one.
-    fn address(&self) -> [u128; 2] {
-        let mut words = [1u128; 2];
+    /// The last sixteen symbols, thirteen bits each under a leading one, a
+    /// token as `stand` codes it. Read from the trunk frame, it is the frame
+    /// the trunk holds after the tokens of the reply that were not copied,
+    /// under the count of symbols and a mark of which of the last sixteen
+    /// were copied runs.
+    fn address(&self, stand: &Stand) -> [u128; 2] {
         let first = self.symbols.len().saturating_sub(16);
+        if let (Some(trunk_key::Keyed::Frame), Some(trunk)) = (stand.rest, stand.trunk.as_deref()) {
+            let own = self.symbols.iter().copied();
+            let frame = trunk.frame(own.filter(|&symbol| symbol != Self::COPIED));
+            let mut copied = 0u128;
+            for &symbol in &self.symbols[first..] {
+                copied = (copied << 1) | u128::from(symbol == Self::COPIED);
+            }
+            let count = self.symbols.len().min(0xffff) as u128;
+            return [
+                (1u128 << 64) | (count << 40) | (copied << 24) | u128::from(frame),
+                1,
+            ];
+        }
+        let mut words = [1u128; 2];
         for (place, &symbol) in self.symbols[first..].iter().enumerate() {
+            let symbol = match symbol {
+                Self::COPIED => symbol,
+                token => stand.one(token),
+            };
             let word = &mut words[place / 8];
             *word = (*word << 13) | u128::from(symbol);
         }
@@ -1095,9 +1139,9 @@ impl History {
     }
     /// The tail of this place's own row and, after a copied token, of the
     /// shared row. `ahead` is the token the copy would read next.
-    fn tails(&self, ahead: Option<u32>) -> (u32, Option<u32>) {
+    fn tails(&self, ahead: Option<u32>, stand: &Stand) -> (u32, Option<u32>) {
         match ahead {
-            Some(ahead) if self.copying() => (ahead, Some(AFTER_COPY)),
+            Some(ahead) if self.copying() => (stand.one(ahead), Some(AFTER_COPY)),
             None if self.copying() => (AFTER_COPY, None),
             _ => (AT_START, None),
         }
@@ -1333,6 +1377,57 @@ impl Asked {
     pub fn trunk(&self) -> Option<&trunk_key::TrunkKey> {
         self.trunk.as_deref()
     }
+    /// Reads the reply so far, the tail and a pointer's word from the trunk
+    /// the forms are keyed by, before the first pass: by the frame (a single
+    /// token by its step frames) or by the trunk address. None leaves them
+    /// token ids.
+    pub fn with_rest(mut self, rest: Option<trunk_key::Keyed>) -> Result<Self> {
+        let (ones, trunk) = match (rest, self.trunk.as_ref()) {
+            (None, _) => (Vec::new(), None),
+            (Some(_), None) => {
+                return Err(invalid(
+                    "the other keys are read from the trunk the forms are keyed by",
+                ))
+            }
+            (Some(by), Some(trunk)) => (trunk.ones(by)?, Some(std::sync::Arc::clone(trunk))),
+        };
+        if rest.is_some() && self.stand.by == StandBy::Octonion {
+            return Err(invalid("the octonion stand binds tokens, not trunk codes"));
+        }
+        self.stand = std::sync::Arc::new(Stand {
+            rest,
+            ones,
+            trunk,
+            ..(*self.stand).clone()
+        });
+        Ok(self)
+    }
+    pub fn rest(&self) -> Option<trunk_key::Keyed> {
+        self.stand.rest
+    }
+    /// What a file written beside a trunk names: the SHA-256 of the tables
+    /// and the form key, and under [`Asked::with_rest`] of that and the key
+    /// the other keys are read from.
+    pub fn trunk_digest(&self) -> Option<[u8; 32]> {
+        let tables = self.trunk.as_deref()?.sha256();
+        Some(Self::digest_of(tables, self.stand.rest))
+    }
+    /// [`Asked::trunk_digest`] from the tables' own digest: itself where
+    /// the other keys are token ids, so older files read as before.
+    pub fn digest_of(tables: [u8; 32], rest: Option<trunk_key::Keyed>) -> [u8; 32] {
+        use sha2::Digest;
+        let mark = match rest {
+            None => return tables,
+            Some(trunk_key::Keyed::Frame) => 0u8,
+            Some(trunk_key::Keyed::Path) => 1,
+            Some(trunk_key::Keyed::Address) => 2,
+        };
+        let mut hash = sha2::Sha256::new();
+        hash.update(tables);
+        hash.update(b"rest");
+        hash.update([mark]);
+        hash.finalize().into()
+    }
     /// Sets how pointers pick their stand, before the first pass. The
     /// octonion bind needs its table.
     pub fn with_stand(mut self, by: StandBy, bind: bind::BindTable) -> Result<Self> {
@@ -1340,7 +1435,15 @@ impl Asked {
             return Err(invalid("the octonion stand needs a bind table"));
         }
         let reads = self.stand.reads;
-        self.stand = std::sync::Arc::new(Stand { by, bind, reads });
+        if by == StandBy::Octonion && self.stand.rest.is_some() {
+            return Err(invalid("the octonion stand binds tokens, not trunk codes"));
+        }
+        self.stand = std::sync::Arc::new(Stand {
+            by,
+            bind,
+            reads,
+            ..(*self.stand).clone()
+        });
         Ok(self)
     }
     /// Sets how held rows rank and gain slots, before the first pass.
@@ -1370,8 +1473,8 @@ impl Asked {
     }
     /// Every row a place could read under `forms`, slot by slot.
     fn rows_at(&self, forms: &[u32], history: &History, at: &Place, empty: bool) -> Vec<String> {
-        let (own, shared) = history.tails(at.ahead());
-        let words = history.address();
+        let (own, shared) = history.tails(at.ahead(), at.stand);
+        let words = history.address(at.stand);
         let mut lines = Vec::new();
         for (index, &form) in forms.iter().enumerate() {
             for (label, tail) in [("own", Some(own)), ("shared", shared)] {
@@ -1584,8 +1687,8 @@ impl Asked {
         empty: bool,
         missed: &mut bool,
     ) -> Option<(Named, usize, Hit)> {
-        let (own, shared) = history.tails(at.ahead());
-        let words = history.address();
+        let (own, shared) = history.tails(at.ahead(), at.stand);
+        let words = history.address(at.stand);
         let reads = at.stand.reads;
         let mut first = |history: [u128; 2], tail: u32, is_own: bool, empty: bool| {
             let row_of = |form: u32| {
@@ -1716,8 +1819,8 @@ impl Asked {
             // is right its verdict (copied or not) stands, so TRAIN histories
             // are the histories the reader makes.
             let read = self.answer(forms, &history, &at, empty, &mut false);
-            let (own, shared) = history.tails(at.ahead());
-            let words = history.address();
+            let (own, shared) = history.tails(at.ahead(), at.stand);
+            let words = history.address(at.stand);
             let mut written = None;
             let mut pointers = None;
             let by_tail = (stand.reads.tail_row && shared.is_some()).then_some((ANY_HISTORY, own));
@@ -2115,7 +2218,7 @@ impl Asked {
     /// pass over the rows.
     fn scanned(&self) -> &Scanned {
         self.frames.get_or_init(|| {
-            let start = History::default().address();
+            let start = History::default().address(&self.stand);
             let told = |form: u32| {
                 let key = HeldKey {
                     form,
@@ -2411,7 +2514,7 @@ fn step_words(
             hit.tail,
             hit.history,
         ),
-        None => (2, NO_WORD, NO_WORD, 0, NO_WORD, history.address()),
+        None => (2, NO_WORD, NO_WORD, 0, NO_WORD, history.address(at.stand)),
     };
     out.extend([kind, index, form, u32::from(empty), row_empty, tail]);
     for word in address {
@@ -3307,7 +3410,7 @@ mod tests {
         let history = History::default();
         let key = |form: u32| HeldKey {
             form,
-            history: history.address(),
+            history: history.address(&Stand::default()),
             tail: AT_START,
             empty: false,
         };

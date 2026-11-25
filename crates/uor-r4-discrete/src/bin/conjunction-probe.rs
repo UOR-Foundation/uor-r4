@@ -896,15 +896,26 @@ fn reader(args: &[String]) -> Result<(), String> {
         }
         // The trunk tables the question forms are keyed by, from
         // `question-reader-d11 trunk-key`.
+        let mut rest = None;
         let trunk = match args.get(16).filter(|path| !replay && path.as_str() != "-") {
             None => None,
             // `path:` or `address:` before the file keys a form a kept
             // token at a time; the bare file keys it by the last frame.
             Some(path) => {
                 use conjunction::trunk_key::Keyed;
+                // `frame+frame:` or `address+address:` reads the reply so
+                // far, the tail and a pointer's word from the trunk as well.
                 let (by, path) = match path.split_once(':') {
-                    Some(("path", rest)) => (Keyed::Path, rest),
-                    Some(("address", rest)) => (Keyed::Address, rest),
+                    Some(("path", file)) => (Keyed::Path, file),
+                    Some(("address", file)) => (Keyed::Address, file),
+                    Some(("frame+frame", file)) => {
+                        rest = Some(Keyed::Frame);
+                        (Keyed::Frame, file)
+                    }
+                    Some(("address+address", file)) => {
+                        rest = Some(Keyed::Address);
+                        (Keyed::Address, file)
+                    }
                     _ => (Keyed::Frame, path.as_str()),
                 };
                 Some(trunk_key(path)?.keyed(by).map_err(|e| e.to_string())?)
@@ -917,7 +928,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 .collect::<String>()
         });
         let started = Instant::now();
-        let (reader, trained) = Reader::train_by(
+        let (reader, trained) = Reader::train_rest(
             &tokens,
             &eligible,
             number(&args[4])?,
@@ -934,6 +945,7 @@ fn reader(args: &[String]) -> Result<(), String> {
             reads,
             update,
             trunk.clone(),
+            rest,
         )
         .map_err(|e| e.to_string())?;
         let train_ms = started.elapsed().as_millis() as u64;
@@ -983,6 +995,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "mask_sha256": sha(&mask),
                 "codebook_sha256": codebook_sha256,
                 "trunk_key_sha256": trunk_sha256,
+                "other_keys_read_from": rest,
                 "class_codes": codes.iter().collect::<std::collections::BTreeSet<_>>().len(),
                 "stand": stand,
                 "open_forms": open,

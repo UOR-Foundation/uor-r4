@@ -98,6 +98,11 @@ impl Flat {
                 "flat tables are laid out for the pair stand read precise,across, with or without stay",
             ));
         }
+        if asked.rest().is_some() {
+            return Err(invalid(
+                "flat tables hold the reply so far, the tail and a pointer's word as token ids",
+            ));
+        }
         // A form keyed a kept token at a time is found by the kernel with the
         // trunk codes in the place of token ids; one keyed by a single frame
         // is not laid out here.

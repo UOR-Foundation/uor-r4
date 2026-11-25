@@ -342,6 +342,34 @@ impl Reader {
         update: Update,
         trunk: Option<TrunkKey>,
     ) -> Result<(Self, Trained)> {
+        Self::train_rest(
+            tokens, eligible, vocabulary, window, bos, eos, slots, orders, limit, codes, by, bind,
+            open, reads, update, trunk, None,
+        )
+    }
+
+    /// As [`Reader::train_by`], with the reply so far, the tail and a
+    /// pointer's word read from the trunk as `rest` says ([`Asked::with_rest`]).
+    #[allow(clippy::too_many_arguments)]
+    pub fn train_rest(
+        tokens: &[u32],
+        eligible: &[usize],
+        vocabulary: u32,
+        window: usize,
+        bos: u32,
+        eos: u32,
+        slots: usize,
+        orders: &[usize],
+        limit: usize,
+        codes: &[u16],
+        by: StandBy,
+        bind: BindTable,
+        open: bool,
+        reads: Reads,
+        update: Update,
+        trunk: Option<TrunkKey>,
+        rest: Option<super::trunk_key::Keyed>,
+    ) -> Result<(Self, Trained)> {
         if trunk
             .as_ref()
             .is_some_and(|key| key.roots.len() != vocabulary as usize)
@@ -374,6 +402,7 @@ impl Reader {
             .with_codes(codes.to_vec())?
             .with_trunk(trunk)?
             .with_stand(by, bind)?
+            .with_rest(rest)?
             .with_open_forms(open)
             .with_reads(reads);
         for run in &runs {
@@ -534,8 +563,8 @@ impl Reader {
                     | u32::from(reads.stay) << 5,
             );
         }
-        if let Some(trunk) = trunk {
-            out.bytes.extend_from_slice(&trunk.sha256());
+        if let Some(digest) = self.asked.trunk_digest() {
+            out.bytes.extend_from_slice(&digest);
         }
 
         let mut forms: Vec<(&Form, &u32)> = self.asked.seen.iter().collect();
@@ -749,17 +778,23 @@ impl Reader {
             let named: [u8; 32] = input.take()?;
             // The digest names the tables and what of them keys a form, so
             // the file says which key it was written under.
+            // It names as well what the other keys are read from, where they
+            // are read from the trunk.
+            use super::trunk_key::Keyed;
             let mut found = None;
-            for by in super::trunk_key::Keyed::ALL {
+            for by in Keyed::ALL {
                 let keyed = trunk.clone().keyed(by)?;
-                if keyed.sha256() == named {
-                    found = Some(keyed);
+                let tables = keyed.sha256();
+                for rest in [None, Some(Keyed::Frame), Some(Keyed::Address)] {
+                    if Asked::digest_of(tables, rest) == named {
+                        found = Some((keyed.clone(), rest));
+                    }
                 }
             }
-            let trunk = found
-                .filter(|trunk| trunk.roots.len() == vocabulary as usize)
+            let (trunk, rest) = found
+                .filter(|(trunk, _)| trunk.roots.len() == vocabulary as usize)
                 .ok_or_else(|| invalid("the reader file was written beside another trunk key"))?;
-            asked = asked.with_trunk(Some(trunk))?;
+            asked = asked.with_trunk(Some(trunk))?.with_rest(rest)?;
         }
 
         let form_count = input.u32()?;
@@ -867,6 +902,14 @@ mod tests {
 
     /// The same TRAIN with the question forms keyed by `trunk`.
     fn train_beside(trunk: Option<TrunkKey>) -> Result<(Reader, Vec<Vec<u32>>)> {
+        train_arm(trunk, None)
+    }
+
+    /// The same TRAIN with the other keys read from the trunk as `rest` says.
+    fn train_arm(
+        trunk: Option<TrunkKey>,
+        rest: Option<crate::conjunction::trunk_key::Keyed>,
+    ) -> Result<(Reader, Vec<Vec<u32>>)> {
         let [bos, eos, is, dot, what, qm, mark] = [0u32, 1, 2, 3, 4, 5, 6];
         let [no, you, grew] = [7u32, 8, 9];
         let told = |x: u32, v: u32| {
@@ -892,7 +935,7 @@ mod tests {
         tokens.extend([bos, 19, is, 39, dot, eos, what, 19, qm, mark]);
         tokens.extend([you, grew, 39, dot, 10, eos]);
         eligible.extend(at + 10..at + 16);
-        let (reader, trained) = Reader::train_by(
+        let (reader, trained) = Reader::train_rest(
             &tokens,
             &eligible,
             64,
@@ -909,6 +952,7 @@ mod tests {
             Reads::default(),
             Update::InOrder,
             trunk,
+            rest,
         )?;
         // 22 replies TRAIN gives and the 13 told turns ("x IS v DOT").
         assert_eq!(trained.replies, 35);
@@ -1761,6 +1805,47 @@ mod tests {
         // Three keys, three files.
         assert_ne!(files[0], files[1]);
         assert_ne!(files[1], files[2]);
+        Ok(())
+    }
+
+    /// With the reply so far, the tail and a pointer's word read from the
+    /// trunk as well, the reader replies as the token-keyed one on the toy
+    /// TRAIN, its row keys hold no token history, its file names the arm and
+    /// is read only beside its own trunk, and the GPU tables refuse it.
+    #[test]
+    fn the_other_keys_are_read_from_the_trunk_and_the_file_names_the_arm() -> Result<()> {
+        use crate::conjunction::trunk_key::Keyed;
+        let tables = crate::conjunction::trunk_key::tests::toy(64);
+        let (plain, prompts) = train()?;
+        let (forms_only, _) = train_beside(Some(tables.clone()))?;
+        let (first, _) = forms_only.to_bytes(1);
+        let mut files = vec![first];
+        for arm in [Keyed::Frame, Keyed::Address] {
+            let (reader, _) = train_arm(Some(tables.clone().keyed(arm)?), Some(arm))?;
+            assert_eq!(reader.asked.rest(), Some(arm));
+            for prompt in &prompts {
+                assert_eq!(reader.reply(prompt, 8), plain.reply(prompt, 8));
+            }
+            let (bytes, _) = reader.to_bytes(1);
+            let loaded = Reader::from_bytes_beside(&bytes, Some(tables.clone()))?;
+            assert_eq!(loaded.asked.rest(), Some(arm));
+            assert_eq!(loaded.asked.trunk().map(|trunk| trunk.by), Some(arm));
+            for prompt in &prompts {
+                assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
+            }
+            let (again, _) = loaded.to_bytes(1);
+            assert_eq!(again, bytes);
+            assert!(Reader::from_bytes(&bytes).is_err());
+            let mut other = tables.clone();
+            other.roots[4][0] ^= 1;
+            assert!(Reader::from_bytes_beside(&bytes, Some(other)).is_err());
+            assert!(crate::conjunction::flat::Flat::of(&loaded).is_err());
+            files.push(bytes);
+        }
+        assert_ne!(files[0], files[1]);
+        assert_ne!(files[1], files[2]);
+        // The other keys are read from a trunk the forms are keyed by.
+        assert!(train_arm(None, Some(Keyed::Frame)).is_err());
         Ok(())
     }
 

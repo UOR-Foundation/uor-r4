@@ -148,8 +148,8 @@ impl Asked {
             let target = tokens[position];
             let at = self.place(stand, &tokens[..position], job.start, cursor);
             let read = self.answer(&job.forms, &history, &at, empty, &mut false);
-            let (own, shared) = history.tails(at.ahead());
-            let words = history.address();
+            let (own, shared) = history.tails(at.ahead(), at.stand);
+            let words = history.address(at.stand);
             let by_tail = (stand.reads.tail_row && shared.is_some()).then_some((ANY_HISTORY, own));
             let tails = [
                 Some((words, own)),

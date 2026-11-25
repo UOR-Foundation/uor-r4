@@ -142,6 +142,24 @@ impl TrunkKey {
         Ok(self)
     }
 
+    /// One code a token for a key that holds a single token: under
+    /// [`Keyed::Address`] the place of its roots among the distinct root
+    /// rows, else the place of its four step frames among the distinct ones,
+    /// which is the frame the trunk holds after that one token.
+    pub fn ones(&self, by: Keyed) -> Result<Vec<u16>> {
+        match by {
+            Keyed::Address => ranked(self.roots.clone()),
+            Keyed::Frame | Keyed::Path => {
+                let stepped = self.roots.iter().map(|roots| {
+                    std::array::from_fn(|block| {
+                        self.steps[block * ROOTS + usize::from(roots[block])]
+                    })
+                });
+                ranked(stepped.collect())
+            }
+        }
+    }
+
     /// The frames the trunk holds after `kept`, six bits a block. A token
     /// past the table steps by the roots of token zero.
     pub fn frame(&self, kept: impl Iterator<Item = u32>) -> u32 {
