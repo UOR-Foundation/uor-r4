@@ -790,6 +790,22 @@ fn reader_told(args: &[String]) -> Result<(), String> {
 }
 
 /// A segment with only the fields the format reads.
+/// The passes of an order-free TRAIN choice: `free` is one pass, `freeN` is
+/// N passes (N from 1 to 64, written without a leading zero).
+fn free_passes(choice: &str) -> Option<usize> {
+    let count = choice.strip_prefix("free")?;
+    if count.is_empty() {
+        return Some(1);
+    }
+    if count.starts_with('0') {
+        return None;
+    }
+    count
+        .parse::<usize>()
+        .ok()
+        .filter(|passes| (1..=64).contains(passes))
+}
+
 fn strip(segment: &serde_json::Value) -> serde_json::Value {
     match segment["kind"].as_str() {
         Some("Context") => {
@@ -869,7 +885,7 @@ fn reader(args: &[String]) -> Result<(), String> {
     if args[0] == "reader-save" || replay {
         if !replay && !(12..=17).contains(&args.len()) {
             return Err(
-                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay; free|free2|free3 for the order-free TRAIN) [TRUNK_KEY_JSON|-]]]]]"
+                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay; free|freeN for the order-free TRAIN of N passes) [TRUNK_KEY_JSON|-]]]]]"
                     .into(),
             );
         }
@@ -986,10 +1002,10 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "agree" => reads.agree = true,
                 "stay" => reads.stay = true,
                 "named" => reads.named = true,
-                "free" => update = conjunction::free::Update::Free { passes: 1 },
-                "free2" => update = conjunction::free::Update::Free { passes: 2 },
-                "free3" => update = conjunction::free::Update::Free { passes: 3 },
-                other => return Err(format!("unknown read choice {other}")),
+                other => match free_passes(other) {
+                    Some(passes) => update = conjunction::free::Update::Free { passes },
+                    None => return Err(format!("unknown read choice {other}")),
+                },
             }
         }
         // The trunk tables the question forms are keyed by, from
@@ -2827,7 +2843,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
 
     if !(12..=14).contains(&args.len()) {
         return Err(
-            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|free2|free3][,stay][,named][,replyN|,replyfirstN] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON|TRUNK_KEY_JSON|frame+frame[/LETTERS]:TRUNK_KEY_JSON|address+address[/LETTERS]:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|freeN][,stay][,named][,replyN|,replyfirstN] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON|TRUNK_KEY_JSON|frame+frame[/LETTERS]:TRUNK_KEY_JSON|address+address[/LETTERS]:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -2901,10 +2917,10 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     };
     let update = match choice {
         "inorder" => Update::InOrder,
-        "free" => Update::Free { passes: 1 },
-        "free2" => Update::Free { passes: 2 },
-        "free3" => Update::Free { passes: 3 },
-        other => return Err(format!("unknown update {other}")),
+        other => match free_passes(other) {
+            Some(passes) => Update::Free { passes },
+            None => return Err(format!("unknown update {other}")),
+        },
     };
     // The trunk tables the forms are keyed by: a kept token at a time
     // (`path:`, `address:`), or by one frame (the bare file). `frame+frame:`

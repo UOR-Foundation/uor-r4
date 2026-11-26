@@ -3918,3 +3918,52 @@ So the order-free GPU train of the named reader is built, equal to
 the host and fast, and the reader it trains at two or three passes is
 not the reader of rows 138 to 143. This closes two and three passes,
 not the order-free train.
+
+## More order-free passes for the named reader: source, plan and expectations (2026-11-26)
+
+After the owner's "Run more passes". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- Two points (two and three passes) are all there is. They rise, and a
+  rise over two points says nothing about where it stops. The counts
+  may stall below the in-order reader's, pass it, or fall again.
+- An order-free reader that reaches the in-order counts is still
+  another reader with other rows: equal counts would not make the two
+  the same file.
+- The change is to the probe's reading of its argument only; the
+  kernel and the host train are untouched, so the train kernel should
+  still be e9815b661d3d. No test covers the new parsing; the run is
+  its test (a wrong pass count shows in the report's `passes`).
+- One seed, development panels read many times, same-lab work.
+
+Source: `conjunction-probe.rs`: `free_passes` reads `free` as one pass
+and `freeN` as N passes (1 to 64), for `reader-save` and for
+`reader-gpu-train`. `free2` and `free3` read as before.
+
+Laptop: the probe builds; rustfmt is clean on the file. The library is
+unchanged, so its tests were not run again here; wick runs them.
+
+Plan, wick 4090, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v108`, seed-1 stream. Six arms: `n2rf1`
+choices with `free4`, `free5`, `free6`, `free8` and `free12`; `base`
+with `free8`. Each: host `reader-save`, `reader-gpu-train` against
+that file, `reader-gpu` of the GPU-written file on the fifteen panels.
+
+Expectations, my guesses:
+
+1. The GPU bytes equal the host file on all six arms (8 in 10).
+2. The named reader reaches 512 on m2-reply512 and on blind same at
+   some pass count of the five (5 in 10).
+3. At twelve passes blind s is at least 199 and third s at least 382,
+   the in-order counts (3 in 10).
+4. The counts stop changing between eight and twelve passes: the five
+   main counts are the same at both (4 in 10).
+5. `base` at eight passes has 512 on m2-reply512 and blind same (6 in
+   10).
+6. GPU kernel time stays under 10,000 ms at twelve passes (8 in 10).
+
+If 1 fails on an arm, no count from that arm's GPU file is quoted
+before the first differing row is read.
