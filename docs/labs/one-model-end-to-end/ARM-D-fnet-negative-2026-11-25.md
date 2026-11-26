@@ -1,42 +1,41 @@
-# Arm D, first form: a clear negative, and why it is probably the injection
 
-25 November 2026.
+## Retry, normalised: still negative
 
-## Result
+`fnet_delta(x, 0.1)` — input normalised by RMS, spectrum normalised, added as 10 % of the stream's own
+scale — width 384, 8,192 steps, two seeds:
 
-Width 384, 8,192 steps, micro-batch six, fused quantize, `--harmonic-mix 1`, FNet mixing after every
-layer's recurrence:
+| arm | seed 1 | seed 2 | mean | tokens/s |
+|---|---|---|---|---|
+| A: no mixing | 5.985 | 6.037 | 6.011 | 31 k |
+| D1: raw spectrum as residual | 9.233 | 8.213 | 8.72 | 24 k |
+| D2: normalised, alpha 0.1 | 6.633 | 6.614 | **6.624** | 27 k |
 
-| arm | seed 1 | seed 2 | tokens/s |
-|---|---|---|---|
-| A: no mixing | 5.985 | 6.037 | 31 k |
-| D: `fnet_mix` as a raw residual | **9.233** | **8.213** | 24 k |
+0.61 bits worse than no mixing, with a 0.019 seed spread: a consistent, real cost, not instability. The
+normalisation fixed the damage (8.72 -> 6.62) but not the sign.
 
-2-3 bits worse, and the two seeds disagree by a whole bit. That is not a null (within 0.05); it is
-damage, and the seed spread says the training became unstable.
+## What FNet / Hyena / S4 do that this does not
 
-## The likely cause: magnitude, not the transform
+The review the owner asked for, in one paragraph each:
 
-`fnet_mix` returns the real part of the transform divided by sqrt(n). For a constant input the DC bin
-is `n * mean / sqrt(n) = sqrt(n) * mean`, so the injected vector is O(sqrt(n)) times the stream's own
-mean, and its other bins are of the same order. It was added straight into a residual stream that then
-passes through `q16` (the served 2^-16 grid) and a quaternion recurrence whose whole purpose is a
-bounded, decaying state. A global O(sqrt(n)) injection per layer would swamp exactly that.
+- **FNet** puts its Fourier sublayer *in place of* attention, behind layer norm, followed by the
+  feed-forward block, inside a model whose context otherwise has no carrier. It also transforms 2-D
+  (sequence x hidden), not the time axis alone.
+- **Hyena** uses *learned, input-dependent* long convolutions with gating: the filter is produced from
+  the input, and FFT convolution makes it O(n log n). The cost is in the filter, not the transform.
+- **S4 / S4D** are structured state-space models; their recurrence is diagonal plus low-rank and is
+  trained with a HiPPO initialisation. Our quaternion decay is already a diagonal state-space model,
+  which is the closest of the three to what the stack does.
 
-FNet does not inject it that way: its spectral sublayer sits behind layer normalisation and is followed
-by the feed-forward block, so the transform's output is normalised before it reaches the residual.
+The common thread: none of them adds a *fixed* global mix into a stream that already carries state.
+Either the transform replaces a missing carrier (FNet), or the filter is learned and content-dependent
+(Hyena), or the state is structured and trained (S4). D2 is the one variant none of them use: a fixed
+transform added to an existing carrier.
 
-So the transform has not been tested; the injection has, and the injection is wrong.
+## Next arm
 
-## The one retry, bounded
+D3, Hyena's shape rather than FNet's: the per-frequency gains of `harmonic_mix` become parameters
+(2 x 192 x 384 complex, ~147 k, initialised to 1) and the residual is `alpha * mix(x, gains)` with the
+gains learned. That is the smallest step from FNet to Hyena and reuses the module already tested.
 
-Same arm, two changes:
-
-1. normalise the input to the mix (RMS) and normalise the mixed output before adding it;
-2. a learned-free scale `alpha = 0.1` on the residual, so the mix starts as a perturbation rather than
-   a replacement.
-
-Pass: >= 0.15 better than 6.011 on two seeds (<= 5.86). Fail: anything else, and then the FNet / Hyena /
-S4 review is the next unit -- what those architectures do that this injection does not.
-
-Cost of the retry: ~80 min for two seeds on one pod, about $2.
+Pass: >= 0.15 better than 6.011 on two seeds. Fail: the mixing line closes and the capacity line (width,
+then experts) is the only one left standing.
