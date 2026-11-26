@@ -110,3 +110,8 @@ opt-level = 3
 [profile.test.package.uor-r4-integer]
 opt-level = 3
 
+# The Q31 native-vector boundary (#3977) is on the served stack step, so the
+# step audit and phase timings in m5_full_path_cost_controls read it optimized too.
+[profile.test.package.uor-r4-native-vector]
+opt-level = 3
+
