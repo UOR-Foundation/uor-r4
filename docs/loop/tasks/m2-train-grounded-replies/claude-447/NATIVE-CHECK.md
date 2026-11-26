@@ -3552,3 +3552,51 @@ same; suite passes; the read gives row 138's counts).
 
 So `n2rf1` is now trained on the 4090 and read on the 4090, with the
 replies the host gave. The counts are development counts.
+
+## A profile of the GPU train: source, plan and expectations (2026-11-26)
+
+After the owner's "Profile GPU train". Written and committed before
+any build or run on wick.
+
+Negatives first:
+
+- Nothing is measured. This is a measurement of where the time goes;
+  it makes nothing faster and changes no reader.
+- The new code compiles only with the `cuda` feature, so it compiles
+  first on wick; the laptop's 98 tests do not cover it, and the
+  counting helper `level_counts` has no test of its own.
+- The per-level times come from a second run that waits for the device
+  after every level, which adds its own cost; the unprofiled first run
+  gives the true total and the two are reported side by side.
+- Times inside a kernel (walk of the prompt, row probes, `named_here`)
+  are not split; this profile stops at the launch. One timing each,
+  shared GPU, one seed, the development reader.
+
+What is already known, from row 141's reports: the in-order train
+writes 115,415 jobs in 8,679 levels in its second pass (about 13 jobs
+a launch, widest 161) and 1,003 to 1,720 levels in its third.
+
+Source: `reader_train_device.rs` splits `kernel_micros` into forms,
+second pass, the read for empty reads, third pass (always), and under
+a new `profile` argument waits after each level and counts levels,
+jobs and microseconds by level width and, for the second pass, by
+eighths of its depth. `reader-gpu-train` runs its second GPU train
+profiled and reports it as `second_run_waited_for_after_every_level`.
+
+Plan, wick 4090, folder `runs/c447/gprof1`, `conjunction-probe-v106`:
+`reader-gpu-train` on `base` (`inorder`) and `n2rf1`
+(`inorder,named,replyfirst1`) as in row 141.
+
+Expectations, my guesses:
+
+1. Both still equal the host file, and the profiled run's bytes are
+   the first run's (9 in 10).
+2. The second pass is at least eight tenths of the kernel time on both
+   (7 in 10).
+3. Levels of fewer than 16 jobs hold more than half of the level time
+   (6 in 10).
+4. Microseconds a level grow by less than four times from the
+   narrowest bucket to the widest: the cost is by launch, not by job
+   (5 in 10).
+5. The profiled total is within two tenths of the unprofiled one (7 in
+   10).

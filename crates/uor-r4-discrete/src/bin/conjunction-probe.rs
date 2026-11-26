@@ -2982,7 +2982,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     let host_ms = started.elapsed().as_millis() as u64;
     let (host_bytes, _) = host.to_bytes(1);
 
-    let on_gpu = |reversed: bool| -> Result<_, String> {
+    let on_gpu = |reversed: bool, profile: bool| -> Result<_, String> {
         let started = Instant::now();
         let (tables, stats) = device::train(
             &tokens,
@@ -3001,6 +3001,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
             named,
             reply,
             reply_first,
+            profile,
             &keyed,
         )
         .map_err(|e| e.to_string())?;
@@ -3024,9 +3025,10 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
         let (bytes, saved) = reader.to_bytes(1);
         Ok((bytes, saved, found, stats, ms))
     };
-    let (bytes, saved, found, stats, gpu_ms) = on_gpu(false)?;
-    let (again_bytes, _, _, _, _) = on_gpu(false)?;
-    let (control_bytes, _, control_found, _, _) = on_gpu(true)?;
+    let (bytes, saved, found, stats, gpu_ms) = on_gpu(false, false)?;
+    // The second run waits for the device after every level and times it.
+    let (again_bytes, _, _, profiled, _) = on_gpu(false, true)?;
+    let (control_bytes, _, control_found, _, _) = on_gpu(true, false)?;
     // Under the order-free count the control must write the same reader.
     let free = update != Update::InOrder;
     let equal =
@@ -3069,6 +3071,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
         "pointer_reply_anchors": reply,
         "pointer_reply_anchors_first": reply_first,
     });
+    report["second_run_waited_for_after_every_level"] = serde_json::json!(profiled);
     std::fs::write(&args[11], report.to_string()).map_err(|e| format!("{}: {e}", args[11]))?;
     println!("{report}");
     if !equal {

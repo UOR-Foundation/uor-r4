@@ -47,6 +47,42 @@ pub struct Stats {
     /// Launch to end of every kernel, with the host's levelling between
     /// them left out; no context, module or table load, no readback.
     pub kernel_micros: u64,
+    /// The parts of `kernel_micros` in the in-order TRAIN (all 0 for the
+    /// order-free count): the forms, the second pass, the read that finds
+    /// the empty reads, the third pass.
+    pub forms_micros: u64,
+    pub second_pass_micros: u64,
+    pub missed_micros: u64,
+    pub third_pass_micros: u64,
+    /// Under `profile` alone, where the device is waited for after every
+    /// level: levels, jobs and microseconds of the second and third pass
+    /// by the level's job count (1, 2-3, 4-7, ... 64-127, 128 and more).
+    pub levels_by_width: [[u64; 3]; 8],
+    /// Under `profile` alone: levels, jobs and microseconds of the second
+    /// pass by eighths of its levels, first to last.
+    pub second_pass_by_depth: [[u64; 3]; 8],
+}
+
+/// Adds the levels of one pass, with the microseconds each took, to the
+/// counts by width, and to the counts by depth where they are asked for.
+fn level_counts(
+    bounds: &[[u32; 2]],
+    times: &[u64],
+    by_width: &mut [[u64; 3]; 8],
+    mut by_depth: Option<&mut [[u64; 3]; 8]>,
+) {
+    for (index, (bound, &micros)) in bounds.iter().zip(times).enumerate() {
+        let width = (31 - bound[1].max(1).leading_zeros()).min(7) as usize;
+        let add = [1, u64::from(bound[1]), micros];
+        for (sum, value) in by_width[width].iter_mut().zip(add) {
+            *sum += value;
+        }
+        if let Some(depths) = by_depth.as_deref_mut() {
+            for (sum, value) in depths[index * 8 / bounds.len()].iter_mut().zip(add) {
+                *sum += value;
+            }
+        }
+    }
 }
 
 fn invalid(message: impl Into<String>) -> Error {
@@ -93,6 +129,7 @@ pub fn train(
     named: bool,
     reply: u32,
     reply_first: bool,
+    profile: bool,
     keyed: &TrunkTables,
 ) -> Result<(Tables, Stats)> {
     // The named choice and a pointer anchored on the reply are written by
@@ -760,8 +797,10 @@ pub fn train(
                          row_keys: &mut cudarc::driver::CudaSlice<u32>,
                          row_rows: &mut cudarc::driver::CudaSlice<u32>,
                          flags_gpu: &mut cudarc::driver::CudaSlice<u32>|
-         -> Result<()> {
+         -> Result<Vec<u64>> {
+            let mut times = Vec::new();
             for bound in bounds {
+                let level_started = std::time::Instant::now();
                 // SAFETY: the jobs of one level hold no form in common, so
                 // no two threads of a launch read or write the same held
                 // row; a row's slot is claimed by compare-and-swap; launches
@@ -785,10 +824,14 @@ pub fn train(
                 }
                 .map_err(cuda)?;
                 launches += 1;
+                if profile {
+                    ctx.synchronize().map_err(cuda)?;
+                    times.push(level_started.elapsed().as_micros() as u64);
+                }
             }
-            Ok(())
+            Ok(times)
         };
-        write(
+        let second_times = write(
             &order_gpu,
             &bounds,
             0,
@@ -797,6 +840,9 @@ pub fn train(
             &mut row_rows,
             &mut flags_gpu,
         )?;
+        ctx.synchronize().map_err(cuda)?;
+        let second_pass_micros = started.elapsed().as_micros() as u64;
+        let started = std::time::Instant::now();
         // SAFETY: the held rows are only read here; each job's thread writes
         // its own work row of `stride` ids and its own word of `missed`.
         unsafe {
@@ -820,7 +866,7 @@ pub fn train(
         }
         .map_err(cuda)?;
         ctx.synchronize().map_err(cuda)?;
-        let mut micros = started.elapsed().as_micros() as u64;
+        let missed_micros = started.elapsed().as_micros() as u64;
         let missed = stream.clone_dtoh(&missed_gpu).map_err(cuda)?;
         let again: Vec<u32> = every
             .iter()
@@ -831,7 +877,7 @@ pub fn train(
         let again_gpu = put(&again_order)?;
         ctx.synchronize().map_err(cuda)?;
         let started = std::time::Instant::now();
-        write(
+        let third_times = write(
             &again_gpu,
             &again_bounds,
             1,
@@ -841,7 +887,8 @@ pub fn train(
             &mut flags_gpu,
         )?;
         ctx.synchronize().map_err(cuda)?;
-        micros += started.elapsed().as_micros() as u64;
+        let third_pass_micros = started.elapsed().as_micros() as u64;
+        let micros = second_pass_micros + missed_micros + third_pass_micros;
         let flags = stream.clone_dtoh(&flags_gpu).map_err(cuda)?;
         if flags[3] != 0 {
             return Err(invalid("a TRAIN prompt is longer than its work row"));
@@ -858,6 +905,22 @@ pub fn train(
         stats.row_slots = row_slots as u64;
         stats.launches += launches + 1;
         stats.kernel_micros = kernel_micros + micros;
+        stats.forms_micros = kernel_micros;
+        stats.second_pass_micros = second_pass_micros;
+        stats.missed_micros = missed_micros;
+        stats.third_pass_micros = third_pass_micros;
+        level_counts(
+            &bounds,
+            &second_times,
+            &mut stats.levels_by_width,
+            Some(&mut stats.second_pass_by_depth),
+        );
+        level_counts(
+            &again_bounds,
+            &third_times,
+            &mut stats.levels_by_width,
+            None,
+        );
 
         let state = stream.clone_dtoh(&row_state).map_err(cuda)?;
         let keys = stream.clone_dtoh(&row_keys).map_err(cuda)?;
