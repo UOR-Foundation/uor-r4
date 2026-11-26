@@ -91,6 +91,58 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
     return best;
 }
 
+// Whether `token`, read from a place here, stands in the reply so far as its
+// own id (Asked::named_here): counted over every row the place reads under
+// its own tail, the rows kept for an empty read first in a pass that reads
+// them, a token slot for it was right at least as often as the rows' reads
+// that name it here (HeldRow::said).
+__device__ static bool named_here(const u32* row_keys, const u32* row_slots, u32 row_count,
+                                  const u32* held, u32 held_count, const u32* history, u32 tail,
+                                  u32 pass, const Place& at, u32 token) {
+    u64 said = 0;
+    u64 read = 0;
+    u32 key[KEY_WORDS];
+    key[2] = tail;
+    for (u32 word = 0; word < 8u; ++word) {
+        key[3u + word] = history[word];
+    }
+    for (u32 rows = pass ? 1u : 0u;; --rows) {
+        key[1] = rows;
+        for (u32 index = 0; index < held_count; ++index) {
+            key[0] = held[index];
+            u32 found = find(row_keys, row_count, KEY_WORDS, key);
+            if (found == NONE) {
+                continue;
+            }
+            const u32* row = row_slots + (u64)found * ROW_WORDS;
+            u32 own = 0;
+            u32 best = 0;
+            for (u32 slot = 0; slot < MAX_SLOTS; ++slot) {
+                const u32* entry = row + slot * SLOT_WORDS;
+                if (entry[5] == 0u) {
+                    continue;
+                }
+                if (entry[0] == 1u) {
+                    if (entry[4] == token) {
+                        own = entry[5];
+                    }
+                    continue;
+                }
+                Named named = name(entry, at);
+                if (named.ok && named.token == token && entry[5] > best) {
+                    best = entry[5];
+                }
+            }
+            said += own;
+            read += best;
+        }
+        if (rows == 0u) {
+            break;
+        }
+    }
+    return said > 0u && said >= read;
+}
+
 // params: vocabulary, context, bos, eos, forms, rows, codes, limit, stride, prompts,
 // whether the forms are keyed by the trunk code of each kept token, the pair
 // rows, whether the ladder is the pair row and the copy read alone, and
@@ -100,7 +152,9 @@ __device__ static Answer rows_answer(const u32* row_keys, const u32* row_slots, 
 // the step frames of each id, the composition table, and one code an id for
 // an id of the reply so far, for the tail, for a pointer's word and for the
 // ids a pointer's stand compares, and for the two ids a pair row is addressed
-// by (NONE: that key holds the id itself).
+// by (NONE: that key holds the id itself); and last whether an id read from a
+// place stands in the reply so far as its own id where the rows say it more
+// often than they read it (Reads::named).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -388,12 +442,20 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
 
             // A run of copied ids is one symbol while each is read from the
             // place after the last.
+            // Under the named choice an id the rows say stands as itself,
+            // unless it carries a copied run on (History::push).
             cursor = answer.named.source;
             if (cursor == NONE) {
                 symbols[symbol_count++] = answer.named.token;
             } else {
                 bool follows = copied_from != NONE && copied_from + 1u == cursor;
-                if (!(copying && follows)) {
+                bool run = copying && follows;
+                bool as_token = !run && params[23] != 0u &&
+                                named_here(row_keys, row_slots, row_count, held, held_count,
+                                           history, own, pass, at, answer.named.token);
+                if (as_token) {
+                    symbols[symbol_count++] = answer.named.token;
+                } else if (!run) {
                     symbols[symbol_count++] = COPIED;
                 }
             }

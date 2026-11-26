@@ -2224,6 +2224,50 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
             .count();
         Some(differs)
     };
+    // A control for the named choice: the same kernel with the mark off, so
+    // an id read from a place always stands in the reply so far as a copy.
+    // None where the reader does not hold the choice.
+    let named_off_differs = if flat.named {
+        let mut off = flat.clone();
+        off.named = false;
+        let (control, _) = device::read(&off, &prompts, limit).map_err(|e| e.to_string())?;
+        let differs = host
+            .iter()
+            .zip(&control)
+            .filter(|((_, words, _), read)| *words != read.words)
+            .count();
+        Some(differs)
+    } else {
+        None
+    };
+    // A control for a pointer anchored on the reply: the same kernel with
+    // each such slot's anchor counted back from the question's end instead.
+    // None where the tables hold no such slot.
+    let reply_anchored = flat
+        .row_slots
+        .chunks_exact(conjunction::flat::SLOT_WORDS)
+        .filter(|slot| slot[0] == 2 && slot[1] >= u32::from(conjunction::REPLY_ANCHOR))
+        .count();
+    let reply_anchor_moved_differs = if reply_anchored == 0 {
+        None
+    } else {
+        let mut moved = flat.clone();
+        for slot in moved
+            .row_slots
+            .chunks_exact_mut(conjunction::flat::SLOT_WORDS)
+        {
+            if slot[0] == 2 && slot[1] >= u32::from(conjunction::REPLY_ANCHOR) {
+                slot[1] -= u32::from(conjunction::REPLY_ANCHOR);
+            }
+        }
+        let (control, _) = device::read(&moved, &prompts, limit).map_err(|e| e.to_string())?;
+        let differs = host
+            .iter()
+            .zip(&control)
+            .filter(|((_, words, _), read)| *words != read.words)
+            .count();
+        Some(differs)
+    };
     // The pair rows and the copy read alone, which no prompt of a panel the
     // held rows answer reads: the same kernel over the tables with every held
     // row gone, so each place is a ladder step, against the host ladder's
@@ -2426,6 +2470,10 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "host_ladder_steps": host_ladder_steps,
         "gpu_ladder_steps": gpu_ladder_steps,
         "control_prompts_differ_with_pair_trust_swapped": swapped_differs,
+        "reads_named": flat.named,
+        "control_prompts_differ_with_the_named_mark_off": named_off_differs,
+        "flat_slots_anchored_on_the_reply": reply_anchored,
+        "control_prompts_differ_with_reply_anchors_counted_from_the_question": reply_anchor_moved_differs,
         "trunk_keys": trunk_keys,
         "ladder_alone": serde_json::json!({
             "prompts_read_on_the_gpu": ladder_read,

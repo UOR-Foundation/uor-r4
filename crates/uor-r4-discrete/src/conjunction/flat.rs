@@ -8,7 +8,9 @@
 //!
 //! Only the read choices of the saved M2 readers are laid out: the pair
 //! stand, slots ranked `precise`, a place answered `across` its forms, and
-//! none of `explain`, `tail`, `agree`. Any other reader is refused.
+//! none of `explain`, `tail`, `agree`, with or without `stay` and `named`.
+//! Any other reader is refused. A pointer anchored on the reply is laid out
+//! as it is held, its `back` from [`super::REPLY_ANCHOR`] up.
 //!
 //! A reader keyed by a trunk is laid out with what the kernel needs to read
 //! the same keys: one trunk code a token for forms keyed a token at a time,
@@ -86,6 +88,9 @@ pub struct Flat {
     /// A copy slot stays on the place the token before was read from
     /// ([`Reads::stay`]).
     pub stay: bool,
+    /// A token read from a place stands in the reply so far as itself where
+    /// the rows say it at least as often as they read it ([`Reads::named`]).
+    pub named: bool,
 }
 
 /// A pair row as a read needs it: output, copy-read trust, row trust.
@@ -215,11 +220,12 @@ impl Flat {
             precise: true,
             across: true,
             stay: reads.stay,
+            named: reads.named,
             ..Reads::default()
         };
         if reads != wanted || asked.stand_by() != StandBy::Pair {
             return Err(invalid(
-                "flat tables are laid out for the pair stand read precise,across, with or without stay",
+                "flat tables are laid out for the pair stand read precise,across, with or without stay and named",
             ));
         }
         // A form keyed a kept token at a time is found by the kernel with the
@@ -266,12 +272,8 @@ impl Flat {
                 if row.count[slot] < ROW_RIGHT {
                     continue;
                 }
-                if matches!(row.entry[slot], super::Entry::Pointer { back, .. } if back >= super::REPLY_ANCHOR)
-                {
-                    return Err(invalid(
-                        "flat tables hold no pointer anchored on the reply; this reader is read on the host",
-                    ));
-                }
+                // A pointer anchored on the reply keeps its `back` from
+                // REPLY_ANCHOR up; the kernel reads it so (`name`).
                 let at = live * SLOT_WORDS;
                 slots[at..at + 5].copy_from_slice(&entry_fields(row.entry[slot]));
                 slots[at + 5] = row.count[slot];
@@ -348,6 +350,7 @@ impl Flat {
             pair_reads,
             ladder,
             stay: reads.stay,
+            named: reads.named,
         })
     }
     /// The frames the trunk holds after `kept`, six bits a block, stepped as
@@ -838,6 +841,19 @@ mod tests {
             ..READS
         };
         assert!(Flat::of(&train(explain, StandBy::Pair)?).is_err());
+        Ok(())
+    }
+
+    /// The named choice is laid out and carried as a mark; the tables of a
+    /// reader without it carry none.
+    #[test]
+    fn a_reader_of_the_named_choice_is_laid_out_with_its_mark() -> Result<()> {
+        let named = Reads {
+            named: true,
+            ..READS
+        };
+        assert!(Flat::of(&train(named, StandBy::Pair)?)?.named);
+        assert!(!Flat::of(&train(READS, StandBy::Pair)?)?.named);
         Ok(())
     }
 }

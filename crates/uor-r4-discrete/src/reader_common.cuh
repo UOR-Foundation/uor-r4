@@ -20,6 +20,9 @@ typedef unsigned long long u64;
 #define FORM_TOKENS 30u
 #define FORM_GAP 12u
 #define ROW_RIGHT 2u
+// A pointer's `back` from here up anchors on the reply (conjunction.rs
+// REPLY_ANCHOR).
+#define REPLY_ANCHOR 128u
 #define CLASS_FORM 0x80u
 #define OPEN_FORM 0x40u
 // Marks a form keyed a kept token at a time by the trunk (TRUNK_FORM of
@@ -233,10 +236,24 @@ __device__ static Named name(const u32* entry, const Place& at) {
         u32 ahead = entry[2];
         u32 wide = entry[3];
         u32 before = entry[4];
-        if (at.start < 1u + back) {
-            return named;
+        u32 anchor;
+        if (back >= REPLY_ANCHOR) {
+            // Anchored on the reply's own id `back - REPLY_ANCHOR` places
+            // before its end (anchor_place); never on the question.
+            u32 behind = back - REPLY_ANCHOR;
+            if (at.len < 1u + behind) {
+                return named;
+            }
+            anchor = at.len - 1u - behind;
+            if (anchor < at.start) {
+                return named;
+            }
+        } else {
+            if (at.start < 1u + back) {
+                return named;
+            }
+            anchor = at.start - 1u - back;
         }
-        u32 anchor = at.start - 1u - back;
         u32 low = at.floor + wide;
         if (anchor < low) {
             return named;

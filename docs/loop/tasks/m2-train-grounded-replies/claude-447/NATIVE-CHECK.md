@@ -3272,3 +3272,74 @@ Expectations:
 So the blind s job gap is past the address: the row is found, and its
 reads look for the value beside the reply's own words, which the blind
 rewording of the job statement does not contain.
+
+## The GPU read of the named reader: source, plan and expectations (2026-11-26, before any build or read on wick)
+
+After the owner's "Build GPU path". This step is the read half only:
+the reader `n2rf1` (read choices `precise,across,named,replyfirst1`),
+trained on the host in row 138, is laid out as flat tables and read by
+the CUDA read kernel on wick's 4090, each step compared with the host
+replay by `reader-gpu`.
+
+Negatives first.
+
+- Nothing is measured yet. The GPU train of this reader is not built:
+  `reader_train.cu` knows neither the named choice nor a pointer
+  anchored on the reply, so the reader read here is host-trained and
+  no count from it can be a headline (GPU-first, owner 21 Nov).
+- The kernel's naming rule has no test of its own off the GPU; the
+  comparison with the host replay on wick is its test. The laptop
+  cannot compile the `cuda` feature, so the edits to `reader-gpu`
+  compile first on wick.
+- `reader_common.cuh` is shared with the train kernel, so its cubin
+  changes. A pointer with `back` below 128 is read as before and the
+  GPU trainer writes no other, but the trainer is not re-run here to
+  show its output unchanged.
+- `reader-gpu-train` given a host reader of the named choice is not
+  guarded in this step; it would train without the choice.
+- One seed; `rf3`, a second seed and the sealed panels are not
+  covered. Development panels read many times; no count is a
+  milestone number. Same-lab work.
+
+Source (five files):
+
+- `conjunction/flat.rs`: `Flat::of` lays out a reader of the named
+  choice (`Flat.named`) and keeps a pointer anchored on the reply as
+  it is held (`back` from 128 up) where it refused both before.
+- `reader_common.cuh`, `name`: a pointer whose `back` is 128 or more
+  anchors on the reply's id `back - 128` places before its end, never
+  on the question (host `anchor_place`); the search below the anchor
+  is the same loop.
+- `reader_read.cu`: `named_here` (host `Asked::named_here` over
+  `HeldRow::said`), counted over every row the place reads under its
+  own tail, the rows kept for an empty read too in a pass that reads
+  them; the reply so far takes the id itself where the rule holds and
+  the id does not carry a copied run on (host `History::push`). One
+  new parameter word, the last.
+- `reader_read_device.rs`: sends that word.
+- `bin/conjunction-probe.rs`, `reader-gpu`: two controls the
+  comparison must fail on where they apply, the named mark off and
+  each reply anchor counted from the question's end, and the count of
+  slots anchored on the reply.
+
+Laptop: 97 conjunction tests pass (96 and one new: the named choice is
+laid out with its mark); rustfmt clean on the three Rust files.
+
+Plan: wick `runs/c447/gpu1`, binary `conjunction-probe-v104`, the
+conjunction suite with the `cuda` feature, then `reader-gpu` with
+limit 48 on the readers of `runs/c447/stop1` (`base` d00b5e4a1965,
+`n2` 71436bc8004c, `n2rf1` 813187f374b3) over the thirteen development
+panels and the two stated-value swapped panels. The GPU is read first
+and the run waits while more than 6 GB is in use.
+
+Expectations, written before the build:
+
+1. `base` is equal to the host on all fifteen panels, its counts those
+   of row 138 (eight in ten).
+2. `n2` is equal to the host on all fifteen (six in ten).
+3. `n2rf1` is equal to the host on all fifteen, GPU counts those of
+   row 138: 512 on m2-reply512, blind same, third same and both stated
+   swapped; blind s 199; third s 382 (five in ten).
+4. On `n2rf1` each control differs from the host on at least one
+   prompt of blind s (seven in ten).
+5. The conjunction suite passes on wick (eight in ten).
