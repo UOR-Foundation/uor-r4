@@ -4174,3 +4174,57 @@ in the row that answers the fourth id; on third s a named token stands
 where the in-order reader holds a pointer or a copy. Both are the
 settled rows of the order-free rule; the pass count and the kernel are
 closed as causes (rows 144 and 145).
+
+## The train's counts in the rows that answer the fourth id: source, plan and expectations (2026-11-26)
+
+After the owner's "Read train counts". Written and committed before
+any build or read on wick. Host only; no train, no GPU.
+
+Negatives first:
+
+- Nothing is measured.
+- The counts in a saved reader are where the train ended: how often
+  each slot of a row was right and wrong over the replies counted
+  against it. They do not say which replies wrote them, nor what the
+  counts were at an earlier pass. So this can show that two rows differ
+  and how, not the step of the order-free rule that made them differ.
+- The two readers can answer the same place from rows under different
+  keys (row 146: the in-order reader reads the second id another way
+  on 9 of the 18 m2-reply512 losses). Where the keys differ the two
+  rows are not the same row trained two ways, and are compared as
+  such.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only.
+
+Source: `conjunction.rs`, `slot_trace`: two new lists, every slot of
+the row that answers the first wrong place and of the row that answers
+the control place, best first, with its kind, right and wrong counts,
+whether it is read, what it names there, and a pointer's shape or a
+token's id (`row_slots`, `RowSlotSeen`). Nothing a reader, a train or
+a read uses is changed.
+
+Laptop: 98 conjunction tests pass; rustfmt clean on the file.
+
+Plan, wick host, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v109`. The two readers of row 146 on
+m2-reply512, third same and third s: the order-free reader traced as
+before, the in-order one with control place 3 (the fourth id). For the
+101 lost replies that depart there, the slots of the order-free
+reader's answering row beside the slots of the in-order reader's.
+
+Expectations, my guesses:
+
+1. The new traces have the same outcome, place and named id by prompt
+   as row 146's (9 in 10).
+2. On m2-reply512 and third same (24 replies) the slot of the
+   order-free row that names the wanted id is a `next` slot (6 in 10).
+3. For those 24 the in-order reader's row does not hold the pointer
+   the order-free row answers with (5 in 10).
+4. For those 24 the winning pointer has more rights than the slot that
+   names the wanted id in most (5 in 10).
+5. On third s (77 replies) the order-free row's winning token slot has
+   no wrong count in most (5 in 10).
+6. On third s the in-order reader's row holds that same token slot,
+   below its pointer or copy, in most (4 in 10).
+
+If 1 fails on a trace, nothing from that trace is quoted.

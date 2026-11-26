@@ -1409,6 +1409,30 @@ pub struct SlotTrace {
     pub copied: Vec<u8>,
     /// The same before the control place.
     pub control_copied: Vec<u8>,
+    /// Every slot of the row that answers the first wrong place, best
+    /// first, with TRAIN's counts and what it names there.
+    pub answering_row_slots: Vec<RowSlotSeen>,
+    /// The same for the row that answers the control place.
+    pub control_row_slots: Vec<RowSlotSeen>,
+}
+
+/// A slot of the row that answers a place ([`Asked::slot_trace`]).
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct RowSlotSeen {
+    /// `token`, `pointer`, `next` or `copy`.
+    pub kind: &'static str,
+    /// Its place among the row's slots, best first.
+    pub rank: usize,
+    pub right: u32,
+    pub wrong: u32,
+    /// Right often enough for the reader to read it.
+    pub read: bool,
+    /// `nothing`, `the wanted id`, `the id the reply named` or `another id`.
+    pub names: &'static str,
+    /// A pointer's tokens back, places ahead, wide (1) or not, and the
+    /// word before the value; a token slot's id.
+    pub pointer: Option<[u32; 4]>,
+    pub token: Option<u32>,
 }
 
 /// Held rows counted by how much of a place's address they share
@@ -2308,6 +2332,71 @@ impl Asked {
     /// is the answering row's form, whether it is an own-tail row and
     /// whether it is a row for an empty read.
     #[allow(clippy::too_many_arguments)]
+    /// Every slot of the row that answers a place (`answering`: the form's
+    /// index, own tail or shared, kept for an empty read), best first.
+    fn row_slots(
+        &self,
+        forms: &[u32],
+        history: &History,
+        at: &Place,
+        answering: Option<(usize, bool, bool)>,
+        wanted: u32,
+        named: u32,
+    ) -> Vec<RowSlotSeen> {
+        let Some((index, is_own, for_empty)) = answering else {
+            return Vec::new();
+        };
+        let (own, shared) = history.tails(at.ahead(), at.stand);
+        let tail = if is_own { Some(own) } else { shared };
+        let (Some(tail), Some(&form)) = (tail, forms.get(index)) else {
+            return Vec::new();
+        };
+        let key = HeldKey {
+            form,
+            history: history.address(at.stand),
+            tail,
+            empty: for_empty,
+        };
+        let Some(row) = self.rows.get(&key) else {
+            return Vec::new();
+        };
+        row.ranked(at.stand.reads.precise)
+            .enumerate()
+            .map(|(rank, (entry, right))| RowSlotSeen {
+                kind: slot_kind(entry),
+                rank,
+                right,
+                wrong: (0..MAX_SLOTS)
+                    .find(|&slot| row.count[slot] > 0 && row.entry[slot] == entry)
+                    .map_or(0, |slot| row.wrong[slot]),
+                read: right >= ROW_RIGHT,
+                names: match entry.name(at).map(|read| read.token) {
+                    None => "nothing",
+                    Some(token) if token == wanted => "the wanted id",
+                    Some(token) if token == named => "the id the reply named",
+                    Some(_) => "another id",
+                },
+                pointer: match entry {
+                    Entry::Pointer {
+                        back,
+                        ahead,
+                        wide,
+                        before,
+                    } => Some([
+                        u32::from(back),
+                        u32::from(ahead),
+                        u32::from(wide),
+                        u32::from(before),
+                    ]),
+                    _ => None,
+                },
+                token: match entry {
+                    Entry::Token(token) => Some(token),
+                    _ => None,
+                },
+            })
+            .collect()
+    }
     fn pointers_held(
         &self,
         forms: &[u32],
@@ -2428,6 +2517,14 @@ impl Asked {
                         named.token,
                         named.token,
                     );
+                    out.control_row_slots = self.row_slots(
+                        &forms,
+                        &history,
+                        &at,
+                        held.map(|(_, at_form, hit)| (at_form, hit.own, hit.empty)),
+                        named.token,
+                        named.token,
+                    );
                 }
                 cursor = named.source;
                 copied.push(u8::from(cursor.is_some()));
@@ -2515,6 +2612,14 @@ impl Asked {
                 &history,
                 &at,
                 empty,
+                held.map(|(_, at_form, hit)| (at_form, hit.own, hit.empty)),
+                wanted,
+                named.token,
+            );
+            out.answering_row_slots = self.row_slots(
+                &forms,
+                &history,
+                &at,
                 held.map(|(_, at_form, hit)| (at_form, hit.own, hit.empty)),
                 wanted,
                 named.token,
