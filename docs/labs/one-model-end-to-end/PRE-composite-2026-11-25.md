@@ -43,3 +43,17 @@ D is cheap to evaluate (no host selection) and its core already passes six tests
 beats the recurrence-only baseline, the composite has a floor to build on. If D alone does nothing, E
 cannot be interpreted, and the honest next step is the FNet/Hyena/S4 review the owner asked for — what
 those architectures did that this butterfly does not.
+
+## Arm B, stopped before its first reading
+
+Flock ran for ~40 minutes of wall time and never reached the 4,096-step evaluation: its selection is
+host-side (per `flock-read.md`), so the read turns a 42 k tokens/s trainer into one far below that, and
+4096 steps would not have arrived inside the lease.
+
+That is a result about the mechanism, not about quality: **at this scale the Flock read cannot be
+evaluated cheaply enough to iterate on.** It also decides the composite's shape: arm E uses the prime
+index for retrieval (a sparse map scan, no host round-trip), and E' (butterflies + flock) is out of
+reach until the read has a device-side form.
+
+Candle has no FFT (`third_party/candle-core` has no fft op), so arm D needs a butterfly kernel in
+`cuda_stack.cu` plus its launch: the next code unit.
