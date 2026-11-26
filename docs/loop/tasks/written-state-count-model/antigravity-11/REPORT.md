@@ -22,11 +22,10 @@ Lab: `antigravity`. Item: [written-state-count-model](../../../../roadmap/items/
    - Added standalone `p3c-eval/` crate (`Cargo.toml`, `Cargo.lock`, `build.rs`, `src/{main,cuda,s3_decode,brier_eval,reply_eval}.rs`, `src/p3_brier_kernels.cu`) reusing `uor_r4_count_runtime::p3_state` with mirrored pure-integer CUDA kernels (`compute_89`, zero floats/matmul/softmax): `A1s`-warm-started `S6`, bounded `S2(1..=4)` injective 64-bit `i8` error-written tables (`77,750,708` B `<= 100,000,000` B budget), integer EM (`p3_em_step_batch`), balanced `TRAIN_MWORLD` (`24` episodes, `0` pre-stuffing), full `15,951,644`-token `D87 R` `±8` co-occurrence propagation, and active `s4_hinge_step` (`2,813` updates).
 2. **Notebook & roadmap updates:**
    - Recorded Stage B3c row in [`m4-serving.md`](../../../../research/notebook/m4-serving.md) (`negative` verdict prefix) and Stage B3c summary line in [`written-state-count-model.md`](../../../../roadmap/items/written-state-count-model.md).
-3. **Diff size breakdown (excluding `Cargo.lock` / `evidence/` generated artifacts vs source/docs):**
-   - Code (`p3c-eval/src/*.rs`, `p3c-eval/src/*.cu`, `p3c-eval/build.rs`, `dispatch.sh`): ~`3,735` added lines across 8 files.
-   - Docs (`ORDER.md`, `SHEET.md`, `FIT.md`, `REPORT.md`, `m4-serving.md`, `written-state-count-model.md`): ~`560` added lines (`0` deletions).
-   - Other (`p3c-eval/Cargo.toml`, `Cargo.lock`, `evidence/*` JSON/hashes/timings): ~`3,060` added lines (dominated by `Cargo.lock` and verbatim `evidence/` receipts).
-   - `ORDER.md` specified 3 scope paths without a line-count cap; diff stays strictly within those 3 paths.
+3. **Diff size breakdown (`uor-harness loop pr-check` & `git diff --numstat b2c458e7b..HEAD`, `25` files, `+7,382/-0`, item has no size estimate):**
+   - `uor-harness loop pr-check` classes: `tests 0 file(s) +0/-0, code 8 file(s) +5631/-0, docs 6 file(s) +238/-0, generated 0 file(s) +0/-0, other 11 file(s) +1513/-0` (where `code` counts `.rs`/`.toml`/`.sh`, `docs` counts `.md`, and `other` counts `.cu`, `Cargo.lock`, and `evidence/*`).
+   - File-group `git diff --numstat` breakdown: `8` implementation/script files (`p3c-eval/src/*.rs`, `p3c-eval/src/p3_brier_kernels.cu`, `p3c-eval/build.rs`, `dispatch.sh`) = `+6,042/-0`; `6` `.md` docs (`ORDER.md`, `SHEET.md`, `FIT.md`, `REPORT.md`, `m4-serving.md`, `written-state-count-model.md`) = `+238/-0`; `11` manifest/evidence files (`p3c-eval/Cargo.toml`, `p3c-eval/Cargo.lock`, `9` `evidence/*` files) = `+1,102/-0`.
+   - Diff stays strictly within the `3` paths scoped in [`ORDER.md`](ORDER.md).
 
 ## Measurements
 
@@ -58,10 +57,10 @@ All GPU runs executed on `vast-62629180` (RTX 4090 `compute_89`, `$0.736/h`, tor
 Run at the edited head in `/Users/casey.allard/uor-r4-b3c-p3-repair`:
 - `uor-harness loop report --check` (using `/Users/casey.allard/uor-r4/local/harness-target/debug/uor-harness`): `PASS`
 - `uor-harness loop pr-check --local --base b2c458e7b --head HEAD`: `verdict: PASS` (`order`, `scope`, `report`, `banned-presence`, `commit-order`, `owner-paths`, `rule-sources`, `rendered-lock`)
-- `uor-harness check --staged` and `--only harness.native_space_contract`: `0 failed`
+- `uor-harness check --only harness.native_space_contract`: `1 rules, 0 failed` (`0` errors, `0` warnings)
 - `uor-harness ratchet d23 --quiet && d25 --quiet && d32 --quiet && claim-wording && shard-check && check-formats`: `PASS`
 - `cargo fmt --check`, `cargo test --offline --locked` (`6 passed; 0 failed`), `cargo clippy --offline --locked --no-deps --all-targets -- -D warnings`, `bash -n dispatch.sh`: `PASS`
-- `GO.json` (`38/38 OK`), Wick archive `sha256sum --strict -c receipts.sha256` (`16/16 OK`), and `scripts/pod/uor-pod status` (`0` pods owned by `antigravity`).
+- `GO.json` (`38/38 OK`), Wick archive `sha256sum --strict -c receipts.sha256` (`16/16 OK`), and `(cd /Users/casey.allard/uor-r4 && scripts/pod/uor-pod status)` (`0` pods owned by `antigravity`).
 
 ## Skills used
 
