@@ -950,8 +950,21 @@ fn reader(args: &[String]) -> Result<(), String> {
         // (`back16` and `ahead4` are the reader's own).
         // Third, `beside` (1) or `besidefirst` (2): a row also gains its
         // pointers where a next or copy slot answered.
-        let mut reach = [0usize; 3];
+        // Fourth and fifth, `replyN` or `replyfirstN` (N 1 to 8): a pointer
+        // may also anchor on the reply's own last N ids, tried after or
+        // before the tokens of the question. Such a reader is read on the
+        // host only.
+        let mut reach = [0usize; 5];
         for choice in args.get(15).map(String::as_str).unwrap_or("").split(',') {
+            if let Some(count) = choice.strip_prefix("reply") {
+                let (first, count) = match count.strip_prefix("first") {
+                    Some(count) => (1, count),
+                    None => (0, count),
+                };
+                reach[3] = number(&count.to_string())? as usize;
+                reach[4] = first;
+                continue;
+            }
             if choice == "beside" || choice == "besidefirst" {
                 reach[2] = if choice == "beside" { 1 } else { 2 };
                 continue;
@@ -1139,6 +1152,8 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "reads": reads,
                 "pointer_reach_back_ahead": reader.asked.reach(),
                 "pointers_beside_a_read": reach[2],
+                "pointer_reply_anchors": reach[3],
+                "pointer_reply_anchors_first": reach[4] != 0,
                 "update": update,
                 "trained": trained,
                 "saved": saved,

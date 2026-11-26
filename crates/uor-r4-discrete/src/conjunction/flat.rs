@@ -266,6 +266,12 @@ impl Flat {
                 if row.count[slot] < ROW_RIGHT {
                     continue;
                 }
+                if matches!(row.entry[slot], super::Entry::Pointer { back, .. } if back >= super::REPLY_ANCHOR)
+                {
+                    return Err(invalid(
+                        "flat tables hold no pointer anchored on the reply; this reader is read on the host",
+                    ));
+                }
                 let at = live * SLOT_WORDS;
                 slots[at..at + 5].copy_from_slice(&entry_fields(row.entry[slot]));
                 slots[at + 5] = row.count[slot];

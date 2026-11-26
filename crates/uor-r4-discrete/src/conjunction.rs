@@ -534,6 +534,12 @@ pub const FORM_SEEN: u32 = 8;
 /// Question tokens a pointer may anchor on, and places it may read ahead.
 pub const POINTER_BACK: usize = 16;
 pub const POINTER_AHEAD: usize = 4;
+/// A pointer whose `back` is this or more anchors on the reply so far:
+/// `back - REPLY_ANCHOR` ids before its end ([`Asked::with_reply_anchors`]).
+/// Below it the anchor is a token before the reply.
+pub const REPLY_ANCHOR: u8 = 128;
+/// The most reply ids a pointer TRAIN writes may anchor on.
+pub const REPLY_ANCHORS: usize = 8;
 /// Kept forms of one turn a reply is written and read under.
 pub const FORMS_HELD: usize = 6;
 /// A held row answers once one of its slots has been right this often.
@@ -785,6 +791,12 @@ pub struct Stand {
     /// ([`Asked::with_beside`]): 0 no, 1 yes, 2 yes and above the slot that
     /// named it. A TRAIN choice, not saved.
     beside: u8,
+    /// How many of the reply's own last ids a pointer TRAIN writes may also
+    /// anchor on ([`Asked::with_reply_anchors`]), and whether those are
+    /// tried before the tokens of the question. A TRAIN choice, not saved: a
+    /// slot holds its own `back`.
+    reply: usize,
+    reply_first: bool,
 }
 
 /// The reply so far, the tail and a pointer's word, as marks of
@@ -836,6 +848,18 @@ impl Stand {
             POINTER_AHEAD
         } else {
             self.ahead
+        }
+    }
+    /// Every `back` a pointer TRAIN writes is tried with, in the order
+    /// tried: the tokens before the reply nearest first, and the reply's own
+    /// last ids ([`REPLY_ANCHOR`] up) before or after them.
+    fn pointer_backs(&self) -> Vec<u8> {
+        let question = (0..self.pointer_back()).map(|back| back as u8);
+        let reply = (0..self.reply).map(|back| REPLY_ANCHOR + back as u8);
+        if self.reply_first {
+            reply.chain(question).collect()
+        } else {
+            question.chain(reply).collect()
         }
     }
     /// The key the reply so far is read from, where it is read from the
@@ -891,8 +915,23 @@ impl Place<'_> {
     }
 }
 
+/// The place a pointer anchors on: the token `back` places before the reply,
+/// or from [`REPLY_ANCHOR`] up the reply's own id `back - REPLY_ANCHOR`
+/// places before its end. None where no such token stands; a reply anchor
+/// never falls back on the question.
+fn anchor_place(at: &Place, back: u8) -> Option<usize> {
+    match back.checked_sub(REPLY_ANCHOR) {
+        None => at.start.checked_sub(1 + usize::from(back)),
+        Some(back) => at
+            .tokens
+            .len()
+            .checked_sub(1 + usize::from(back))
+            .filter(|&anchor| anchor >= at.start),
+    }
+}
+
 /// The place a pointer reads: `ahead` places after the latest earlier stand
-/// of the question token `back` places before the reply.
+/// of the token it anchors on ([`anchor_place`]).
 /// `before` is the word that must stand just before the value; `None` takes
 /// the latest stand whatever stands there.
 fn pointer_source(
@@ -903,7 +942,7 @@ fn pointer_source(
     before: Option<u16>,
 ) -> Option<usize> {
     let tokens = at.tokens;
-    let anchor = at.start.checked_sub(1 + usize::from(back))?;
+    let anchor = anchor_place(at, back)?;
     let low = at.floor + usize::from(wide);
     if anchor < low {
         return None;
@@ -981,7 +1020,7 @@ impl Entry {
             let source = pointer_source(at, back, ahead, wide, None)?;
             u16::try_from(at.stand.one(tokens[source - 1], KEY_WORD)).ok()?
         } else {
-            let anchor = at.start.checked_sub(1 + usize::from(back))?;
+            let anchor = anchor_place(at, back)?;
             let low = at.floor + usize::from(wide);
             let reach = usize::from(ahead);
             let source = (low..anchor)
@@ -1247,10 +1286,12 @@ impl HeldRow {
         // A wide pointer with no reach ahead is the narrow one; it is skipped.
         let reach = at.stand.pointer_ahead();
         let found = pointers.get_or_insert_with(|| {
-            (0..at.stand.pointer_back())
+            at.stand
+                .pointer_backs()
+                .into_iter()
                 .flat_map(|back| {
                     (0..=reach).flat_map(move |ahead| {
-                        [true, false].map(move |wide| (back as u8, ahead as u8, wide))
+                        [true, false].map(move |wide| (back, ahead as u8, wide))
                     })
                 })
                 .filter(|&(_, ahead, wide)| !(ahead == 0 && wide))
@@ -1379,7 +1420,7 @@ fn anchor_of(at: &Place, entry: Entry) -> Option<AnchorSeen> {
         return None;
     };
     let tokens = at.tokens;
-    let anchor = at.start.checked_sub(1 + usize::from(back))?;
+    let anchor = anchor_place(at, back)?;
     let low = at.floor + usize::from(wide);
     if anchor < low {
         return None;
@@ -2021,8 +2062,10 @@ impl Asked {
     /// [`POINTER_AHEAD`]. Not saved; a reader read from a file holds the
     /// slots TRAIN wrote and reads them whatever their reach.
     pub fn with_reach(mut self, back: usize, ahead: usize) -> Result<Self> {
-        if back > 255 || ahead > 255 {
-            return Err(invalid("a pointer's reach is at most 255 either way"));
+        if back > usize::from(REPLY_ANCHOR) || ahead > 255 {
+            return Err(invalid(
+                "a pointer reaches at most 128 tokens back and 255 places ahead",
+            ));
         }
         self.stand = std::sync::Arc::new(Stand {
             back,
@@ -2048,6 +2091,28 @@ impl Asked {
     }
     pub fn beside(&self) -> u8 {
         self.stand.beside
+    }
+    /// Sets how many of the reply's own last ids a pointer TRAIN writes may
+    /// also anchor on, and whether they are tried before the tokens of the
+    /// question (TRAIN keeps the first [`POINTERS_ADDED`] that read the
+    /// target). The reply repeats words of the statement it answers from, so
+    /// a value can be found after the word the reply has just said. 0 is
+    /// none. Not saved; the slots a pass wrote carry their anchor, and the
+    /// flat tables refuse a reader that holds one.
+    pub fn with_reply_anchors(mut self, count: usize, first: bool) -> Result<Self> {
+        if count > REPLY_ANCHORS {
+            return Err(invalid("a pointer anchors on at most 8 reply ids"));
+        }
+        self.stand = std::sync::Arc::new(Stand {
+            reply: count,
+            reply_first: first && count > 0,
+            ..(*self.stand).clone()
+        });
+        Ok(self)
+    }
+    /// The reply ids a pointer TRAIN writes may anchor on, and whether first.
+    pub fn reply_anchors(&self) -> (usize, bool) {
+        (self.stand.reply, self.stand.reply_first)
     }
     /// The reach of the pointers TRAIN writes: tokens back, places ahead.
     pub fn reach(&self) -> [usize; 2] {
@@ -2328,10 +2393,13 @@ impl Asked {
             out.next_names_it = names(Entry::Next);
             out.copy_names_it = names(Entry::Copy);
             let reach = at.stand.pointer_ahead();
-            let searched: Vec<Entry> = (0..at.stand.pointer_back())
+            let searched: Vec<Entry> = at
+                .stand
+                .pointer_backs()
+                .into_iter()
                 .flat_map(|back| {
                     (0..=reach).flat_map(move |ahead| {
-                        [true, false].map(move |wide| (back as u8, ahead as u8, wide))
+                        [true, false].map(move |wide| (back, ahead as u8, wide))
                     })
                 })
                 .filter(|&(_, ahead, wide)| !(ahead == 0 && wide))
@@ -4369,6 +4437,54 @@ pub fn run_replies(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A pointer from [`REPLY_ANCHOR`] up anchors on the reply's own ids and
+    /// reads ahead of where that id stood before; it reads nothing before
+    /// the reply has an id, and the pointers below it are as they were.
+    #[test]
+    fn a_pointer_anchors_on_the_reply_so_far() {
+        let stand = Stand::default();
+        // The prompt 5 6 7 9, then the reply 5 6 so far.
+        let tokens = [5u32, 6, 7, 9, 5, 6];
+        let place = |end: usize| Place {
+            tokens: &tokens[..end],
+            floor: 0,
+            start: 4,
+            cursor: None,
+            stand: &stand,
+        };
+        let names = |at: &Place, back: u8, ahead: u8| {
+            Entry::pointer(at, back, ahead, false, 7)
+                .and_then(|entry| entry.name(at))
+                .map(|named| named.token)
+        };
+        // The reply's last id is 6; 6 stood at place 1 and 7 is 1 ahead.
+        assert_eq!(names(&place(6), REPLY_ANCHOR, 1), Some(7));
+        // The id before it is 5; 5 stood at place 0 and 7 is 2 ahead.
+        assert_eq!(names(&place(6), REPLY_ANCHOR + 1, 2), Some(7));
+        // Two reply ids only: a third is not the question's last token.
+        assert_eq!(anchor_place(&place(6), REPLY_ANCHOR + 2), None);
+        // Before the reply's first id there is no reply anchor.
+        assert_eq!(anchor_place(&place(4), REPLY_ANCHOR), None);
+        assert_eq!(names(&place(4), REPLY_ANCHOR, 1), None);
+        // A question anchor is the same place whatever the reply holds.
+        assert_eq!(anchor_place(&place(4), 0), Some(3));
+        assert_eq!(anchor_place(&place(6), 0), Some(3));
+        assert_eq!(anchor_place(&place(6), 4), None);
+        // TRAIN tries reply anchors only where asked, first or last.
+        let backs = |reply, first| {
+            Stand {
+                back: 2,
+                reply,
+                reply_first: first,
+                ..Stand::default()
+            }
+            .pointer_backs()
+        };
+        assert_eq!(backs(0, false), [0, 1]);
+        assert_eq!(backs(2, false), [0, 1, REPLY_ANCHOR, REPLY_ANCHOR + 1]);
+        assert_eq!(backs(2, true), [REPLY_ANCHOR, REPLY_ANCHOR + 1, 0, 1]);
+    }
 
     #[test]
     fn a_whole_turn_form_gives_its_tokens_back() {

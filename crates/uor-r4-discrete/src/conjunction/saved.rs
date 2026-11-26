@@ -406,14 +406,16 @@ impl Reader {
             trunk,
             rest,
             keys,
-            [0, 0, 0],
+            [0, 0, 0, 0, 0],
         )
     }
 
     /// As [`Reader::train_rest`], with the reach of the pointers TRAIN
     /// writes: question tokens back and places ahead, 0 for the reader's own
     /// ([`Asked::with_reach`]), and third whether a row also gains its
-    /// pointers where a next or copy slot answered ([`Asked::with_beside`]).
+    /// pointers where a next or copy slot answered ([`Asked::with_beside`]),
+    /// fourth the reply ids a pointer may also anchor on and fifth, not 0,
+    /// that they are tried first ([`Asked::with_reply_anchors`]).
     #[allow(clippy::too_many_arguments)]
     pub fn train_reach(
         tokens: &[u32],
@@ -434,7 +436,7 @@ impl Reader {
         trunk: Option<TrunkKey>,
         rest: Option<super::trunk_key::Keyed>,
         keys: u8,
-        reach: [usize; 3],
+        reach: [usize; 5],
     ) -> Result<(Self, Trained)> {
         if trunk
             .as_ref()
@@ -468,7 +470,8 @@ impl Reader {
             .with_open_forms(open)
             .with_reads(reads)
             .with_reach(reach[0], reach[1])?
-            .with_beside(u8::try_from(reach[2]).map_err(|_| invalid("beside is 0, 1 or 2"))?)?;
+            .with_beside(u8::try_from(reach[2]).map_err(|_| invalid("beside is 0, 1 or 2"))?)?
+            .with_reply_anchors(reach[3], reach[4] != 0)?;
         // The pair rows are addressed as the stand codes a pair.
         let mut ladder = Ladder::new(vocabulary, slots, orders)?
             .with_pair_codes(asked.pair_codes(vocabulary))?;

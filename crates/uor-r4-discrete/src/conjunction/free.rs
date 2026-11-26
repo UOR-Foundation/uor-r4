@@ -96,11 +96,12 @@ fn right_reads(at: &Place, target: u32) -> Vec<Entry> {
         .collect();
     let reach = at.stand.pointer_ahead();
     reads.extend(
-        (0..at.stand.pointer_back())
+        at.stand
+            .pointer_backs()
+            .into_iter()
             .flat_map(|back| {
-                (0..=reach).flat_map(move |ahead| {
-                    [true, false].map(move |wide| (back as u8, ahead as u8, wide))
-                })
+                (0..=reach)
+                    .flat_map(move |ahead| [true, false].map(move |wide| (back, ahead as u8, wide)))
             })
             .filter(|&(_, ahead, wide)| !(ahead == 0 && wide))
             .filter_map(|(back, ahead, wide)| Entry::pointer(at, back, ahead, wide, target))

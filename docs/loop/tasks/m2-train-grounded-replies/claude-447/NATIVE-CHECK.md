@@ -2165,3 +2165,74 @@ floor (the context window) was taken as the prompt's start and the
 agreement suggests that is right on these panels; wide pointers; q and
 qs; one seed. Development panels read many times; no count here is a
 milestone number.
+
+## Pointers anchored on the reply so far: source, plan and expectations (2026-11-25, before any run on wick)
+
+The owner's "Build that arm". Row 129: the reader's pointers anchor on
+the last 16 tokens of the prompt only; on the s panels the reply's own
+third id is the word the statement says before its value.
+
+Source (`conjunction.rs`, `free.rs`, `saved.rs`, `flat.rs`, the probe):
+
+- A pointer slot's `back` from 128 up (`REPLY_ANCHOR`) anchors on the
+  reply's own id `back - 128` places before the reply's end
+  (`anchor_place`); below 128 it is as before, a token before the reply.
+  A reply anchor reads nothing before the reply has that id and never
+  falls back on the question. The stand it reads, the word before the
+  value and the reach ahead are the same operator as before
+  (`pointer_source`). One operator in TRAIN and in the read (D85); the
+  slot's bytes in the reader file are unchanged in shape (`back` is one
+  byte).
+- A TRAIN choice, not saved, `replyN` or `replyfirstN` (N 1 to 8): the
+  pointers TRAIN tries also anchor on the reply's last N ids, after or
+  before the question's tokens (TRAIN keeps the first three that read
+  the target). Without the choice TRAIN tries what it tried before.
+- `with_reach` now refuses a question reach past 128 tokens back (it
+  took up to 255); no arm used more than 64.
+- The flat tables (the GPU read) refuse a reader that holds a
+  reply-anchored pointer. These arms are read on the host only; no GPU
+  read of them exists and none is claimed.
+- A unit test, `a_pointer_anchors_on_the_reply_so_far`: the anchor
+  places, what such a pointer names, none before the reply's first id,
+  and the order TRAIN tries. On the laptop the 95 conjunction tests pass
+  and the probe builds.
+- On the laptop the whole discrete library suite gives 555 passed and 1
+  failed: `tests::apply_calls_are_confined_to_bounded_fixture_and_admitted_transition`
+  in `lib.rs` names a call in `native_vector_device.rs` its list does
+  not hold. Neither that file nor the test's list is changed on this
+  branch against main; I did not run it on a main checkout. Not fixed
+  here, listed as a follow-up.
+
+Plan, wick host, no GPU train, no GPU read, no bar. Build v99, the
+conjunction tests, then five arms trained as the candidate was
+(`reader-save ... pair open CHOICES frame+frame/hwarq`, trunk key
+`05df76adf882`) and read with `reader-replies` (limit 48) on the
+thirteen development panels, and on the two stated-value swapped panels
+of row 126: `base` (`precise,across`), `r1` (`reply1`), `r3` (`reply3`),
+`rf1` (`replyfirst1`), `rf3` (`replyfirst3`).
+
+Check first: the `base` arm's file must be the candidate's bytes
+(`d00b5e4a1965`). If not, the source change moved the reader without
+the choice: stop and report.
+
+Expectations, written before any run:
+
+1. `base` is the candidate's bytes (nine in ten).
+2. `r1` and `r3` give the same exact counts as `base` on all thirteen
+   panels (six in ten): on TRAIN turns three question pointers already
+   read the target, so a reply anchor tried after them is not kept.
+3. `rf1`: blind s more than 100 of 512 (from 19) and third s more than
+   150 of 512 (from 41) (five in ten). Row 129's count over the ids
+   gives 199 and 332 as what that one pointer could read.
+4. `rf1` loses no more than 10 exact on each of m2-reply512, blind same
+   and third same (five in ten; `besidefirst` lost 22, 50 and 36).
+5. Every arm stays at 0 of 512 on the swapped panels against the
+   unchanged reference (eight in ten), and `rf1` gives the stated value
+   on 480 or more of 512 on each stated-value swapped panel (six in
+   ten; the candidate gives 512).
+
+Not covered: a GPU read or GPU train of these arms (the flat tables
+refuse them; the CUDA kernels hold no reply anchor); q and qs are read
+but nothing is expected of them; sealed panels are not read; one seed;
+no bar and no milestone claim. Development panels read many times; no
+count here is a milestone number.
