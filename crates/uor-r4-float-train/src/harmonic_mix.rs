@@ -19,6 +19,8 @@ thread_local! {
     static HARMONIC_MIX_ON: Cell<bool> = const { Cell::new(false) };
     /// When non-zero, the forward uses `banded_delta` with this many frequencies passed at 1.0.
     static HARMONIC_BAND: Cell<usize> = const { Cell::new(0) };
+    /// When non-zero, the forward uses a causal convolution with this many taps.
+    static HARMONIC_TAPS: Cell<usize> = const { Cell::new(0) };
 }
 
 /// Set by the trainer before a forward; off by default.
@@ -28,6 +30,14 @@ pub fn set_harmonic_mix(on: bool) {
 
 pub fn set_harmonic_band(keep: usize) {
     HARMONIC_BAND.with(|band| band.set(keep));
+}
+
+pub fn set_harmonic_taps(taps: usize) {
+    HARMONIC_TAPS.with(|count| count.set(taps));
+}
+
+pub fn harmonic_taps() -> usize {
+    HARMONIC_TAPS.with(Cell::get)
 }
 
 pub fn harmonic_band() -> usize {
@@ -183,6 +193,52 @@ fn cached_gains(
     })
 }
 
+/// A causal convolution along time, as `L` shifted adds: `y_t = sum_j taps[j] * x_{t-j}`.
+///
+/// This is the mixing operator that can be used for next-token training: unlike a transform over the
+/// whole window, position `t` never reads a token after `t`. Cost is O(n L) with `L` taps, and every
+/// operation is a shift and an add, so it differentiates through Candle like the rest.
+pub fn causal_convolve(x: &Tensor, taps: &[f32]) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    if taps.is_empty() {
+        return Ok(Tensor::zeros((batch, time, width), DType::F32, x.device())?);
+    }
+    let mut out: Option<Tensor> = None;
+    for (lag, tap) in taps.iter().enumerate() {
+        if *tap == 0.0 {
+            continue;
+        }
+        let shifted = if lag == 0 {
+            x.clone()
+        } else if lag >= time {
+            Tensor::zeros((batch, time, width), DType::F32, x.device())?
+        } else {
+            // j zeros at the front, then the first time-j positions.
+            let pad = Tensor::zeros((batch, lag, width), DType::F32, x.device())?;
+            Tensor::cat(&[&pad, &x.narrow(1, 0, time - lag)?], 1)?
+        };
+        let term = shifted.affine(*tap as f64, 0.0)?;
+        out = Some(match out {
+            Some(acc) => acc.add(&term)?,
+            None => term,
+        });
+    }
+    out.ok_or_else(|| candle_core::Error::Msg("every tap was zero".to_owned()))
+}
+
+/// A normalised, scaled causal residual: `alpha * scale(x) * conv(unit(x))`.
+///
+/// The same injection discipline as `fnet_delta`, applied to the causal operator so a screen can be read
+/// as a quality result rather than leakage.
+pub fn causal_delta(x: &Tensor, alpha: f64, taps: &[f32]) -> Result<Tensor> {
+    let scale = row_rms(x)?;
+    let normalised = x.broadcast_div(&scale)?;
+    let mixed = causal_convolve(&normalised, taps)?;
+    let mixed_scale = row_rms(&mixed)?;
+    let unit = mixed.broadcast_div(&mixed_scale)?;
+    unit.broadcast_mul(&scale)?.affine(alpha, 0.0)
+}
+
 /// A filtered transform: pad, transform, scale bands, inverse, crop, scale by `alpha`.
 ///
 /// This is the Hyena shape rather than FNet's: the spectrum is not returned, it is filtered and
@@ -283,6 +339,40 @@ mod tests {
         let b = out.flatten_all().unwrap().to_vec1::<f32>().unwrap();
         for (l, r) in a.iter().zip(b.iter()) {
             assert!((l - r).abs() < 1e-4, "{l} != {r}");
+        }
+    }
+
+    #[test]
+    fn the_causal_convolution_never_reads_ahead() {
+        let dev = device();
+        let base = signal(1, 8, 2, &dev);
+        let mut changed: Vec<f32> = base.flatten_all().unwrap().to_vec1().unwrap();
+        let last = changed.len() - 1;
+        changed[last] += 10.0;
+        let changed = Tensor::from_vec(changed, (1, 8, 2), &dev).unwrap();
+        let taps = [0.4f32, 0.3, 0.2, 0.1];
+        let a = causal_convolve(&base, &taps).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = causal_convolve(&changed, &taps).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        // Every position before the last one must be untouched by a later change.
+        for index in 0..7 {
+            for lane in 0..2 {
+                let at = index * 2 + lane;
+                assert!((a[at] - b[at]).abs() < 1e-6, "position {index} moved from a later token");
+            }
+        }
+        // And the last position does see it, so the operator is not a no-op.
+        assert!((a[14] - b[14]).abs() > 1e-6 || (a[15] - b[15]).abs() > 1e-6);
+    }
+
+    #[test]
+    fn a_single_unit_tap_is_the_identity() {
+        let dev = device();
+        let x = signal(1, 8, 2, &dev);
+        let y = causal_convolve(&x, &[1.0]).unwrap();
+        let a = x.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = y.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        for (l, r) in a.iter().zip(b.iter()) {
+            assert!((l - r).abs() < 1e-6);
         }
     }
 

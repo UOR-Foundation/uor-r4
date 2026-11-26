@@ -67,3 +67,22 @@ learnable-filter shape D3 was for.
 
 Acceptance for the causal form: the same `the_banded_mix_is_not_causal` test inverted (changing a later
 token must not move an earlier output), then the K screen again, then the 8,192-step, two-seed comparison.
+
+## The causal screen: a real gain, and it costs 1.14x
+
+Causal convolution (box taps, normalised on both sides, alpha 0.1), 2,048 steps, width 256, control
+6.910, with causality proved by `the_causal_convolution_never_reads_ahead`:
+
+| taps | bits at 2,048 | tokens/s | vs control |
+|---|---|---|---|
+| 8 | **6.455** | 48.6 k | **-0.455** |
+| 16 | 6.571 | 38.0 k | -0.339 |
+| none | 6.910 | 42 k | — |
+
+So local causal mixing helps, and 8 taps is better than 16 at this step budget: the shorter filter pays
+for itself. Unlike the transform forms — raw (8.72), normalised (6.62), and the leaking band (5.889) —
+this is causal, costs 1.14x rather than 1.44-1.95x, and still gains.
+
+Next: 8 taps at width 384, 8,192 steps, two seeds, against 6.011. If it holds, mixing is the second real
+lever after width, and the two should be combined (384 + taps, then 512 + taps) before any further scale
+work.

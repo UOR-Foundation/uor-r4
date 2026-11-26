@@ -312,6 +312,10 @@ pub struct LongConfig {
     /// attenuates the rest, instead of the raw spectrum. Left out of `config.json` when zero.
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub harmonic_band: usize,
+    /// When non-zero, harmonic mixing is the causal convolution with this many taps. Left out of
+    /// `config.json` when zero.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_taps: usize,
     /// Anchored writer ports (claude-290): the shared table's two port blocks hold exactly the
     /// roots of each token's own cell, set at build and after every main step, and their
     /// gradient is masked before it ([`WriterAnchor`]). Left out of `config.json` when false.

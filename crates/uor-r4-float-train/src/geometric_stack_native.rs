@@ -1807,8 +1807,14 @@ impl StackModel {
                 // FNet-style mixing: the real part of the transform along time, O(n log n) and
                 // parameter-free, so a checkpoint is unaffected. Adding it as a residual keeps the
                 // stream's scale; `q16` holds it on the served grid.
+                let taps = crate::harmonic_mix::harmonic_taps();
                 let band = crate::harmonic_mix::harmonic_band();
-                let delta = if band > 0 {
+                let delta = if taps > 0 {
+                    // A box filter of `taps` positions: causal, and the first mixing form that can be
+                    // read as a quality result.
+                    let weights = vec![1.0f32 / taps as f32; taps];
+                    crate::harmonic_mix::causal_delta(&x, 0.1, &weights)?
+                } else if band > 0 {
                     crate::harmonic_mix::banded_delta(&x, 0.1, band)?
                 } else {
                     crate::harmonic_mix::fnet_delta(&x, 0.1)?
