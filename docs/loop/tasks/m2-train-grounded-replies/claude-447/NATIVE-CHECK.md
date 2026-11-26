@@ -4775,3 +4775,88 @@ Expectations, my guesses:
 
 If 1 fails, the source change moved the train and nothing else here
 is read.
+
+## The order-free train's own walk at the two lost places: result (2026-11-27)
+
+Source and plan commit `d9017c605737`. wick host, `runs/c447/walk1`,
+`conjunction-probe-v112` 33d12300dc54; crate cuda tests 100 pass.
+Reads-first reader 1bb90b8679fc, in-order `n2rf1` 813187f374b3,
+m2-reply512 rows 275 and 283 (lost) and 274 and 276 (controls). No
+train, no GPU read. No bar.
+
+Negatives first:
+
+- Guess 3 failed as written. I expected one side to read the id from
+  the prompt and the other not. Both read it from the prompt; they
+  read it from different places in it.
+- What I have is the place and the mechanism, not a fix. Which read
+  the train's walk takes the id by at that place is not recorded: the
+  instrument prints the walk's history, not its slot.
+- Why counting the rows for an empty read again (row 150, M = 2) did
+  not open this address is not read. This instrument always walks the
+  ordinary rows, as one count does, so it cannot replay a second
+  count.
+- The panel rows are walked as TRAIN replies. Whether they stand in
+  TRAIN is not checked.
+- Unexplained beside the finding: the open-form job's empty-read walk
+  finds a row under 1 of its 6 or 12 keys, where the token-form job
+  finds 6.
+- Two replies and two controls are a description, not a rate. One
+  seed, development panels read many times, same-lab work.
+
+The train is unchanged: a host save of `readfree4` with this build is
+1bb90b8679fc again.
+
+Reply 275 (lost at place 6). The reader and every walk share the same
+history through place 5:
+
+| place | target | reads-first reader: by, from the prompt | history read under | rows under it |
+|---|---|---|---|---|
+| 0 | 617 | token, no | [] | 9,794 |
+| 1 | 2097 | token, yes | [617] | 96 |
+| 2 | 315 | next, yes | [617, 2097] | 96 |
+| 3 | 265 | next, yes | [617, 2097, 315] | 96 |
+| 4 | 3585 | next, yes | [617, 2097, 315, 4096] | 142,618 |
+| 5 | 322 | **pointer**, yes | [617, 2097, 315, 4096] | 142,618 |
+| 6 | 3814 | ladder names 3797 | **[617, 2097, 315, 4096, 4096]** | **0** |
+
+At place 6, the four train walks (token and open jobs, ordinary and
+empty-read counts) all write the place under [617, 2097, 315, 4096],
+where 142,618 rows stand.
+
+Reply 283 is the same at places 14 and 15: id 322 read by a pointer,
+then a history with a second copied run that no row holds.
+
+The in-order reader reads 322 by `next` at place 5 of reply 275 and at
+place 14 of reply 283. Its run of copied ids goes on, its history at
+the next place is [617, 2097, 315, 4096], and it answers there (147,790
+rows under it).
+
+Controls: for both readers, on both control rows and on the in-order
+reader's reading of the two lost rows, every walk has the reader's
+history at every place (0 places differ).
+
+The five guesses:
+
+1. Held: the save is 1bb90b8679fc.
+2. Held: at the lost place every walk's history differs from the
+   reader's.
+3. Failed: both sides read the id from the prompt, from different
+   places.
+4. Held: over the in-order rows the walk's history equals the reader's
+   at every place.
+5. Held: 0 places differ on the controls.
+
+Reading: the reads-first reader loses these two replies on the source
+of an id it gets right, not on the id. At place 5 its row's best slot
+is a pointer. The pointer reads 322 from a place that does not follow
+the last copied place, so the reply so far gains a new copied run. The
+train's walk carries the run on at the same place, so no reply the
+train counted ever stood under the reader's next history, and no row
+is there.
+
+The in-order reader reads 322 by `next` and stays on the train's
+address. So the 2 replies left between the two trains come from the
+order-free train ranking a pointer first at a place where the in-order
+train's row has `next` first, which is the same kind of rank question
+as row 148. Not tested here.
