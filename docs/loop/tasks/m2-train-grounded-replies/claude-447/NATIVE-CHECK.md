@@ -1928,3 +1928,47 @@ statement stands at a fixed place before the value on every row (the
 searched pointers of `slot-trace` on s would say); q and qs; what the
 tokens are as text; no arm trained and no fix proposed; one seed.
 Development panels read many times; no count here is a milestone number.
+
+## Tokens at a fixed place before the value on s: plan and expectations (2026-11-25, before any read)
+
+The owner's "Trace s anchors". Row 127 found the candidate reads the
+value only where a reworded opening keeps a grammar opening's last two
+tokens. The question here: does any token stand at a fixed place before
+the value across the reworded openings, so that a pointer could read
+the value there at all, and does the reader's own search find one?
+
+Plan, wick host, no source change, no build, no train, no GPU read, no
+bar. Two reads on blind s and third s, with blind same and third same
+as the control of the first:
+
+A. The panels alone (jq, no reader). For each row find the asked
+   statement (its opening, the value from the reference, the period) and
+   take the tokens 1, 2, 3 and 4 places before the value's first id. Per
+   asked role and place: the most frequent token and the rows it covers;
+   and how often that token stands exactly once before the question.
+   Check first: the asked statement is found on 512 of 512, and on the
+   same panels the token 2 places before is 1541, 2878 or 2097 on every
+   row (the grammar's openings).
+B. The reader's search (`slot-trace` of conjunction-probe-v97
+   `a719fd839857`, candidate `d00b5e4a1965`, limit 48, control place 3,
+   as in row 124): on the replies that leave the reference, whether a
+   searched pointer names the wanted id, the first one's anchor token,
+   how many times it stands, and its back and ahead.
+
+Expectations, written before the reads. From row 127's added read I
+already know most third openings and seven of nine blind home openings
+share their last token with a grammar opening, and no blind job opening
+does; guesses 1 and 2 lean on that.
+
+1. Third s: one token per asked role stands 1 place before the value on
+   more than 400 of 512 rows in all (eight in ten).
+2. Blind s: the same count is fewer than 300 of 512 (seven in ten).
+3. A searched pointer for the wanted id exists on more than 400 of the
+   departing replies on each panel (six in ten).
+4. On third s the first searched pointer anchors on a last token of a
+   grammar opening (435, 268 or 315) on more than half of the replies
+   where one exists (five in ten).
+
+Not covered: what the tokens are as text; whether TRAIN ever writes a
+pointer on such an anchor (no train is run); q and qs; one seed.
+Development panels read many times; no count here is a milestone number.
