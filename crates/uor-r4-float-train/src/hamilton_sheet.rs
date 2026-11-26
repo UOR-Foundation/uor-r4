@@ -2541,7 +2541,7 @@ fn score_dev_panel(
     }
 
     let elapsed = t0.elapsed().as_secs_f64();
-    let total_tokens_processed = dev_windows.len() * SHEET_CONTEXT;
+    let total_tokens_processed: usize = dev_windows.iter().map(|w| w.input_ids.len()).sum();
     let denom = total_scored.max(1) as f64;
     Ok((
         DevEvalMetrics {
@@ -2993,20 +2993,23 @@ pub fn admission_dev_panel(
     let writer = NativeVectorWriter::new(&table, spec)?;
     let mut counts = AdmissionCounts::new();
     for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
-        let mut flat_ids = Vec::with_capacity(chunk.len() * SHEET_CONTEXT);
+        // The panel's own width, not the sheet constant: a run evaluated at another n must forward
+        // at that n, or the ids and the time disagree and the forward refuses by name.
+        let context = chunk[0].input_ids.len();
+        let mut flat_ids = Vec::with_capacity(chunk.len() * context);
         let mut scored_indices = Vec::new();
         let mut scored_targets = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, &tgt) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * chunk[0].input_ids.len() + off) as u32);
+                scored_indices.push((b_idx * context + off) as u32);
                 scored_targets.push(tgt);
             }
         }
         if scored_indices.is_empty() {
             continue;
         }
-        let hidden = model.hidden(&flat_ids, chunk.len(), SHEET_CONTEXT)?;
+        let hidden = model.hidden(&flat_ids, chunk.len(), context)?;
         let idx = Tensor::from_vec(scored_indices, scored_targets.len(), model.device())?;
         let query = hidden.index_select(&idx, 0)?;
         counts.merge(&admission_counts(&writer, &query, &scored_targets)?);

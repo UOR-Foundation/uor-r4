@@ -142,9 +142,10 @@ fn batch_loss(
     scored: &[u32],
     targets: &[u32],
     batch: usize,
+    time: usize,
     q12_query: bool,
 ) -> Result<Tensor> {
-    let hidden = model.hidden(ids, batch, SHEET_CONTEXT)?;
+    let hidden = model.hidden(ids, batch, time)?;
     let idx = Tensor::from_vec(scored.to_vec(), scored.len(), model.device())?;
     let query = hidden.index_select(&idx, 0)?;
     let query = if q12_query {
@@ -182,20 +183,22 @@ fn scored_panel_loss(model: &StackModel, windows: &[CausalWindow], q12_query: bo
     let mut total = 0.0f64;
     let mut rows = 0usize;
     for chunk in windows.chunks(hs::SHEET_EVAL_BATCH) {
-        let mut ids = Vec::with_capacity(chunk.len() * SHEET_CONTEXT);
+        // The panel's own width, so a run evaluated at another n indexes and forwards at that n.
+        let time = chunk[0].input_ids.len();
+        let mut ids = Vec::with_capacity(chunk.len() * time);
         let mut scored = Vec::new();
         let mut targets = Vec::new();
         for (b, window) in chunk.iter().enumerate() {
             ids.extend_from_slice(&window.input_ids);
             for (&offset, &target) in window.scored_offsets.iter().zip(&window.scored_targets) {
-                scored.push((b * SHEET_CONTEXT + offset) as u32);
+                scored.push((b * time + offset) as u32);
                 targets.push(target);
             }
         }
         if targets.is_empty() {
             continue;
         }
-        let loss = batch_loss(model, &ids, &scored, &targets, chunk.len(), q12_query)?;
+        let loss = batch_loss(model, &ids, &scored, &targets, chunk.len(), time, q12_query)?;
         let value = f64::from(loss.to_scalar::<f32>()?);
         if !value.is_finite() {
             return Err(invalid("I-Finite-CUDA: non-finite panel loss"));
@@ -503,7 +506,7 @@ pub fn run_fbs_arm_with(
         let started = Instant::now();
         let (ids, scored, targets) = &batches[step % batches.len()];
         let loss_and_grads = |q12: bool| -> Result<(f64, GradStore)> {
-            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, q12)?;
+            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, SHEET_CONTEXT, q12)?;
             let value = f64::from(loss.to_scalar::<f32>()?);
             if !value.is_finite() {
                 return Err(invalid(format!(
@@ -732,7 +735,7 @@ pub fn run_synthetic_probe(device: &Device) -> Result<serde_json::Value> {
         let mut credit = 0.0f64;
         for step in 0..8 {
             let (ids, scored, targets) = &batches[step % batches.len()];
-            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, false)?;
+            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, SHEET_CONTEXT, false)?;
             let value = f64::from(loss.to_scalar::<f32>()?);
             finite &= value.is_finite();
             losses.push(value);
@@ -4543,7 +4546,7 @@ mod tests {
         let batches = synthetic_batches(1, 3);
         let (ids, scored, targets) = &batches[0];
         let loss_and_grads = |q12: bool| -> Result<(f64, GradStore)> {
-            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, q12)?;
+            let loss = batch_loss(&model, ids, scored, targets, SHEET_TRAIN_BATCH, SHEET_CONTEXT, q12)?;
             Ok((f64::from(loss.to_scalar::<f32>()?), loss.backward()?))
         };
         let (plain, plain_grads) = train_step(TrainForward::Plain, 1, 0, loss_and_grads)?;

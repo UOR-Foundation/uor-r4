@@ -8,6 +8,7 @@ compile_error!(
 pub mod answer_oracle;
 pub mod harmonic_mix;
 pub mod prime_read;
+pub mod sh_mix;
 #[cfg(feature = "integer-runtime")]
 #[path = "native_geometric/native_support.rs"]
 pub mod native_geometric;

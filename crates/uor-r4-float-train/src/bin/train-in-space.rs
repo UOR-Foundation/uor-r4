@@ -683,6 +683,7 @@ fn main() -> Result<()> {
         harmonic_band: 0,
         harmonic_taps: 0,
         train_window: 0,
+        harmonic_sh: 0,
         hamming_copy_key: 1,
         hamming_copy_keys: None,
         hamming_copy_latest: false,
@@ -922,6 +923,7 @@ fn main() -> Result<()> {
             "--harmonic-band" => config.harmonic_band = number(&value)? as usize,
             "--harmonic-taps" => config.harmonic_taps = number(&value)? as usize,
             "--train-window" => config.train_window = number(&value)? as usize,
+            "--harmonic-sh" => config.harmonic_sh = number(&value)? as usize,
             "--writer-anchor" => config.writer_anchor = switch(&value)?,
             "--init-from" => config.init_from = Some(PathBuf::from(value)),
             "--address-memory" => {
@@ -1218,6 +1220,7 @@ fn main() -> Result<()> {
     uor_r4_float_train::harmonic_mix::set_harmonic_mix(config.harmonic_mix);
     uor_r4_float_train::harmonic_mix::set_harmonic_band(config.harmonic_band);
     uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
+    uor_r4_float_train::harmonic_mix::set_harmonic_sh(config.harmonic_sh);
     if config.lr_end.is_nan() {
         config.lr_end = config.lr;
     }

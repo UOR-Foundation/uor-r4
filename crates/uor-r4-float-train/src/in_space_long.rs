@@ -332,6 +332,10 @@ pub struct LongConfig {
     /// on different window lengths.
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub train_window: usize,
+    /// When non-zero, harmonic mixing uses spherical harmonics up to this degree instead of a
+    /// convolution. Left out of `config.json` when zero.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_sh: usize,
     /// The targets TRAIN's loss reads (claude-296): the text's own, or `mode:K`'s fixed targets
     /// ([`fixed_targets`]). Inputs, windows and masks are unchanged, and DEV and scoring read the
     /// text's own targets. Left out of `config.json` when observed, so a run without it writes
@@ -18946,6 +18950,9 @@ mod tests {
         LongConfig {
             harmonic_mix: false,
             harmonic_band: 0,
+            harmonic_taps: 0,
+            harmonic_sh: 0,
+            train_window: 0,
             objective: PointObjective::Sheet,
             token_margin: None,
             writer_address: None,

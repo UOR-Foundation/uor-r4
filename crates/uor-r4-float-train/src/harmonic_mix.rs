@@ -21,6 +21,8 @@ thread_local! {
     static HARMONIC_BAND: Cell<usize> = const { Cell::new(0) };
     /// When non-zero, the forward uses a causal convolution with this many taps.
     static HARMONIC_TAPS: Cell<usize> = const { Cell::new(0) };
+    /// When non-zero, the forward uses spherical-harmonic mixing up to this degree.
+    static HARMONIC_SH: Cell<usize> = const { Cell::new(0) };
 }
 
 /// Set by the trainer before a forward; off by default.
@@ -34,6 +36,14 @@ pub fn set_harmonic_band(keep: usize) {
 
 pub fn set_harmonic_taps(taps: usize) {
     HARMONIC_TAPS.with(|count| count.set(taps));
+}
+
+pub fn set_harmonic_sh(degree: usize) {
+    HARMONIC_SH.with(|value| value.set(degree));
+}
+
+pub fn harmonic_sh() -> usize {
+    HARMONIC_SH.with(Cell::get)
 }
 
 pub fn harmonic_taps() -> usize {
@@ -262,6 +272,63 @@ pub fn banded_delta(x: &Tensor, alpha: f64, keep: usize) -> Result<Tensor> {
     cropped.broadcast_mul(&scale)?.affine(alpha, 0.0)
 }
 
+/// The spherical-harmonic mixing residual, in the causal form.
+///
+/// The operator is the dyadic filter [`uor_r4_core::sh_mix::dyadic_taps`] builds: lags `1, 2, 4, ...`
+/// weighted by the zonal kernel `sum_l g_l (2l+1)/(4 pi) P_l(cos gamma)` at the angular offset each
+/// lag stands for. A whole-window SH transform would let position `t` read `t+k`, which is the label
+/// leakage that invalidated the banded transform, so only past lags are read. Cost is one shifted add
+/// per scale: `O(time log time)`, no dense product anywhere.
+///
+/// Injection is the same discipline as `fnet_delta`: normalised on both sides and scaled by `alpha` of
+/// the stream's own RMS, so mixing starts as a bounded perturbation.
+pub fn sh_causal_delta(x: &Tensor, alpha: f64, l_max: usize) -> Result<Tensor> {
+    let (_, time, _) = x.dims3()?;
+    // A horizon equal to the window: old positions fade by 1/e at the window's far edge.
+    let decay = (-1.0 / time.max(1) as f64).exp();
+    let taps: Vec<(usize, f32)> = uor_r4_core::sh_mix::dyadic_taps(time, l_max, decay)
+        .into_iter()
+        .map(|(lag, weight)| (lag, weight as f32))
+        .collect();
+    let scale = row_rms(x)?;
+    let normalised = x.broadcast_div(&scale)?;
+    let mixed = sparse_causal_convolve(&normalised, &taps)?;
+    let mixed_scale = row_rms(&mixed)?;
+    let unit = mixed.broadcast_div(&mixed_scale)?;
+    unit.broadcast_mul(&scale)?.affine(alpha, 0.0)
+}
+
+/// A causal convolution at explicit lags: `y_t = sum_j weight_j * x_{t-lag_j}`.
+///
+/// Lag zero is the current token; the SH taps start at one, so position `t` never reads `t` itself or
+/// anything after it. Every operation is a shift and an add, so the operator differentiates through
+/// Candle like `causal_convolve` does, without forming a matrix.
+pub fn sparse_causal_convolve(x: &Tensor, taps: &[(usize, f32)]) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    let mut out: Option<Tensor> = None;
+    for (lag, tap) in taps {
+        if *tap == 0.0 || *lag >= time {
+            continue;
+        }
+        let shifted = if *lag == 0 {
+            x.clone()
+        } else {
+            let pad = Tensor::zeros((batch, *lag, width), DType::F32, x.device())?;
+            Tensor::cat(&[&pad, &x.narrow(1, 0, time - *lag)?], 1)?
+        };
+        let term = shifted.affine(*tap as f64, 0.0)?;
+        out = Some(match out {
+            Some(acc) => acc.add(&term)?,
+            None => term,
+        });
+    }
+    match out {
+        Some(sum) => Ok(sum),
+        // A window with no past (one token) has nothing to mix.
+        None => Ok(Tensor::zeros((batch, time, width), DType::F32, x.device())?),
+    }
+}
+
 /// Per-position RMS over the width axis, floored so a zero row cannot divide by zero.
 fn row_rms(x: &Tensor) -> Result<Tensor> {
     x.sqr()?.mean_keepdim(2)?.affine(1.0, 1e-6)?.sqrt()
@@ -373,6 +440,95 @@ mod tests {
         let b = y.flatten_all().unwrap().to_vec1::<f32>().unwrap();
         for (l, r) in a.iter().zip(b.iter()) {
             assert!((l - r).abs() < 1e-6);
+        }
+    }
+
+    #[test]
+    fn the_spherical_harmonic_mix_never_reads_ahead() {
+        // Perturb a MIDDLE token, not only the last: a lag of zero or any leak would move the
+        // positions at or before it. This is the test the global SH transform could not pass.
+        let dev = device();
+        let time = 32;
+        let base = signal(1, time, 2, &dev);
+        let at = 20usize;
+        let mut changed: Vec<f32> = base.flatten_all().unwrap().to_vec1().unwrap();
+        for lane in 0..2 {
+            changed[at * 2 + lane] += 10.0;
+        }
+        let changed = Tensor::from_vec(changed, (1, time, 2), &dev).unwrap();
+        let a = sh_causal_delta(&base, 1.0, 4)
+            .unwrap()
+            .flatten_all()
+            .unwrap()
+            .to_vec1::<f32>()
+            .unwrap();
+        let b = sh_causal_delta(&changed, 1.0, 4)
+            .unwrap()
+            .flatten_all()
+            .unwrap()
+            .to_vec1::<f32>()
+            .unwrap();
+        // Strictly earlier positions must not move. Position `at` itself may move only through its
+        // own RMS (a self term, not a future one): no lag is zero, so the mix never reads it.
+        for t in 0..at {
+            for lane in 0..2 {
+                let index = t * 2 + lane;
+                assert!(
+                    (a[index] - b[index]).abs() < 1e-6,
+                    "position {t} moved from a change at {at}"
+                );
+            }
+        }
+        // And the change does propagate, at exactly the dyadic lags: 21, 22, 24, 28.
+        for t in [21usize, 22, 24, 28] {
+            let moved: f32 = (0..2).map(|lane| (a[t * 2 + lane] - b[t * 2 + lane]).abs()).sum();
+            assert!(moved > 1e-6, "lag {} should carry the change to {t}", t - at);
+        }
+    }
+
+    #[test]
+    fn the_causal_sh_mix_is_the_weighted_sum_of_past_positions() {
+        // Oracle parity: the tensor path must equal the filter written out on the host, position by
+        // position, so no hidden normalisation or indexing step can drift.
+        let dev = device();
+        let (time, width, l_max) = (32usize, 3usize, 4usize);
+        let x = signal(1, time, width, &dev);
+        let out = sh_causal_delta(&x, 1.0, l_max)
+            .unwrap()
+            .flatten_all()
+            .unwrap()
+            .to_vec1::<f32>()
+            .unwrap();
+        let values = x.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let decay = (-1.0 / time as f64).exp();
+        let taps = uor_r4_core::sh_mix::dyadic_taps(time, l_max, decay);
+        let rms = |t: usize| {
+            let mean: f32 =
+                (0..width).map(|w| values[t * width + w] * values[t * width + w]).sum::<f32>()
+                    / width as f32;
+            (mean + 1e-6).sqrt()
+        };
+        for t in [5usize, 16, 31] {
+            let mut mixed = vec![0.0f32; width];
+            for (lag, weight) in &taps {
+                if t >= *lag {
+                    for w in 0..width {
+                        mixed[w] += (*weight as f32)
+                            * (values[(t - lag) * width + w] / rms(t - lag));
+                    }
+                }
+            }
+            let mixed_mean: f32 =
+                mixed.iter().map(|v| v * v).sum::<f32>() / width as f32;
+            let mixed_rms = (mixed_mean + 1e-6).sqrt();
+            for w in 0..width {
+                let expected = (mixed[w] / mixed_rms) * rms(t);
+                let got = out[t * width + w];
+                assert!(
+                    (got - expected).abs() < 1e-4 * expected.abs().max(1.0),
+                    "position {t} lane {w}: {got} vs {expected}"
+                );
+            }
         }
     }
 
