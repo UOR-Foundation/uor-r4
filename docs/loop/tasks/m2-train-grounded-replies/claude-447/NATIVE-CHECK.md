@@ -4372,3 +4372,81 @@ Expectations, my guesses:
 If 1 fails, the build is not the one earlier rows used and nothing
 from this run is compared with them. If 2 fails, the host file is the
 reference and the GPU difference is reported as a kernel fault.
+
+## The order-free train with the reads first on a tie: result (2026-11-26)
+
+Source and plan commit `6e1209836bb5`. wick 4090, `runs/c447/tie1`,
+`conjunction-probe-v110` a132be6e7909, train kernel 75cdaaf309c7, read
+kernel a0adec6f1874; crate cuda tests 99 pass. Seed 1. No bar.
+
+Negatives first:
+
+- Guess 7 failed, and with it row 147's split into two patterns: third
+  s moved from 304 to 382, by 78, where I expected 5 or fewer. The 76
+  losses I called a second, unexplained pattern (a full row of tokens
+  with no reply pointer) go away with the same change. This run does
+  not say by which step: the new rank also breaks ties when a row
+  keeps its 8 most-offered slots, and that step is not separated from
+  the last sort.
+- Two m2-reply512 replies are still lost against the in-order reader
+  (510 of 512 against 512). They are not traced.
+- The counts equal the in-order reader's on 14 of the 15 panels. That
+  is counts. Whether the same prompts are answered, and with the same
+  ids where both are wrong, is not checked: the in-order reader's
+  panel files (`runs/c447/stop1`) are of an older form with no reply
+  hash to set beside these.
+- The reader changed in more than order: held rows 484,456 to 417,665
+  and replies with an empty read 6,378 to 4,067. Neither is explained.
+- On blind s the count is 199 under both orders but the hash of the
+  reply ids differs, so replies there changed without the count
+  moving.
+- Kernel times are single timings (4 passes 3,531 ms, 6 passes
+  2,813 ms) and are not a measure of the change.
+- One seed, development panels read many times, same-lab work. No
+  count is a milestone number.
+
+What was run: three arms, each a host save, a GPU train against it and
+the fifteen panel reads of the GPU file. Every GPU file equals its
+host file, is the same on a second run, and every panel read is equal
+on GPU and host with 0 prompts that differ.
+
+| arm | reader | held rows | empty reads | kernel ms | host ms |
+|---|---|---|---|---|---|
+| `free4` (old order) | 7bd64339a330 | 484,456 | 6,378 | 3,583 | 24,736 |
+| `readfree4` | 1bb90b8679fc | 417,665 | 4,067 | 3,531 | 24,328 |
+| `readfree6` | 1bb90b8679fc | 417,665 | 4,067 | 2,813 | 33,259 |
+
+Exact replies of 512 (in-order from `runs/c447/stop1`, reader
+813187f374b3):
+
+| panel | in-order | order-free, old order | order-free, reads first |
+|---|---|---|---|
+| m2-reply512 | 512 | 492 | 510 |
+| blind same | 512 | 512 | 512 |
+| blind s | 199 | 199 | 199 |
+| blind swapped | 0 | 0 | 0 |
+| blind untold | 0 | 0 | 0 |
+| blind q | 76 | 76 | 76 |
+| blind qs | 11 | 11 | 11 |
+| blind stated | 512 | 512 | 512 |
+| third same | 512 | 506 | 512 |
+| third s | 382 | 304 | 382 |
+| third swapped | 0 | 0 | 0 |
+| third untold | 0 | 0 | 0 |
+| third q | 16 | 16 | 16 |
+| third qs | 1 | 1 | 1 |
+| third stated | 512 | 506 | 512 |
+
+The seven guesses: 1 held (`free4` is 7bd64339a330 on host and GPU);
+2 held (GPU equals host on both new arms); 3 held (the same file at 4
+and 6 passes); 4 held (510); 5 held (512); 6 held (512 and 199);
+7 failed (382, moved by 78).
+
+Reading: of the 104 replies the order-free reader lost against the
+in-order one (row 146), 102 come back when tied slots are ordered
+next, copy, pointers, tokens, and none of the panels that were equal
+moves. The order-free train then differs from the in-order train by 2
+replies on these fifteen panels, at about a seventh of the host time
+on the GPU. Not shown: which step of the train the order acts through
+for third s, why 2 replies are still lost, and whether the result
+holds on a second seed.
