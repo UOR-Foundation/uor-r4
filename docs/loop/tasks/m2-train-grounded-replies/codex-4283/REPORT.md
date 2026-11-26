@@ -1,14 +1,16 @@
 # Learning which occurrence the instruction governs
 
-On four independently authored wording families, neither D11 reader correctly selected both original address triples on any of 128 pairs. The new fit learned 166 of 256 opposed TRAIN pairs from a starting score of zero. The refit produced 36 more exact ordinary replies through EOS, while losing 24 pairs on which the starting reader had made both explicit action decisions correctly. The fitted artifact stays a research candidate. [TRAIN rescore](evidence/pooled-rescore.json) · [Held ranks](evidence/ranks.json) · [Baseline replies](evidence/baseline.json) · [Refit replies](evidence/candidate.json)
+## What did not work
 
-## What the reader learned
+On four independently authored wording families, neither D11 reader correctly selected both original address triples on any of 128 pairs. The new fit learned 166 of 256 opposed TRAIN pairs from a starting score of zero. The refit produced 36 more exact ordinary replies through EOS, while correct two-sided explicit actions fell from 40 to 16 pairs. All 40 previously correct pairs failed after refitting, and 16 different pairs recovered. The fitted artifact stays a research candidate. [TRAIN rescore](evidence/pooled-rescore.json) · [Held ranks](evidence/ranks.json) · [Baseline replies](evidence/baseline.json) · [Refit replies](evidence/candidate.json)
+
+## What changed
 
 Each TRAIN pair preserves its facts, final referenced noun and requested reply. The earlier instructions exchange which source governs that request. All 512 gold triples were available to the unchanged proposer. The supervised set contained 240 distinct paired native geometries and 1,280 different-address, same-surface rivals. The initial 4090 census found 510 strict losses and two ties. Both signs lost in every family. Of 512 margins, 469 were at or below the negative clipping boundary. The pooled reader's median gold rank was 58 on TAKE and 58.5 on DEFER. [Frozen TRAIN census](train/measured-stage.json) · [Before fitting](evidence/train-before.json) · [Clip counts](evidence/clip-before.json)
 
 Wick ran the same seeded integer fitter twice. Both runs produced identical fit words and objective logs. The pooled model moved 21 affirmative, 21 exclusion and two reference prototypes. The number of strict gold source wins reached **369/512**, with **193/256 TAKE** and **176/256 DEFER**. The median rank became one in both directions. The independently computed pooled objective matched the optimizer before and after. All nine D11s kept their original byte lengths, nested writer, action banks and origin ordinals. The pooled baseline and refit each occupy **120,810,965 bytes**. Physical fitting took 1.20 and 1.18 seconds. [After fitting](evidence/train-after.json) · [Per-fold state](evidence/models.jsonl) · [Repeat receipts](evidence/GPU-FIT.sha256)
 
-## Ordinary held replies
+## Measurements
 
 The 256 conversations independently cross four wording families, two fresh fact pairs, governor order, clause placement, requested first role and requested sentence count. A pair has the same final noun and facts in both directions. Every second turn includes the genuinely generated first assistant reply. The isolated arms supply the requested first role and ending. The ordinary reader chooses the three scope addresses. All 16 historical replays use the bare D11. Replies have a 48-token cap. [Protocol and frozen design](held/README.md)
 
@@ -78,8 +80,20 @@ On a separately authored reserve, the original and alternate refits each won **0
 
 An independent reconstruction on Wick traced the signed token roots through the projection and matched all 98,304 serialized i16 coordinates for the two earlier nouns under the two representations. The governing phrases differed in every reserve pair. At a gap of 14 or 20 BPE tokens, **zero of 128** distant prompts supplied even one distinguishing governor token to either noun's sampled fields. Their sampled token IDs and phases already coincided before projection. In one case the operative and excluded governors used token IDs 1249 and 2184 respectively, and neither ID reached its noun. In the 128 nearby cases both governor spans entered the right-hand and combined projections, and the direct exchange had distinct geometry. Those nearby cases still lost on source ranking. [Coverage by distance and family](context/evidence/governor-coverage-summary.json) · [Original address examples](context/evidence/distant-coverage-examples.json)
 
-## Next decision
+## Checks run at the head
+
+The [restoration record](RESTORE.md) binds the original signed parent, pooled candidate and measured fit inputs. Both pretrained and fitted rank exports passed the four-mode SM89 checks and the ordinary trace joins. The compiled alternate matched source and tuple identity on all 512 training endpoints and all 256 reserve endpoints. Both the pinned private download and the offline Wick archive reconstructed all nine complete D11s and reproduced the same 17 ordinary records.
+
+## Skills used
+
+The native-space cycle supplied the shared integer transition and artifact-replay checks. The research-architect skill supplied the separate training, held-source and user-visible acceptance boundaries.
+
+## Still open
 
 Keep the original writer, copy cursor and retry while testing a **source-addressed relation between the governing phrase and its noun occurrence**. The next controlled comparison should supply the true governor site alone, supply the two candidate noun locations alone, then supply both and exchange which noun attaches to each governor. Keep same-surface neutral alternatives and move the distinguishing verb through the middle of the clause. Grade the actual role of each addressed noun before running the ordinary client. The present results show two independent limits: the placement of distinctive cues can erase the evidence before scoring, and an unrelated earlier word can outscore both real noun assignments even when their orientations are distinguishable. The 4090 runtime, source tapes, equal-byte baseline, supplied controls and intact writer already exist for that comparison.
 
 M2's unassisted grounded-reply requirements remain open. These experiments measure one controlled dialogue capability. Forecasting open-ended chat, reasoning, coding or product latency requires results on those tasks. [M2 acceptance](https://github.com/UOR-Foundation/uor-r4/issues/2030) · [Grounded-training issue](https://github.com/UOR-Foundation/uor-r4/issues/2853)
+
+## Plain summary
+
+The reader learned the examples and answered more held questions correctly. On new wording it could still act on the wrong noun. In half of the separate reserve conversations, the parts of the sentence read by the model omitted the governing words entirely.
