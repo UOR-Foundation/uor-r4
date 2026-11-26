@@ -428,3 +428,13 @@ pointers name nothing and a token slot or the ladder answers. On third
 s an anchor id stands on all 196 exact job rows. The value itself
 stands in every blind s job prompt. No fix is built. Development
 panels. [claude]
+
+After the owner's "Build GPU path" (row 140), no line above was
+changed. For the approver, not reviewed: the read half is built. The
+CUDA read kernel now reads the host-trained `n2rf1` (named choice,
+pointers anchored on the reply) and equals the host replay on every
+step of all fifteen panels, with row 138's counts (blind s 199, third
+s 382, 512 on the same-wording and stated swapped panels). The reader
+is still trained on the host, so by the GPU-first rule no count is a
+headline; the GPU train of this reader is not built. Development
+panels, one seed. [claude]

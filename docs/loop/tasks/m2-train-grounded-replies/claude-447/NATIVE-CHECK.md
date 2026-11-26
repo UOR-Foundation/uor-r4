@@ -3343,3 +3343,83 @@ Expectations, written before the build:
 4. On `n2rf1` each control differs from the host on at least one
    prompt of blind s (seven in ten).
 5. The conjunction suite passes on wick (eight in ten).
+
+## The GPU read of the named reader: result (2026-11-26)
+
+Source and plan `f0ac472fc391bc74bbadfbaea1ea0cc30bb6774a`, report fix
+`9ae02bef84c3f127a2a0c037b3d24cac866e4366`. wick's 4090 (4 MiB in use
+before and after), `conjunction-probe-v104` bcb3481c880e, wick
+`runs/c447/gpun2`. No train, no bar.
+
+Negatives first.
+
+- This is the read half only. `n2rf1` is still trained on the host;
+  the GPU trainer knows neither the named choice nor a pointer
+  anchored on the reply. By the owner's GPU-first rule no count here
+  is a headline, and none is a milestone number.
+- The first build on wick failed to compile (`runs/c447/gpun1`, kept):
+  the report macro passed its recursion limit with four fields added.
+  The laptop cannot see that error. The fields now sit under one key,
+  `named_read`, set after the report is built.
+- The run folder is not the one the plan named: `gpu1` was taken on
+  wick, so `gpun1` (failed build) and `gpun2`.
+- On the q and qs panels both new controls differ on 0 prompts, on
+  every reader: there the named rule and the reply anchors decide
+  nothing, so equality on those four panels does not test the new
+  kernel code.
+- The kernel is slower on `n2rf1` than on `base`: 21,298 against 3,142
+  microseconds for the 512 prompts of m2-reply512, one timing each,
+  not repeated and not profiled.
+- The train kernel's cubin changed with the shared header and the
+  trainer was not re-run. `reader-gpu-train` given a named host reader
+  is still not guarded.
+- One seed; `rf3`, a second seed and the sealed panels not covered.
+  Development panels read many times. Same-lab work.
+
+Check passed: 97 conjunction tests pass on wick with the `cuda`
+feature; the five changed files on wick equal the commit's.
+
+The GPU read equals the host replay, every step word and every reply
+id, on all 45 readings (three readers, fifteen panels); 0 prompts
+differ. Exact of 512, GPU and host alike:
+
+| panel | base | n2 | n2rf1 |
+|---|---|---|---|
+| m2-reply512 | 512 | 512 | 512 |
+| blind same | 512 | 512 | 512 |
+| blind s | 19 | 28 | 199 |
+| blind swapped, untold | 0, 0 | 0, 0 | 0, 0 |
+| blind q, qs | 76, 11 | 76, 11 | 76, 11 |
+| blind stated swapped | 512 | 512 | 512 |
+| third same | 512 | 512 | 512 |
+| third s | 41 | 57 | 382 |
+| third swapped, untold | 0, 0 | 0, 0 | 0, 0 |
+| third q, qs | 16, 1 | 16, 1 | 16, 1 |
+| third stated swapped | 512 | 512 | 512 |
+
+These are row 138's host counts. `n2rf1`'s tables hold 13,702 slots
+anchored on the reply; `base` and `n2` hold none.
+
+Controls on `n2rf1`, prompts whose words differ from the host: with
+the named mark off, 512 on m2-reply512, the same, swapped and stated
+panels, 442 on blind s and third s, 432 on the untold panels, 0 on q
+and qs; with each reply anchor counted from the question's end, 86 on
+m2-reply512, 84 on blind same, 275 on blind s, 80 on third same, 372
+on third s, 256 on the untold panels, 0 on q and qs. On `n2` the named
+mark off differs on 508 (same wording), 432 (s and untold), 0 (q, qs).
+
+Speed, kernel only, without context and table load: `n2rf1` wrote
+6,664 reply ids for the 512 prompts of m2-reply512 in 21,298
+microseconds, about 313 thousand ids a second; the host replay of the
+same prompts took 38 ms.
+
+Expectations:
+
+1. Held: `base` equal on all fifteen, counts those of row 138.
+2. Held: `n2` equal on all fifteen.
+3. Held: `n2rf1` equal on all fifteen, counts those of row 138.
+4. Held: on blind s the controls differ on 442 and 275 prompts.
+5. Held: the suite passes on wick.
+
+So the best host reader is now read on the GPU with the same replies.
+What stands between it and a headline count is the GPU train.
