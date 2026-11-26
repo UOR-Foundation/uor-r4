@@ -1,6 +1,6 @@
 def loc($i): {start:$i,end:($i+1)};
 def swap: [.[1],.[0],.[2]];
-def pick($s): {selection:$s,tokens:$s,ties:1};
+def pick($s): {selection:$s,tokens:$s,ties:1,eligible:3};
 [range(256) as $n | ($n/2|floor) as $i |
  ([loc(10),loc(20),loc(50)] | if $n%2==0 then . else swap end) as $g |
  {id:($n|tostring),pair:($i|tostring),family:(($i/32|floor)|tostring),

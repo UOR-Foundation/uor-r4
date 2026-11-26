@@ -20,6 +20,8 @@ def summarize_arm($arm):
     neutral_noun_selected:count_where(.v[$arm].neutral),
     abstentions:count_where(.v[$arm].abstained),
     best_ties:count_where(.v[$arm].tied),
+    rows_with_only_one_eligible_tuple:count_where(.v[$arm].eligible==1),
+    eligible_tuple_range:(map(.v[$arm].eligible)|{min:min,max:max}),
     exact_with_supplied_heading:count_where(.v[$arm].given_heading),
     paired_with_supplied_heading:($pairs|count_where(all(.[]; .v[$arm].given_heading))) };
 def scoreboard: . as $rows | [arms[] as $arm | {key:$arm,value:($rows|summarize_arm($arm))}] | from_entries;
@@ -50,7 +52,7 @@ map(. as $r | $cases[$r.case_id] as $c |
            earlier:($p.selection!=null and same_earlier($p.selection;$bytes) and same_earlier($p.tokens;$tokens)),
            wrong_heading:($p.selection!=null and $p.tokens[2]!=$tokens[2]),
            neutral:($p.selection!=null and any($p.tokens[0:2][]; .==$neutral)),
-           abstained:($p.selection==null), tied:($p.ties>1),
+           abstained:($p.selection==null), tied:($p.ties>1),eligible:$p.eligible,
            given_heading:($q.selection==$bytes and $q.tokens==$tokens)}}] | from_entries) }) |
 insist((group_by(.pair)|length)==128 and
   all(group_by(.pair)[]; length==2 and (map(.admission)|sort)==["defer","take"]
