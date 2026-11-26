@@ -3789,3 +3789,56 @@ So the gain of the named, reply-anchored reader on the s panels is the
 same on a second TRAIN stream, trained and read on the 4090. `base`
 moves with the seed (third s 41, 79; blind q 76, 60); `n2rf1`'s s
 counts do not.
+
+## The order-free GPU train of the named reader: source, plan and expectations (2026-11-26)
+
+After the owner's "Order-free named train". Written and committed
+before any build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- The order-free train writes other rows than the in-order train, so
+  it makes another reader. Its counts are unknown; `n2rf1`'s 199 and
+  382 belong to the in-order reader and may not carry over.
+- The host's order-free train already holds the named choice and reply
+  anchors (`free.rs`, `walk_free`); no host run of it with them exists.
+  The named choice reads the rows of the pass before, and the first
+  pass has none, so one pass names nothing; two and three passes are
+  run.
+- The kernel change has no test off the GPU. The comparison with the
+  host files on wick is its test. The offer code changed (one more
+  bit, reply backs placed after the question's), which touches every
+  order-free reader, so `base` is re-run order-free as the check that
+  old readers come out the same.
+- Another session's job holds the 4090 as I write; the run waits.
+- One seed, development panels read many times, same-lab work.
+
+Source: `reader_train.cu`: `free_walk` offers pointers anchored on the
+reply and pushes a copied token as itself when `named_here` says so by
+the old rows; `entry_code` orders a reply back after the sixteen
+question backs inside 23 bits. `reader_train_device.rs` no longer
+refuses the two choices off the in-order update.
+
+Laptop: 98 conjunction tests pass (none covers the kernel).
+
+Plan, wick 4090, folder `runs/c447/free1`, `conjunction-probe-v107`,
+seed-1 stream. Three arms: `base` with `free2`; `n2rf1` choices with
+`free2`; `n2rf1` choices with `free3`. Each: host `reader-save`,
+`reader-gpu-train` against that file, `reader-gpu` of the GPU-written
+file on the fifteen panels.
+
+Expectations, my guesses:
+
+1. `base` order-free: GPU bytes equal the host file (8 in 10).
+2. Named, two passes: GPU bytes equal the host file (5 in 10); three
+   passes (5 in 10).
+3. The order-free GPU train's kernel time for the named reader is
+   under a tenth of the in-order one's 140,683 ms (8 in 10) and under
+   the host's own order-free train time (5 in 10).
+4. The named order-free reader keeps 512 on m2-reply512 (6 in 10).
+5. It reaches at least 150 on blind s (4 in 10) and 300 on third s (4
+   in 10).
+
+If 2 fails, the first differing row is read and the kernel fixed in a
+new commit before any count from the GPU file is quoted.

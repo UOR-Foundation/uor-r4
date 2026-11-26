@@ -132,13 +132,6 @@ pub fn train(
     profile: bool,
     keyed: &TrunkTables,
 ) -> Result<(Tables, Stats)> {
-    // The named choice and a pointer anchored on the reply are written by
-    // the in-order TRAIN alone.
-    if (named || reply > 0) && update != Update::InOrder {
-        return Err(invalid(
-            "the order-free TRAIN holds neither the named choice nor a pointer anchored on the reply",
-        ));
-    }
     if reply as usize > crate::conjunction::REPLY_ANCHORS {
         return Err(invalid("a pointer anchors on at most eight reply ids"));
     }

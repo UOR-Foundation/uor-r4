@@ -1035,24 +1035,27 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
 
 // An offer's key: the row's key, then the slot's five entry words.
 #define OFFER_WORDS 16u
-#define CODE_BITS 22u
-#define CODE_MOST 0x3FFFFFu
+#define CODE_BITS 23u
+#define CODE_MOST 0x7FFFFFu
 
 // The order of slots offered equally often (free.rs `rank`): pointers by
 // back, ahead, width and the id before, the next-id read, the copy read,
-// then ids. Ids and the id before lie below 4096.
+// then ids. Ids and the id before lie below 4096. A back counted from the
+// reply (REPLY_ANCHOR and more, at most eight of them) stands after the
+// sixteen counted from the question, as its number does on the host.
 __device__ static u32 entry_code(const u32* entry) {
     u32 kind = entry[0];
     if (kind == 2u) {
-        return (entry[1] << 16) | (entry[2] << 13) | (entry[3] << 12) | entry[4];
+        u32 back = entry[1] < REPLY_ANCHOR ? entry[1] : POINTER_BACK + (entry[1] - REPLY_ANCHOR);
+        return (back << 16) | (entry[2] << 13) | (entry[3] << 12) | entry[4];
     }
     if (kind == 3u) {
-        return 1u << 20;
+        return 1u << 21;
     }
     if (kind == 4u) {
-        return 2u << 20;
+        return 2u << 21;
     }
-    return (3u << 20) | entry[4];
+    return (3u << 21) | entry[4];
 }
 
 // Larger for the slot that stands first: more counts, then the lower code.
@@ -1126,11 +1129,9 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
                 ++offered;
             }
         }
-        // The order-free count writes no pointer anchored on the reply and
-        // holds no named choice (the device refuses both).
         Pointers pointers;
-        pointers.reply = 0u;
-        pointers.reply_first = 0u;
+        pointers.reply = cfg[CFG_REPLY];
+        pointers.reply_first = cfg[CFG_REPLY_FIRST];
         pointers_at(at, target, pointers);
         for (u32 index = 0; index < pointers.count; ++index) {
             for (u32 field = 0; field < 5u; ++field) {
@@ -1175,7 +1176,11 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
             }
         }
         cursor = read.found && read.named.token == target ? read.named.source : written;
-        hist_push(hist, target, cursor, trunk);
+        // The named choice, by the rows of the pass before (free.rs
+        // `walk_free`).
+        bool as_token = cfg[CFG_NAMED] && cursor != NONE &&
+                        named_here(old, held, held_count, history, own, empty, at, target);
+        hist_push(hist, target, cursor, trunk, as_token);
     }
 }
 
