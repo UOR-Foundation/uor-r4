@@ -76,13 +76,25 @@ for arm in endpoint ordered; do
     for member in candidates.jsonl selected.json; do
         cmp_file "$out/train/$arm/$member" "$train/$arm/$member"
     done
-    selected=$(jq -er .chosen "$out/train/$arm/selected.json")
+    decision="$out/train/$arm/selected.json"
+    selected=$(jq -er '.chosen | select(type=="string")' "$decision")
+    elected_mode=$(jq -er --arg arm "$arm" '
+        if .arm==$arm and .qualified==true then $arm
+        elif .arm==$arm and .qualified==false and .chosen=="base" then "endpoint"
+        else error("invalid TRAIN deployment decision") end' "$decision")
     for kind in selected full; do
-        name=$arm; id=$selected
-        if [[ $kind == full ]]; then name=${arm}_full; id=full; fi
-        cmp_file "$train/device/$arm/$id.state" "$train/states/$name.state"
+        name=$arm; mode=$elected_mode; expected="$train/device/$arm/$selected.state"
+        if [[ $kind == full ]]; then
+            name=${arm}_full; mode=$arm; expected="$train/device/$arm/full.state"
+        elif jq -e '.qualified==false' "$decision" >/dev/null; then
+            expected="$inputs/protected.state"
+        fi
+        cmp_file "$expected" "$train/states/$name.state"
         "$inputs/bundle" unpack "$train/states/$name.bridge" "$out/states/$name.state" > "$out/states/$name.mode"
-        [[ $(cat "$out/states/$name.mode") == "$arm" ]]
+        if ! cmp -s <(printf '%s\n' "$mode") "$out/states/$name.mode"; then
+            printf 'Cold replay expected %s geometry for %s\n' "$mode" "$name" >&2
+            exit 1
+        fi
         cmp_file "$out/states/$name.mode" "$held/unpacked/$name.mode"
         cmp_file "$out/states/$name.state" "$held/unpacked/$name.state"
         cmp_file "$out/states/$name.state" "$train/states/$name.state"
@@ -108,8 +120,11 @@ for domain in held contrast; do
         cmp_file "$j/$arm.pairs.json" "$d/$arm.pairs.json"
         case $arm in
             endpoint|endpoint_full|ordered|ordered_full)
-                tape="$p/blind/text.bin"; gap=gap
-                if [[ $arm == ordered* ]]; then tape="$p/ordered/text.bin"; gap=ordered_gap; fi
+                case $(cat "$out/states/$arm.mode") in
+                    endpoint) tape="$p/blind/text.bin"; gap=gap ;;
+                    ordered) tape="$p/ordered/text.bin"; gap=ordered_gap ;;
+                    *) printf 'Invalid geometry tag for %s\n' "$arm" >&2; exit 1 ;;
+                esac
                 "$inputs/textlinks-trace-audit" "$tape" "$inputs/primary.words" "$out/states/$arm.state" \
                     "$d/$arm.raw.jsonl" "$d/$gap.raw.jsonl" > "$j/$arm.replayed.json"
                 cmp_file "$j/$arm.replayed.json" "$d/$arm.replayed.json"

@@ -47,6 +47,8 @@ The non-author reviewer saw the registered fixed-assignment TRAIN residuals duri
 
 The reproducibility packet occupies 18,274,913 compressed bytes across 1,985 members before compression. Local extraction and two independent fresh downloads at the immutable private revision reproduced the same cold-replay receipt. All 184 compared files agreed, including both elections, both independent audits, the fresh grades and the writer refusal. [Publication receipt](storage/receipt.json) · [Cold replay](evidence/restored.json) · [Restore](RESTORE.md)
 
+Exact-head review forced an election in which every ordered proposal lost a protected pair. The original packer would have tagged the starting payload as ordered in the selected lane. That branch was unreachable in the measured elections. The corrected packer keeps the protected endpoint payload and operator on an unqualified selection, and keeps the ordered base and full refit available as diagnostics. A Wick fixture exercised all four combinations of arm qualification, unpacked all sixteen bundles and reproduced the four actual bundles byte for byte. The independent auditor rejected an incorrect operator and an altered payload. Fresh replays reproduced the original TRAIN and held audit files, the two source-attribution reports and the 184-file cold receipt. [Packing fixture](evidence/packing-fixture.json) · [Independent trace checks](audit/README.md) · [Post-review receipts](evidence/fallback.sha256)
+
 ## Skills used
 
 The native-space cycle guided the shared integer candidate reader and exact state and source replay. The research-architect skill guided the matched budget, preserved near identities, opposed instructions and conditional test of ordinary replies.

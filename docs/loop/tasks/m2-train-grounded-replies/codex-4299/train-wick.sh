@@ -4,7 +4,7 @@ mode=${1:?run or inner}; v=${2:?new TRAIN version}; version "$v"; release=$(real
 released "$release" "$hash"; m="$s/train-$v"
 if [[ $mode == run ]]; then exec bash "$lock" "$m-lease" bash "$0" inner "$v" "$release" "$hash"; fi
 [[ $mode == inner && -e /proc/$$/fd/9 ]]
-physical_pins; mkdir "$m" "$m/endpoint" "$m/ordered" "$m/states"
+physical_pins; mkdir "$m" "$m/endpoint" "$m/ordered"
 sha256sum "$release/inputs.sha256" > "$m/inputs.sha256"
 t="$panel/mixed"; base="$here/inputs/protected.state"
 for file in blind/text.bin ordered/text.bin links.bin reference.json blind/coordinates.jsonl; do cmp "$t/$file" "$parent/panel/panel-v1/mixed/$file"; done
@@ -19,18 +19,7 @@ for arm in endpoint ordered; do
     cmp <(jq -Sc . "$here/inputs/$arm.original.jsonl") <(jq -Sc . "$m/$arm/base.raw.jsonl")
 done
 bash "$here/reduce-train-wick.sh" "$m" "$panel" "$m"
-for arm in endpoint ordered; do
-    selected=$(jq -er .chosen "$m/$arm/selected.json")
-    for kind in selected full; do
-        name=$arm; id=$selected
-        if [[ $kind == full ]]; then name=${arm}_full; id=full; fi
-        cp "$m/device/$arm/$id.state" "$m/states/$name.state"
-        "$here/inputs/bundle" pack "$arm" "$m/states/$name.state" "$m/states/$name.bridge"
-        [[ $(stat -c %s "$m/states/$name.bridge") == 13352 ]]
-        [[ $("$here/inputs/bundle" unpack "$m/states/$name.bridge" "$m/states/$name.unpacked") == "$arm" ]]
-        cmp "$m/states/$name.state" "$m/states/$name.unpacked"
-    done
-done
+bash "$here/pack-states-wick.sh" "$m"
 sha256sum "$m/states/"*.state "$m/states/"*.bridge "$m/selection.json" > "$m/selection.sha256"
 seal "$m"; sha256sum "$m/SHA256SUMS"
 

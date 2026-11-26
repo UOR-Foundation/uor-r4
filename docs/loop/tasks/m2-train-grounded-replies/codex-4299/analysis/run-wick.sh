@@ -18,14 +18,13 @@ out="$root/${3:?new output directory basename}"
 if [[ $mode == held ]]; then [[ $held == "$study"/held-v* ]]; fi
 mkdir "$out"
 
-bind_json() (
+bind_file() (
     cd "$1"
     local file=$2
-    [[ $file == *.json || $file == *.jsonl || $file == *.jq ]]
     grep -Fxq "$(sha256sum -- "./$file")" SHA256SUMS
     sha256sum -- "$1/$file"
 )
-bind() { bind_json "$1" "$2" >> "$out/inputs.sha256"; }
+bind() { bind_file "$1" "$2" >> "$out/inputs.sha256"; }
 read -r release_hash release_manifest < "$train/inputs.sha256"
 [[ $release_manifest == "$study"/release-v*/inputs.sha256 ]]
 printf '%s  %s\n' "$release_hash" "$release_manifest" | sha256sum --strict --quiet -c -
@@ -34,6 +33,7 @@ grep -Fxq "$(sha256sum "$methods/SHA256SUMS")" "$release_manifest"
 sha256sum "$train/SHA256SUMS" "$panel/SHA256SUMS" "$methods/SHA256SUMS" "$release_manifest" \
     "$here/sources.jq" "$here/run-wick.sh" > "$out/inputs.sha256"
 bind "$train" selection.json
+bind "$train" inputs.sha256
 bind "$methods" inputs/premise.json
 
 case "$mode" in
@@ -42,6 +42,7 @@ held)
     grep -Fxq "$(sha256sum "$train/SHA256SUMS")" "$held/inputs.sha256"
     grep -Fxq "$(sha256sum "$panel/SHA256SUMS")" "$held/inputs.sha256"
     sha256sum "$held/SHA256SUMS" >> "$out/inputs.sha256"
+    bind "$held" inputs.sha256
     splits=(held contrast)
     ;;
 *) exit 64 ;;
@@ -55,15 +56,57 @@ compare() {
         --slurpfile before "$joined_a" --slurpfile after "$joined_b"
 }
 
+verify_protected_bundle() {
+    local lane=$1 state="states/$1.state" bridge="states/$1.bridge" unpacked="$out/$1.fallback.state"
+    bind "$methods" inputs/protected.state
+    bind "$methods" inputs/bundle
+    bind "$train" "$state"
+    bind "$train" "$bridge"
+    bind "$train" "device/$lane/base.state"
+    cmp "$methods/inputs/protected.state" "$train/device/$lane/base.state"
+    cmp "$methods/inputs/protected.state" "$train/$state"
+    [[ $("$methods/inputs/bundle" unpack "$train/$bridge" "$unpacked") == endpoint ]]
+    cmp "$methods/inputs/protected.state" "$unpacked"
+}
+
+verify_held_lane() {
+    local lane=$1 geometry=$2
+    bind "$held" "unpacked/$lane.mode"
+    bind "$held" "unpacked/$lane.state"
+    bind "$train" "states/$lane.state"
+    [[ $(cat "$held/unpacked/$lane.mode") == "$geometry" ]]
+    cmp "$train/states/$lane.state" "$held/unpacked/$lane.state"
+}
+
+for geometry in endpoint ordered; do
+    election=$(jq -er --arg arm "$geometry" '
+        .[$arm] | select(.arm==$arm and (.qualified|type)=="boolean" and (.qualified or .chosen=="base")) |
+        [.qualified,(.chosen | select(.=="base" or .=="full" or test("^slot-(0[0-9]|1[0-5])$")))] |
+        select(length==2) | @tsv' "$train/selection.json")
+    read -r qualified elected <<< "$election"
+    printf '%s\n' "$election" > "$out/$geometry.election.tsv"
+    lane_geometry=$geometry
+    if [[ $qualified == false ]]; then
+        verify_protected_bundle "$geometry"
+        lane_geometry=endpoint
+    fi
+    if [[ $mode == held ]]; then
+        verify_held_lane "$geometry" "$lane_geometry"
+        verify_held_lane "${geometry}_full" "$geometry"
+    fi
+done
+
 for domain in "${splits[@]}"; do
     bind "$panel" "$domain/reference.json"
     dest="$out/$domain"; mkdir "$dest"
     report_inputs=()
     for geometry in endpoint ordered; do
-        elected=$(jq -er --arg arm "$geometry" '.[$arm].chosen|select(.=="base" or .=="full" or test("^slot-(0[0-9]|1[0-5])$"))' "$train/selection.json")
+        read -r qualified elected < "$out/$geometry.election.tsv"
         if [[ $mode == train ]]; then
             bind "$panel" "$domain/blind/coordinates.jsonl"
-            for pair in "frozen:base" "full:full" "elected:$elected"; do
+            lanes=(frozen:base full:full)
+            if [[ $qualified == true ]]; then lanes+=("elected:$elected"); fi
+            for pair in "${lanes[@]}"; do
                 name=${pair%%:*}; id=${pair##*:}
                 bind "$train" "$geometry/$id.raw.jsonl"
                 raw="$train/$geometry/$id.raw.jsonl"
@@ -75,7 +118,9 @@ for domain in "${splits[@]}"; do
             done
         else
             frozen=baseline; if [[ $geometry == ordered ]]; then frozen=ordered_base; fi
-            for pair in "frozen:$frozen" "full:${geometry}_full" "elected:$geometry"; do
+            lanes=("frozen:$frozen" "full:${geometry}_full")
+            if [[ $qualified == true ]]; then lanes+=("elected:$geometry"); fi
+            for pair in "${lanes[@]}"; do
                 name=${pair%%:*}; lane=${pair##*:}
                 bind "$held" "$domain/$lane.raw.jsonl"; bind "$held" "$domain/$lane.rows.jsonl"
                 printf '%s\n' "$held/$domain/$lane.raw.jsonl" > "$dest/$geometry-$name.raw-path"
@@ -83,16 +128,31 @@ for domain in "${splits[@]}"; do
             done
         fi
         raw_frozen=$(cat "$dest/$geometry-frozen.raw-path"); raw_full=$(cat "$dest/$geometry-full.raw-path")
-        raw_elected=$(cat "$dest/$geometry-elected.raw-path")
         joined_frozen="$dest/$geometry-frozen.rows.jsonl"
-        joined_full="$dest/$geometry-full.rows.jsonl"; joined_elected="$dest/$geometry-elected.rows.jsonl"
+        joined_full="$dest/$geometry-full.rows.jsonl"
         if [[ $mode == held ]]; then
             joined_frozen=$(cat "$dest/$geometry-frozen.rows-path"); joined_full=$(cat "$dest/$geometry-full.rows-path")
-            joined_elected=$(cat "$dest/$geometry-elected.rows-path")
         fi
         compare "$domain" "$geometry" frozen full "$raw_frozen" "$raw_full" "$joined_frozen" "$joined_full" \
             > "$dest/$geometry-frozen-full.json"
         report_inputs+=("$dest/$geometry-frozen-full.json")
+        if [[ $qualified == false ]]; then
+            if [[ $mode == held ]]; then
+                for format in raw rows; do
+                    bind "$held" "$domain/$geometry.$format.jsonl"
+                    bind "$held" "$domain/baseline.$format.jsonl"
+                    cmp "$held/$domain/$geometry.$format.jsonl" "$held/$domain/baseline.$format.jsonl"
+                done
+            fi
+            jq -n --arg mode "$mode" '{elected_candidate:null,training_diagnostic_candidate:"base",
+                deployment_fallback:{geometry:"endpoint",state:"protected",training_bundle_verified:true} +
+                    (if $mode=="held" then {held_reads_byte_identical_to_endpoint_baseline:true} else {} end)}' \
+                > "$dest/$geometry-election.json"
+            continue
+        fi
+        raw_elected=$(cat "$dest/$geometry-elected.raw-path")
+        joined_elected="$dest/$geometry-elected.rows.jsonl"
+        if [[ $mode == held ]]; then joined_elected=$(cat "$dest/$geometry-elected.rows-path"); fi
         if [[ $elected == full ]]; then
             cmp "$raw_full" "$raw_elected"; cmp "$joined_full" "$joined_elected"
             jq -n '{elected_candidate:"full",elected_reads_byte_identical_to_full:true}' > "$dest/$geometry-election.json"

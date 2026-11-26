@@ -202,14 +202,60 @@ fn validate_pairs(
     Ok(())
 }
 
-fn bundle(path: &Path, state: &[u8], tag: u8) -> Result<()> {
-    let packed = fs::read(path)?;
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum Geometry {
+    Endpoint,
+    Ordered,
+}
+
+impl Geometry {
+    fn tag(self) -> u8 {
+        match self {
+            Self::Endpoint => 0,
+            Self::Ordered => 1,
+        }
+    }
+
+    fn unpacked(mode: &[u8]) -> Result<Self> {
+        match mode {
+            b"endpoint\n" => Ok(Self::Endpoint),
+            b"ordered\n" => Ok(Self::Ordered),
+            _ => Err("unknown unpacked transport operator".into()),
+        }
+    }
+
+    fn rows(self, panel: &Panel) -> &[packet::Row] {
+        match self {
+            Self::Endpoint => &panel.endpoint,
+            Self::Ordered => &panel.ordered,
+        }
+    }
+}
+
+fn selected_deployment<'a>(
+    nominal: Geometry,
+    qualified: bool,
+    selected: &'a [u8],
+    protected: &'a [u8],
+) -> (Geometry, &'a [u8]) {
+    if qualified {
+        (nominal, selected)
+    } else {
+        (Geometry::Endpoint, protected)
+    }
+}
+
+fn valid_bundle(packed: &[u8], state: &[u8], geometry: Geometry) -> bool {
+    packed.len() == state.len() + 16
+        && &packed[..8] == b"UORBRG01"
+        && packed[8] == geometry.tag()
+        && packed[9..16].iter().all(|&b| b == 0)
+        && &packed[16..] == state
+}
+
+fn bundle(path: &Path, state: &[u8], geometry: Geometry) -> Result<()> {
     check(
-        packed.len() == state.len() + 16
-            && &packed[..8] == b"UORBRG01"
-            && packed[8] == tag
-            && packed[9..16].iter().all(|&b| b == 0)
-            && &packed[16..] == state,
+        valid_bundle(&fs::read(path)?, state, geometry),
         format!("{} changed state bytes or operator tag", path.display()),
     )
 }
@@ -280,12 +326,16 @@ pub fn train(
         false,
     )?;
     let mut report = fixed.value();
-    for (tag, (name, tape)) in [("endpoint", &mixed.endpoint), ("ordered", &mixed.ordered)]
-        .into_iter()
-        .enumerate()
+    for (bank_index, (name, geometry)) in [
+        ("endpoint", Geometry::Endpoint),
+        ("ordered", Geometry::Ordered),
+    ]
+    .into_iter()
+    .enumerate()
     {
         let stage = physical.join(name);
-        let fitted = &fixed.arms[tag];
+        let fitted = &fixed.arms[bank_index];
+        let tape = geometry.rows(&mixed);
         let mut records = Vec::new();
         let mut joint_fields = 0;
         for candidate in &fitted.candidates {
@@ -315,14 +365,23 @@ pub fn train(
         let (winner, expected) = selection(name, &records)?;
         let observed = read_json(&stage.join("selected.json"))?;
         same(&expected, &observed, &format!("{name} TRAIN election"))?;
-        for (out_name, index) in [(name.to_owned(), winner), (format!("{name}_full"), 1)] {
-            let expected = &fitted.candidates[index].bytes;
+        let (selected_geometry, selected_bytes) = selected_deployment(
+            geometry,
+            expected["qualified"] == true,
+            &fitted.candidates[winner].bytes,
+            &base,
+        );
+        let full_bytes = fitted.candidates[1].bytes.as_slice();
+        for (out_name, operator, expected) in [
+            (name.to_owned(), selected_geometry, selected_bytes),
+            (format!("{name}_full"), geometry, full_bytes),
+        ] {
             let path = physical.join("states").join(out_name);
             check(
                 fs::read(path.with_extension("state"))? == *expected,
                 "election changed native state bytes",
             )?;
-            bundle(&path.with_extension("bridge"), expected, tag as u8)?;
+            bundle(&path.with_extension("bridge"), expected, operator)?;
         }
         report["arms"][name]["joint_fields"] = json!(joint_fields);
         report["arms"][name]["selection"] = expected;
@@ -519,6 +578,173 @@ fn arm_comparison(held: &Value, contrast: &Value) -> Result<Value> {
     Ok(json!(result))
 }
 
+struct HeldLane {
+    name: &'static str,
+    geometry: Geometry,
+    state: [packet::Sign; 2],
+}
+
+fn matches_unpack(
+    mode: &[u8],
+    state: &[u8],
+    expected_geometry: Geometry,
+    expected_state: &[u8],
+) -> Result<Geometry> {
+    let geometry = Geometry::unpacked(mode)?;
+    check(
+        geometry == expected_geometry && state == expected_state,
+        "unpacked operator or payload differs from the independent deployment expectation",
+    )?;
+    Ok(geometry)
+}
+
+fn active_held_lanes(
+    train: &Path,
+    physical: &Path,
+    audited: &Value,
+    protected: &[u8],
+) -> Result<Vec<HeldLane>> {
+    let mut lanes = Vec::with_capacity(4);
+    for (arm, full_arm, nominal) in [
+        ("endpoint", "endpoint_full", Geometry::Endpoint),
+        ("ordered", "ordered_full", Geometry::Ordered),
+    ] {
+        let receipt = &audited["arms"][arm];
+        let selected = &receipt["selection"];
+        let qualified = selected["qualified"]
+            .as_bool()
+            .ok_or("independent selection has no qualification receipt")?;
+        let chosen = selected["chosen"]
+            .as_str()
+            .ok_or("independent selection has no chosen candidate")?;
+        for (name, candidate, is_diagnostic) in [(arm, chosen, false), (full_arm, "full", true)] {
+            let candidate_index = receipt["candidates"]
+                .as_array()
+                .and_then(|rows| rows.iter().position(|row| row["candidate"] == candidate))
+                .ok_or_else(|| {
+                    format!("{arm} candidate absent from the independent state receipt")
+                })?;
+            let candidate_bytes = fs::read(
+                train
+                    .join("device")
+                    .join(arm)
+                    .join(format!("{candidate}.state")),
+            )?;
+            check(
+                receipt["state_sha256"][candidate_index] == sha(&candidate_bytes),
+                format!("{name} candidate bytes differ from TRAIN replay"),
+            )?;
+            let (expected_geometry, expected_state) = if is_diagnostic {
+                (nominal, candidate_bytes.as_slice())
+            } else {
+                selected_deployment(nominal, qualified, &candidate_bytes, protected)
+            };
+            bundle(
+                &train.join("states").join(format!("{name}.bridge")),
+                expected_state,
+                expected_geometry,
+            )?;
+            let unpacked = physical.join("unpacked").join(name);
+            let unpacked_state = fs::read(unpacked.with_extension("state"))?;
+            let actual_geometry = matches_unpack(
+                &fs::read(unpacked.with_extension("mode"))?,
+                &unpacked_state,
+                expected_geometry,
+                expected_state,
+            )
+            .map_err(|err| format!("{name}: {err}"))?;
+            lanes.push(HeldLane {
+                name,
+                geometry: actual_geometry,
+                state: packet::state(&unpacked_state)?,
+            });
+        }
+    }
+    Ok(lanes)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn packed(geometry: Geometry, state: &[u8]) -> Vec<u8> {
+        let mut bundle = b"UORBRG01".to_vec();
+        bundle.push(geometry.tag());
+        bundle.resize(16, 0);
+        bundle.extend_from_slice(state);
+        bundle
+    }
+
+    #[test]
+    fn unqualified_ordered_election_retains_endpoint_deployment_and_ordered_full_diagnostic(
+    ) -> Result<()> {
+        let records = (0..18)
+            .map(|i| {
+                let name = match i {
+                    0 => "base".into(),
+                    1 => "full".into(),
+                    _ => format!("slot-{:02}", i - 2),
+                };
+                json!({"candidate":name,"assigned_tail_l1":100-i,"changed":i,
+                "lost_protected":["protected-pair-id"],"far_full":[]})
+            })
+            .collect::<Vec<_>>();
+        let (index, election) = selection("ordered", &records)?;
+        assert_eq!(index, 0);
+        assert_eq!(election["qualified"], false);
+        assert_eq!(election["final"], records[0]);
+        assert_eq!(election["full"], records[1]);
+
+        let protected = b"protected endpoint state";
+        let full = b"ordered full diagnostic";
+        let (operator, state) = selected_deployment(Geometry::Ordered, false, protected, protected);
+        assert_eq!(
+            (operator, state),
+            (Geometry::Endpoint, protected.as_slice())
+        );
+        assert!(valid_bundle(
+            &packed(Geometry::Endpoint, protected),
+            state,
+            operator
+        ));
+        assert!(!valid_bundle(
+            &packed(Geometry::Ordered, protected),
+            state,
+            operator
+        ));
+        assert!(!valid_bundle(
+            &packed(Geometry::Endpoint, full),
+            state,
+            operator
+        ));
+        assert_eq!(
+            matches_unpack(b"endpoint\n", protected, operator, state)?,
+            Geometry::Endpoint
+        );
+        assert!(matches_unpack(b"ordered\n", protected, operator, state).is_err());
+        assert!(matches_unpack(b"endpoint\n", full, operator, state).is_err());
+
+        assert!(valid_bundle(
+            &packed(Geometry::Ordered, full),
+            full,
+            Geometry::Ordered
+        ));
+        assert_eq!(
+            matches_unpack(b"ordered\n", full, Geometry::Ordered, full)?,
+            Geometry::Ordered
+        );
+        assert_eq!(
+            selected_deployment(Geometry::Ordered, true, full, protected),
+            (Geometry::Ordered, full.as_slice())
+        );
+        assert_eq!(
+            selected_deployment(Geometry::Endpoint, false, full, protected),
+            (Geometry::Endpoint, protected.as_slice())
+        );
+        Ok(())
+    }
+}
+
 pub fn held(
     pool: &Path,
     parent: &Path,
@@ -531,22 +757,15 @@ pub fn held(
     out: &Path,
 ) -> Result<()> {
     let bank = packet::pooled(&fs::read(pool)?)?;
-    let parent = packet::state(&fs::read(parent)?)?;
+    let protected = fs::read(parent)?;
+    let parent = packet::state(&protected)?;
     let far_only = packet::state(&fs::read(far_only)?)?;
     let audited = read_json(audited)?;
     check(
         audited["pass"] == true && audited["assignments"] == 512,
         "held audit requires successful TRAIN readback",
     )?;
-    let state = |name: &str| -> Result<_> {
-        Ok(packet::state(&fs::read(
-            train.join(format!("states/{name}.state")),
-        )?)?)
-    };
-    let endpoint = state("endpoint")?;
-    let ordered = state("ordered")?;
-    let endpoint_full = state("endpoint_full")?;
-    let ordered_full = state("ordered_full")?;
+    let trained = active_held_lanes(train, physical, &audited, &protected)?;
     let empty = std::array::from_fn(|_| packet::Sign {
         lexicon: Vec::new(),
         transport: Vec::new(),
@@ -575,26 +794,28 @@ pub fn held(
         let compare = graded.join(domain);
         let mut ids = json!({});
         let mut arms = json!({});
-        for (name, packet, model, variant) in [
-            ("baseline", &tape.endpoint, &parent, Arm::Learned),
-            ("ordered_base", &tape.ordered, &parent, Arm::Learned),
-            ("far_only", &tape.endpoint, &far_only, Arm::Learned),
-            ("endpoint", &tape.endpoint, &endpoint, Arm::Learned),
-            ("ordered", &tape.ordered, &ordered, Arm::Learned),
+        let endpoint_rows = tape.endpoint.as_slice();
+        let ordered_rows = tape.ordered.as_slice();
+        let fixed_lanes = [
+            ("baseline", endpoint_rows, &parent, Arm::Learned),
+            ("ordered_base", ordered_rows, &parent, Arm::Learned),
+            ("far_only", endpoint_rows, &far_only, Arm::Learned),
+            ("gap", endpoint_rows, &parent, Arm::GovernorGap),
+            ("ordered_gap", ordered_rows, &parent, Arm::GovernorGap),
+            ("unfitted", endpoint_rows, &empty, Arm::Learned),
+            ("native", endpoint_rows, &empty, Arm::Learned),
+            ("correct_link", endpoint_rows, &empty, Arm::Learned),
+            ("exchanged_link", endpoint_rows, &empty, Arm::Learned),
+        ];
+        let selected_lanes = trained.iter().map(|lane| {
             (
-                "endpoint_full",
-                &tape.endpoint,
-                &endpoint_full,
+                lane.name,
+                lane.geometry.rows(&tape),
+                &lane.state,
                 Arm::Learned,
-            ),
-            ("ordered_full", &tape.ordered, &ordered_full, Arm::Learned),
-            ("gap", &tape.endpoint, &parent, Arm::GovernorGap),
-            ("ordered_gap", &tape.ordered, &parent, Arm::GovernorGap),
-            ("unfitted", &tape.endpoint, &empty, Arm::Learned),
-            ("native", &tape.endpoint, &empty, Arm::Learned),
-            ("correct_link", &tape.endpoint, &empty, Arm::Learned),
-            ("exchanged_link", &tape.endpoint, &empty, Arm::Learned),
-        ] {
+            )
+        });
+        for (name, packet, model, variant) in fixed_lanes.into_iter().chain(selected_lanes) {
             let raw = match name {
                 "native" | "correct_link" | "exchanged_link" => {
                     let kind = match name {
