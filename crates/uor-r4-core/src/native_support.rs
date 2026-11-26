@@ -6,6 +6,7 @@ compile_error!(
     "historical core numerical/benchmark features are excluded from native qualification"
 );
 pub mod answer_oracle;
+pub mod prime_read;
 #[cfg(feature = "integer-runtime")]
 #[path = "native_geometric/native_support.rs"]
 pub mod native_geometric;
