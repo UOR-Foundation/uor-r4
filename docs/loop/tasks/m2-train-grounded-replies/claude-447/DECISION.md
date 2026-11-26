@@ -363,3 +363,13 @@ form the reworded prompt is read under. All three of my guesses failed.
 Why the reply so far is addressed differently was not measured. The
 trace gained one field for this; no reader, TRAIN or read path changed.
 Development panels. [claude]
+
+After the owner's "Trace copied ids" (row 134), no line above was
+changed. For the approver, not reviewed: in TRAIN's wording the reader
+copies a home reply's third id from the prompt on 256 of 256 rows. On
+the s panels it names that id without copying it on 228 (blind s) and
+196 (third s) of 256, and those are exactly the replies that find no
+held row at the fourth id; the 28 that copy it are the 28 exact. The
+note after row 133 said the form misses on 70 and 56: on those no id is
+copied at all, so the form is not the only difference. No reader
+addressed without the copy mark was built. Development panels. [claude]

@@ -2672,3 +2672,64 @@ changes the pattern; whether a reader addressed without the copy mark
 would read these rows (no such reader is built); `rf3`, q and qs, a
 second seed. Development panels read many times; no count here is a
 milestone number.
+
+## Which reply ids were copied, same wording against s: result (2026-11-25)
+
+Source, plan and expectations: `bd0b1936c69ab3061371da4e259e2e954f883c3e`.
+wick host, `runs/c447/copied1`, `conjunction-probe-v101`
+(`268ca1f4cfdf`), `slot-trace` of `rf1.uorrdr` (`820a4e1d8e2f`), control
+place 3. No train, no GPU read, no bar. The 95 conjunction tests pass
+on wick.
+
+Negatives first.
+
+- One of three expectations failed. (3): of the 70 blind s home replies
+  whose rows stand under another form, none shows the pattern of TRAIN's
+  wording; all 70 have no id copied. So for them the form is not the
+  only part that differs from the rows TRAIN wrote, and row 133's "the
+  form misses" names the first miss my tally reached, not the cause.
+- This shows the pattern differs wherever a row is missed. It does not
+  show that a reader addressed without the copy mark would read the
+  value: no such reader is built, and the tail and the pointer's anchor
+  also depend on what was copied.
+- Not read: where each id was copied from, and why a reworded home
+  statement leaves the third id uncopied.
+- The tally groups by the reference's third id; row 133 grouped by the
+  reply's. On third s 32 replies depart before the fourth id and fall
+  under home here. The class I named "right at the fourth id" also
+  holds replies that depart later.
+- No unit test covers the new fields. `rf3`, q and qs, a second seed
+  are not covered.
+- Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+Check passed: v101's trace gives the same outcome, place and named id
+as v100's on 512 of 512 rows of each s panel.
+
+Pattern over the reply's first three ids (1 copied from the prompt, 0
+named), replies of 256 per role:
+
+| panel | home 011 | home 001 | home 010 | home 000 | job 011 | job 010 |
+|---|---|---|---|---|---|---|
+| m2-reply512 | 252 | 4 | 0 | 0 | 166 | 90 |
+| blind same | 252 | 4 | 0 | 0 | 168 | 88 |
+| blind s | 18 | 10 | 158 | 70 | 84 | 172 |
+| third s | 18 | 10 | 140 | 56 | 89 | 167 |
+
+(On third s 32 more home replies depart before the fourth id.)
+
+Home on s by row 133's class: no row for the reply so far, 158 and 140,
+every one 010; rows under another form, 70 and 56, every one 000; right
+at the fourth id, 28 and 28, 011 on 18 and 001 on 10. In TRAIN's wording
+no home reply is 010 or 000. Job replies are 010 or 011 in both
+wordings, and a row is read on every one.
+
+Expectations: (1) held, 252 of 256 with the third id copied. (2) held,
+158 of 158. (3) failed, 0 of 70.
+
+What this says and does not: in TRAIN's wording the reader copies a
+home reply's third id from the prompt on every row; on s it names that
+id without copying it on 228 of 256 (blind s) and 196 (third s), and
+those are exactly the replies that find no held row. The 28 that copy
+it are the 28 exact. The home gap on s follows the copy of the third
+id. Nothing here changes the draft card's ask.
