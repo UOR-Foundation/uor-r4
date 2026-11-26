@@ -2300,3 +2300,42 @@ tried first in TRAIN, reads the value on 150 of 512 third s rows (from
 41) at a cost of 4 rows on m2-reply512 and none on the same panels. It
 does little on blind s. It is not a milestone number and nothing here
 changes the draft card's ask.
+
+## Why the reply-anchored arm reads so few blind s rows: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace blind s". Row 130: `rf1` gives the wanted
+fourth id on 28 of 512 blind s rows and 178 of 512 third s rows; row
+129 counted 199 and 332 rows where the reply's third id at 1 ahead
+names it.
+
+Plan, wick host, no source change, no build, no train, no GPU read, no
+bar. `slot-trace` with `conjunction-probe-v99` of `rf1.uorrdr`
+(`820a4e1d8e2f`) on the blind s and third s panels (limit 48), then a
+jq tally over the replies that depart at the fourth id (place 3). Each
+is put in one class by the pointers the trace lists as held:
+
+- A: the answering row holds no reply-anchored pointer (back 128 or
+  more).
+- B: it holds one, and none names the wanted id.
+- C: it holds one that names the wanted id, and the reply departs
+  anyway.
+
+I also tally the back and ahead of the reply-anchored pointers held,
+and what answered instead (`by_row`, `by_slot`).
+
+Expectations, written before the read:
+
+1. On blind s more than 300 of the replies departing at place 3 are
+   class A: TRAIN wrote no reply-anchored pointer in the row that
+   answers (six in ten).
+2. Class C is fewer than 20 on each panel: where the pointer is held
+   and names the id, the reader says it (six in ten).
+3. The share of class A among those departures is higher on blind s
+   than on third s (seven in ten).
+
+Not covered: why TRAIN did or did not write the pointer in a row (that
+needs a TRAIN trace, which does not exist); the four lost rows of
+m2-reply512; `rf3`; q and qs; a second seed. I have not read how
+`slot-trace` picks the row it calls answering beyond its field names,
+so the classes lean on those names. Development panels read many times;
+no count here is a milestone number.
