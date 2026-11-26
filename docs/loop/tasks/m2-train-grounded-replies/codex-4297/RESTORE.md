@@ -2,6 +2,8 @@
 
 The immutable private dataset revision is `f988e81d12a8fe0cf0711e358c6ce3d218e3b352`. Its three objects total 50,218,483 bytes. The 49,601,300-byte compressed archive contains 4,862 files. It includes the enrolled 24 near-pair identities, all six training elections, the native state in each arm, the original fresh text and addresses, all 24 held source captures and the writer decision. It also preserves the first incomplete grade and the complete regrade of the same reads. [Private dataset at the measured revision](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/f988e81d12a8fe0cf0711e358c6ce3d218e3b352/results/codex/all-outranker-interval-20261126-ce1e6257e0a1) · [Publication receipt](evidence/archive.json)
 
+The [registered order](registered-order.md) is byte-identical to the order in the Wick release. The repository's [ORDER.md](ORDER.md) adds the machine-readable item label to the same roadmap reference after measurement. When restaging the measured version from this checkout, copy `registered-order.md` to the incoming directory as `ORDER.md`. The published archive already contains the exact release.
+
 ## Reproduce the result
 
 On Wick, use the established private-store login and the study's ZFS directory. The following downloads the three objects at the pinned revision into a new directory and replays the six elections and the two fresh panels without acquiring the GPU. Use the next unused `download` version for subsequent readbacks. [Storage tools](storage/README.md)
