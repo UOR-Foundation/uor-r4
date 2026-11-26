@@ -322,3 +322,14 @@ changed or trained for this; it is a count over the panels' ids, checked
 against the trace (450 of 450 and 400 of 400). It names where the s gap
 could be closed, and says nothing yet about whether TRAIN would write
 that pointer or what it costs elsewhere. Development panels. [claude]
+
+After the owner's "Build that arm" (row 130), no line above was changed.
+For the approver, not reviewed: readers trained with a pointer that may
+anchor on the reply's own ids were read on the host. The arm that tries
+one reply anchor first (`rf1`) gives 150 of 512 on third s (candidate
+41) and 28 of 512 on blind s (candidate 19), loses 4 rows of
+m2-reply512 (508 of 512), keeps 512 on both same panels and 512 on both
+stated-value swapped panels. Three of my five guesses failed. The flat
+tables refuse these readers, so no GPU read of them exists; this card's
+candidate is unchanged and is still `d00b5e4a1965`. Development panels.
+[claude]

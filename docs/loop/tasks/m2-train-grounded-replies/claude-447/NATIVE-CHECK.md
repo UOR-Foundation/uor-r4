@@ -2236,3 +2236,67 @@ refuse them; the CUDA kernels hold no reply anchor); q and qs are read
 but nothing is expected of them; sealed panels are not read; one seed;
 no bar and no milestone claim. Development panels read many times; no
 count here is a milestone number.
+
+## Pointers anchored on the reply so far: result (2026-11-25)
+
+Source, plan and expectations: `ea0999cd6ffedf8e37c8e132e5ecd9d7dee82ec9`.
+wick host, `runs/c447/reply1`, binary `conjunction-probe-v99`
+(`d27415d4f0e3`), trunk key `05df76adf882`. No GPU train, no GPU read,
+no bar. The 95 conjunction tests pass on wick.
+
+Negatives first.
+
+- Three of five expectations failed. (2) failed: `r1` and `r3` are not
+  the candidate's counts; they lose 4 on m2-reply512 and gain on s.
+  (3) failed on both halves: `rf1` gives 28 of 512 on blind s, not more
+  than 100, and 150 of 512 on third s, not more than 150.
+- Every arm with a reply anchor loses the same four rows of m2-reply512
+  (rows 403, 407, 409, 413; 508 of 512). I did not read why.
+- Blind s moves from 19 to 28 at most. Row 129 counted 199 rows where
+  the reply's third id at 1 ahead names the wanted id; the trained
+  reader reads 28. Not explained: whether TRAIN writes the pointer on
+  those rows' classes, or the ranking does not use it, was not read.
+- `rf3` gives 51 on third s where `rf1` gives 150. Three reply anchors
+  tried first do worse than one. Not explained, not read.
+- q and qs do not move on any arm (76, 11, 16, 1).
+- Host only. The flat tables refuse these readers, so no GPU read of
+  them exists. One seed. Reader files grow from 37.4 MB to 42.5 MB
+  (`r1`) and 46.2 MB (`rf1`).
+- Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+Check passed: `base.uorrdr` is the candidate's bytes (`d00b5e4a1965`).
+
+Exact replies of 512:
+
+| panel | base | r1 | r3 | rf1 | rf3 |
+|---|---|---|---|---|---|
+| m2-reply512 | 512 | 508 | 508 | 508 | 508 |
+| blind same | 512 | 512 | 512 | 512 | 512 |
+| third same | 512 | 512 | 512 | 512 | 512 |
+| blind s | 19 | 24 | 24 | 28 | 28 |
+| third s | 41 | 77 | 77 | 150 | 51 |
+| blind q | 76 | 76 | 76 | 76 | 76 |
+| blind qs | 11 | 11 | 11 | 11 | 11 |
+| third q | 16 | 16 | 16 | 16 | 16 |
+| third qs | 1 | 1 | 1 | 1 | 1 |
+| blind swapped, third swapped (controls) | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| blind untold, third untold (controls) | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| stated-value swapped, blind and third | 512, 512 | 512, 512 | 512, 512 | 512, 512 | 512, 512 |
+
+Reader bytes: `r1` `234fe1bd1aeb`, `r3` `1a6b7996270b`, `rf1`
+`820a4e1d8e2f`, `rf3` `84e6958a4c42`.
+
+Added read, not in the plan (jq over the replies and the panels'
+references): rows of 512 whose fourth id is the wanted id. Blind s: 22,
+28, 28, 28, 28. Third s: 69, 112, 112, 178, 79.
+
+Expectations: (1) held. (2) failed. (3) failed. (4) held: `rf1` loses 4,
+0 and 0. (5) held: 0 on both swapped panels for every arm, and 512 of
+512 on both stated-value swapped panels.
+
+What this says and does not: a pointer anchored on the reply's last id,
+tried first in TRAIN, reads the value on 150 of 512 third s rows (from
+41) at a cost of 4 rows on m2-reply512 and none on the same panels. It
+does little on blind s. It is not a milestone number and nothing here
+changes the draft card's ask.
