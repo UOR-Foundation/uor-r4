@@ -327,6 +327,11 @@ pub struct LongConfig {
     /// [`SHEET_CONTEXT`], so a run at the default writes the same file as before.
     #[serde(skip_serializing_if = "is_sheet_context")]
     pub context: usize,
+    /// The TRAIN window length when it should differ from the model's `--context`. Zero means the
+    /// same as `context`. This lets two arms share one DEV panel and one model width while training
+    /// on different window lengths.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub train_window: usize,
     /// The targets TRAIN's loss reads (claude-296): the text's own, or `mode:K`'s fixed targets
     /// ([`fixed_targets`]). Inputs, windows and masks are unchanged, and DEV and scoring read the
     /// text's own targets. Left out of `config.json` when observed, so a run without it writes
@@ -1565,7 +1570,8 @@ fn start_memory(
             "--turn-memory-leave-copied leaves keys to the copy read's latest exact match: it needs --hamming-copy-latest 1",
         ));
     }
-    let (windows, _) = hs::build_document_windows(&tokens, &mask, config.context, hs::SHEET_BOS_ID)?;
+    let window = if config.train_window > 0 { config.train_window } else { config.context };
+    let (windows, _) = hs::build_document_windows(&tokens, &mask, window, hs::SHEET_BOS_ID)?;
     // Each copy head's key, as the run's Hamming read is built: the leave rule asks every head.
     let leave_keys: Vec<usize> =
         config.hamming_copy_keys.clone().unwrap_or_else(|| vec![config.hamming_copy_key]);

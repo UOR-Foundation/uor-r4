@@ -2330,22 +2330,33 @@ pub fn evaluate_dev_panel_d11_snaps(
 /// The DEV panel's scored queries at Q12 (`code / 4096`, rows × width, in panel order) under the
 /// gate hook as it is set: the `eval_hidden` that [`score_dev_panel`] writes with `q12_writer`
 /// (claude-132). Under [`with_d11_mode`] they are the D11 panel's queries. GPU.
+/// How many panel windows one forward holds: the sheet's 16 windows of `SHEET_CONTEXT` positions,
+/// whatever the panel's own width. A 512-token panel therefore runs 6 windows a forward, so the
+/// evaluation's position budget stays the same as it was at 192.
+fn panel_batch(windows: &[CausalWindow]) -> usize {
+    let width = windows
+        .first()
+        .map_or(SHEET_CONTEXT, |window| window.input_ids.len())
+        .max(1);
+    (SHEET_EVAL_BATCH * SHEET_CONTEXT / width).clamp(1, SHEET_EVAL_BATCH)
+}
+
 pub fn dev_panel_q12_queries(model: &StackModel, dev_windows: &[CausalWindow]) -> Result<Vec<f32>> {
     let mut rows = Vec::new();
-    for chunk in dev_windows.chunks(SHEET_EVAL_BATCH) {
+    for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
         let batch_len = chunk.len();
-        let mut flat_ids = Vec::with_capacity(batch_len * SHEET_CONTEXT);
+        let mut flat_ids = Vec::with_capacity(batch_len * chunk[0].input_ids.len());
         let mut scored_indices = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, _) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * SHEET_CONTEXT + off) as u32);
+                scored_indices.push((b_idx * chunk[0].input_ids.len() + off) as u32);
             }
         }
         if scored_indices.is_empty() {
             continue;
         }
-        let hidden = model.hidden(&flat_ids, batch_len, SHEET_CONTEXT)?;
+        let hidden = model.hidden(&flat_ids, batch_len, chunk[0].input_ids.len())?;
         let count = scored_indices.len();
         let idx_tensor = Tensor::from_vec(scored_indices, count, model.device())?;
         let query = hidden
@@ -2452,22 +2463,22 @@ fn score_dev_panel(
         None
     };
 
-    for chunk in dev_windows.chunks(SHEET_EVAL_BATCH) {
+    for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
         let batch_len = chunk.len();
-        let mut flat_ids = Vec::with_capacity(batch_len * SHEET_CONTEXT);
+        let mut flat_ids = Vec::with_capacity(batch_len * chunk[0].input_ids.len());
         let mut scored_indices = Vec::new();
         let mut scored_targets = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, &tgt) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * SHEET_CONTEXT + off) as u32);
+                scored_indices.push((b_idx * chunk[0].input_ids.len() + off) as u32);
                 scored_targets.push(tgt);
             }
         }
         if scored_indices.is_empty() {
             continue;
         }
-        let hidden = model.hidden(&flat_ids, batch_len, SHEET_CONTEXT)?;
+        let hidden = model.hidden(&flat_ids, batch_len, chunk[0].input_ids.len())?;
         let idx_tensor = Tensor::from_vec(scored_indices, scored_targets.len(), model.device())?;
         let scored_hidden = hidden.index_select(&idx_tensor, 0)?;
         let eval_hidden = if q12_writer {
@@ -2981,14 +2992,14 @@ pub fn admission_dev_panel(
         .clone();
     let writer = NativeVectorWriter::new(&table, spec)?;
     let mut counts = AdmissionCounts::new();
-    for chunk in dev_windows.chunks(SHEET_EVAL_BATCH) {
+    for chunk in dev_windows.chunks(panel_batch(dev_windows)) {
         let mut flat_ids = Vec::with_capacity(chunk.len() * SHEET_CONTEXT);
         let mut scored_indices = Vec::new();
         let mut scored_targets = Vec::new();
         for (b_idx, win) in chunk.iter().enumerate() {
             flat_ids.extend_from_slice(&win.input_ids);
             for (&off, &tgt) in win.scored_offsets.iter().zip(&win.scored_targets) {
-                scored_indices.push((b_idx * SHEET_CONTEXT + off) as u32);
+                scored_indices.push((b_idx * chunk[0].input_ids.len() + off) as u32);
                 scored_targets.push(tgt);
             }
         }

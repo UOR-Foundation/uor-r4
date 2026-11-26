@@ -682,6 +682,7 @@ fn main() -> Result<()> {
         harmonic_mix: false,
         harmonic_band: 0,
         harmonic_taps: 0,
+        train_window: 0,
         hamming_copy_key: 1,
         hamming_copy_keys: None,
         hamming_copy_latest: false,
@@ -920,6 +921,7 @@ fn main() -> Result<()> {
             "--harmonic-mix" => config.harmonic_mix = switch(&value)?,
             "--harmonic-band" => config.harmonic_band = number(&value)? as usize,
             "--harmonic-taps" => config.harmonic_taps = number(&value)? as usize,
+            "--train-window" => config.train_window = number(&value)? as usize,
             "--writer-anchor" => config.writer_anchor = switch(&value)?,
             "--init-from" => config.init_from = Some(PathBuf::from(value)),
             "--address-memory" => {
