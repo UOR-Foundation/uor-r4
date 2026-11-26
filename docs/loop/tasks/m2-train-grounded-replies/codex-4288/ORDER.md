@@ -1,5 +1,7 @@
 # Learn the link between a governing verb and its noun
 
+Item: [Grounded reply training](../../../../roadmap/items/m2-train-grounded-replies.md)
+
 Lab: codex. References #2853 and #2030. Parent `aecd3675a694455829c501170a12d3a38ae58a69`.
 
 The supplied-edge experiment in #4286 established that two original-address edges could change both members of an opposed pair. Train the edges on the already exposed, labeled #4286 conversations. Reserve independently authored wording families, with near and far governors and a real same-spelling competitor, for one physical Wick evaluation. Separate sources, side information and answer labels before inference. The signed tokenizer, D11 (SHA-256 `5c843187d34c3a6ca94560a161c8d82c3655d16dd65e283c36753d1e9f55e7b8`), candidate proposer, ordinary writer, opening, completion and retry remain fixed. In the isolated scope test the client receives the same independently supplied role order and ending in every arm.
