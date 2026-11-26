@@ -3423,3 +3423,76 @@ Expectations:
 
 So the best host reader is now read on the GPU with the same replies.
 What stands between it and a headline count is the GPU train.
+
+## The GPU train of the named reader: source, plan and expectations (2026-11-26)
+
+After the owner's "Build GPU train". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured. The train kernel's new code has no test off the
+  GPU: the laptop cannot compile the `cuda` feature, so the kernel, its
+  Rust side and the `reader-gpu-train` edits compile first on wick, and
+  the comparison with the host-trained files is the kernel's test.
+- Only the in-order GPU train takes the named choice and reply
+  anchors. The order-free paths (`free`, `free2`, `free3`) refuse both
+  on the Rust side; inside the kernel the free walk sets the reply
+  reach to nothing.
+- The kernel's `named_here` reads the rows after they took the target,
+  as the host's `write_forms` does. If the order differs anywhere the
+  bytes will differ; I have not proved the order equal by reading
+  alone.
+- Time unknown: the named read was about seven times slower than the
+  base read (row 140); the train may slow likewise. One short train is
+  timed first; no run past a few minutes starts unprofiled.
+- One seed; `rf3` and the sealed panels are not covered; development
+  panels have been read many times; same-lab work. The card stays a
+  draft. No count here is a milestone number until a decision card
+  and a fresh-context review say so.
+
+Source:
+
+- `reader_train.cu`: three new configuration words (named, reply reach,
+  reply first). `hist_push` holds the run rule of `History::push`: a
+  copied token joins the history as itself when named and not inside a
+  run. `named_here` pools, over the held rows under the place's own
+  tail, how often the token was said against how often it was read
+  from a pointer. `pointer_to` counts a pointer of back 128 or more
+  from the reply's own ids. `pointers_at` offers reply anchors after,
+  or before, the question's.
+- `reader_train_device.rs`: `train` takes `named`, `reply`,
+  `reply_first`; refuses them off the in-order update.
+- `trained.rs`: `reader_named` builds the reader with the named choice
+  from GPU tables; `reader_rest` delegates to it. New test
+  `tables_of_a_named_reader_make_it_when_told_of_the_choice`.
+- `conjunction-probe.rs`, `reader-gpu-train`: the choice word takes
+  `,named` and `,replyN` or `,replyfirstN`; the host control is trained
+  with the same choices; the report gains `named_train`.
+
+Laptop: 98 conjunction tests pass; rustfmt clean on my lines.
+
+Plan, wick 4090, folder `runs/c447/gput1`, binary
+`conjunction-probe-v105`:
+
+1. Build with the `cuda` feature; run the conjunction suite.
+2. `reader-gpu-train` against each host file of `runs/c447/stop1`, same
+   tokens, mask, trunk key and sizes as the host train (4096, 192, 48,
+   0, 1, 8, `frame+frame/hwarq`): `base` with `inorder`, `n2` with
+   `inorder,named`, `n2rf1` with `inorder,named,replyfirst1`.
+3. `reader-gpu` of the GPU-trained `n2rf1` over the thirteen
+   development panels and the two stated swapped panels.
+
+Expectations, my guesses:
+
+1. `base` GPU-trained bytes equal the host file (9 in 10: the old path
+   with three unread words).
+2. `n2` equal (6 in 10).
+3. `n2rf1` equal (5 in 10).
+4. The second GPU train equals the first on each (9 in 10).
+5. The suite passes on wick (8 in 10).
+6. If 3 holds, the GPU read of the GPU-trained `n2rf1` gives row 138's
+   counts: blind s 199, third s 382 (follows from equal bytes).
+
+If 2 or 3 fails, the report's first differing row and slot are read
+and the kernel is fixed in a new commit before any count is quoted.

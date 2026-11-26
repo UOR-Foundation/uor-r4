@@ -58,6 +58,13 @@
 #define CFG_WORD_CODES 19
 #define CFG_STAND_CODES 20
 #define CFG_PAIR_CODES 21
+// An id read from a place stands in the reply so far as itself where the
+// rows say it at least as often as they read it (Reads::named).
+#define CFG_NAMED 22
+// The reply's own last ids a pointer may also anchor on, and whether they are
+// tried before the ids of the question (Asked::with_reply_anchors).
+#define CFG_REPLY 23
+#define CFG_REPLY_FIRST 24
 
 // flags: the form table is full, the row table is full, more forms were kept
 // than the buffer holds, a prompt is longer than its work row.
@@ -358,12 +365,18 @@ __device__ static void hist_add(Hist& hist, u32 symbol, const Trunk& trunk) {
     hist.symbol[hist.count++] = symbol;
 }
 
-__device__ static void hist_push(Hist& hist, u32 token, u32 source, const Trunk& trunk) {
+// `named`: an id read from a place stands as itself, unless it carries a
+// copied run on (History::push).
+__device__ static void hist_push(Hist& hist, u32 token, u32 source, const Trunk& trunk,
+                                 bool named = false) {
     if (source == NONE) {
         hist_add(hist, token, trunk);
     } else {
         bool follows = hist.last != NONE && hist.last + 1u == source;
-        if (!(hist_copying(hist) && follows)) {
+        bool run = hist_copying(hist) && follows;
+        if (named && !run) {
+            hist_add(hist, token, trunk);
+        } else if (!run) {
             hist_add(hist, COPIED, trunk);
         }
     }
@@ -458,6 +471,53 @@ __device__ static Answer place_answer(const Rows& rows, const u32* held, u32 hel
     return answer;
 }
 
+// Whether `token`, read from a place here, stands in the reply so far as its
+// own id (Asked::named_here): counted over every row the place reads under
+// its own tail, the rows kept for an empty read too when they are read, a
+// token slot for it was right at least as often as the rows' reads that name
+// it here (HeldRow::said).
+__device__ static bool named_here(const Rows& rows, const u32* held, u32 held_count,
+                                  const u32* history, u32 tail, u32 empty, const Place& at,
+                                  u32 token) {
+    u64 said = 0;
+    u64 read = 0;
+    u32 key[KEY_WORDS];
+    for (u32 pass = empty ? 1u : 0u;; --pass) {
+        for (u32 index = 0; index < held_count; ++index) {
+            row_key(held[index], pass, tail, history, key);
+            u32 found = slot_of(rows.state, rows.keys, rows.capacity, KEY_WORDS, key, false);
+            if (found == NONE) {
+                continue;
+            }
+            const u32* row = rows.slots + (u64)found * ROW_WORDS;
+            u32 own = 0;
+            u32 best = 0;
+            for (u32 slot = 0; slot < MAX_SLOTS; ++slot) {
+                const u32* entry = row + slot * SLOT_WORDS;
+                if (entry[5] == 0u) {
+                    continue;
+                }
+                if (entry[0] == 1u) {
+                    if (entry[4] == token) {
+                        own = entry[5];
+                    }
+                    continue;
+                }
+                Named named = name(entry, at);
+                if (named.ok && named.token == token && entry[5] > best) {
+                    best = entry[5];
+                }
+            }
+            said += own;
+            read += best;
+        }
+        if (pass == 0u) {
+            break;
+        }
+    }
+    return said > 0u && said >= read;
+}
+
 // A new slot: the first unused one; with none unused the weakest (the
 // highest slot on a tie) loses a count and is taken when it reaches zero
 // (HeldRow::insert).
@@ -505,11 +565,25 @@ __device__ static u32 stood(const Place& at, u32 id) {
 // to the id before it (Entry::pointer under the pair stand).
 __device__ static bool pointer_to(const Place& at, u32 back, u32 ahead, u32 wide, u32 target,
                                   u32* entry) {
-    if (at.start < 1u + back) {
-        return false;
-    }
     const u32* tok = at.tok;
-    u32 anchor = at.start - 1u - back;
+    u32 anchor;
+    if (back >= REPLY_ANCHOR) {
+        // The reply's own id `back - REPLY_ANCHOR` places before its end
+        // (anchor_place); never an id of the question.
+        u32 behind = back - REPLY_ANCHOR;
+        if (at.len < 1u + behind) {
+            return false;
+        }
+        anchor = at.len - 1u - behind;
+        if (anchor < at.start) {
+            return false;
+        }
+    } else {
+        if (at.start < 1u + back) {
+            return false;
+        }
+        anchor = at.start - 1u - back;
+    }
     u32 low = at.floor + wide;
     u32 before = 0u;
     if (ahead == 0u) {
@@ -549,16 +623,26 @@ __device__ static bool pointer_to(const Place& at, u32 back, u32 ahead, u32 wide
 
 // The pointers one output error adds at a place: the first three, by back,
 // then ahead, the wide one first, that read the target.
+// `reply` of the reply's own last ids are anchored on as well, before the
+// ids of the question where `reply_first` (Stand::pointer_backs).
 struct Pointers {
     u32 ready;
     u32 count;
+    u32 reply;
+    u32 reply_first;
     u32 entry[POINTERS_ADDED][5];
 };
 
 __device__ static void pointers_at(const Place& at, u32 target, Pointers& found) {
     found.ready = 1u;
     found.count = 0u;
-    for (u32 back = 0; back < POINTER_BACK; ++back) {
+    for (u32 turn = 0; turn < POINTER_BACK + found.reply; ++turn) {
+        u32 back;
+        if (found.reply_first) {
+            back = turn < found.reply ? REPLY_ANCHOR + turn : turn - found.reply;
+        } else {
+            back = turn < POINTER_BACK ? turn : REPLY_ANCHOR + (turn - POINTER_BACK);
+        }
         for (u32 ahead = 0; ahead <= POINTER_AHEAD; ++ahead) {
             for (u32 narrow = 0; narrow < 2u; ++narrow) {
                 u32 wide = 1u - narrow;
@@ -702,6 +786,8 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
         Pointers pointers;
         pointers.ready = 0u;
         pointers.count = 0u;
+        pointers.reply = cfg[CFG_REPLY];
+        pointers.reply_first = cfg[CFG_REPLY_FIRST];
         u32 written = NONE;
         u32 key[KEY_WORDS];
         for (u32 index = 0; index < held_count; ++index) {
@@ -720,7 +806,10 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
             }
         }
         cursor = read.found && read.named.token == target ? read.named.source : written;
-        hist_push(hist, target, cursor, trunk);
+        // Read after the rows took the target, as the host reads it.
+        bool as_token = cfg[CFG_NAMED] && cursor != NONE &&
+                        named_here(rows, held, held_count, history, own, empty, at, target);
+        hist_push(hist, target, cursor, trunk, as_token);
     }
 }
 
@@ -926,7 +1015,9 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
             }
             cursor = NONE;
         }
-        hist_push(hist, token, cursor, trunk);
+        bool as_token = cfg[CFG_NAMED] && cursor != NONE &&
+                        named_here(rows, held, held_count, history, own, 0u, at, token);
+        hist_push(hist, token, cursor, trunk, as_token);
         reply[len++] = token;
         if (token == eos) {
             break;
@@ -1035,7 +1126,11 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
                 ++offered;
             }
         }
+        // The order-free count writes no pointer anchored on the reply and
+        // holds no named choice (the device refuses both).
         Pointers pointers;
+        pointers.reply = 0u;
+        pointers.reply_first = 0u;
         pointers_at(at, target, pointers);
         for (u32 index = 0; index < pointers.count; ++index) {
             for (u32 field = 0; field < 5u; ++field) {

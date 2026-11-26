@@ -90,8 +90,21 @@ pub fn train(
     update: Update,
     trunk_codes: &[u32],
     stay: bool,
+    named: bool,
+    reply: u32,
+    reply_first: bool,
     keyed: &TrunkTables,
 ) -> Result<(Tables, Stats)> {
+    // The named choice and a pointer anchored on the reply are written by
+    // the in-order TRAIN alone.
+    if (named || reply > 0) && update != Update::InOrder {
+        return Err(invalid(
+            "the order-free TRAIN holds neither the named choice nor a pointer anchored on the reply",
+        ));
+    }
+    if reply as usize > crate::conjunction::REPLY_ANCHORS {
+        return Err(invalid("a pointer anchors on at most eight reply ids"));
+    }
     // The tables of a reader keyed by a trunk beyond a code a kept id, as the
     // read kernel takes them (reader_read_device): one entry for every id.
     let framed = keyed.frame || keyed.framed_history;
@@ -200,7 +213,7 @@ pub fn train(
             .map_err(cuda)
     };
     let zeros = |words: usize| stream.alloc_zeros::<u32>(words.max(1)).map_err(cuda);
-    let cfg = |row_slots: usize| -> Result<[u32; 22]> {
+    let cfg = |row_slots: usize| -> Result<[u32; 25]> {
         Ok([
             vocabulary,
             small(window)?,
@@ -224,6 +237,9 @@ pub fn train(
             placed[4],
             placed[5],
             placed[6],
+            u32::from(named),
+            reply,
+            u32::from(reply_first),
         ])
     };
     let mut stats = Stats {

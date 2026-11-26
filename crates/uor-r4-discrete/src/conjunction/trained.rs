@@ -266,6 +266,28 @@ impl Tables {
         rest: Option<super::trunk_key::Keyed>,
         keys: u8,
     ) -> Result<Reader> {
+        self.reader_named(
+            vocabulary, window, bos, eos, slots, open, trunk, stay, false, rest, keys,
+        )
+    }
+
+    /// As [`Tables::reader_rest`], for tables trained with the named choice
+    /// where `named` ([`Reads::named`]).
+    #[allow(clippy::too_many_arguments)]
+    pub fn reader_named(
+        &self,
+        vocabulary: u32,
+        window: usize,
+        bos: u32,
+        eos: u32,
+        slots: usize,
+        open: bool,
+        trunk: Option<super::trunk_key::TrunkKey>,
+        stay: bool,
+        named: bool,
+        rest: Option<super::trunk_key::Keyed>,
+        keys: u8,
+    ) -> Result<Reader> {
         if self.forms.len() % FORM_WORDS != 0
             || self.row_keys.len() % KEY_WORDS != 0
             || self.row_slots.len() != self.row_keys.len() / KEY_WORDS * ROW_WORDS
@@ -294,7 +316,11 @@ impl Tables {
         let mut asked = Asked::new(window, bos, eos)
             .with_stand(StandBy::Pair, BindTable::default())?
             .with_open_forms(open)
-            .with_reads(Reads { stay, ..READS })
+            .with_reads(Reads {
+                stay,
+                named,
+                ..READS
+            })
             .with_trunk(trunk)?
             .with_rest_keys(rest, keys)?;
         // The rows above stand at their coded addresses; the table is what a
@@ -507,6 +533,49 @@ mod tests {
         assert_eq!(found, [[3, 4], [8, 10], [13, 15], [17, 18]]);
         assert_eq!(runs(&eligible), [[8, 10], [13, 15]]);
     }
+    /// The tables of a host reader trained with the named choice and a
+    /// pointer anchored on the reply make that reader, byte for byte, when
+    /// told of the choice, and another reader when not.
+    #[test]
+    fn tables_of_a_named_reader_make_it_when_told_of_the_choice() -> Result<()> {
+        let (tokens, eligible) = stream();
+        let named = Reads {
+            named: true,
+            ..READS
+        };
+        let (host, _) = Reader::train_reach(
+            &tokens,
+            &eligible,
+            VOCABULARY,
+            192,
+            0,
+            1,
+            8,
+            &[],
+            8,
+            &[],
+            StandBy::Pair,
+            BindTable::default(),
+            true,
+            named,
+            crate::conjunction::free::Update::InOrder,
+            None,
+            None,
+            crate::conjunction::KEYS_ALL,
+            [0, 0, 0, 1, 1],
+        )?;
+        let held = tables(&host);
+        let keys = crate::conjunction::KEYS_ALL;
+        let ours = held.reader_named(
+            VOCABULARY, 192, 0, 1, 8, true, None, false, true, None, keys,
+        )?;
+        assert_eq!(differences(&ours, &host), Differences::default());
+        assert_eq!(ours.to_bytes(1), host.to_bytes(1));
+        let untold = held.reader_rest(VOCABULARY, 192, 0, 1, 8, true, None, false, None, keys)?;
+        assert_ne!(untold.to_bytes(1), host.to_bytes(1));
+        Ok(())
+    }
+
     /// map for map and byte for byte; one changed count is told apart.
     #[test]
     fn tables_make_the_reader_they_were_taken_from() -> Result<()> {
