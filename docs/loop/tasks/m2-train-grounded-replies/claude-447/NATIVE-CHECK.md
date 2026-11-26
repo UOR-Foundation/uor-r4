@@ -3842,3 +3842,79 @@ Expectations, my guesses:
 
 If 2 fails, the first differing row is read and the kernel fixed in a
 new commit before any count from the GPU file is quoted.
+
+## The order-free GPU train of the named reader: result (2026-11-26)
+
+Source and plan commit `db6d5fc44546`. wick 4090, `runs/c447/free1`,
+`conjunction-probe-v107` 56f7f59d90c1, train kernel e9815b661d3d,
+seed-1 stream. No bar.
+
+Negatives first:
+
+- The order-free named reader is a worse reader than the in-order
+  one. Exact of 512 at two passes: m2-reply512 209, blind same 260,
+  blind s 11, third same 188, third s 145. At three passes: 414, 452,
+  153, 422, 238. The in-order `n2rf1` has 512, 512, 199, 512, 382.
+  The fast train does not yet train the reader the counts belong to.
+- Order-free `base` is below in-order `base` too: m2-reply512 510 and
+  blind same 498 against 512 and 512.
+- Two and three passes only. The counts rise from two passes to three;
+  whether more passes reach the in-order counts is not measured (the
+  probe takes at most `free3`).
+- The GPU equals the host on every arm, so this is the order-free rule
+  with the named choice, not the kernel. Why it falls short is not
+  traced; my reading (the named choice is decided from the rows of the
+  pass before, which were keyed without it) is unproved.
+- One seed, development panels read many times, same-lab work. The
+  swapped, untold, q and qs counts are as before.
+
+Check passed: built first time; 98 conjunction tests pass on wick.
+
+Train, the GPU-written file against the host file:
+
+| arm | host and GPU file | rows that differ | passes, launches | GPU kernel ms | host train ms |
+|---|---|---|---|---|---|
+| `base`, `free2` | 919c50a042c7 | 0 | 2, 48 | 1,320 | 8,465 |
+| `n2rf1` choices, `free2` | a0e10f5aa035 | 0 | 2, 48 | 1,733 | 12,890 |
+| `n2rf1` choices, `free3` | 0323073940bd | 0 | 3, 62 | 2,314 | 16,553 |
+
+A second GPU run gives the same bytes, and the control with replies
+written last first gives the same bytes too, as order-free must. The
+in-order GPU train of `n2rf1` took 140,683 ms of kernel time (row
+142): the order-free one is about eighty times faster, and about seven
+times faster than the host's.
+
+The GPU read of each GPU-written file equals the host replay on all
+45 readings. Exact of 512:
+
+| panel | base free2 | named free2 | named free3 | in-order n2rf1 |
+|---|---|---|---|---|
+| m2-reply512 | 510 | 209 | 414 | 512 |
+| blind same | 498 | 260 | 452 | 512 |
+| blind s | 21 | 11 | 153 | 199 |
+| blind stated swapped | 498 | 262 | 452 | 512 |
+| third same | 512 | 188 | 422 | 512 |
+| third s | 41 | 145 | 238 | 382 |
+| third stated swapped | 512 | 188 | 422 | 512 |
+| swapped and untold | 0 | 0 | 0 | 0 |
+| blind q, qs | 76, 11 | 76, 11 | 76, 11 | 76, 11 |
+| third q, qs | 16, 1 | 16, 1 | 16, 1 | 16, 1 |
+
+Slots anchored on the reply: 90,286 at two passes, 32,695 at three
+(in-order: 13,702).
+
+Expectations:
+
+1. Held: `base` order-free equals the host file.
+2. Held: the named reader equals the host file at two and at three
+   passes.
+3. Held: 1,733 ms is under a tenth of 140,683 ms and under the host's
+   12,890 ms.
+4. Failed: m2-reply512 is 209 and 414, not 512.
+5. Failed at two passes (11 and 145). At three passes blind s 153
+   holds and third s 238 fails.
+
+So the order-free GPU train of the named reader is built, equal to
+the host and fast, and the reader it trains at two or three passes is
+not the reader of rows 138 to 143. This closes two and three passes,
+not the order-free train.
