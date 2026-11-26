@@ -29,3 +29,5 @@ The design uses the same first user message as the predecessor. The ordinary sto
 The signed stock replay completed all 256 cases and bound each genuine first assistant response. The stock capture manifest SHA-256 is `27b7019850fe6798d840b7bdabf082899532feb9b7b46f850460c2ae6c7b7cb8`. The subsequent `panel-v2/SHA256SUMS` SHA-256 is `b2f2b42cd6d285d54299adca80c177280547b4d81f48bda93770b18c712380ec`; the fresh stock-bound reference SHA-256 is `c4637817c7e6de833fb0c5023296e7187d2d08042a50df34b96f458b21fd3c3c`.
 
 The stock reader reached EOS on 48 of 128 registered DEFER prompts. The 80 caps comprise all 64 recording-booth exclusions and 16 print-shop exclusions. Swapping scope makes the other 128 prompts the matched-stock exclusions. Thirty-two reached EOS and 96 capped. Every cap stays enrolled and can satisfy payload equality, while through-EOS equality requires an actual EOS.
+
+The first binder invocation rejected a truncated checksum literal for the predecessor manifest before binding started. The corrected wrapper verified the full hash and reused the already sealed stock capture unchanged. The captured scripts, freeze and all enrolled cases remained intact.

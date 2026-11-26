@@ -56,3 +56,11 @@ The crossover checks complete identical ordered case sets. It reports paired gai
 P="$R/panel-methods-v3/docs/loop/tasks/m2-train-grounded-replies/codex-4281"
 "$P/ordinary/compare-wick.sh" "$R/grade-baseline-v1" "$R/grade-candidate-v1" "$R/ordinary-comparison-v1"
 ```
+
+After a complete capture, `identity-wick.sh` verifies the raw records with only the outer artifact SHA-256 removed from each. `visible.jq` reads a graded JSON array and reports EOS pairs by visible result, with exact stock fallback included. The actual supplied and isolated executions used `panel-methods-v2` and `panel-methods-v3` respectively. The raw identity and visible analyses are staged at `ordinary-audit-v1-method`.
+
+```bash
+A="$R/ordinary-audit-v1-method"
+"$A/identity-wick.sh" "$R/capture-baseline-v1" "$R/capture-candidate-v1" "$R/ordinary-identity-v1"
+jq -e -f "$A/visible.jq" "$R/grade-candidate-v1/candidate/fresh.json"
+```

@@ -1,0 +1,10 @@
+{
+  "dataset": "caseyallard/uor-r4-store",
+  "private": true,
+  "revision": "39239e42b3a9bd6deaba856a02705d03c102cadd",
+  "path": "results/codex/within-prompt-scope-20261125-828b64725721",
+  "archive_sha256": "828b647257215bcd4efaea278a249613ce245966072136d2e5fbb880dbf73a4e",
+  "upload_bytes": 29153,
+  "reconstructed_d11": 9,
+  "restored_list_sha256": "f8f83e3718568d2a004ec015210d305cef7af783f13dfd882a1701ea591d983a"
+}
