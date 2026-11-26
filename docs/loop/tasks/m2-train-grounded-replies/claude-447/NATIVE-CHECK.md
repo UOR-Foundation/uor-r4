@@ -4494,3 +4494,75 @@ Expectations, my guesses:
    in-order row has the wide one first (4 in 10).
 
 If 1 fails on a panel, nothing from that panel's trace is quoted.
+
+## The two replies the reads-first order-free reader still loses: result (2026-11-26)
+
+Plan commit `583ec95811a7`. wick host, `runs/c447/two1`,
+`conjunction-probe-v110` a132be6e7909 as built; reads-first reader
+1bb90b8679fc against in-order `n2rf1` 813187f374b3. No build, no
+train, no GPU. No bar.
+
+Negatives first:
+
+- Two of my five guesses failed, the two about the losses themselves.
+  They are not at the fourth id (places 6 and 15) and they are not a
+  tie between pointers: the reads-first reader reads no row at all
+  there.
+- Why it holds no row there is not read. The in-order reader answers
+  both from one row; this trace shows that the reads-first reader
+  finds none (0 rows read, an empty pass, the wanted id in no other
+  row), not which step of the order-free train left it out. Row 148's
+  fall in held rows (484,456 to 417,665) is the same kind of fact and
+  is not explained either.
+- The plan named one in-order trace at "the place where the two
+  depart". They depart at two places, so I ran two (control places 6
+  and 15); the second is outside the script, by hand, with the same
+  binary and reader.
+- Two replies are a description, not a rate. One seed, development
+  panels read many times, same-lab work. Ids and counts only.
+
+By prompt, reads-first reader against the in-order reader, of 512:
+
+| panel | in-order exact | reads-first exact | lost | gained | neither | neither, same place and id |
+|---|---|---|---|---|---|---|
+| m2-reply512 | 512 | 510 | 2 | 0 | 0 | 0 |
+| blind same | 512 | 512 | 0 | 0 | 0 | 0 |
+| blind s | 199 | 199 | 0 | 0 | 313 | 45 |
+| third same | 512 | 512 | 0 | 0 | 0 | 0 |
+| third s | 382 | 382 | 0 | 0 | 130 | 66 |
+
+So on these five panels the two readers are exact on the same
+prompts, but for the two. Where neither is exact they still mostly
+name different ids or depart at different places (45 of 313, 66 of
+130 agree; 28 and 58 under the old order).
+
+The two lost replies, prompts 275 and 283 of m2-reply512. One wants id
+3814 and is given 3797 at place 6; the other wants 3797 and is given
+3814 at place 15. In both the reads-first reader reads 0 rows at that
+place, the pass is empty, the ladder answers, and the wanted id stands
+in the prompt. The in-order reader, traced with the control place set
+to 6 and to 15, has read the reply so far the same way and answers
+from the same seven-slot row both times:
+
+| rank | slot | right | wrong | names there |
+|---|---|---|---|---|
+| 0 | pointer [128,1,1,103] | 10 | 0 | nothing |
+| 1 | pointer [128,1,0,103] | 10 | 0 | nothing |
+| 2 | next | 2,051 | 236 | the wanted id |
+| 3 | copy | 2,051 | 236 | another id |
+| 4 | pointer [0,1,1,260] | 236 | 2,042 | another id |
+| 5 | pointer [1,2,0,260] | 236 | 2,042 | another id |
+| 6 | token 1 | 236 | 2,042 | another id |
+
+The new in-order trace (control place 6) equals row 146's by prompt.
+
+The five guesses: 1 held (510, 512, 199, 512, 382); 2 held (0 lost
+and 0 gained on blind same, third same, third s); 3 held (45 and 66
+against 28 and 58); 4 failed (places 6 and 15); 5 failed (no row, not
+a tie).
+
+Reading: what is left between the two trains on these panels is one
+missing row, hit twice, by two prompts whose wanted ids are each
+other's wrong answer. It is a row the in-order train holds with a
+`next` slot right 2,051 times of 2,287. Not shown: why the order-free
+train does not hold it.
