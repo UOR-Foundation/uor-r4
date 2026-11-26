@@ -310,3 +310,15 @@ the question or the reply so far as well; on blind s that holds for a
 token near the value on 273 of 512 rows, which bounds this kind of read
 there. Why third s gives 177 where my count gives 461 is open.
 Development panels. [claude]
+
+After the owner's "Trace the search" (row 129), no line above was
+changed. For the approver, not reviewed: the candidate's pointers anchor
+on the last 16 tokens of the prompt, never on the reply's own ids. On
+the s panels a pointer naming the wanted id exists from those anchors on
+153 of 512 (blind s) and 247 of 512 (third s). Were the reply's own
+three ids anchors too, it would exist on 288 and 427: the reply's third
+id is the word the statement says before its value. No reader was
+changed or trained for this; it is a count over the panels' ids, checked
+against the trace (450 of 450 and 400 of 400). It names where the s gap
+could be closed, and says nothing yet about whether TRAIN would write
+that pointer or what it costs elsewhere. Development panels. [claude]

@@ -2093,3 +2093,75 @@ Not covered: whether TRAIN would write such a pointer and whether the
 row ranking would use it; a reader with a longer look-back (no source
 change, no train); wide pointers; q and qs; one seed. Development
 panels read many times; no count here is a milestone number.
+
+## Why the search finds so few pointers on third s: result (2026-11-25)
+
+Plan commit `564a60391a657e1b73b7021388bbd3fa3a541505`. wick host, jq
+only (`runs/c447/sanchor1/search.jq`, `search2.jq`, `search3.jq` and
+their outputs), compared with the `slot-trace` of row 128. No source
+change, no build, no reader read, no bar.
+
+The plan's reading of the code was wrong in one point, and its guess
+failed with it. A place's `start` is the prompt's length, at every id of
+the reply (`slot_trace`, and the reply paths set it the same way). So
+the 16 anchors the search tries are the last 16 tokens of the prompt:
+the six ids that open the assistant turn and the last ten of the
+question. The reply's own ids are never anchors. I had written that the
+reply's three ids are among them.
+
+The planned rebuild (`search.jq`, reply ids taken as anchors) did not
+agree with the trace: on the replies departing at the fourth id it
+agreed on 306 of 450 (blind s) and 170 of 400 (third s). Its other
+counts stand under that wrong model only: a pointer within 16 back on
+288 and 488 of 512, with the look-back open on 305 and 502, the
+smallest back 16 or more on 17 and 14. The look-back is not what hides
+the pointers.
+
+Two added reads, not in the plan. `search2.jq` adds the reader's rule
+for the stand a pointer reads (bound to the word before the value, the
+latest stand of the anchor token with that word); still no agreement
+(306 and 169). `search3.jq` then takes the anchors from the prompt
+alone, and agrees with the trace on every reply departing at the fourth
+id:
+
+| | blind s | third s |
+|---|---|---|
+| replies departing at the fourth id | 450 | 400 |
+| rebuild and trace agree on whether a pointer exists | 450 | 400 |
+| a pointer exists, both | 116 | 162 |
+| the same first pointer (back, ahead), both | 116 | 162 |
+
+Over all 512 rows, at the fourth id, a pointer that names the wanted id
+under the reader's rule:
+
+| anchors taken from | blind s | third s |
+|---|---|---|
+| the prompt's last 16 tokens (what the reader does) | 153 | 247 |
+| those and the reply's own three ids | 288 | 427 |
+| of which the reply's third id, 1 ahead | 199 | 332 |
+
+The reply's third id is 435 for a job reply and 315 for a home reply
+(the grammar's `replies`). These are the tokens that stand one place
+before the value on the s panels (row 128: 435 on all 256 third s job
+rows, 315 on 199 home rows of each panel). So the reply itself, by the
+time it reaches the value, has just said the word the statement says
+before its value, and the reader cannot anchor on it because it anchors
+on the question only. On third s 39 and 84 more rows lose that read to
+a later stand of the same token (before the question, and in the
+question).
+
+Expectations: 1 failed (the planned rebuild agreed on 306 of 450 and
+170 of 400, not 95 in 100; the corrected one agrees on all). 2 held on
+third s (502) and failed on blind s (305, not fewer than 300), both
+under the wrong model. 3 failed (14 rows, not more than 200).
+
+Not done: a reader that may anchor on the reply's own ids (a source
+change in the read and in TRAIN, no train run here); whether TRAIN
+would then write that pointer and the ranking use it; whether such an
+anchor costs replies on the same panels and m2-reply512; the 113 blind
+s home rows and all 256 blind s job rows where the reply's third id
+does not stand before the value (job openings end in 450); the place's
+floor (the context window) was taken as the prompt's start and the
+agreement suggests that is right on these panels; wide pointers; q and
+qs; one seed. Development panels read many times; no count here is a
+milestone number.
