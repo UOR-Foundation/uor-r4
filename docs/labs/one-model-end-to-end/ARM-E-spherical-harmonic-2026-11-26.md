@@ -51,8 +51,11 @@ width. The startup line now prints both lengths, and the pod run reads:
 
 ## The run
 
-Width 384, 8,192 steps, seed 1, **3,072 tokens a step** in every arm, 25.2 M tokens each. Same corpus
-slice, same DEV panel (136 windows at n = 512). The three arms separate "no mixing" from "short-range
+Width 384, 12,288 steps, seed 1, **3,072 tokens a step** in every arm: **37.7 M tokens each**, which is
+the historical budget exactly (8,192 steps x 24 windows x 192 positions). The first launch used 8,192
+steps, which at batch 6 x 512 is only 25.2 M and would have compared mid-training points; it was
+stopped after five minutes and restarted at the matched budget. Same corpus slice, same DEV panel (136
+windows at n = 512). The three arms separate "no mixing" from "short-range
 mixing" from "long-range geometric mixing":
 
 | arm | flag | what it isolates |
