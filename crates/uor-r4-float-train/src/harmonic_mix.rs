@@ -100,6 +100,23 @@ pub fn harmonic_mix(x: &Tensor, gain_re: &Tensor, gain_im: &Tensor) -> Result<Te
     Ok(out)
 }
 
+/// FNet-style mixing: the real part of the forward transform, scaled by `1/sqrt(n)`.
+///
+/// This is the parameter-free form (FNet replaced attention with exactly this): it mixes every
+/// position into every other at O(n log n), carries no learned weights, and leaves the learning to the
+/// rest of the layer. It is the cheapest arm D and the one to try first, because a null there means the
+/// transform is not the issue and gains will not rescue it.
+pub fn fnet_mix(x: &Tensor) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    if !time.is_power_of_two() {
+        candle_core::bail!("fnet mix needs a power-of-two time axis");
+    }
+    let x = x.to_dtype(DType::F32)?;
+    let zero = Tensor::zeros((batch, time, width), DType::F32, x.device())?;
+    let (re, _) = fft_time(&x, &zero)?;
+    re.affine(1.0 / (time as f64).sqrt(), 0.0)
+}
+
 /// A real, conjugate-symmetric gain table from one magnitude per non-negative frequency.
 pub fn real_gains(
     band: &[f32],
@@ -157,6 +174,30 @@ mod tests {
         let b = out.flatten_all().unwrap().to_vec1::<f32>().unwrap();
         for (l, r) in a.iter().zip(b.iter()) {
             assert!((l - r).abs() < 1e-4, "{l} != {r}");
+        }
+    }
+
+    #[test]
+    fn fnet_mix_is_parameter_free_mixing() {
+        let dev = device();
+        let x = signal(2, 8, 3, &dev);
+        let out = fnet_mix(&x).expect("mix");
+        let a = x.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = out.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        // A non-constant signal is changed by the transform, and the output is real.
+        assert!(a.iter().zip(b.iter()).any(|(l, r)| (l - r).abs() > 1e-3));
+        // The output is the spectrum, so a constant signal becomes a single DC bin: every other
+        // position holds the same combination of all inputs, which is the mixing.
+        let flat = Tensor::ones((1, 8, 2), DType::F32, &dev).unwrap();
+        let mixed = fnet_mix(&flat).expect("mix");
+        let values = mixed.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        for (index, value) in values.iter().enumerate() {
+            let expect_dc = index < 2;
+            if expect_dc {
+                assert!(value.abs() > 1e-3, "DC bin {index} should carry the signal");
+            } else {
+                assert!(value.abs() < 1e-4, "bin {index} should be empty");
+            }
         }
     }
 
