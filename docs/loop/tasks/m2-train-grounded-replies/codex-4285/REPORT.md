@@ -2,7 +2,7 @@
 
 ## What did not work
 
-Both representations missed both original sources on every complete reserve pair. On the 128 distant-governor endpoints, the two opposite assignments had identical input points. The main record previously left open whether the two distinct governing token sequences had reached the projection.
+Neither representation selected both exact original source triples on any of the 128 reserve pairs under strict ranking. On the 128 distant-governor endpoints, the two opposite assignments had identical input points. The main record previously left open whether the two distinct governing token sequences had reached the projection.
 
 ## What changed
 
