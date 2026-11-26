@@ -2,65 +2,30 @@
 
 The ordinary comparison uses the pinned protocol-2 integer client, 48-token cap and predecessor take/defer writer. The new adapter keeps the prior capture layout. It holds a study-wide process lock and permits up to four reader workers. Each row records raw integer paths, elapsed/user/system time and peak RSS. Four rows per lane and every historical row compare traced and plain serving. Historical rows never receive a sidecar.
 
-Both isolated arms receive only role and pending on the wire. The baseline is the measured nine-fold predecessor ACT05. The candidate derives from the same fold and must match the baseline artifact's size. The fresh supplied arm uses that writer with all three fields supplied. The scope-swap arm exchanges the certain affirmed and excluded byte spans with the referenced span, role, pending and prompt hash held fixed. The correct and swapped controls share identical fold-8 bytes.
+Both isolated arms receive only role and pending on the wire. The baseline is the measured nine-fold predecessor ACT05. The candidate derives from the same fold and must match the baseline artifact's size. The fresh supplied arm uses that writer with all three fields supplied. The scope-swap arm exchanges the affirmed and excluded byte spans. Both arms use the same referenced span, first role, ending and prompt hash. The correct and swapped controls share identical fold-8 bytes.
 
-## Dispatch sequence after review
+## Recorded ordinary dispatch
 
-Set the following variables on Wick. The recipe was staged at `panel-methods-v2` under the study root.
+The following paths identify the completed Wick run. The plan TSVs and the sealed capture, grade and audit files are historical inputs. The checks below only read them. For an independent re-execution into a new ZFS directory, use the [offline client reproduction](../RESTORE.md). It covers all folds, both colon-free panels and the 16 unassisted historical cases. The [physical reproduction](../evidence/physical/README.md) checks the full ordinary trace corpus.
 
-```bash
-R=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
-R0=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-bound-instruction-state
-P="$R/panel-methods-v2/docs/loop/tasks/m2-train-grounded-replies/codex-4281"
-source "$R0/panel-input/predecessor-paths.sh"
-baseline="$R0/fit-physical-v1/models"
-ordinary="$R0/clients/v4/uor-chat"
-panel="$R/panel-v2"
-```
+| Phase | Recorded plan or input under the study root | Recorded result |
+|---|---|---|
+| Stock parent, 256 new conversations | `stock-plan.tsv`, `panel-design-v1` | `capture-stock-v1`, then stock-bound `panel-v2` |
+| Correct and swapped scope | `controls-plan.tsv` | `capture-controls-v1`, `grade-controls-v1` |
+| Isolated baseline | `baseline-plan.tsv`, nine original folds | `capture-baseline-v1`, `grade-baseline-v1` |
+| Isolated candidate | `candidate-plan.tsv`, nine equal-byte folds under `models` | `capture-candidate-v1`, `grade-candidate-v1` |
+| Paired ordinary scoring | Both sealed per-case grades | `ordinary-comparison-v1`, `ordinary-visible-v1` |
+| Trace identity across both artifacts | Both sealed captures | `ordinary-identity-v1` |
 
-Capture the stock parent before binding state files. The stock client is the same signed normal-saved-reader entry used to bind the predecessor.
-
-```bash
-printf 'stock\tfresh\t%s\n' "$stock_model" > "$R/stock-plan.tsv"
-"$P/ordinary/capture-wick.sh" "$client" "$R/panel-design-v1" "$R/stock-plan.tsv" "$R/capture-stock-v1"
-"$P/panel/bind-stock-wick.sh" "$R/capture-stock-v1" "$panel"
-```
-
-Capture on the bound inputs. Use an exact sealed candidate model directory below the study root.
-
-```bash
-for cohort in dev natural fresh regress; do
-    printf 'baseline\t%s\t%s\n' "$cohort" "$baseline"
-done > "$R/baseline-plan.tsv"
-printf 'correct\tfresh\t%s\nscope-swap\tfresh\t%s\n' "$baseline" "$baseline" > "$R/controls-plan.tsv"
-"$P/ordinary/capture-wick.sh" "$ordinary" "$panel" "$R/baseline-plan.tsv" "$R/capture-baseline-v1"
-"$P/ordinary/capture-wick.sh" "$ordinary" "$panel" "$R/controls-plan.tsv" "$R/capture-controls-v1"
-
-for cohort in dev natural fresh regress; do
-    printf 'candidate\t%s\t%s\n' "$cohort" "$candidate_models"
-done > "$R/candidate-plan.tsv"
-"$P/ordinary/capture-wick.sh" "$ordinary" "$panel" "$R/candidate-plan.tsv" "$R/capture-candidate-v1"
-```
-
-Grade the sealed raw lanes with the bound references. The grader verifies original addresses against the returned integer read cursor, first and returned token IDs including EOS, actual first-turn history and stock payload. Each first wrong step has a one-based position, expected and actual ID, pieces, and a reason. The summary counts explicit zero-output DEFER against stock fallback, false TAKE, caps, retries and strictly addressed polarity pairs, fresh clause-order pairs and quartets. Scope-swap rows retain both their original-ground and intervened scores.
-
-```bash
-for arm in baseline controls candidate; do
-    "$P/ordinary/grade-wick.sh" "$panel" "$R/capture-$arm-v1" "$R/grade-$arm-v1"
+```sh
+r=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
+for arm in controls baseline candidate; do
+    (cd "$r/capture-$arm-v1" && sha256sum --quiet --strict -c SHA256SUMS)
+    (cd "$r/grade-$arm-v1" && sha256sum --quiet --strict -c SHA256SUMS)
+done
+for receipt in ordinary-comparison-v1 ordinary-identity-v1 ordinary-visible-v1; do
+    (cd "$r/$receipt" && sha256sum --quiet --strict -c SHA256SUMS)
 done
 ```
 
-The crossover checks complete identical ordered case sets. It reports paired gains and losses for addressed scope, exact replies, false admissions and retries. It retains first-error changes by case before and after retry, with aggregate pair, quartet and wording-family effects.
-
-```bash
-P="$R/panel-methods-v3/docs/loop/tasks/m2-train-grounded-replies/codex-4281"
-"$P/ordinary/compare-wick.sh" "$R/grade-baseline-v1" "$R/grade-candidate-v1" "$R/ordinary-comparison-v1"
-```
-
-After a complete capture, `identity-wick.sh` verifies the raw records with only the outer artifact SHA-256 removed from each. `visible.jq` reads a graded JSON array and reports EOS pairs by visible result, with exact stock fallback included. The actual supplied and isolated executions used `panel-methods-v2` and `panel-methods-v3` respectively. The raw identity and visible analyses are staged at `ordinary-audit-v1-method`.
-
-```bash
-A="$R/ordinary-audit-v1-method"
-"$A/identity-wick.sh" "$R/capture-baseline-v1" "$R/capture-candidate-v1" "$R/ordinary-identity-v1"
-jq -e -f "$A/visible.jq" "$R/grade-candidate-v1/candidate/fresh.json"
-```
+The capture adapter validates model, tokenizer, source-panel and plan identities. The per-case wire file supplies only role and ending for the baseline and candidate. Each grade distinguishes exact original fact addresses, explicit DEFER, stock fallback, cap and EOS. The paired comparison joins first-attempt and returned results by the same frozen case ID. The full trace comparison removes the changed outer artifact hash from the two JSON records and expects every remaining field to agree. [Capture](capture-wick.sh) · [Grader](grade-wick.sh) · [Paired comparison](compare-wick.sh) · [Identity check](identity-wick.sh) · [Measured results](MEASURED.md)
