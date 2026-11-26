@@ -60,7 +60,7 @@ Baselines on `DEV-tune` ([`brier_report.json`](evidence/brier_report.json)): `P1
 ## Checks run at the head
 
 - `cargo fmt --check`, `cargo test --offline --locked` (`5 passed`), `cargo clippy --offline --locked --no-deps --all-targets -- -D warnings` (`0` warnings/errors), `bash -n dispatch.sh` — **PASS**.
-- `GO.json` `14/14` doc/source + `2/2` binary digests verified on pod (`run-v3`); Wick archive `sha256sum --strict -c receipts.sha256` `15/15 OK`; `scripts/pod/uor-pod status` `0` running pods (`$0/h`).
+- `GO.json` `13/13` doc/source fields (`12` FIT-audited package files + `FIT.md`) + `GO.json` CLI digest (`$2`) + `2/2` binary digests verified on pod (`run-v3`); Wick archive `sha256sum --strict -c receipts.sha256` `15/15 OK`; `scripts/pod/uor-pod status` `0` running pods (`$0/h`).
 - `uor-harness ledger-sync`, `check --staged`, `check --only harness.native_space_contract`, `ratchet d23|d25|d32`, `claim-wording`, `loop report --check`, `loop pr-check --local` — **PASS**.
 
 ## Skills used
@@ -70,7 +70,7 @@ Baselines on `DEV-tune` ([`brier_report.json`](evidence/brier_report.json)): `P1
 ## Still open
 
 - Keep sealed `DEV-test` untouched.
-- Open B3b follow-up paths: (1) bridge the `-log2 p` vs $L^2$ Brier objective gap by driving `S3`/`S2`/`S6` updates with integer cross-entropy / log-ratio error residuals rather than squared $L^2$ Brier simplex projection; (2) resolve `m2-fresh256` role collision (`64` 1/2-hit pairs on `q0`) and `R4` OOV-synonym phrasing (`20/120`) inside pointer-valued `S4` via stem-invariant role/synonym keying and positive margin hinge margins above `0`.
+- Open B3b follow-up paths: (1) bridge the `-log2 p` vs $L^2$ Brier objective gap by driving `S3`/`S2`/`S6` updates with integer log-ratio / bit-loss residuals or EM mixture updates without softmax/cross-entropy rather than squared $L^2$ Brier simplex projection; (2) resolve `m2-fresh256` role collision (`64` 1/2-hit pairs on `q0`) and `R4` OOV-synonym phrasing (`20/120`) inside pointer-valued `S4` via stem-invariant role/synonym keying and positive margin hinge margins above `0`.
 
 ## Plain summary
 
