@@ -438,6 +438,11 @@ pub fn train(
         return Err(invalid("no reply stands under a kept form"));
     }
     let every: Vec<u32> = (0..small(job_count)?).collect();
+    if update.empty_passes() != 1 {
+        return Err(invalid(
+            "the kernel counts the rows for an empty read once; more counts are host only",
+        ));
+    }
     if let Some((passes, reads_first)) = update.free() {
         // Whether the next-id and copy reads stand before pointers on a tie.
         let reads_first = u32::from(reads_first);

@@ -42,6 +42,11 @@ pub enum Update {
     /// in-order TRAIN adds them: the next-token read, the copy read, then
     /// pointers, then tokens.
     FreeReadsFirst { passes: usize },
+    /// [`Update::FreeReadsFirst`] with the rows for an empty read counted
+    /// `empty_passes` times, each against the rows of the count before,
+    /// where the others count them once against rows that hold none of
+    /// them. Host only: the kernel counts them once.
+    FreeEmptyAgain { passes: usize, empty_passes: usize },
 }
 
 impl Update {
@@ -52,6 +57,14 @@ impl Update {
             Update::InOrder => None,
             Update::Free { passes } => Some((passes, false)),
             Update::FreeReadsFirst { passes } => Some((passes, true)),
+            Update::FreeEmptyAgain { passes, .. } => Some((passes, true)),
+        }
+    }
+    /// How many times the rows for an empty read are counted.
+    pub fn empty_passes(self) -> usize {
+        match self {
+            Update::FreeEmptyAgain { empty_passes, .. } => empty_passes,
+            _ => 1,
         }
     }
 }
@@ -318,6 +331,7 @@ impl Asked {
         limit: usize,
         passes: usize,
         reads_first: bool,
+        empty_passes: usize,
     ) -> (u64, u64) {
         let mut jobs = Vec::new();
         for (run, &[start, end]) in runs.iter().enumerate() {
@@ -364,8 +378,13 @@ impl Asked {
         .flatten()
         .collect();
         let empty_reads = distinct(&missed);
-        let rows = self.count_free(&missed, tokens, true, reads_first);
-        self.rows.extend(rows);
+        // The first count reads rows that hold none for an empty read; each
+        // later one reads the rows of the count before and replaces them.
+        for _ in 0..empty_passes.max(1) {
+            let rows = self.count_free(&missed, tokens, true, reads_first);
+            self.rows.retain(|key, _| !key.empty);
+            self.rows.extend(rows);
+        }
         (written, empty_reads)
     }
 }
@@ -406,7 +425,7 @@ mod tests {
             asked.count(tokens, run[0]);
         }
         asked.seal();
-        let (written, met) = asked.write_free(&ladder, tokens, runs, 8, passes, false);
+        let (written, met) = asked.write_free(&ladder, tokens, runs, 8, passes, false, 1);
         assert_eq!(written, runs.len() as u64);
         Ok((asked, ladder, met))
     }
@@ -448,6 +467,13 @@ mod tests {
         assert_eq!(Update::Free { passes: 4 }.free(), Some((4, false)));
         assert_eq!(Update::FreeReadsFirst { passes: 4 }.free(), Some((4, true)));
         assert_eq!(Update::InOrder.free(), None);
+        let again = Update::FreeEmptyAgain {
+            passes: 4,
+            empty_passes: 3,
+        };
+        assert_eq!(again.free(), Some((4, true)));
+        assert_eq!(again.empty_passes(), 3);
+        assert_eq!(Update::FreeReadsFirst { passes: 4 }.empty_passes(), 1);
     }
 
     #[test]

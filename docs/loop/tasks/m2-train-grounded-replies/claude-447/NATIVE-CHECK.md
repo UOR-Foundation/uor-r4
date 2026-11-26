@@ -4566,3 +4566,72 @@ missing row, hit twice, by two prompts whose wanted ids are each
 other's wrong answer. It is a row the in-order train holds with a
 `next` slot right 2,051 times of 2,287. Not shown: why the order-free
 train does not hold it.
+
+## Why the order-free train holds no row there: source, plan and expectations (2026-11-26)
+
+After the owner's "Find missing row". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- The cause below is read from the source and from row 149's trace,
+  and is a guess until the run. The run tests it by its effect (do the
+  two replies come back), not by reading the address the train wrote
+  under, so a pass supports the reading and does not prove it is the
+  only cause.
+- The new choice is host only. The kernel counts the rows for an empty
+  read once and refuses the choice. A reader written this way is not a
+  GPU-trained reader and no count from it can stand for a headline.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only. No bar.
+
+What row 149's trace adds, read again: both readers read these two
+replies in the pass for an empty read. The in-order reader's answering
+row is one of the rows written for an empty read; the reads-first
+reader holds no row, ordinary or for an empty read, under the address
+of the reply so far at that place (`rows_elsewhere`: 6 forms read, 0
+rows with the same history).
+
+Reading of the source (`free.rs`, `write_free`): the ordinary rows are
+counted `passes` times, each against the rows of the count before, and
+settle. The rows for an empty read are counted once, and that count
+reads rows that hold none of them: where the walk looks for a row for
+an empty read it finds none and falls to the ordinary row. The reader
+later reads the rows for an empty read first. Where the two name a
+reply id by different slots (copied from the prompt or not), the reply
+so far is addressed differently at serve than it was in the count, and
+the place has no row. The in-order train writes these rows reply by
+reply, each reading the ones before.
+
+Source, `crates/uor-r4-discrete`: a train choice `readfreeNemptyM`
+(`Update::FreeEmptyAgain`): the reads-first order with the rows for an
+empty read counted M times, each count reading the rows of the one
+before and replacing them. The replies counted (those whose own reply
+met an empty read under the ordinary rows) are the same every time.
+M = 1 is `readfreeN`. `reader_train_device.rs` refuses M other than 1.
+
+Laptop: 99 conjunction tests pass; the probe builds; rustfmt clean on
+my lines.
+
+Plan, wick, a new folder under `runs/c447` (named after listing it),
+`conjunction-probe-v111`, the cuda tests first. Seed 1, row 148's
+settings, host `reader-save` with
+`precise,across,named,replyfirst1,readfree4emptyM` for M = 1, 2, 3, 4.
+For each file: the fifteen panel reads (`reader-gpu`, GPU and host
+counts of the host-written file), and the by-prompt table of row 149
+against the in-order reader on the five panels.
+
+Expectations, my guesses:
+
+1. M = 1 gives 1bb90b8679fc (9 in 10).
+2. At M = 2, m2-reply512 is 512 of 512 (5 in 10).
+3. At M = 2, none of the other fourteen counts moves from row 148's
+   reads-first column (5 in 10).
+4. M = 2, 3 and 4 are the same file (4 in 10).
+5. At M = 2, 0 lost and 0 gained by prompt against the in-order reader
+   on all five panels (4 in 10).
+
+If 1 fails, the build is not row 148's and nothing is compared with
+it. If 2 fails, the reading above is not the cause, or not the whole
+of it, and is reported as such.

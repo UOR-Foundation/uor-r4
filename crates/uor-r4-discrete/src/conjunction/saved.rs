@@ -496,11 +496,15 @@ impl Reader {
                 (written, empty_reads)
             }
             Update::Free { passes } => {
-                asked.write_free(&ladder, tokens, &runs, limit, passes, false)
+                asked.write_free(&ladder, tokens, &runs, limit, passes, false, 1)
             }
             Update::FreeReadsFirst { passes } => {
-                asked.write_free(&ladder, tokens, &runs, limit, passes, true)
+                asked.write_free(&ladder, tokens, &runs, limit, passes, true, 1)
             }
+            Update::FreeEmptyAgain {
+                passes,
+                empty_passes,
+            } => asked.write_free(&ladder, tokens, &runs, limit, passes, true, empty_passes),
         };
         let trained = Trained {
             targets: eligible.len() as u64,

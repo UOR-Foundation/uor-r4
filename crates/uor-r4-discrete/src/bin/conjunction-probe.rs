@@ -796,6 +796,21 @@ fn reader_told(args: &[String]) -> Result<(), String> {
 /// pointers on a tie.
 fn free_update(choice: &str) -> Option<uor_r4_discrete::conjunction::free::Update> {
     use uor_r4_discrete::conjunction::free::Update;
+    // `readfreeNemptyM`: the rows for an empty read counted M times (host).
+    if let Some((passes, empty_passes)) = choice
+        .strip_prefix("readfree")
+        .and_then(|rest| rest.split_once("empty"))
+    {
+        let count = |text: &str| {
+            text.parse::<usize>()
+                .ok()
+                .filter(|count| !text.starts_with('0') && (1..=64).contains(count))
+        };
+        return Some(Update::FreeEmptyAgain {
+            passes: count(passes)?,
+            empty_passes: count(empty_passes)?,
+        });
+    }
     let (count, reads_first) = match choice.strip_prefix("readfree") {
         Some(count) => (count, true),
         None => (choice.strip_prefix("free")?, false),
@@ -896,7 +911,7 @@ fn reader(args: &[String]) -> Result<(), String> {
     if args[0] == "reader-save" || replay {
         if !replay && !(12..=17).contains(&args.len()) {
             return Err(
-                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay; free|freeN|readfreeN for the order-free TRAIN of N passes) [TRUNK_KEY_JSON|-]]]]]"
+                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay; free|freeN|readfreeN|readfreeNemptyM for the order-free TRAIN of N passes) [TRUNK_KEY_JSON|-]]]]]"
                     .into(),
             );
         }
