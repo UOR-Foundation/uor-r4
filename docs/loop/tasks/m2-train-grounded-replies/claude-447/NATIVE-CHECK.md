@@ -2528,3 +2528,48 @@ used in TRAIN's wording. On s it cannot act, because the reader reads no
 held row at that place for a home reply. The gap on s home rows is in
 reaching the row, not in the pointer. Nothing here changes the draft
 card's ask.
+
+## Why no held row is read for a home reply on s: source, plan and expectations (2026-11-25, before any run on wick)
+
+After the owner's "Trace home rows". Row 132: on the s panels `rf1`
+reads 0 held rows at the fourth id of a home reply (228 and 196
+replies) and the ladder answers.
+
+Code read first (`Asked::answer`, `History::tails`). A held row is
+addressed by four parts: a form the prompt is read under, the reply so
+far, a tail (at start, after a copy, or the token a copy would read
+next) and whether the reply's first read came up empty. A place with no
+row misses at least one of them.
+
+Source, trace only, no reader, TRAIN or read path change: `slot-trace`
+gains `rows_elsewhere` at the first wrong place: how many forms the
+prompt is read under, the place's tail kind, and the held rows that
+share the reply so far, then also the tail, then also a form the prompt
+is read under. No unit test is added; `slot-trace` has none. On the
+laptop the 95 conjunction tests pass and rustfmt is clean on the file.
+
+Plan, wick host, no train, no GPU read, no bar. Build v100, the
+conjunction tests, then `slot-trace` of `rf1.uorrdr` (`820a4e1d8e2f`)
+on blind s and third s, and a jq tally by the reply's third id over the
+replies departing at the fourth id.
+
+Check first: v100's trace must give the same outcome, place and named
+id on every row as v99's trace of row 131.
+
+Expectations, written before the run:
+
+1. On every home reply departing at the fourth id, held rows keyed by
+   the reply so far exist under some form (eight in ten).
+2. On more than half of them the tail is what misses: rows share the
+   reply so far and none shares the tail too (five in ten). In TRAIN's
+   wording the value is read by next after a copied 315; on s the reply
+   reaches its third id another way, so the tail differs.
+3. On fewer than a quarter the form is what misses: rows share the
+   reply so far and the tail, none under a form the prompt is read
+   under (five in ten).
+
+Not covered: which form or which tail the rows are held under (counts
+only); the empty-read part of the address is not split out; why the
+reply reaches its third id differently; job rows beyond the same
+tally; `rf3`, q and qs, a second seed. Development panels read many
+times; no count here is a milestone number.

@@ -1372,6 +1372,25 @@ pub struct SlotTrace {
     pub anchors_searched: Vec<AnchorSeen>,
     /// The pointer slots of the rows the control place reads.
     pub control_pointers_held: Vec<PointerSeen>,
+    /// At the first wrong place: the held rows that share parts of the
+    /// address the place reads.
+    pub rows_elsewhere: Option<RowsElsewhere>,
+}
+
+/// Held rows counted by how much of a place's address they share
+/// ([`SlotTrace::rows_elsewhere`]): which part a place with no row misses.
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct RowsElsewhere {
+    /// The forms the prompt is read under.
+    pub forms_read: usize,
+    /// The place's own tail: `at start`, `after copy` or `a token`.
+    pub tail: &'static str,
+    /// Rows keyed by the reply so far, under any form, tail and pass.
+    pub same_history: usize,
+    /// Of those, the rows with the place's own or shared tail.
+    pub same_history_and_tail: usize,
+    /// Of those, the rows under a form the prompt is read under.
+    pub same_history_tail_and_form: usize,
 }
 
 /// A pointer slot of a row a place reads ([`Asked::slot_trace`]).
@@ -2389,6 +2408,28 @@ impl Asked {
             };
             out.it_stands_in_the_prompt = prompt.contains(&wanted);
             out.reach = Some(reach_of(&at, wanted));
+            // Which part of a held row's address the place misses.
+            let (own_tail, shared_tail) = history.tails(at.ahead(), at.stand);
+            let spoken = history.address(at.stand);
+            let mut elsewhere = RowsElsewhere {
+                forms_read: forms.len(),
+                tail: match own_tail {
+                    AT_START => "at start",
+                    AFTER_COPY => "after copy",
+                    _ => "a token",
+                },
+                ..RowsElsewhere::default()
+            };
+            for key in self.rows.keys().filter(|key| key.history == spoken) {
+                elsewhere.same_history += 1;
+                if key.tail == own_tail || Some(key.tail) == shared_tail {
+                    elsewhere.same_history_and_tail += 1;
+                    if forms.contains(&key.form) {
+                        elsewhere.same_history_tail_and_form += 1;
+                    }
+                }
+            }
+            out.rows_elsewhere = Some(elsewhere);
             let names = |entry: Entry| entry.name(&at).is_some_and(|read| read.token == wanted);
             out.next_names_it = names(Entry::Next);
             out.copy_names_it = names(Entry::Copy);
