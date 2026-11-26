@@ -78,6 +78,8 @@ struct CliArgs {
     question_reader_selection: ReaderSelection,
     #[cfg(feature = "reader-serving")]
     question_reader_trace: bool,
+    #[cfg(feature = "reader-serving")]
+    instruction_state_path: Option<PathBuf>,
     ordered_role_trace: bool,
     role_replay: Option<RoleReplay>,
     pair_replay: pair_rank::Replay,
@@ -336,6 +338,8 @@ impl Default for CliArgs {
             question_reader_selection: ReaderSelection::Saved,
             #[cfg(feature = "reader-serving")]
             question_reader_trace: false,
+            #[cfg(feature = "reader-serving")]
+            instruction_state_path: None,
             ordered_role_trace: false,
             role_replay: None,
             pair_replay: pair_rank::Replay::default(),
@@ -429,6 +433,8 @@ fn print_usage() {
     eprintln!(
         "      --question-reader-trace  record initial and retry decode steps for a carried reader"
     );
+    #[cfg(feature = "reader-serving")]
+    eprintln!("      --instruction-state-file <PATH>  supply bound instruction fields for a protocol-2 script diagnostic");
     #[cfg(feature = "p1-count-serving")]
     eprintln!("                              Counts may be embedded in the artifact");
     eprintln!("      --ordered-role-trace   include full-prefix ordered-role candidate details");
@@ -818,6 +824,22 @@ fn parse_cli_args() -> CliArgs {
             }
             #[cfg(feature = "reader-serving")]
             "--question-reader-trace" => args.question_reader_trace = true,
+            #[cfg(feature = "reader-serving")]
+            "--instruction-state-file" => {
+                idx += 1;
+                let Some(path) = raw.get(idx).filter(|path| !path.starts_with("--")) else {
+                    eprintln!("--instruction-state-file requires a path");
+                    process::exit(2);
+                };
+                if args
+                    .instruction_state_path
+                    .replace(PathBuf::from(path))
+                    .is_some()
+                {
+                    eprintln!("use --instruction-state-file once");
+                    process::exit(2);
+                }
+            }
             "--discrete" => {
                 idx += 1;
                 if idx < raw.len() {
@@ -1347,6 +1369,13 @@ fn parse_cli_args() -> CliArgs {
         && (args.discrete_path.is_none() || args.read_mode != ReadMode::Enabled)
     {
         eprintln!("question reader options require --discrete with reads enabled");
+        process::exit(2);
+    }
+    #[cfg(feature = "reader-serving")]
+    if args.instruction_state_path.is_some()
+        && (args.discrete_path.is_none() || args.script_path.is_none() || args.protocol != 2)
+    {
+        eprintln!("--instruction-state-file requires a --discrete protocol-2 --script");
         process::exit(2);
     }
     if args.role_replay.is_some()
@@ -2413,6 +2442,7 @@ struct DiscreteTextFrame<'a> {
     tokenizer: &'a uor_r4_integer::discrete_d11::BoundDiscreteTokenizer,
     protocol: &'a DialogueProtocol,
     user: std::ops::Range<usize>,
+    bound_input: role_action::BoundInput<'a>,
 }
 
 #[cfg(feature = "reader-serving")]
@@ -2440,11 +2470,12 @@ fn discrete_reader_reply(
             other_sentence_ends,
             eos: text.protocol.eos_id,
         };
-        let action = model.role_action_reply_on_tape(
+        let action = model.role_action_reply_with_instruction(
             &turn,
             limit,
             cli.question_reader_trace,
             text.tokenizer,
+            text.bound_input,
         )?;
         action_trace = action.trace;
         if !action.tokens.is_empty() || limit == 0 {
@@ -2505,6 +2536,31 @@ fn run_discrete_question_script(
         .bind(tokenizer.codec())
         .map_err(|error| IntegerError::Invalid(error.to_string()))?;
     let script = parse_chat_script(&std::fs::read(path)?, path).map_err(IntegerError::Invalid)?;
+    let supplied: Option<role_action::instruction::bound::Supplied> = cli
+        .instruction_state_path
+        .as_ref()
+        .map(|path| {
+            use std::io::Read;
+            const LIMIT: u64 = 4096;
+            let mut bytes = Vec::new();
+            std::fs::File::open(path)?
+                .take(LIMIT + 1)
+                .read_to_end(&mut bytes)?;
+            if bytes.len() as u64 > LIMIT {
+                return Err(IntegerError::Invalid(
+                    "instruction state file exceeds its byte bound".into(),
+                ));
+            }
+            let supplied: role_action::instruction::bound::Supplied = serde_json::from_slice(&bytes)?;
+            supplied.validate_shape()?;
+            Ok(supplied)
+        })
+        .transpose()?;
+    if supplied.is_some() && (script.turns.len() < 2 || model.role_action().is_none()) {
+        return Err(IntegerError::Invalid(
+            "instruction state diagnostics require two script turns and a carried role action reader".into(),
+        ));
+    }
     if script
         .turns
         .iter()
@@ -2545,6 +2601,14 @@ fn run_discrete_question_script(
                 tokenizer: &tokenizer,
                 protocol: &protocol,
                 user,
+                bound_input: if let Some(input) = supplied.as_ref().filter(|_| completed_turns == 1) {
+                    role_action::BoundInput::Diagnostic {
+                        input,
+                        raw_user: &turn.user,
+                    }
+                } else {
+                    role_action::BoundInput::Artifact
+                },
             }),
             frame.as_ref(),
             home_words.as_ref(),
@@ -2785,11 +2849,14 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
                 &model,
                 prompt,
                 decode_tokens,
-                text_mode.as_ref().map(|(tokenizer, protocol)| DiscreteTextFrame {
-                    tokenizer,
-                    protocol,
-                    user: action_user,
-                }),
+                text_mode
+                    .as_ref()
+                    .map(|(tokenizer, protocol)| DiscreteTextFrame {
+                        tokenizer,
+                        protocol,
+                        user: action_user,
+                        bound_input: role_action::BoundInput::Artifact,
+                    }),
                 reader_turn.as_ref(),
                 home_words.as_ref(),
             )?;

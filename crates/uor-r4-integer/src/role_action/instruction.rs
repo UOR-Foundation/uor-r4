@@ -1,5 +1,7 @@
 //! Bounded Cl(0,6) instruction reads over the unchanged joint writer.
+pub mod bound;
 pub mod ending_locator;
+pub mod learned;
 use super::{
     clause_relation, window_pair,
     window_policy::{Entry, WindowPolicy},
@@ -321,6 +323,7 @@ pub(super) struct Routing {
     pub windows: Option<WindowPolicy>,
     pub clause: Option<clause_relation::Policy>,
     first_actions: Vec<Action>,
+    bound_compatible: bool,
 }
 
 impl Routing {
@@ -393,12 +396,19 @@ impl Routing {
         }) {
             return Err(invalid("role action opening has no release phase"));
         }
-        Ok(Self {
+        let mut routing = Self {
             policy,
             first_actions,
             windows: None,
             clause: None,
-        })
+            bound_compatible: false,
+        };
+        routing.bound_compatible = bound::compatible(&routing, reader);
+        Ok(routing)
+    }
+
+    pub(super) fn bound_compatible(&self) -> bool {
+        self.bound_compatible
     }
 
     pub fn set_windows(&mut self, windows: WindowPolicy) -> Result<()> {

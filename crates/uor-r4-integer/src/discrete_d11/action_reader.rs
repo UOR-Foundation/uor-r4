@@ -1,6 +1,6 @@
 //! D11 carrier for the learned role/action rows and the ordinary parent.
 use super::*;
-use crate::role_action::{Reader, Reply, Turn};
+use crate::role_action::{BoundInput, Reader, Reply, Turn};
 use std::sync::Arc;
 
 pub(super) const SCHEMA: &str = "uor-r4.lut-discrete-role-action/1";
@@ -88,10 +88,10 @@ pub(super) fn read(
             "role action reader requires matching four-block token roots",
         ));
     }
-    if reader.clause_relation().is_some() {
-        let digest = model
-            .tokenizer_sha256()
-            .ok_or_else(|| invalid("clause relation requires a parent tokenizer SHA-256"))?;
+    if reader.clause_relation().is_some() || reader.bound_instruction().is_some() {
+        let digest = model.tokenizer_sha256().ok_or_else(|| {
+            invalid("role action instruction state requires a parent tokenizer SHA-256")
+        })?;
         read_role_digest(digest)?;
     }
     model.tokenizer_sha256 = model.tokenizer_sha256().map(str::to_owned);
@@ -125,7 +125,7 @@ impl IntegerDiscreteModel {
     /// Run the learned writer from the ordinary text frame. An empty reply
     /// signals that the parent can handle the turn.
     pub fn role_action_reply(&self, turn: &Turn<'_>, limit: usize, observe: bool) -> Result<Reply> {
-        self.role_action_reply_impl(turn, limit, observe, None)
+        self.role_action_reply_impl(turn, limit, observe, None, BoundInput::Artifact)
     }
 
     /// Run an action reader with the exact codec bound to its artifact.
@@ -136,7 +136,20 @@ impl IntegerDiscreteModel {
         observe: bool,
         tokenizer: &BoundDiscreteTokenizer,
     ) -> Result<Reply> {
-        self.role_action_reply_impl(turn, limit, observe, Some(tokenizer))
+        self.role_action_reply_impl(turn, limit, observe, Some(tokenizer), BoundInput::Artifact)
+    }
+
+    /// Carry instruction state through the same writer and tokenizer as an
+    /// ordinary protocol-2 turn, with an optional explicitly diagnostic input.
+    pub fn role_action_reply_with_instruction(
+        &self,
+        turn: &Turn<'_>,
+        limit: usize,
+        observe: bool,
+        tokenizer: &BoundDiscreteTokenizer,
+        input: BoundInput<'_>,
+    ) -> Result<Reply> {
+        self.role_action_reply_impl(turn, limit, observe, Some(tokenizer), input)
     }
 
     fn role_action_reply_impl(
@@ -145,16 +158,24 @@ impl IntegerDiscreteModel {
         limit: usize,
         observe: bool,
         tokenizer: Option<&BoundDiscreteTokenizer>,
+        input: BoundInput<'_>,
     ) -> Result<Reply> {
         let carried = self
             .role_action
             .as_ref()
             .ok_or_else(|| invalid("this artifact carries no role action reader"))?;
-        if carried.reader.clause_relation().is_some() {
-            let tokenizer =
-                tokenizer.ok_or_else(|| invalid("bound tokenizer required for clause relation"))?;
+        let needs_instruction_codec = match input {
+            BoundInput::Disabled => false,
+            BoundInput::Artifact => carried.reader.bound_instruction().is_some(),
+            BoundInput::Diagnostic { .. } => true,
+        };
+        if carried.reader.clause_relation().is_some() || needs_instruction_codec {
+            let tokenizer = tokenizer
+                .ok_or_else(|| invalid("bound tokenizer required for role action instructions"))?;
             if self.tokenizer_sha256() != Some(tokenizer.sha256()) {
-                return Err(invalid("clause relation tokenizer SHA-256 mismatch"));
+                return Err(invalid(
+                    "role action instruction tokenizer SHA-256 mismatch",
+                ));
             }
         }
         if turn.prompt.len() > self.shape.context as usize
@@ -173,12 +194,13 @@ impl IntegerDiscreteModel {
         {
             return Err(invalid("role action turn is outside its D11 prompt bounds"));
         }
-        carried.reader.reply_on_tape(
+        carried.reader.reply_with_bound(
             turn,
             &carried.packed_roots,
             limit,
             observe,
             tokenizer.map(BoundDiscreteTokenizer::codec),
+            input,
         )
     }
 }
