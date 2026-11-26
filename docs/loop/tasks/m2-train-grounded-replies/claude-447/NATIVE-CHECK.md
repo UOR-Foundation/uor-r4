@@ -3188,3 +3188,35 @@ on third s. (4) 512 on both stated swapped panels. (5) m2-reply512
 
 So with the fix the choice costs nothing on any same-wording panel
 read here, and the s panels read more than under row 136's rule.
+
+## Why blind s job rows stay at 0: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace blind s job". Row 138: `n2rf1` reads 199 of
+256 home rows on blind s and 0 of 256 job rows; on third s it reads
+196 of 256 job rows.
+
+Plan, wick host, `runs/c447/job1`, no source change, no build, no
+train, no GPU read, no bar. `slot-trace` with `conjunction-probe-v103`
+of `n2rf1` (`813187f374b3`) on blind s and third s, control place 3.
+For job rows (reference's third id 435): the outcome, the place the
+reply departs, the id wanted and named there, the kind of slot and row
+that named it, the rows read, which part of a held row's address is
+missed, the pattern of copied ids, whether the wanted id stands in the
+prompt and whether a pointer, the copy or next names it; blind s
+beside third s, and third s's exact job rows beside its departing
+ones.
+
+Expectations, written before the read:
+
+1. More than 200 of the 256 blind s job replies depart at the fourth
+   id (place 3) (six in ten).
+2. At the departing place a held row is read on more than 200 of them
+   (six in ten): the miss is a wrong read, not a missing row.
+3. The wanted id stands in the prompt on more than 250 and no pointer
+   names it on more than 200 (five in ten).
+
+Not covered: a fix; the tokens as text; what the blind and third job
+statements say differently is read only through ids and counts; `rf3`,
+a second seed. The trace names the slot that answered, not every slot
+that could have. Development panels read many times; no count here is
+a milestone number.
