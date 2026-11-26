@@ -86,3 +86,33 @@ this is causal, costs 1.14x rather than 1.44-1.95x, and still gains.
 Next: 8 taps at width 384, 8,192 steps, two seeds, against 6.011. If it holds, mixing is the second real
 lever after width, and the two should be combined (384 + taps, then 512 + taps) before any further scale
 work.
+
+## Causal mixing at 8,192: the early gain decays to nothing
+
+Same panel for both arms (a regenerated 2% BOS-aligned tail, 2,588 dev windows), width 384, 8,192
+steps, seed 1:
+
+| arm | bits at 4,096 | bits at 8,192 | tokens/s |
+|---|---|---|---|
+| control, no mixing | — | **5.957** | 42.5 k |
+| causal, 8 box taps | — | 5.997 | 37.3 k |
+
+The 2,048-step screen showed -0.455 bits. At 8,192 the same arm is +0.04 — inside noise, at 1.14x the
+cost. The lead did not survive training.
+
+## The pattern this completes
+
+Three auxiliary operators have now been measured to the endpoint:
+
+| operator | early | endpoint | verdict |
+|---|---|---|---|
+| admission `collapse` | -0.314 at 2,048 | +0.025 | draw |
+| causal taps | -0.455 at 2,048 | +0.04 | draw |
+| **width 384 -> 512** | -0.14 at 4,096 | **-0.242 at 8,192** | **real** |
+
+Auxiliary operators accelerate early training and converge to the same plateau. Width changes the
+plateau itself. That is the most useful distinction of the whole sequence: the stack's endpoint is set by
+capacity, not by how the context is mixed or admitted.
+
+So the mixing line closes. What remains is capacity — width (real, capped at 512 on 32 GB) and the
+untested routed-experts form, which is the only route to more capacity without a bigger card.
