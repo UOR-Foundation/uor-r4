@@ -16,7 +16,7 @@ done
 
 The [private restore receipt](evidence/private-restore.json) names the exact dataset revision and download prefix. On Wick, the following restores the compact original-address panel, output records and measured summaries to a new directory and checks every member.
 
-Wick downloaded the three objects at revision `8c14f5c4c3b78cf9417c802670999b16fc87dd49`, totaling 85,168 bytes, and verified all 30 archive members. Regrading the restored device endpoints and 1,280 per-arm reply records reproduced both original summaries byte for byte. The full ordinary trace and SM89 binary outputs remain on ZFS. [Independent regrade hashes](evidence/restored-grades.sha256)
+Wick downloaded the three objects at revision `8c14f5c4c3b78cf9417c802670999b16fc87dd49`, totaling 85,168 bytes, and verified all 30 archive members. Regrading the restored device endpoints reproduced the [source gate](evidence/source-gate.json). Regrading the 1,280 compact per-arm reply records reproduced the [independent token audit](evidence/token-audit.json). Both comparisons were byte-identical. The packet also contains a byte-verified copy of the [full ordinary summary](evidence/ordinary.json). Rebuilding that full summary from the original traces uses the raw records on ZFS. [Independent regrade hashes](evidence/restored-grades.sha256)
 
 ```bash
 receipt="$study/restore-v1/receipt.json"
