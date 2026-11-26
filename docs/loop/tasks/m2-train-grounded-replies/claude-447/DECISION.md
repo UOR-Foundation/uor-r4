@@ -373,3 +373,13 @@ held row at the fourth id; the 28 that copy it are the 28 exact. The
 note after row 133 said the form misses on 70 and 56: on those no id is
 copied at all, so the form is not the only difference. No reader
 addressed without the copy mark was built. Development panels. [claude]
+
+After the owner's "Trace third id" (row 135), no line above was
+changed. For the approver, not reviewed: in TRAIN's wording every home
+prompt says token 2097 then 315, and the reader reads the reply's third
+id (315) from there. The reworded home statement keeps that pair in 28
+of 256 prompts on each s panel; those 28 are the exact replies.
+Elsewhere a token slot names 315, the id is right, and the reply so far
+then has an address TRAIN never wrote, so no held row is read at the
+fourth id. This names where the home gap on s begins. No reader was
+built on it. Development panels. [claude]

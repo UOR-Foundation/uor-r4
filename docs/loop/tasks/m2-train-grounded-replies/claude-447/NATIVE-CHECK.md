@@ -2768,3 +2768,70 @@ Not covered: what the tokens are as text; a reader or arm that reads
 trace names the slot that answered, not every slot that could have.
 Development panels read many times; no count here is a milestone
 number.
+
+## Why the reworded home statement leaves the third id uncopied: result (2026-11-25)
+
+Plan and expectations: `5ce4d68edf868e8b0f0a8bdc151cbcced89ad6c3`. wick
+host, `runs/c447/thirdid1`, `conjunction-probe-v101`, `slot-trace` of
+`rf1.uorrdr` (`820a4e1d8e2f`) with the control place at the third and
+at the second id, and a jq count over the prompts. No source change, no
+build, no train, no GPU read, no bar.
+
+Negatives first.
+
+- One of three expectations failed. (1): on blind same next names the
+  home reply's third id on 76 of 256, not more than 240; a pointer
+  names it on 180.
+- The trace names the slot that answered, not every slot that could
+  have. Which pointer (its back and ahead) names the third id was not
+  tallied.
+- On 76 home rows of blind same the second id is named by a token slot
+  and still counted copied in row 134's pattern. I take it the `agree`
+  read gives a token-named id the place another row read it from; I did
+  not check that.
+- What the tokens are as text was not read. No reader or arm that reads
+  315 another way is built. `rf3`, q and qs, a second seed are not
+  covered.
+- Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+The home reply's first three ids are 617, 2097, 315 on every row; the
+job reply's are 2997, 1541, 435. The first id stands in no prompt.
+
+Prompts where the reply's second id stands with the third right after
+it, of 256 per role:
+
+| panel | home (2097 then 315) | job (1541 then 435) |
+|---|---|---|
+| blind same | 256 | 240 |
+| blind s | 28 | 0 |
+| third s | 28 | 29 |
+
+On blind s, 2097 stands in 186 home prompts and 315 in 199.
+
+Which slot names the home reply's third id (place 2):
+
+| panel | pointer | next | token | not reached |
+|---|---|---|---|---|
+| blind same | 180 | 76 | 0 | 0 |
+| blind s | 28 | 0 | 228 | 0 |
+| third s | 28 | 0 | 196 | 32 |
+
+By row 134's pattern on blind s: the 228 token-named are the 158 of
+010 and the 70 of 000; the 28 pointer-named are the 18 of 011 and the
+10 of 001. The second id (place 1) is named by a pointer on 176 and a
+token slot on 80, on all three panels; on s the 70 and 56 of pattern
+000 are token-named there.
+
+Job, third id: a token slot on 172 and a pointer on 84 on every panel.
+
+Expectations: (1) failed. (2) held, 228 of 228. (3) held, 256 and 28.
+
+What this says and does not: in TRAIN's wording the home statement
+says 2097 then 315, and the reader reads 315 from there. The reworded
+statement keeps that pair in 28 of 256 prompts, and those 28 are the
+replies that copy 315 and are exact. Elsewhere a token slot names 315,
+the id is right, and the reply so far then has an address TRAIN never
+wrote. The job reply's third id is named by a token slot on 172 rows
+in TRAIN's wording too, so job rows for that address exist. Nothing
+here changes the draft card's ask.
