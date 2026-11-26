@@ -3014,3 +3014,54 @@ writes are not traced); the tokens as text; `rf3`, a second seed. The
 trace names the slot that answered, not every slot that could have.
 Development panels read many times; no count here is a milestone
 number.
+
+## Why the address arm loses replies in TRAIN's wording: result (2026-11-25)
+
+Plan and expectations: `3fa2f43c9ec9b3360e02eac6587df02d4e589395`. wick
+host, `runs/c447/lost1`, `conjunction-probe-v102` (`7145f0358394`),
+`slot-trace` of `nrf1` (`a0b7aa10889d`) and `rf1` (`820a4e1d8e2f`) on
+blind same and third same, control place 3, and a jq comparison of the
+replies. No source change, no build, no train, no GPU read, no bar.
+
+Negatives first.
+
+- Two of three guesses failed (2, and the second half of 3).
+- Why the shared row's next slot now outranks the stop is not
+  measured. My reading of the code, not checked: with the choice on,
+  TRAIN addresses some copied ids as tokens, so those places are no
+  longer "after a copied token" and their stops are written to other
+  rows; the shared after-copy row then holds fewer stops against its
+  next slot. TRAIN's writes are not traced and the row's slot counts
+  were not dumped.
+- The stated-value swapped panels lose the same number of replies but
+  not the same rows (4 of 42 shared on blind, 0 of 10 on third); those
+  were not traced.
+- The trace names the slot that answered, not every slot that could
+  have. The tokens as text were not read. No fix is built. `rf3`, a
+  second seed not covered. Development panels read many times; no
+  count here is a milestone number. Same-lab work.
+
+Every lost reply, 42 on blind same (home 18, job 24) and 10 on third
+same (home 4, job 6), has every id right up to the last and departs at
+the reference's last id: the end id (1) is wanted and id 201 is named,
+by a next slot of the row every copied token shares, tail "a token".
+A held row is read on every one (6 rows on 50, 12 on 2); no part of
+the address is missed. The ids up to that place are one copied run
+from the second or third id on. `rf1` reads all 52 exactly. The
+wanted end id stands in the prompt and a pointer names it on all 52.
+
+Reference lengths of the lost replies run from 8 to 19 ids (blind
+same) and 8 to 10 (third same).
+
+`n` and `nrf1` lose the same rows on each panel (42 of 42, 10 of 10),
+and the trace's lost rows are those rows.
+
+Expectations:
+
+1. Held: all 42 depart after the fourth id (at the last id).
+2. Failed: a held row is read at the departing place on all 42.
+3. Half: `n` and `nrf1` lose the same 42 rows (held); the stated
+   swapped panel loses 42 rows but shares only 4 indexes (failed).
+
+So the cost is not a wrong value or a missed row: the reply is read
+whole and then reads one id on instead of stopping.

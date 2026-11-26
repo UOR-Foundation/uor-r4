@@ -396,3 +396,12 @@ and the stated-value swapped panels the same; why is not traced. q, qs
 and the controls do not move. Host only, flat tables refuse the
 choice, so no GPU train or read: no count here is a headline or a
 milestone number. Development panels. [claude]
+
+After the owner's "Trace lost replies" (row 137), no line above was
+changed. For the approver, not reviewed: every reply the address arm
+loses in TRAIN's wording (42 on blind same, 10 on third same) has
+every id right and then does not stop: at the last id the end id is
+wanted and the row every copied token shares names another id through
+its next slot. A held row is read on all of them. Why that slot now
+outranks the stop is my reading of the code, not measured. No fix is
+built. Development panels. [claude]
