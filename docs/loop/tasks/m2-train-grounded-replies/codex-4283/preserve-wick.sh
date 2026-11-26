@@ -50,11 +50,14 @@ archive)
     # Retain data, methods, logs, sealed negative diagnostics and the executables
     # named in the original receipts. Exclude reproducible intermediate object caches.
     cd "$r"
-    find . -type f ! -path '*/target/*' ! -path '*/.git/*' -print0 > "$dst/files.nul"
-    find . -type f -path '*/target/release/*' ! -path '*/deps/*' ! -path '*/.fingerprint/*' \
+    find . -type f ! -path '*/target/*' ! -path '*/target-*/*' ! -path '*/.git/*' -print0 > "$dst/files.nul"
+    find . -type f \( -path '*/target/release/*' -o -path '*/target-*/release/*' \) ! -path '*/deps/*' ! -path '*/.fingerprint/*' \
         ! -path '*/build/*' ! -path '*/incremental/*' ! -path '*/examples/*' -executable -print0 >> "$dst/files.nul"
     LC_ALL=C sort -zu "$dst/files.nul" -o "$dst/files.nul"
-    xargs -0 -r cp --link --parents -t "$dst/payload" -- < "$dst/files.nul"
+    # Sealed source directories can be read-only. Keep destination directories
+    # writable during population while linking the immutable file contents.
+    rsync --from0 --files-from="$dst/files.nul" --recursive --link-dest="$r" \
+        --chmod=Du+rwx --omit-dir-times "$r/" "$dst/payload/"
     (cd "$dst/payload" && xargs -0 -r sha256sum < "$dst/files.nul") > "$dst/files.sha256"
     sha256sum --quiet --strict -c "$dst/files.sha256"
     (cd "$dst/payload" && sha256sum --quiet --strict -c "$dst/files.sha256")
