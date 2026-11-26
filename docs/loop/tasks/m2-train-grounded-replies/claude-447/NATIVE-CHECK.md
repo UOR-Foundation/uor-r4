@@ -1821,3 +1821,49 @@ so the 0 there is not a count of wrong answers against a right one; the
 40 untold replies whose opening is not the reference's; s, q and qs;
 trained arms; one seed. `m2-stated` has no unit test. Development panels
 read many times; no count here is a milestone number.
+
+## What the candidate says on the s panels: plan and expectations (2026-11-25, before any read)
+
+The owner's "Work on s panels". The builder was read first this time:
+`m2-reword` writes `s-NAME.json` with both statements under openings the
+grammar does not hold (9 for each role on the blind level, taken by the
+row's index), the question and the references unchanged. So the value is
+stated in the prompt and the reference is the right answer: the
+candidate's 19 of 512 (blind s) and 41 of 512 (third s) are real gaps.
+Row 117 found the replies leave the reference at the fourth id, where
+the answering row gives its own token on 366 and 325 and reads a pointer
+on 84 and 100. Rows 124 and 125 found the held pointers anchor on the
+grammar's statement-opening tokens. Row 126 found 7 fixed replies on
+untold. The reading to test: on s the grammar's opening tokens are gone,
+the pointer has nothing to anchor on, and the row falls back to the same
+fixed reply it gives on untold.
+
+Plan, wick host, jq only, no source change, no build, no reader read, no
+bar. For blind s and third s, row by row, join the panel (prompt,
+reference), the candidate's saved replies (`runs/c447/wide1/base.*-s.json`,
+`d00b5e4a1965`) and the candidate's untold replies for the same row
+(`runs/c447/stated1`). Count:
+
+- the s reply exact; equal to the row's untold reply; neither;
+- of the non-exact, the reply's fourth id standing in the prompt;
+- exact by the opening of the asked role's statement (the row's index
+  modulo the number of openings) and by asked role;
+- the tokens 1541, 2097, 349 and 463 standing before the question turn.
+
+Check first: the exact counts must repeat 19 and 41, and the saved
+replies must be 512 rows aligned with the panel.
+
+Expectations, written before the read:
+
+1. The s reply equals the row's untold reply on more than 300 of 512 on
+   each panel (six in ten).
+2. Of the non-exact s replies, the fourth id stands in the prompt on
+   fewer than 150 on each panel (six in ten).
+3. Eight in ten or more of the exact replies fall under at most 2 of the
+   asked statement's openings on each panel (five in ten).
+4. Tokens 1541 and 2097 stand before the question on fewer than 100 of
+   512 on each panel (five in ten).
+
+Not covered: what the tokens are as text; the q and qs panels; a trace
+of the slots on s (row 117 has one); any trained arm or fix; one seed.
+Development panels read many times; no count here is a milestone number.
