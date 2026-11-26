@@ -16,7 +16,7 @@ Freeze identities before treating them. Primary diagnostic development is the co
 
 The signed stock response and meeting the user's instruction are two different endpoints. For each grounded case require the independently expected source, each expected literal ID in order and EOS. For exclusions report positive DEFER, abstention, false TAKE, stock equality and stock equality through EOS. Report all cases including caps. Record W/L relative to matched native, the first attempted and returned mismatching token or missing EOS, original source and release coordinates, paired flips, all-four exact counts and observed device/host parity. Numeric study outputs must originate on Wick. The benchmark's intended DEFER only measures non-interference with the signed parent on these excluded prompts.
 
-## Bar and stop rule
+## Bar
 
 Authorize learning only after supplied TAKE and DEFER distinguish both directions on opposed real prompts, swapping first role switches the first original COPY, swapping the pending action changes emission at the verified third-period boundary, and a wrong or ambiguous reference cannot receive verified TAKE credit. Check full panel denominators, retention and unexpected supplied failures before interpreting learned transfer. If the correct control fails, first localize and repair the handoff with new attempt records. If only the stock cap fails, retain its count and continue the grounded experiment.
 

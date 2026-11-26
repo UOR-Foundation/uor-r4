@@ -3,6 +3,8 @@ set -euo pipefail
 test "$(hostname -s)" = wick
 r=$(realpath "${1:?Wick run}")
 source "$r/panel-input/predecessor-paths.sh"
+if [[ $# -ge 4 ]]; then codec=$(realpath "$4"); fi
+check_hash "$codec_sha" "$codec"
 models=$(realpath "${2:?nine models reconstructed from the pinned private packet}")
 out=$(realpath -m "${3:?empty destination}")
 test "$(findmnt -no FSTYPE --target "$(dirname "$out")")" = zfs
