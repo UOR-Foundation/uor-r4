@@ -41,4 +41,4 @@ The next controlled test should bind an addressed governing phrase to each candi
 
 ## Plain summary
 
-Extra training helped the reader answer more prompts, while its assignments of governing words to nouns still failed on unseen wording. The source traces show where that information is lost.
+The refit produced more exact held replies through EOS, while its assignments of governing words to nouns still failed on unseen wording. The source traces show where that information is lost.
