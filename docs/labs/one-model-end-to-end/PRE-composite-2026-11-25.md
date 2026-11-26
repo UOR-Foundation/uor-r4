@@ -57,3 +57,15 @@ reach until the read has a device-side form.
 
 Candle has no FFT (`third_party/candle-core` has no fft op), so arm D needs a butterfly kernel in
 `cuda_stack.cu` plus its launch: the next code unit.
+
+## Why arm D needs a device-side butterfly: measured
+
+`cargo run --release -p uor-r4-core --example harmonic_bench` mixes batch 24 x lanes 384 sequences of
+512 points — one layer's worth for a width-384, context-512 model:
+
+   9216 mixes of 512 points: 80.5 ms per training step (12.0 us each)
+   step budget is 222 ms; a host mix is 36.3% of it
+
+Per layer. Six layers would be ~483 ms on top of a 222 ms step, more than doubling it. So the host
+reference is for validation only; arm D needs `harmonic_mix_fwd` / `_bwd` in `cuda_stack.cu`, with the
+CPU `HarmonicFilter` as the oracle (same input, same gains, agree to 1e-6).
