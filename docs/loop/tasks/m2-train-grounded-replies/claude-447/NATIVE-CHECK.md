@@ -4228,3 +4228,77 @@ Expectations, my guesses:
    below its pointer or copy, in most (4 in 10).
 
 If 1 fails on a trace, nothing from that trace is quoted.
+
+## The train's counts in the rows that answer the fourth id: result (2026-11-26)
+
+Source and plan commit `460f70e5c109`. wick host, `runs/c447/counts1`,
+`conjunction-probe-v109` aefb8169d641; in-order `n2rf1` 813187f374b3 (control place
+3) against the settled order-free reader 7bd64339a330. No train, no
+GPU. No bar.
+
+Negatives first:
+
+- Five of my six guesses failed. I expected count differences; the
+  first pattern has none.
+- The first pattern's cause is read from the counts and the source
+  together, not tested: no train was run with the tie order changed.
+- The second pattern is described, not explained. The order-free row
+  does not hold the pointer the in-order reader answers with, and
+  whether it was never offered there, offered too rarely, or cut by
+  the cap on pointers offered is not read.
+- The two readers answer these places from rows under different keys
+  in part (the reply so far is read another way on 12 of 24 in the
+  first pattern; the rows' sizes differ throughout), so "the same row
+  trained two ways" holds only loosely.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only.
+
+Check first: built first time, 98 conjunction tests pass on wick, and
+all six new traces have the same outcome, place and named id by prompt
+as row 146's.
+
+First pattern, m2-reply512 (18) and third same (6): a tie. In all 24
+the order-free row and the in-order row hold the same four slots, each
+with the same right count as the others in its row and no wrong count:
+
+| reader | rank 0 | rank 1 | rank 2 | rank 3 | rights each, wrongs |
+|---|---|---|---|---|---|
+| order-free | pointer on the reply, narrow: names another id | the same pointer, wide: the wanted id | next: the wanted id | copy: the wanted id | 1,626 to 1,655 (m2-reply512), 227 to 238 (third same); 0 |
+| in-order | next: the wanted id | copy: the wanted id | the wide pointer: the wanted id | the narrow pointer: another id | 224 to 236; 0 |
+
+With every count tied, a row reads its lower slot first. The
+order-free train orders equally offered slots pointers, next, copy,
+tokens (`free.rs`, `rank`); the in-order train adds next, copy, then
+pointers. In TRAIN the four always agreed (no wrong count), so the
+order cost nothing there. On these 24 prompts the narrow pointer names
+another id than the other three.
+
+Second pattern, third s (76 of 77; the other one is the first pattern
+again, by a pointer at rank 2): a full row of tokens. The order-free
+row holds eight slots: two pointers on the question, right about 811 times
+and never wrong, that name nothing at this place, then six token
+slots, each right 3 times and wrong about 808. The reader names the first
+token (id 429 on 39 prompts, 1390 on 37). The wanted id is in no slot
+of the row. The in-order row holds five to seven slots and no token
+among those read on 75 of 77: a copy and pointers, and answers by the
+narrow pointer on the reply (67, right 106 to 126 times, never wrong)
+or the copy (10). The order-free row does not hold that pointer (76 of
+76), and the in-order row does not hold the token (76 of 76). The
+order-free row counts about 811 replies, the in-order one about 126:
+they are not one row.
+
+Expectations:
+
+1. Held: same outcome, place and named id by prompt on all six.
+2. Failed: the best slot that names the wanted id is the wide pointer
+   at rank 1; next names it too, at rank 2.
+3. Failed: the in-order row holds the order-free row's winning
+   pointer, at rank 3, in all 24.
+4. Failed: equal rights in all 24.
+5. Failed: the winning token is wrong about 808 times of 811.
+6. Failed: the in-order row does not hold that token in 76 of 76.
+
+So 24 of the 104 losses are a tie order and nothing else in the
+counts, and 76 are a row whose eight slots went to two pointers and
+six tokens that are almost never right. Neither is a pass count or a
+kernel fault.
