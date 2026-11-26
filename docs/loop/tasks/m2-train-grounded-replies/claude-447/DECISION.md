@@ -333,3 +333,11 @@ stated-value swapped panels. Three of my five guesses failed. The flat
 tables refuse these readers, so no GPU read of them exists; this card's
 candidate is unchanged and is still `d00b5e4a1965`. Development panels.
 [claude]
+
+After the owner's "Trace blind s" (row 131), no line above was changed.
+For the approver, not reviewed: the reply-anchored arm `rf1` holds such
+a pointer only on token 435 (the job reply's third id), never on 315
+(home). Its gain on third s is 122 job rows; home rows are unchanged on
+both panels. On blind s the job statements do not say 435 before the
+value, so the pointer names nothing there. Why TRAIN wrote none on 315
+was not read. Development panels. [claude]

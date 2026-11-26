@@ -2339,3 +2339,67 @@ m2-reply512; `rf3`; q and qs; a second seed. I have not read how
 `slot-trace` picks the row it calls answering beyond its field names,
 so the classes lean on those names. Development panels read many times;
 no count here is a milestone number.
+
+## Why the reply-anchored arm reads so few blind s rows: result (2026-11-25)
+
+Plan and expectations: `244be69d297f9e64d5f6ee475bfcbe96bc577bc5`. wick
+host, `runs/c447/blinds1`, `slot-trace` with `conjunction-probe-v99` of
+`rf1.uorrdr` (`820a4e1d8e2f`), jq tallies. No source change, no build,
+no train, no GPU read, no bar.
+
+Negatives first.
+
+- One of three expectations failed: (3) class A is 348 of 484 on blind
+  s (72 in 100) and 279 of 330 on third s (85 in 100); I guessed the
+  share higher on blind s.
+- The trace says what the trained reader holds, not why. Why TRAIN
+  wrote a reply-anchored pointer only on token 435 and never on 315 was
+  not read; no TRAIN trace exists. My reading below is a guess.
+- Row 129's 199 for blind s was a count over both roles. I did not
+  split it by role then, and I have not re-run it split now.
+- My class C test in the planned jq matched strings the trace does not
+  use; the trace's only values for a held pointer are "nothing" and
+  "the id the reply named". Class C is 0 by those values. The planned
+  file is kept as run; the split below is an added read.
+- The 120 and 83 job rows of class A (a row answers that holds no
+  reply-anchored pointer) were not read further. Nor were the 32 third
+  s replies departing at the third id, the four lost rows of
+  m2-reply512, `rf3`, q and qs, or a second seed.
+- Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+Counts. Replies departing at the fourth id: 484 of 512 (blind s), 330
+of 512 (third s; 32 more depart at the third id, 150 exact).
+
+| class at the fourth id | blind s | third s |
+|---|---|---|
+| A: answering row holds no reply-anchored pointer | 348 | 279 |
+| B: holds one, names nothing or another id | 136 | 51 |
+| C: holds one naming the wanted id, departs anyway | 0 | 0 |
+
+Every reply-anchored pointer the reader holds, in any row, is back 128
+at 1 ahead anchored on token 435 (3504 and 1164 listings; none on 315).
+In class B the anchor 435 stands nowhere in the prompt on all 136 and
+51 rows (17 and 8 of them also hold a narrow one that names the id the
+reply said). What answered at those places: the ladder on 260 and 196,
+the row's own token slot on 199 and 121, its own pointer on 25 and 13.
+
+Added read, not in the plan: the same rows split by the reply's third
+id (435 job, 315 home; replies of `rf1` from row 130).
+
+| reply's third id | blind s | third s |
+|---|---|---|
+| 315: exact / A | 28 / 228 | 28 / 196 |
+| 435: exact / A / B / departs at the third id | 0 / 120 / 136 / 0 | 122 / 83 / 51 / 32 |
+
+Expectations: (1) held, 348 is more than 300. (2) held, class C is 0 on
+both. (3) failed.
+
+What this says and does not: `rf1`'s gain on third s is all on job rows
+(122 exact; the 28 home rows are the candidate's). TRAIN wrote the
+reply-anchored pointer for 435 only. Home rows hold none, on either
+panel. On blind s the job statements do not say 435 before the value,
+so the pointer it wrote names nothing there. My guess, not read: in
+TRAIN the home turns raised no error that a 315-anchored pointer was
+tried for, since a pointer is written only on an error. Nothing here
+changes the draft card's ask.
