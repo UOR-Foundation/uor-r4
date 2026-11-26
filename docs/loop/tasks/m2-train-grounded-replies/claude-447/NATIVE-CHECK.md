@@ -2630,3 +2630,45 @@ holds 18 under forms the reworded prompt is not read under. The home
 gap on s is therefore upstream of the reply-anchored pointer: in how
 the reply so far is addressed, and for three in ten in the form.
 Nothing here changes the draft card's ask.
+
+## Which reply ids were copied, same wording against s: source, plan and expectations (2026-11-25, before any run on wick)
+
+After the owner's "Trace copied ids". Row 133: on s a home reply's
+fourth id finds no held row keyed by the reply so far on 158 of 228
+(blind s) and 140 of 196 (third s). My reading from the code, not
+measured: the reply so far is addressed also by which of its ids were
+copied from the prompt.
+
+Source, trace only, no reader, TRAIN or read path change: `slot-trace`
+gains `copied` (per reply id before the first wrong place, 1 where the
+reader read it from a place in the prompt, 0 where a slot or the ladder
+named it) and `control_copied` (the same before the control place). No
+unit test is added. On the laptop the 95 conjunction tests pass and
+rustfmt is clean on the file.
+
+Plan, wick host, no train, no GPU read, no bar. Build v101, the
+conjunction tests, then `slot-trace` of `rf1.uorrdr` (`820a4e1d8e2f`),
+control place 3, on blind same, m2-reply512, blind s and third s. A jq
+tally of the pattern over the first three ids, by the reply's third id
+and, on s, by row 133's class (no row for the reply so far; rows under
+another form).
+
+Check first: v101's trace must give the same outcome, place and named
+id as v100's on every row of the two s panels.
+
+Expectations, written before the run:
+
+1. In TRAIN's wording (blind same) one pattern covers more than 240 of
+   the 256 home replies, and it has the third id copied (seven in ten):
+   the candidate reads the value by next, which needs it.
+2. On blind s, more than 140 of the 158 home replies with no row for
+   the reply so far show another pattern than that one (seven in ten).
+3. On blind s, more than 60 of the 70 home replies whose rows stand
+   under another form show the same pattern as TRAIN's wording (six in
+   ten).
+
+Not covered: where each id was copied from; why a reworded statement
+changes the pattern; whether a reader addressed without the copy mark
+would read these rows (no such reader is built); `rf3`, q and qs, a
+second seed. Development panels read many times; no count here is a
+milestone number.

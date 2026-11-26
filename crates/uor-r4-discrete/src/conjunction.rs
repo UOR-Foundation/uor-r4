@@ -1375,6 +1375,12 @@ pub struct SlotTrace {
     /// At the first wrong place: the held rows that share parts of the
     /// address the place reads.
     pub rows_elsewhere: Option<RowsElsewhere>,
+    /// Per reply id before the first wrong place: 1 where the reader read
+    /// it from a place in the prompt, 0 where a token slot or the ladder
+    /// named it. The reply so far is addressed by this too.
+    pub copied: Vec<u8>,
+    /// The same before the control place.
+    pub control_copied: Vec<u8>,
 }
 
 /// Held rows counted by how much of a place's address they share
@@ -2352,6 +2358,8 @@ impl Asked {
         let mut tokens = prompt.to_vec();
         let mut cursor = None;
         let mut history = History::default();
+        // Per reply id so far: 1 where it was read from a place, 0 where named.
+        let mut copied: Vec<u8> = Vec::new();
         while tokens.len() - start < limit {
             let place = tokens.len() - start;
             let at = self.place(&self.stand, &tokens, start, cursor);
@@ -2373,6 +2381,7 @@ impl Asked {
             let wanted = reference.get(place).copied();
             if wanted == Some(named.token) {
                 if control == Some(place) {
+                    out.control_copied = copied.clone();
                     out.reach_at_the_control_place = Some(reach_of(&at, named.token));
                     out.control_by_slot = slot_kind(named.by);
                     out.control_pointers_held = self.pointers_held(
@@ -2386,6 +2395,7 @@ impl Asked {
                     );
                 }
                 cursor = named.source;
+                copied.push(u8::from(cursor.is_some()));
                 history.push(named.token, cursor);
                 tokens.push(named.token);
                 if named.token == self.eos {
@@ -2393,6 +2403,7 @@ impl Asked {
                 }
                 continue;
             }
+            out.copied = copied.clone();
             out.outcome = "departs";
             out.place = Some(place);
             out.wanted = wanted;
