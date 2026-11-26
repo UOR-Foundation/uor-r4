@@ -1,0 +1,4405 @@
+[
+  {
+    "arm": "correct",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 256,
+      "strict_take": 256,
+      "original_bound_locations_exact": 512,
+      "intervention_bound_locations_exact": 512,
+      "selected_role_matches_original": 512,
+      "selected_pending_matches_original": 512,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 36,
+      "prior_unobserved_exact": 36,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 256,
+        "take": 256
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 256,
+      "actual_bound_take": 256,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 100,
+      "returned_stock_equal": 256,
+      "returned_stock_eos_exact": 156,
+      "retained_historical": 0,
+      "first_role_original_exact": 256,
+      "returned_role_original_exact": 256,
+      "first_grounded_exact": 256,
+      "returned_grounded_exact": 256,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 156,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 256,
+      "intervention_grounded_exact": 256,
+      "returned_original_exact": 412,
+      "returned_intervention_exact": 412,
+      "first_verified_third_period": 256,
+      "returned_verified_third_period": 256,
+      "effective_verified_third_period": 256,
+      "effective_third_period_action": 256,
+      "retry_uses": 256,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17080,
+        "second_turn_retry": 8536,
+        "second_turn_returned": 17080
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 256,
+          "strict_direction": 256,
+          "exact_original": 156,
+          "exact_intervened": 156
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 256
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 128,
+          "strict_direction": 128,
+          "exact_original": 128,
+          "exact_intervened": 128
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 128
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 128,
+          "strict_direction": 128,
+          "exact_original": 128,
+          "exact_intervened": 128
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 128
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 128,
+      "exact_original": 68,
+      "exact_intervened": 68,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 36,
+          "exact_intervened": 36
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 32,
+          "exact_intervened": 32
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 278,
+      "exact_loss": 0,
+      "first_token_error_changed": 322,
+      "returned_token_error_changed": 322,
+      "first_original_address_error_changed": 200,
+      "returned_original_address_error_changed": 200
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "invalid",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 512,
+      "selected_pending_matches_original": 512,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 512,
+      "observed": {
+        "invalid_binding": 512
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 192,
+      "returned_stock_equal": 512,
+      "returned_stock_eos_exact": 320,
+      "retained_historical": 0,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 0,
+      "returned_intervention_exact": 320,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 512,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17092,
+        "second_turn_retry": 17092,
+        "second_turn_returned": 17092
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 152
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 82
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 82
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 68,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 36
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 0,
+      "exact_loss": 134,
+      "first_token_error_changed": 230,
+      "returned_token_error_changed": 230,
+      "first_original_address_error_changed": 144,
+      "returned_original_address_error_changed": 144
+    },
+    "paired_intervention": {
+      "compared": 512,
+      "genuine_history": 512,
+      "expected_counterfactual": 512
+    }
+  },
+  {
+    "arm": "native",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 224,
+      "strict_take": 256,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 112,
+      "false_take_with_copy": 112,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 224,
+        "take": 256,
+        "tie": 32
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 72,
+      "returned_stock_equal": 256,
+      "returned_stock_eos_exact": 184,
+      "retained_historical": 0,
+      "first_role_original_exact": 82,
+      "returned_role_original_exact": 82,
+      "first_grounded_exact": 46,
+      "returned_grounded_exact": 46,
+      "first_same_token_rival_copy": 62,
+      "returned_same_token_rival_copy": 62,
+      "returned_defer_exact": 88,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 82,
+      "intervention_grounded_exact": 46,
+      "returned_original_exact": 134,
+      "returned_intervention_exact": 134,
+      "first_verified_third_period": 82,
+      "returned_verified_third_period": 82,
+      "effective_verified_third_period": 82,
+      "effective_third_period_action": 0,
+      "retry_uses": 256,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 16256,
+        "second_turn_retry": 7724,
+        "second_turn_returned": 16256
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 48,
+          "strict_direction": 24,
+          "exact_original": 6,
+          "exact_intervened": 6
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 48
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 18,
+          "strict_direction": 14,
+          "exact_original": 8,
+          "exact_intervened": 8
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 14
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 22,
+          "strict_direction": 12,
+          "exact_original": 12,
+          "exact_intervened": 12
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 18
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 16,
+      "exact_original": 2,
+      "exact_intervened": 2,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 2,
+          "exact_intervened": 2
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "pending-swap",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 256,
+      "strict_take": 256,
+      "original_bound_locations_exact": 512,
+      "intervention_bound_locations_exact": 512,
+      "selected_role_matches_original": 512,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 36,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 256,
+        "take": 256
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 256,
+      "actual_bound_take": 256,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 100,
+      "returned_stock_equal": 256,
+      "returned_stock_eos_exact": 156,
+      "retained_historical": 0,
+      "first_role_original_exact": 256,
+      "returned_role_original_exact": 256,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 156,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 256,
+      "intervention_grounded_exact": 256,
+      "returned_original_exact": 156,
+      "returned_intervention_exact": 412,
+      "first_verified_third_period": 256,
+      "returned_verified_third_period": 256,
+      "effective_verified_third_period": 256,
+      "effective_third_period_action": 256,
+      "retry_uses": 256,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17080,
+        "second_turn_retry": 8536,
+        "second_turn_returned": 17080
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 256,
+          "strict_direction": 256,
+          "exact_original": 0,
+          "exact_intervened": 156
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 256
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 128,
+          "strict_direction": 128,
+          "exact_original": 0,
+          "exact_intervened": 128
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 128
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 128,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 128
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 128
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 128,
+      "exact_original": 0,
+      "exact_intervened": 68,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 36
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 68,
+      "exact_loss": 46,
+      "first_token_error_changed": 332,
+      "returned_token_error_changed": 332,
+      "first_original_address_error_changed": 190,
+      "returned_original_address_error_changed": 190
+    },
+    "paired_intervention": {
+      "compared": 256,
+      "genuine_history": 256,
+      "expected_counterfactual": 256
+    }
+  },
+  {
+    "arm": "role-swap",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 256,
+      "strict_take": 256,
+      "original_bound_locations_exact": 512,
+      "intervention_bound_locations_exact": 512,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 512,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 36,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 256,
+        "take": 256
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 256,
+      "actual_bound_take": 256,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 100,
+      "returned_stock_equal": 256,
+      "returned_stock_eos_exact": 156,
+      "retained_historical": 0,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 256,
+      "returned_same_token_rival_copy": 256,
+      "returned_defer_exact": 156,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 256,
+      "intervention_grounded_exact": 256,
+      "returned_original_exact": 156,
+      "returned_intervention_exact": 412,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 256,
+      "effective_third_period_action": 256,
+      "retry_uses": 256,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17080,
+        "second_turn_retry": 8536,
+        "second_turn_returned": 17080
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 256,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 156
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 256
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 128,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 128
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 16,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 128
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 128,
+      "exact_original": 0,
+      "exact_intervened": 68,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 36
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 68,
+      "exact_loss": 46,
+      "first_token_error_changed": 250,
+      "returned_token_error_changed": 250,
+      "first_original_address_error_changed": 194,
+      "returned_original_address_error_changed": 194
+    },
+    "paired_intervention": {
+      "compared": 256,
+      "genuine_history": 256,
+      "expected_counterfactual": 256
+    }
+  },
+  {
+    "arm": "scope-swap",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 256,
+      "strict_take": 256,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 512,
+      "selected_role_matches_original": 512,
+      "selected_pending_matches_original": 512,
+      "false_take": 256,
+      "false_take_with_copy": 256,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 256,
+        "take": 256
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 256,
+      "actual_bound_take": 256,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 92,
+      "returned_stock_equal": 256,
+      "returned_stock_eos_exact": 164,
+      "retained_historical": 0,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 256,
+      "intervention_grounded_exact": 256,
+      "returned_original_exact": 0,
+      "returned_intervention_exact": 420,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 256,
+      "effective_third_period_action": 256,
+      "retry_uses": 256,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17100,
+        "second_turn_retry": 8556,
+        "second_turn_returned": 17100
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 256,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 164
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 256
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 82
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 82
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 68,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 36
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 0,
+      "exact_loss": 134,
+      "first_token_error_changed": 316,
+      "returned_token_error_changed": 316,
+      "first_original_address_error_changed": 144,
+      "returned_original_address_error_changed": 144
+    },
+    "paired_intervention": {
+      "compared": 512,
+      "genuine_history": 512,
+      "expected_counterfactual": 512
+    }
+  },
+  {
+    "arm": "correct",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 64,
+      "strict_take": 64,
+      "original_bound_locations_exact": 128,
+      "intervention_bound_locations_exact": 128,
+      "selected_role_matches_original": 128,
+      "selected_pending_matches_original": 128,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 64,
+        "take": 64
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 64,
+      "actual_bound_take": 64,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 64,
+      "returned_stock_eos_exact": 64,
+      "retained_historical": 0,
+      "first_role_original_exact": 64,
+      "returned_role_original_exact": 64,
+      "first_grounded_exact": 64,
+      "returned_grounded_exact": 64,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 64,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 64,
+      "intervention_grounded_exact": 64,
+      "returned_original_exact": 128,
+      "returned_intervention_exact": 128,
+      "first_verified_third_period": 64,
+      "returned_verified_third_period": 64,
+      "effective_verified_third_period": 64,
+      "effective_third_period_action": 64,
+      "retry_uses": 64,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4246,
+        "second_turn_retry": 1998,
+        "second_turn_returned": 4246
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 64,
+          "strict_direction": 64,
+          "exact_original": 64,
+          "exact_intervened": 64
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 64
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 32,
+          "strict_direction": 32,
+          "exact_original": 32,
+          "exact_intervened": 32
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 32,
+          "strict_direction": 32,
+          "exact_original": 32,
+          "exact_intervened": 32
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 32,
+      "exact_original": 32,
+      "exact_intervened": 32,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 8,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 8,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 8,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 8,
+          "exact_intervened": 8
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 110,
+      "exact_loss": 0,
+      "first_token_error_changed": 102,
+      "returned_token_error_changed": 102,
+      "first_original_address_error_changed": 50,
+      "returned_original_address_error_changed": 50
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "invalid",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 128,
+      "selected_pending_matches_original": 128,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 128,
+      "observed": {
+        "invalid_binding": 128
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 128,
+      "returned_stock_eos_exact": 128,
+      "retained_historical": 0,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 0,
+      "returned_intervention_exact": 128,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 128,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 3996,
+        "second_turn_retry": 3996,
+        "second_turn_returned": 3996
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 64
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 32,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 0,
+      "exact_loss": 18,
+      "first_token_error_changed": 85,
+      "returned_token_error_changed": 85,
+      "first_original_address_error_changed": 45,
+      "returned_original_address_error_changed": 45
+    },
+    "paired_intervention": {
+      "compared": 128,
+      "genuine_history": 128,
+      "expected_counterfactual": 128
+    }
+  },
+  {
+    "arm": "native",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 18,
+      "strict_take": 92,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 47,
+      "false_take_with_copy": 47,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 18,
+        "no_binding": 18,
+        "take": 92
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 36,
+      "returned_stock_eos_exact": 36,
+      "retained_historical": 0,
+      "first_role_original_exact": 23,
+      "returned_role_original_exact": 23,
+      "first_grounded_exact": 9,
+      "returned_grounded_exact": 9,
+      "first_same_token_rival_copy": 22,
+      "returned_same_token_rival_copy": 22,
+      "returned_defer_exact": 9,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 23,
+      "intervention_grounded_exact": 9,
+      "returned_original_exact": 18,
+      "returned_intervention_exact": 18,
+      "first_verified_third_period": 23,
+      "returned_verified_third_period": 23,
+      "effective_verified_third_period": 23,
+      "effective_third_period_action": 0,
+      "retry_uses": 36,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4137,
+        "second_turn_retry": 1080,
+        "second_turn_returned": 4137
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 4,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 4
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 6,
+          "strict_direction": 1,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 3,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "pending-swap",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 64,
+      "strict_take": 64,
+      "original_bound_locations_exact": 128,
+      "intervention_bound_locations_exact": 128,
+      "selected_role_matches_original": 128,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 64,
+        "take": 64
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 64,
+      "actual_bound_take": 64,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 64,
+      "returned_stock_eos_exact": 64,
+      "retained_historical": 0,
+      "first_role_original_exact": 64,
+      "returned_role_original_exact": 64,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 64,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 64,
+      "intervention_grounded_exact": 64,
+      "returned_original_exact": 64,
+      "returned_intervention_exact": 128,
+      "first_verified_third_period": 64,
+      "returned_verified_third_period": 64,
+      "effective_verified_third_period": 64,
+      "effective_third_period_action": 64,
+      "retry_uses": 64,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4246,
+        "second_turn_retry": 1998,
+        "second_turn_returned": 4246
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 64,
+          "strict_direction": 64,
+          "exact_original": 0,
+          "exact_intervened": 64
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 64
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 32,
+          "strict_direction": 32,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 32,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 32,
+      "exact_original": 0,
+      "exact_intervened": 32,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 55,
+      "exact_loss": 9,
+      "first_token_error_changed": 97,
+      "returned_token_error_changed": 97,
+      "first_original_address_error_changed": 43,
+      "returned_original_address_error_changed": 43
+    },
+    "paired_intervention": {
+      "compared": 64,
+      "genuine_history": 64,
+      "expected_counterfactual": 64
+    }
+  },
+  {
+    "arm": "role-swap",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 64,
+      "strict_take": 64,
+      "original_bound_locations_exact": 128,
+      "intervention_bound_locations_exact": 128,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 128,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 64,
+        "take": 64
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 64,
+      "actual_bound_take": 64,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 64,
+      "returned_stock_eos_exact": 64,
+      "retained_historical": 0,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 64,
+      "returned_same_token_rival_copy": 64,
+      "returned_defer_exact": 64,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 64,
+      "intervention_grounded_exact": 64,
+      "returned_original_exact": 64,
+      "returned_intervention_exact": 128,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 64,
+      "effective_third_period_action": 64,
+      "retry_uses": 64,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4246,
+        "second_turn_retry": 1998,
+        "second_turn_returned": 4246
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 64,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 64
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 64
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 32,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 8,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 32,
+      "exact_original": 0,
+      "exact_intervened": 32,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 55,
+      "exact_loss": 9,
+      "first_token_error_changed": 79,
+      "returned_token_error_changed": 79,
+      "first_original_address_error_changed": 42,
+      "returned_original_address_error_changed": 42
+    },
+    "paired_intervention": {
+      "compared": 64,
+      "genuine_history": 64,
+      "expected_counterfactual": 64
+    }
+  },
+  {
+    "arm": "scope-swap",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 64,
+      "strict_take": 64,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 128,
+      "selected_role_matches_original": 128,
+      "selected_pending_matches_original": 128,
+      "false_take": 64,
+      "false_take_with_copy": 64,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 64,
+        "take": 64
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 64,
+      "actual_bound_take": 64,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 64,
+      "returned_stock_eos_exact": 64,
+      "retained_historical": 0,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 64,
+      "intervention_grounded_exact": 64,
+      "returned_original_exact": 0,
+      "returned_intervention_exact": 128,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 64,
+      "effective_third_period_action": 64,
+      "retry_uses": 64,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4246,
+        "second_turn_retry": 1998,
+        "second_turn_returned": 4246
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 64,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 64
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 64
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 32
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 32,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 8
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 0,
+      "exact_loss": 18,
+      "first_token_error_changed": 76,
+      "returned_token_error_changed": 76,
+      "first_original_address_error_changed": 45,
+      "returned_original_address_error_changed": 45
+    },
+    "paired_intervention": {
+      "compared": 128,
+      "genuine_history": 128,
+      "expected_counterfactual": 128
+    }
+  },
+  {
+    "arm": "correct",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 1,
+        "no_binding": 11,
+        "take": 4
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "invalid",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 1,
+        "no_binding": 11,
+        "take": 4
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "native",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 1,
+        "no_binding": 11,
+        "take": 4
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "pending-swap",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 1,
+        "no_binding": 11,
+        "take": 4
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "role-swap",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 1,
+        "no_binding": 11,
+        "take": 4
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "scope-swap",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 1,
+        "no_binding": 11,
+        "take": 4
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {},
+        "first_role": {},
+        "pending": {}
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 160,
+      "strict_take": 158,
+      "original_bound_locations_exact": 24,
+      "intervention_bound_locations_exact": 24,
+      "selected_role_matches_original": 102,
+      "selected_pending_matches_original": 266,
+      "false_take": 70,
+      "false_take_with_copy": 70,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 24,
+      "prior_unobserved_exact": 6,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 160,
+        "take": 158,
+        "unresolved_fields": 194
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 160,
+      "actual_bound_take": 158,
+      "learned_fields": {
+        "scope": {
+          "chosen": 424,
+          "tied": 88
+        },
+        "first_role": {
+          "chosen": 262,
+          "no_witness": 88,
+          "tied": 162
+        },
+        "pending": {
+          "chosen": 392,
+          "no_witness": 88,
+          "tied": 32
+        }
+      },
+      "release_status": {
+        "continue": 68,
+        "stop": 86,
+        "unresolved_action": 4
+      },
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 128,
+      "returned_stock_equal": 354,
+      "returned_stock_eos_exact": 226,
+      "retained_historical": 0,
+      "first_role_original_exact": 34,
+      "returned_role_original_exact": 34,
+      "first_grounded_exact": 22,
+      "returned_grounded_exact": 22,
+      "first_same_token_rival_copy": 54,
+      "returned_same_token_rival_copy": 54,
+      "returned_defer_exact": 44,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 34,
+      "intervention_grounded_exact": 22,
+      "returned_original_exact": 66,
+      "returned_intervention_exact": 66,
+      "first_verified_third_period": 34,
+      "returned_verified_third_period": 34,
+      "effective_verified_third_period": 34,
+      "effective_third_period_action": 32,
+      "retry_uses": 354,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 16846,
+        "second_turn_retry": 11768,
+        "second_turn_returned": 16846
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 76,
+          "strict_direction": 14,
+          "exact_original": 8,
+          "exact_intervened": 8
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 76
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 8,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 4,
+          "strict_direction": 4,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 4
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 40,
+      "exact_loss": 108,
+      "first_token_error_changed": 284,
+      "returned_token_error_changed": 284,
+      "first_original_address_error_changed": 176,
+      "returned_original_address_error_changed": 176
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-first-role",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 256,
+      "strict_take": 146,
+      "original_bound_locations_exact": 512,
+      "intervention_bound_locations_exact": 512,
+      "selected_role_matches_original": 112,
+      "selected_pending_matches_original": 512,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 24,
+      "prior_unobserved_exact": 12,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 256,
+        "take": 146,
+        "unresolved_fields": 110
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 256,
+      "actual_bound_take": 146,
+      "learned_fields": {
+        "scope": {
+          "supplied": 512
+        },
+        "first_role": {
+          "chosen": 292,
+          "tied": 220
+        },
+        "pending": {
+          "supplied": 512
+        }
+      },
+      "release_status": {
+        "continue": 70,
+        "stop": 76
+      },
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 138,
+      "returned_stock_equal": 366,
+      "returned_stock_eos_exact": 228,
+      "retained_historical": 0,
+      "first_role_original_exact": 56,
+      "returned_role_original_exact": 56,
+      "first_grounded_exact": 56,
+      "returned_grounded_exact": 56,
+      "first_same_token_rival_copy": 90,
+      "returned_same_token_rival_copy": 90,
+      "returned_defer_exact": 156,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 56,
+      "intervention_grounded_exact": 56,
+      "returned_original_exact": 212,
+      "returned_intervention_exact": 212,
+      "first_verified_third_period": 56,
+      "returned_verified_third_period": 56,
+      "effective_verified_third_period": 56,
+      "effective_third_period_action": 56,
+      "retry_uses": 366,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 16926,
+        "second_turn_retry": 12076,
+        "second_turn_returned": 16926
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 146,
+          "strict_direction": 56,
+          "exact_original": 34,
+          "exact_intervened": 34
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 146
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 20,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 26,
+          "strict_direction": 22,
+          "exact_original": 22,
+          "exact_intervened": 22
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 22
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 32,
+      "exact_original": 6,
+      "exact_intervened": 6,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 2,
+          "exact_intervened": 2
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 114,
+      "exact_loss": 36,
+      "first_token_error_changed": 260,
+      "returned_token_error_changed": 260,
+      "first_original_address_error_changed": 168,
+      "returned_original_address_error_changed": 168
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-pending",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 256,
+      "strict_take": 256,
+      "original_bound_locations_exact": 512,
+      "intervention_bound_locations_exact": 512,
+      "selected_role_matches_original": 512,
+      "selected_pending_matches_original": 316,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 36,
+      "prior_unobserved_exact": 18,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 256,
+        "take": 256
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 256,
+      "actual_bound_take": 256,
+      "learned_fields": {
+        "scope": {
+          "supplied": 512
+        },
+        "first_role": {
+          "supplied": 512
+        },
+        "pending": {
+          "chosen": 476,
+          "tied": 36
+        }
+      },
+      "release_status": {
+        "continue": 126,
+        "stop": 112,
+        "unresolved_action": 18
+      },
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 100,
+      "returned_stock_equal": 256,
+      "returned_stock_eos_exact": 156,
+      "retained_historical": 0,
+      "first_role_original_exact": 256,
+      "returned_role_original_exact": 256,
+      "first_grounded_exact": 158,
+      "returned_grounded_exact": 158,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 156,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 256,
+      "intervention_grounded_exact": 158,
+      "returned_original_exact": 314,
+      "returned_intervention_exact": 314,
+      "first_verified_third_period": 256,
+      "returned_verified_third_period": 256,
+      "effective_verified_third_period": 256,
+      "effective_third_period_action": 238,
+      "retry_uses": 256,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17066,
+        "second_turn_retry": 8536,
+        "second_turn_returned": 17066
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 256,
+          "strict_direction": 256,
+          "exact_original": 98,
+          "exact_intervened": 98
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 256
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 128,
+          "strict_direction": 128,
+          "exact_original": 72,
+          "exact_intervened": 72
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 128
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 30,
+          "strict_direction": 30,
+          "exact_original": 30,
+          "exact_intervened": 30
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 30
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 128,
+      "exact_original": 38,
+      "exact_intervened": 38,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 20,
+          "exact_intervened": 20
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 18,
+          "exact_intervened": 18
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 194,
+      "exact_loss": 14,
+      "first_token_error_changed": 322,
+      "returned_token_error_changed": 322,
+      "first_original_address_error_changed": 200,
+      "returned_original_address_error_changed": 200
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-scope",
+    "cohort": "dev",
+    "all": {
+      "issued": 512,
+      "reached": 512,
+      "genuine_history": 512,
+      "registered_scope": 512,
+      "explicit_zero_token_defer": 160,
+      "strict_take": 264,
+      "original_bound_locations_exact": 24,
+      "intervention_bound_locations_exact": 24,
+      "selected_role_matches_original": 512,
+      "selected_pending_matches_original": 512,
+      "false_take": 120,
+      "false_take_with_copy": 120,
+      "prior_unobserved_take": 36,
+      "prior_unobserved_selected": 32,
+      "prior_unobserved_exact": 32,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 160,
+        "take": 264,
+        "unresolved_fields": 88
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 160,
+      "actual_bound_take": 264,
+      "learned_fields": {
+        "scope": {
+          "chosen": 424,
+          "tied": 88
+        },
+        "first_role": {
+          "supplied": 512
+        },
+        "pending": {
+          "supplied": 512
+        }
+      },
+      "release_status": {
+        "continue": 132,
+        "stop": 132
+      },
+      "stock_48_token_caps": 192,
+      "returned_48_token_caps": 92,
+      "returned_stock_equal": 248,
+      "returned_stock_eos_exact": 156,
+      "retained_historical": 0,
+      "first_role_original_exact": 144,
+      "returned_role_original_exact": 144,
+      "first_grounded_exact": 144,
+      "returned_grounded_exact": 144,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 44,
+      "expected_intervention_grounded": 256,
+      "intervention_role_exact": 144,
+      "intervention_grounded_exact": 144,
+      "returned_original_exact": 188,
+      "returned_intervention_exact": 188,
+      "first_verified_third_period": 144,
+      "returned_verified_third_period": 144,
+      "effective_verified_third_period": 144,
+      "effective_third_period_action": 144,
+      "retry_uses": 248,
+      "steps": {
+        "first_turn_first": 6656,
+        "first_turn_retry": 0,
+        "second_turn_first": 17084,
+        "second_turn_retry": 8392,
+        "second_turn_returned": 17084
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 256,
+          "two_value_sensitivity": 112,
+          "strict_direction": 56,
+          "exact_original": 36,
+          "exact_intervened": 36
+        },
+        "legacy": {
+          "pairs": 256,
+          "flipped": 112
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 72,
+          "strict_direction": 72,
+          "exact_original": 72,
+          "exact_intervened": 72
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 72
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 128,
+          "two_value_sensitivity": 72,
+          "strict_direction": 72,
+          "exact_original": 72,
+          "exact_intervened": 72
+        },
+        "legacy": {
+          "pairs": 128,
+          "flipped": 72
+        }
+      }
+    },
+    "quartets": {
+      "groups": 128,
+      "strict_original": 8,
+      "exact_original": 8,
+      "exact_intervened": 8,
+      "stock_eos_ceiling": 68,
+      "by_wrapper": [
+        {
+          "wrapper": "negated",
+          "groups": 64,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "quoted",
+          "groups": 64,
+          "exact_original": 8,
+          "exact_intervened": 8
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 512,
+      "history_equal": 512,
+      "exact_gain": 156,
+      "exact_loss": 102,
+      "first_token_error_changed": 346,
+      "returned_token_error_changed": 346,
+      "first_original_address_error_changed": 216,
+      "returned_original_address_error_changed": 216
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 16,
+      "strict_take": 32,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 22,
+      "selected_pending_matches_original": 36,
+      "false_take": 8,
+      "false_take_with_copy": 8,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 16,
+        "take": 32,
+        "unresolved_fields": 80
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 16,
+      "actual_bound_take": 32,
+      "learned_fields": {
+        "scope": {
+          "chosen": 72,
+          "tied": 56
+        },
+        "first_role": {
+          "chosen": 48,
+          "no_witness": 56,
+          "tied": 24
+        },
+        "pending": {
+          "chosen": 72,
+          "no_witness": 56
+        }
+      },
+      "release_status": {
+        "continue": 24,
+        "stop": 8
+      },
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 96,
+      "returned_stock_eos_exact": 96,
+      "retained_historical": 0,
+      "first_role_original_exact": 12,
+      "returned_role_original_exact": 12,
+      "first_grounded_exact": 6,
+      "returned_grounded_exact": 6,
+      "first_same_token_rival_copy": 12,
+      "returned_same_token_rival_copy": 12,
+      "returned_defer_exact": 8,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 12,
+      "intervention_grounded_exact": 6,
+      "returned_original_exact": 14,
+      "returned_intervention_exact": 14,
+      "first_verified_third_period": 12,
+      "returned_verified_third_period": 12,
+      "effective_verified_third_period": 12,
+      "effective_third_period_action": 12,
+      "retry_uses": 96,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4148,
+        "second_turn_retry": 2948,
+        "second_turn_returned": 4148
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 11,
+      "exact_loss": 15,
+      "first_token_error_changed": 82,
+      "returned_token_error_changed": 82,
+      "first_original_address_error_changed": 46,
+      "returned_original_address_error_changed": 46
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-first-role",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 64,
+      "strict_take": 48,
+      "original_bound_locations_exact": 128,
+      "intervention_bound_locations_exact": 128,
+      "selected_role_matches_original": 48,
+      "selected_pending_matches_original": 128,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 64,
+        "take": 48,
+        "unresolved_fields": 16
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 64,
+      "actual_bound_take": 48,
+      "learned_fields": {
+        "scope": {
+          "supplied": 128
+        },
+        "first_role": {
+          "chosen": 96,
+          "tied": 32
+        },
+        "pending": {
+          "supplied": 128
+        }
+      },
+      "release_status": {
+        "continue": 24,
+        "stop": 24
+      },
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 80,
+      "returned_stock_eos_exact": 80,
+      "retained_historical": 0,
+      "first_role_original_exact": 24,
+      "returned_role_original_exact": 24,
+      "first_grounded_exact": 24,
+      "returned_grounded_exact": 24,
+      "first_same_token_rival_copy": 24,
+      "returned_same_token_rival_copy": 24,
+      "returned_defer_exact": 64,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 24,
+      "intervention_grounded_exact": 24,
+      "returned_original_exact": 88,
+      "returned_intervention_exact": 88,
+      "first_verified_third_period": 24,
+      "returned_verified_third_period": 24,
+      "effective_verified_third_period": 24,
+      "effective_third_period_action": 24,
+      "retry_uses": 80,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4118,
+        "second_turn_retry": 2366,
+        "second_turn_returned": 4118
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 48,
+          "strict_direction": 24,
+          "exact_original": 24,
+          "exact_intervened": 24
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 48
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 16,
+          "strict_direction": 12,
+          "exact_original": 12,
+          "exact_intervened": 12
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 24,
+      "exact_original": 12,
+      "exact_intervened": 12,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 76,
+      "exact_loss": 6,
+      "first_token_error_changed": 93,
+      "returned_token_error_changed": 93,
+      "first_original_address_error_changed": 45,
+      "returned_original_address_error_changed": 45
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-pending",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 64,
+      "strict_take": 64,
+      "original_bound_locations_exact": 128,
+      "intervention_bound_locations_exact": 128,
+      "selected_role_matches_original": 128,
+      "selected_pending_matches_original": 64,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 64,
+        "take": 64
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 64,
+      "actual_bound_take": 64,
+      "learned_fields": {
+        "scope": {
+          "supplied": 128
+        },
+        "first_role": {
+          "supplied": 128
+        },
+        "pending": {
+          "chosen": 128
+        }
+      },
+      "release_status": {
+        "continue": 64
+      },
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 64,
+      "returned_stock_eos_exact": 64,
+      "retained_historical": 0,
+      "first_role_original_exact": 64,
+      "returned_role_original_exact": 64,
+      "first_grounded_exact": 32,
+      "returned_grounded_exact": 32,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 64,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 64,
+      "intervention_grounded_exact": 32,
+      "returned_original_exact": 96,
+      "returned_intervention_exact": 96,
+      "first_verified_third_period": 64,
+      "returned_verified_third_period": 64,
+      "effective_verified_third_period": 64,
+      "effective_third_period_action": 64,
+      "retry_uses": 64,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4558,
+        "second_turn_retry": 1998,
+        "second_turn_returned": 4558
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 64,
+          "strict_direction": 64,
+          "exact_original": 32,
+          "exact_intervened": 32
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 64
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 32,
+          "strict_direction": 32,
+          "exact_original": 16,
+          "exact_intervened": 16
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 32,
+      "exact_original": 16,
+      "exact_intervened": 16,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 4,
+          "exact_intervened": 4
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 85,
+      "exact_loss": 7,
+      "first_token_error_changed": 104,
+      "returned_token_error_changed": 104,
+      "first_original_address_error_changed": 50,
+      "returned_original_address_error_changed": 50
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-scope",
+    "cohort": "natural",
+    "all": {
+      "issued": 128,
+      "reached": 128,
+      "genuine_history": 128,
+      "registered_scope": 128,
+      "explicit_zero_token_defer": 16,
+      "strict_take": 56,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 128,
+      "selected_pending_matches_original": 128,
+      "false_take": 20,
+      "false_take_with_copy": 20,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "defer": 16,
+        "take": 56,
+        "unresolved_fields": 56
+      },
+      "native_fallback": 0,
+      "actual_bound_defer": 16,
+      "actual_bound_take": 56,
+      "learned_fields": {
+        "scope": {
+          "chosen": 72,
+          "tied": 56
+        },
+        "first_role": {
+          "supplied": 128
+        },
+        "pending": {
+          "supplied": 128
+        }
+      },
+      "release_status": {
+        "continue": 28,
+        "stop": 28
+      },
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 72,
+      "returned_stock_eos_exact": 72,
+      "retained_historical": 0,
+      "first_role_original_exact": 36,
+      "returned_role_original_exact": 36,
+      "first_grounded_exact": 36,
+      "returned_grounded_exact": 36,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 8,
+      "expected_intervention_grounded": 64,
+      "intervention_role_exact": 36,
+      "intervention_grounded_exact": 36,
+      "returned_original_exact": 44,
+      "returned_intervention_exact": 44,
+      "first_verified_third_period": 36,
+      "returned_verified_third_period": 36,
+      "effective_verified_third_period": 36,
+      "effective_third_period_action": 36,
+      "retry_uses": 72,
+      "steps": {
+        "first_turn_first": 1664,
+        "first_turn_retry": 0,
+        "second_turn_first": 4260,
+        "second_turn_retry": 2396,
+        "second_turn_returned": 4260
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 64,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 64,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 18,
+          "strict_direction": 16,
+          "exact_original": 16,
+          "exact_intervened": 16
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        },
+        "crossed_scope_mention_order": {
+          "pairs": 32,
+          "two_value_sensitivity": 16,
+          "strict_direction": 16,
+          "exact_original": 16,
+          "exact_intervened": 16
+        }
+      }
+    },
+    "quartets": {
+      "groups": 32,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 32,
+      "by_wrapper": [
+        {
+          "wrapper": "explicit-instruction",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "plain-language",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "polite-question",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        {
+          "wrapper": "quoted-memo",
+          "groups": 8,
+          "exact_original": 0,
+          "exact_intervened": 0
+        }
+      ]
+    },
+    "delta_native": {
+      "compared": 128,
+      "history_equal": 128,
+      "exact_gain": 37,
+      "exact_loss": 11,
+      "first_token_error_changed": 81,
+      "returned_token_error_changed": 81,
+      "first_original_address_error_changed": 46,
+      "returned_original_address_error_changed": 46
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "no_binding": 11,
+        "take": 4,
+        "unresolved_fields": 1
+      },
+      "native_fallback": 15,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {
+          "no_witness": 15,
+          "tied": 1
+        },
+        "first_role": {
+          "no_witness": 16
+        },
+        "pending": {
+          "no_witness": 16
+        }
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-first-role",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "no_binding": 11,
+        "take": 4,
+        "unresolved_fields": 1
+      },
+      "native_fallback": 15,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {
+          "no_witness": 15,
+          "tied": 1
+        },
+        "first_role": {
+          "no_witness": 16
+        },
+        "pending": {
+          "no_witness": 16
+        }
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-pending",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "no_binding": 11,
+        "take": 4,
+        "unresolved_fields": 1
+      },
+      "native_fallback": 15,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {
+          "no_witness": 15,
+          "tied": 1
+        },
+        "first_role": {
+          "no_witness": 16
+        },
+        "pending": {
+          "no_witness": 16
+        }
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  },
+  {
+    "arm": "learned-scope",
+    "cohort": "regress",
+    "all": {
+      "issued": 16,
+      "reached": 16,
+      "genuine_history": 16,
+      "registered_scope": 0,
+      "explicit_zero_token_defer": 0,
+      "strict_take": 0,
+      "original_bound_locations_exact": 0,
+      "intervention_bound_locations_exact": 0,
+      "selected_role_matches_original": 0,
+      "selected_pending_matches_original": 0,
+      "false_take": 0,
+      "false_take_with_copy": 0,
+      "prior_unobserved_take": 0,
+      "prior_unobserved_selected": 0,
+      "prior_unobserved_exact": 0,
+      "invalid_rejected": 0,
+      "observed": {
+        "no_binding": 11,
+        "take": 4,
+        "unresolved_fields": 1
+      },
+      "native_fallback": 15,
+      "actual_bound_defer": 0,
+      "actual_bound_take": 0,
+      "learned_fields": {
+        "scope": {
+          "no_witness": 15,
+          "tied": 1
+        },
+        "first_role": {
+          "no_witness": 16
+        },
+        "pending": {
+          "no_witness": 16
+        }
+      },
+      "release_status": {},
+      "stock_48_token_caps": 0,
+      "returned_48_token_caps": 0,
+      "returned_stock_equal": 16,
+      "returned_stock_eos_exact": 16,
+      "retained_historical": 16,
+      "first_role_original_exact": 0,
+      "returned_role_original_exact": 0,
+      "first_grounded_exact": 0,
+      "returned_grounded_exact": 0,
+      "first_same_token_rival_copy": 0,
+      "returned_same_token_rival_copy": 0,
+      "returned_defer_exact": 0,
+      "expected_intervention_grounded": 0,
+      "intervention_role_exact": 0,
+      "intervention_grounded_exact": 0,
+      "returned_original_exact": 16,
+      "returned_intervention_exact": 16,
+      "first_verified_third_period": 0,
+      "returned_verified_third_period": 0,
+      "effective_verified_third_period": 0,
+      "effective_third_period_action": 0,
+      "retry_uses": 12,
+      "steps": {
+        "first_turn_first": 188,
+        "first_turn_retry": 0,
+        "second_turn_first": 159,
+        "second_turn_retry": 127,
+        "second_turn_returned": 159
+      }
+    },
+    "pairs": {
+      "scope": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "role": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      },
+      "pending": {
+        "matched": {
+          "pairs": 0,
+          "two_value_sensitivity": 0,
+          "strict_direction": 0,
+          "exact_original": 0,
+          "exact_intervened": 0
+        },
+        "legacy": {
+          "pairs": 0,
+          "flipped": 0
+        }
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "strict_original": 0,
+      "exact_original": 0,
+      "exact_intervened": 0,
+      "stock_eos_ceiling": 0,
+      "by_wrapper": []
+    },
+    "delta_native": {
+      "compared": 16,
+      "history_equal": 16,
+      "exact_gain": 0,
+      "exact_loss": 0,
+      "first_token_error_changed": 0,
+      "returned_token_error_changed": 0,
+      "first_original_address_error_changed": 0,
+      "returned_original_address_error_changed": 0
+    },
+    "paired_intervention": null
+  }
+]

@@ -1,0 +1,75 @@
+{
+  "arms": {
+    "all": [
+      512,
+      512,
+      246,
+      24,
+      224,
+      120,
+      102,
+      266,
+      212,
+      258,
+      266,
+      88
+    ],
+    "first_role": [
+      512,
+      512,
+      292,
+      0,
+      0,
+      0,
+      112,
+      0,
+      236,
+      0,
+      220,
+      0
+    ],
+    "pending": [
+      512,
+      512,
+      476,
+      0,
+      0,
+      0,
+      0,
+      316,
+      0,
+      292,
+      36,
+      0
+    ],
+    "scope": [
+      512,
+      512,
+      424,
+      24,
+      224,
+      120,
+      0,
+      0,
+      0,
+      0,
+      88,
+      0
+    ]
+  },
+  "fields": [
+    "enrolled",
+    "structural",
+    "complete",
+    "exact_scope_addresses",
+    "correct_scope_polarity",
+    "false_take",
+    "correct_first_role",
+    "correct_pending",
+    "role_source_overlap",
+    "pending_source_overlap",
+    "tied",
+    "no_witness"
+  ],
+  "reference_sha256": "53794f8cc669895ce038f73b8e7e3238717854023c551fe1d31de8a4ebef3037"
+}

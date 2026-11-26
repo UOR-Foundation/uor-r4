@@ -2,7 +2,7 @@
 
 use serde_json::json;
 
-use super::super as stack;
+use crate::stack;
 use super::{data_bytes, drawn_address, served_read_trunk, with_header, IntegerStackModel};
 
 /// Pair rows of three pairs over the stack's vocabulary at `width`, the rows drawn from a small

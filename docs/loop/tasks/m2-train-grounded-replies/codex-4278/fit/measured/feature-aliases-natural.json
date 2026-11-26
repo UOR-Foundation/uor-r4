@@ -1,0 +1,26 @@
+{
+  "first_role": {
+    "enrolled": 128,
+    "offered_gold": 128,
+    "prompts_with_aliases": 0,
+    "alternatives_or_pairs": 0,
+    "prompts_gold_tied_at_best": 32,
+    "prompts_gold_equal_distance_source_lost": 0
+  },
+  "pending": {
+    "enrolled": 128,
+    "offered_gold": 128,
+    "prompts_with_aliases": 0,
+    "alternatives_or_pairs": 0,
+    "prompts_gold_tied_at_best": 0,
+    "prompts_gold_equal_distance_source_lost": 16
+  },
+  "scope": {
+    "enrolled": 128,
+    "offered_gold": 128,
+    "prompts_with_aliases": 0,
+    "alternatives_or_pairs": 0,
+    "prompts_gold_tied_at_best": 16,
+    "prompts_gold_equal_distance_source_lost": 0
+  }
+}

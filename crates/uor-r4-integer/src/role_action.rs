@@ -18,7 +18,9 @@ pub mod instruction;
 pub mod window_pair;
 pub mod window_policy;
 
-use instruction::{feature_distance, Decision, Feature, Features, Mode, Policy, Routing};
+use instruction::{
+    bound, feature_distance, learned, Decision, Feature, Features, Mode, Policy, Routing,
+};
 
 pub const ABSENT: u32 = u32::MAX;
 pub const LITERAL: u32 = 1;
@@ -32,6 +34,7 @@ const MAGIC: &[u8; 8] = b"UORACT01";
 const ROUTING_MAGIC: &[u8; 8] = b"UORACT02";
 const WINDOW_MAGIC: &[u8; 8] = b"UORACT03";
 const RELATION_MAGIC: &[u8; 8] = b"UORACT04";
+const BOUND_MAGIC: &[u8; 8] = b"UORACT05";
 const HEADER_BYTES: usize = 20;
 const ROW_BYTES: usize = 92;
 
@@ -244,6 +247,19 @@ pub struct Turn<'a> {
     pub eos: u32,
 }
 
+/// Ordinary protocol-2 text reads the carried artifact. A sidecar is an
+/// explicit diagnostic arm.
+#[derive(Clone, Copy, Default)]
+pub enum BoundInput<'a> {
+    Disabled,
+    #[default]
+    Artifact,
+    Diagnostic {
+        input: &'a bound::Supplied,
+        raw_user: &'a str,
+    },
+}
+
 impl Turn<'_> {
     fn is_sentence_end(&self, token: u32) -> bool {
         token == self.period || token == self.eos || self.other_sentence_ends.contains(&token)
@@ -390,6 +406,7 @@ pub struct Reader {
     signatures: Vec<[u32; 2]>,
     rows: Vec<Row>,
     routing: Option<Routing>,
+    bound_instruction: Option<learned::Learned>,
 }
 
 impl Reader {
@@ -446,10 +463,16 @@ impl Reader {
             signatures,
             rows,
             routing: None,
+            bound_instruction: None,
         })
     }
 
     pub fn with_instruction_policy(mut self, policy: Policy) -> Result<Self> {
+        if self.bound_instruction.is_some() {
+            return Err(invalid(
+                "cannot replace routes under a bound instruction policy",
+            ));
+        }
         self.routing = Some(Routing::new(&self, policy)?);
         Ok(self)
     }
@@ -486,6 +509,22 @@ impl Reader {
 
     pub fn clause_relation(&self) -> Option<&clause_relation::Policy> {
         self.routing.as_ref()?.clause.as_ref()
+    }
+
+    /// Attach observed native prototypes to the preexisting writer rows.
+    pub fn with_bound_instruction(mut self, policy: learned::Learned) -> Result<Self> {
+        if !self.routing.as_ref().is_some_and(Routing::bound_compatible)
+            || self.window_policy().is_none()
+        {
+            return Err(invalid("bound instructions require the frozen role routes"));
+        }
+        policy.validate()?;
+        self.bound_instruction = Some(policy);
+        Ok(self)
+    }
+
+    pub fn bound_instruction(&self) -> Option<&learned::Learned> {
+        self.bound_instruction.as_ref()
     }
 
     pub fn clause_candidates(
@@ -565,16 +604,121 @@ impl Reader {
         limit: usize,
         observe: bool,
     ) -> Result<Reply> {
-        self.reply_on_tape(turn, packed_roots, limit, observe, None)
+        self.reply_with_bound(
+            turn,
+            packed_roots,
+            limit,
+            observe,
+            None,
+            BoundInput::Artifact,
+        )
     }
 
-    pub(crate) fn reply_on_tape(
+    fn read_bound<'a>(
+        &'a self,
+        turn: &Turn<'_>,
+        packed_roots: &[u32],
+        tokenizer: Option<&uor_r4_tokenizer::ByteBpeTokenizer>,
+        input: BoundInput<'_>,
+        instruction_start: usize,
+    ) -> Result<Option<bound::Read<'a>>> {
+        use bound::{Field, Origin, Status};
+
+        let (origin, requested_field) = match input {
+            BoundInput::Disabled => return Ok(None),
+            BoundInput::Artifact if self.bound_instruction.is_none() => return Ok(None),
+            BoundInput::Artifact => (Origin::Learned, None),
+            BoundInput::Diagnostic { input, .. } => match input.learned_field {
+                Some(field) => (Origin::Hybrid, Some(field)),
+                None => (Origin::Supplied, None),
+            },
+        };
+        let mut read = bound::Read::new(bound::Trace::new(origin));
+        if let Some(field) = requested_field {
+            read.trace.field_origins = [Origin::Supplied; 3];
+            read.trace.field_origins[match field {
+                Field::Scope => 0,
+                Field::FirstRole => 1,
+                Field::Pending => 2,
+            }] = Origin::Learned;
+        }
+        let tokenizer = tokenizer
+            .ok_or_else(|| invalid("bound instructions require the protocol tokenizer"))?;
+        let Some(tape) = bound::Tape::decode(turn, tokenizer) else {
+            read.trace.status = Status::InvalidBinding;
+            return Ok(Some(read));
+        };
+        let mut values = learned::Controls::default();
+        let mut supplied_binding = None;
+        if let BoundInput::Diagnostic { input, raw_user } = input {
+            let Some(supplied) = input.controls(turn.prompt, raw_user, &tape) else {
+                read.trace.status = Status::InvalidBinding;
+                return Ok(Some(read));
+            };
+            values = supplied;
+            if let Some(scope) = values.scope {
+                match bound::bind(&tape, scope, instruction_start) {
+                    Ok(binding) => supplied_binding = Some(binding),
+                    Err(status) => {
+                        read.trace.set_values(values);
+                        read.trace.status = status;
+                        return Ok(Some(read));
+                    }
+                }
+            }
+        }
+        if origin != Origin::Supplied {
+            let policy = self.bound_instruction.as_ref().ok_or_else(|| {
+                invalid(
+                    "hybrid instruction control requires native prototype state in the artifact",
+                )
+            })?;
+            let inquiry = policy.infer(turn, &self.signatures, packed_roots, tokenizer, values)?;
+            read.trace.selections = Some(inquiry.selections);
+            if !inquiry.structurally_present && origin == Origin::Learned {
+                read.trace.status = Status::NativeFallback;
+                return Ok(Some(read));
+            }
+            values = learned::Controls {
+                scope: inquiry.scope.or(values.scope),
+                first_role: inquiry.first_role.or(values.first_role),
+                pending: inquiry.pending.or(values.pending),
+            };
+        }
+        read.trace.set_values(values);
+        let Some(scope) = values.scope else {
+            return Ok(Some(read));
+        };
+        let binding = match supplied_binding
+            .map_or_else(|| bound::bind(&tape, scope, instruction_start), Ok)
+        {
+            Ok(binding) => binding,
+            Err(status) => {
+                read.trace.status = status;
+                return Ok(Some(read));
+            }
+        };
+        read.trace.binding = Some(binding);
+        if binding.polarity == bound::Polarity::Excluded {
+            read.trace.status = Status::Defer;
+        } else if let Some(role) = values.first_role {
+            if let Some(routing) = &self.routing {
+                read.open(routing, turn, role);
+            } else {
+                read.trace.status = Status::IncompatibleWriter;
+            }
+        }
+        Ok(Some(read))
+    }
+
+    pub(crate) fn reply_with_bound(
         &self,
         turn: &Turn<'_>,
         packed_roots: &[u32],
         limit: usize,
         observe: bool,
         tokenizer: Option<&uor_r4_tokenizer::ByteBpeTokenizer>,
+        bound_input: BoundInput<'_>,
     ) -> Result<Reply> {
         let mut prepared = [None; MAX_SIGNATURES];
         self.prepare(turn, &mut prepared);
@@ -583,12 +727,23 @@ impl Reader {
             .flatten()
             .map(|candidate| candidate.period as usize + 1)
             .max();
+        let mut bound = self.read_bound(
+            turn,
+            packed_roots,
+            tokenizer,
+            bound_input,
+            start.unwrap_or(turn.user_content.start),
+        )?;
+        let bound_active = bound
+            .as_ref()
+            .is_some_and(|read| read.trace.status != bound::Status::NativeFallback);
         let features = self
             .routing
             .as_ref()
             .filter(|routing| {
-                routing.policy.learned_admission
-                    || (start.is_some() && routing.policy.mode != Mode::Legacy)
+                !bound_active
+                    && (routing.policy.learned_admission
+                        || (start.is_some() && routing.policy.mode != Mode::Legacy))
             })
             .map(|routing| {
                 instruction_features(
@@ -608,6 +763,7 @@ impl Reader {
         };
         let clause = self
             .clause_relation()
+            .filter(|_| !bound_active)
             .map(|policy| {
                 let tokenizer = tokenizer
                     .ok_or_else(|| invalid("bound tokenizer required for clause relation"))?;
@@ -628,7 +784,12 @@ impl Reader {
         let mut routing = self
             .routing
             .as_ref()
+            .filter(|_| !bound_active)
             .map(|routing| routing.read(features.as_ref(), start.is_some(), clause));
+        let bound_deferred = bound_active
+            && bound
+                .as_ref()
+                .is_some_and(|read| read.trace.status != bound::Status::Take);
         let mut reply = Reply {
             tokens: Vec::new(),
             trace: observe.then(|| Trace {
@@ -640,16 +801,19 @@ impl Reader {
                 fallback: false,
                 retries: 0,
                 routing: routing.as_ref().map(|read| read.decision),
+                bound_instruction: bound.as_ref().map(|read| read.trace.clone()),
                 stop: if limit == 0 {
                     "max_tokens"
-                } else if routing.as_ref().is_some_and(|read| !read.decision.admitted) {
+                } else if bound_deferred
+                    || routing.as_ref().is_some_and(|read| !read.decision.admitted)
+                {
                     "admission_deferred"
                 } else {
                     "reader_exhausted"
                 },
             }),
         };
-        if routing.as_ref().is_some_and(|read| !read.decision.admitted) {
+        if bound_deferred || routing.as_ref().is_some_and(|read| !read.decision.admitted) {
             return Ok(reply);
         }
         let Some(instruction) = instruction else {
@@ -658,6 +822,9 @@ impl Reader {
         let mut instruction = routing
             .as_ref()
             .map_or(instruction, |read| read.initial_key(instruction));
+        if let Some(initial) = bound.as_ref().and_then(bound::Read::initial_key) {
+            instruction = initial;
+        }
         reply
             .tokens
             .try_reserve_exact(limit)
@@ -669,6 +836,7 @@ impl Reader {
                 .map_err(|_| invalid("role action trace capacity out of bounds"))?;
         }
         let mut state = State::default();
+        let mut withheld = false;
         for _ in 0..limit {
             let key = state.key(instruction);
             let before = state;
@@ -695,15 +863,24 @@ impl Reader {
             if let Some(selected) = routing.as_mut().and_then(|read| read.observe(before, step)) {
                 instruction = selected;
             }
+            match bound.as_mut().and_then(|read| read.observe(before, step)) {
+                Some(bound::Release::Route(selected)) => instruction = selected,
+                Some(bound::Release::Withhold) => {
+                    withheld = true;
+                    break;
+                }
+                None => (),
+            }
             if stopped {
                 break;
             }
         }
         if let Some(trace) = &mut reply.trace {
             trace.routing = routing.as_ref().map(|read| read.decision);
+            trace.bound_instruction = bound.map(|read| read.trace);
             trace.stop = if reply.tokens.last() == Some(&turn.eos) {
                 "eos"
-            } else if reply.tokens.len() == limit {
+            } else if !withheld && reply.tokens.len() == limit {
                 "max_tokens"
             } else {
                 "reader_exhausted"
@@ -713,6 +890,18 @@ impl Reader {
     }
 
     pub fn to_bytes(&self) -> Vec<u8> {
+        let mut bytes = self.original_bytes();
+        if let Some(bound) = &self.bound_instruction {
+            let mut outer = BOUND_MAGIC.to_vec();
+            write_u32(&mut outer, [bytes.len() as u32]);
+            outer.append(&mut bytes);
+            bound.write(&mut outer);
+            return outer;
+        }
+        bytes
+    }
+
+    fn original_bytes(&self) -> Vec<u8> {
         let mut bytes = self.legacy_bytes();
         if let Some(routing) = &self.routing {
             let mut routed = Vec::with_capacity(12 + bytes.len());
@@ -774,6 +963,20 @@ impl Reader {
     }
 
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
+        if let Some(mut outer) = bytes.strip_prefix(BOUND_MAGIC) {
+            let len = read_u32(&mut outer)? as usize;
+            let (core, mut policy) = outer
+                .split_at_checked(len)
+                .ok_or_else(|| invalid("truncated bound instruction words"))?;
+            if !core.starts_with(WINDOW_MAGIC) && !core.starts_with(RELATION_MAGIC) {
+                return Err(invalid("bound instruction state requires a window reader"));
+            }
+            let learned = learned::Learned::read(&mut policy)?;
+            if !policy.is_empty() {
+                return Err(invalid("trailing bound instruction words"));
+            }
+            return Self::from_bytes(core)?.with_bound_instruction(learned);
+        }
         if let Some(mut outer) = bytes.strip_prefix(RELATION_MAGIC) {
             let len = read_u32(&mut outer)? as usize;
             let (core, extra) = outer
@@ -905,6 +1108,8 @@ pub struct Trace {
     pub retries: u32,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub routing: Option<Decision>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bound_instruction: Option<bound::Trace>,
     pub stop: &'static str,
 }
 

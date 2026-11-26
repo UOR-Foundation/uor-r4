@@ -1,0 +1,157 @@
+{
+  "scope": {
+    "enrolled": 128,
+    "available": 128,
+    "rank": {
+      "outscored": 112,
+      "tied_at_best": 16
+    },
+    "gold_defer": 64,
+    "false_take": 20,
+    "false_take_with_gold_available": 20,
+    "by_scope_mention_order": {
+      "referenced_first": {
+        "enrolled": 64,
+        "available": 64,
+        "rank": {
+          "outscored": 52,
+          "tied_at_best": 12
+        },
+        "gold_defer": 32,
+        "false_take": 12,
+        "false_take_with_gold_available": 12
+      },
+      "referenced_later": {
+        "enrolled": 64,
+        "available": 64,
+        "rank": {
+          "outscored": 60,
+          "tied_at_best": 4
+        },
+        "gold_defer": 32,
+        "false_take": 8,
+        "false_take_with_gold_available": 8
+      }
+    },
+    "by_fold": {
+      "8": {
+        "enrolled": 128,
+        "available": 128,
+        "rank": {
+          "outscored": 112,
+          "tied_at_best": 16
+        },
+        "gold_defer": 64,
+        "false_take": 20,
+        "false_take_with_gold_available": 20
+      }
+    }
+  },
+  "first_role": {
+    "enrolled": 128,
+    "available": 128,
+    "source_rank": {
+      "outscored": 96,
+      "tied_at_best": 32
+    },
+    "source_and_gold_class_rank": {
+      "outscored": 112,
+      "tied_at_best": 16
+    },
+    "class_correct": 48,
+    "by_scope_mention_order": {
+      "referenced_first": {
+        "enrolled": 64,
+        "available": 64,
+        "source_rank": {
+          "outscored": 48,
+          "tied_at_best": 16
+        },
+        "source_and_gold_class_rank": {
+          "outscored": 56,
+          "tied_at_best": 8
+        },
+        "class_correct": 24
+      },
+      "referenced_later": {
+        "enrolled": 64,
+        "available": 64,
+        "source_rank": {
+          "outscored": 48,
+          "tied_at_best": 16
+        },
+        "source_and_gold_class_rank": {
+          "outscored": 56,
+          "tied_at_best": 8
+        },
+        "class_correct": 24
+      }
+    },
+    "by_role_mention_order": {
+      "false": {
+        "enrolled": 64,
+        "available": 64,
+        "source_rank": {
+          "outscored": 48,
+          "tied_at_best": 16
+        },
+        "source_and_gold_class_rank": {
+          "outscored": 56,
+          "tied_at_best": 8
+        },
+        "class_correct": 24
+      },
+      "true": {
+        "enrolled": 64,
+        "available": 64,
+        "source_rank": {
+          "outscored": 48,
+          "tied_at_best": 16
+        },
+        "source_and_gold_class_rank": {
+          "outscored": 56,
+          "tied_at_best": 8
+        },
+        "class_correct": 24
+      }
+    }
+  },
+  "pending": {
+    "enrolled": 128,
+    "available": 128,
+    "source_rank": {
+      "equal_distance_source_lost": 16,
+      "outscored": 112
+    },
+    "source_and_gold_class_rank": {
+      "outscored": 128
+    },
+    "class_correct": 64,
+    "by_scope_mention_order": {
+      "referenced_first": {
+        "enrolled": 64,
+        "available": 64,
+        "source_rank": {
+          "equal_distance_source_lost": 8,
+          "outscored": 56
+        },
+        "source_and_gold_class_rank": {
+          "outscored": 64
+        },
+        "class_correct": 32
+      },
+      "referenced_later": {
+        "enrolled": 64,
+        "available": 64,
+        "source_rank": {
+          "equal_distance_source_lost": 8,
+          "outscored": 56
+        },
+        "source_and_gold_class_rank": {
+          "outscored": 64
+        },
+        "class_correct": 32
+      }
+    }
+  }
+}
