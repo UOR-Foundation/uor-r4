@@ -2050,3 +2050,46 @@ TRAIN writes a pointer on 435 or 315 at 1 ahead, and whether the row
 ranking would use it; what the tokens are as text; q and qs; one seed.
 `ctx.jq` has no check of its own beyond the same panels giving 512.
 Development panels read many times; no count here is a milestone number.
+
+## Why the search finds so few pointers on third s: plan and expectations (2026-11-25, before any read)
+
+The owner's "Trace the search". Row 128 left open why `slot-trace`
+finds a pointer naming the wanted id on 177 of 471 departing third s
+replies where my count of readable rows gave 461.
+
+Read first, in `conjunction.rs` (`pointer_source`, `Entry::pointer`, the
+search in `slot_trace`): at the reply's place the search tries as anchor
+each of the last 16 tokens before it (`POINTER_BACK`), and for each an
+earlier stand of that token from which the wanted id is 1 to 4 places
+ahead (`POINTER_AHEAD`), or the anchor itself at 0 ahead. At the fourth
+id of the reply the last 16 tokens are the reply's three ids, the six
+ids that open the assistant turn and the last seven of the question. My
+count in row 128 took the whole question turn (18 to 25 tokens with the
+reply's opening). So the guess: the shared token stands in the question
+more than 16 places back.
+
+Plan, wick host, jq only, no source change, no build, no reader read,
+no bar. Rebuild the search in jq on blind s, third s and the two same
+panels, at the fourth id (wanted = the reference's fourth id), narrow
+pointers only, token equality for the stand, with a look-back of 16 and
+with the look-back open to the start of the question turn. Count rows
+where a pointer exists under each, the smallest back that finds one,
+and compare the 16-back answer row by row with `slot-trace`
+(`runs/c447/sanchor1`) on the replies that depart at the fourth id.
+
+Expectations, written before the read:
+
+1. The jq rebuild at 16 back agrees with `slot-trace` on whether a
+   pointer exists on 95 in 100 or more of the replies departing at the
+   fourth id, on each s panel (six in ten; the reader compares stand
+   codes, my rebuild compares tokens).
+2. With the look-back open a pointer exists on more than 400 of 512 on
+   third s (seven in ten) and on fewer than 300 on blind s (seven in
+   ten).
+3. On third s the smallest back that finds a pointer is 16 or more on
+   more than 200 rows (six in ten).
+
+Not covered: whether TRAIN would write such a pointer and whether the
+row ranking would use it; a reader with a longer look-back (no source
+change, no train); wide pointers; q and qs; one seed. Development
+panels read many times; no count here is a milestone number.
