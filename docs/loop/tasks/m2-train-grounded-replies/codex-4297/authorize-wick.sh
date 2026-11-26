@@ -10,7 +10,8 @@ case $op in
 train)
     # Arguments name the sealed equipment/fixtures; the independent reviewer records these in FIT.md.
     fit=${4:?fit build}; finite=${5:?CUDA finite}; pv=${6:?panel}; cv=${7:?parent fixture}; af=${8:?independent fixture}; review=${9:?approved review directory}
-    for v in "$fit" "$finite" "$pv" "$cv"; do version "$v"; done
+    adapter_v=${UOR_BRIDGE_CLIENT_METHODS:-v4}; fixture_v=${UOR_BRIDGE_CLIENT_FIXTURE:-v5}
+    for v in "$fit" "$finite" "$pv" "$cv" "$adapter_v" "$fixture_v"; do version "$v"; done
     [[ $af == "$s"/audit/* && $review == "$s"/review-v* ]]
     shift 9
     test "$#" -ge 3
@@ -19,11 +20,15 @@ train)
         [[ $independent == "$s"/audit/* ]]; verify "$independent"; extra_seals+=("$independent/SHA256SUMS")
     done
     p="$s/panel/panel-$pv"; f="$s/fit/build-$fit"; ff="$s/fit/finite-$finite"; bound="$s/finite-core-$cv"
-    for tree in "$p" "$f" "$ff" "$ff-lease" "$bound" "$af" "$s/client/methods-v1" "$s/client/fixture-v1"; do verify "$tree"; done
+    adapter="$s/client/methods-$adapter_v"; client_fixture="$s/client/fixture-$fixture_v"
+    for tree in "$p" "$f" "$ff" "$ff-lease" "$bound" "$af" "$adapter" "$client_fixture"; do verify "$tree"; done
+    listed "$client_fixture/inputs.sha256" "$adapter/SHA256SUMS"
+    jq -e '.schema=="uor-r4.codex-4297.client-selection-fixture/1" and .pass' "$client_fixture/receipt.json" >/dev/null
     ancestry; verify "$historical"
     grep -Eiq '(TEST FITNESS: FIT|verdict.{0,15}FIT)' "$review/FIT.md"
     grep -Fq "$(sha "$f/SHA256SUMS")" "$review/FIT.md"
     grep -Fq "$(sha "$p/SHA256SUMS")" "$review/FIT.md"
+    grep -Fq "$(sha "$client_fixture/SHA256SUMS")" "$review/FIT.md"
     test "$(cat "$ff-lease/exit-code.txt")" = 0
     jq -e '.pass and .near_identity_substitution_rejected and .positive_writer_gate' "$bound/checks.json" >/dev/null
     dest="$s/release-$ver"; mkdir "$dest"
@@ -34,7 +39,7 @@ train)
     sha256sum "$dest/"{FIT.md,DECISION.md,fit-path,panel-path,packer-path,device.txt} \
         "$here/SHA256SUMS" "$here/"{ORDER.md,PRE-RUN.md,measure-wick.sh,held-wick.sh,grade-outputs-wick.sh} \
         "$p/SHA256SUMS" "$f/SHA256SUMS" "$f/bridge-fit-sm89" "$ff/SHA256SUMS" "$ff-lease/SHA256SUMS" \
-        "$bound/SHA256SUMS" "$bound/bundle" "$af/SHA256SUMS" "${extra_seals[@]}" "$s/client/"{methods-v1,fixture-v1}/SHA256SUMS \
+        "$bound/SHA256SUMS" "$bound/bundle" "$af/SHA256SUMS" "${extra_seals[@]}" "$adapter/SHA256SUMS" "$client_fixture/SHA256SUMS" \
         "$state" "$reference" "$old_pairs" "$baseline_raw" "$far_state" "$historical/SHA256SUMS" \
         "$mixed/panel/panel-v1/SHA256SUMS" "$prev/SHA256SUMS" "$reader" "$replay" "$lock" "$banks" \
         "$omission/measurement-v1/SHA256SUMS" "$src/authorize-wick.sh" > "$dest/inputs.sha256"

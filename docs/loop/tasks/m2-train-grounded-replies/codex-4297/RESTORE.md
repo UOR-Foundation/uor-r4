@@ -4,6 +4,8 @@ The immutable private dataset revision is `f988e81d12a8fe0cf0711e358c6ce3d218e3b
 
 The [registered order](registered-order.md) is byte-identical to the order in the Wick release. The repository's [ORDER.md](ORDER.md) adds the machine-readable item label to the same roadmap reference after measurement. When restaging the measured version from this checkout, copy `registered-order.md` to the incoming directory as `ORDER.md`. The published archive already contains the exact release.
 
+The archive pins the client used for the measured no-pass decision. For that release, recover the runtime and dispatch scripts from the archive. The client in this checkout also covers partial admission, which the physical panel never reached. Its separate Wick fixture uses recorded client traces to test which arms would be dispatched. [Client admission](client/README.md)
+
 ## Reproduce the result
 
 On Wick, use the established private-store login and the study's ZFS directory. The following downloads the three objects at the pinned revision into a new directory and replays the six elections and the two fresh panels without acquiring the GPU. Use the next unused `download` version for subsequent readbacks. [Storage tools](storage/README.md)
