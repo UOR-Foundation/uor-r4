@@ -1803,6 +1803,13 @@ impl StackModel {
             let layer_carry = carry.as_mut().map(|c| (c.mode, &mut *c.layers));
             x = q16(x.add(&self.composed_recurrence(&p, layer, &x, layer_carry)?)?)?;
             stage_clock::mark_with(|| format!("layer{layer}.recurrence"));
+            if crate::harmonic_mix::harmonic_mix_enabled() {
+                // FNet-style mixing: the real part of the transform along time, O(n log n) and
+                // parameter-free, so a checkpoint is unaffected. Adding it as a residual keeps the
+                // stream's scale; `q16` holds it on the served grid.
+                x = q16(x.add(&crate::harmonic_mix::fnet_mix(&x)?)?)?;
+                stage_clock::mark_with(|| format!("layer{layer}.harmonics"));
+            }
             x = q16(x.add(&self.mlp(&p, layer, &x)?)?)?;
             stage_clock::mark_with(|| format!("layer{layer}.mlp"));
             // The address memory (claude-346), when one is set on this thread: after every

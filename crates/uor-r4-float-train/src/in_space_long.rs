@@ -303,6 +303,11 @@ pub struct LongConfig {
     /// changes nothing. Left out of `config.json` when false.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub train_as_served: bool,
+    /// Harmonic mixing (`harmonic_mix::fnet_mix`): after each layer's recurrence every position
+    /// receives the real part of the transform along time, so mixing costs O(n log n) and carries no
+    /// learned weights. Left out of `config.json` when false.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub harmonic_mix: bool,
     /// Anchored writer ports (claude-290): the shared table's two port blocks hold exactly the
     /// roots of each token's own cell, set at build and after every main step, and their
     /// gradient is masked before it ([`WriterAnchor`]). Left out of `config.json` when false.
@@ -852,6 +857,7 @@ fn load_reads(directory: &Path, device: &Device) -> Result<()> {
         directory, device,
     )?);
     crate::vector_reads::set_vector_read(crate::vector_reads::VectorRead::load(directory, device)?);
+
     let pair = crate::pair_rows::PairRows::load(directory, device)?;
     if let Some(rows) = &pair {
         let (nonzero, rms) = rows.census()?;

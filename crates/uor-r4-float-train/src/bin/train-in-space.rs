@@ -679,6 +679,7 @@ fn main() -> Result<()> {
         layers: 6,
         kept_cells: uor_r4_float_train::hamilton_sheet::SHEET_KEPT_CELLS,
         type_spin: false,
+        harmonic_mix: false,
         hamming_copy_key: 1,
         hamming_copy_keys: None,
         hamming_copy_latest: false,
@@ -914,6 +915,7 @@ fn main() -> Result<()> {
                 })?
             }
             "--train-as-served" => config.train_as_served = switch(&value)?,
+            "--harmonic-mix" => config.harmonic_mix = switch(&value)?,
             "--writer-anchor" => config.writer_anchor = switch(&value)?,
             "--init-from" => config.init_from = Some(PathBuf::from(value)),
             "--address-memory" => {
@@ -1205,6 +1207,8 @@ fn main() -> Result<()> {
             ))
         }
     }
+    // The stack's forward reads this thread switch; the flag lives on LongConfig.
+    uor_r4_float_train::harmonic_mix::set_harmonic_mix(config.harmonic_mix);
     if config.lr_end.is_nan() {
         config.lr_end = config.lr;
     }

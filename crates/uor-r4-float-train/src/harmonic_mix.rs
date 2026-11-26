@@ -10,6 +10,24 @@
 
 use candle_core::{DType, Result, Tensor};
 
+use std::cell::Cell;
+
+thread_local! {
+    /// Whether the forward applies `fnet_mix` after each layer's recurrence. A thread switch rather
+    /// than a config field: the stack's forward sees `StackConfig`, and the trainer's `LongConfig`
+    /// owns this flag, exactly as the address memory and prompt register are set.
+    static HARMONIC_MIX_ON: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Set by the trainer before a forward; off by default.
+pub fn set_harmonic_mix(on: bool) {
+    HARMONIC_MIX_ON.with(|flag| flag.set(on));
+}
+
+pub fn harmonic_mix_enabled() -> bool {
+    HARMONIC_MIX_ON.with(Cell::get)
+}
+
 /// Bit-reversal permutation for a power-of-two length, as a `u32` index tensor.
 fn bit_reversal(time: usize, device: &candle_core::Device) -> Result<Tensor> {
     let bits = time.trailing_zeros();
@@ -108,13 +126,21 @@ pub fn harmonic_mix(x: &Tensor, gain_re: &Tensor, gain_im: &Tensor) -> Result<Te
 /// transform is not the issue and gains will not rescue it.
 pub fn fnet_mix(x: &Tensor) -> Result<Tensor> {
     let (batch, time, width) = x.dims3()?;
-    if !time.is_power_of_two() {
-        candle_core::bail!("fnet mix needs a power-of-two time axis");
-    }
     let x = x.to_dtype(DType::F32)?;
-    let zero = Tensor::zeros((batch, time, width), DType::F32, x.device())?;
+    // The document windows are not a power of two, so pad with zeros to the next one and crop the
+    // result back. The padding changes which bins exist, not the mixing: every output position is
+    // still a combination of the inputs.
+    let padded = time.next_power_of_two();
+    let x = if padded == time {
+        x
+    } else {
+        let pad = Tensor::zeros((batch, padded - time, width), DType::F32, x.device())?;
+        Tensor::cat(&[&x, &pad], 1)?
+    };
+    let zero = Tensor::zeros((batch, padded, width), DType::F32, x.device())?;
     let (re, _) = fft_time(&x, &zero)?;
-    re.affine(1.0 / (time as f64).sqrt(), 0.0)
+    re.narrow(1, 0, time)?
+        .affine(1.0 / (padded as f64).sqrt(), 0.0)
 }
 
 /// A real, conjugate-symmetric gain table from one magnitude per non-negative frequency.
