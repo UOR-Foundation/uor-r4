@@ -143,6 +143,26 @@ pub fn fnet_mix(x: &Tensor) -> Result<Tensor> {
         .affine(1.0 / (padded as f64).sqrt(), 0.0)
 }
 
+/// Per-position RMS over the width axis, floored so a zero row cannot divide by zero.
+fn row_rms(x: &Tensor) -> Result<Tensor> {
+    x.sqr()?.mean_keepdim(2)?.affine(1.0, 1e-6)?.sqrt()
+}
+
+/// The residual a layer should add for harmonic mixing: normalised on both sides and scaled.
+///
+/// The raw spectrum is O(sqrt(n)) times the stream's mean at DC, so adding it directly swamps a bounded
+/// recurrence -- measured at 9.23 and 8.21 bits against 6.01. Here the input is normalised before the
+/// transform, the output is normalised after it, and the result is scaled by `alpha` of the stream's own
+/// RMS, so mixing starts as a perturbation the model can learn to use or ignore.
+pub fn fnet_delta(x: &Tensor, alpha: f64) -> Result<Tensor> {
+    let scale = row_rms(x)?;
+    let normalised = x.broadcast_div(&scale)?;
+    let mixed = fnet_mix(&normalised)?;
+    let mixed_scale = row_rms(&mixed)?;
+    let unit = mixed.broadcast_div(&mixed_scale)?;
+    unit.broadcast_mul(&scale)?.affine(alpha, 0.0)
+}
+
 /// A real, conjugate-symmetric gain table from one magnitude per non-negative frequency.
 pub fn real_gains(
     band: &[f32],

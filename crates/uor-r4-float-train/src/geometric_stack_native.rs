@@ -1807,7 +1807,8 @@ impl StackModel {
                 // FNet-style mixing: the real part of the transform along time, O(n log n) and
                 // parameter-free, so a checkpoint is unaffected. Adding it as a residual keeps the
                 // stream's scale; `q16` holds it on the served grid.
-                x = q16(x.add(&crate::harmonic_mix::fnet_mix(&x)?)?)?;
+                let delta = crate::harmonic_mix::fnet_delta(&x, 0.1)?;
+                x = q16(x.add(&delta)?)?;
                 stage_clock::mark_with(|| format!("layer{layer}.harmonics"));
             }
             x = q16(x.add(&self.mlp(&p, layer, &x)?)?)?;
