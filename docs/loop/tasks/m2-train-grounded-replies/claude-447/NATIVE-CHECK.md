@@ -4049,3 +4049,52 @@ in-order one on the blind panels (512, 199) and falls short on
 m2-reply512 and the third set. This closes pass counts from two to
 twelve for this rule, not the order-free train: another start (the
 passes begun from the in-order reader's rows, say) is not tried.
+
+## Which prompts the settled order-free reader loses: plan and expectations (2026-11-26)
+
+After the owner's "Trace lost prompts". Written and committed before
+any read on wick. No source change, no build, no train, no GPU.
+
+Negatives first:
+
+- Nothing is measured.
+- A trace says where a reply first leaves the reference and which slot
+  named the wrong id there. It does not say why the order-free train
+  left that slot with that row; that needs the train's counts, which
+  this does not read.
+- `slot-trace` has not been run on a named reader with reply anchors
+  before in this unit. Its exact counts are checked against the GPU
+  read's before anything else is quoted.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only; no prompt text leaves wick.
+
+Plan, wick host, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v108` 8df5509f6999 as built. Two readers: the
+in-order `n2rf1` (`stop1/n2rf1.uorrdr`, 813187f374b3) and the settled
+order-free one (`passes1/n2rf1-free4.uorrdr`, 7bd64339a330). Five
+panels: m2-reply512, blind same, blind s, third same, third s.
+
+1. `slot-trace` of each reader on each panel.
+2. By prompt: exact in both, lost (in-order exact, order-free not),
+   gained (the reverse), exact in neither. For the lost: the place the
+   reply departs, the slot and the row that named the wrong id, whether
+   the wanted id stands in the prompt, and whether a pointer, the copy
+   or the next slot names it.
+3. For each panel with lost prompts, the in-order reader is traced
+   again with the control place set to the place most lost replies
+   depart at, to read which slot names the right id there.
+
+Expectations, my guesses:
+
+1. The trace's exact counts equal the GPU read's on all ten: in-order
+   512, 512, 199, 512, 382; order-free 492, 512, 199, 506, 304 (8 in
+   10).
+2. Third s: no prompt is gained; 78 are lost (4 in 10).
+3. Blind s: the same 199 prompts are exact in both readers (6 in 10).
+4. On third s at least seven in ten of the lost replies depart at one
+   place (6 in 10).
+5. On third s the wrong id is named by the pointer or the token slot,
+   not the ladder, in most lost replies (5 in 10).
+6. The 20 lost on m2-reply512 all depart by one slot (4 in 10).
+
+If 1 fails for a reader on a panel, nothing from that trace is quoted.
