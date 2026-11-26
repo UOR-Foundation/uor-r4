@@ -3967,3 +3967,85 @@ Expectations, my guesses:
 
 If 1 fails on an arm, no count from that arm's GPU file is quoted
 before the first differing row is read.
+
+## More order-free passes for the named reader: result (2026-11-26)
+
+Source and plan commit `b6619b5549ef`. wick 4090, `runs/c447/passes1`,
+`conjunction-probe-v108` 8df5509f6999, train kernel e9815b661d3d
+(unchanged), seed-1 stream. No bar.
+
+Negatives first:
+
+- More passes do not reach the in-order reader. The named order-free
+  reader is the same file, 7bd64339a330, at four, five, six, eight and
+  twelve passes: the train stops changing by the fourth pass. That
+  file has, exact of 512, m2-reply512 492, third same 506 and third s
+  304, against the in-order reader's 512, 512 and 382.
+- So the order-free train as it stands cannot train the reader the
+  counts of rows 138 to 143 belong to, at any pass count. The fast
+  GPU train and the best reader are still two different things.
+- Order-free `base` at eight passes has the counts it had at two
+  (m2-reply512 510, blind same 498), though it is another file
+  (57db771f81f1, not 919c50a042c7). Whether `base` has stopped
+  changing at eight is not measured: one pass count only.
+- Why the settled reader loses 20 prompts on m2-reply512, 6 on third
+  same and 78 on third s is not traced. No prompt was read.
+- One seed, development panels read many times, same-lab work. The
+  swapped, untold, q and qs counts are as before.
+
+Check passed: built first time; 98 conjunction tests pass on wick. My
+first copy of the run script was empty (a `sed` form the laptop's
+`sed` refuses) and ran nothing; the folder was still empty when the
+real script started.
+
+Train, the GPU-written file against the host file:
+
+| arm | host and GPU file | rows that differ | passes, launches | GPU kernel ms | host train ms |
+|---|---|---|---|---|---|
+| `n2rf1` choices, `free4` | 7bd64339a330 | 0 | 4, 76 | 2,820 | 21,335 |
+| `n2rf1` choices, `free5` | 7bd64339a330 | 0 | 5, 90 | 3,415 | 25,131 |
+| `n2rf1` choices, `free6` | 7bd64339a330 | 0 | 6, 104 | 4,103 | 28,205 |
+| `n2rf1` choices, `free8` | 7bd64339a330 | 0 | 8, 132 | 5,271 | 36,077 |
+| `n2rf1` choices, `free12` | 7bd64339a330 | 0 | 12, 188 | 7,750 | 51,946 |
+| `base`, `free8` | 57db771f81f1 | 0 | 8, 132 | 5,419 | 24,113 |
+
+Each GPU file is the same on a second run and with replies written
+last first. A pass costs about 600 ms of kernel time; four passes
+(2,820 ms) are a fiftieth of the in-order GPU train's 140,683 ms and a
+third of the host's in-order 8,465 ms.
+
+The GPU read of each GPU-written file equals the host replay on all
+90 readings. Exact of 512, with the two rows of row 144 beside them:
+
+| panel | named free2 | named free3 | named free4 to free12 | in-order n2rf1 | base free8 |
+|---|---|---|---|---|---|
+| m2-reply512 | 209 | 414 | 492 | 512 | 510 |
+| blind same | 260 | 452 | 512 | 512 | 498 |
+| blind s | 11 | 153 | 199 | 199 | 21 |
+| blind stated swapped | 262 | 452 | 512 | 512 | 498 |
+| third same | 188 | 422 | 506 | 512 | 512 |
+| third s | 145 | 238 | 304 | 382 | 41 |
+| third stated swapped | 188 | 422 | 506 | 512 | 512 |
+| swapped and untold | 0 | 0 | 0 | 0 | 0 |
+| blind q, qs | 76, 11 | 76, 11 | 76, 11 | 76, 11 | 76, 11 |
+| third q, qs | 16, 1 | 16, 1 | 16, 1 | 16, 1 | 16, 1 |
+
+Slots anchored on the reply in the settled reader: 32,671 (three
+passes 32,695; in-order 13,702).
+
+Expectations:
+
+1. Held: the GPU bytes equal the host file on all six arms.
+2. Failed: blind same reaches 512, m2-reply512 stops at 492.
+3. Failed: blind s is 199, third s is 304, not 382.
+4. Held, and more: eight and twelve passes are the same file, as are
+   four, five and six.
+5. Failed: `base` at eight passes has 510 and 498.
+6. Held: 7,750 ms at twelve passes.
+
+So the pass count is closed as the cause: the order-free rule with
+the named choice settles in four passes on a reader that matches the
+in-order one on the blind panels (512, 199) and falls short on
+m2-reply512 and the third set. This closes pass counts from two to
+twelve for this rule, not the order-free train: another start (the
+passes begun from the in-order reader's rows, say) is not tried.
