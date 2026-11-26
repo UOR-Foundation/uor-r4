@@ -3220,3 +3220,55 @@ statements say differently is read only through ids and counts; `rf3`,
 a second seed. The trace names the slot that answered, not every slot
 that could have. Development panels read many times; no count here is
 a milestone number.
+
+## Why blind s job rows stay at 0: result (2026-11-25)
+
+Plan and expectations: `85347cba961f0397c61937259937242515c4711c`. wick
+host, `runs/c447/job1`, `conjunction-probe-v103` (`8d9f901a8ecb`),
+`slot-trace` of `n2rf1` (`813187f374b3`) on blind s and third s,
+control place 3, tallied for job rows with jq. No source change, no
+build, no train, no GPU read, no bar.
+
+Negatives first.
+
+- One of three guesses failed, by two rows (3 below).
+- Two jq passes beyond the planned tally were run on the same trace
+  (what the held pointers anchor on); the first of them compared a
+  field of the wrong type and its "names the wanted id" line is void.
+  Only its count of anchors that stand is used, and the second pass
+  agrees with it (45 and 211).
+- The trace lists the pointers of the rows read, not every pointer
+  TRAIN could have written; which place in the reworded statement a
+  working pointer would need was not read. The tokens as text were not
+  read, so what the blind job statement says in place of the reply's
+  words is not known here.
+- No fix is built. `rf3`, a second seed not covered. Development
+  panels read many times; no count here is a milestone number.
+  Same-lab work.
+
+Blind s, job rows (256): every reply departs at the fourth id, the
+value. A held row is read on all 256 (12 rows on 220, 6 on 36) and no
+part of the address is missed. The wrong id is named by a token slot
+on 144, by the ladder on 67 and by a pointer on 45. The wanted value
+stands in the prompt on all 256. The pointers the rows hold anchor on
+the reply's own ids (1541 and 435, on some rows 349 too); none of
+those ids stands in the prompt on 211 of 256, and there the held
+pointers name nothing. On the other 45 a pointer names an id and it is
+the wrong one. The reply's second and third id stand side by side in
+0 of 256 prompts.
+
+Third s, job rows: 196 exact, answered by a pointer on 167 and by the
+copy read on 29; an anchor id stands in the prompt on 196 of 196. 60
+depart at the fourth id; an anchor stands on 28 of them and the held
+pointers name something on 22.
+
+Expectations:
+
+1. Held: 256 of 256 depart at the fourth id.
+2. Held: a held row is read on all 256.
+3. Failed by two: the wanted id stands in the prompt on 256, and no
+   searched pointer names it on 198, not more than 200.
+
+So the blind s job gap is past the address: the row is found, and its
+reads look for the value beside the reply's own words, which the blind
+rewording of the job statement does not contain.

@@ -418,3 +418,13 @@ swapped and untold 0; q and qs unmoved. Blind s job rows stay 0. Host
 only, flat tables refuse the choice, so no GPU train or read: no count
 here is a headline or a milestone number. Development panels, one
 seed. [claude]
+
+After the owner's "Trace blind s job" (row 139), no line above was
+changed. For the approver, not reviewed: on blind s every job reply
+departs at the value with a held row read and no part of the address
+missed. The rows' pointers anchor on the reply's own ids, and on 211
+of 256 job prompts none of those ids stands in the prompt, so the
+pointers name nothing and a token slot or the ladder answers. On third
+s an anchor id stands on all 196 exact job rows. The value itself
+stands in every blind s job prompt. No fix is built. Development
+panels. [claude]
