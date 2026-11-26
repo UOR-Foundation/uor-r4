@@ -1,0 +1,150 @@
+[
+  {
+    "family": "reserve-a",
+    "rows": 64,
+    "governor_gaps": [
+      1
+    ],
+    "different_governor_id_sequences": 64,
+    "exact_v2_coordinate_replays": 64,
+    "legacy_swapped_point_aliases": 0,
+    "alternate_swapped_point_aliases": 0,
+    "identical_selected_token_phase_multisets": {
+      "legacy": 0,
+      "alternate": 0
+    },
+    "identical_packed_root_phase_multisets": {
+      "legacy": 0,
+      "alternate": 0
+    },
+    "governor_sampled_rows_by_field": {
+      "near_left": {
+        "owner": 0,
+        "rival": 0
+      },
+      "near_right": {
+        "owner": 64,
+        "rival": 64
+      },
+      "legacy_across": {
+        "owner": 64,
+        "rival": 64
+      },
+      "signed_clause": {
+        "owner": 64,
+        "rival": 64
+      }
+    }
+  },
+  {
+    "family": "reserve-b",
+    "rows": 64,
+    "governor_gaps": [
+      2
+    ],
+    "different_governor_id_sequences": 64,
+    "exact_v2_coordinate_replays": 64,
+    "legacy_swapped_point_aliases": 0,
+    "alternate_swapped_point_aliases": 0,
+    "identical_selected_token_phase_multisets": {
+      "legacy": 0,
+      "alternate": 0
+    },
+    "identical_packed_root_phase_multisets": {
+      "legacy": 0,
+      "alternate": 0
+    },
+    "governor_sampled_rows_by_field": {
+      "near_left": {
+        "owner": 0,
+        "rival": 0
+      },
+      "near_right": {
+        "owner": 64,
+        "rival": 64
+      },
+      "legacy_across": {
+        "owner": 64,
+        "rival": 64
+      },
+      "signed_clause": {
+        "owner": 64,
+        "rival": 64
+      }
+    }
+  },
+  {
+    "family": "reserve-c",
+    "rows": 64,
+    "governor_gaps": [
+      20
+    ],
+    "different_governor_id_sequences": 64,
+    "exact_v2_coordinate_replays": 64,
+    "legacy_swapped_point_aliases": 64,
+    "alternate_swapped_point_aliases": 64,
+    "identical_selected_token_phase_multisets": {
+      "legacy": 64,
+      "alternate": 64
+    },
+    "identical_packed_root_phase_multisets": {
+      "legacy": 64,
+      "alternate": 64
+    },
+    "governor_sampled_rows_by_field": {
+      "near_left": {
+        "owner": 0,
+        "rival": 0
+      },
+      "near_right": {
+        "owner": 0,
+        "rival": 0
+      },
+      "legacy_across": {
+        "owner": 0,
+        "rival": 0
+      },
+      "signed_clause": {
+        "owner": 0,
+        "rival": 0
+      }
+    }
+  },
+  {
+    "family": "reserve-d",
+    "rows": 64,
+    "governor_gaps": [
+      14
+    ],
+    "different_governor_id_sequences": 64,
+    "exact_v2_coordinate_replays": 64,
+    "legacy_swapped_point_aliases": 64,
+    "alternate_swapped_point_aliases": 64,
+    "identical_selected_token_phase_multisets": {
+      "legacy": 64,
+      "alternate": 64
+    },
+    "identical_packed_root_phase_multisets": {
+      "legacy": 64,
+      "alternate": 64
+    },
+    "governor_sampled_rows_by_field": {
+      "near_left": {
+        "owner": 0,
+        "rival": 0
+      },
+      "near_right": {
+        "owner": 0,
+        "rival": 0
+      },
+      "legacy_across": {
+        "owner": 0,
+        "rival": 0
+      },
+      "signed_clause": {
+        "owner": 0,
+        "rival": 0
+      }
+    }
+  }
+]

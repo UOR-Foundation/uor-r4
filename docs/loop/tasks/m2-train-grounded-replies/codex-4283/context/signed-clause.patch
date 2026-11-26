@@ -1,0 +1,171 @@
+--- a/crates/uor-r4-integer/src/role_action.rs
++++ b/crates/uor-r4-integer/src/role_action.rs
+@@ -359,12 +359,24 @@
+ }
+ 
+ fn project_ids(ids: &[u32], packed_roots: &[u32]) -> Result<Feature> {
++    project_placed_ids(
++        ids.iter()
++            .rev()
++            .enumerate()
++            .map(|(slot, &id)| (id, 1 + slot % 63)),
++        packed_roots,
++    )
++}
++
++fn project_placed_ids(
++    positions: impl IntoIterator<Item = (u32, usize)>,
++    packed_roots: &[u32],
++) -> Result<Feature> {
+     let mut features = [0i16; 32];
+-    for (slot, &id) in ids.iter().rev().enumerate() {
++    for (id, phase) in positions {
+         let roots = *packed_roots
+             .get(id as usize)
+             .ok_or_else(|| invalid("role action token has no D11 roots"))?;
+-        let phase = 1 + slot % 63;
+         for (block, coords) in features.chunks_exact_mut(8).enumerate() {
+             let root = ((roots >> (block * 4)) & 15) as usize;
+             let anchor = spiralcore_orbit_roots()[root].map(i32::from);
+--- a/crates/uor-r4-integer/src/role_action/instruction/learned/query.rs
++++ b/crates/uor-r4-integer/src/role_action/instruction/learned/query.rs
+@@ -6,7 +6,7 @@
+ use super::{Point, Span};
+ use crate::{
+     invalid,
+-    role_action::{project_ids, Turn},
++    role_action::{project_ids, project_placed_ids, Turn},
+     Result,
+ };
+ 
+@@ -197,9 +197,6 @@
+                 let left =
+                     &self.tokens[left_fence.min(start).max(start.saturating_sub(CONTEXT))..start];
+                 let right = &self.tokens[end..right_fence.max(end).min(end + CONTEXT)];
+-                let mut across = [0; CONTEXT * 2];
+-                across[..left.len()].copy_from_slice(left);
+-                across[left.len()..left.len() + right.len()].copy_from_slice(right);
+                 // A heading must have a nearby surface boundary and a later
+                 // clause. Word identities never serve as delimiters.
+                 let byte_end = source.bytes.end as usize;
+@@ -218,7 +215,10 @@
+                     point: [
+                         project_ids(left, self.roots)?,
+                         project_ids(right, self.roots)?,
+-                        project_ids(&across[..left.len() + right.len()], self.roots)?,
++                        project_placed_ids(
++                            clause_positions(self.tokens, left_fence..right_fence, start..end),
++                            self.roots,
++                        )?,
+                     ],
+                     sentence,
+                     heading,
+@@ -298,4 +298,108 @@
+                 (!surface.is_empty()).then_some(start..start + surface.len())
+             }),
+     )
++}
++
++// Include only complete BPE tokens within the segment and exclude the
++// full covering candidate interval. Signed phases use the original tape.
++fn clause_positions(
++    tokens: &[u32],
++    clause: Range<usize>,
++    source: Range<usize>,
++) -> impl Iterator<Item = (u32, usize)> + '_ {
++    let left_end = source.start.min(clause.end);
++    let right_start = source.end.max(clause.start);
++    let left = clause.start..left_end.min(clause.start + CONTEXT);
++    let right = right_start.max(clause.end.saturating_sub(CONTEXT))..clause.end;
++    left.map(move |slot| {
++        let relative = slot as i32 - source.start as i32;
++        (tokens[slot], 1 + relative.rem_euclid(63) as usize)
++    })
++    .chain(right.map(move |slot| {
++        let relative = slot as i32 - source.end as i32 + 1;
++        (tokens[slot], 1 + relative.rem_euclid(63) as usize)
++    }))
++}
++
++#[cfg(test)]
++mod signed_clause_fixture {
++    use super::*;
++
++    #[test]
++    fn precise_edges_original_signed_distance_and_budget() {
++        let tokens: Vec<_> = (0..50).collect();
++        let observed: Vec<_> = clause_positions(&tokens, 2..46, 14..18).collect();
++        assert_eq!(
++            observed,
++            [
++                (2, 52),
++                (3, 53),
++                (4, 54),
++                (5, 55),
++                (6, 56),
++                (7, 57),
++                (40, 24),
++                (41, 25),
++                (42, 26),
++                (43, 27),
++                (44, 28),
++                (45, 29)
++            ]
++        );
++        assert_eq!(clause_positions(&tokens, 10..20, 10..20).count(), 0);
++        assert_eq!(
++            clause_positions(&tokens, 9..21, 10..20).collect::<Vec<_>>(),
++            [(9, 63), (20, 2)]
++        );
++        let distant: Vec<_> = (0..132).collect();
++        assert_eq!(
++            clause_positions(&distant, 1..130, 64..66).next(),
++            Some((1, 1))
++        );
++        let roots: Vec<_> = (0..50).map(|token| 0x4321_u32 + 31 * token).collect();
++        let projected = project_placed_ids(observed, &roots).unwrap();
++        assert_eq!(std::mem::size_of::<Point>(), 96 * 2);
++        assert!(projected.into_iter().all(|word| (-24..=24).contains(&word)));
++    }
++
++    fn clause_projection(text: &str, source: &str) -> ScopePoint {
++        let at = text.find(source).unwrap();
++        let tokens: Vec<_> = text.bytes().map(u32::from).collect();
++        let roots: Vec<_> = (0..256).map(|token| 0x4321_u32 + 31 * token).collect();
++        let mut query = Query {
++            text: text.to_owned(),
++            tokens: &tokens,
++            roots: &roots,
++            start: 11,
++            boundaries: (0..=text.len()).collect(),
++            scope: Vec::new(),
++        };
++        query.project_scope(0).unwrap();
++        query
++            .scope
++            .into_iter()
++            .find(|point| point.source.bytes.start == at as u32)
++            .unwrap()
++    }
++
++    #[test]
++    fn scope_uses_original_positions_and_excludes_outside_and_source() {
++        let original =
++            clause_projection("OLD. abcdef loooooong noun niiiiiine uvwxyz. END", "noun");
++        let outside = clause_projection("NEW. abcdef loooooong noun niiiiiine uvwxyz. NOW", "noun");
++        let replaced =
++            clause_projection("OLD. abcdef loooooong term niiiiiine uvwxyz. END", "term");
++        let swapped = clause_projection("OLD. bacdef loooooong noun niiiiiine uvwxyz. END", "noun");
++        let moved = clause_projection("OLD. abcdef looong noun niiiiiine uvwxyz. END", "noun");
++        assert_eq!(original.point, outside.point);
++        assert_eq!(original.point, replaced.point);
++        assert_eq!(&original.point[..2], &swapped.point[..2]);
++        assert_ne!(original.point[2], swapped.point[2]);
++        assert_ne!(original.point[2], moved.point[2]);
++        assert_eq!(
++            original.source.tokens.start,
++            original.source.bytes.start + 11
++        );
++        assert_eq!(original.source.tokens.end, original.source.bytes.end + 11);
++    }
+ }

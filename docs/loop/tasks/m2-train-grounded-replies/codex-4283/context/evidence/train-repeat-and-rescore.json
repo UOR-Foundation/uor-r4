@@ -1,0 +1,18 @@
+{
+  "pairs": 256,
+  "unique_paired_geometries": 240,
+  "before": {
+    "both_strict": 0,
+    "strict_sides": 2,
+    "clipped_margin": -30832,
+    "tied_sides": 2
+  },
+  "after": {
+    "both_strict": 110,
+    "strict_sides": 262,
+    "clipped_margin": -2296,
+    "tied_sides": 0
+  },
+  "independent_pooled_rescore": true,
+  "train_bar": true
+}

@@ -1,0 +1,8 @@
+{
+  "queries_sha256": "59ddd7c2208b0fa9da68fed9a98391cb0f86a79a7412ca495dd73c1d59a3558f",
+  "bytes": 18501256,
+  "different_bytes": 0,
+  "reference_sha256": "62067f2a1762ca85385910cb89d0b233cae8a1fa60c3e3c8aa58b395b0a50f8f",
+  "baseline_export_sha256": "c1a1c428b118fbb7460aa96e5abe61101d888097b2767d74b50b2929adca8688",
+  "candidate_export_sha256": "74c9be624edbdbd0a71d4d0d472febcac6044a38f3a404716a70508600f1ac2d"
+}
