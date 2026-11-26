@@ -3132,3 +3132,59 @@ bit are untested with the choice on; host only, flat tables refuse
 the choice, so no count can be a headline; `rf3`, a second seed and
 the sealed panels are not covered. Development panels read many
 times; no count here is a milestone number.
+
+## The address arm that still stops: result (2026-11-25)
+
+Source, plan and expectations:
+`74508e86674c2c50f4ef2bf29d08f5431d4edf52`. wick host,
+`runs/c447/stop1`, `conjunction-probe-v103` (`8d9f901a8ecb`) built
+from that source (`conjunction.rs` equals the commit's, `104a45abb0be`;
+the old one is kept as `runs/c447/aside/conjunction.rs.before-stop1`);
+96 conjunction tests pass on wick. No GPU train, no GPU read, no bar.
+
+Negatives first.
+
+- Host only: flat tables refuse the choice, so nothing was trained or
+  read on the GPU and no count here can be a headline.
+- Two changes went in together (the run rule and the pooled count);
+  which of them restores the stop was not separated, and my reading of
+  the defect is still not measured.
+- Blind s job rows stay at 0 of 256 on every arm; q and qs do not
+  move (76, 11, 16, 1); 57 home rows of blind s and 70 home and 60 job
+  rows of third s still miss, untraced.
+- No slot-trace of `n2rf1` was run. The pooled rule has no unit test
+  of its own. The rule is still read while TRAIN is writing; the free
+  trainer's order independence and the saved bit are untested with the
+  choice on. One seed; `rf3` and the sealed panels are not covered.
+  Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+Readers: `base` `d00b5e4a1965`, `n2` `71436bc8004c`
+(`precise,across,named`), `n2rf1` `813187f374b3`
+(`precise,across,named,replyfirst1`).
+
+Exact of 512 (home / job of 256 each where it is not all or none):
+
+| panel | base | rf1 (row 130) | nrf1 (row 136) | n2 | n2rf1 |
+|---|---|---|---|---|---|
+| m2-reply512 | 512 | 508 | 512 | 512 | 512 |
+| blind same | 512 | 512 | 470 | 512 | 512 |
+| blind s | 19 (19 / 0) | 28 | 160 (160 / 0) | 28 (28 / 0) | 199 (199 / 0) |
+| blind q | 76 | 76 | 76 | 76 | 76 |
+| blind qs | 11 | 11 | 11 | 11 | 11 |
+| blind swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| blind stated swapped | 512 | 512 | 470 | 512 | 512 |
+| third same | 512 | 512 | 502 | 512 | 512 |
+| third s | 41 (18 / 23) | 150 | 320 (161 / 159) | 57 (28 / 29) | 382 (186 / 196) |
+| third q | 16 | 16 | 16 | 16 | 16 |
+| third qs | 1 | 1 | 1 | 1 | 1 |
+| third swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| third stated swapped | 512 | 512 | 502 | 512 | 512 |
+
+Expectations: all five held. (1) `base` is `d00b5e4a1965`. (2) `n2rf1`
+reads 512 on blind same and on third same. (3) 199 on blind s and 382
+on third s. (4) 512 on both stated swapped panels. (5) m2-reply512
+512, swapped and untold 0, q and qs unmoved.
+
+So with the fix the choice costs nothing on any same-wording panel
+read here, and the s panels read more than under row 136's rule.

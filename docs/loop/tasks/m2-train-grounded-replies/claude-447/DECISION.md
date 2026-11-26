@@ -405,3 +405,16 @@ wanted and the row every copied token shares names another id through
 its next slot. A held row is read on all of them. Why that slot now
 outranks the stop is my reading of the code, not measured. No fix is
 built. Development panels. [claude]
+
+After the owner's "Build stop fix" (row 138), no line above was
+changed. For the approver, not reviewed: the read choice `named` was
+changed so a token that carries a copied run on stays part of the run
+and the rule counts over every row the place reads. The fix is not the
+one first worded to the owner (keying the stop row by the copy would
+have undone the gain). The reader `n2rf1` (`813187f374b3`) reads 512
+of 512 on m2-reply512, blind same, third same and both stated-value
+swapped panels, 199 on blind s (rf1 28) and 382 on third s (rf1 150);
+swapped and untold 0; q and qs unmoved. Blind s job rows stay 0. Host
+only, flat tables refuse the choice, so no GPU train or read: no count
+here is a headline or a milestone number. Development panels, one
+seed. [claude]
