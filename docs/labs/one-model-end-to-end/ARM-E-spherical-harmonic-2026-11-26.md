@@ -67,6 +67,35 @@ mixing" from "long-range geometric mixing":
 The comparison the last three rounds could not make: at n = 192 no panel contained a lag past 128, so a
 long-range operator had nothing long-range to use.
 
-## Results
+## Results, seed 1 (provisional until seed 2 lands)
 
-_Filled when the three arms finish; the arms run sequentially on one RTX 5090 (32 GB)._
+Two arms ran at once on the pod's two GPUs; `sh4` ran alone afterwards.
+
+| arm | rank bits | openings | top-1 | top-8 | admitted | train s |
+|---|---|---|---|---|---|---|
+| A `ctl` | 6.094 | **4/49** | 5,473 | 6,652 | 8,276 | 2,301 |
+| B `short8` | 5.929 | **18/49** | 6,312 | 7,793 | 9,515 | 2,622 |
+| C `sh4` | **5.910** | **17/49** | **7,086** | **8,743** | **10,729** | 2,146 |
+
+Against the control: B **-0.165**, C **-0.184**. Against each other: C **-0.019**, inside the 0.02-0.05
+noise floor. Both mixing arms lead from step 1,024 onward and never give it back.
+
+### What this says, and what it does not
+
+- **Mixing earns its keep at n = 512, and did not at n = 192.** The same 8-tap filter was a draw at the
+  old setting (5.997 vs 5.957). At twice the window the recurrence has to carry information twice as
+  far with the same parameters, and a mixing sublayer now pays for itself. This is the first measured
+  lever other than width.
+- **The spherical-harmonic long-range filter does not yet beat an 8-tap box.** `-0.019` is a draw. The
+  SH arm does win top-1 and top-8 by 12 % while the bits tie, so the ranking metrics and the rank-bits
+  metric disagree; that disagreement is the thread worth pulling, not a claim to make.
+- **The openings jump is not evidence for long-range lags.** It goes 4/49 -> 17-18/49 in *both* mixing
+  arms, and the 8-tap box cannot see past lag 7. Mixing raises general quality, and openings follow.
+- **Not comparable across runs.** The n = 512 control (6.094) is worse than the n = 192 control (~6.01):
+  a longer window is a harder fitting problem at a fixed token budget. Only the three arms above are
+  comparable to each other.
+- **tokens/s is not a controlled comparison here.** `ctl` and `short8` shared the two GPUs; `sh4` ran
+  alone. The numbers (16.4k, 14.4k, 17.6k) are indicative only.
+
+Seed 2 of all three arms is running with the identical binary and budget; the result table above is
+marked provisional until it agrees or disagrees.
