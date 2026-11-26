@@ -1567,9 +1567,12 @@ impl StackModel {
             || batch.checked_mul(time) != Some(ids.len())
             || ids.iter().any(|&id| id as usize >= self.config.vocab_size)
         {
-            return Err(invalid(
-                "stack forward needs batch*time vocabulary ids within context",
-            ));
+            return Err(invalid(format!(
+                "stack forward needs batch*time vocabulary ids within context (batch {batch}, time {time}, ids {}, model context {}, vocab {})",
+                ids.len(),
+                self.config.context,
+                self.config.vocab_size
+            )));
         }
         let encoded = self.native_vector_writer()?.encode(ids)?;
         let encoded = if input_table_fixed() {
