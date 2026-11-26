@@ -53,6 +53,17 @@ pub mod p3_state {
     include!("kn_ceiling/runtime/p3_state.rs");
 }
 
+pub mod p4_serving {
+    use crate::{
+        code_pick, invalid,
+        kn_score::KN_BASE_MASS,
+        p3_state::{s4_pair_key, BrierS6Weights, S4ConjunctionTable, S4ControlMode},
+        CompactCountLookup, FrozenPickMixture, Result,
+    };
+    use sha2::{Digest, Sha256};
+    include!("kn_ceiling/runtime/p4_serving.rs");
+}
+
 #[derive(Debug)]
 pub struct Error(String);
 impl std::fmt::Display for Error {
