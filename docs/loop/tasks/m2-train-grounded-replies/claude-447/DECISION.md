@@ -353,3 +353,13 @@ The s gap on home rows is in reaching the row, not in the pointer. The
 four rows `rf1` loses on m2-reply512 are home rows where a shared row's
 reply-anchored pointer names another id late in the reply. Development
 panels. [claude]
+
+After the owner's "Trace home rows" (row 133), no line above was
+changed. For the approver, not reviewed: on the s panels a home reply's
+fourth id finds no held row. On 158 of 228 (blind s) and 140 of 196
+(third s) the reader holds no row at all for the reply so far as it is
+addressed there; on the other 70 and 56 it holds rows, none under a
+form the reworded prompt is read under. All three of my guesses failed.
+Why the reply so far is addressed differently was not measured. The
+trace gained one field for this; no reader, TRAIN or read path changed.
+Development panels. [claude]

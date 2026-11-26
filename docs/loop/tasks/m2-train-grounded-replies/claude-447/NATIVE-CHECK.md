@@ -2573,3 +2573,60 @@ only); the empty-read part of the address is not split out; why the
 reply reaches its third id differently; job rows beyond the same
 tally; `rf3`, q and qs, a second seed. Development panels read many
 times; no count here is a milestone number.
+
+## Why no held row is read for a home reply on s: result (2026-11-25)
+
+Source, plan and expectations: `87453889828da874563944f770abe6d2f1a8d8e5`.
+wick host, `runs/c447/homerows1`, `conjunction-probe-v100`
+(`00aaeb2cff41`), `slot-trace` of `rf1.uorrdr` (`820a4e1d8e2f`). No
+train, no GPU read, no bar. The 95 conjunction tests pass on wick.
+
+Negatives first.
+
+- All three expectations failed. (1): held rows keyed by the reply so
+  far exist on 70 of 228 home replies on blind s and 56 of 196 on third
+  s, not on every one. (2): the tail is what misses on 0, not on more
+  than half. (3): the form is what misses on 70 of 228 and 56 of 196,
+  about three in ten, not fewer than a quarter.
+- My tally stops at the first part that misses, so the tail is not
+  measured where the reply so far already misses (158 and 140 replies).
+- Why the reply so far has another address on s was not measured. From
+  the code (`History::address`, read after the run): the address also
+  marks which of the reply's ids were copied from the prompt. The same
+  three ids reached with another copy pattern give another address.
+  The trace does not report which ids were copied; this is my reading,
+  not a count.
+- Counts only: which forms the 18 rows are held under was not read.
+  Every one of these replies was read on the empty-read pass; that part
+  of the address is not split out.
+- No unit test covers `rows_elsewhere`. `rf3`, q and qs, a second seed
+  are not covered.
+- Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+Check passed: v100's trace gives the same outcome, place and named id
+as v99's on 512 of 512 rows of each panel.
+
+Replies of `rf1` departing at the fourth id, by the reply's third id,
+and the first part of a held row's address that misses:
+
+| | blind s home (315) | third s home | blind s job (435) | third s job |
+|---|---|---|---|---|
+| replies | 228 | 196 | 256 | 134 |
+| no row keyed by the reply so far | 158 | 140 | 0 | 0 |
+| rows share the reply so far and tail (18 each), none under a form read | 70 | 56 | 0 | 0 |
+| the tail misses | 0 | 0 | 0 | 0 |
+| a row is read | 0 | 0 | 256 | 134 |
+
+Each prompt is read under 6 forms. The home replies' tail is "at
+start" on every one. On job rows 12 or 24 rows are read.
+
+Expectations: (1) failed. (2) failed. (3) failed.
+
+What this says and does not: on s a home reply's first three ids are
+the reference's, but on about seven in ten the reader holds no row at
+all for the reply so far as it is addressed there, and on the rest it
+holds 18 under forms the reworded prompt is not read under. The home
+gap on s is therefore upstream of the reply-anchored pointer: in how
+the reply so far is addressed, and for three in ten in the form.
+Nothing here changes the draft card's ask.
