@@ -16626,13 +16626,17 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
     let (dev_windows, dev_mask) = load_dev(data_root)?;
     check_run_markers(data_root, config)?;
     let prompts = sample_windows(&dev_windows, &dev_mask, config.samples);
+    // The window lengths are printed, not implied: the DEV panel was pinned at 192 for three separate
+    // rounds while TRAIN read more, and each time the metric could not show a long-context gain.
     println!(
-        "[in-space] usable TRAIN windows {} (batch {}, {} steps = {:.2} epochs), DEV windows {}",
+        "[in-space] usable TRAIN windows {} (batch {}, {} steps = {:.2} epochs), TRAIN n {}, DEV windows {} at n {}",
         usable.len(),
         config.batch,
         config.steps,
         (config.steps * config.batch) as f64 / usable.len() as f64,
-        dev_windows.len()
+        usable.first().map_or(0, |w| w.input_ids.len()),
+        dev_windows.len(),
+        dev_windows.first().map_or(0, |w| w.input_ids.len())
     );
 
     arms::set_fbs_arm(Some(config.fbs_arm));
