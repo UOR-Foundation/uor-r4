@@ -4302,3 +4302,73 @@ So 24 of the 104 losses are a tie order and nothing else in the
 counts, and 76 are a row whose eight slots went to two pointers and
 six tokens that are almost never right. Neither is a pass count or a
 kernel fault.
+
+## The order-free train with the reads first on a tie: source, plan and expectations (2026-11-26)
+
+After the owner's "Test tie order". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- This tests one reading of row 147's pattern A (24 lost replies: the
+  order-free row and the in-order row hold the same four slots with
+  equal counts, in a different order). It does not address pattern B
+  (76 lost replies on third s, a full row of tokens with no reply
+  pointer), which stays unexplained.
+- The new order is not only the last sort. The same rank breaks ties
+  when the train keeps the 8 most-offered slots of a row, so a row
+  whose eighth place is tied can keep a different slot. A change in a
+  count below can come from either step, and this run does not
+  separate them.
+- The new order is next, copy, pointers, tokens. The in-order train
+  adds next, copy, then pointers in the order replies bring them; the
+  order-free train has no such order, so its pointers stay ordered by
+  shape (narrow before wide). The two are the same only where one
+  pointer is tied, or where the read never reaches the pointers.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only. No bar.
+
+Source, `crates/uor-r4-discrete`: a new train choice `readfreeN`
+beside `freeN` (`Update::FreeReadsFirst`). `free.rs`: `rank` takes
+whether the reads go first; with it, next is 0, copy 1 and a pointer
+its old code plus 2; tokens are unchanged. `count_free` and
+`write_free` pass it on; `saved.rs` calls `write_free` with it.
+`reader_train.cu`: `entry_code` and `standing` take the same choice,
+and `free_best`, `free_keep`, `free_sort` receive it as one more
+argument; `reader_train_device.rs` passes it. `conjunction-probe`
+parses `readfree` and `readfreeN`. `freeN` gives the old order in
+every one of these, so every earlier order-free reader should come
+out byte for byte as before.
+
+Laptop: 99 conjunction tests pass (one new: the two orders, and which
+choice asks for which); the probe builds; rustfmt clean on my lines.
+The CUDA kernel is not built or run on the laptop.
+
+Plan, wick, a new folder under `runs/c447` (named after listing it),
+`conjunction-probe-v110`, the cuda tests of the crate first. Seed 1,
+the settings of row 145. Three arms, each a host save, a GPU train and
+the fifteen panel reads of the GPU file:
+
+- `n2rf1-free4`: host `precise,across,named,replyfirst1,free4`, GPU
+  `free4,named,replyfirst1`. The old order, to check nothing moved.
+- `n2rf1-readfree4`: the same with `readfree4`.
+- `n2rf1-readfree6`: the same with `readfree6`, to see whether it has
+  settled by pass 4.
+
+Expectations, my guesses:
+
+1. `free4` gives 7bd64339a330 on host and GPU, as in row 145
+   (9 in 10).
+2. The GPU file equals the host file on both `readfree` arms
+   (8 in 10).
+3. `readfree4` and `readfree6` are the same file (7 in 10).
+4. m2-reply512: 510 or more of 512, from 492 (6 in 10).
+5. third same: 512 of 512, from 506 (6 in 10).
+6. blind same stays 512 and blind s stays 199 (7 in 10).
+7. third s moves by no more than 5 from 304, since its losses are
+   pattern B (5 in 10).
+
+If 1 fails, the build is not the one earlier rows used and nothing
+from this run is compared with them. If 2 fails, the host file is the
+reference and the GPU difference is reported as a kernel fault.

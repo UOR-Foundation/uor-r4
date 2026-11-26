@@ -38,6 +38,22 @@ pub enum Update {
     /// Every reply counted against the rows of the pass before, in any
     /// order, this many passes.
     Free { passes: usize },
+    /// The same, with slots offered or right equally often ordered as the
+    /// in-order TRAIN adds them: the next-token read, the copy read, then
+    /// pointers, then tokens.
+    FreeReadsFirst { passes: usize },
+}
+
+impl Update {
+    /// The passes of an order-free update and whether the next-token and
+    /// copy reads stand before pointers on a tie; none for the in-order one.
+    pub fn free(self) -> Option<(usize, bool)> {
+        match self {
+            Update::InOrder => None,
+            Update::Free { passes } => Some((passes, false)),
+            Update::FreeReadsFirst { passes } => Some((passes, true)),
+        }
+    }
 }
 
 /// A reply to count: the forms it stands under and its place in TRAIN.
@@ -64,8 +80,9 @@ struct Tally {
 }
 
 /// The order of slots offered equally often: pointers, the next-token read,
-/// the copy read, then tokens by id.
-fn rank(entry: Entry) -> u64 {
+/// the copy read, then tokens by id. With `reads_first`, the next-token
+/// read, the copy read, pointers, then tokens.
+fn rank(entry: Entry, reads_first: bool) -> u64 {
     match entry {
         Entry::Pointer {
             back,
@@ -73,11 +90,18 @@ fn rank(entry: Entry) -> u64 {
             wide,
             before,
         } => {
-            (u64::from(back) << 32)
+            let code = (u64::from(back) << 32)
                 | (u64::from(ahead) << 24)
                 | (u64::from(wide) << 16)
-                | u64::from(before)
+                | u64::from(before);
+            if reads_first {
+                code + 2
+            } else {
+                code
+            }
         }
+        Entry::Next if reads_first => 0,
+        Entry::Copy if reads_first => 1,
         Entry::Next => 1 << 40,
         Entry::Copy => 2 << 40,
         Entry::Token(token) => (3 << 40) | u64::from(token),
@@ -185,7 +209,13 @@ impl Asked {
     }
 
     /// One pass: the rows `jobs` leave, counted against `self.rows`.
-    fn count_free(&self, jobs: &[Job], tokens: &[u32], empty: bool) -> HashMap<HeldKey, HeldRow> {
+    fn count_free(
+        &self,
+        jobs: &[Job],
+        tokens: &[u32],
+        empty: bool,
+        reads_first: bool,
+    ) -> HashMap<HeldKey, HeldRow> {
         let precise = self.stand.reads.precise;
         // Offer.
         let parts = in_parts(jobs, |part| {
@@ -214,7 +244,7 @@ impl Asked {
             kept.entry(key).or_default().push((entry, count));
         }
         for slots in kept.values_mut() {
-            slots.sort_by_key(|&(entry, count)| (Reverse(count), rank(entry)));
+            slots.sort_by_key(|&(entry, count)| (Reverse(count), rank(entry, reads_first)));
             slots.truncate(MAX_SLOTS);
         }
         // Count.
@@ -262,7 +292,7 @@ impl Asked {
                 .map(|(slot, &(entry, _))| (entry, tally.right[slot], tally.wrong[slot]))
                 .filter(|&(_, right, _)| right > 0)
                 .collect();
-            live.sort_by_key(|&(entry, right, _)| (Reverse(right), rank(entry)));
+            live.sort_by_key(|&(entry, right, _)| (Reverse(right), rank(entry, reads_first)));
             let mut row = HeldRow::default();
             for (slot, (entry, right, wrong)) in live.into_iter().enumerate() {
                 row.entry[slot] = entry;
@@ -287,6 +317,7 @@ impl Asked {
         runs: &[[usize; 2]],
         limit: usize,
         passes: usize,
+        reads_first: bool,
     ) -> (u64, u64) {
         let mut jobs = Vec::new();
         for (run, &[start, end]) in runs.iter().enumerate() {
@@ -312,7 +343,7 @@ impl Asked {
         };
         let written = distinct(&jobs);
         for _ in 0..passes.max(1) {
-            self.rows = self.count_free(&jobs, tokens, false);
+            self.rows = self.count_free(&jobs, tokens, false, reads_first);
         }
         let this = &*self;
         let missed: Vec<Job> = in_parts(&jobs, |part| {
@@ -333,7 +364,7 @@ impl Asked {
         .flatten()
         .collect();
         let empty_reads = distinct(&missed);
-        let rows = self.count_free(&missed, tokens, true);
+        let rows = self.count_free(&missed, tokens, true, reads_first);
         self.rows.extend(rows);
         (written, empty_reads)
     }
@@ -375,9 +406,48 @@ mod tests {
             asked.count(tokens, run[0]);
         }
         asked.seal();
-        let (written, met) = asked.write_free(&ladder, tokens, runs, 8, passes);
+        let (written, met) = asked.write_free(&ladder, tokens, runs, 8, passes, false);
         assert_eq!(written, runs.len() as u64);
         Ok((asked, ladder, met))
+    }
+
+    #[test]
+    fn reads_stand_before_pointers_on_a_tie_only_when_asked() {
+        let pointer = |back: u8, wide: bool| Entry::Pointer {
+            back,
+            ahead: 1,
+            wide,
+            before: 0,
+        };
+        // As the in-order TRAIN adds them: next, copy, pointers, tokens.
+        let asked = [
+            Entry::Next,
+            Entry::Copy,
+            pointer(0, false),
+            pointer(0, true),
+            pointer(128, false),
+            Entry::Token(0),
+            Entry::Token(7),
+        ];
+        assert!(asked
+            .windows(2)
+            .all(|pair| rank(pair[0], true) < rank(pair[1], true)));
+        // The order every order-free reader so far was written in.
+        let before = [
+            pointer(0, false),
+            pointer(0, true),
+            pointer(128, false),
+            Entry::Next,
+            Entry::Copy,
+            Entry::Token(0),
+            Entry::Token(7),
+        ];
+        assert!(before
+            .windows(2)
+            .all(|pair| rank(pair[0], false) < rank(pair[1], false)));
+        assert_eq!(Update::Free { passes: 4 }.free(), Some((4, false)));
+        assert_eq!(Update::FreeReadsFirst { passes: 4 }.free(), Some((4, true)));
+        assert_eq!(Update::InOrder.free(), None);
     }
 
     #[test]

@@ -438,7 +438,9 @@ pub fn train(
         return Err(invalid("no reply stands under a kept form"));
     }
     let every: Vec<u32> = (0..small(job_count)?).collect();
-    if let Update::Free { passes } = update {
+    if let Some((passes, reads_first)) = update.free() {
+        // Whether the next-id and copy reads stand before pointers on a tie.
+        let reads_first = u32::from(reads_first);
         // The order-free count (conjunction/free.rs): no levels. Each pass
         // offers, keeps and counts in thirteen launches whatever the order of
         // the jobs.
@@ -606,6 +608,7 @@ pub fn train(
                         .arg(&mut best)
                         .arg(&offer_capacity)
                         .arg(&round)
+                        .arg(&reads_first)
                         .launch(grid(offer_slots, 256))
                 }
                 .map_err(cuda)?;
@@ -622,6 +625,7 @@ pub fn train(
                     .arg(&best)
                     .arg(&mut new.rows)
                     .arg(&offer_capacity)
+                    .arg(&reads_first)
                     .launch(grid(offer_slots, 256))
             }
             .map_err(cuda)?;
@@ -657,6 +661,7 @@ pub fn train(
                     .arg(&new.state)
                     .arg(&mut new.rows)
                     .arg(&row_capacity)
+                    .arg(&reads_first)
                     .launch(grid(row_slots, 256))
             }
             .map_err(cuda)?;

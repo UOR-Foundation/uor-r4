@@ -1043,25 +1043,29 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
 // then ids. Ids and the id before lie below 4096. A back counted from the
 // reply (REPLY_ANCHOR and more, at most eight of them) stands after the
 // sixteen counted from the question, as its number does on the host.
-__device__ static u32 entry_code(const u32* entry) {
+// With `reads_first` (free.rs `Update::FreeReadsFirst`) the next-id read and
+// the copy read stand before the pointers: codes 0 and 1, a pointer's code
+// two more (a pointer's code is below 2^21 - 2: its back is at most 23).
+__device__ static u32 entry_code(const u32* entry, u32 reads_first) {
     u32 kind = entry[0];
     if (kind == 2u) {
         u32 back = entry[1] < REPLY_ANCHOR ? entry[1] : POINTER_BACK + (entry[1] - REPLY_ANCHOR);
-        return (back << 16) | (entry[2] << 13) | (entry[3] << 12) | entry[4];
+        u32 code = (back << 16) | (entry[2] << 13) | (entry[3] << 12) | entry[4];
+        return reads_first ? code + 2u : code;
     }
     if (kind == 3u) {
-        return 1u << 21;
+        return reads_first ? 0u : 1u << 21;
     }
     if (kind == 4u) {
-        return 2u << 21;
+        return reads_first ? 1u : 2u << 21;
     }
     return (3u << 21) | entry[4];
 }
 
 // Larger for the slot that stands first: more counts, then the lower code.
 // Two slots of one row never share it.
-__device__ static u64 standing(u32 count, const u32* entry) {
-    return ((u64)count << CODE_BITS) | (u64)(CODE_MOST - entry_code(entry));
+__device__ static u64 standing(u32 count, const u32* entry, u32 reads_first) {
+    return ((u64)count << CODE_BITS) | (u64)(CODE_MOST - entry_code(entry, reads_first));
 }
 
 // A thread a job walks its reply as train_write does, reading the rows of the
@@ -1207,12 +1211,13 @@ extern "C" __global__ void free_rows(const u32* offer_state, const u32* offer_ke
 // round before kept, the one that stands first. best: eight words a row.
 extern "C" __global__ void free_best(const u32* offer_state, const u32* offer_keys,
                                      const u32* offer_counts, const u32* offer_row, u64* best,
-                                     u32 offer_capacity, u32 round) {
+                                     u32 offer_capacity, u32 round, u32 reads_first) {
     u32 slot = blockIdx.x * blockDim.x + threadIdx.x;
     if (slot >= offer_capacity || offer_state[slot] != SLOT_READY || offer_row[slot] == NONE) {
         return;
     }
-    u64 mine = standing(offer_counts[slot], offer_keys + (u64)slot * OFFER_WORDS + KEY_WORDS);
+    u64 mine = standing(offer_counts[slot], offer_keys + (u64)slot * OFFER_WORDS + KEY_WORDS,
+                        reads_first);
     u64* row = best + (u64)offer_row[slot] * MAX_SLOTS;
     if (round > 0u && mine >= row[round - 1u]) {
         return;
@@ -1223,13 +1228,14 @@ extern "C" __global__ void free_best(const u32* offer_state, const u32* offer_ke
 // The offers the eight rounds kept become their row's slots, counts at zero.
 extern "C" __global__ void free_keep(const u32* offer_state, const u32* offer_keys,
                                      const u32* offer_counts, const u32* offer_row,
-                                     const u64* best, u32* row_slots, u32 offer_capacity) {
+                                     const u64* best, u32* row_slots, u32 offer_capacity,
+                                     u32 reads_first) {
     u32 slot = blockIdx.x * blockDim.x + threadIdx.x;
     if (slot >= offer_capacity || offer_state[slot] != SLOT_READY || offer_row[slot] == NONE) {
         return;
     }
     const u32* entry = offer_keys + (u64)slot * OFFER_WORDS + KEY_WORDS;
-    u64 mine = standing(offer_counts[slot], entry);
+    u64 mine = standing(offer_counts[slot], entry, reads_first);
     const u64* row = best + (u64)offer_row[slot] * MAX_SLOTS;
     for (u32 round = 0; round < MAX_SLOTS; ++round) {
         if (row[round] != mine) {
@@ -1247,7 +1253,8 @@ extern "C" __global__ void free_keep(const u32* offer_state, const u32* offer_ke
 
 // A thread a row: its counted slots in standing order, most often right
 // first; a slot never right is dropped.
-extern "C" __global__ void free_sort(const u32* row_state, u32* row_slots, u32 row_capacity) {
+extern "C" __global__ void free_sort(const u32* row_state, u32* row_slots, u32 row_capacity,
+                                     u32 reads_first) {
     u32 slot = blockIdx.x * blockDim.x + threadIdx.x;
     if (slot >= row_capacity || row_state[slot] != SLOT_READY) {
         return;
@@ -1263,11 +1270,10 @@ extern "C" __global__ void free_sort(const u32* row_state, u32* row_slots, u32 r
         if (entry[0] == 0u || entry[5] == 0u) {
             continue;
         }
-        u64 mine = standing(entry[5], entry);
+        u64 mine = standing(entry[5], entry, reads_first);
         u32 at = live;
-        while (at > 0u &&
-               standing(sorted[(at - 1u) * SLOT_WORDS + 5u], sorted + (at - 1u) * SLOT_WORDS) <
-                   mine) {
+        while (at > 0u && standing(sorted[(at - 1u) * SLOT_WORDS + 5u],
+                                   sorted + (at - 1u) * SLOT_WORDS, reads_first) < mine) {
             for (u32 field = 0; field < SLOT_WORDS; ++field) {
                 sorted[at * SLOT_WORDS + field] = sorted[(at - 1u) * SLOT_WORDS + field];
             }
