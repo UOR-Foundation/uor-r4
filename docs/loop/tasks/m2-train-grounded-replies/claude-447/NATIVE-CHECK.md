@@ -4450,3 +4450,47 @@ replies on these fifteen panels, at about a seventh of the host time
 on the GPU. Not shown: which step of the train the order acts through
 for third s, why 2 replies are still lost, and whether the result
 holds on a second seed.
+
+## The two replies the reads-first order-free reader still loses: plan and expectations (2026-11-26)
+
+After the owner's "Trace the two". Written and committed before any
+read on wick. Host only; no build, no train, no GPU; no source change.
+
+Negatives first:
+
+- Nothing is measured.
+- Two replies are two replies. Whatever they show is a description of
+  those two rows, not a rate.
+- As in row 147, a saved reader's counts are where the train ended.
+  They can show how two rows differ, not which step of the train made
+  them differ; whether the order acts through the keep of the 8
+  most-offered slots or the last sort stays open after this.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only. No bar.
+
+Plan, wick host, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v110` as built. The reads-first reader
+1bb90b8679fc (`runs/c447/tie1/n2rf1-readfree4.uorrdr`) traced with
+`slot-trace` on m2-reply512, blind same, blind s, third same and third
+s, and set by prompt against the in-order reader's traces of row 146
+(`runs/c447/settled1`), with row 146's table. Then the in-order reader
+813187f374b3 traced on m2-reply512 with the control place set to the
+place where the two lost replies depart, and the slots of the two
+answering rows set side by side as in row 147.
+
+Expectations, my guesses:
+
+1. The traces count 510, 512, 199, 512 and 382 exact, as the GPU reads
+   of row 148 did (9 in 10).
+2. Blind same, third same and third s have 0 lost and 0 gained by
+   prompt (7 in 10).
+3. Where neither reader is exact, the two name the same id at the same
+   place more often than under the old order (blind s 28 of 313, third
+   s 58 of 130 in row 146) (6 in 10).
+4. Both lost replies depart at place 3, the fourth id (6 in 10).
+5. Both are a tie between pointers: the two rows hold the same slots
+   with equal counts, next and copy do not answer there, and the
+   order-free row has the narrow pointer before the wide one where the
+   in-order row has the wide one first (4 in 10).
+
+If 1 fails on a panel, nothing from that panel's trace is quoted.
