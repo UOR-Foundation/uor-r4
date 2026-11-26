@@ -2905,3 +2905,78 @@ value in the reworded statement; no GPU train or read (flat tables
 refuse the choice), so no count here can be a headline; `rf3`, a
 second seed and the sealed panels are not covered. Development panels
 read many times; no count here is a milestone number.
+
+## An arm whose row address ignores whether a fixed reply id was copied: result (2026-11-25)
+
+Source, plan and expectations:
+`1e5e18ff0494f018dfbd5ebd29fa5b5dc854d6fa`. wick host,
+`runs/c447/named1`, `conjunction-probe-v102` (`7145f0358394`) built
+from that source (the six changed files equal the commit's byte for
+byte; the old ones are kept as `runs/c447/aside/*.before-named1`); 96
+conjunction tests pass on wick. Three readers trained on the host and
+read with `reader-replies`. No GPU train, no GPU read, no bar.
+
+Negatives first.
+
+- Three of six guesses failed (2, 3 and 5 below).
+- The choice costs replies in TRAIN's own wording: blind same falls
+  from 512 to 470 and third same from 512 to 502 on both arms, and the
+  stated-value swapped panels fall by the same counts. Which rows are
+  lost and why was not traced. m2-reply512 stays at 512.
+- Without reply-anchored pointers the choice does little: `n` reads 27
+  on blind s (base 19) and 55 on third s (base 41).
+- Job rows on blind s stay at 0 on every arm.
+- That a home reply now reads a held row at the fourth id is inferred
+  from the counts; no slot-trace of `nrf1` was run.
+- Host only: flat tables refuse the choice, so nothing was trained or
+  read on the GPU and no count here can be a headline. The rule is
+  read while TRAIN is still writing (first replies are addressed by
+  counts of one); the free trainer's order independence is untested
+  with the choice on; the saved bit has no round-trip test. `rf3`, a
+  second seed and the sealed panels are not covered. Development
+  panels read many times; no count here is a milestone number.
+  Same-lab work.
+
+Readers: `base` `d00b5e4a1965` (the bytes of `hwarq` and of row 130's
+`base`), `n` `c634d16dff4e` (`precise,across,named`), `nrf1`
+`a0b7aa10889d` (`precise,across,named,replyfirst1`). Row 130's `rf1`
+(`820a4e1d8e2f`) is given beside them.
+
+Exact of 512 (home / job of 256 each where it is not all or none):
+
+| panel | base | n | rf1 (row 130) | nrf1 |
+|---|---|---|---|---|
+| m2-reply512 | 512 | 512 | 508 | 512 |
+| blind same | 512 | 470 (238 / 232) | 512 | 470 (238 / 232) |
+| blind s | 19 (19 / 0) | 27 (27 / 0) | 28 | 160 (160 / 0) |
+| blind q | 76 | 76 | 76 | 76 |
+| blind qs | 11 | 11 | 11 | 11 |
+| blind swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| blind stated swapped | 512 | 470 (238 / 232) | 512 | 470 (238 / 232) |
+| third same | 512 | 502 (252 / 250) | 512 | 502 (252 / 250) |
+| third s | 41 (18 / 23) | 55 (27 / 28) | 150 | 320 (161 / 159) |
+| third q | 16 | 16 | 16 | 16 |
+| third qs | 1 | 1 | 1 | 1 |
+| third swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| third stated swapped | 512 | 502 (252 / 250) | 512 | 502 (252 / 250) |
+
+Expectations:
+
+1. Held: `base` is `d00b5e4a1965`.
+2. Failed: `n` reads 512 on m2-reply512 and 502 on third same, but 470
+   on blind same, not at least 500.
+3. Failed: `n` reads 27 on blind s, not more than 60. The gain (8) is
+   on home rows.
+4. Held: `nrf1` reads 320 on third s against `rf1`'s 150.
+5. Failed: swapped and untold stay at 0 on both arms, but the stated
+   swapped panels read 470 and 502 on `n`, not 512.
+6. Held: q and qs do not move on either set.
+
+What the counts say: the address choice and the reply-anchored
+pointer each do little alone on blind s (27 and 28 of 512) and
+together read 160, all home rows; on third s together 320 against 55
+and 150, home 161 and job 159. So with the address made the same in
+both wordings, a reply-anchored pointer finds the value on about 160
+home rows of each s panel. Not shown: why the other 96 home rows miss,
+why blind s job rows stay at 0, and what the lost same-wording rows
+have in common.

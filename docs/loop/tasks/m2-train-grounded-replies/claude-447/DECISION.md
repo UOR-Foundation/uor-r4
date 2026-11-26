@@ -383,3 +383,16 @@ Elsewhere a token slot names 315, the id is right, and the reply so far
 then has an address TRAIN never wrote, so no held row is read at the
 fourth id. This names where the home gap on s begins. No reader was
 built on it. Development panels. [claude]
+
+After the owner's "Build address arm" (row 136), no line above was
+changed. For the approver, not reviewed: a read choice `named` was
+built under which a reply id the reply always says is addressed as its
+own token whether or not the prompt held it, a value still as a copied
+run. Trained on wick's host with reply-anchored pointers (`nrf1`) it
+reads 160 of 512 on blind s (rf1 28, base 19), all home rows, and 320
+on third s (rf1 150), home 161 and job 159; m2-reply512 512. It costs
+replies in TRAIN's wording: blind same 470 and third same 502 of 512,
+and the stated-value swapped panels the same; why is not traced. q, qs
+and the controls do not move. Host only, flat tables refuse the
+choice, so no GPU train or read: no count here is a headline or a
+milestone number. Development panels. [claude]
