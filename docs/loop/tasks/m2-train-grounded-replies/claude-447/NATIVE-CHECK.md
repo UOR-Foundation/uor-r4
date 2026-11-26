@@ -3496,3 +3496,59 @@ Expectations, my guesses:
 
 If 2 or 3 fails, the report's first differing row and slot are read
 and the kernel is fixed in a new commit before any count is quoted.
+
+## The GPU train of the named reader: result (2026-11-26)
+
+Source and plan commit `8de6b6a1edc4`. wick 4090, `runs/c447/gput1`,
+`conjunction-probe-v105` ced37a95f89b, train kernel 728397e908f3. No
+bar.
+
+Negatives first:
+
+- The GPU train is slower than the host train, on every reader: the
+  kernel took 81,950 ms on `base`, 86,025 ms on `n2` and 140,667 ms on
+  `n2rf1`, against 6,748, 6,790 and 8,465 ms on the host; about twelve
+  to seventeen times slower. The in-order train is one launch a reply
+  step (about 10,400 launches) and is not profiled. It meets the
+  GPU-first rule; it buys no speed.
+- Only the in-order GPU train takes the named choice and reply
+  anchors; the order-free paths refuse both and were not run.
+- The reader trained is the 60,000-reply development reader of
+  `m2fmt`, one seed. `rf3`, a second seed and the sealed panels are not
+  covered. The development panels have been read many times.
+- On the q and qs panels the named rule and reply anchors decide
+  nothing (row 140), so those four equal readings do not test the new
+  code; the train's byte equality does.
+- The counts are row 138's unchanged: blind s 199 of 512 and the blind
+  q, qs and job gaps stand as they were.
+- Same-lab work; the card stays a draft and no count is a milestone
+  number until a decision card and a fresh-context review say so.
+
+Check passed: the build compiled first time; 98 conjunction tests pass
+on wick with the `cuda` feature; the four changed files on wick equal
+the commit's.
+
+The GPU-trained reader equals the host-trained file, byte for byte,
+on all three:
+
+| reader | choice | host file | GPU file | rows and slots that differ | second GPU run | kernel ms | host ms |
+|---|---|---|---|---|---|---|---|
+| base | `inorder` | d00b5e4a1965 | d00b5e4a1965 | 0 | same | 81,950 | 6,748 |
+| n2 | `inorder,named` | 71436bc8004c | 71436bc8004c | 0 | same | 86,025 | 6,790 |
+| n2rf1 | `inorder,named,replyfirst1` | 813187f374b3 | 813187f374b3 | 0 | same | 140,667 | 8,465 |
+
+On each, the control trained with replies written last first differs
+from the file. Held rows: 494,733, 413,727 and 503,597; forms kept
+23,419.
+
+The GPU-trained `n2rf1` file read by the GPU read kernel equals the
+host replay on all fifteen panels, 0 prompts differ. Exact of 512:
+m2-reply512 512; blind same 512; blind s 199; third same 512; third s
+382; both stated swapped 512; swapped and untold 0; blind q 76, third
+q 16, blind qs 11, third qs 1. 13,702 slots anchored on the reply.
+
+Expectations: all six held (base, n2 and n2rf1 equal; second run the
+same; suite passes; the read gives row 138's counts).
+
+So `n2rf1` is now trained on the 4090 and read on the 4090, with the
+replies the host gave. The counts are development counts.

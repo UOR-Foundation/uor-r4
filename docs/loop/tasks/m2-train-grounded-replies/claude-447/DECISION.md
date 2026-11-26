@@ -438,3 +438,16 @@ s 382, 512 on the same-wording and stated swapped panels). The reader
 is still trained on the host, so by the GPU-first rule no count is a
 headline; the GPU train of this reader is not built. Development
 panels, one seed. [claude]
+
+After the owner's "Build GPU train" (row 141), no line above was
+changed. For the approver, not reviewed: the train half is built. The
+CUDA train kernel now trains `n2rf1` (named choice, a pointer anchored
+on the reply's first id) on wick's 4090 and the file it writes equals
+the host-trained file byte for byte (813187f374b3), as do `base` and
+`n2`; read by the GPU read kernel it gives row 138's counts (blind s
+199, third s 382, 512 on the same-wording and stated swapped panels).
+So this reader is trained and read on the GPU. The GPU train is about
+seventeen times slower than the host train and only the in-order
+update takes the new choices. Development panels, one seed; whether
+any count becomes a headline is this card's question, still open.
+[claude]
