@@ -9254,10 +9254,28 @@ fn load_dev_split(data_root: &Path) -> Result<(Vec<u32>, Vec<u8>)> {
     )
 }
 
+/// The DEV window length. Defaults to [`SHEET_CONTEXT`]; the trainer sets it to `--context` so a run
+/// trains and is evaluated at the same n. Before this, TRAIN could read 512 positions while DEV read
+/// 192, which made any long-context gain invisible in the metric.
+static DEV_CONTEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+pub fn set_dev_context(context: usize) {
+    DEV_CONTEXT.store(context, std::sync::atomic::Ordering::Relaxed);
+}
+
+fn dev_context() -> usize {
+    let set = DEV_CONTEXT.load(std::sync::atomic::Ordering::Relaxed);
+    if set == 0 {
+        SHEET_CONTEXT
+    } else {
+        set
+    }
+}
+
 fn load_dev(data_root: &Path) -> Result<(Vec<CausalWindow>, Vec<u8>)> {
     let (dev_tokens, dev_mask) = load_dev_split(data_root)?;
     let (dev_windows, _) =
-        hs::build_document_windows(&dev_tokens, &dev_mask, SHEET_CONTEXT, hs::SHEET_BOS_ID)?;
+        hs::build_document_windows(&dev_tokens, &dev_mask, dev_context(), hs::SHEET_BOS_ID)?;
     Ok((dev_windows, dev_mask))
 }
 

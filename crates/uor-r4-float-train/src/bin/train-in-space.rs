@@ -1212,6 +1212,7 @@ fn main() -> Result<()> {
         }
     }
     // The stack's forward reads this thread switch; the flag lives on LongConfig.
+    uor_r4_float_train::in_space_long::set_dev_context(config.context);
     uor_r4_float_train::harmonic_mix::set_harmonic_mix(config.harmonic_mix);
     uor_r4_float_train::harmonic_mix::set_harmonic_band(config.harmonic_band);
     uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
