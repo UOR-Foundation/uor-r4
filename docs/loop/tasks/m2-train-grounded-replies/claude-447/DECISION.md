@@ -341,3 +341,15 @@ a pointer only on token 435 (the job reply's third id), never on 315
 both panels. On blind s the job statements do not say 435 before the
 value, so the pointer names nothing there. Why TRAIN wrote none on 315
 was not read. Development panels. [claude]
+
+After the owner's "Trace TRAIN on 315" (row 132), no line above was
+changed. Correction for the approver, not reviewed: my note after row
+131 said `rf1` holds a reply-anchored pointer never on 315 and that
+home rows hold none. That is wrong for TRAIN's wording. On m2-reply512
+the row answering a home reply's fourth id holds one on 256 of 256 and
+it answers on 180. It was true only of the s panels, where no held row
+is read for a home reply and the ladder answers (228 and 196 replies).
+The s gap on home rows is in reaching the row, not in the pointer. The
+four rows `rf1` loses on m2-reply512 are home rows where a shared row's
+reply-anchored pointer names another id late in the reply. Development
+panels. [claude]

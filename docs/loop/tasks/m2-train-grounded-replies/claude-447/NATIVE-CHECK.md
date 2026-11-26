@@ -2443,3 +2443,88 @@ for question anchors); the place's floor is taken as the prompt's
 start; wide pointers; whether the row already named the target; q and
 qs; a second seed. Development panels read many times; no count here is
 a milestone number.
+
+## Why TRAIN wrote no reply-anchored pointer on 315: result (2026-11-25)
+
+Plan and expectations: `9417c49a0c9089b25ca08a638733313b2b3b4a3b`. wick
+host, `runs/c447/train315`, jq `train315.jq` (`912db1f0e08a`), then
+`slot-trace` with `conjunction-probe-v99`. No source change, no build,
+no train, no GPU read, no bar.
+
+Negatives first.
+
+- The question was wrong, and row 131 with it. TRAIN did write a
+  reply-anchored pointer on 315. Row 131 said `rf1` holds none on 315
+  and the draft card's note repeated it; that was read from the s
+  panels only, where no held row is read at all for a home reply. It is
+  corrected here and in a new note on the card; row 131 is not edited.
+- Two of three expectations failed. (1): on m2-reply512 the token after
+  the latest earlier stand of the reply's third id is the wanted id on
+  238 of 256 home rows and 162 of 256 job rows; I guessed home under
+  half and job over nine in ten. (2): on the failing home rows the
+  latest 315 is never within the last 20 tokens of the prompt (0 of 18).
+- The planned count did not answer the question. The answer came from
+  an added read, not in the plan: `slot-trace` of `rf1` and of `base`
+  on m2-reply512 and blind same, with the control place at the fourth
+  id.
+- Not read: why no held row is read for a home reply on the s panels
+  (228 and 196 replies answered by the ladder with 0 rows read); I take
+  it the reworded statement changes what the row is keyed on, and did
+  not check. Why 76 home rows' reply pointer names nothing in TRAIN's
+  wording. `rf3`, q and qs, a second seed.
+- The count compares tokens where the reader compares stand codes; the
+  floor is taken as the prompt's start.
+- Development panels read many times; no count here is a milestone
+  number. Same-lab work.
+
+Planned count: rows of 256 per role where the token after the latest
+earlier stand of the reply's third id is the wanted fourth id.
+
+| panel | home (315) | job (435) |
+|---|---|---|
+| m2-reply512 | 238 | 162 |
+| blind same | 256 | 162 |
+| third same | 238 | 162 |
+| blind s | 199 | 0 |
+| third s | 185 | 147 |
+
+Where it fails: home, a second home statement stands later (18 rows on
+m2-reply512 and third same, 19 on third s) or 315 stands nowhere (57 on
+blind s, 52 on third s). Job, on every panel 84 rows have a later 435
+within 13 tokens of the prompt's end followed by token 627, and 10 have
+no 435 (m2-reply512 and the same panels); on blind s 135 have no 435.
+Row 129's 199 on blind s is all home rows.
+
+Added read, not in the plan: what answers the fourth id in TRAIN's
+wording, `rf1` on m2-reply512 (blind same in brackets where it differs).
+
+| | home (315) | job (435) |
+|---|---|---|
+| answering row holds a reply-anchored pointer | 256 (254) of 256 | 250 of 256 |
+| a pointer answers | 180 | 98 (100) |
+| next answers | 76 | 0 |
+| copy answers | 0 | 158 (156) |
+
+On the 180 home rows the reply-anchored pointer is first in rank and
+names the wanted id; on the 76 it names nothing and next answers. The
+candidate (`base`) answers the home value by next on 256 of 256 and
+holds no reply-anchored pointer.
+
+On the s panels, `rf1`, replies departing at the fourth id: home 228
+(blind s) and 196 (third s), every one answered by the ladder with 0
+held rows read; job 256 and 134, a held row read on every one.
+
+The four lost rows of m2-reply512 (row 130), also from the added read:
+all four are home rows that are right at the fourth id and depart at
+the tenth or eleventh id (places 9 and 10), where a shared row's
+reply-anchored pointer, first in rank, names another id (3797 for 770
+and 770 for 3797).
+
+Expectations: (1) failed. (2) failed. (3) held: 199 of 256 home rows on
+blind s.
+
+What this says and does not: on home rows the pointer is written and
+used in TRAIN's wording. On s it cannot act, because the reader reads no
+held row at that place for a home reply. The gap on s home rows is in
+reaching the row, not in the pointer. Nothing here changes the draft
+card's ask.
