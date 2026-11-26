@@ -104,6 +104,63 @@ impl WindowCounts {
     }
 }
 
+/// The earlier windows a read may draw on, and how much each shares with the query window.
+///
+/// The owner's requirement is that a prediction reads back **every** earlier token, not a fixed
+/// window: candidates here are all earlier window positions, ranked by shared multiset mass. The
+/// index is exact set algebra at every step; no approximation enters the ranking.
+#[derive(Clone, Debug)]
+pub struct PrimeIndex {
+    window: usize,
+    windows: Vec<WindowCounts>,
+}
+
+impl PrimeIndex {
+    /// Count one window per end position. A document shorter than the window has no windows.
+    pub fn new(tokens: &[u32], window: usize, vocabulary: u32) -> Self {
+        let window = window.max(1);
+        let mut windows = Vec::with_capacity(tokens.len().saturating_sub(window - 1));
+        if tokens.len() >= window {
+            for end in (window - 1)..tokens.len() {
+                windows.push(WindowCounts::encode(&tokens[end + 1 - window..=end], vocabulary));
+            }
+        }
+        Self { window, windows }
+    }
+
+    pub fn len(&self) -> usize {
+        self.windows.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.windows.is_empty()
+    }
+
+    /// The windows ending before `at` that share the most tokens with the window ending at `at`.
+    ///
+    /// Causal by construction: only earlier end positions are considered. Ties go to the more recent
+    /// window, because a nearer repetition is the stronger evidence. Zero-mass windows are not
+    /// returned, so a query with no shared history reads nothing rather than something arbitrary.
+    pub fn rank(&self, at: usize, limit: usize) -> Vec<(usize, u64)> {
+        let Some(query) = self.windows.get(at) else {
+            return Vec::new();
+        };
+        let mut scored: Vec<(usize, u64)> = (0..at)
+            .filter_map(|end| {
+                let mass = query.shared_mass(&self.windows[end]);
+                (mass > 0).then_some((end, mass))
+            })
+            .collect();
+        scored.sort_by(|left, right| right.1.cmp(&left.1).then_with(|| right.0.cmp(&left.0)));
+        scored.truncate(limit);
+        scored
+    }
+
+    pub fn window(&self) -> usize {
+        self.window
+    }
+}
+
 /// The zeta phase of a token's prime in channel `k`: `gamma_k * ln p (mod 2 pi)`.
 ///
 /// `None` when the token has no prime in the first `primes` list or `k` is past the zero table.
@@ -154,6 +211,39 @@ mod tests {
         let tokens: Vec<u32> = (0..512).collect();
         let window = WindowCounts::encode(&tokens, 8192);
         assert_eq!(window.len(), 512);
+    }
+
+    #[test]
+    fn a_repeated_phrase_is_the_strongest_earlier_window() {
+        // The word pattern 1,2,3 appears at the start and again later; a query ending in it should
+        // read the earlier occurrence first.
+        let tokens: Vec<u32> = vec![
+            1, 2, 3, 7, 8, 9, 4, 5, 6, 1, 2, 3, 9, 9, 9,
+        ];
+        let index = PrimeIndex::new(&tokens, 3, 32);
+        // Window i ends at token i + window - 1, so the second 1,2,3 is window 9 and the first is 0.
+        let query = 9;
+        let ranked = index.rank(query, 3);
+        assert_eq!(ranked.first().map(|(end, _)| *end), Some(0), "first 1,2,3 is window 0");
+        assert_eq!(ranked.first().map(|(_, mass)| *mass), Some(3), "all three tokens shared");
+        // Causal: nothing at or after the query window is returned.
+        assert!(ranked.iter().all(|(end, _)| *end < query));
+    }
+
+    #[test]
+    fn counts_change_the_ranking_where_sets_would_tie() {
+        // The query has two 5s; a window with two 5s shares more than one with a single 5.
+        let tokens: Vec<u32> = vec![5, 5, 9, 5, 1, 5, 5, 2];
+        let index = PrimeIndex::new(&tokens, 4, 16);
+        let ranked = index.rank(index.len() - 1, 2);
+        // Mass counts every shared token: the 1 and the two 5s are three.
+        assert_eq!(ranked[0].1, 3, "one 1 and two 5s shared");
+        // Counts, not presence: a set intersection would score both of these the same.
+        let query = WindowCounts::encode(&[5, 5], 16);
+        let once = WindowCounts::encode(&[5], 16);
+        let twice = WindowCounts::encode(&[5, 5], 16);
+        assert_eq!(query.shared_mass(&once), 1);
+        assert_eq!(query.shared_mass(&twice), 2);
     }
 
     #[test]
