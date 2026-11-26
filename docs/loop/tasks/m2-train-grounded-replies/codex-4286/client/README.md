@@ -15,10 +15,16 @@ The files in this directory are staged together under the study's `client/method
 ```bash
 study=/mnt/plexpool/uor-r4-corpus/runs/20261126-codex-governor-noun-links
 methods="$study/client/methods-v6"
-bash "$methods/fixture-wick.sh" fixture-v6
+approved_gate_sha=dd4b15aee4246d1ccb364adc21c5d490a2fec8f6e1d5a60f4fa17f091037dcea
+version=1
+while [[ -e "$study/client/fixture-v$version" || -e "$study/client/capture-v$version" ||
+         -e "$study/client/writer-v$version" || -e "$study/client/writer-v$version-lease" ]]; do
+    version=$((version+1))
+done
+bash "$methods/fixture-wick.sh" "fixture-v$version"
 bash "$methods/run-wick.sh" capture "$study/gate-v1/summary.json" "$approved_gate_sha" \
-  "$study/device/score-v1/endpoints.jsonl" capture-v1
-bash "$methods/run-wick.sh" writer "$study/client/capture-v1" writer-v1
+  "$study/device/score-v2/endpoints.jsonl" "capture-v$version"
+bash "$methods/run-wick.sh" writer "$study/client/capture-v$version" "writer-v$version"
 ```
 
 The fixture reads previously sealed traces. It verifies an ordinary reply through EOS, same-prompt DEFER at cap, the explicit no-emission adapter, and the rejection of changed or empty visible text, a changed token ID and a changed source address. It also distinguishes a correct first-attempt or returned cap prefix from exact EOS.
