@@ -3600,3 +3600,87 @@ Expectations, my guesses:
    (5 in 10).
 5. The profiled total is within two tenths of the unprofiled one (7 in
    10).
+
+## A profile of the GPU train: result (2026-11-26)
+
+Source and plan commit `95d20f1fed87`. wick 4090, `runs/c447/gprof1`,
+`conjunction-probe-v106` 5676c369c6e2, train kernel 728397e908f3
+(unchanged from row 141). No read, no bar.
+
+Negatives first:
+
+- Three of my five guesses failed (2, 3 and 4 below). I expected the
+  cost to be by launch; it is by job, up to about one warp.
+- Why a level's time stops growing near 32 jobs is not measured. The
+  shape fits a warp of 32 threads running its jobs one after another
+  because they branch apart; that reading is mine and unproved. Times
+  inside a kernel are not split.
+- Nothing is faster. The profile says the in-order GPU train cannot
+  pass the host by packing alone (see the floor below).
+- One timing each on a shared GPU: `base` took 74,307 ms here and
+  81,950 ms in row 141, a tenth apart; the host control took 10,327
+  and 12,570 ms here against 6,748 and 8,465 ms there.
+- `level_counts` has no test. One seed, the development reader. `n2`
+  not profiled. Same-lab work.
+
+Check passed: built first time; 98 conjunction tests pass on wick;
+both readers still equal the host file (d00b5e4a1965, 813187f374b3)
+and the profiled second run writes the same bytes.
+
+Where the kernel time goes, first (unprofiled) run, milliseconds:
+
+| part | base | n2rf1 |
+|---|---|---|
+| forms (5 launches) | 120 | 120 |
+| second pass | 65,050 (8,679 levels) | 94,257 (8,679 levels) |
+| read for empty reads (1 launch, all 115,415 jobs) | 4 | 16 |
+| third pass | 9,133 (1,003 levels, 4,400 jobs) | 46,290 (1,720 levels, 10,612 jobs) |
+| all | 74,307 | 140,683 |
+
+Waiting after every level cost under one hundredth (74,673 and 141,077
+ms profiled).
+
+Levels of the second and third pass by job count, profiled run:
+
+| jobs in the level | base levels | base ms a level | n2rf1 levels | n2rf1 ms a level |
+|---|---|---|---|---|
+| 1 | 697 | 1.3 | 1,074 | 2.6 |
+| 2-3 | 3,598 | 3.1 | 3,796 | 5.4 |
+| 4-7 | 3,392 | 6.3 | 2,609 | 7.5 |
+| 8-15 | 313 | 6.9 | 1,027 | 26.3 |
+| 16-31 | 870 | 18.4 | 1,081 | 37.5 |
+| 32-63 | 376 | 26.1 | 376 | 35.8 |
+| 64-127 | 79 | 28.2 | 79 | 38.1 |
+| 128 and more | 357 | 30.0 | 357 | 39.0 |
+
+Second pass by eighths of its levels (1,085 levels each): the first
+eighth holds 77,861 of the 115,415 jobs and 28,655 ms (`base`) or
+38,747 ms (`n2rf1`); the last eighth holds 2,862 jobs and 2,612 or
+4,677 ms.
+
+What it says:
+
+- A level of one job takes 1.3 ms (`base`) or 2.6 ms (`n2rf1`). The
+  host writes a job in about 60 to 90 microseconds.
+- A level's time rises with its jobs up to 16-31, then stays near 30
+  ms (`base`) or 38 ms (`n2rf1`) however wide the level.
+- The floor: at the one-job price for every level, `base` would take
+  about 13 seconds (9,682 levels) and `n2rf1` about 27 seconds (10,399
+  levels), both above the host's train. The count of levels, which
+  the in-order rule fixes, is the floor.
+- One launch over all 115,415 jobs (the read for empty reads) takes 4
+  to 16 ms: the device is fast where jobs do not wait on each other.
+- On `n2rf1` the third pass is a third of the time: 27 ms a level
+  over 1,720 levels.
+
+Expectations:
+
+1. Held: both equal the host file; the profiled bytes are the first
+   run's.
+2. Failed: the second pass is 88 hundredths on `base` and 67 on
+   `n2rf1`.
+3. Failed, narrowly: levels of fewer than 16 jobs hold 48 hundredths
+   of the level time on `base` and 50 on `n2rf1`.
+4. Failed: a level's time grows 22 times (`base`) and 15 times
+   (`n2rf1`) from the narrowest bucket to the widest.
+5. Held: profiled within one hundredth of unprofiled.
