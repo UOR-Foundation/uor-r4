@@ -297,3 +297,16 @@ the value by a token at a fixed place before it; a statement worded
 otherwise is not read. This is the limit of the candidate that bears on
 any claim about replies grounded in what was told. Development panels.
 [claude]
+
+After the owner's "Trace s anchors" (row 128), no line above was
+changed. For the approver, not reviewed: the candidate's pointers anchor
+two places before the value, and on the s panels no token covers more
+than 85 rows of a role there. One place before the value a single token
+per role covers 455 of 512 on each s panel, and on third s it is the
+token the grammar's own openings end in. The reader's bounded search
+finds a pointer naming the wanted id on 119 of 493 (blind s) and 177 of
+471 (third s) departing replies. A pointer needs its anchor to stand in
+the question or the reply so far as well; on blind s that holds for a
+token near the value on 273 of 512 rows, which bounds this kind of read
+there. Why third s gives 177 where my count gives 461 is open.
+Development panels. [claude]

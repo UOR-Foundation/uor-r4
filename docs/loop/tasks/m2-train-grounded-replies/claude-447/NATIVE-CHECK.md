@@ -1972,3 +1972,81 @@ does; guesses 1 and 2 lean on that.
 Not covered: what the tokens are as text; whether TRAIN ever writes a
 pointer on such an anchor (no train is run); q and qs; one seed.
 Development panels read many times; no count here is a milestone number.
+
+## Tokens at a fixed place before the value on s: result (2026-11-25)
+
+Plan commit `6b18460592aafd6c0c911c746fe3d3f36b359656`. wick host,
+`runs/c447/sanchor1` (`fix.jq`, `sanchor.jq`, `ctx.jq` and their
+outputs), `slot-trace` of conjunction-probe-v97 `a719fd839857` on the
+candidate `d00b5e4a1965`, limit 48, control place 3. No source change,
+no build, no train, no GPU read, no bar.
+
+Check passed: the asked statement is found on 512 of 512 on all four
+panels; on blind same and third same the token 2 places before the
+value is 2097 on 256, 1541 on 240 and 2878 on 16.
+
+A. The panels alone. Rows of 512 covered by the most frequent token per
+asked role at each place before the value (and of those, the rows where
+that token stands once before the question):
+
+| place before the value | blind same | third same | blind s | third s |
+|---|---|---|---|---|
+| 1 | 496 (496) | 496 (472) | 455 (455) | 455 (351) |
+| 2 | 496 (496) | 496 (496) | 114 (114) | 115 (115) |
+| 3 | 480 (256) | 480 (256) | 58 (49) | 87 (87) |
+| 4 | 480 (16) | 480 (16) | 87 (14) | 113 (85) |
+
+- One place before the value a single token per role covers 455 of 512
+  on each s panel: on blind s token 450 on all 256 job rows and 315 on
+  199 home rows; on third s 435 on all 256 job rows and 315 on 199 home
+  rows. 435 and 315 are the tokens the grammar's own openings end in
+  (435 on 240 and 315 on 256 of the same panels); 450 is not.
+- Two places before, where the candidate's pointers anchor (1541, 2097),
+  no token covers more than 85 rows of a role on s.
+
+B. The reader's search on the replies that leave the reference (493 on
+blind s, 471 on third s). The search tries anchors among the last 16
+tokens before the reply's place and reads up to 4 ahead of the anchor's
+earlier stand:
+
+| | blind s | third s |
+|---|---|---|
+| a searched pointer names the wanted id | 119 | 177 |
+| its first anchor stands once | 64 | 130 |
+| its first anchor is 435, 268 or 315 | 11 | 62 |
+| most frequent first anchor and ahead | 340 ahead 4 on 28 | 435 ahead 1 on 62 |
+
+So on 374 of 493 and 294 of 471 departing replies no pointer within the
+search's bounds names the wanted id at all.
+
+An added read, not in the plan (`ctx.jq`): a pointer anchors on a token
+of the question or the reply so far and reads ahead of where that token
+stood before, so the token before the value helps only if it also
+stands there. The token one place before the value also stands in the
+question turn or the reply's first three ids on 209 of 512 (blind s),
+475 (third s), 496 and 496 (same panels). Some token within 4 places
+before the value does, with its latest earlier stand there, on 273
+(blind s), 461 (third s), 512 and 512.
+
+Reading: on the grammar's wording the question and the statement share
+tokens right before the value, and the pointer follows them. On blind s
+the shared tokens are gone on about half the rows (273 of 512), which
+bounds what any pointer of this kind can read there. On third s they are
+there on 461 rows by my count, yet the search finds a pointer on 177 of
+471 and the candidate is exact on 41. That difference is not explained
+by this read.
+
+Expectations: 1 held (third s 455, more than 400). 2 failed (blind s
+455, not fewer than 300: every blind job opening ends in token 450,
+which row 127's added read could not show because 450 is not a grammar
+ending). 3 failed (119 and 177, not more than 400). 4 failed (62 of
+177, not more than half).
+
+Not done: why the search finds a pointer on 177 of third s where my
+count gives 461 (the question turn and reply prefix are 18 to 25 tokens
+and the search looks back 16; the wide and narrow word match and the
+choice of the earlier stand were not read against the rows); whether
+TRAIN writes a pointer on 435 or 315 at 1 ahead, and whether the row
+ranking would use it; what the tokens are as text; q and qs; one seed.
+`ctx.jq` has no check of its own beyond the same panels giving 512.
+Development panels read many times; no count here is a milestone number.
