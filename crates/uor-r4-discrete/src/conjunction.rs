@@ -1203,9 +1203,9 @@ impl HeldRow {
                 matches!(entry, Entry::Pointer { .. } | Entry::Copy) && entry.name(at).is_none()
             })
     }
-    /// A token slot names `token` and was right at least as often as any
-    /// read of this row that names it here ([`Reads::named`]).
-    fn token_leads(&self, at: &Place, token: u32) -> bool {
+    /// How often this row's token slot for `token` was right, and how often
+    /// its most-right read that names `token` here was ([`Reads::named`]).
+    fn said(&self, at: &Place, token: u32) -> (u32, u32) {
         let mut own = 0u32;
         let mut read = 0u32;
         for slot in 0..MAX_SLOTS {
@@ -1222,7 +1222,7 @@ impl HeldRow {
                 }
             }
         }
-        own > 0 && own >= read
+        (own, read)
     }
     /// The place the first ranked copying slot, right at least `least`
     /// times, read `target` from.
@@ -1709,14 +1709,18 @@ impl History {
     /// goes on only while each token is read from the place after the last:
     /// a copy that jumps elsewhere starts a new run.
     /// `named`: the token stands as itself though it was read from a place
-    /// ([`Reads::named`]); the place is kept for the next read.
+    /// ([`Reads::named`]); the place is kept for the next read. A token
+    /// that carries a copied run on is part of the run whatever `named`
+    /// says, so the place a copy stops is read as before.
     fn push(&mut self, token: u32, source: Option<usize>, named: bool) {
         match source {
             None => self.symbols.push(token),
-            Some(_) if named => self.symbols.push(token),
             Some(place) => {
                 let follows = self.last.is_some_and(|last| last + 1 == place);
-                if !(self.copying() && follows) {
+                let run = self.copying() && follows;
+                if named && !run {
+                    self.symbols.push(token);
+                } else if !run {
                     self.symbols.push(Self::COPIED);
                 }
             }
@@ -3005,19 +3009,26 @@ impl Asked {
         let (own, _) = history.tails(at.ahead(), at.stand);
         let words = history.address(at.stand);
         let passes: &[bool] = if empty { &[true, false] } else { &[false] };
-        passes.iter().any(|&pass| {
-            forms.iter().any(|&form| {
+        // Counted over every row the place reads, so a row met once does
+        // not speak against the rows that have met many values.
+        let mut said = 0u64;
+        let mut read = 0u64;
+        for &pass in passes {
+            for &form in forms {
                 let key = HeldKey {
                     form,
                     history: words,
                     tail: own,
                     empty: pass,
                 };
-                self.rows
-                    .get(&key)
-                    .is_some_and(|row| row.token_leads(at, token))
-            })
-        })
+                if let Some(row) = self.rows.get(&key) {
+                    let (row_said, row_read) = row.said(at, token);
+                    said += u64::from(row_said);
+                    read += u64::from(row_read);
+                }
+            }
+        }
+        said > 0 && said >= read
     }
     /// Second pass: writes the TRAIN reply `tokens[start..end]` under every
     /// held form. False when the turn has no kept form.
@@ -5271,24 +5282,36 @@ mod tests {
             row.count[1] = read;
             row
         };
-        assert!(row(3, 3).token_leads(&at, 7));
-        assert!(row(3, 0).token_leads(&at, 7));
-        assert!(!row(2, 3).token_leads(&at, 7));
-        assert!(!row(0, 3).token_leads(&at, 7));
+        assert_eq!(row(3, 3).said(&at, 7), (3, 3));
+        assert_eq!(row(3, 0).said(&at, 7), (3, 0));
+        assert_eq!(row(2, 3).said(&at, 7), (2, 3));
+        assert_eq!(row(0, 3).said(&at, 7), (0, 3));
         // Another token's slot does not speak for this one.
-        assert!(!row(3, 0).token_leads(&at, 8));
+        assert_eq!(row(3, 0).said(&at, 8), (0, 0));
 
         // A fresh row takes the token and the read together, so a token
-        // said every time keeps pace with the read; one first said after
-        // the read was already right does not.
+        // said every time keeps pace with the read; one first met after
+        // the read was already right gains no token slot.
         let mut fresh = HeldRow::default();
         fresh.take(&at, 7, &mut None);
         fresh.take(&at, 7, &mut None);
-        assert!(fresh.token_leads(&at, 7));
+        assert_eq!(fresh.said(&at, 7), (2, 2));
         let mut late = HeldRow::default();
         late.entry[0] = Entry::Copy;
         late.count[0] = 2;
         late.take(&at, 7, &mut None);
-        assert!(!late.token_leads(&at, 7));
+        assert_eq!(late.said(&at, 7), (0, 3));
+
+        // A token that carries a copied run on stays in the run though it
+        // is named, so the reply so far after a value of two pieces is the
+        // one after a value of one.
+        let value = |second: bool| {
+            let mut history = reply([None, None, None], false);
+            history.push(40, Some(8), false);
+            history.push(41, Some(9), second);
+            history
+        };
+        assert_eq!(value(true).address(&stand), value(false).address(&stand));
+        assert!(value(true).copying());
     }
 }

@@ -3065,3 +3065,70 @@ Expectations:
 
 So the cost is not a wrong value or a missed row: the reply is read
 whole and then reads one id on instead of stopping.
+
+## The address arm that still stops: source, plan and expectations (2026-11-25, before any run on wick)
+
+After the owner's "Build stop fix". Row 137: every reply the address
+arm loses in TRAIN's wording has every id right and then reads one id
+on instead of stopping.
+
+A change from the fix as I worded it to the owner ("keep the stop row
+keyed by the copy"): read against the code, that would undo row 136's
+gain. On the s panels the reply's third id is not read from the
+prompt, so a row keyed by whether the id before was copied would again
+differ from the row TRAIN wrote. What is built instead aims at the
+same defect, my unmeasured reading of it: the rule called a value's
+token "named" where the row it was read in had met it once (a count of
+one against a read of one), so some TRAIN replies had value ids
+addressed as tokens and their stops were written where no read of an
+unseen value looks.
+
+Source (this commit), `crates/uor-r4-discrete/src/conjunction.rs`,
+the read choice `named` only (off by default; every reader saved
+without it reads as before):
+
+- A token that carries a copied run on (read from the place after the
+  last, while the reply so far ends in a copied run) is part of the
+  run whatever the rule says (`History::push`). So inside a value of
+  several ids, and at the place it stops, the reply so far is the one
+  TRAIN writes without the choice.
+- The rule counts over every row the place reads, not any one of them
+  (`Asked::named_here`, `HeldRow::said`): the token's slot counts
+  summed against the reads' counts summed. A row met once no longer
+  speaks against the rows that have met many values.
+- The unit test is extended. Laptop: 96 conjunction tests pass;
+  rustfmt clean.
+
+The readers `n` and `nrf1` of row 136 were trained under the earlier
+rule; a later binary reads them under this one. They are not read
+again here.
+
+Plan, wick host, `runs/c447/stop1`, binary `conjunction-probe-v103`
+built from this commit's source (`conjunction.rs` kept aside first as
+`.before-stop1`), no GPU train, no GPU read, no bar. Readers `base`
+(`precise,across`), `n2` (`precise,across,named`) and `n2rf1`
+(`precise,across,named,replyfirst1`), trained and read as row 136's
+were, on the thirteen development panels and the two stated-value
+swapped panels, split by role.
+
+Expectations, written before the run:
+
+1. `base` is byte-identical to `d00b5e4a1965` (nine in ten).
+2. `n2rf1` reads at least 505 of 512 on blind same and at least 508
+   on third same, where `nrf1` read 470 and 502 (five in ten).
+3. `n2rf1` keeps the gain: at least 150 on blind s and at least 300
+   on third s (six in ten).
+4. `n2rf1` reads 512 on both stated swapped panels (five in ten).
+5. m2-reply512 512, swapped and untold 0, q and qs unmoved on `n2rf1`
+   (seven in ten).
+
+Not covered and known limits: my reading of the defect is still not
+measured (no dump of the shared row's counts, TRAIN's writes not
+traced), so a pass shows the fix works, not that the reading is
+right; the pooled rule has no unit test of its own (the test covers
+the run rule and one row's counts); the rule is still read while
+TRAIN is writing; the free trainer's order independence and the saved
+bit are untested with the choice on; host only, flat tables refuse
+the choice, so no count can be a headline; `rf3`, a second seed and
+the sealed panels are not covered. Development panels read many
+times; no count here is a milestone number.
