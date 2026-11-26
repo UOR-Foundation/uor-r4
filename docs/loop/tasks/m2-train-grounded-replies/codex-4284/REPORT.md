@@ -1,0 +1,22 @@
+# What the harder training pairs changed
+
+Codex, 25 November 2026. The same geometric reader learned a training distinction the previous corpus could not test. On Wick it moved from 0 to 166 of 256 opposed TRAIN pairs with both source triples exactly correct. The training prompts held the later named source fixed while exchanging which earlier source the instruction made operative. Both fit repeats and the independent physical rescore agreed. The pooled D11 stayed at 120,810,965 bytes with the writer and four action banks fixed. [Research experiment #4283](https://github.com/UOR-Foundation/uor-r4/pull/4283)
+
+The 256 separate ordinary dialogues supplied first role and ending to isolate the learned scope. At the original addresses all 128 positive controls copied through EOS and all 128 exclusions matched the actual stock payload. Stock capped on 68 of them. Swapping the earlier addresses reversed all 256 decisions. The independent wording uses four whole families and 128 opposed pairs. All 16 bare historical dialogues passed in both arms.
+
+| Held measure | Starting reader | Refit |
+|---|---:|---:|
+| Original source triples | 32/256 | 24/256 |
+| Both source triples correct | 0/128 | 0/128 |
+| Both explicit actions correct | 40/128 | 16/128 |
+| False admissions | 44/128 | 32/128 |
+| Visible replies exact through EOS | 112/256 | 148/256 |
+| Both visible replies exact through EOS | 24/128 | 36/128 |
+| Both exact with explicit exclusion | 24/128 | 16/128 |
+| Retries | 148/256 | 136/256 |
+
+The refit removed 96 first token differences and introduced 60. Twelve remained at the same position. The first mismatches occurred at tokens 1, 10 and 11 in counts of 52, 28 and 28 before fitting and 36, 18 and 18 afterward. First and returned attempts had the same distribution. With the two true noun locations supplied to a source-ranking diagnostic, both fitted and starting readers got 64/128 held pairs oriented correctly. A third candidate beat both true orderings on 232/256 refit endpoints. Each of those had a stronger rival using the same heading. This identifies two outstanding decisions, finding the earlier noun occurrences and assigning their governing roles. Runtime integration remains in [draft #4139](https://github.com/UOR-Foundation/uor-r4/pull/4139). Both unassisted [M2](https://github.com/UOR-Foundation/uor-r4/issues/2030) bars remain open.
+
+The conditional source experiment replaced one 32-word integer projection with a signed transport from the outer ends of the noun’s sentence segment. Two repeated fits and the independent rescore agreed. On the same 256 TRAIN pairs the alternative moved from 0 to 110 complete exact pairs. On 128 separately authored reserve pairs, both representations selected zero complete pairs. All 128 distant-governor prompts gave the gold assignment and its direct exchange identical ordered feature points under both representations. In the other 128 prompts these two point triples were distinct, and all gold triples still lost to a lower-cost competitor. The alternate has source-rank measurements only.
+
+The next controlled test should bind an addressed governing phrase to each candidate noun before ranking, and supply phrase sites and noun sites separately to measure which part the geometric reader can recover. The current writer can already return the grounded controls through EOS.
