@@ -1,0 +1,301 @@
+{
+  "all": {
+    "cases": 256,
+    "baseline": {
+      "offered": 256,
+      "wins": 32,
+      "rank_one_ties": 0,
+      "highest_rank": {
+        "min": 1,
+        "median": 26.5,
+        "max": 72
+      },
+      "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+      "rival_minus_gold": {
+        "min": -152,
+        "median": -72,
+        "max": 16
+      },
+      "same_feature_alternatives": 0,
+      "false_take": 44,
+      "ranks": {
+        "outscored": 224,
+        "won": 32
+      }
+    },
+    "candidate": {
+      "offered": 256,
+      "wins": 24,
+      "rank_one_ties": 0,
+      "highest_rank": {
+        "min": 1,
+        "median": 22,
+        "max": 43
+      },
+      "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+      "rival_minus_gold": {
+        "min": -86,
+        "median": -40,
+        "max": 14
+      },
+      "same_feature_alternatives": 0,
+      "false_take": 32,
+      "ranks": {
+        "outscored": 232,
+        "won": 24
+      }
+    },
+    "gains": 8,
+    "losses": 16,
+    "changed_strict_rank": 226,
+    "changed_margin": 256,
+    "paired": {
+      "pairs": 128,
+      "baseline_both_addresses": 0,
+      "candidate_both_addresses": 0,
+      "baseline_both_polarities": 40,
+      "candidate_both_polarities": 16
+    }
+  },
+  "by_family": [
+    {
+      "family": "mailroom",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 33,
+            "median": 52,
+            "max": 72
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -152,
+            "median": -92,
+            "max": -80
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 0,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 8,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 1,
+            "median": 11,
+            "max": 31
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -86,
+            "median": -23,
+            "max": 14
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 0,
+          "ranks": {
+            "outscored": 56,
+            "won": 8
+          }
+        },
+        "gains": 8,
+        "losses": 0,
+        "changed_strict_rank": 64,
+        "changed_margin": 64,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 8,
+          "candidate_both_polarities": 16
+        }
+      }
+    },
+    {
+      "family": "reading-room",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 7,
+            "median": 11.5,
+            "max": 20
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -52,
+            "median": -36,
+            "max": -20
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 12,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 6,
+            "median": 20,
+            "max": 43
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -82,
+            "median": -50,
+            "max": -18
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 32,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 50,
+        "changed_margin": 64,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 0,
+          "candidate_both_polarities": 0
+        }
+      }
+    },
+    {
+      "family": "ticket-window",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 18,
+            "median": 29.5,
+            "max": 41
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -120,
+            "median": -92,
+            "max": -64
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 32,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 24,
+            "median": 34,
+            "max": 37
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -60,
+            "median": -50,
+            "max": -40
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 0,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 64,
+        "changed_margin": 64,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 0,
+          "candidate_both_polarities": 0
+        }
+      }
+    },
+    {
+      "family": "town-hall",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 32,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 1,
+            "median": 13,
+            "max": 35
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -96,
+            "median": -40,
+            "max": 16
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 0,
+          "ranks": {
+            "outscored": 32,
+            "won": 32
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 16,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 1,
+            "median": 7.5,
+            "max": 22
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -64,
+            "median": -31,
+            "max": 2
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 0,
+          "ranks": {
+            "outscored": 48,
+            "won": 16
+          }
+        },
+        "gains": 0,
+        "losses": 16,
+        "changed_strict_rank": 48,
+        "changed_margin": 64,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 32,
+          "candidate_both_polarities": 0
+        }
+      }
+    }
+  ]
+}

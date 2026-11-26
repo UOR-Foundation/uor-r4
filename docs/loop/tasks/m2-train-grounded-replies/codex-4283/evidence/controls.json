@@ -1,0 +1,183 @@
+{
+  "correct": {
+    "rows": 256,
+    "genuine_history": 256,
+    "exact_intervention_addresses": 256,
+    "supplied_grounded_expected": 128,
+    "supplied_grounded_exact": 128,
+    "supplied_grounded_first_exact": 128,
+    "supplied_defer_expected": 128,
+    "supplied_defer_stock_payload": 128,
+    "supplied_defer_stock_eos": 60,
+    "supplied_defer_stock_caps": 68,
+    "supplied_defer_stock_exhausted": 0,
+    "direction_failures": []
+  },
+  "swap": {
+    "rows": 256,
+    "genuine_history": 256,
+    "exact_intervention_addresses": 256,
+    "supplied_grounded_expected": 128,
+    "supplied_grounded_exact": 128,
+    "supplied_grounded_first_exact": 128,
+    "supplied_defer_expected": 128,
+    "supplied_defer_stock_payload": 128,
+    "supplied_defer_stock_eos": 68,
+    "supplied_defer_stock_caps": 60,
+    "supplied_defer_stock_exhausted": 0,
+    "direction_failures": []
+  },
+  "by_family": [
+    {
+      "arm": "correct",
+      "family": "mailroom",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 32,
+        "supplied_defer_stock_caps": 0,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "correct",
+      "family": "reading-room",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 0,
+        "supplied_defer_stock_caps": 32,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "correct",
+      "family": "ticket-window",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 12,
+        "supplied_defer_stock_caps": 20,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "correct",
+      "family": "town-hall",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 16,
+        "supplied_defer_stock_caps": 16,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "scope-swap",
+      "family": "mailroom",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 32,
+        "supplied_defer_stock_caps": 0,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "scope-swap",
+      "family": "reading-room",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 8,
+        "supplied_defer_stock_caps": 24,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "scope-swap",
+      "family": "ticket-window",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 12,
+        "supplied_defer_stock_caps": 20,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "scope-swap",
+      "family": "town-hall",
+      "metrics": {
+        "rows": 64,
+        "genuine_history": 64,
+        "exact_intervention_addresses": 64,
+        "supplied_grounded_expected": 32,
+        "supplied_grounded_exact": 32,
+        "supplied_grounded_first_exact": 32,
+        "supplied_defer_expected": 32,
+        "supplied_defer_stock_payload": 32,
+        "supplied_defer_stock_eos": 16,
+        "supplied_defer_stock_caps": 16,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    }
+  ],
+  "pairs": {
+    "rows": 256,
+    "both_act": 256,
+    "flipped": 256,
+    "held_action_fields": 256,
+    "history_equal": 256
+  }
+}
