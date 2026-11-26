@@ -308,6 +308,10 @@ pub struct LongConfig {
     /// learned weights. Left out of `config.json` when false.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub harmonic_mix: bool,
+    /// When non-zero, harmonic mixing uses a filtered transform that passes this many frequencies and
+    /// attenuates the rest, instead of the raw spectrum. Left out of `config.json` when zero.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_band: usize,
     /// Anchored writer ports (claude-290): the shared table's two port blocks hold exactly the
     /// roots of each token's own cell, set at build and after every main step, and their
     /// gradient is masked before it ([`WriterAnchor`]). Left out of `config.json` when false.
@@ -1698,6 +1702,10 @@ fn is_six_layers(n: &usize) -> bool {
 }
 
 /// `kept_cells` at the sheet's eight ([`LongConfig::kept_cells`]).
+fn is_zero_usize(n: &usize) -> bool {
+    *n == 0
+}
+
 fn is_sheet_kept_cells(n: &usize) -> bool {
     *n == hs::SHEET_KEPT_CELLS
 }

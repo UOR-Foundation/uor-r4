@@ -17,11 +17,21 @@ thread_local! {
     /// than a config field: the stack's forward sees `StackConfig`, and the trainer's `LongConfig`
     /// owns this flag, exactly as the address memory and prompt register are set.
     static HARMONIC_MIX_ON: Cell<bool> = const { Cell::new(false) };
+    /// When non-zero, the forward uses `banded_delta` with this many frequencies passed at 1.0.
+    static HARMONIC_BAND: Cell<usize> = const { Cell::new(0) };
 }
 
 /// Set by the trainer before a forward; off by default.
 pub fn set_harmonic_mix(on: bool) {
     HARMONIC_MIX_ON.with(|flag| flag.set(on));
+}
+
+pub fn set_harmonic_band(keep: usize) {
+    HARMONIC_BAND.with(|band| band.set(keep));
+}
+
+pub fn harmonic_band() -> usize {
+    HARMONIC_BAND.with(Cell::get)
 }
 
 pub fn harmonic_mix_enabled() -> bool {
@@ -141,6 +151,32 @@ pub fn fnet_mix(x: &Tensor) -> Result<Tensor> {
     let (re, _) = fft_time(&x, &zero)?;
     re.narrow(1, 0, time)?
         .affine(1.0 / (padded as f64).sqrt(), 0.0)
+}
+
+/// A filtered transform: pad, transform, scale bands, inverse, crop, scale by `alpha`.
+///
+/// This is the Hyena shape rather than FNet's: the spectrum is not returned, it is filtered and
+/// inverted, so a flat band is exactly the identity and the operator is a convolution along time.
+/// `keep` frequencies pass at 1.0 and the rest are attenuated to 0.1, which is a learned-filter stand-in
+/// for the screening run.
+pub fn banded_delta(x: &Tensor, alpha: f64, keep: usize) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    let padded = time.next_power_of_two();
+    let scale = row_rms(x)?;
+    let normalised = x.broadcast_div(&scale)?;
+    let padded_x = if padded == time {
+        normalised
+    } else {
+        let pad = Tensor::zeros((batch, padded - time, width), DType::F32, x.device())?;
+        Tensor::cat(&[&normalised, &pad], 1)?
+    };
+    let band: Vec<f32> = (0..=padded / 2)
+        .map(|k| if k <= keep { 1.0 } else { 0.1 })
+        .collect();
+    let (gain_re, gain_im) = real_gains(&band, padded, width, x.device())?;
+    let mixed = harmonic_mix(&padded_x, &gain_re, &gain_im)?;
+    let cropped = mixed.narrow(1, 0, time)?;
+    cropped.broadcast_mul(&scale)?.affine(alpha, 0.0)
 }
 
 /// Per-position RMS over the width axis, floored so a zero row cannot divide by zero.
