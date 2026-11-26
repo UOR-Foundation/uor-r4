@@ -2403,3 +2403,43 @@ so the pointer it wrote names nothing there. My guess, not read: in
 TRAIN the home turns raised no error that a 315-anchored pointer was
 tried for, since a pointer is written only on an error. Nothing here
 changes the draft card's ask.
+
+## Why TRAIN wrote no reply-anchored pointer on 315: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace TRAIN on 315". Row 131: `rf1` holds a
+reply-anchored pointer only on token 435 (job), never on 315 (home).
+
+Code read first (`HeldRow::take`, `pointer_source`, no change). A row
+gains pointers only when no slot of it names the target, and then only
+the first three tried that read the target right. A reply-anchored
+pointer at 1 ahead reads the token after the latest earlier stand of
+the reply's last id. So TRAIN writes one on 315 only where the token
+after the latest earlier 315 is the wanted value.
+
+Plan, wick host, no source change, no build, no train, no GPU read, no
+bar. No TRAIN trace exists and I add none: a jq count over panels in
+TRAIN's wording (m2-reply512, blind same, third same) and over the two s
+panels, split by the reply's third id (435 job, 315 home). Per row, at
+the fourth id: does the token after the latest earlier stand of the
+reply's third id equal the wanted id; if not, which token stands there
+and how far that stand is from the prompt's end.
+
+Expectations, written before the read:
+
+1. On m2-reply512 the count is more than 9 in 10 of the job rows and
+   fewer than half of the home rows (six in ten).
+2. On the home rows where it fails, the latest 315 stands within the
+   last 20 tokens of the prompt on more than half: the question says
+   315 again after the statement (five in ten).
+3. On blind s more than 150 of the 256 home rows have it right: row
+   129's 199 was mostly home rows, which `rf1` could read had TRAIN
+   written the pointer (five in ten).
+
+Not covered: TRAIN's own tokens (the count is over development panels
+in the same wording, not the 60000 TRAIN replies); the reader compares
+stand codes and the word before the value where my count compares
+tokens (row 129's rebuild agreed 450 of 450 with this simplification,
+for question anchors); the place's floor is taken as the prompt's
+start; wide pointers; whether the row already named the target; q and
+qs; a second seed. Development panels read many times; no count here is
+a milestone number.
