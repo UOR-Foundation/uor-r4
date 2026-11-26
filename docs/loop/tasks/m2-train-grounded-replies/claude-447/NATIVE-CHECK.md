@@ -4098,3 +4098,79 @@ Expectations, my guesses:
 6. The 20 lost on m2-reply512 all depart by one slot (4 in 10).
 
 If 1 fails for a reader on a panel, nothing from that trace is quoted.
+
+## Which prompts the settled order-free reader loses: result (2026-11-26)
+
+Plan commit `482b36c10796`. wick host, `runs/c447/settled1`,
+`conjunction-probe-v108` 8df5509f6999 as built; in-order `n2rf1`
+813187f374b3 against the settled order-free reader 7bd64339a330. No
+build, no train, no GPU. No bar.
+
+Negatives first:
+
+- This says where and by which slot, not why. At the fourth id of the
+  reply the settled order-free reader names another id than the
+  in-order reader does, from a different slot. Why the order-free
+  train leaves that slot ahead in those rows is not traced: the
+  train's counts were not read.
+- Nothing is gained anywhere. On no panel is a prompt exact for the
+  order-free reader and not for the in-order one. The order-free
+  reader's exact prompts are a subset of the in-order reader's on all
+  five panels.
+- Equal counts on blind s (199 and 199) do not mean equal readers: of
+  the 313 prompts neither gets exact, only 28 leave the reference at
+  the same place with the same id. On third s it is 58 of 130.
+- Which question forms or values the lost prompts share is not read;
+  their indexes fall in runs of every second prompt, which points at
+  the panel's groups, and no group was looked up.
+- One seed, development panels read many times, same-lab work. Ids and
+  counts only.
+
+Check first: the trace's exact count equals the GPU read's on all ten
+(in-order 512, 512, 199, 512, 382; order-free 492, 512, 199, 506,
+304).
+
+By prompt, of 512:
+
+| panel | exact in both | lost | gained | exact in neither |
+|---|---|---|---|---|
+| m2-reply512 | 492 | 20 | 0 | 0 |
+| blind same | 512 | 0 | 0 | 0 |
+| blind s | 199 | 0 | 0 | 313 |
+| third same | 506 | 6 | 0 | 0 |
+| third s | 304 | 78 | 0 | 130 |
+
+The lost, where the order-free reply departs and what named the wrong
+id there, with the slot of the in-order reader that names the right id
+at that place (from a second trace of it with that control place):
+
+| panel | lost | depart at the fourth id | order-free names the wrong id by | in-order names the right id by |
+|---|---|---|---|---|
+| m2-reply512 | 20 | 18 | pointer 18 (own row); ladder 2, at the seventh and sixteenth id, no row read | next 18 |
+| third same | 6 | 6 | pointer 6 (own row) | next 6 |
+| third s | 78 | 77 | token 76, pointer 1; next 1 at the fifth id (shared row) | pointer 67, copy 10 |
+
+In all 104 lost replies the wanted id stands in the prompt. On
+m2-reply512 and third same the wanted id is held in the answering row
+(24 of 24 at the fourth id) and a pointer, the copy and the next slot
+all name it; the order-free reader reads a pointer slot of that row
+that names another id. On third s the wanted id is in another row than
+the one that answers (77 of 78), a pointer names it in 28 and the copy
+in 10, and the order-free reader names a token instead. Every third s
+loss is in the pass for an empty read.
+
+Expectations:
+
+1. Held: the trace's exact counts equal the GPU read's on all ten.
+2. Held: third s loses 78 and gains none.
+3. Held: the same 199 prompts are exact on blind s in both.
+4. Held: 77 of 78 on third s depart at one place, the fourth id.
+5. Held: token 76 and pointer 1 on third s, ladder none.
+6. Failed: on m2-reply512 a pointer names 18 and the ladder 2.
+
+So the gap is one place and two patterns: on told-as-trained prompts
+(m2-reply512, third same) a pointer slot stands ahead of the next slot
+in the row that answers the fourth id; on third s a named token stands
+where the in-order reader holds a pointer or a copy. Both are the
+settled rows of the order-free rule; the pass count and the kernel are
+closed as causes (rows 144 and 145).
