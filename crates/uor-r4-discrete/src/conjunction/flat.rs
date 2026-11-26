@@ -542,6 +542,7 @@ mod tests {
         across: true,
         agree: false,
         stay: false,
+        named: false,
     };
 
     /// Every form and every saved row is found at its own index by the

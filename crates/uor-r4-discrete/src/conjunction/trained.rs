@@ -36,6 +36,7 @@ pub const READS: Reads = Reads {
     across: true,
     agree: false,
     stay: false,
+    named: false,
 };
 
 /// Replies: runs of adjacent TRAIN targets, as `[start, end)`.

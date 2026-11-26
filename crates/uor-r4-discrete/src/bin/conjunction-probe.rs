@@ -985,6 +985,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "across" => reads.across = true,
                 "agree" => reads.agree = true,
                 "stay" => reads.stay = true,
+                "named" => reads.named = true,
                 "free" => update = conjunction::free::Update::Free { passes: 1 },
                 "free2" => update = conjunction::free::Update::Free { passes: 2 },
                 "free3" => update = conjunction::free::Update::Free { passes: 3 },

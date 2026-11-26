@@ -178,7 +178,9 @@ impl Asked {
                 Some((named, _, _)) if named.token == target => named.source,
                 _ => written,
             };
-            history.push(target, cursor);
+            let as_token =
+                cursor.is_some() && self.named_here(&job.forms, &history, &at, empty, target);
+            history.push(target, cursor, as_token);
         }
     }
 

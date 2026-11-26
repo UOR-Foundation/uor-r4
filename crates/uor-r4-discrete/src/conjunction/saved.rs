@@ -633,7 +633,8 @@ impl Reader {
                     | u32::from(reads.tail_row) << 2
                     | u32::from(reads.across) << 3
                     | u32::from(reads.agree) << 4
-                    | u32::from(reads.stay) << 5,
+                    | u32::from(reads.stay) << 5
+                    | u32::from(reads.named) << 6,
             );
         }
         if let Some(digest) = self.asked.trunk_digest() {
@@ -835,7 +836,7 @@ impl Reader {
         }
         if ranked {
             let bits = input.u32()?;
-            if (bits == 0 && !keyed) || bits > 63 {
+            if (bits == 0 && !keyed) || bits > 127 {
                 return Err(invalid("unknown read choices"));
             }
             asked = asked.with_reads(Reads {
@@ -845,6 +846,7 @@ impl Reader {
                 across: bits & 8 != 0,
                 agree: bits & 16 != 0,
                 stay: bits & 32 != 0,
+                named: bits & 64 != 0,
             });
         }
         if let Some(trunk) = trunk {
@@ -2303,6 +2305,7 @@ mod tests {
                 across: bits & 8 != 0,
                 agree: bits & 16 != 0,
                 stay: false,
+                named: false,
             };
             let (reader, _) = train(reads)?;
             assert_eq!(reader.reply(&prompt, 8), vec![50, dot, eos], "{reads:?}");

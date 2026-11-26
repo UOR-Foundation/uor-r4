@@ -2835,3 +2835,73 @@ the id is right, and the reply so far then has an address TRAIN never
 wrote. The job reply's third id is named by a token slot on 172 rows
 in TRAIN's wording too, so job rows for that address exist. Nothing
 here changes the draft card's ask.
+
+## An arm whose row address ignores whether a fixed reply id was copied: source, plan and expectations (2026-11-25, before any run on wick)
+
+After the owner's "Build address arm". Rows 133 to 135: on the s
+panels a home reply reads no held row at the fourth id because the
+reworded statement no longer holds the reply's second and third id
+side by side, so the third id (315) is named by a token slot and not
+read from the prompt, and the reply so far then has an address TRAIN
+never wrote (TRAIN's has the id as part of a copied run).
+
+Source (this commit), `crates/uor-r4-discrete`:
+
+- A read choice `named` (`Reads::named`, saved as bit 64, probe choice
+  `named`; off by default, so every saved reader reads as before). A
+  reply id read from a place stands in the reply so far as its own
+  token, not as a copied run, where a row the place reads under its own
+  tail holds a token slot for that id that was right at least as often
+  as any read of that row that names it (`HeldRow::token_leads`,
+  `Asked::named_here`). The place it was read from is still carried to
+  the next read. The rule is a comparison of two counts the row already
+  holds: a fresh row takes the token and its reads together, so an id
+  the reply says every time keeps pace with the read; a value's token
+  slots split their counts and fall behind it, so a value still stands
+  as a copied run and its rows stay free of the name.
+- Applied at the five places the reply so far is extended (TRAIN's
+  write, the greedy reply, the two traced replies, the free trainer).
+- No change to what a row takes or how slots rank. Flat tables refuse
+  the choice as they refuse every read choice but `precise,across`.
+- One unit test (`a_named_id_is_addressed_as_its_token`). Laptop: 96
+  conjunction tests pass; rustfmt clean on the changed files.
+
+Plan, wick host, `runs/c447/named1`, binary `conjunction-probe-v102`
+built from this commit's source (changed files kept aside first as
+`.before-named1`), no GPU train, no GPU read, no bar. Three readers
+trained as row 130's arms were (`reader-save … 4096 192 48 0 1 8 - 1 -
+pair open CHOICES frame+frame/hwarq:KEY`):
+
+- `base`: `precise,across` (must be the bytes `d00b5e4a1965`).
+- `n`: `precise,across,named`.
+- `nrf1`: `precise,across,named,replyfirst1`.
+
+Each read with `reader-replies` on the thirteen development panels and
+the two stated-value swapped panels, exact of 512, and split by role
+(home where the reference's third id is 315) with jq where the split
+sums to the reader's own count.
+
+Expectations, written before the run:
+
+1. `base` is byte-identical to `d00b5e4a1965` (nine in ten).
+2. `n` reads at least 500 of 512 on m2-reply512 and on blind same and
+   third same (six in ten).
+3. `n` reads more than 60 of 512 on blind s, where base reads 19 (five
+   in ten); the gain is on home rows.
+4. `nrf1` reads more than 150 on third s, where `rf1` reads 150 (five
+   in ten).
+5. Swapped and untold stay at 0 exact on both arms, and the stated
+   swapped panels at 512 on `n` (six in ten).
+6. q and qs move by fewer than 6 on either set (six in ten).
+
+Not covered and known limits: the rule is read while TRAIN is still
+writing, so a row's first reply is addressed by counts of one and a
+value's first sight is addressed as its token (its later rows are
+written under an address nothing reads); in the free trainer this can
+make the rows depend on the order of the replies, which no test
+checks with the choice on; the saved bit has no round-trip test; a
+held address matching does not mean the fourth id's read finds the
+value in the reworded statement; no GPU train or read (flat tables
+refuse the choice), so no count here can be a headline; `rf3`, a
+second seed and the sealed panels are not covered. Development panels
+read many times; no count here is a milestone number.
