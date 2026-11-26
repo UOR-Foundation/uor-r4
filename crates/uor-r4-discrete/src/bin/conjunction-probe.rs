@@ -2470,10 +2470,6 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "host_ladder_steps": host_ladder_steps,
         "gpu_ladder_steps": gpu_ladder_steps,
         "control_prompts_differ_with_pair_trust_swapped": swapped_differs,
-        "reads_named": flat.named,
-        "control_prompts_differ_with_the_named_mark_off": named_off_differs,
-        "flat_slots_anchored_on_the_reply": reply_anchored,
-        "control_prompts_differ_with_reply_anchors_counted_from_the_question": reply_anchor_moved_differs,
         "trunk_keys": trunk_keys,
         "ladder_alone": serde_json::json!({
             "prompts_read_on_the_gpu": ladder_read,
@@ -2496,6 +2492,16 @@ fn reader_gpu(args: &[String]) -> Result<(), String> {
         "host_ms": host_ms,
         "gpu_ms_with_context_and_table_load": gpu_ms,
         "gpu_kernel_micros": kernel_micros,
+    });
+    // The named choice and the pointers anchored on the reply, each with its
+    // control; set after the report is built, which is as deep as the macro
+    // that builds it expands.
+    let mut report = report;
+    report["named_read"] = serde_json::json!({
+        "reads_named": flat.named,
+        "control_prompts_differ_with_the_named_mark_off": named_off_differs,
+        "flat_slots_anchored_on_the_reply": reply_anchored,
+        "control_prompts_differ_with_reply_anchors_counted_from_the_question": reply_anchor_moved_differs,
     });
     std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
     println!("{report}");
