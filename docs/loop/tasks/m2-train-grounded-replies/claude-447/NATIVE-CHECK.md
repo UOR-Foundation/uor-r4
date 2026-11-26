@@ -4928,3 +4928,56 @@ Expectations, my guesses:
 
 If 1 fails, the source change moved the reader with the choice off and
 nothing else here is read.
+
+## A read that goes on with the copied run: result (2026-11-27)
+
+Source and plan commit `f2f680e7c143`. wick 4090, `runs/c447/carry1`,
+`conjunction-probe-v113` dad50bcc14f1; crate cuda tests 101 pass. Seed
+1, the `n2rf1` choices (`precise,across,named,replyfirst1`). No bar.
+
+Negatives first:
+
+- Only the wider rule is tested. The narrow one, a next-token slot the
+  row holds ranked before a pointer, is not.
+- The gain is the two replies row 151 traced, on the panel where they
+  were found. The other fourteen panels do not move for either arm: no
+  gain and no loss there.
+- The choice changes what the train writes as well as how it is read.
+  Beyond the saved choice bit, 184 bytes of the order-free reader and
+  72 of the in-order reader differ from the files without it; the held
+  row counts are the same. Which rows changed is not read.
+- At place 5 of reply 275 the reader still names 322 by the pointer.
+  The slot is unchanged; only the place the id is read from moved.
+- One seed, development panels read many times, same-lab work. No
+  milestone number is changed.
+
+All five guesses held. With carry off the host save is 1bb90b8679fc
+again, so the source change does not move the existing reader.
+
+GPU: for all three arms the GPU-written reader is the host file, is the
+same on a second run, and the GPU read equals the host read on every
+panel (0 prompts differ). For both order-free arms the reversed control
+writes the same file.
+
+| arm | reader | m2-reply512 | blind s | third s | blind q | blind qs | third q | third qs |
+|---|---|---|---|---|---|---|---|---|
+| `readfree4` | 1bb90b8679fc | 510 | 199 | 382 | 76 | 11 | 16 | 1 |
+| `readfree4,carry` | a9a7a8102a08 | **512** | 199 | 382 | 76 | 11 | 16 | 1 |
+| in-order (`runs/c447/gpun2`) | 813187f374b3 | 512 | 199 | 382 | 76 | 11 | 16 | 1 |
+| in-order, carry | f53a9ff16d1a | 512 | 199 | 382 | 76 | 11 | 16 | 1 |
+
+On every arm: blind and third same and stated 512, swapped and untold
+0. The order-free reader with carry now gives the in-order reader's
+count on all fifteen panels.
+
+Train time on the 4090: kernel 1,998 ms (`readfree4`), 2,012 ms
+(`readfree4,carry`), 141,386 ms (in-order, carry); host 24.6 s, 19.3 s
+and 8.2 s.
+
+Walk trace of the `readfree4,carry` reader on m2-reply512 rows 275,
+283, 274 and 276: the reader departs from the reference nowhere, and
+every train walk has the reader's history at every place. At place 5
+of reply 275 and place 14 of reply 283 the reader still reads 322 by a
+pointer, but from the place after the last copied one, so the next
+place stands under [617, 2097, 315, 4096] (142,618 rows) and is
+answered.
