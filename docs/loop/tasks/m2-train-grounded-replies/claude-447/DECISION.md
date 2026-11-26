@@ -285,3 +285,15 @@ it was not told, where saying nothing of the kind would be the honest
 reply. That is a behaviour to weigh, not a count in this card's bar. The
 gaps that stand are unchanged: 60 of 1,024 on s and 104 of 2,048 on q
 and qs. Development panels. [claude]
+
+After the owner's "Work on s panels" (row 127), no line above was
+changed. For the approver, not reviewed: on the s panels, where both
+statements are in other words and the value is still stated, the
+candidate gives the same fixed reply it gives with the statement left
+out on 490 of 512 (blind) and 436 of 512 (third). Its 19 and 41 exact
+replies all fall under the three reworded openings that end in the same
+two tokens as a grammar opening of the same role. The candidate reads
+the value by a token at a fixed place before it; a statement worded
+otherwise is not read. This is the limit of the candidate that bears on
+any claim about replies grounded in what was told. Development panels.
+[claude]

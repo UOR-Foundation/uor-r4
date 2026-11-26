@@ -1867,3 +1867,64 @@ Expectations, written before the read:
 Not covered: what the tokens are as text; the q and qs panels; a trace
 of the slots on s (row 117 has one); any trained arm or fix; one seed.
 Development panels read many times; no count here is a milestone number.
+
+## What the candidate says on the s panels: result (2026-11-25)
+
+Plan commit `b076396b53e093b8d08665b30853ffb8aca92e11`. wick host, jq
+only (`runs/c447/stated1/s.jq`, outputs `s.blind.out`, `s.third.out`),
+the candidate's saved replies `runs/c447/wide1/base.*-s.json`
+(`d00b5e4a1965`), no source change, no build, no reader read, no bar.
+
+Check passed: 512 replies aligned with 512 rows on each panel; exact
+repeats 19 (blind s) and 41 (third s).
+
+| of 512 | blind s | third s |
+|---|---|---|
+| exact | 19 | 41 |
+| equal to the row's untold reply | 490 | 436 |
+| neither | 3 | 35 |
+| neither, fourth id stands in the prompt | 3 | 35 |
+| neither, first three ids right | 3 | 10 |
+| distinct replies | 25 | 66 |
+
+- On s the candidate gives, row for row, the reply it gives when the
+  asked statement is left out: 490 and 436 of 512. The value stands in
+  the prompt and is not read.
+- The exact replies fall under single openings. Blind s: all 19 under
+  home opening 0 (asked home, 28 or 29 rows of the panel). Third s: 23
+  under job opening 6 and 18 under home opening 0 (28 or 29 rows each).
+  No exact reply under any other of the 18 openings on either level.
+- Tokens before the question turn: blind s 1541 on 0, 2097 on 57, 349 on
+  57, 463 on 57; third s 1541 on 114, 2097 on 114, 349 on 86, 463 on 0.
+
+An added read, not in the plan: each new opening against the grammar's
+openings of the same role, by the longest shared ending. The three
+openings that hold every exact reply are the only three whose last two
+tokens are the last two of a grammar opening of the same role (blind
+home 0 and third home 0 end as the grammar's home openings do, with
+2097 second from the end; third job 6 ends as the grammar's first job
+opening does, with 1541 second from the end). Every other new opening
+shares at most its last token. Five other openings hold one of the
+anchor tokens at another place (blind home 1 holds 463, blind home 5
+holds 349, third job 2 holds 349, third job 5 holds 1541, third home 6
+holds 2097) and none of them has an exact reply.
+
+So the candidate reads the value by a token standing at a fixed place
+before it. Where a reworded statement keeps that token at that place the
+value is read (19 of 28 or 29, 23 and 18 of 28 or 29); where the token
+is gone or stands elsewhere the row gives its fixed reply. This agrees
+with row 125 (the wanted id stands 2 places after the anchor) and is the
+gap a statement in other words opens.
+
+Expectations: 1 held (490 and 436, more than 300). 2 held (3 and 35,
+fewer than 150). 3 held (one opening on blind s, two on third s). 4 held
+on blind s (0 and 57) and failed on third s (114 and 114, not fewer
+than 100).
+
+Not done: why 9 or 10 rows under a kept ending are still not exact; the
+35 third s replies that are neither (their fourth id is in the prompt,
+which value it is was not read); whether any token of a reworded
+statement stands at a fixed place before the value on every row (the
+searched pointers of `slot-trace` on s would say); q and qs; what the
+tokens are as text; no arm trained and no fix proposed; one seed.
+Development panels read many times; no count here is a milestone number.
