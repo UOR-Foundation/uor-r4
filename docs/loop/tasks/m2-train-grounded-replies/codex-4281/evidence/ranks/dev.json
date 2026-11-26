@@ -1,0 +1,544 @@
+{
+  "all": {
+    "cases": 512,
+    "baseline": {
+      "offered": 512,
+      "wins": 24,
+      "rank_one_ties": 24,
+      "highest_rank": {
+        "min": 1,
+        "median": 10,
+        "max": 32
+      },
+      "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+      "rival_minus_gold": {
+        "min": -136,
+        "median": -36,
+        "max": 16
+      },
+      "same_feature_alternatives": 0,
+      "false_take": 120,
+      "ranks": {
+        "outscored": 464,
+        "tied_at_best": 24,
+        "won": 24
+      }
+    },
+    "candidate": {
+      "offered": 512,
+      "wins": 24,
+      "rank_one_ties": 24,
+      "highest_rank": {
+        "min": 1,
+        "median": 10,
+        "max": 32
+      },
+      "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+      "rival_minus_gold": {
+        "min": -136,
+        "median": -36,
+        "max": 16
+      },
+      "same_feature_alternatives": 0,
+      "false_take": 120,
+      "ranks": {
+        "outscored": 464,
+        "tied_at_best": 24,
+        "won": 24
+      }
+    },
+    "gains": 0,
+    "losses": 0,
+    "changed_strict_rank": 0,
+    "changed_margin": 0,
+    "paired": {
+      "pairs": 256,
+      "baseline_both_addresses": 8,
+      "candidate_both_addresses": 8,
+      "baseline_both_polarities": 56,
+      "candidate_both_polarities": 56
+    }
+  },
+  "by_family": [
+    {
+      "family": "binding-desk",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 8,
+          "highest_rank": {
+            "min": 1,
+            "median": 10,
+            "max": 26
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -84,
+            "median": -36,
+            "max": 0
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 24,
+          "ranks": {
+            "outscored": 56,
+            "tied_at_best": 8
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 8,
+          "highest_rank": {
+            "min": 1,
+            "median": 10,
+            "max": 26
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -84,
+            "median": -36,
+            "max": 0
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 24,
+          "ranks": {
+            "outscored": 56,
+            "tied_at_best": 8
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 0,
+          "candidate_both_polarities": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 4,
+            "median": 19.5,
+            "max": 31
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -100,
+            "median": -62,
+            "max": -24
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 4,
+            "median": 19.5,
+            "max": 31
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -100,
+            "median": -62,
+            "max": -24
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 0,
+          "candidate_both_polarities": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 9,
+            "max": 29
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -96,
+            "median": -38,
+            "max": -8
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 9,
+            "max": 29
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -96,
+            "median": -38,
+            "max": -8
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 8,
+          "candidate_both_polarities": 8
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 3,
+            "median": 12,
+            "max": 16
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -68,
+            "median": -38,
+            "max": -20
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 8,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 3,
+            "median": 12,
+            "max": 16
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -68,
+            "median": -38,
+            "max": -20
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 8,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 8,
+          "candidate_both_polarities": 8
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 24,
+          "rank_one_ties": 8,
+          "highest_rank": {
+            "min": 1,
+            "median": 9,
+            "max": 27
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -88,
+            "median": -28,
+            "max": 16
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 8,
+          "ranks": {
+            "outscored": 32,
+            "tied_at_best": 8,
+            "won": 24
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 24,
+          "rank_one_ties": 8,
+          "highest_rank": {
+            "min": 1,
+            "median": 9,
+            "max": 27
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -88,
+            "median": -28,
+            "max": 16
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 8,
+          "ranks": {
+            "outscored": 32,
+            "tied_at_best": 8,
+            "won": 24
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 8,
+          "candidate_both_addresses": 8,
+          "baseline_both_polarities": 8,
+          "candidate_both_polarities": 8
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 8,
+          "highest_rank": {
+            "min": 1,
+            "median": 3.5,
+            "max": 15
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -84,
+            "median": -28,
+            "max": 0
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 56,
+            "tied_at_best": 8
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 8,
+          "highest_rank": {
+            "min": 1,
+            "median": 3.5,
+            "max": 15
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -84,
+            "median": -28,
+            "max": 0
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 56,
+            "tied_at_best": 8
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 8,
+          "candidate_both_polarities": 8
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 13.5,
+            "max": 32
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -136,
+            "median": -42,
+            "max": -20
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 13.5,
+            "max": 32
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -136,
+            "median": -42,
+            "max": -20
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 8,
+          "candidate_both_polarities": 8
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "statistics": {
+        "cases": 64,
+        "baseline": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 5.5,
+            "max": 16
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -56,
+            "median": -22,
+            "max": -16
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "candidate": {
+          "offered": 64,
+          "wins": 0,
+          "rank_one_ties": 0,
+          "highest_rank": {
+            "min": 2,
+            "median": 5.5,
+            "max": 16
+          },
+          "gold_minus_rival_distance_note": "positive gold_gap favors the exact original tuple",
+          "rival_minus_gold": {
+            "min": -56,
+            "median": -22,
+            "max": -16
+          },
+          "same_feature_alternatives": 0,
+          "false_take": 16,
+          "ranks": {
+            "outscored": 64
+          }
+        },
+        "gains": 0,
+        "losses": 0,
+        "changed_strict_rank": 0,
+        "changed_margin": 0,
+        "paired": {
+          "pairs": 32,
+          "baseline_both_addresses": 0,
+          "candidate_both_addresses": 0,
+          "baseline_both_polarities": 16,
+          "candidate_both_polarities": 16
+        }
+      }
+    }
+  ]
+}

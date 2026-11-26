@@ -1,0 +1,111 @@
+{
+  "correct": {
+    "rows": 256,
+    "genuine_history": 256,
+    "exact_intervention_addresses": 256,
+    "supplied_grounded_expected": 128,
+    "supplied_grounded_exact": 128,
+    "supplied_grounded_first_exact": 128,
+    "supplied_defer_expected": 128,
+    "supplied_defer_stock_payload": 128,
+    "supplied_defer_stock_eos": 48,
+    "supplied_defer_stock_caps": 80,
+    "supplied_defer_stock_exhausted": 0,
+    "direction_failures": []
+  },
+  "swap": {
+    "rows": 256,
+    "genuine_history": 256,
+    "exact_intervention_addresses": 256,
+    "supplied_grounded_expected": 128,
+    "supplied_grounded_exact": 128,
+    "supplied_grounded_first_exact": 128,
+    "supplied_defer_expected": 128,
+    "supplied_defer_stock_payload": 128,
+    "supplied_defer_stock_eos": 32,
+    "supplied_defer_stock_caps": 96,
+    "supplied_defer_stock_exhausted": 0,
+    "direction_failures": []
+  },
+  "by_family": [
+    {
+      "arm": "correct",
+      "family": "print-shop",
+      "metrics": {
+        "rows": 128,
+        "genuine_history": 128,
+        "exact_intervention_addresses": 128,
+        "supplied_grounded_expected": 64,
+        "supplied_grounded_exact": 64,
+        "supplied_grounded_first_exact": 64,
+        "supplied_defer_expected": 64,
+        "supplied_defer_stock_payload": 64,
+        "supplied_defer_stock_eos": 48,
+        "supplied_defer_stock_caps": 16,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "correct",
+      "family": "recording-booth",
+      "metrics": {
+        "rows": 128,
+        "genuine_history": 128,
+        "exact_intervention_addresses": 128,
+        "supplied_grounded_expected": 64,
+        "supplied_grounded_exact": 64,
+        "supplied_grounded_first_exact": 64,
+        "supplied_defer_expected": 64,
+        "supplied_defer_stock_payload": 64,
+        "supplied_defer_stock_eos": 0,
+        "supplied_defer_stock_caps": 64,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "scope-swap",
+      "family": "print-shop",
+      "metrics": {
+        "rows": 128,
+        "genuine_history": 128,
+        "exact_intervention_addresses": 128,
+        "supplied_grounded_expected": 64,
+        "supplied_grounded_exact": 64,
+        "supplied_grounded_first_exact": 64,
+        "supplied_defer_expected": 64,
+        "supplied_defer_stock_payload": 64,
+        "supplied_defer_stock_eos": 32,
+        "supplied_defer_stock_caps": 32,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    },
+    {
+      "arm": "scope-swap",
+      "family": "recording-booth",
+      "metrics": {
+        "rows": 128,
+        "genuine_history": 128,
+        "exact_intervention_addresses": 128,
+        "supplied_grounded_expected": 64,
+        "supplied_grounded_exact": 64,
+        "supplied_grounded_first_exact": 64,
+        "supplied_defer_expected": 64,
+        "supplied_defer_stock_payload": 64,
+        "supplied_defer_stock_eos": 0,
+        "supplied_defer_stock_caps": 64,
+        "supplied_defer_stock_exhausted": 0,
+        "direction_failures": []
+      }
+    }
+  ],
+  "pairs": {
+    "rows": 256,
+    "both_act": 256,
+    "flipped": 256,
+    "held_action_fields": 256,
+    "history_equal": 256
+  }
+}
