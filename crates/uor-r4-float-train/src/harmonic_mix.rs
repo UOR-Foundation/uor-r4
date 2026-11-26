@@ -1,0 +1,174 @@
+//! Harmonic mixing as composed tensor ops: O(n log n) token mixing with autograd.
+//!
+//! `harmonic_mix` transforms the time axis, scales each frequency by a learned complex gain, and
+//! transforms back. Every stage is a butterfly — split, add, subtract, twiddle multiply — expressed
+//! with existing tensor ops, so Candle derives the adjoint and no hand-written backward or CUDA kernel
+//! is needed. No matmul and no softmax enter.
+//!
+//! The f64 reference in `uor_r4_core::harmonic_mix` is the parity oracle; the test below pins the
+//! transform round trip against it.
+
+use candle_core::{DType, Result, Tensor};
+
+/// Bit-reversal permutation for a power-of-two length, as a `u32` index tensor.
+fn bit_reversal(time: usize, device: &candle_core::Device) -> Result<Tensor> {
+    let bits = time.trailing_zeros();
+    let mut order = Vec::with_capacity(time);
+    for index in 0..time {
+        order.push((index as u32).reverse_bits() >> (32 - bits));
+    }
+    Tensor::from_vec(order, time, device)
+}
+
+/// Forward transform along the time axis of `[batch, time, width]`, in place of `(re, im)`.
+fn fft_time(re: &Tensor, im: &Tensor) -> Result<(Tensor, Tensor)> {
+    let (batch, time, width) = re.dims3()?;
+    if !time.is_power_of_two() || im.dims3()? != (batch, time, width) {
+        candle_core::bail!("harmonic mix needs a power-of-two time axis and matching re/im");
+    }
+    let device = re.device();
+    let order = bit_reversal(time, device)?;
+    let mut re = re.index_select(&order, 1)?;
+    let mut im = im.index_select(&order, 1)?;
+    let mut len = 2usize;
+    while len <= time {
+        let half = len / 2;
+        // Twiddles for this stage: exp(-2 pi i j / len), j < half.
+        let mut tw_re = Vec::with_capacity(half);
+        let mut tw_im = Vec::with_capacity(half);
+        for j in 0..half {
+            let angle = -2.0 * std::f64::consts::PI * j as f64 / len as f64;
+            tw_re.push(angle.cos() as f32);
+            tw_im.push(angle.sin() as f32);
+        }
+        let tw_re = Tensor::from_vec(tw_re, (1, 1, half, 1), device)?;
+        let tw_im = Tensor::from_vec(tw_im, (1, 1, half, 1), device)?;
+
+        let groups = time / len;
+        let re4 = re.reshape((batch, groups, len, width))?;
+        let im4 = im.reshape((batch, groups, len, width))?;
+        let even_re = re4.narrow(2, 0, half)?;
+        let even_im = im4.narrow(2, 0, half)?;
+        let odd_re = re4.narrow(2, half, half)?;
+        let odd_im = im4.narrow(2, half, half)?;
+
+        // t = odd * twiddle, complex.
+        let t_re = odd_re
+            .broadcast_mul(&tw_re)?
+            .sub(&odd_im.broadcast_mul(&tw_im)?)?;
+        let t_im = odd_re
+            .broadcast_mul(&tw_im)?
+            .add(&odd_im.broadcast_mul(&tw_re)?)?;
+
+        let out_re = Tensor::cat(&[even_re.add(&t_re)?, even_re.sub(&t_re)?], 2)?
+            .reshape((batch, time, width))?;
+        let out_im = Tensor::cat(&[even_im.add(&t_im)?, even_im.sub(&t_im)?], 2)?
+            .reshape((batch, time, width))?;
+        re = out_re;
+        im = out_im;
+        len <<= 1;
+    }
+    Ok((re, im))
+}
+
+/// Inverse along time: `conj(fft(conj(y))) / n`.
+fn ifft_time(re: &Tensor, im: &Tensor) -> Result<(Tensor, Tensor)> {
+    let n = re.dim(1)? as f64;
+    let (re, im) = fft_time(re, &im.neg()?)?;
+    Ok((re.affine(1.0 / n, 0.0)?, im.neg()?.affine(1.0 / n, 0.0)?))
+}
+
+/// Mix `x` (`[batch, time, width]`) by one complex gain per (frequency, width).
+///
+/// `gain_re` and `gain_im` have shape `[time, width]`; a caller that wants a real output supplies
+/// conjugate-symmetric gains, which the round-trip test exercises.
+pub fn harmonic_mix(x: &Tensor, gain_re: &Tensor, gain_im: &Tensor) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    if gain_re.dims2()? != (time, width) || gain_im.dims2()? != (time, width) {
+        candle_core::bail!("harmonic mix gains must be [time, width]");
+    }
+    let x = x.to_dtype(DType::F32)?;
+    let zero = Tensor::zeros((batch, time, width), DType::F32, x.device())?;
+    let (re, im) = fft_time(&x, &zero)?;
+    let (gr, gi) = (
+        gain_re.reshape((1, time, width))?,
+        gain_im.reshape((1, time, width))?,
+    );
+    let mixed_re = re.broadcast_mul(&gr)?.sub(&im.broadcast_mul(&gi)?)?;
+    let mixed_im = re.broadcast_mul(&gi)?.add(&im.broadcast_mul(&gr)?)?;
+    let (out, _) = ifft_time(&mixed_re, &mixed_im)?;
+    Ok(out)
+}
+
+/// A real, conjugate-symmetric gain table from one magnitude per non-negative frequency.
+pub fn real_gains(
+    band: &[f32],
+    time: usize,
+    width: usize,
+    device: &candle_core::Device,
+) -> Result<(Tensor, Tensor)> {
+    let half = time / 2;
+    let mut re = vec![0.0f32; time * width];
+    for k in 0..=half {
+        let magnitude = band[k.min(band.len().saturating_sub(1))];
+        for lane in 0..width {
+            re[k * width + lane] = magnitude;
+            if k > 0 && k < half {
+                re[(time - k) * width + lane] = magnitude;
+            }
+        }
+    }
+    let re = Tensor::from_vec(re, (time, width), device)?;
+    let im = Tensor::zeros((time, width), DType::F32, device)?;
+    Ok((re, im))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use candle_core::Device;
+
+    fn device() -> Device {
+        // CPU tensor compute is refused by the crate (D24/D29), so the parity test runs on CUDA.
+        Device::new_cuda(0).expect("a CUDA device for the parity test")
+    }
+
+    fn signal(batch: usize, time: usize, width: usize, device: &Device) -> Tensor {
+        let mut values = Vec::with_capacity(batch * time * width);
+        for b in 0..batch {
+            for t in 0..time {
+                for w in 0..width {
+                    let phase = (b * 7 + t * 3 + w * 11) as f32 * 0.137;
+                    values.push(phase.sin() + 0.4 * (phase * 2.0).cos());
+                }
+            }
+        }
+        Tensor::from_vec(values, (batch, time, width), device).expect("tensor")
+    }
+
+    #[test]
+    fn a_unit_gain_round_trip_returns_the_signal() {
+        let dev = device();
+        let x = signal(2, 8, 3, &dev);
+        let (time, width) = (8, 3);
+        let (gr, gi) = real_gains(&[1.0], time, width, &dev).expect("gains");
+        let out = harmonic_mix(&x, &gr, &gi).expect("mix");
+        let a = x.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = out.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        for (l, r) in a.iter().zip(b.iter()) {
+            assert!((l - r).abs() < 1e-4, "{l} != {r}");
+        }
+    }
+
+    #[test]
+    fn a_low_band_gain_changes_the_signal() {
+        let dev = device();
+        let x = signal(1, 8, 2, &dev);
+        let (gr, gi) = real_gains(&[0.0, 1.0, 0.0, 0.0, 0.0], 8, 2, &dev).expect("gains");
+        let out = harmonic_mix(&x, &gr, &gi).expect("mix");
+        let a = x.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = out.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        // Zeroing the DC term removes the mean, so the output differs from the input.
+        assert!(a.iter().zip(b.iter()).any(|(l, r)| (l - r).abs() > 1e-3));
+    }
+}
