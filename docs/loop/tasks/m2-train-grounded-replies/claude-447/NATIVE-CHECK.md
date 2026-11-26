@@ -4635,3 +4635,69 @@ Expectations, my guesses:
 If 1 fails, the build is not row 148's and nothing is compared with
 it. If 2 fails, the reading above is not the cause, or not the whole
 of it, and is reported as such.
+
+## Why the order-free train holds no row there: result (2026-11-26)
+
+Source and plan commit `64c5c709031b`. wick host, `runs/c447/again1`,
+`conjunction-probe-v111` 9a09ff7a355d; crate cuda tests 99 pass. Seed
+1, host train only. No bar.
+
+Negatives first:
+
+- The cause is not found. Guess 2 failed: counting the rows for an
+  empty read again changes the reader file and brings neither reply
+  back. The reading I committed (those rows are counted once, against
+  rows that hold none of them) is a true description of the source and
+  is not why these two rows are missing, or not the whole of it.
+- The run was not the one planned. Another session's jobs held wick's
+  GPU (10.5 GB in use) for the whole run, so my script waited before
+  its first GPU read. I stopped it by its own pid, with no GPU work
+  started, and ran the rest on the host (`again1b-run.sh`): the saves
+  for M = 2, 3, 4 and `slot-trace` in place of `reader-gpu`. No file
+  from this run was read on the GPU.
+- `slot-trace` is not a stand-in for the four q and qs panels: it
+  counts 0 exact on them for M = 1, where row 148's GPU and host reads
+  of the same file count 76, 11, 16 and 1. Those four are not reported
+  here. The other eleven counts for M = 1 equal row 148's.
+- The new choice is host only; the kernel refuses it. It did nothing
+  for the counts and is kept as a tested negative, not as a train to
+  use.
+- One seed, development panels read many times, same-lab work.
+
+Host train, `readfree4emptyM`:
+
+| M | reader | held rows | replies with an empty read | host save ms |
+|---|---|---|---|---|
+| 1 | 1bb90b8679fc | 417,665 | 4,067 | 25,018 |
+| 2 | 7eda25be72ab | 417,665 | 4,067 | 21,714 |
+| 3 | 7eda25be72ab | 417,665 | 4,067 | 23,822 |
+| 4 | 7eda25be72ab | 417,665 | 4,067 | 24,125 |
+
+Exact of 512 by host `slot-trace`, the same for M = 1, 2, 3 and 4:
+m2-reply512 510, blind same 512, blind s 199, blind swapped 0, blind
+untold 0, blind stated 512, third same 512, third s 382, third swapped
+0, third untold 0, third stated 512.
+
+By prompt against the in-order reader, the same for every M:
+m2-reply512 2 lost (prompts 275 and 283, places 6 and 15, by the
+ladder) and 0 gained; blind same, blind s, third same and third s
+0 lost and 0 gained; where neither is exact, 45 of 313 (blind s) and
+66 of 130 (third s) name the same id at the same place. At M = 2 the
+lost place still reads 0 rows and no row is held under the address of
+the reply so far.
+
+The five guesses: 1 held (M = 1 is 1bb90b8679fc); 2 failed (510, not
+512); 3 held for the ten other counts read, not read for the four q
+and qs panels; 4 held (M = 2, 3, 4 are one file); 5 failed (2 lost on
+m2-reply512).
+
+What is known after this, from rows 149 and 150 together: at both
+lost places the reads-first reader holds no row at all under the
+address of the reply so far, ordinary or for an empty read, under any
+of the 6 forms it reads. The in-order reader holds one there, among
+its rows for an empty read, and used it 2,287 times in its train. So
+no reply the order-free train counted ever stood at that address,
+however often the rows for an empty read are counted. Not shown: what
+address the order-free train gives those replies instead. That needs
+a trace of the train's own walk (the address each place is written
+under) beside the reader's, which no instrument here prints yet.
