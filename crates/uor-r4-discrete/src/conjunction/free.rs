@@ -22,8 +22,8 @@
 //! Every step is an integer compare, add or table lookup. The work is split
 //! over the machine's threads; the rows are the same for any number of them.
 use super::{
-    window_at, Asked, Entry, HeldKey, HeldRow, History, Ladder, Place, ANY_HISTORY, MAX_SLOTS,
-    POINTERS_ADDED,
+    slot_kind, window_at, Asked, Entry, HeldKey, HeldRow, History, Ladder, Place, ANY_HISTORY,
+    MAX_SLOTS, POINTERS_ADDED,
 };
 use std::cmp::Reverse;
 use std::collections::HashMap;
@@ -90,6 +90,69 @@ struct Offer {
 struct Tally {
     right: [u32; MAX_SLOTS],
     wrong: [u32; MAX_SLOTS],
+}
+
+/// One reply of [`Asked::walk_traces`]: the history the reader reads each
+/// place under beside those the order-free TRAIN's walk writes it under.
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct WalkTrace {
+    /// The forms the reader reads the reply under.
+    pub forms_read: Vec<u32>,
+    /// The reader reads the reply from the rows for an empty read.
+    pub empty: bool,
+    /// The jobs TRAIN would write the reply as: one per kind of form.
+    pub jobs: Vec<WalkJob>,
+    /// The first place where the reader, fed the reference, names another
+    /// id; the places traced end there.
+    pub departs: Option<usize>,
+    pub places: Vec<WalkPlace>,
+}
+
+/// One job of a [`WalkTrace`].
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct WalkJob {
+    /// `token`, `class` or `open`.
+    pub kind: &'static str,
+    pub forms: Vec<u32>,
+    /// The reply TRAIN generates under these forms met an empty read, so
+    /// the count of the rows for an empty read walks this job.
+    pub met_an_empty_read: bool,
+}
+
+/// One place of a [`WalkTrace`].
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct WalkPlace {
+    pub place: usize,
+    pub target: u32,
+    /// What the reader named here and by which slot, and whether it was
+    /// read from a place in the prompt.
+    pub read_named: u32,
+    pub read_by: &'static str,
+    pub read_from_a_place: bool,
+    /// The reply so far as the reader's row address sees it: each id, and
+    /// 4096 for a run of ids read from the prompt.
+    pub read_symbols: Vec<u32>,
+    /// Rows the reader holds under that history, any form, tail or kind.
+    pub read_rows_with_this_history: usize,
+    /// The walks of TRAIN, one per job and per count.
+    pub walks: Vec<WalkSeen>,
+}
+
+/// One TRAIN walk at one place of a [`WalkTrace`].
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct WalkSeen {
+    /// The job's kind of form.
+    pub job: &'static str,
+    /// `ordinary` (the passes) or `empty read` (the count of the rows for
+    /// an empty read).
+    pub count: &'static str,
+    pub symbols: Vec<u32>,
+    pub same_history_as_the_reader: bool,
+    pub rows_with_this_history: usize,
+    /// The keys the walk writes the place under, and how many of them the
+    /// reader holds a row for.
+    pub keys: usize,
+    pub keys_held: usize,
 }
 
 /// The order of slots offered equally often: pointers, the next-token read,
@@ -169,15 +232,15 @@ fn in_parts<J: Sync, T: Send>(jobs: &[J], work: impl Fn(&[J]) -> T + Sync) -> Ve
 }
 
 impl Asked {
-    /// Every place of a reply with its target, the rows it is written under
-    /// and the reads that name the target, reading `self.rows` and writing
-    /// nothing.
+    /// Every place of a reply with its target, the rows it is written under,
+    /// the reads that name the target and the reply so far as the rows see
+    /// it, reading `self.rows` and writing nothing.
     fn walk_free(
         &self,
         job: &Job,
         tokens: &[u32],
         empty: bool,
-        each: &mut dyn FnMut(&Place, u32, &[HeldKey], &[Entry]),
+        each: &mut dyn FnMut(&Place, u32, &[HeldKey], &[Entry], &History),
     ) {
         let stand = &*self.stand;
         let mut cursor = None;
@@ -207,7 +270,7 @@ impl Asked {
                 }
             }
             let reads = right_reads(&at, target);
-            each(&at, target, &keys, &reads);
+            each(&at, target, &keys, &reads, &history);
             let written = reads
                 .iter()
                 .find_map(|entry| entry.name(&at).and_then(|named| named.source));
@@ -234,7 +297,7 @@ impl Asked {
         let parts = in_parts(jobs, |part| {
             let mut offered: HashMap<Offer, u32> = HashMap::new();
             for job in part {
-                self.walk_free(job, tokens, empty, &mut |_, target, keys, reads| {
+                self.walk_free(job, tokens, empty, &mut |_, target, keys, reads, _| {
                     for &key in keys {
                         let token = Entry::Token(target);
                         for &entry in std::iter::once(&token).chain(reads) {
@@ -266,7 +329,7 @@ impl Asked {
             let mut tallies: HashMap<HeldKey, Tally> = HashMap::new();
             let mut names: HashMap<Entry, Option<u32>> = HashMap::new();
             for job in part {
-                self.walk_free(job, tokens, empty, &mut |at, target, keys, _| {
+                self.walk_free(job, tokens, empty, &mut |at, target, keys, _, _| {
                     names.clear();
                     for key in keys {
                         let Some(slots) = kept.get(key) else { continue };
@@ -387,6 +450,132 @@ impl Asked {
         }
         (written, empty_reads)
     }
+
+    /// For each `(prompt, reference)`: the reader fed the reference, place
+    /// by place up to the first it gets wrong, beside the walks the
+    /// order-free TRAIN takes over the same reply as a job of each kind of
+    /// form, in the ordinary passes and in the count of the rows for an
+    /// empty read. Both walks read this reader's ordinary rows, as the last
+    /// pass and a single count of the rows for an empty read do. Writes
+    /// nothing.
+    pub fn walk_traces(
+        &self,
+        ladder: &Ladder,
+        replies: &[(&[u32], &[u32])],
+        limit: usize,
+    ) -> Vec<WalkTrace> {
+        let mut by_history: HashMap<[u128; 2], usize> = HashMap::new();
+        for key in self.rows.keys() {
+            *by_history.entry(key.history).or_default() += 1;
+        }
+        let held = |history: &[u128; 2]| by_history.get(history).copied().unwrap_or(0);
+        let mut ordinary = self.clone();
+        ordinary.rows.retain(|key, _| !key.empty);
+        let stand = &*self.stand;
+        replies
+            .iter()
+            .map(|&(prompt, reference)| {
+                let mut out = WalkTrace::default();
+                let start = prompt.len();
+                let mut all = prompt.to_vec();
+                all.extend_from_slice(reference);
+                let end = all.len().min(start + limit);
+                // The reader.
+                let forms = self.read_under(prompt, start);
+                if !forms.is_empty() {
+                    let (_, _, empty) = self.generate(ladder, &forms, prompt, limit, false, None);
+                    out.empty = empty;
+                    let mut cursor = None;
+                    let mut history = History::default();
+                    for position in start..end {
+                        let target = all[position];
+                        let tokens = &all[..position];
+                        let at = self.place(stand, tokens, start, cursor);
+                        let named = match self.answer(&forms, &history, &at, empty, &mut false) {
+                            Some((named, _, _)) => Some((named.token, named.source, named.by)),
+                            None => {
+                                let seen = window_at(tokens, position, self.context, self.bos);
+                                ladder
+                                    .next(seen, true)
+                                    .map(|token| (token, None, Entry::Empty))
+                            }
+                        };
+                        let Some((token, source, by)) = named else {
+                            break;
+                        };
+                        out.places.push(WalkPlace {
+                            place: position - start,
+                            target,
+                            read_named: token,
+                            read_by: slot_kind(by),
+                            read_from_a_place: source.is_some(),
+                            read_symbols: history.symbols.clone(),
+                            read_rows_with_this_history: held(&history.address(stand)),
+                            walks: Vec::new(),
+                        });
+                        if token != target {
+                            out.departs = Some(position - start);
+                            break;
+                        }
+                        cursor = source;
+                        let as_token = cursor.is_some()
+                            && self.named_here(&forms, &history, &at, empty, target);
+                        history.push(target, cursor, as_token);
+                        if target == self.eos {
+                            break;
+                        }
+                    }
+                }
+                out.forms_read = forms;
+                // TRAIN's walks of the same reply.
+                let seen = window_at(&all, start, self.context, self.bos).len();
+                let window = &all[start - seen..start];
+                for (kind, forms) in [
+                    ("token", self.held(&all, start)),
+                    ("class", self.held_classes(&all, start)),
+                    ("open", self.held_open(&all, start)),
+                ] {
+                    if forms.is_empty() {
+                        continue;
+                    }
+                    let (_, _, met) = ordinary.generate(ladder, &forms, window, limit, false, None);
+                    let job = Job {
+                        forms: forms.clone(),
+                        run: 0,
+                        start,
+                        end,
+                    };
+                    for (count, empty) in [("ordinary", false), ("empty read", true)] {
+                        ordinary.walk_free(&job, &all, empty, &mut |at, _, keys, _, history| {
+                            let place = at.tokens.len() - start;
+                            let Some(slot) = out.places.get_mut(place) else {
+                                return;
+                            };
+                            let address = history.address(stand);
+                            slot.walks.push(WalkSeen {
+                                job: kind,
+                                count,
+                                symbols: history.symbols.clone(),
+                                same_history_as_the_reader: history.symbols == slot.read_symbols,
+                                rows_with_this_history: held(&address),
+                                keys: keys.len(),
+                                keys_held: keys
+                                    .iter()
+                                    .filter(|key| self.rows.contains_key(key))
+                                    .count(),
+                            });
+                        });
+                    }
+                    out.jobs.push(WalkJob {
+                        kind,
+                        forms,
+                        met_an_empty_read: met,
+                    });
+                }
+                out
+            })
+            .collect()
+    }
 }
 
 #[cfg(test)]
@@ -474,6 +663,38 @@ mod tests {
         assert_eq!(again.free(), Some((4, true)));
         assert_eq!(again.empty_passes(), 3);
         assert_eq!(Update::FreeReadsFirst { passes: 4 }.empty_passes(), 1);
+    }
+
+    #[test]
+    fn the_walk_trace_finds_the_rows_the_train_wrote_and_writes_none() -> Result<()> {
+        let (tokens, runs) = train();
+        let (asked, ladder, _) = counted(&tokens, &runs, 2)?;
+        let rows = asked.rows.len();
+        // The first reply: nothing before it, so its window is TRAIN's.
+        let [start, end] = runs[0];
+        let traces = asked.walk_traces(&ladder, &[(&tokens[..start], &tokens[start..end])], 8);
+        assert_eq!(asked.rows.len(), rows);
+        let [trace] = traces.as_slice() else {
+            panic!("one trace a reply");
+        };
+        assert_eq!(trace.departs, None);
+        assert_eq!(trace.places.len(), end - start);
+        assert!(trace.places[0].read_symbols.is_empty());
+        for place in &trace.places {
+            let ordinary: Vec<&WalkSeen> = place
+                .walks
+                .iter()
+                .filter(|walk| walk.count == "ordinary")
+                .collect();
+            assert!(!ordinary.is_empty());
+            // Every key the ordinary walk writes holds a row: the trace
+            // walks the reply as TRAIN did.
+            for walk in ordinary {
+                assert!(walk.keys > 0);
+                assert_eq!(walk.keys_held, walk.keys, "place {}", place.place);
+            }
+        }
+        Ok(())
     }
 
     #[test]

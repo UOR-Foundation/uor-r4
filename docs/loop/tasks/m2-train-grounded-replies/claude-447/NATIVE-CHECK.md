@@ -4701,3 +4701,77 @@ however often the rows for an empty read are counted. Not shown: what
 address the order-free train gives those replies instead. That needs
 a trace of the train's own walk (the address each place is written
 under) beside the reader's, which no instrument here prints yet.
+
+## The order-free train's own walk at the two lost places: source, plan and expectations (2026-11-27)
+
+After the owner's "Trace train walk". Written and committed before any
+build or read on wick. Host only; no train change, no GPU.
+
+Negatives first:
+
+- Nothing is measured.
+- The instrument walks the panel's prompt and reference as a TRAIN
+  reply. Whether these two panel rows stand in TRAIN, and with what
+  text before them, is not checked. The walk reads the same window the
+  reader does, which TRAIN's walk of a corpus reply need not.
+- Both walks read the saved reader's ordinary rows. The last order-free
+  pass read the rows of the pass before; rows 145 and 148 found the
+  file the same at 4 and 6 passes, so I take those rows to be the same.
+  The count of the rows for an empty read read the same ordinary rows
+  (M = 1). This is the reading the trace rests on, not a check of it.
+- Two replies and two controls are a description, not a rate. One
+  seed, development panels read many times, same-lab work. Ids and
+  counts only. No bar.
+
+Source, `crates/uor-r4-discrete`:
+
+- `free.rs`: the order-free walk's callback also gets the history it
+  keys each place by. Both callers in the train ignore it, so the rows
+  it writes are unchanged.
+- `free.rs`: `Asked::walk_traces` (`WalkTrace`, `WalkJob`, `WalkPlace`,
+  `WalkSeen`). For each reply it records:
+  - the reader fed the reference, up to the first place it names
+    another id: what it names, by which slot, whether from a place in
+    the prompt, and the history symbols it reads under;
+  - for each kind of form TRAIN writes the reply under (token, class,
+    open) and each count (ordinary, empty read): the history symbols
+    the walk writes the place under, whether they are the reader's,
+    and how many of its keys hold a row;
+  - per job kind, whether TRAIN's generated reply met an empty read,
+    so that the count of the rows for an empty read walks it.
+
+  Writes nothing.
+- `conjunction-probe walk-trace READER TRUNK_KEY PANEL OUT LIMIT
+  INDEXES`.
+
+Laptop: 100 conjunction tests pass (one new: on a trained reply of the
+fixture the trace's ordinary walk finds a row under every key, and the
+reader's rows are unchanged); the probe builds; rustfmt clean on my
+lines.
+
+Plan, wick host, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v112`:
+
+- The crate cuda tests.
+- A host save of `readfree4`, to check the train is unchanged.
+- `walk-trace` on m2-reply512 rows 275 and 283 (lost) and 274 and 276
+  (exact controls). It runs twice, on the reads-first reader
+  1bb90b8679fc and on the in-order reader 813187f374b3. The second run
+  is the order-free walk over the in-order train's rows.
+
+Expectations, my guesses:
+
+1. The host save is 1bb90b8679fc (9 in 10).
+2. At the lost place, the history the reads-first reader reads under
+   differs from the history every empty-read walk writes it under
+   (7 in 10).
+3. The two first part at an earlier place where one side read the id
+   from a place in the prompt and the other did not, so one holds a
+   copied run where the other holds the id (5 in 10).
+4. Over the in-order reader's rows, the order-free walk's history at
+   the lost place equals that reader's (5 in 10).
+5. On the two controls, every walk has the reader's history at every
+   place (6 in 10).
+
+If 1 fails, the source change moved the train and nothing else here
+is read.

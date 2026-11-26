@@ -2045,6 +2045,65 @@ fn slot_trace(args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
+/// `walk-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON LIMIT
+/// INDEX[,INDEX...]`: for the panel rows named, the history the reader
+/// reads each place under beside those the order-free TRAIN's walk writes
+/// the same reply under (`Asked::walk_traces`). Writes nothing to the
+/// reader.
+fn walk_trace(args: &[String]) -> Result<(), String> {
+    use uor_r4_discrete::conjunction::{self, saved::Reader};
+
+    if args.len() != 7 {
+        return Err(
+            "usage: conjunction-probe walk-trace READER_FILE TRUNK_KEY_JSON|- PANEL_JSON OUT_JSON LIMIT INDEX[,INDEX...]"
+                .into(),
+        );
+    }
+    if std::path::Path::new(&args[4]).exists() {
+        return Err(format!("{} already exists", args[4]));
+    }
+    let limit = args[5]
+        .parse::<usize>()
+        .map_err(|e| format!("{}: {e}", args[5]))?;
+    let indexes: Vec<usize> = args[6]
+        .split(',')
+        .map(|index| index.parse::<usize>().map_err(|e| format!("{index}: {e}")))
+        .collect::<Result<_, _>>()?;
+    let bytes = std::fs::read(&args[1]).map_err(|e| format!("{}: {e}", args[1]))?;
+    let trunk = match args[2].as_str() {
+        "-" => None,
+        path => {
+            let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+            let trunk = serde_json::from_slice::<conjunction::trunk_key::TrunkKey>(&bytes)
+                .map_err(|e| format!("{path}: {e}"))?
+                .checked()
+                .map_err(|e| e.to_string())?;
+            Some(trunk)
+        }
+    };
+    let reader = Reader::from_bytes_beside(&bytes, trunk).map_err(|e| e.to_string())?;
+    let panel_bytes = std::fs::read(&args[3]).map_err(|e| format!("{}: {e}", args[3]))?;
+    let panel: Vec<conjunction::PanelRow> =
+        serde_json::from_slice(&panel_bytes).map_err(|e| e.to_string())?;
+    let mut replies: Vec<(&[u32], &[u32])> = Vec::new();
+    for &index in &indexes {
+        let row = panel
+            .get(index)
+            .ok_or_else(|| format!("panel has no row {index}"))?;
+        replies.push((&row.prompt, &row.reference));
+    }
+    let traces = reader.asked.walk_traces(&reader.ladder, &replies, limit);
+    let report = serde_json::json!({
+        "schema": "uor-r4.discrete-reader-walk-trace/1",
+        "limit": limit,
+        "indexes": indexes,
+        "trace": traces,
+    });
+    std::fs::write(&args[4], report.to_string()).map_err(|e| format!("{}: {e}", args[4]))?;
+    println!("{}", serde_json::json!({ "replies": traces.len() }));
+    Ok(())
+}
+
 /// `form-census READER_FILE TRUNK_KEY_JSON|- TOKENS_U16 MASK_U8 OUT_JSON
 /// [ID,ID,...]`: the reader's kept forms against the TRAIN stream it was
 /// trained from (`Asked::form_census`): by kind and gap, the forms that hold
@@ -3136,6 +3195,8 @@ fn main() -> ExitCode {
         reader_told(&args)
     } else if args.first().map(String::as_str) == Some("slot-trace") {
         slot_trace(&args)
+    } else if args.first().map(String::as_str) == Some("walk-trace") {
+        walk_trace(&args)
     } else if args.first().map(String::as_str) == Some("form-census") {
         form_census(&args)
     } else if args.first().map(String::as_str) == Some("key-trace") {
