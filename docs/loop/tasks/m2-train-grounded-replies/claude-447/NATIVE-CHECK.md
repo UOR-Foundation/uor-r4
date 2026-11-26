@@ -2733,3 +2733,38 @@ id without copying it on 228 of 256 (blind s) and 196 (third s), and
 those are exactly the replies that find no held row. The 28 that copy
 it are the 28 exact. The home gap on s follows the copy of the third
 id. Nothing here changes the draft card's ask.
+
+## Why the reworded home statement leaves the third id uncopied: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace third id". Row 134: in TRAIN's wording the
+reader copies a home reply's third id (315) from the prompt on 256 of
+256; on s it names it uncopied on 228 (blind s) and 196 (third s).
+
+Plan, wick host, no source change, no build, no train, no GPU read, no
+bar. Two reads of `rf1.uorrdr` (`820a4e1d8e2f`) with
+`conjunction-probe-v101` on blind same, blind s and third s:
+
+- `slot-trace` with the control place at the third id (place 2) and at
+  the second id (place 1): which kind of slot names each id (token,
+  pointer, next, copy, ladder), tallied by role and by row 134's
+  pattern.
+- A jq count over the prompts: on home rows, does the reply's second
+  id stand in the prompt with 315 right after it (the place a next
+  after a copied second id would read).
+
+Expectations, written before the read:
+
+1. On blind same next names the home reply's third id on more than 240
+   of 256 (six in ten).
+2. On blind s a token slot names it on more than 200 of the 228
+   uncopied replies (six in ten).
+3. The second id with 315 right after it stands in the prompt on 256
+   of 256 home rows of blind same and on fewer than 40 of 256 on blind
+   s (seven in ten): the rewording moves 315 away from the token the
+   reply copies before it.
+
+Not covered: what the tokens are as text; a reader or arm that reads
+315 another way (none is built); `rf3`, q and qs, a second seed. The
+trace names the slot that answered, not every slot that could have.
+Development panels read many times; no count here is a milestone
+number.
