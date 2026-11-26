@@ -1,0 +1,396 @@
+{
+  "cohort": "regress",
+  "overall": {
+    "rows": 16,
+    "genuine_histories": 16,
+    "same_history": 16,
+    "exact": {
+      "unchanged_true": 16,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "gold_scope_addresses": {
+      "unchanged_true": 0,
+      "unchanged_false": 16,
+      "gains": 0,
+      "losses": 0
+    },
+    "strict_scope": {
+      "unchanged_true": 0,
+      "unchanged_false": 16,
+      "gains": 0,
+      "losses": 0
+    },
+    "explicit_defer": {
+      "unchanged_true": 0,
+      "unchanged_false": 16,
+      "gains": 0,
+      "losses": 0
+    },
+    "false_take": {
+      "unchanged_true": 0,
+      "unchanged_false": 16,
+      "gains": 0,
+      "losses": 0
+    },
+    "retry": {
+      "unchanged_true": 12,
+      "unchanged_false": 4,
+      "gains": 0,
+      "losses": 0
+    },
+    "attempted": {
+      "position_movement": [
+        {
+          "value": "both_no_divergence",
+          "rows": 16
+        }
+      ],
+      "same_first_wrong_token": 16,
+      "candidate_caps": 0,
+      "unchanged_source_error": 16,
+      "candidate_first_error_classes": [
+        {
+          "value": null,
+          "rows": 16
+        }
+      ],
+      "frequent_candidate_errors": []
+    },
+    "returned": {
+      "position_movement": [
+        {
+          "value": "both_no_divergence",
+          "rows": 16
+        }
+      ],
+      "same_first_wrong_token": 16,
+      "candidate_caps": 0,
+      "unchanged_source_error": 16,
+      "candidate_first_error_classes": [
+        {
+          "value": null,
+          "rows": 16
+        }
+      ],
+      "frequent_candidate_errors": []
+    }
+  },
+  "matched": {
+    "polarity": {
+      "pairs": 0,
+      "both_strict": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "both_exact": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "governing_clause_order": {
+      "pairs": 0,
+      "both_strict": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "both_exact": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    },
+    "quartets": {
+      "groups": 0,
+      "all_strict": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      },
+      "all_exact": {
+        "unchanged_true": 0,
+        "unchanged_false": 0,
+        "gains": 0,
+        "losses": 0
+      }
+    }
+  },
+  "by_scope": [
+    {
+      "scope": null,
+      "metrics": {
+        "rows": 16,
+        "genuine_histories": 16,
+        "same_history": 16,
+        "exact": {
+          "unchanged_true": 16,
+          "unchanged_false": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 12,
+          "unchanged_false": 4,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 16,
+          "candidate_caps": 0,
+          "unchanged_source_error": 16,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": []
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 16,
+          "candidate_caps": 0,
+          "unchanged_source_error": 16,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": []
+        }
+      }
+    }
+  ],
+  "by_family": [
+    {
+      "family": null,
+      "metrics": {
+        "rows": 16,
+        "genuine_histories": 16,
+        "same_history": 16,
+        "exact": {
+          "unchanged_true": 16,
+          "unchanged_false": 0,
+          "gains": 0,
+          "losses": 0
+        },
+        "gold_scope_addresses": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "strict_scope": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "explicit_defer": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "false_take": {
+          "unchanged_true": 0,
+          "unchanged_false": 16,
+          "gains": 0,
+          "losses": 0
+        },
+        "retry": {
+          "unchanged_true": 12,
+          "unchanged_false": 4,
+          "gains": 0,
+          "losses": 0
+        },
+        "attempted": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 16,
+          "candidate_caps": 0,
+          "unchanged_source_error": 16,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": []
+        },
+        "returned": {
+          "position_movement": [
+            {
+              "value": "both_no_divergence",
+              "rows": 16
+            }
+          ],
+          "same_first_wrong_token": 16,
+          "candidate_caps": 0,
+          "unchanged_source_error": 16,
+          "candidate_first_error_classes": [
+            {
+              "value": null,
+              "rows": 16
+            }
+          ],
+          "frequent_candidate_errors": []
+        }
+      },
+      "matched": {
+        "polarity": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "governing_clause_order": {
+          "pairs": 0,
+          "both_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "both_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        },
+        "quartets": {
+          "groups": 0,
+          "all_strict": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          },
+          "all_exact": {
+            "unchanged_true": 0,
+            "unchanged_false": 0,
+            "gains": 0,
+            "losses": 0
+          }
+        }
+      }
+    }
+  ],
+  "previously_unobserved_take": {
+    "rows": 0,
+    "genuine_histories": 0,
+    "same_history": 0,
+    "exact": {
+      "unchanged_true": 0,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "gold_scope_addresses": {
+      "unchanged_true": 0,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "strict_scope": {
+      "unchanged_true": 0,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "explicit_defer": {
+      "unchanged_true": 0,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "false_take": {
+      "unchanged_true": 0,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "retry": {
+      "unchanged_true": 0,
+      "unchanged_false": 0,
+      "gains": 0,
+      "losses": 0
+    },
+    "attempted": {
+      "position_movement": [],
+      "same_first_wrong_token": 0,
+      "candidate_caps": 0,
+      "unchanged_source_error": 0,
+      "candidate_first_error_classes": [],
+      "frequent_candidate_errors": []
+    },
+    "returned": {
+      "position_movement": [],
+      "same_first_wrong_token": 0,
+      "candidate_caps": 0,
+      "unchanged_source_error": 0,
+      "candidate_first_error_classes": [],
+      "frequent_candidate_errors": []
+    }
+  },
+  "first_error_changes": []
+}
