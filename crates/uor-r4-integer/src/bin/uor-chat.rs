@@ -2440,9 +2440,6 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
                     "s4_role_choice": st.s4_role_choice,
                 }));
             }
-            session
-                .observe_generated(id)
-                .map_err(|e| IntegerError::Invalid(e.to_string()))?;
             Some(u32::from(id))
         } else {
             None
@@ -2509,6 +2506,15 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             context.remove(0);
         }
         context.push(prediction);
+        #[cfg(feature = "p1-count-serving")]
+        if let Some(session) = &mut p4_session {
+            let tok_u16 = u16::try_from(prediction).map_err(|e| {
+                IntegerError::Invalid(format!("invalid P4 generated token id: {e}"))
+            })?;
+            session
+                .observe_generated(tok_u16)
+                .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        }
     }
     #[cfg(feature = "p1-count-serving")]
     if let (Some(open), Some(decode)) = (profile_start, decode_start) {

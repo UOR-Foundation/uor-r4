@@ -131,14 +131,19 @@ pub fn golden_shell_pkey(token_h4: &[u8; P4_VOCAB], prefix: &[u16]) -> u32 {
     }
     let len = prefix.len();
     let last_tok = prefix[len - 1];
-    let clast = usize::from(token_h4[usize::from(last_tok)]);
+    let clast = usize::from(token_h4.get(usize::from(last_tok)).copied().unwrap_or(0));
+    if clast >= H4_ROOTS {
+        return u32::from(last_tok);
+    }
     let mut s = [0u32; 4];
     for (idx, slot) in s.iter_mut().enumerate() {
         let lag = idx + 1;
         if len > lag {
             let prev = prefix[len - 1 - lag];
-            let cp = usize::from(token_h4[usize::from(prev)]);
-            *slot = u32::from(H4_SHELL[cp][clast]);
+            let cp = usize::from(token_h4.get(usize::from(prev)).copied().unwrap_or(0));
+            if cp < H4_ROOTS {
+                *slot = u32::from(H4_SHELL[cp][clast]);
+            }
         }
     }
     let pk = ((s[0] * 9 + s[1]) * 9 + s[2]) * 9 + s[3];
@@ -231,6 +236,9 @@ fn encode_compact_row(next_token: u16, count: u32, err_i8: i8, out: &mut Vec<u8>
     if next_token == 0 || usize::from(next_token) >= P4_VOCAB {
         return Err(invalid(format!("invalid P4 row token {next_token}")));
     }
+    if count == 0 {
+        return Err(invalid("compact row count must be non-zero"));
+    }
     let tag: u16 = if (1..=13).contains(&count) {
         (count - 1) as u16
     } else if count <= u32::from(u8::MAX) {
@@ -269,6 +277,9 @@ fn decode_compact_row(slice: &[u8], pos: &mut usize) -> Result<(u16, u64)> {
         14 => u32::from(rd_u16(slice, pos)?),
         _ => rd_u32(slice, pos)?,
     };
+    if count == 0 {
+        return Err(invalid("compact row count must be non-zero"));
+    }
     let err_i8 = *slice
         .get(*pos)
         .ok_or_else(|| invalid("truncated compact row err_i8"))? as i8;
@@ -725,12 +736,25 @@ pub fn encode_compact_s3_from_uors3t02(
     let p_row_len = rd_u32(uors3t02_bytes, &mut off)? as usize;
     let b_ctx_len = rd_u32(uors3t02_bytes, &mut off)? as usize;
     let b_row_len = rd_u32(uors3t02_bytes, &mut off)? as usize;
+    let p_ctx_bytes = p_ctx_len
+        .checked_mul(18)
+        .ok_or_else(|| invalid("UORS3T02 p_ctx byte length overflow"))?;
+    let p_row_bytes = p_row_len
+        .checked_mul(7)
+        .ok_or_else(|| invalid("UORS3T02 p_row byte length overflow"))?;
+    let b_ctx_bytes = b_ctx_len
+        .checked_mul(16)
+        .ok_or_else(|| invalid("UORS3T02 b_ctx byte length overflow"))?;
+    let b_row_bytes = b_row_len
+        .checked_mul(7)
+        .ok_or_else(|| invalid("UORS3T02 b_row byte length overflow"))?;
     let expected_len = UORS3T02_HDR_BYTES
-        + P4_VOCAB
-        + p_ctx_len * 18
-        + p_row_len * 7
-        + b_ctx_len * 16
-        + b_row_len * 7;
+        .checked_add(P4_VOCAB)
+        .and_then(|n| n.checked_add(p_ctx_bytes))
+        .and_then(|n| n.checked_add(p_row_bytes))
+        .and_then(|n| n.checked_add(b_ctx_bytes))
+        .and_then(|n| n.checked_add(b_row_bytes))
+        .ok_or_else(|| invalid("UORS3T02 total length overflow"))?;
     if uors3t02_bytes.len() != expected_len {
         return Err(invalid("UORS3T02 file length mismatch"));
     }
@@ -744,27 +768,33 @@ pub fn encode_compact_s3_from_uors3t02(
         return Err(invalid("UORS3T02 token_h4 out of range"));
     }
 
-    let p_ctxs_raw = &uors3t02_bytes[off..off + p_ctx_len * 18];
-    off += p_ctx_len * 18;
-    let p_rows_raw = &uors3t02_bytes[off..off + p_row_len * 7];
-    off += p_row_len * 7;
-    let b_ctxs_raw = &uors3t02_bytes[off..off + b_ctx_len * 16];
-    off += b_ctx_len * 16;
-    let b_rows_raw = &uors3t02_bytes[off..off + b_row_len * 7];
+    let p_ctxs_raw = &uors3t02_bytes[off..off + p_ctx_bytes];
+    off += p_ctx_bytes;
+    let p_rows_raw = &uors3t02_bytes[off..off + p_row_bytes];
+    off += p_row_bytes;
+    let b_ctxs_raw = &uors3t02_bytes[off..off + b_ctx_bytes];
+    off += b_ctx_bytes;
+    let b_rows_raw = &uors3t02_bytes[off..off + b_row_bytes];
 
-    let mut p_idx = Vec::with_capacity(p_ctx_len * 8 + 4);
-    let mut p_blob = Vec::with_capacity(p_row_len * 4);
+    let mut p_idx = Vec::with_capacity(p_ctx_len.saturating_mul(8).saturating_add(4));
+    let mut p_blob = Vec::with_capacity(p_row_len.saturating_mul(4));
     for i in 0..p_ctx_len {
         let mut co = i * 18;
         let key = rd_u32(p_ctxs_raw, &mut co)?;
         let _tot = rd_u64(p_ctxs_raw, &mut co)?;
         let rs = rd_u32(p_ctxs_raw, &mut co)? as usize;
         let rl = rd_u16(p_ctxs_raw, &mut co)? as usize;
+        let end = rs
+            .checked_add(rl)
+            .ok_or_else(|| invalid("UORS3T02 primary row span overflow"))?;
+        if end > p_row_len {
+            return Err(invalid("UORS3T02 primary row span out of bounds"));
+        }
         let byte_start =
             u32::try_from(p_blob.len()).map_err(|_| invalid("UORS3C01 p_blob exceeded u32"))?;
         p_idx.extend_from_slice(&key.to_le_bytes());
         p_idx.extend_from_slice(&byte_start.to_le_bytes());
-        for r in rs..rs + rl {
+        for r in rs..end {
             let mut ro = r * 7;
             let nt = rd_u16(p_rows_raw, &mut ro)?;
             let cnt = rd_u32(p_rows_raw, &mut ro)?;
@@ -779,19 +809,25 @@ pub fn encode_compact_s3_from_uors3t02(
         u32::try_from(p_blob.len()).map_err(|_| invalid("UORS3C01 p_blob exceeded u32"))?;
     p_idx.extend_from_slice(&p_blob_len.to_le_bytes());
 
-    let mut b_idx = Vec::with_capacity(b_ctx_len * 6 + 4);
-    let mut b_blob = Vec::with_capacity(b_row_len * 4);
+    let mut b_idx = Vec::with_capacity(b_ctx_len.saturating_mul(6).saturating_add(4));
+    let mut b_blob = Vec::with_capacity(b_row_len.saturating_mul(4));
     for i in 0..b_ctx_len {
         let mut co = i * 16;
         let pk = rd_u16(b_ctxs_raw, &mut co)?;
         let _tot = rd_u64(b_ctxs_raw, &mut co)?;
         let rs = rd_u32(b_ctxs_raw, &mut co)? as usize;
         let rl = rd_u16(b_ctxs_raw, &mut co)? as usize;
+        let end = rs
+            .checked_add(rl)
+            .ok_or_else(|| invalid("UORS3T02 backoff row span overflow"))?;
+        if end > b_row_len {
+            return Err(invalid("UORS3T02 backoff row span out of bounds"));
+        }
         let byte_start =
             u32::try_from(b_blob.len()).map_err(|_| invalid("UORS3C01 b_blob exceeded u32"))?;
         b_idx.extend_from_slice(&pk.to_le_bytes());
         b_idx.extend_from_slice(&byte_start.to_le_bytes());
-        for r in rs..rs + rl {
+        for r in rs..end {
             let mut ro = r * 7;
             let nt = rd_u16(b_rows_raw, &mut ro)?;
             let cnt = rd_u32(b_rows_raw, &mut ro)?;
@@ -873,14 +909,20 @@ impl<'a> CompactS2SkipView<'a> {
                 .checked_mul(7)
                 .and_then(|n| n.checked_add(4))
                 .ok_or_else(|| invalid("UORS2C01 idx overflow"))?;
+            let idx_end = off
+                .checked_add(idx_len)
+                .ok_or_else(|| invalid("UORS2C01 idx end overflow"))?;
             let idx = bytes
-                .get(off..off + idx_len)
+                .get(off..idx_end)
                 .ok_or_else(|| invalid("UORS2C01 truncated idx"))?;
-            off += idx_len;
+            off = idx_end;
+            let blob_end = off
+                .checked_add(blob_len)
+                .ok_or_else(|| invalid("UORS2C01 blob end overflow"))?;
             let blob = bytes
-                .get(off..off + blob_len)
+                .get(off..blob_end)
                 .ok_or_else(|| invalid("UORS2C01 truncated blob"))?;
-            off += blob_len;
+            off = blob_end;
             validate_compact_ctx_index(idx, ctx_len, 3, blob, &format!("UORS2C01 fam {fid}"))?;
             fams.push(CompactS2SkipFamily { ctx_len, idx, blob });
         }
@@ -976,29 +1018,50 @@ pub fn encode_compact_s2_skip_from_uors2s01(
         }
         let clen = rd_u32(payload, &mut off)? as usize;
         let rlen = rd_u32(payload, &mut off)? as usize;
-        if all_errs.is_some_and(|e| err_cursor + rlen > e.len()) {
+        let err_end = err_cursor
+            .checked_add(rlen)
+            .ok_or_else(|| invalid("UORS2S01 err_i8 cursor overflow"))?;
+        if all_errs.is_some_and(|e| err_end > e.len()) {
             return Err(invalid("UORS2S01 external err_i8 slice too short"));
         }
+        let ctx_bytes = clen
+            .checked_mul(22)
+            .ok_or_else(|| invalid("UORS2S01 ctx byte length overflow"))?;
+        let ctx_end = off
+            .checked_add(ctx_bytes)
+            .ok_or_else(|| invalid("UORS2S01 ctx slice overflow"))?;
         let ctxs_raw = payload
-            .get(off..off + clen * 22)
+            .get(off..ctx_end)
             .ok_or_else(|| invalid("UORS2S01 truncated ctxs"))?;
-        off += clen * 22;
+        off = ctx_end;
+        let row_bytes = rlen
+            .checked_mul(7)
+            .ok_or_else(|| invalid("UORS2S01 row byte length overflow"))?;
+        let row_end = off
+            .checked_add(row_bytes)
+            .ok_or_else(|| invalid("UORS2S01 row slice overflow"))?;
         let rows_raw = payload
-            .get(off..off + rlen * 7)
+            .get(off..row_end)
             .ok_or_else(|| invalid("UORS2S01 truncated rows"))?;
-        off += rlen * 7;
+        off = row_end;
 
-        let fam_errs = all_errs.map(|e| &e[err_cursor..err_cursor + rlen]);
-        err_cursor += rlen;
+        let fam_errs = all_errs.map(|e| &e[err_cursor..err_end]);
+        err_cursor = err_end;
 
-        let mut idx = Vec::with_capacity(clen * 7 + 4);
-        let mut blob = Vec::with_capacity(rlen * 4);
+        let mut idx = Vec::with_capacity(clen.saturating_mul(7).saturating_add(4));
+        let mut blob = Vec::with_capacity(rlen.saturating_mul(4));
         for i in 0..clen {
             let mut co = i * 22;
             let key = rd_u64(ctxs_raw, &mut co)?;
             let rs = rd_u32(ctxs_raw, &mut co)? as usize;
             let rl = rd_u16(ctxs_raw, &mut co)? as usize;
             let _tot = rd_u64(ctxs_raw, &mut co)?;
+            let span_end = rs
+                .checked_add(rl)
+                .ok_or_else(|| invalid("UORS2S01 row span overflow"))?;
+            if span_end > rlen {
+                return Err(invalid("UORS2S01 row span out of bounds"));
+            }
             if (key >> 48) != u64::from(fid) || ((key >> 24) & 0xFF_FFFF) != 0 {
                 return Err(invalid(format!("UORS2S01 key {key:#x} exceeds lo24")));
             }
@@ -1007,7 +1070,7 @@ pub fn encode_compact_s2_skip_from_uors2s01(
                 u32::try_from(blob.len()).map_err(|_| invalid("UORS2C01 blob exceeded u32"))?;
             idx.extend_from_slice(&lo24.to_le_bytes()[..3]);
             idx.extend_from_slice(&byte_start.to_le_bytes());
-            for r in rs..rs + rl {
+            for r in rs..span_end {
                 let mut ro = r * 7;
                 let nt = rd_u16(rows_raw, &mut ro)?;
                 let cnt = rd_u32(rows_raw, &mut ro)?;
@@ -1224,15 +1287,8 @@ impl CausalSessionCache {
     /// Replay a complete causal record token slice (resetting at any `BOS == 0`).
     pub fn reset_from_tokens(&mut self, tokens: &[u16]) {
         self.reset_record();
-        for (at, &tok) in tokens.iter().enumerate() {
-            if tok == 0 {
-                self.reset_record();
-                continue;
-            }
-            if at == 0 {
-                continue;
-            }
-            self.observe_non_bos(tok);
+        for &tok in tokens {
+            self.observe_token(tok);
         }
     }
 
@@ -1240,12 +1296,15 @@ impl CausalSessionCache {
     pub fn observe_token(&mut self, tok: u16) {
         if tok == 0 {
             self.reset_record();
-        } else {
+        } else if usize::from(tok) < P4_VOCAB {
             self.observe_non_bos(tok);
         }
     }
 
     fn observe_non_bos(&mut self, tok: u16) {
+        if usize::from(tok) >= P4_VOCAB {
+            return;
+        }
         let pos = self.rec_tokens.len();
         if pos > 0 && (pos & 63 == 0) {
             let mut new_tot = 0u64;
@@ -1323,6 +1382,9 @@ impl CausalSessionCache {
 
     /// Evaluate a single target token `tok` read-only (oracle helper).
     pub fn peek_score_readonly(&self, tok: u16) -> (u8, [u64; 4]) {
+        if usize::from(tok) >= P4_VOCAB {
+            return (0, [P4_UNIFORM_MASS; 4]);
+        }
         let pos = self.rec_tokens.len();
         let uni_m = if self.uni_total == 0 {
             P4_UNIFORM_MASS
@@ -1600,6 +1662,9 @@ impl<'a> P4State<'a> {
         if codes.len() != P4_VOCAB {
             return Err(invalid("P4State expects 4096 identity pick code rows"));
         }
+        if a1s_weights.rule() != PickClassRule::Five {
+            return Err(invalid("P4State requires 5-class A1s Pick mixture"));
+        }
         if s6.buckets != P4_TOTAL_BUCKETS || s6.experts != P4_EXPERTS {
             return Err(invalid(format!(
                 "P4State expects {}x{} S6 weights, got {}x{}",
@@ -1693,8 +1758,10 @@ impl P4Session {
     }
 
     pub fn observe_generated(&mut self, token: u16) -> Result<()> {
-        if usize::from(token) >= P4_VOCAB {
-            return Err(invalid("P4 generated token out of vocabulary"));
+        if usize::from(token) >= P4_VOCAB || token == 1 {
+            return Err(invalid(
+                "P4 generated token out of vocabulary or closed with EOS",
+            ));
         }
         if token == 0 {
             self.history.clear();
@@ -1704,6 +1771,11 @@ impl P4Session {
         }
         if self.history.len() == P4_MAX_CONTEXT {
             self.history.remove(0);
+            self.history.push(token);
+            // Rebuild causal session cache over the exact slid window so live decode stays
+            // bit-identical to cold `sync_prompt(session.history())`.
+            self.cache.reset_from_tokens(&self.history);
+            return Ok(());
         }
         self.history.push(token);
         self.cache.observe_token(token);
@@ -1732,22 +1804,16 @@ impl P4Session {
         }
         self.pair_keys_buf.sort_unstable();
         self.pair_keys_buf.dedup();
-        let scores = state.s4.vote_candidates(
-            &self.pair_keys_buf,
-            &[(1, 0), (2, 0), (3, 0)],
-            S4ControlMode::Active,
-        );
+        let cands = [(1u8, 0u16), (2u8, 0u16), (3u8, 0u16)];
+        let scores = state
+            .s4
+            .vote_candidates(&self.pair_keys_buf, &cands, S4ControlMode::Active);
         let arr = [scores[0], scores[1], scores[2]];
-        let best_idx = if arr[0] > arr[1] && arr[0] > arr[2] {
-            Some(1u8)
-        } else if arr[1] > arr[0] && arr[1] > arr[2] {
-            Some(2u8)
-        } else if arr[2] > arr[0] && arr[2] > arr[1] {
-            Some(3u8)
-        } else {
-            None
-        };
-        (arr, best_idx)
+        let best_role = state
+            .s4
+            .pick_pointer(&self.pair_keys_buf, &cands, S4ControlMode::Active)
+            .map(|(idx, _score)| (idx + 1) as u8);
+        (arr, best_role)
     }
 
     /// Score all legal non-BOS tokens `1..4096` into `self.scores_buf`, returning
@@ -1758,6 +1824,21 @@ impl P4Session {
         read_enabled: bool,
         trace: bool,
     ) -> Result<(u16, Option<P4StepTrace>)> {
+        let (tok, trace_opt, _guard) =
+            self.step_with_stop_guard(state, read_enabled, trace, None)?;
+        Ok((tok, trace_opt))
+    }
+
+    /// Score all legal non-BOS tokens `1..4096` into `self.scores_buf`, optionally applying the
+    /// pure-integer `p3_state::apply_lawful_stop_and_rep_guard` cycle-breaking and EOS rule while
+    /// keeping every legal token mass `>= 1` (PRLL floor compliant).
+    pub fn step_with_stop_guard(
+        &mut self,
+        state: &P4State<'_>,
+        read_enabled: bool,
+        trace: bool,
+        stop_guard: Option<(&[u16], bool, LawfulStopConfig)>,
+    ) -> Result<(u16, Option<P4StepTrace>, Option<StopGuardTrace>)> {
         if self.history.is_empty() || self.history.len() > P4_MAX_CONTEXT {
             return Err(invalid("P4Session has invalid active history length"));
         }
@@ -1864,13 +1945,28 @@ impl P4Session {
         }
 
         self.scores_buf[0] = 0;
+        for id in 1..P4_VOCAB {
+            self.scores_buf[id] = ((self.acc_buf[id] >> 32) as u64).clamp(1, P4_Q48_ONE);
+        }
+
+        let guard_trace = if let Some((generated, span_exhausted, cfg)) = stop_guard {
+            let gt = apply_lawful_stop_and_rep_guard(
+                generated,
+                &mut self.scores_buf,
+                span_exhausted,
+                cfg,
+            )?;
+            Some(gt)
+        } else {
+            None
+        };
+
         let mut best_id = 0u16;
         let mut best_mass = 0u64;
         let mut top_ties = 0u32;
         let mut mass_hasher = trace.then(Sha256::new);
         for id in 1..P4_VOCAB {
-            let q48 = ((self.acc_buf[id] >> 32) as u64).clamp(1, P4_Q48_ONE);
-            self.scores_buf[id] = q48;
+            let q48 = self.scores_buf[id];
             if let Some(h) = &mut mass_hasher {
                 h.update(q48.to_le_bytes());
             }
@@ -1918,7 +2014,7 @@ impl P4Session {
         } else {
             None
         };
-        Ok((best_id, trace_opt))
+        Ok((best_id, trace_opt, guard_trace))
     }
 }
 

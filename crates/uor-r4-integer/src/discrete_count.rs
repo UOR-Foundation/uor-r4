@@ -271,6 +271,9 @@ impl<'a> P4<'a> {
         let a1s_weights =
             FrozenPickMixture::from_bytes(a1s_weights_bytes, fit_digest).map_err(invalid)?;
         manifest.validate_weights(&a1s_weights)?;
+        if a1s_weights.rule() != PickClassRule::Five || manifest.arm.as_deref() != Some("a1s") {
+            return Err(invalid("P4 requires 5-class A1s Pick mixture"));
+        }
         let c_sha = digest(&prepared.c_sha256)?;
         let r_sha = digest(
             prepared
@@ -279,6 +282,8 @@ impl<'a> P4<'a> {
                 .ok_or_else(|| invalid("P4 fit manifest has no R digest"))?,
         )?;
         let compact_sha = digest(&prepared.compact_sha256)?;
+        // Counts may carry order <= 10 (production Wick full-c.v3 is order 10; lower orders
+        // populate only active ML columns while inactive columns remain 0 in the 22-expert mix).
         let counts =
             CompactCountLookup::from_bytes(counts_bytes, c_sha, compact_sha).map_err(invalid)?;
         if s3_bytes.get(..8) != Some(MAGIC_UORS3C01.as_slice()) {
@@ -783,19 +788,29 @@ pub fn write_p4_deployment(
         trunk_sha256: model.artifact_sha256().into(),
         state_sha256,
     })?;
-    let file = std::fs::File::create_new(path)?;
-    let mut output = BufWriter::with_capacity(1 << 20, file);
-    output.write_all(crate::discrete_d11::MAGIC)?;
-    output.write_all(&(header.len() as u64).to_le_bytes())?;
-    output.write_all(&header)?;
-    output.write_all(trunk)?;
-    output.write_all(&p4_hdr)?;
-    for s in slices {
-        output.write_all(s)?;
-    }
-    output.flush()?;
-    output.get_ref().sync_all()?;
-    Ok(())
+    let file_name = path
+        .file_name()
+        .and_then(|s| s.to_str())
+        .ok_or_else(|| invalid("P4 deployment output path has no file name"))?;
+    let tmp_path = path.with_file_name(format!(".{file_name}.tmp.{}", std::process::id()));
+    let write_res = (|| -> Result<()> {
+        let file = std::fs::File::create_new(&tmp_path)?;
+        let mut output = BufWriter::with_capacity(1 << 20, file);
+        output.write_all(crate::discrete_d11::MAGIC)?;
+        output.write_all(&(header.len() as u64).to_le_bytes())?;
+        output.write_all(&header)?;
+        output.write_all(trunk)?;
+        output.write_all(&p4_hdr)?;
+        for s in slices {
+            output.write_all(s)?;
+        }
+        output.flush()?;
+        output.get_ref().sync_all()?;
+        std::fs::hard_link(&tmp_path, path)?;
+        Ok(())
+    })();
+    let _ = std::fs::remove_file(&tmp_path);
+    write_res
 }
 
 /// Write a lossless deployment using the same component validation as serving.

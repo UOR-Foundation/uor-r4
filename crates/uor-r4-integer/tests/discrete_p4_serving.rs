@@ -9,8 +9,8 @@ use uor_r4_count_runtime::{
     code_pick,
     kn_score::KN_BASE_MASS,
     p3_state::{
-        brier_mix_q48, s4_pair_key, BrierS6Weights, S4ConjunctionTable, S4PointerEntry, P3_Q32_ONE,
-        P3_Q48_ONE,
+        brier_mix_q48, s4_pair_key, BrierS6Weights, LawfulStopConfig, S4ConjunctionTable,
+        S4PointerEntry, P3_Q32_ONE, P3_Q48_ONE,
     },
     p4_serving::{
         encode_compact_s2_skip_from_uors2s01, encode_compact_s3_from_uors3t02, golden_shell_pkey,
@@ -970,5 +970,199 @@ fn p4_deployment_end_to_end_bit_exact_and_uor_chat_cli() {
         "missing timing: {stderr}"
     );
 
+    // Refuse overwrite without leaving temp files behind
+    assert!(write_p4_deployment(
+        &trunk,
+        &fit_json,
+        &a1s_bytes,
+        &counts_bytes,
+        &compact_s3,
+        &compact_s2,
+        &s4_bytes,
+        &s6_bytes,
+        &p4_path,
+    )
+    .is_err());
+
+    // BOS-less prompt and >2048 sliding window must match cold sync_prompt(history) bit-for-bit
+    sess.sync_prompt(&[2, 5, 7]).unwrap();
+    let (id_bosless, tr_bosless) = sess.step(&p4.inner, true, true).unwrap();
+    let mut cold_bosless = P4Session::new();
+    cold_bosless.sync_prompt(sess.history()).unwrap();
+    let (id_cold_bosless, tr_cold_bosless) = cold_bosless.step(&p4.inner, true, true).unwrap();
+    assert_eq!(id_bosless, id_cold_bosless);
+    assert_eq!(
+        tr_bosless.unwrap().mass_sha256,
+        tr_cold_bosless.unwrap().mass_sha256
+    );
+    // EOS=1 rejected in observe_generated
+    assert!(sess.observe_generated(1).is_err());
+
+    sess.sync_prompt(&long_prompt).unwrap();
+    sess.observe_generated(7).unwrap();
+    sess.observe_generated(3).unwrap();
+    let (id_slid, tr_slid) = sess.step(&p4.inner, true, true).unwrap();
+    let mut cold_slid = P4Session::new();
+    cold_slid.sync_prompt(sess.history()).unwrap();
+    let (id_cold_slid, tr_cold_slid) = cold_slid.step(&p4.inner, true, true).unwrap();
+    assert_eq!(id_slid, id_cold_slid);
+    assert_eq!(
+        tr_slid.unwrap().mass_sha256,
+        tr_cold_slid.unwrap().mass_sha256
+    );
+
+    // Lawful stop/rep guard integration keeps PRLL floor >= 1 and promotes EOS when span exhausted
+    let (stop_tok, _stop_tr, guard_tr) = sess
+        .step_with_stop_guard(
+            &p4.inner,
+            true,
+            false,
+            Some((&[2, 5, 7], true, LawfulStopConfig::default())),
+        )
+        .unwrap();
+    let gt = guard_tr.expect("stop guard trace");
+    assert!(gt.promoted_eos);
+    assert_eq!(stop_tok, 1);
+    assert!(sess.last_scores_q48()[1..].iter().all(|&m| m >= 1));
+
+    // Reject PickClassRule::Three (arm = "a1") in P4 container
+    let a1_len = 3 * (2 * 16) * 5;
+    let a1_fit_json = serde_json::to_vec(&json!({
+        "schema": "uor-r4.d37.r-fit/1",
+        "arm": "a1",
+        "pick_classes": 3,
+        "weight_format": "UORS5W01",
+        "q32_weight_words": a1_len,
+        "prepared": {
+            "format": "uor-r4.d37.r-preparation/1",
+            "c_sha256": hex::encode(c_sha),
+            "r_sha256": hex::encode(r_sha),
+            "pick_mode": "identity",
+            "trunk_sha256": trunk_sha,
+            "compact_sha256": compact_sha,
+        }
+    }))
+    .unwrap();
+    let a1_digest: [u8; 32] = Sha256::digest(&a1_fit_json).into();
+    let mut a1_words = vec![0u64; a1_len];
+    for chunk in a1_words.chunks_exact_mut(5) {
+        chunk[0] = 1u64 << 32;
+    }
+    let a1_bytes = uor_r4_count_runtime::FrozenPickMixture::with_rule(
+        1,
+        a1_digest,
+        a1_words,
+        PickClassRule::Three,
+    )
+    .unwrap()
+    .to_bytes();
+    assert!(write_p4_deployment(
+        &trunk,
+        &a1_fit_json,
+        &a1_bytes,
+        &counts_bytes,
+        &compact_s3,
+        &compact_s2,
+        &s4_bytes,
+        &s6_bytes,
+        &dir.join("reject_a1.d11"),
+    )
+    .is_err());
+
     let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn p4_adversarial_bounds_zero_count_oob_and_s4_pick_pointer_parity() {
+    let c_sha = [0x66u8; 32];
+    let token_h4 = [0u8; P4_VOCAB];
+
+    // Out-of-vocab tokens never panic in public helpers
+    let _ = golden_shell_pkey(&token_h4, &[9999, 5000]);
+    let mut cache = CausalSessionCache::new();
+    cache.observe_token(9999);
+    assert_eq!(cache.peek_score_readonly(9999), (0, [P4_UNIFORM_MASS; 4]));
+
+    // Zero count row rejected in both UORS3T02 -> UORS3C01 and UORS2S01 -> UORS2C01
+    let zero_row = [(3u16, 0u32, 0i8)];
+    let raw_s3_zero = build_synthetic_uors3t02(&token_h4, c_sha, &[(1, &zero_row)], &[]);
+    assert!(encode_compact_s3_from_uors3t02(&raw_s3_zero, None, None, c_sha).is_err());
+
+    let sk = skip_keys_for_prefix(&[0, 2, 5]);
+    let raw_s2_zero = build_synthetic_uors2s01(c_sha, [&[(sk[0], &zero_row)], &[], &[]]);
+    assert!(encode_compact_s2_skip_from_uors2s01(&raw_s2_zero, None, c_sha).is_err());
+
+    // Crafted out-of-bounds rs + rl in UORS3T02 rejected cleanly (no panic)
+    let ok_row = [(3u16, 5u32, 0i8)];
+    let mut oob_s3 = build_synthetic_uors3t02(&token_h4, c_sha, &[(1, &ok_row)], &[]);
+    let rs_off = 72 + P4_VOCAB + 12; // primary ctx[0].row_start
+    oob_s3[rs_off..rs_off + 4].copy_from_slice(&99u32.to_le_bytes());
+    assert!(encode_compact_s3_from_uors3t02(&oob_s3, None, None, c_sha).is_err());
+
+    // Crafted out-of-bounds rs + rl in UORS2S01 (with recomputed trailing SHA) rejected cleanly
+    let mut oob_s2 = build_synthetic_uors2s01(c_sha, [&[(sk[0], &ok_row)], &[], &[]]);
+    let s2_rs_off = 8 + 4 + 32 + 1 + 4 + 4 + 8; // fam0 ctx[0].row_start
+    oob_s2[s2_rs_off..s2_rs_off + 4].copy_from_slice(&99u32.to_le_bytes());
+    let plen = oob_s2.len() - 32;
+    let new_sha: [u8; 32] = Sha256::digest(&oob_s2[..plen]).into();
+    oob_s2[plen..].copy_from_slice(&new_sha);
+    assert!(encode_compact_s2_skip_from_uors2s01(&oob_s2, None, c_sha).is_err());
+
+    // S4 negative-score abstention and lowest-index positive tie-break via pick_pointer
+    let pk = s4_pair_key(2, 5).unwrap();
+    let neg_entries = [
+        S4PointerEntry {
+            role_class: 1,
+            span_offset: 0,
+            count: 1,
+            err_i8: -120,
+        },
+        S4PointerEntry {
+            role_class: 2,
+            span_offset: 0,
+            count: 1,
+            err_i8: -120,
+        },
+        S4PointerEntry {
+            role_class: 3,
+            span_offset: 0,
+            count: 1,
+            err_i8: -120,
+        },
+    ];
+    let s4_neg = S4ConjunctionTable::from_sorted_rows(c_sha, &[(pk, &neg_entries[..])]).unwrap();
+    assert_eq!(
+        s4_neg.pick_pointer(
+            &[pk],
+            &[(1, 0), (2, 0), (3, 0)],
+            uor_r4_count_runtime::p3_state::S4ControlMode::Active
+        ),
+        None
+    );
+
+    let tie_entries = [
+        S4PointerEntry {
+            role_class: 1,
+            span_offset: 0,
+            count: 10,
+            err_i8: 20,
+        },
+        S4PointerEntry {
+            role_class: 2,
+            span_offset: 0,
+            count: 10,
+            err_i8: 20,
+        },
+    ];
+    let s4_tie = S4ConjunctionTable::from_sorted_rows(c_sha, &[(pk, &tie_entries[..])]).unwrap();
+    assert_eq!(
+        s4_tie
+            .pick_pointer(
+                &[pk],
+                &[(1, 0), (2, 0), (3, 0)],
+                uor_r4_count_runtime::p3_state::S4ControlMode::Active
+            )
+            .map(|(idx, _)| idx),
+        Some(0)
+    );
 }
