@@ -2980,3 +2980,37 @@ both wordings, a reply-anchored pointer finds the value on about 160
 home rows of each s panel. Not shown: why the other 96 home rows miss,
 why blind s job rows stay at 0, and what the lost same-wording rows
 have in common.
+
+## Why the address arm loses replies in TRAIN's wording: plan and expectations (2026-11-25, before any read)
+
+After the owner's "Trace lost replies". Row 136: with the read choice
+`named` blind same falls from 512 to 470 and third same from 512 to
+502 on `n` and on `nrf1`; the stated-value swapped panels fall by the
+same counts; m2-reply512 stays at 512.
+
+Plan, wick host, `runs/c447/lost1`, no source change, no build, no
+train, no GPU read, no bar. `slot-trace` with `conjunction-probe-v102`
+of `nrf1` (`a0b7aa10889d`) and, beside it, of row 130's `rf1`
+(`820a4e1d8e2f`), on blind same and third same, control place 3. For
+the replies `nrf1` loses: the role, the place the reply departs, the
+id wanted and the id named there, the kind of slot that named it, the
+rows read, which part of a held row's address is missed, and the
+pattern of copied ids up to that place; and a jq comparison of which
+rows are lost by `n`, by `nrf1` and on the stated swapped panels.
+
+Expectations, written before the read:
+
+1. More than half of the 42 replies lost on blind same depart after
+   the fourth id (place 4 or later), not at it (six in ten).
+2. At the departing place no held row is read on more than half of
+   the 42 (six in ten).
+3. `n` and `nrf1` lose the same 42 rows of blind same, and the blind
+   stated swapped panel loses rows with the same 42 indexes (seven in
+   ten).
+
+Not covered: a fix; why the rule addressed an id one way in TRAIN and
+another at the read is read from the trace of the read only (TRAIN's
+writes are not traced); the tokens as text; `rf3`, a second seed. The
+trace names the slot that answered, not every slot that could have.
+Development panels read many times; no count here is a milestone
+number.
