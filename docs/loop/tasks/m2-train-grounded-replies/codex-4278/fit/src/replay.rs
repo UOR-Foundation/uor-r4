@@ -1,4 +1,8 @@
-use std::{fs, io::Write, path::Path};
+use std::{
+    fs,
+    io::{BufWriter, Write},
+    path::Path,
+};
 
 use serde::Deserialize;
 use uor_r4_integer::role_action::{
@@ -49,6 +53,7 @@ struct Row {
     gold_binding: Gold,
     role_phrase: Span,
     pending_phrase: Span,
+    role_mentioned_first: Option<FirstRole>,
 }
 
 fn decoded(span: Span) -> Span {
@@ -110,6 +115,36 @@ fn overlaps(a: Span, b: Span) -> bool {
     a.start < b.end && b.start < a.end
 }
 
+fn ranked_source(offered: Option<u32>, selected: Selection, wins: bool) -> Result<&'static str> {
+    let Some(offered) = offered else {
+        if wins {
+            return Err("an absent gold candidate was selected".into());
+        }
+        return Ok("absent");
+    };
+    let best = selected
+        .distance
+        .ok_or("offered but no winner or tie was recorded")?;
+    if offered < best {
+        return Err("recorded best distance exceeded an offered candidate".into());
+    }
+    if wins {
+        if offered != best || selected.status != SelectionStatus::Chosen {
+            return Err("chosen gold candidate differs from its ranked distance".into());
+        }
+        return Ok("won");
+    }
+    Ok(if offered == best {
+        if selected.status == SelectionStatus::Tied {
+            "tied_at_best"
+        } else {
+            "equal_distance_source_lost"
+        }
+    } else {
+        "outscored"
+    })
+}
+
 fn run_row(
     row: &Row,
     source: &Source,
@@ -118,6 +153,7 @@ fn run_row(
     expected: &mut impl Write,
     receipts: &mut impl Write,
     counters: &mut [[u32; 12]; 4],
+    inspection: &mut Option<BufWriter<fs::File>>,
 ) -> Result<()> {
     let protocol = DialogueProtocol::literal_roles_v2(&source.codec)?;
     let encoder = protocol.bind(&source.codec)?;
@@ -240,6 +276,125 @@ fn run_row(
             result.selections[1].witnesses[0].map(|w| overlaps(w.bytes, decoded(row.role_phrase)));
         let pending_source = result.selections[2].witnesses[0]
             .map(|w| overlaps(w.bytes, decoded(row.pending_phrase)));
+        if let Some(output) = inspection.as_mut() {
+            let scope_order = if gold_take == (gold.affirmed.start < gold.excluded.start) {
+                "referenced_first"
+            } else {
+                "referenced_later"
+            };
+            let field_result = match mode {
+                SCOPE => {
+                    let gold_addresses = [gold.affirmed, gold.excluded, gold.referenced];
+                    let gold_triple = triples
+                        .iter()
+                        .find(|indices| indices.map(|i| points[i].source.bytes) == gold_addresses);
+                    let offered = gold_triple
+                        .map(|indices| {
+                            indices
+                                .iter()
+                                .enumerate()
+                                .map(|(head, &i)| {
+                                    learned
+                                        .distance(head, &points[i].point)
+                                        .ok_or("missing scope bank")
+                                })
+                                .sum::<std::result::Result<u32, &str>>()
+                        })
+                        .transpose()?;
+                    let scope_rank = ranked_source(offered, result.selections[0], scope_correct)?;
+                    let aliases = gold_triple.map(|gold| {
+                        let ordered_point = gold.map(|i| points[i].point);
+                        triples
+                            .iter()
+                            .filter(|alternative| {
+                                *alternative != gold
+                                    && alternative.map(|i| points[i].point) == ordered_point
+                            })
+                            .count()
+                    });
+                    Some(serde_json::json!({
+                        "candidate_count":triples.len(), "source_candidates":usize::from(offered.is_some()),
+                        "source_rank":scope_rank,"gold_score":offered,"best_score":result.selections[0].distance,
+                        "wrong_feature_aliases":aliases,
+                        "observed_polarity":scope_take,
+                        "false_take":scope_take==Some(true) && !gold_take,
+                    }))
+                }
+                ROLE | PENDING => {
+                    let (axis, head, source_match, raw_span, class) = if mode == ROLE {
+                        (
+                            0,
+                            3,
+                            role_source,
+                            row.role_phrase,
+                            role_id(row.gold_binding.first_role),
+                        )
+                    } else {
+                        (
+                            1,
+                            5,
+                            pending_source,
+                            row.pending_phrase,
+                            pending_id(row.gold_binding.pending),
+                        )
+                    };
+                    let gold_span = decoded(raw_span);
+                    let physical = supplied_actions
+                        .iter()
+                        .filter(|p| overlaps(p.source.bytes, gold_span))
+                        .collect::<Vec<_>>();
+                    let aliases: usize = supplied_actions
+                        .iter()
+                        .filter(|wrong| !overlaps(wrong.source.bytes, gold_span))
+                        .map(|wrong| {
+                            physical
+                                .iter()
+                                .filter(|right| {
+                                    let a = wrong.source.tokens;
+                                    let b = right.source.tokens;
+                                    (a.end <= b.start || b.end <= a.start)
+                                        && wrong.point == right.point
+                                })
+                                .count()
+                        })
+                        .sum();
+                    let best_source = physical
+                        .iter()
+                        .flat_map(|p| {
+                            (0..2).filter_map(|class| learned.distance(head + class, &p.point))
+                        })
+                        .min();
+                    let best_gold_class = physical
+                        .iter()
+                        .filter_map(|p| learned.distance(head + class as usize, &p.point))
+                        .min();
+                    let selection = result.selections[axis + 1];
+                    let class_correct = learned_actions[axis] == Some(class);
+                    let source_correct = source_match == Some(true);
+                    Some(serde_json::json!({
+                        "candidate_count":supplied_actions.len(),"source_candidates":physical.len(),
+                        "source_rank":ranked_source(best_source, selection, source_correct)?,
+                        "source_and_gold_class_rank":ranked_source(best_gold_class, selection, source_correct && class_correct)?,
+                        "gold_score":best_gold_class, "best_score":selection.distance,
+                        "wrong_feature_aliases":(!physical.is_empty()).then_some(aliases),
+                        "class_correct":class_correct, "source_correct":source_correct,
+                        "role_mentions_desired_first":row.role_mentioned_first.map(|r| r==row.gold_binding.first_role)
+                    }))
+                }
+                _ => None,
+            };
+            if let Some(fields) = field_result {
+                serde_json::to_writer(
+                    &mut *output,
+                    &serde_json::json!({
+                        "id":row.id,"cohort":row.cohort,"fold":row.fold,"field":name,
+                        "gold_take":gold_take,"scope_mention_order":scope_order,
+                        "diagnostic":fields
+                    }),
+                )?;
+                output.write_all(b"\n")?;
+            }
+        }
         let count = &mut counters[mode];
         count[0] += 1;
         count[1] += u32::from(result.structurally_present);
@@ -277,7 +432,7 @@ fn run_row(
     Ok(())
 }
 
-pub fn run(args: &[String]) -> Result<()> {
+pub fn run(args: &[String], inspect: bool) -> Result<()> {
     let [base, codec, models, reference, output] = args else {
         return Err("replay requires BASE CODEC MODELS PANEL_REFERENCE OUTPUT".into());
     };
@@ -308,6 +463,9 @@ pub fn run(args: &[String]) -> Result<()> {
     write_word(&mut device, TRAIN_SCHEMA)?;
     write_word(&mut device, rows.len() as u32)?;
     let mut counts = [[0; 12]; 4];
+    let mut inspection = inspect
+        .then(|| new_output(&output.join("source-inventory.jsonl")))
+        .transpose()?;
     for row in &rows {
         let learned = fits
             .get(row.fold)
@@ -320,6 +478,7 @@ pub fn run(args: &[String]) -> Result<()> {
             &mut expected,
             &mut details,
             &mut counts,
+            &mut inspection,
         )?;
     }
     serde_json::to_writer_pretty(

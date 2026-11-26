@@ -354,7 +354,8 @@ fn run() -> Result<()> {
         "fixture" => fixture::prepare(&all),
         "fixture-check" => fixture::check(&all),
         "pack" => pack(&all),
-        "replay" => replay::run(&all),
+        "replay" => replay::run(&all, false),
+        "inspect-frozen-candidates" => replay::run(&all, true),
         _ => Err("stage, pack or replay required".into()),
     }
 }

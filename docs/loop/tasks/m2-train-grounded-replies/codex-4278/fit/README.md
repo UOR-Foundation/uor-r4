@@ -40,3 +40,21 @@ bash "$lease" "$out/readback-lease" bash "$recipe" rank "$device" "$out/fit/prim
 ```
 
 The production study freezes the source, data, existing carrier, decoder, device and reviews before fit. This restore uses their measured config identity rather than generating new model metadata. The two fits must be byte-identical. The CUDA words must match the portable raw words exactly. The Rust JSON files record field matches, abstentions, false TAKE cases and source spans for independent ordinary-client scoring. Full completion, writer state and expected reply measurements live outside these standalone head replays.
+
+## Inspect frozen source candidates
+
+Use the separately built inspection tool and the existing query receipts without changing the model. The tool adds a per-row source inventory to a fresh output directory. Compare every reproduced packet and original readback file before interpreting the new inventory.
+
+```sh
+inspect="$run/build/fit-inspect-v1"
+inspector="$inspect/target/release/bound-instruction-fit"
+filter="$inspect/source/docs/loop/tasks/m2-train-grounded-replies/codex-4278/fit/summarize-source-inventory.jq"
+for cohort in dev natural; do
+    original="$run/fit-readback-v1/$cohort"
+    "$inspector" inspect-frozen-candidates "$bases/fold-8/ordered-all.d11" "$codec" "$run/fit-physical-v1/models" "$run/panel-v3/$cohort/reference.json" "$out/inspect-$cohort"
+    for file in queries.bin rust.words rust.json rust.jsonl; do
+        cmp "$out/inspect-$cohort/$file" "$original/$file"
+    done
+    jq -s -f "$filter" "$out/inspect-$cohort/source-inventory.jsonl" > "$out/inspect-$cohort/inventory.json"
+done
+```
