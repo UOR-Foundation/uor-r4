@@ -153,6 +153,36 @@ pub fn fnet_mix(x: &Tensor) -> Result<Tensor> {
         .affine(1.0 / (padded as f64).sqrt(), 0.0)
 }
 
+thread_local! {
+    /// One cached gain table per (padded time, width, keep, device), built once rather than per layer
+    /// per step. The table is constant for a forward, so rebuilding it in Rust on every call was pure
+    /// waste -- it is what stopped the first banded screen from reaching its evaluation.
+    static GAIN_CACHE: std::cell::RefCell<Option<(usize, usize, usize, Tensor, Tensor)>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+fn cached_gains(
+    padded: usize,
+    width: usize,
+    keep: usize,
+    device: &candle_core::Device,
+) -> Result<(Tensor, Tensor)> {
+    GAIN_CACHE.with(|cell| {
+        let mut slot = cell.borrow_mut();
+        if let Some((time, lanes, kept, gain_re, gain_im)) = slot.as_ref() {
+            if (*time, *lanes, *kept) == (padded, width, keep) {
+                return Ok((gain_re.clone(), gain_im.clone()));
+            }
+        }
+        let band: Vec<f32> = (0..=padded / 2)
+            .map(|k| if k <= keep { 1.0 } else { 0.1 })
+            .collect();
+        let (gain_re, gain_im) = real_gains(&band, padded, width, device)?;
+        *slot = Some((padded, width, keep, gain_re.clone(), gain_im.clone()));
+        Ok((gain_re, gain_im))
+    })
+}
+
 /// A filtered transform: pad, transform, scale bands, inverse, crop, scale by `alpha`.
 ///
 /// This is the Hyena shape rather than FNet's: the spectrum is not returned, it is filtered and
@@ -170,10 +200,7 @@ pub fn banded_delta(x: &Tensor, alpha: f64, keep: usize) -> Result<Tensor> {
         let pad = Tensor::zeros((batch, padded - time, width), DType::F32, x.device())?;
         Tensor::cat(&[&normalised, &pad], 1)?
     };
-    let band: Vec<f32> = (0..=padded / 2)
-        .map(|k| if k <= keep { 1.0 } else { 0.1 })
-        .collect();
-    let (gain_re, gain_im) = real_gains(&band, padded, width, x.device())?;
+    let (gain_re, gain_im) = cached_gains(padded, width, keep, x.device())?;
     let mixed = harmonic_mix(&padded_x, &gain_re, &gain_im)?;
     let cropped = mixed.narrow(1, 0, time)?;
     cropped.broadcast_mul(&scale)?.affine(alpha, 0.0)
@@ -257,6 +284,22 @@ mod tests {
         for (l, r) in a.iter().zip(b.iter()) {
             assert!((l - r).abs() < 1e-4, "{l} != {r}");
         }
+    }
+
+    #[test]
+    fn the_banded_mix_is_not_causal() {
+        // A transform along the whole window lets an early position see later tokens. For a
+        // next-token objective that is label leakage, so the test records it rather than assuming it.
+        let dev = device();
+        let base = signal(1, 8, 2, &dev);
+        let mut changed: Vec<f32> = base.flatten_all().unwrap().to_vec1().unwrap();
+        let last = changed.len() - 1;
+        changed[last] += 10.0;
+        let changed = Tensor::from_vec(changed, (1, 8, 2), &dev).unwrap();
+        let a = banded_delta(&base, 0.1, 2).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = banded_delta(&changed, 0.1, 2).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let first_moved = (a[0] - b[0]).abs() > 1e-5;
+        assert!(first_moved, "the transform is global: later tokens change earlier outputs (leak)");
     }
 
     #[test]

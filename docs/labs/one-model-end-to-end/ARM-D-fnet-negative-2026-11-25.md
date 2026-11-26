@@ -39,3 +39,31 @@ gains learned. That is the smallest step from FNet to Hyena and reuses the modul
 
 Pass: >= 0.15 better than 6.011 on two seeds. Fail: the mixing line closes and the capacity line (width,
 then experts) is the only one left standing.
+
+## D3 screen: a 1.02-bit gain that is leakage, not mixing
+
+Band screens at 2,048 steps, width 256, control 6.910:
+
+| K (frequencies passed at 1.0) | bits |
+|---|---|
+| 16 | 6.449 |
+| 64 | **5.889** |
+
+A 1.02-bit gain at K=64 — far larger than width's 0.197 — is the size that deserves suspicion before
+celebration. `the_banded_mix_is_not_causal` confirms it: changing the last token of a window moves the
+output at position 0, because the transform is global over the window. For a next-token objective that
+is label leakage: position t reads tokens after t.
+
+So D3's screen is invalid as a quality result. It does show that the *filtered* form trains, unlike the
+raw-spectrum form, but it cannot be read as a gain.
+
+## The correct form: causal convolution with a carry
+
+Hyena and S4 are causal because their filter is a convolution with past context only. To test mixing
+fairly, replace the global transform with the same filter applied causally: per chunk of `B` positions,
+transform `[tail of length L, chunk]`, multiply by the filter, take the valid part, and carry the tail to
+the next chunk. That is O(n log n) with a fixed `L`, causal by construction, and it has the same
+learnable-filter shape D3 was for.
+
+Acceptance for the causal form: the same `the_banded_mix_is_not_causal` test inverted (changing a later
+token must not move an earlier output), then the K screen again, then the 8,192-step, two-seed comparison.

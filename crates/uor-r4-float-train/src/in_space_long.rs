@@ -18916,6 +18916,8 @@ mod tests {
 
     fn config(opening_read: usize, opening_anchor: Option<OpeningAnchor>) -> LongConfig {
         LongConfig {
+            harmonic_mix: false,
+            harmonic_band: 0,
             objective: PointObjective::Sheet,
             token_margin: None,
             writer_address: None,
