@@ -451,3 +451,12 @@ seventeen times slower than the host train and only the in-order
 update takes the new choices. Development panels, one seed; whether
 any count becomes a headline is this card's question, still open.
 [claude]
+
+After the owner's "Second seed" (row 143), no line above was changed.
+For the approver, not reviewed: `n2rf1` trained on a second TRAIN
+stream, on the 4090, gives the same counts as on the first: blind s
+199, third s 382, 512 on the same-wording and stated swapped panels,
+0 on swapped and untold. The GPU-written file equals the host file on
+both seeds. Only the TRAIN stream's seed changed; the panels and the
+trunk key are seed 1's, and these are development panels. The blind s,
+q and qs gaps are the same on both seeds. [claude]

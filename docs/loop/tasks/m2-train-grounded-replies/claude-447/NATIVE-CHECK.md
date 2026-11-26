@@ -3727,3 +3727,65 @@ Expectations, my guesses, seed 1's count in brackets:
 
 If 3 or 4 fails, seed 1's gain is partly a property of its stream and
 the report says so first.
+
+## A second TRAIN seed for the named reader: result (2026-11-26)
+
+Plan commit `ded15bc5f030`. wick 4090, `runs/c447/seed2`,
+`conjunction-probe-v106` 5676c369c6e2, TRAIN stream `data/m2fmt-s2`
+(tokens c5ecf61ce3f4, mask 225bd338e019). No source change, no bar.
+
+Negatives first:
+
+- The gaps do not move with the seed: `n2rf1` is 199 of 512 on blind
+  s again, 0 on swapped and untold, and the q and qs panels stay low
+  (blind q 60, qs 9; third q 16, qs 1). A new stream does not close
+  them.
+- Seed 2's `n2rf1` gives exactly seed 1's exact counts on blind s and
+  third s, and the same count of right leading ids (3,395 and 3,857),
+  while the reply ids written differ (6,621 against 5,969; 5,312
+  against 5,516). I did not check prompt by prompt that the same
+  prompts are right; the reports hold counts and hashes only.
+- Only the TRAIN stream's seed changed. Panels, tokenizer and trunk
+  key are seed 1's; the reader's choices were picked on seed 1 against
+  these panels, read many times. Development counts, no milestone
+  number.
+- The GPU train was slower than in row 141 (kernel 109,027, 119,669
+  and 197,806 ms), on a GPU another session's job used before and
+  perhaps during the run; not looked into.
+- `rf3` and the sealed panels not covered. Same-lab work.
+
+Train: the GPU-written file equals the host file on all three (base
+1f9617120e99, n2 56ee0537a617, n2rf1 87d0f929e5ec); a second GPU run
+gives the same bytes; the control written last first differs. 22,296
+forms, 115,367 jobs.
+
+The GPU read of the GPU-trained file equals the host replay on all 45
+readings. Exact of 512, seed 1 then seed 2:
+
+| panel | base | n2 | n2rf1 |
+|---|---|---|---|
+| m2-reply512 | 512, 512 | 512, 512 | 512, 512 |
+| blind same | 512, 512 | 512, 512 | 512, 512 |
+| blind s | 19, 20 | 28, 28 | 199, 199 |
+| blind swapped and untold | 0, 0 | 0, 0 | 0, 0 |
+| blind q | 76, 60 | 76, 60 | 76, 60 |
+| blind qs | 11, 9 | 11, 9 | 11, 9 |
+| blind stated swapped | 512, 512 | 512, 512 | 512, 512 |
+| third same | 512, 512 | 512, 512 | 512, 512 |
+| third s | 41, 79 | 57, 89 | 382, 382 |
+| third swapped and untold | 0, 0 | 0, 0 | 0, 0 |
+| third q | 16, 16 | 16, 16 | 16, 16 |
+| third qs | 1, 1 | 1, 1 | 1, 1 |
+| third stated swapped | 512, 512 | 512, 512 | 512, 512 |
+
+Seed 2's `n2rf1` holds 13,777 slots anchored on the reply (seed 1:
+13,702).
+
+Expectations: all six held (bytes equal; 45 readings equal; 512 on the
+five panels; blind s 199 and third s 382 inside their ranges; `n2rf1`
+above `n2`, `n2` not below `base`; swapped and untold 0).
+
+So the gain of the named, reply-anchored reader on the s panels is the
+same on a second TRAIN stream, trained and read on the 4090. `base`
+moves with the seed (third s 41, 79; blind q 76, 60); `n2rf1`'s s
+counts do not.
