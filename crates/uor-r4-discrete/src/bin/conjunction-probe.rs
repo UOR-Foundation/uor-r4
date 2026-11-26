@@ -911,7 +911,7 @@ fn reader(args: &[String]) -> Result<(), String> {
     if args[0] == "reader-save" || replay {
         if !replay && !(12..=17).contains(&args.len()) {
             return Err(
-                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay; free|freeN|readfreeN|readfreeNemptyM for the order-free TRAIN of N passes) [TRUNK_KEY_JSON|-]]]]]"
+                "usage: conjunction-probe reader-save TOKENS_U16 MASK_U8 OUT_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS ORDERS_CSV|- LADDER_LEAST [CODEBOOK_TABLE_JSON|- [latest|pair|octonion:CODEBOOK_TABLE_JSON [open|- [READS_CSV(precise,explain,tail,across,agree,stay,named,carry; free|freeN|readfreeN|readfreeNemptyM for the order-free TRAIN of N passes) [TRUNK_KEY_JSON|-]]]]]"
                     .into(),
             );
         }
@@ -1028,6 +1028,7 @@ fn reader(args: &[String]) -> Result<(), String> {
                 "agree" => reads.agree = true,
                 "stay" => reads.stay = true,
                 "named" => reads.named = true,
+                "carry" => reads.carry = true,
                 other => match free_update(other) {
                     Some(free) => update = free,
                     None => return Err(format!("unknown read choice {other}")),
@@ -2928,7 +2929,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
 
     if !(12..=14).contains(&args.len()) {
         return Err(
-            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|freeN|readfreeN][,stay][,named][,replyN|,replyfirstN] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON|TRUNK_KEY_JSON|frame+frame[/LETTERS]:TRUNK_KEY_JSON|address+address[/LETTERS]:TRUNK_KEY_JSON]"
+            "usage: conjunction-probe reader-gpu-train TOKENS_U16 MASK_U8 HOST_READER_FILE VOCABULARY WINDOW LIMIT BOS EOS SLOTS OUT_READER_FILE OUT_JSON [inorder|free|freeN|readfreeN][,stay][,named][,carry][,replyN|,replyfirstN] [path:TRUNK_KEY_JSON|address:TRUNK_KEY_JSON|TRUNK_KEY_JSON|frame+frame[/LETTERS]:TRUNK_KEY_JSON|address+address[/LETTERS]:TRUNK_KEY_JSON]"
                 .into(),
         );
     }
@@ -2966,9 +2967,11 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     use uor_r4_discrete::conjunction::free::Update;
     // After a comma, each of: `stay`, a copy slot stays on the place it was
     // reading; `named`, an id read from a place stands in the reply so far
-    // as itself where the rows say it; `replyN` or `replyfirstN` (N 1 to
-    // 8), a pointer may also anchor on the reply's own last N ids, tried
-    // after or before the ids of the question (as `reader-save`).
+    // as itself where the rows say it; `carry`, an id read from a place is
+    // read from the place after the last copied one where that place holds
+    // it; `replyN` or `replyfirstN` (N 1 to 8), a pointer may also anchor on
+    // the reply's own last N ids, tried after or before the ids of the
+    // question (as `reader-save`).
     let mut choices = args
         .get(12)
         .map(String::as_str)
@@ -2977,6 +2980,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     let choice = choices.next().unwrap_or("inorder");
     let mut stay = false;
     let mut named = false;
+    let mut carry = false;
     let mut reply = 0u32;
     let mut reply_first = false;
     for more in choices {
@@ -2992,12 +2996,14 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
         match more {
             "stay" => stay = true,
             "named" => named = true,
+            "carry" => carry = true,
             other => return Err(format!("unknown TRAIN choice {other}")),
         }
     }
     let reads = uor_r4_discrete::conjunction::Reads {
         stay,
         named,
+        carry,
         ..READS
     };
     let update = match choice {
@@ -3100,6 +3106,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
             &trunk_codes,
             stay,
             named,
+            carry,
             reply,
             reply_first,
             profile,
@@ -3118,6 +3125,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
                 trunk.clone(),
                 stay,
                 named,
+                carry,
                 rest,
                 rest_keys,
             )
@@ -3138,6 +3146,7 @@ fn reader_gpu_train(args: &[String]) -> Result<(), String> {
     let report = serde_json::json!({
         "schema": "uor-r4.discrete-reader-gpu-train/1",
         "copy_stays": stay,
+        "copy_carries_the_run": carry,
         "trunk_keys": serde_json::json!({
             "forms_keyed_by_one_trunk_frame": keyed.frame,
             "reply_so_far_keyed_by_a_trunk_frame": keyed.framed_history,

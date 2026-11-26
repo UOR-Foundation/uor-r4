@@ -50,6 +50,9 @@ struct Place {
     // One code an id for the ids a pointer's stand compares (Stand::one
     // under KEY_STAND), or null: the stand compares the ids themselves.
     const u32* stands = 0;
+    // A token read from a place is read from cursor + 1 where that place
+    // holds it (Reads::carry).
+    u32 carry = 0;
 };
 
 struct Named {
@@ -407,6 +410,12 @@ __device__ static Answer row_answer(const u32* row, const Place& at, u32* missed
             source = named.source;
             break;
         }
+    }
+    // Under carry the next-token read's place goes first where it names the
+    // same token (HeldRow::source_of).
+    if (at.carry != 0u && source != NONE && at.cursor != NONE && at.cursor + 1u < at.start &&
+        at.tok[at.cursor + 1u] == answer.named.token) {
+        source = at.cursor + 1u;
     }
     answer.named.source = source;
     const u32* named_by = row + by * SLOT_WORDS;

@@ -91,6 +91,9 @@ pub struct Flat {
     /// A token read from a place stands in the reply so far as itself where
     /// the rows say it at least as often as they read it ([`Reads::named`]).
     pub named: bool,
+    /// A token read from a place is read from the place after the last
+    /// copied one where that place holds it ([`Reads::carry`]).
+    pub carry: bool,
 }
 
 /// A pair row as a read needs it: output, copy-read trust, row trust.
@@ -221,11 +224,12 @@ impl Flat {
             across: true,
             stay: reads.stay,
             named: reads.named,
+            carry: reads.carry,
             ..Reads::default()
         };
         if reads != wanted || asked.stand_by() != StandBy::Pair {
             return Err(invalid(
-                "flat tables are laid out for the pair stand read precise,across, with or without stay and named",
+                "flat tables are laid out for the pair stand read precise,across, with or without stay, named and carry",
             ));
         }
         // A form keyed a kept token at a time is found by the kernel with the
@@ -351,6 +355,7 @@ impl Flat {
             ladder,
             stay: reads.stay,
             named: reads.named,
+            carry: reads.carry,
         })
     }
     /// The frames the trunk holds after `kept`, six bits a block, stepped as
@@ -546,6 +551,7 @@ mod tests {
         agree: false,
         stay: false,
         named: false,
+        carry: false,
     };
 
     /// Every form and every saved row is found at its own index by the

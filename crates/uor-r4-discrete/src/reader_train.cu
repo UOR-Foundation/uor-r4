@@ -65,6 +65,9 @@
 // tried before the ids of the question (Asked::with_reply_anchors).
 #define CFG_REPLY 23
 #define CFG_REPLY_FIRST 24
+// A token read from a place is read from the place after the last copied
+// one where that place holds it (Reads::carry).
+#define CFG_CARRY 25
 
 // flags: the form table is full, the row table is full, more forms were kept
 // than the buffer holds, a prompt is longer than its work row.
@@ -714,6 +717,12 @@ __device__ static u32 row_source(const u32* row, const Place& at, u32 target) {
     for (u32 turn = 0; turn < live; ++turn) {
         Named named = name(row + order[turn] * SLOT_WORDS, at);
         if (named.ok && named.token == target && named.source != NONE) {
+            // Under carry the next-token read's place goes first where it
+            // names the same id.
+            if (at.carry != 0u && at.cursor != NONE && at.cursor + 1u < at.start &&
+                at.tok[at.cursor + 1u] == target) {
+                return at.cursor + 1u;
+            }
             return named.source;
         }
     }
@@ -772,6 +781,7 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
         at.start = start;
         at.cursor = cursor;
         at.stay = cfg[CFG_STAY];
+        at.carry = cfg[CFG_CARRY];
         at.words = trunk.words;
         at.stands = trunk.stands;
         u32 own;
@@ -994,6 +1004,7 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
         at.start = start;
         at.cursor = cursor;
         at.stay = cfg[CFG_STAY];
+        at.carry = cfg[CFG_CARRY];
         at.words = trunk.words;
         at.stands = trunk.stands;
         u32 own;
@@ -1105,6 +1116,7 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
         at.start = start;
         at.cursor = cursor;
         at.stay = cfg[CFG_STAY];
+        at.carry = cfg[CFG_CARRY];
         at.words = trunk.words;
         at.stands = trunk.stands;
         u32 own;

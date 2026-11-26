@@ -767,6 +767,12 @@ pub struct Reads {
     /// reply always says is addressed the same whether the prompt held it
     /// or not.
     pub named: bool,
+    /// A token a row reads from a place is read from the place after the
+    /// last one a copy read wherever that place holds the same token, before
+    /// the place of a higher-ranked pointer or copy read naming it; so a
+    /// copied run goes on and the reply so far keeps one run where the next
+    /// id of the run is the one read.
+    pub carry: bool,
 }
 
 /// The stand choice and, for the octonion bind, its table.
@@ -1227,11 +1233,23 @@ impl HeldRow {
     /// The place the first ranked copying slot, right at least `least`
     /// times, read `target` from.
     fn source_of(&self, at: &Place, target: u32, least: u32) -> Option<usize> {
-        self.ranked(at.stand.reads.precise)
+        let source = self
+            .ranked(at.stand.reads.precise)
             .filter(|&(_, count)| count >= least)
             .filter_map(|(entry, _)| entry.name(at))
             .find(|named| named.token == target && named.source.is_some())
-            .and_then(|named| named.source)
+            .and_then(|named| named.source)?;
+        // Under `carry` the next-token read's place goes first where it
+        // names the same token.
+        let next = at
+            .stand
+            .reads
+            .carry
+            .then(|| Entry::Next.name(at))
+            .flatten()
+            .filter(|named| named.token == target)
+            .and_then(|named| named.source);
+        Some(next.unwrap_or(source))
     }
     fn insert(&mut self, entry: Entry) {
         self.insert_from(entry, 1);
@@ -5342,6 +5360,43 @@ mod tests {
         assert_eq!(read(true, None), Some((8, Some(7))));
         assert_eq!(read(true, Some(3)), Some((8, Some(7))));
         assert_eq!(read(true, Some(6)), Some((8, Some(7))));
+    }
+
+    /// A row's copy read names 8 from place 7. Under `carry` the token is
+    /// read from the place after the last copied one where that place holds
+    /// 8 too, so the run goes on; off, or where that place holds another
+    /// token, or where only a token slot names 8, the place is as before.
+    #[test]
+    fn a_carried_read_goes_on_with_the_run_where_its_next_place_names_the_same_token() {
+        let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
+        let read = |carry: bool, cursor: Option<usize>, first: Entry| {
+            let stand = Stand {
+                reads: Reads {
+                    carry,
+                    ..Reads::default()
+                },
+                ..Stand::default()
+            };
+            let at = Place {
+                tokens: &tokens,
+                floor: 0,
+                start: 9,
+                cursor,
+                stand: &stand,
+            };
+            let mut row = HeldRow::default();
+            row.entry[0] = first;
+            row.count[0] = 5;
+            row.read(&at, 1).map(|named| (named.token, named.source))
+        };
+        assert_eq!(read(false, Some(2), Entry::Copy), Some((8, Some(7))));
+        assert_eq!(read(true, Some(2), Entry::Copy), Some((8, Some(3))));
+        // The place after the last copied one holds 5.
+        assert_eq!(read(true, Some(0), Entry::Copy), Some((8, Some(7))));
+        assert_eq!(read(true, None, Entry::Copy), Some((8, Some(7))));
+        // A token slot alone reads 8 from no place, with or without carry.
+        assert_eq!(read(true, Some(2), Entry::Token(8)), Some((8, None)));
+        assert_eq!(read(false, Some(2), Entry::Token(8)), Some((8, None)));
     }
 
     /// A reply id read from a place stands as a copied run, or as its own

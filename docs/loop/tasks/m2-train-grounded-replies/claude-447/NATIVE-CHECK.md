@@ -4860,3 +4860,71 @@ address. So the 2 replies left between the two trains come from the
 order-free train ranking a pointer first at a place where the in-order
 train's row has `next` first, which is the same kind of rank question
 as row 148. Not tested here.
+
+## A read that goes on with the copied run: source, plan and expectations (2026-11-27)
+
+After the owner's "Test the rank". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- The rule is wider than "next before a pointer in a row's rank". It
+  does not need the row to hold a next-token slot. Wherever a row reads
+  an id from a place, and the place after the last copied one holds the
+  same id, the id is read from there. I chose the wider form because
+  row 151 did not record whether the reads-first reader's row at place
+  5 holds a next-token slot at all. The narrow form is not tested.
+- It is a new read choice, `carry`, so it changes serving as well as
+  the train. The reader, the train's walk, the in-order train's
+  `written` place and both kernels read it from one place
+  (`HeldRow::source_of`, `row_answer`, `row_source`).
+- The panels are development panels read many times. One seed, same-lab
+  work, ids and counts only. No bar.
+
+Source, `crates/uor-r4-discrete`:
+
+- `conjunction.rs`: `Reads::carry`; `HeldRow::source_of` takes the
+  next-token read's place, where that read names the same token, over
+  the first ranked copying slot's place. Only when some copying slot
+  names the token, so a token read by a token slot alone stays a token.
+- `saved.rs`: the choice is bit 7 of the saved read choices.
+- `flat.rs`, `trained.rs`, `reader_read_device.rs`,
+  `reader_train_device.rs`: the choice is carried to the kernels.
+- `reader_common.cuh` (`Place::carry`, `row_answer`), `reader_read.cu`
+  (parameter 24), `reader_train.cu` (`CFG_CARRY` 25, `row_source`).
+- `conjunction-probe`: `carry` in `reader-save` read choices and in
+  `reader-gpu-train` choices.
+
+Laptop: 101 conjunction tests pass. The new one checks a copy read that
+names 8 from place 7: under `carry` it is read from place 3, after the
+last copied place 2, which also holds 8; off, or where that place holds
+another id, or with no copied place, the place stays 7; a token slot
+alone stays a token. With the rule's line set aside the test fails. The
+CUDA code is not built on the laptop. rustfmt is clean on my lines.
+
+Plan, wick 4090, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v113`, the steps of row 148's run:
+
+- The crate cuda tests.
+- Three arms, each a host `reader-save`, `reader-gpu-train` against it,
+  and `reader-gpu` of the GPU-written file on the fifteen panels:
+  - `n2rf1-readfree4`, carry off, a check that the source is unchanged;
+  - `n2rf1-readfree4-carry`;
+  - `n2rf1-carry`, the in-order train with carry, to see what the
+    choice does where row 151 found no break.
+- `walk-trace` of the `readfree4-carry` reader on m2-reply512 rows 275,
+  283, 274 and 276.
+
+Expectations, my guesses:
+
+1. The `readfree4` host save is 1bb90b8679fc (9 in 10).
+2. For both carry arms the GPU-written reader is the host file and the
+   GPU read equals the host read on every panel (7 in 10).
+3. `readfree4-carry` is exact on 512 of m2-reply512 (5 in 10).
+4. No panel count of `readfree4-carry` falls by more than 5 below
+   `readfree4`'s (5 in 10).
+5. `n2rf1-carry` stays exact on 512 of m2-reply512 (6 in 10).
+
+If 1 fails, the source change moved the reader with the choice off and
+nothing else here is read.

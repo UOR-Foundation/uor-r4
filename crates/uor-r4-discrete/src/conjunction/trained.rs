@@ -37,6 +37,7 @@ pub const READS: Reads = Reads {
     agree: false,
     stay: false,
     named: false,
+    carry: false,
 };
 
 /// Replies: runs of adjacent TRAIN targets, as `[start, end)`.
@@ -267,12 +268,13 @@ impl Tables {
         keys: u8,
     ) -> Result<Reader> {
         self.reader_named(
-            vocabulary, window, bos, eos, slots, open, trunk, stay, false, rest, keys,
+            vocabulary, window, bos, eos, slots, open, trunk, stay, false, false, rest, keys,
         )
     }
 
     /// As [`Tables::reader_rest`], for tables trained with the named choice
-    /// where `named` ([`Reads::named`]).
+    /// where `named` ([`Reads::named`]) and the carry choice where `carry`
+    /// ([`Reads::carry`]).
     #[allow(clippy::too_many_arguments)]
     pub fn reader_named(
         &self,
@@ -285,6 +287,7 @@ impl Tables {
         trunk: Option<super::trunk_key::TrunkKey>,
         stay: bool,
         named: bool,
+        carry: bool,
         rest: Option<super::trunk_key::Keyed>,
         keys: u8,
     ) -> Result<Reader> {
@@ -319,6 +322,7 @@ impl Tables {
             .with_reads(Reads {
                 stay,
                 named,
+                carry,
                 ..READS
             })
             .with_trunk(trunk)?
@@ -567,7 +571,7 @@ mod tests {
         let held = tables(&host);
         let keys = crate::conjunction::KEYS_ALL;
         let ours = held.reader_named(
-            VOCABULARY, 192, 0, 1, 8, true, None, false, true, None, keys,
+            VOCABULARY, 192, 0, 1, 8, true, None, false, true, false, None, keys,
         )?;
         assert_eq!(differences(&ours, &host), Differences::default());
         assert_eq!(ours.to_bytes(1), host.to_bytes(1));

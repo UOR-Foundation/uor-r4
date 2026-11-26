@@ -127,6 +127,7 @@ pub fn train(
     trunk_codes: &[u32],
     stay: bool,
     named: bool,
+    carry: bool,
     reply: u32,
     reply_first: bool,
     profile: bool,
@@ -243,7 +244,7 @@ pub fn train(
             .map_err(cuda)
     };
     let zeros = |words: usize| stream.alloc_zeros::<u32>(words.max(1)).map_err(cuda);
-    let cfg = |row_slots: usize| -> Result<[u32; 25]> {
+    let cfg = |row_slots: usize| -> Result<[u32; 26]> {
         Ok([
             vocabulary,
             small(window)?,
@@ -270,6 +271,7 @@ pub fn train(
             u32::from(named),
             reply,
             u32::from(reply_first),
+            u32::from(carry),
         ])
     };
     let mut stats = Stats {

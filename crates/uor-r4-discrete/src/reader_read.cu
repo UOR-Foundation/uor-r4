@@ -152,9 +152,11 @@ __device__ static bool named_here(const u32* row_keys, const u32* row_slots, u32
 // the step frames of each id, the composition table, and one code an id for
 // an id of the reply so far, for the tail, for a pointer's word and for the
 // ids a pointer's stand compares, and for the two ids a pair row is addressed
-// by (NONE: that key holds the id itself); and last whether an id read from a
+// by (NONE: that key holds the id itself); whether an id read from a
 // place stands in the reply so far as its own id where the rows say it more
-// often than they read it (Reads::named).
+// often than they read it (Reads::named); and last whether an id read from a
+// place is read from the place after the last copied one where that place
+// holds it (Reads::carry).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -303,6 +305,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
             at.start = start;
             at.cursor = cursor;
             at.stay = params[13];
+            at.carry = params[24];
             at.words = word_codes;
             at.stands = stand_codes;
             bool has_ahead = cursor != NONE && cursor + 1u < start;
