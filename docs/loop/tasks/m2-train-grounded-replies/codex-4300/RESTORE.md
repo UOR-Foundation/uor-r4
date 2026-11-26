@@ -7,6 +7,8 @@ Wick ZFS holds the build, original packets, return receipts and self-checking sn
 | `storage/archive-v1/packet` | 41,181,058 | `a13331a29bff362ade409def5c36dbef13e74261977b1c7b0f8bbc47027d5086` |
 | `matched-train/storage/archive-v2/packet` | 1,296,025 | `73e8ba0338d892833077e7d9f5c14aa29466322d38dc3acdfdaddeaafd5ac200` |
 
+The first ORDER commit and the sealed release contain the exact pre-run ORDER, SHA-256 `a350561435f8973f450a0ff6fc4254a0cb7275cba91518f3dc51f00605d3e23c`. The checkout adds the harness field name to the existing roadmap link after the run. To reconstruct the original methods manifest, use the [registered ORDER at the first commit](https://github.com/UOR-Foundation/uor-r4/blob/5ca1116b5bb0a5aaebea9af06f70acbd1acce8ed/docs/loop/tasks/m2-train-grounded-replies/codex-4300/ORDER.md).
+
 Read-only checks for the existing Wick artifacts run from the study root.
 
 ```sh
