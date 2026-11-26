@@ -4,49 +4,46 @@ The fixture stages exact original user token spans from the signed TRAIN tape. T
 
 The learner packet uses little-endian words. A u32 version (2) and a u32 pair count precede the records. Each record has a u32 family followed by its TAKE and DEFER sides. A side contains a counted array of candidate byte spans (two u32 words) and native points (96 i16 words), a counted array of candidate triples (three u32 point indices), and the gold triple index (u32). Pairs follow the ascending signed pair ID. Folds 0 through 7 each exclude their numbered family. Fold 8 uses all eight families.
 
-On Wick, build the locked fixture in an isolated source tree. The tree needs the checked-out workspace crates and the predecessor's `fit/measured/models.jsonl` alongside this study. Use a new output directory for each stage and pack invocation.
+## Reproduce the measured artifacts
+
+Run the checked recipe on Wick from the research checkout. It verifies the exact archived packer, TRAIN packet, both physical fit outputs, and the **18-entry** registered configuration at SHA-256 `00ac7dbe16722b10dbedf029e6c0aee7ae708172f9dcccb6f60273ebe86c99e5`. The packer validates the original registered component paths on Wick, regenerates all TRAIN annotations, and reconstructs the nine D11 envelopes from the matched earlier artifacts. The recipe compares the new outputs to the published digests for the nine D11s, per-fold bindings, readers and manifests. It requires an unused output directory.
 
 ```sh
-runs=/mnt/plexpool/uor-r4-corpus/runs
-run="$runs/20261125-codex-within-prompt-scope-margin"
-previous="$runs/20261125-codex-bound-instruction-state"
-base="$previous/fit-physical-v1/models"
-codec="$previous/custody-v1/signed/tokenizer.json"
-teacher="$runs/20261125-codex-joint-paired-margins/panel/train-v1/teacher.jsonl"
-build="$run/build-fixture-v2"
-fit="$build/source/docs/loop/tasks/m2-train-grounded-replies/codex-4281/fit"
-tool="$build/target/release/scope-margin-fixture"
-CARGO_TARGET_DIR="$build/target" cargo build --release --offline --locked --manifest-path "$fit/Cargo.toml"
-"$tool" stage "$base" "$codec" "$teacher" "$previous/fit-physical-v1/primary.words" "$run/train"
+r=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
+here=docs/loop/tasks/m2-train-grounded-replies/codex-4281
+work=$(mktemp -d "$r-reproduction.XXXXXXXX")
+bash "$here/fit/verify-repack-wick.sh" "$work/models"
 ```
 
-The packer checks the physical fit repeat, all bank counts and origin slots, and all four unchanged action banks. It regenerates the entire TRAIN packet from the pinned teacher and verifies the original ACT05 D11 and separate reader for every fold against the published predecessor manifest. Every output reader retains the complete original ACT04 bytes. The loaded D11 must reproduce the exact learned state and signed parent bytes at the predecessor's exact byte length for the same fold.
+The D11-only checksum ledger is `c91b335b056456f0586efc2a6aea8f536985c98bb0f16fe738c89ca44364a2c9`. The full ledger is `c72be3b521290d37fb7ace121644f55670bd7b4dfebe757e45c301b2563cf466`. Restoring the already packed result from the private prefix packet uses the signed parent and archived payloads. [Offline artifact restoration](../RESTORE.md) · [Published registration](../evidence/fit-config.sha256)
 
-Seal the reviewed files before the physical fit. The standard `sha256sum` manifest supports absolute paths or paths relative to the manifest directory. It requires one line each for the new `device.cu`, `scope-margin-device-aot`, `scope-margin-fixture`, `scope-pairs.bin`, `baseline.words`, `PRE-RUN.md`, and `FIT.md`. The device build ledger also binds the predecessor CUDA rank source. Record the manifest's SHA-256 in the dispatch record and place it in `config_sha256` for the pack command.
+## Re-stage the inputs or repeat the physical fit
+
+The locked Rust package uses the original workspace crates and the predecessor's measured nine-fold manifest. The bound TRAIN tape has two opposed sides per pair. Its raw byte spans and original token addresses come from the actual current user turn. The 48 unbound sentinel rows are counted separately. Use the archived measured executables for an exact comparison. These commands use `r`, `here` and the unused `work` created above.
 
 ```sh
-device="$run/device-build-v1"
-config="$run/fit-config.sha256"
-sha256sum -- "$device/source/codex-4281/fit/device.cu" \
-  "$device/scope-margin-device-aot" "$tool" "$run/train/scope-pairs.bin" \
-  "$run/train/baseline.words" "$pre_run/PRE-RUN.md" "$review/FIT.md" \
-  "$device/SHA256SUMS" > "$config"
-sha256sum -- "$config"
+p=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-bound-instruction-state
+base="$p/fit-physical-v1/models"
+codec="$p/custody-v1/signed/tokenizer.json"
+tool="$r/build-fixture-v2/target/release/scope-margin-fixture"
+"$tool" stage "$base" "$codec" "$p/custody-v1/teacher.jsonl" \
+    "$p/fit-physical-v1/primary.words" "$work/train"
+cmp "$work/train/scope-pairs.bin" "$r/train/scope-pairs.bin"
+cmp "$work/train/annotations.jsonl" "$r/train/annotations.jsonl"
+bash "$here/dispatch-wick.sh" fit "$r/fit-config-v1.sha256" \
+    00ac7dbe16722b10dbedf029e6c0aee7ae708172f9dcccb6f60273ebe86c99e5 \
+    "$work/lease-fit" "$work/fit"
+cmp "$work/fit/primary.words" "$r/device-fit-v1/primary.words"
+cmp "$work/fit/repeat.words" "$r/device-fit-v1/repeat.words"
 ```
 
-After the authorized physical fit and repeat, supply both outputs and the recorded config digest. Each D11 stores its per-fold binding digest. The binding records the exact baseline D11 and fit config, TRAIN packet and annotations, physical outputs, and reviewed components. Ordinary capture and physical linking use the nine D11 entries in `models.sha256`. The full `PACK.sha256` also verifies the readers, bindings, model manifest and D11 checksum ledger.
+To inspect the registered fresh panel, load the actual baseline and candidate D11s with the same framed prompts. The per-row inventory records exact address matches, the one-based gold rank, all rivals at the gold distance, and the signed gap to the strongest wrong tuple. The unchanged SM89 ranker consumes the common query packet.
 
 ```sh
-physical="$run/device-fit-v1"
-"$tool" pack "$base" "$codec" "$teacher" "$run/train" \
-  "$physical/primary.words" "$physical/repeat.words" "$config" "$config_sha256" "$run/models"
-(cd "$run/models" && sha256sum --strict --check PACK.sha256 models.sha256)
+reference="$r/panel-v2/fresh/reference.json"
+"$tool" replay "$base" "$codec" "$base" "$reference" "$work/replay-baseline"
+"$tool" replay "$base" "$codec" "$work/models" "$reference" "$work/replay-fit"
+cmp "$work/replay-baseline/queries.bin" "$work/replay-fit/queries.bin"
 ```
 
-After the held reference is frozen and stock history is attached, use the same replay command with either model tree. Replay verifies and loads the actual D11s. The per-row inventory records exact address matches, the one-based gold rank, all gold-score ties, and the signed distance gap to the nearest wrong-address tuple. `queries.bin` and `rust.words` use the predecessor rank ABI. Under the device lease, compare the device-exported words to `rust.words` before interpreting reader outcomes.
-
-```sh
-"$tool" replay "$base" "$codec" "$base" "$reference" "$run/replay-baseline"
-"$tool" replay "$base" "$codec" "$run/models" "$reference" "$run/replay-fit"
-cmp "$run/replay-baseline/queries.bin" "$run/replay-fit/queries.bin"
-```
+The selection, actual ordinary trace and supported writer transitions have independent receipts. [Physical verification and commands](../evidence/physical/README.md)

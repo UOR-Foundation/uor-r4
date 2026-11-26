@@ -21,7 +21,8 @@ Use sibling source directories so the new fitter includes the exact predecessor 
 ```bash
 R=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
 P=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-bound-instruction-state
-B="$R/device-build-v1"
+B=$(mktemp -d "$R-device-build.XXXXXXXX")
+cp -a "$R/device-build-v1/source" "$B/source"
 S="$B/source/codex-4281/fit"
 L="$S/device-wick.sh"
 AOT="$B/scope-margin-device-aot"
@@ -35,14 +36,20 @@ cd "$B"
 /usr/local/cuda/bin/cuobjdump --list-ptx "$AOT"
 ```
 
-The archived build already contains the sources, executables and `SHA256SUMS`. The following are the finite command and registered fit command. Replay to fresh output paths. The TRAIN command follows non-author FIT and release.
+The archived build contains the registered executables and their SHA-256 digests. On Wick a build in a new directory produced a different host executable digest and identical complete GPU disassembly. To check the rebuild, compare the SASS and then the actual finite and TRAIN results against their registered bytes. The exact-envelope reproduction uses the archived tool. [Measured artifact recipe](README.md)
 
 ```bash
-(cd "$B" && sha256sum --check SHA256SUMS)
-bash "$L" "$R/device-finite-lease-v1" bash "$S/device-wick-run.sh" finite \
-    "$AOT" "$RANK" "$B/scope-margin-fixture" "$R/device-finite-v1"
-bash "$L" "$R/device-fit-lease-v1" bash "$S/device-wick-run.sh" fit \
-    "$AOT" "$R/train/baseline.words" "$R/train/scope-pairs.bin" "$R/device-fit-v1"
+(cd "$R/device-build-v1" && sha256sum --check SHA256SUMS)
+/usr/local/cuda/bin/cuobjdump --dump-sass "$AOT" > "$B/rebuilt.sass"
+/usr/local/cuda/bin/cuobjdump --dump-sass "$R/device-build-v1/scope-margin-device-aot" > "$B/registered.sass"
+cmp "$B/rebuilt.sass" "$B/registered.sass"
+X=$(mktemp -d "$R-device-replay.XXXXXXXX")
+bash "$L" "$X/finite-lease" bash "$S/device-wick-run.sh" finite \
+    "$AOT" "$RANK" "$B/scope-margin-fixture" "$X/finite"
+cmp "$X/finite/fit.words" "$R/device-finite-v1/fit.words"
+bash "$L" "$X/fit-lease" bash "$S/device-wick-run.sh" fit \
+    "$AOT" "$R/train/baseline.words" "$R/train/scope-pairs.bin" "$X/fit"
+cmp "$X/fit/primary.words" "$R/device-fit-v1/primary.words"
 ```
 
 The fit recipe writes `primary.words` and `repeat.words`, requires exact matches for the fit words and the per-fold objective logs, and records `GPU-FIT.sha256`. The baseline input SHA-256 is `af4dca2e0a5b75dd3401264165df13fdb4d9b82ddc18fc625b68804e997a4934`. The TRAIN pair packet SHA-256 is `5c839432291d5c23466221d70f0bc758fe05a424f56ff352dfaa4aae88b4f2c2`. The fitter AOT SHA-256 is `425d6a0a3ad476927904cbaa15d270e844b6185634fa97da14a190494d6c9849`. The original rank AOT SHA-256 is `14f67c5d6e06389b70de0ca2ee267b7cd3e02589a7fd112cc7da8e5108570f05`.

@@ -21,6 +21,6 @@ bash "$m/preserve-wick.sh" replay "$r-offline-models/models" "$a/capture-candida
 cmp "$a/portable-ordinary-v1/identical.tsv" "$r-offline-replies/identical.tsv"
 ```
 
-Wick ran that offline command sequence from the two archived payloads. Its 26-row digest list matched the pinned-download run byte for byte, with SHA-256 `992badbf544b0dbe2fa2ebdcc79382d90ca821985d793df27d69a27769261ec3`.
+Wick ran that offline command sequence from the two archived payloads. Its 26-row digest list matched the pinned-download run byte for byte, with SHA-256 `992badbf544b0dbe2fa2ebdcc79382d90ca821985d793df27d69a27769261ec3`. A separate measured repack regenerated the training packet from the signed teacher, read the sealed 18-file dispatch configuration, and reproduced every D11 and binding byte. Its full ledger digest was `c72be3b521290d37fb7ace121644f55670bd7b4dfebe757e45c301b2563cf466`. [Checked nine-model repack](fit/verify-repack-wick.sh)
 
 For device refitting, the measured configuration, TRAIN packet, exact compiler build, pinned fit binary and matched baseline model hashes are preserved under the study. The registered hash of the dispatch configuration is `00ac7dbe16722b10dbedf029e6c0aee7ae708172f9dcccb6f60273ebe86c99e5`. An exact second fit and a fresh emitter round-trip must pass before using a rebuilt artifact. [Fit and pack commands](fit/README.md) · [Registration components](evidence/fit-config.sha256) · [Physical qualification](evidence/physical/README.md)

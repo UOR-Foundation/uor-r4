@@ -25,10 +25,9 @@ set -euo pipefail
 R=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
 P=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-bound-instruction-state
 D="$R/physical-methods-v1/docs/loop/tasks/m2-train-grounded-replies"
-X="$R/physical-v1"
+X=$(mktemp -d "$R-physical-replay.XXXXXXXX")
 Q="$D/codex-4281/qualify-wick.sh"
 L="$D/codex-4267/device-wick.sh"
-mkdir "$X"
 (cd "$R/models" && sha256sum --quiet --strict -c PACK.sha256 models.sha256)
 (cd "$R/device-fit-v1" && sha256sum --quiet --strict -c GPU-FIT.sha256)
 (cd "$R/panel-v2" && sha256sum --quiet --strict -c SHA256SUMS)
