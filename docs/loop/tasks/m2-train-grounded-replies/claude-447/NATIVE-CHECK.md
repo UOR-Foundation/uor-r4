@@ -3684,3 +3684,46 @@ Expectations:
 4. Failed: a level's time grows 22 times (`base`) and 15 times
    (`n2rf1`) from the narrowest bucket to the widest.
 5. Held: profiled within one hundredth of unprofiled.
+
+## A second TRAIN seed for the named reader: plan and expectations (2026-11-26)
+
+After the owner's "Second seed". Written and committed before any
+train or read on wick. No source change; `conjunction-probe-v106`.
+
+Negatives first:
+
+- Nothing is measured.
+- The second seed is the seed of the TRAIN stream alone: `data/m2fmt-s2`
+  (tokens c5ecf61ce3f4, mask 225bd338e019), made on 21 November by
+  `m2-format` with seed 2 from the same grammar and inputs. The panels,
+  the tokenizer and the trunk key (`seed1-trunk-key.json`) are the
+  same, so this does not test a second trunk or second panels.
+- The development panels have been read many times and the reader's
+  choices were picked on seed 1 against them; a seed-2 count is still
+  a development count and no milestone number.
+- The GPU train is slow (row 142): about 4 to 7 minutes a reader with
+  its two controls. Another session's job holds the 4090 as I write
+  (17 GB in use); the run waits for it and disturbs nothing.
+- `rf3` and the sealed panels not covered. Same-lab work.
+
+Plan, wick 4090, folder `runs/c447/seed2`: for `base`
+(`precise,across`), `n2` (`…,named`) and `n2rf1`
+(`…,named,replyfirst1`), sizes as seed 1: host `reader-save` on the
+seed-2 stream; `reader-gpu-train` against that file; `reader-gpu` of
+the GPU-written file on the thirteen development panels and the two
+stated swapped panels.
+
+Expectations, my guesses, seed 1's count in brackets:
+
+1. GPU-trained bytes equal the host file on all three (8 in 10).
+2. The GPU read equals the host replay on all 45 readings (9 in 10).
+3. `n2rf1`: 512 on m2-reply512, blind same, third same and both
+   stated swapped panels (7 in 10).
+4. `n2rf1` blind s between 150 and 250 [199] (6 in 10); third s
+   between 330 and 430 [382] (6 in 10).
+5. On blind s and third s, `n2rf1` is above `n2` and `n2` is not below
+   `base` (8 in 10).
+6. Swapped and untold 0 on every reader (9 in 10).
+
+If 3 or 4 fails, seed 1's gain is partly a property of its stream and
+the report says so first.
