@@ -16639,6 +16639,20 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
         dev_windows.first().map_or(0, |w| w.input_ids.len())
     );
 
+    // Which mixer the arm actually is, printed not assumed: an arm that silently fell back to the
+    // control would read as "the operator did nothing", which is the wrong conclusion entirely.
+    println!(
+        "[in-space] mixing: enabled {}, sh degree {}, taps {}, band {}, fnet {}",
+        config.harmonic_mix,
+        config.harmonic_sh,
+        config.harmonic_taps,
+        config.harmonic_band,
+        config.harmonic_mix
+            && config.harmonic_sh == 0
+            && config.harmonic_taps == 0
+            && config.harmonic_band == 0
+    );
+
     arms::set_fbs_arm(Some(config.fbs_arm));
     crate::geometric_stack::set_retention_rates(config.retain_rates);
     crate::geometric_stack::set_folded_scores(config.fold_scores);
