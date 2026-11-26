@@ -82,8 +82,10 @@ Verbatim `docs/harness/prep/m4-lawful-likelihood-bpb-2026-10-23.md`:
 
 ### Gate 5 — Local Apple M1 (`16 GB` RAM) `uor-chat` Qualification
 - Transfer sealed `p4.d11` and `cuda_parity_96.json` from Wick to local `/tmp/p4-m1-eval/` (untracked, never committed) and verify SHA-256 identity.
-- Build release `uor-chat` (`--features p1-count-serving`) on Apple M1 (`aarch64-apple-darwin`).
-- **Parity check:** Execute `uor-chat --discrete /tmp/p4-m1-eval/p4.d11 --prompt-ids ... --p1-trace --max-tokens <steps>` (with `--read-mode off` where specified) across all **`96` prompts** in `cuda_parity_96.json` and assert **`0` raw-word diffs** across every step and every carried field (`token`, `bucket`, `highest_order`, `pick_*`, `s3_*`, `s2_skip_*`, `cache_hit_state`, `s4_role_*`, `mass_q48`, `top_ties`, `mass_sha256`).
+- Build release `uor-chat` (`--features p1-count-serving`) and host `p4-qual` (`verify-m1`) on Apple M1 (`aarch64-apple-darwin`).
+- **Parity check (`p4-qual verify-m1`):**
+  1. Load `/tmp/p4-m1-eval/p4.d11` once on Apple M1 via the identical `uor-r4-integer` `load_client_artifact` + `bind_embedded` + `P4Session::step` path and verify **`0` raw-word diffs** across **all `96` prompts** (`>= 64` bar) in `cuda_parity_96.json` on every step and every carried field (`token`, `bucket`, `highest_order`, `pick_*`, `s3_*`, `s2_skip_*`, `cache_hit_state`, `s4_role_*`, `mass_q48`, `top_ties`, `mass_sha256`).
+  2. Additionally spawn the compiled release `uor-chat --discrete /tmp/p4-m1-eval/p4.d11 --prompt-ids ... --p1-trace --max-tokens <steps>` binary end-to-end across a stratified **`8`-prompt CLI subset** (`short_00`, `med_00`, `long_00`, `ctx2048_00` `slide4`, `noread_00` `--read-mode no_read`, `edge_bos_only`, `edge_bosless`, `edge_repeat_lcp_pick0`; configurable via `--cli-count`) and assert **`0` raw-word & JSON diffs** between Wick RTX 4090 CUDA and the live `uor-chat` CLI output.
 - **Memory & Throughput benchmark (`2,048`-token context):**
   - Run `3` fresh `/usr/bin/time -l` untraced invocations (`UOR_P1_TIMING=1`, no `--p1-trace`) on a `2,048`-token prompt with `--max-tokens 128` and `--max-tokens 256` (both `read_enabled = true` and `false` diagnostic):
     - **Resident bar:** `/usr/bin/time -l` `maximum resident set size <= 4,000,000,000 B` (also report `peak memory footprint`).

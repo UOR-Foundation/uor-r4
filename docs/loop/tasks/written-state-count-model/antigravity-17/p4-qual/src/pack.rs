@@ -93,7 +93,10 @@ pub fn run_pack(p: PackPaths<'_>) -> Result<()> {
     let s2_compact_sha = hex::encode(Sha256::digest(&s2_compact));
 
     if p.out.exists() {
-        fs::remove_file(p.out)?;
+        return Err(fail(format!(
+            "output {} already exists (L-002 refuse overwrite)",
+            p.out.display()
+        )));
     }
     write_p4_deployment(
         &trunk_bytes,

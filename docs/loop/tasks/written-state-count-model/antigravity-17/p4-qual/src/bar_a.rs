@@ -358,7 +358,8 @@ pub fn run_bar_a(
         )));
     }
 
-    let tok_bytes = fs::read(tokenizer_path)?;
+    let tok_bytes =
+        verify_file_sha256(tokenizer_path, crate::pack::PIN_TOKENIZER, "tokenizer.json")?;
     let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&tok_bytes)
         .ok_or_else(|| fail("failed to parse tokenizer.json"))?;
     let mut tok_byte_lens = vec![0u64; P4_VOCAB];
