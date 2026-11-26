@@ -2,7 +2,9 @@
 
 The ZFS study root on Wick is `/mnt/plexpool/uor-r4-corpus/runs/20261126-codex-third-margin-retain`. The portable file `storage/archive-v1/third-margin-retain-v1.tar.zst` is 105,202,275 bytes with SHA-256 `e3457681969e64ac68c2d1cee37ce8c65aae71fa63e82b77fcafe17452265114`. It contains 5,130 manifest entries covering 1,644,744,910 logical bytes. The included `MEMBERS.sha256` has SHA-256 `048d01e22cc4719d0d3eaeaafe19eb4d216761f5ac887bce804ef125066db47d`. It carries the tokenizer, frozen inputs, device source, fitted states, native captures, supplied controls, independent verifier, reductions and device receipts. [Packing and verification](storage/README.md)
 
-Run the following in a new empty directory on Wick. The root and tarball can instead be copied to another compatible Linux x86-64 host. The cold replay consumes the extracted packet and writes a new verification directory.
+The canonical private Hugging Face store also holds the portable archive, both receipts and their checksums at immutable revision `f15d6215df2024314e22bc114641161fab42c2e2`. All four objects were downloaded from that revision and matched the originals byte for byte, 105,203,244 bytes total. The full rental job capture and intermediate preparations stay on Wick. [Private result at the verified revision](https://huggingface.co/datasets/caseyallard/uor-r4-store/tree/f15d6215df2024314e22bc114641161fab42c2e2/results/codex/third-margin-retain-20261126-e3457681969e) · [Object hashes and readback receipt](storage/hf-receipt.json)
+
+Run the following in a new empty directory on Wick. On another compatible Linux x86-64 host, download `third-margin-retain-v1.tar.zst` from the pinned private revision and set `archive` to that file. The cold replay consumes the extracted packet and writes a new verification directory.
 
 ```sh
 study=/mnt/plexpool/uor-r4-corpus/runs/20261126-codex-third-margin-retain
