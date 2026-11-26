@@ -9,6 +9,7 @@ The private packet has three files totaling **29,153 bytes**, including a 26,257
 For an independent offline replay, create a new directory on the same ZFS dataset. The archived panel, candidate captures and restored models suffice to reproduce the 26 selected outputs. The original absolute paths in the dispatch ledgers identify their measured inputs.
 
 ```sh
+set -eu
 r=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
 a="$r-archive/payload"
 p=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-bound-instruction-state-archive/payload

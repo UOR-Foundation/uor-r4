@@ -18,6 +18,7 @@ The following paths identify the completed Wick run. The plan TSVs and the seale
 | Trace identity across both artifacts | Both sealed captures | `ordinary-identity-v1` |
 
 ```sh
+set -eu
 r=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
 for arm in controls baseline candidate; do
     (cd "$r/capture-$arm-v1" && sha256sum --quiet --strict -c SHA256SUMS)

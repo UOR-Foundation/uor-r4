@@ -19,6 +19,7 @@ The candidate fit permits 379 slots across nine folds, with per-fold scope count
 Use sibling source directories so the new fitter includes the exact predecessor `device.cu`. The AOT build on Wick used nvcc 13.1.115 and generated sm_89 SASS. `cuobjdump` found no embedded PTX. The finite receipt reported RTX 4090 with driver 595.99.02.
 
 ```bash
+set -euo pipefail
 R=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
 P=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-bound-instruction-state
 B=$(mktemp -d "$R-device-build.XXXXXXXX")

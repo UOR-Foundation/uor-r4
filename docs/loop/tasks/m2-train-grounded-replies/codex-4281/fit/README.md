@@ -9,6 +9,7 @@ The learner packet uses little-endian words. A u32 version (2) and a u32 pair co
 Run the checked recipe on Wick from the research checkout. It verifies the exact archived packer, TRAIN packet, both physical fit outputs, and the **18-entry** registered configuration at SHA-256 `00ac7dbe16722b10dbedf029e6c0aee7ae708172f9dcccb6f60273ebe86c99e5`. The packer validates the original registered component paths on Wick, regenerates all TRAIN annotations, and reconstructs the nine D11 envelopes from the matched earlier artifacts. The recipe compares the new outputs to the published digests for the nine D11s, per-fold bindings, readers and manifests. It requires an unused output directory.
 
 ```sh
+set -eu
 r=/mnt/plexpool/uor-r4-corpus/runs/20261125-codex-within-prompt-scope-margin
 here=docs/loop/tasks/m2-train-grounded-replies/codex-4281
 work=$(mktemp -d "$r-reproduction.XXXXXXXX")
