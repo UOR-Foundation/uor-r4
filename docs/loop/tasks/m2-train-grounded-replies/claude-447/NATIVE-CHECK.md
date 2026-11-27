@@ -7130,3 +7130,65 @@ What the count decides:
   name, as a second anchor.
 - **v and w together are at least half.** Two blocks are too coarse a class.
   Next is a count with three blocks.
+
+### Result (2026-11-27)
+
+Plan `6b640247c915`. wick host, jq only, `runs/c447/kinnear1`, program as
+committed (`kinnear1.jq` ab9fab719ab0). No build, no train, no GPU.
+Development panels, no bar.
+
+Negatives first:
+
+- **Most wrong reads take a word that is not a value at all.** Of blind s's
+  257 wrong kall reads, 198 take a word outside the value list whose class
+  in blocks 1 and 3 is in the set (w). 49 take the other group's answer in
+  the same item (o), and 10 another value id (v).
+- **Guesses 2, 3 and 4 failed.**
+  - The prompt's other values are 49 of 257, not 3 in 4.
+  - o is not the largest category; w is.
+  - The wrong token stands behind the answer's own stand in 105 of 257, not
+    half. In 141 it stands behind the other stand, nearer to it than the
+    answer is to its own. 6 are ties, and in 5 the answer is not within 16
+    places behind either stand.
+- o, s and x are named by how the ids relate, not by reading the
+  statements. Stands found by token equality. Ids and counts only.
+
+What the read takes (blind s's 313). Blind same's 313 gives the same
+counts at kall, and counts within 5 at k8:
+
+| set | a (answer) | o | s | x | v | w | none |
+|---|---|---|---|---|---|---|---|
+| kall | 56 | 49 | 0 | 0 | 10 | 198 | 0 |
+| k8, all prompts | 55 | 69 | 0 | 0 | 54 | 134 | 1 |
+| k8, the 126 covered | 55 | 10 | 0 | 0 | 7 | 54 | 0 |
+| kown, control | 301 | 0 | 0 | 0 | 0 | 7 | 5 |
+
+- Every prompt has two stands of the 3-back anchor, on both panels.
+- At kall, job's wrong reads split evenly by order: w 78 / 82 and o 24 / 20,
+  forward / reverse.
+- Blind s's 199 exact at kall: a 32, o 39, v 6, w 122.
+
+Guesses:
+
+1. Control, the "a" counts repeat row 165 (kown 301, kall 56, k8 55): held.
+2. At kall at least 3 in 4 of the 257 wrong reads take o, s or x: failed
+   (49).
+3. o is the largest category: failed (w, 198).
+4. At least half stand behind the answer's own stand: failed (105).
+5. Category shares within 10 points between blind same and blind s: held
+   (equal at kall).
+6. The covered k8 wrong reads have kall's largest category: held (w, 54 of
+   71).
+
+Reading:
+- The read never takes the swap item's values (s and x: 0 of 257 at kall
+  and k8). The anchor's stands sit where the asked item's values are; the
+  read does not stray to the other item's.
+- What takes the read is mostly a word that only shares a value's class.
+  Fifteen two-block classes hold far more of the vocabulary than the 18
+  values do. By the plan's rule (v and w at least half: 208 of 257), the
+  next count gives the set three blocks.
+- With three blocks a class comes close to one token: the full four-block
+  row is already 4008 distinct rows over 4096 tokens. So the set nears the
+  value list itself, and o, which shares that list, will stay. The next
+  count must keep o's tally beside the reach.
