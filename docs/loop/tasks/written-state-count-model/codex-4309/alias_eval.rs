@@ -7,9 +7,10 @@ use crate::{
 };
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeSet, path::Path, time::Instant};
+use std::{collections::BTreeSet, path::Path, process::Command, time::Instant};
 use uor_r4_count_runtime::p4_serving::P4_MAX_CONTEXT;
 use uor_r4_discrete::p5_brier_core::{P5BatchBrier, P5S1State};
+use uor_r4_integer::discrete_d11::count_deployment::SCHEMA_P4;
 
 const PRIOR_SEED: u64 = 4309;
 const PRIOR_COUNT: usize = 512;
@@ -526,6 +527,60 @@ pub fn run(
     })
 }
 
+fn regression_cli(
+    chat: &Path,
+    artifact: &Path,
+    identity: &Value,
+    prefix: &[u16],
+    observation: &Value,
+) -> Result<Value> {
+    let csv = prefix
+        .iter()
+        .map(u16::to_string)
+        .collect::<Vec<_>>()
+        .join(",");
+    let start = Instant::now();
+    let output = Command::new(chat)
+        .env("UOR_P1_TIMING", "1")
+        .arg("--discrete")
+        .arg(artifact)
+        .args(["--prompt-ids", &csv, "--max-tokens", "1", "--p1-trace"])
+        .output()?;
+    let wall_ns = start.elapsed().as_nanos();
+    if !output.status.success() {
+        return Err(fail(format!(
+            "cold regression uor-chat exited {}: {}",
+            output.status,
+            String::from_utf8_lossy(&output.stderr)
+        )));
+    }
+    let trace: Value = serde_json::from_slice(&output.stdout)?;
+    if trace["schema"] != "uor-r4.uor-chat-discrete-parity/1"
+        || trace["model_schema"] != SCHEMA_P4
+        || trace["read_enabled"] != true
+        || trace["artifact_sha256"] != identity["artifact_sha256"]
+        || trace["p4_trunk_sha256"] != identity["trunk_sha256"]
+        || trace["p4_state_sha256"] != identity["state_sha256"]
+        || trace["p4_components"] != identity["components"]
+        || trace["prompt_ids"] != json!(prefix)
+        || trace["generated_ids"] != json!([observation["token"]])
+        || trace["p4_steps"] != json!([observation])
+    {
+        return Err(fail(
+            "cold regression uor-chat disagrees with the GPU-linked P4 trace",
+        ));
+    }
+    let timing = std::str::from_utf8(&output.stderr)?
+        .lines()
+        .filter_map(|line| serde_json::from_str::<Value>(line).ok())
+        .find(|line| line["schema"] == "uor-r4.p1-client-timing/1")
+        .ok_or_else(|| fail("cold regression uor-chat did not return load and decode timing"))?;
+    Ok(json!({"wall_ns":wall_ns,"timing":timing,
+        "stdout_sha256":hex::encode(Sha256::digest(&output.stdout)),
+        "artifact_sha256":trace["artifact_sha256"],"trunk_sha256":trace["p4_trunk_sha256"],
+        "state_sha256":trace["p4_state_sha256"],"generated_ids":trace["generated_ids"],"step":observation}))
+}
+
 pub fn reload(
     witnesses: &Witnesses,
     p4: &Path,
@@ -560,7 +615,8 @@ pub fn reload(
     if replay_rows.len() != witnesses.expected.len() {
         return Err(fail("packed reload did not return every GPU witness"));
     }
-    for (actual, expected) in replay_rows.iter().zip(&witnesses.expected) {
+    let mut historical = Vec::new();
+    for (i, (actual, expected)) in replay_rows.iter().zip(&witnesses.expected).enumerate() {
         for (loaded, gpu_arm) in [("baseline", "frozen"), ("trained", "penalty")] {
             let trace = &actual[loaded];
             let gpu = &expected[gpu_arm];
@@ -590,6 +646,52 @@ pub fn reload(
                 ));
             }
         }
+        if expected["selection"] == "fixed_historical" {
+            let index = expected["index"]
+                .as_u64()
+                .ok_or_else(|| fail("historical witness is missing its index"))?;
+            historical.push((i, index));
+        }
+    }
+    if historical
+        .iter()
+        .map(|&(_, index)| index)
+        .ne(REGRESSION_INDICES[1..].iter().map(|&index| index as u64))
+    {
+        return Err(fail(
+            "cold regression CLI witnesses must be historical rows 36 and 413",
+        ));
+    }
+    let trained = serving["trained_path"]
+        .as_str()
+        .ok_or_else(|| fail("missing packed penalty artifact path"))?;
+    let mut cold_regressions = Vec::with_capacity(historical.len());
+    for (i, index) in historical {
+        let actual = &replay_rows[i];
+        let prefix = witnesses
+            .fixed
+            .get(i)
+            .ok_or_else(|| fail("historical witness is missing its fixed prefix"))?;
+        if actual["prefix_ids"] != json!(prefix) {
+            return Err(fail(format!(
+                "historical witness {index} changed its prompt IDs"
+            )));
+        }
+        let mut row = json!({"historical_dev_index":index});
+        for (arm, loaded, artifact) in [
+            ("frozen", "baseline", p4),
+            ("penalty", "trained", Path::new(trained)),
+        ] {
+            let receipt = regression_cli(chat, artifact, &serving[loaded], prefix, &actual[loaded])
+                .map_err(|error| fail(format!("historical witness {index}, {arm}: {error}")))?;
+            measure::json_file(
+                &out.join("alias-serving")
+                    .join(format!("cold-{index}-{arm}.json")),
+                &receipt,
+            )?;
+            row[arm] = receipt;
+        }
+        cold_regressions.push(row);
     }
     measure::json_file(
         &out.join("alias-replay.json"),
@@ -597,6 +699,7 @@ pub fn reload(
             "schema":"uor-r4.p5-alias-replay/1","matched":true,"gpu_witnesses":"alias-replay-gpu.json",
             "ordinary_receipt":"alias-serving/serving.json","frozen":serving["baseline"],"penalty":serving["trained"],
             "penalty_checkpoint_sha256":witnesses.penalty_sha,"ordinary_cli_selected_index":serving["selected_cli_row"],
+            "ordinary_cli_regressions":cold_regressions,
             "rows":witnesses.expected.iter().map(|r| json!({"index":r["index"],"selection":r["selection"],
                 "prefix_sha256":r["active_prefix_sha256"],"frozen_mass_sha256":r["frozen"]["mass_sha256"],
                 "penalty_mass_sha256":r["penalty"]["mass_sha256"]})).collect::<Vec<_>>(),

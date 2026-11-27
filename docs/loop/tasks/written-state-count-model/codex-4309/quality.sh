@@ -13,7 +13,10 @@ pilot="$bin_dir/p5-alias-followup"
 chat="$bin_dir/uor-chat"
 export PATH="/home/callard/.cargo/bin:/usr/local/cuda/bin:$PATH" CUDA_DISABLE_PTX_JIT=1 CARGO_BUILD_JOBS=4
 git -C "$repo" rev-parse HEAD > "$dest/source.sha"
-git -C "$repo" diff --quiet HEAD -- "$unit" "$old" || { echo 'Source differs from checkout'; exit 1; }
+git -C "$repo" diff --quiet HEAD || { echo 'Source differs from checkout'; exit 1; }
+if [[ -n "$(git -C "$repo" ls-files --others --exclude-standard -- "$unit" "$old")" ]]; then
+    echo 'Untracked pilot source found'; exit 1
+fi
 
 if [[ "$phase" == build ]]; then
     start=$(date +%s)

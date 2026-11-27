@@ -259,6 +259,33 @@ fn objective_after(brier_q32: u64, collisions: usize) -> Result<u64> {
         .ok_or_else(|| fail("alias-adjusted Brier overflow"))
 }
 
+fn candidate_exposure(standard: &StepResult, penalty: &StepResult) -> Result<Value> {
+    let mut lanes_with_collisions = 0u64;
+    let mut lane_row_events = 0u64;
+    let mut max_collisions_on_lane = 0u64;
+    for (ordinary, adjusted) in standard.scores.iter().zip(&penalty.scores) {
+        if ordinary.coord != adjusted.coord || ordinary.losses[0] != adjusted.losses[0] {
+            return Err(fail("same-state coordinates or incoming losses disagree"));
+        }
+        for (&raw, &priced) in ordinary.losses[1..].iter().zip(&adjusted.losses[1..]) {
+            let delta = priced
+                .checked_sub(raw)
+                .filter(|delta| delta % UNIT_Q32 == 0)
+                .ok_or_else(|| {
+                    fail("same-state candidate cost is not a nonnegative whole Q32 unit")
+                })?;
+            let collisions = delta / UNIT_Q32;
+            lanes_with_collisions += u64::from(collisions != 0);
+            lane_row_events += collisions;
+            max_collisions_on_lane = max_collisions_on_lane.max(collisions);
+        }
+    }
+    Ok(
+        json!({"lanes_with_collisions":lanes_with_collisions,"lane_row_events":lane_row_events,
+        "max_collisions_on_lane":max_collisions_on_lane}),
+    )
+}
+
 fn changed_roots(before: &P5S1State, after: &P5S1State) -> usize {
     before
         .roots
@@ -354,8 +381,9 @@ pub fn train(
         let coords = p5_schedule_block(base.roots.len(), K, b as u64)?;
         let standard_start = standard.clone();
         let penalty_start = penalty.clone();
+        let same_incoming_roots = standard_start.roots == penalty_start.roots;
         let before_standard = gpu.evaluate(&standard_start, batch)?;
-        let before_penalty = if standard_start.roots == penalty_start.roots {
+        let before_penalty = if same_incoming_roots {
             None
         } else {
             Some(gpu.evaluate(&penalty_start, batch)?)
@@ -391,6 +419,11 @@ pub fn train(
                 "paired work or raw GPU objective disagrees at batch {b}"
             )));
         }
+        let shared_state_candidate_exposure = if same_incoming_roots {
+            Some(candidate_exposure(&step_standard, &step_penalty)?)
+        } else {
+            None
+        };
         let mut standard_log = step_receipt(
             &step_standard,
             &before_standard,
@@ -433,6 +466,7 @@ pub fn train(
             "row_prep_us":prep_us,"row_gather_upload_us":prepared.prepare_time.as_micros(),
             "row_gpu_us":prepared.gpu_time.as_micros(),"row_materialize_us":prepared.materialize_time.as_micros(),
             "adjust_and_verify_us":adjust_us,"penalized_distance_zero_entries":band.penalized_entries,
+            "shared_state_candidate_exposure":shared_state_candidate_exposure,
             "coordinates_with_identical_committed_moves":matching_moves,
             "different_roots_after_batch":changed_roots(&standard,&penalty),
             "standard":standard_log,"penalty":penalty_log});
@@ -513,6 +547,7 @@ fn planted() -> Result<(P5S1State, P5BatchBrier)> {
     let earlier_alias = planted_row(vec![1, 4, 3, 1, 2, 3, 1, 2], 3);
     let positive_distance = planted_row(vec![3, 6, 1, 2], 3);
     let no_pick = planted_row(vec![1, 2], 3);
+    let duplicate_literal = planted_row(vec![1, 2, 3, 1, 2, 3, 1, 4, 3, 1, 2], 3);
     Ok((
         state,
         P5BatchBrier::new(vec![
@@ -521,6 +556,7 @@ fn planted() -> Result<(P5S1State, P5BatchBrier)> {
             earlier_alias,
             positive_distance,
             no_pick,
+            duplicate_literal,
         ])?,
     ))
 }
@@ -554,7 +590,7 @@ pub fn finite(gpu: &P5Gpu) -> Result<()> {
     let mut band = adjustment.band(&original, &initial.rows, start.vocab)?;
     let mut adjusted = original.clone();
     band.swap_into(&mut adjusted);
-    if band.protected != [1, 0, 4, 0, 0]
+    if band.protected != [1, 0, 4, 0, 0, 4]
         || initial.rows[3].distance == 0
         || initial.rows[4].position != 0
         || adjusted.rows[0].brier_for_pick(Some((1, 0))) != 100
@@ -563,7 +599,10 @@ pub fn finite(gpu: &P5Gpu) -> Result<()> {
         || adjusted.rows[0].brier_for_pick(Some((4, 1))) != 300
         || adjusted.rows[1] != original.rows[1]
         || adjusted.rows[2].brier_for_pick(Some((1, 0))) != 300
-        || adjusted.rows[3..] != original.rows[3..]
+        || adjusted.rows[3..5] != original.rows[3..5]
+        || adjusted.rows[5].brier_for_pick(Some((1, 0))) != 300
+        || adjusted.rows[5].brier_for_pick(Some((4, 0))) != 300
+        || adjusted.rows[5].brier_for_pick(Some((7, 0))) != UNIT_Q32 + 300
     {
         return Err(fail(
             "finite exact, same-successor, earlier, or positive-distance control disagrees",
@@ -664,13 +703,16 @@ mod tests {
             })
             .collect();
         let mask = protected_positions(&batch, &picks).unwrap();
-        assert_eq!(mask, [1, 0, 4, 0, 0]);
+        assert_eq!(mask, [1, 0, 4, 0, 0, 4]);
         let affected = |r: usize, p| penalized_position(&batch.rows[r], mask[r], p);
         assert!(!affected(0, 1));
         assert!(affected(0, 4));
         assert!(affected(0, 7));
         assert!(!affected(1, 7));
         assert!(!affected(2, 1));
+        assert!(!affected(5, 1));
+        assert!(!affected(5, 4));
+        assert!(affected(5, 7));
     }
 
     #[test]
