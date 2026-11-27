@@ -16683,15 +16683,17 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
     // Which mixer the arm actually is, printed not assumed: an arm that silently fell back to the
     // control would read as "the operator did nothing", which is the wrong conclusion entirely.
     println!(
-        "[in-space] mixing: enabled {}, sh degree {}, taps {}, band {}, fnet {}",
+        "[in-space] mixing: enabled {}, sh degree {}, taps {}, band {}, walsh {}, fnet {}",
         config.harmonic_mix,
         config.harmonic_sh,
         config.harmonic_taps,
         config.harmonic_band,
+        config.harmonic_walsh,
         config.harmonic_mix
             && config.harmonic_sh == 0
             && config.harmonic_taps == 0
             && config.harmonic_band == 0
+            && config.harmonic_walsh == 0
     );
 
     // The contract in one line: what is trained, what is graded, what is served. The reader was
