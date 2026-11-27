@@ -7875,3 +7875,175 @@ Reading:
   question's own words, which a row learned on either wording would hold,
   tell the answer from the other group's answer where the before word
   cannot.
+
+## The class read with a second anchor from the question: plan and expectations (2026-11-27)
+
+After the owner's "Plan name-anchor count", following row 169. Written and
+committed before any count on wick.
+
+Rows 168 and 169 bound the class read to the word before the value. That
+word tells the answer from the other group's answer within one wording,
+but not across the two, by id or by trunk class. This count binds the read
+to the question instead. The 3-back anchor stands twice before the question
+(once per statement), and the read takes the nearest value behind either
+stand. Here, a second question token picks which of the two stands the
+read uses.
+
+Row 125 found the grammar's question names the asked statement. On blind
+same, the question tokens 1541 and 2097 stand at exactly one earlier place
+on 256 and 176 rows, at the opening of the asked role's statement, with the
+value 2 places after. A read that picks its stand by such a token holds no
+word learned from a wording. If blind s's question repeats a word of the
+asked statement, the read carries to the other hand.
+
+Checked before this plan (ids and places only, all 512 prompts of each
+panel):
+- The 3-back anchor has exactly two earlier stands on every prompt.
+- It stands 17 to 24 places after the later stand on both panels.
+- The stands are 19 to 36 places apart on blind same and 20 to 42 on blind
+  s.
+- On blind s's 313 misses the answer stands behind a stand on 308. Row
+  167's read took a nearer value behind the other stand, or tied, on 145,
+  and a nearer value behind the answer's own stand on 36.
+
+The count:
+- **The question's tokens.** The K places before the 3-back anchor, the
+  three places after it, and the reply's first three ids, for K = 4 (q4) or
+  8 (q8). The anchor's own token is left out.
+- **A token that names a statement.** One of the question's tokens that
+  stands at exactly one place before those K. It picks the anchor's first
+  stand after that place, within 32.
+- **The read.**
+  - If the question picks exactly one stand, the nearest token behind it
+    whose value class (blocks 0 1 3) is in the value set.
+  - Strict: the read takes nothing if the question picks no stand or both.
+  - Loose: the read falls back to every stand then (row 167's read).
+  - Sorted as in row 166.
+- **Controls.**
+  - bnone is row 167's read.
+  - right reads behind the answer's own stand only: the most a picked
+    stand can give.
+- **Tallies.** How many of the question's tokens name a statement. Whether
+  the question picks none, both, or one stand, and whether that one is the
+  answer's. The naming tokens' ids, top 8 by group.
+- **Panels.** Blind s and blind same, each on the 313 and the 199. No
+  source panel: nothing is learned from a panel.
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- Where the question starts is not known from ids. q4 and q8 are two
+  guesses at its span. q8 starts 9 to 16 places after the later stand and
+  can take the end of the second statement as question.
+- "Stands at exactly one earlier place" is by token equality. A word the
+  question shares with both statements names neither.
+- The pick is the first stand after the naming place. A statement that
+  puts its name before the role word would pick the wrong stand.
+- The read behind a stand reaches 16 places back and can reach into the
+  other statement.
+- The value set is a short value list (row 167). o, s and x named by how
+  the ids relate. Development panels read many times, same-lab work, no
+  bar. Ids and counts only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinqname1`:
+- Panels, prompt sets and key as rows 163 to 169.
+- `kinqname1.jq` (below), with `R=16`, for blind s and blind same, each on
+  the 313 and the 199: four outputs.
+
+```jq
+# claude-447: row 167's read (3 back, every behind, value class blocks 0 1 3, every value class of the group's other items) with a second anchor from the question. The question's tokens are the K places before the 3-back anchor, the places after it and the reply's first three ids (K = 4 or 8), other than the anchor's own token. One names a statement if it stands at exactly one place before those K; it picks the anchor's first stand after that place, within 32. The read takes the nearest value-class token behind the one stand the question picks (strict: none if it picks none or both; loose: every stand then). Controls: bnone (row 167's read) and right (behind the answer's own stand only). For each prompt $ix of one panel (input), the token taken, sorted as in kinnear1. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | [0, 1, 3] as $c
+| def ckey($tok): reduce $c[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | ($start - 4) as $a
+   | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+   | ([$stands[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+        | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+   | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | [$t[] | ckey(.)] as $tk
+   | def take($ss):
+       ([$ss[] as $s
+          | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+          | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+       | {cat: (if $ch == null then "none" else $t[$ch.k] as $tok
+                | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+                  elif $isval[$tok|tostring] then "v" else "w" end end),
+          rel: (if $ch == null then "none" elif $t[$ch.k] == $w then "right" elif $ans == null then "answer not behind"
+                elif $ch.s == $ans.s then "same stand, nearer" elif $ch.d < $ans.d then "other stand, nearer"
+                else "other stand, tie" end)};
+     def picks($K):
+       ($a - $K) as $q0
+       | ([range($q0; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]] | unique) as $qt
+       | [$qt[] as $q | [range(0; $q0) as $j | select($t[$j] == $q) | $j] as $ps
+          | select(($ps | length) == 1) | $ps[0] as $p
+          | {q: $q, p: $p, s: ([$stands[] | select(. > $p and . <= $p + 32)] | first)}] as $named
+       | {named: $named, picked: ([$named[] | .s | select(. != null)] | unique)};
+     {i: $i, g: $id[-1], o: $id[-2], answer_behind: ($ans != null),
+      bnone: take($stands), right: (if $ans == null then {cat: "none", rel: "none"} else take([$ans.s]) end),
+      by_span: [[4, 8][] as $K | picks($K) as $pk
+        | {span: "q\($K)", nq: ($pk.named | length), qtoks: [$pk.named[].q],
+           pick: (if ($pk.picked|length) == 0 then "none" elif ($pk.picked|length) > 1 then "both"
+                  elif $ans != null and $pk.picked[0] == $ans.s then "one, right" else "one, wrong" end),
+           strict: (if ($pk.picked|length) == 1 then take($pk.picked) else {cat: "none", rel: "none"} end),
+           loose: (if ($pk.picked|length) == 1 then take($pk.picked) else take($stands) end)}]}]
+| . as $pp
+| def sumread(f): {cat: tally("\(.g) \((f | .cat))"), rel: tally("\(.g) \((f | .rel))"), a_by_order: (map(select((f | .cat) == "a")) | tally("\(.g) \(.o)"))};
+  {prompts: length, by_group: tally(.g), answer_behind: tally("\(.g) \(.answer_behind)"),
+   bnone: ($pp | sumread(.bnone)), right: ($pp | sumread(.right)),
+   by_span: ([["q4", "q8"][] as $sp | ($pp | map(.g as $g | .o as $ord | .by_span[] | select(.span == $sp) | . + {g: $g, o: $ord})) as $rows
+     | {($sp): {nq: ($rows | tally("\(.g) \(if .nq > 2 then "3+" else .nq end)")), pick: ($rows | tally("\(.g) \(.pick)")),
+                qtoks: ($rows | map(.g as $g | .qtoks[] | "\($g) \(.)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:8]),
+                strict: ($rows | sumread(.strict)), loose: ($rows | sumread(.loose))}}] | add),
+   per_prompt: $pp}
+```
+
+Checked before this plan, on hand-built panels (two statements, each
+opening with a role word, and a question):
+- When the question repeats the asked statement's role word, q4 picks the
+  answer's stand and takes the answer, where bnone takes the other group's
+  answer at a tie.
+- When the question's role word stands in neither statement, strict takes
+  nothing and loose gives bnone's read.
+- When both statements open with the same word, that word names neither
+  statement. On these short panels q8 takes the second statement's opening
+  as question, the risk named above.
+
+Expectations, my guesses:
+
+1. Control: bnone repeats row 167 on blind s's 313 (127, 116, 70), and
+   right reaches 272: row 167's 127, plus the 145 where the other stand was
+   nearer or tied. If either fails, nothing else is quoted (9 in 10).
+2. On blind same's 313, q4 picks exactly one stand on at least 250, and
+   that stand is the answer's on at least 9 in 10 of those (6 in 10).
+3. On blind s's 313, q4 picks the answer's stand on at most 150 (5 in 10).
+4. With q4 strict on blind s's 313, the other group's answer takes at most
+   30 (6 in 10).
+5. q8 picks both stands more often than q4 on each panel (6 in 10).
+6. Wherever job's answer count is at least 50, job's two statement orders
+   are within two to one (8 in 10).
+
+What the count decides:
+- **q4 or q8, strict or loose, reaches at least 200 of blind s's 313, with
+  o at most 30 and job's orders within two to one.** The question's own
+  word picks the asked statement on the other hand's wording too. Next is a
+  build plan for the read with both anchors: a sheet that tests it on a
+  panel not read here, a non-author FIT, a GPU train on wick, and the
+  owner's word before the build.
+- **Otherwise, with right at 272.** Picking the stand would carry the read,
+  but the question's word does not pick it on blind s. Next is a count of
+  how blind s's question names the asked statement. For the asked statement
+  and the other, it counts which question tokens stand in each, by id and
+  by trunk class, and the pairs of question and statement tokens across
+  items. It asks whether the link is a word the two share, or a pair of
+  words a row would have to hold.
