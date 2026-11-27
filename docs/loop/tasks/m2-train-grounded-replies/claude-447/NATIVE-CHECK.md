@@ -6557,3 +6557,136 @@ Reading:
   The next step is a count, not a build, of a class read that:
   - is chosen per prompt over every stand of the anchor, not only the latest;
   - is ranked so a read from an anchor that stands on both panels leads.
+
+## A class read over every stand, and how one read is picked: plan and expectations (2026-11-27)
+
+After the owner's "Plan that count", following row 163. Written and
+committed before any count on wick.
+
+Row 163's class pointer took only the anchor's latest stand, so it reached
+mostly one statement order. This count adds two reads that look at every
+earlier stand of the anchor:
+- **every ahead / every behind.** For each stand, take the first token of
+  the value's class within 16 places in that direction. Of those, take the
+  one nearest its stand (on a tie, the later stand).
+- **every either.** The same over both directions at once (on a tie, the
+  later stand, then ahead).
+
+It keeps row 163's two latest-stand reads as the control.
+
+It then asks how a reader would pick one read for a group (home or job).
+Each rule picks from the reads right on blind same's 313, the grammar's
+wording, which TRAIN's rows were written in:
+- **most:** the read right most often. This is row 163's pick; there it
+  anchored on a wording word.
+- **near:** among reads right on at least half the group's prompts, the one
+  whose anchor is nearest the reply (most right on a tie). It is a rule TRAIN
+  could keep, since it needs nothing but the train's own counts.
+- **both:** the read with the largest lesser count of blind same and blind
+  s. It looks at blind s, so it is an upper bound on any rule, not a rule a
+  reader could follow.
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- The stand is found by token equality, as in row 163.
+- The rules pick on blind same's 313 misses, not on TRAIN's rows. Whether
+  TRAIN's own counts favour the same read is not counted.
+- "both" uses blind s to pick, so its reach on blind s is not a result a
+  reader could get. It only says how much a perfect pick could reach.
+- Development panels read many times, same-lab work, no bar. Ids and counts
+  only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinreach2`:
+- Panels, prompt sets, and key as row 163.
+- `kinreach2.jq` (below), with `R=16`, on each panel for each set. That is
+  four outputs.
+- `kinrank1.jq` (below), with `$c` = blind same's 313 and `$d` = blind s's
+  313, applied to blind s's 313, blind s's 199 and blind same's 199.
+
+```jq
+# claude-447: class reads at reference place 3 from a question token's latest stand (latest) or from every stand (every: nearest in one direction; either: nearest on either side), for the prompts $ix of one panel (input). Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach
+| def cls($tok; $c): [$c[] as $b | ($roots[$tok] // $roots[0])[$b]];
+  def classes: [[0],[1],[2],[3],[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  . as $panel
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id
+   | {i: $i, g: $id[-1], o: $id[-2],
+      right: [range(0; 16) as $b | ($start - 1 - $b) as $a | select($a >= 1)
+        | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+        | select($stands | length > 0)
+        | classes[] as $c | cls($w; $c) as $wc | ($c|map(tostring)|join("")) as $cn
+        | [$stands[] as $s
+           | ([range($s+1; ([$s+1+$reach, $a] | min)) as $k | select(cls($t[$k]; $c) == $wc) | $k] | first) as $f
+           | ([range(([$s-$reach, 0] | max); $s) as $k | select(cls($t[$k]; $c) == $wc) | $k] | last) as $l
+           | (if $f != null then {k: $f, d: ($f - $s), s: $s, dir: 0} else empty end),
+             (if $l != null then {k: $l, d: ($s - $l), s: $s, dir: 1} else empty end)] as $cand
+        | ($stands[-1]) as $latest
+        | ([$cand[] | select(.s == $latest and .dir == 0)] | first) as $la
+        | ([$cand[] | select(.s == $latest and .dir == 1)] | first) as $lb
+        | ([$cand[] | select(.dir == 0)] | sort_by(.d, -.s) | first) as $ea
+        | ([$cand[] | select(.dir == 1)] | sort_by(.d, -.s) | first) as $eb
+        | ($cand | sort_by(.d, -.s, .dir) | first) as $ee
+        | (if $la != null and $t[$la.k] == $w then "\($b) \($cn) latest ahead" else empty end),
+          (if $lb != null and $t[$lb.k] == $w then "\($b) \($cn) latest behind" else empty end),
+          (if $ea != null and $t[$ea.k] == $w then "\($b) \($cn) every ahead" else empty end),
+          (if $eb != null and $t[$eb.k] == $w then "\($b) \($cn) every behind" else empty end),
+          (if $ee != null and $t[$ee.k] == $w then "\($b) \($cn) every either" else empty end)]}]
+| . as $pp
+| {prompts: length, by_group: tally(.g),
+   any_by_variant: ([["latest ahead", "latest behind", "every ahead", "every behind", "every either"][] as $v
+      | {($v): ($pp | tally("\(.g) \(any(.right[]; endswith($v)))"))}] | add),
+   per_prompt: $pp}
+```
+
+```jq
+# claude-447: per group and read variant, one class read picked three ways from blind same's 313 ($c): most (right most often), near (nearest anchor right on at least half), both (largest lesser count of blind same and blind s, $d; an upper bound). How many input prompts each reaches, by statement order.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def counts($pp; $g; $v): [$pp[] | select(.g == $g) | .right[] | select(endswith($v))] | group_by(.) | map({key: .[0], value: length}) | from_entries;
+($c[0].per_prompt) as $same | ($d[0].per_prompt) as $sb | .per_prompt as $in
+| [($in | map(.g) | unique)[] as $g
+   | ([$same[] | select(.g == $g)] | length) as $n
+   | ["latest ahead", "latest behind", "every ahead", "every behind", "every either"][] as $v
+   | counts($same; $g; $v) as $cs | counts($sb; $g; $v) as $ds
+   | ($cs | to_entries | sort_by(-.value, .key) | first | .key) as $most
+   | ($cs | to_entries | map(select(.value * 2 >= $n)) | sort_by((.key | split(" ")[0] | tonumber), -.value) | first | .key) as $near
+   | ($cs | to_entries | map(. + {low: ([.value, ($ds[.key] // 0)] | min)}) | sort_by(-.low, .key) | first | .key) as $both
+   | {group: $g, variant: $v, prompts: ([$in[] | select(.g == $g)] | length),
+      picks: ([{rule: "most", read: $most}, {rule: "near", read: $near}, {rule: "both", read: $both}]
+        | map(. as $p | ($p.read // "") as $r
+          | . + {on_same: ($cs[$r] // 0), on_blind_s: ($ds[$r] // 0),
+                 input: ([$in[] | select(.g == $g and any(.right[]; . == $r))] | length),
+                 input_by_order: ([$in[] | select(.g == $g and any(.right[]; . == $r)) | .o] | tally(.))}))}]
+```
+
+Expectations, my guesses:
+
+1. Control: the latest-stand reads repeat row 163, so some "latest ahead"
+   read reaches 302 of blind same's 313 and 201 of blind s's (9 in 10). If
+   this fails, nothing else is quoted.
+2. Some "every either" read reaches at least 280 of blind s's 313 (5 in 10).
+3. "most" still picks a wording-word anchor (8 or more places back) for job
+   in every variant, and that pick reaches under 50 of blind s's 256 job
+   misses (6 in 10).
+4. "near" with "every either" reaches at least 157 of blind s's 313 (5 in
+   10).
+5. "both" with "every either" reaches at least 200 of blind s's 313, and for
+   job its reach in one statement order is at most twice the other's (5 in
+   10).
+6. "near" with "every either" reaches at least 150 of the 199 exact on blind
+   s (5 in 10).
+
+What the count decides:
+- **Guess 4 holds** (a rule a reader could follow reaches half the misses).
+  Next is the build: the class pointer reading every stand, with TRAIN
+  ranking by nearest anchor, under a sheet with a non-author FIT and a GPU
+  train on wick.
+- **Only "both" reaches** (guess 5 holds, guess 4 fails). Every stand fixes
+  the order, but no rule from blind same's counts finds the read. Next is a
+  count of what tells the right anchor apart from the wording word in
+  TRAIN's own rows.
+- **"both" fails too.** Reading every stand does not fix the order. Next is
+  a count of what stands between the name and the value in each order.
