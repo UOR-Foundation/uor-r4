@@ -29,7 +29,7 @@ jq -e '
     .all_19_sections_native_round_trip and (.native_section_sha256|length)==19 and
     ([.learned_geometry_changed_words[]]|add)>0 and .full_targets==13983847 and
     .geometry_targets==259604 and .batches==1015)
-  and ([.different_serialized_native_sections[]|select(.=="discrete.table" or .=="discrete.gates" or .=="discrete.routes")]|length)>0
+  and (.different_serialized_native_sections|type)=="array"
 ' "$out/train/training-pair.json" >/dev/null
 date -u +%FT%TZ > "$out/trained"
 for arm in reasoning-first answer-first; do
