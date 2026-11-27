@@ -9848,3 +9848,125 @@ Decision rules, judged on the main read at W 64 on blind s, from
 - A variant (over 1, at least 4) or row 172's pair read that passes where
   the main read does not is named as a candidate for the next plan's
   sheet, never as this count's result.
+
+### Result (2026-11-27)
+
+Plan `82d46aefa175`. wick host, `runs/c447/kind64`, run script
+`kind64-run.sh` (649cf680a944), programs as committed (`kind64cmp.jq`
+cb6818c42ae6, `kind64-sum.jq` 7ac271c5e6b8, `kindcon.jq` fe8a9ba778c6,
+`kind87read.jq` a2e1c6560899). The existing `kin-probe` binary
+(e54b92a2d83d, checked) over `data/src/train.tokens.u16` (c6cba29ead4c…, as
+row 172). No build, no train, no GPU. Development panels, no bar.
+- Both fixtures gave their hand counts: `[9,[4,1],[3],[[2,1]]]` at W 1,
+  `[9,[4,1],[3],[[3,3]]]` at W 64.
+- The W 64 count took 1 min 31 s at 8.17 GB peak.
+- The count control holds. The stream length, ids and stands equal row
+  172's, no near passes its span's stands, and every one of the 7,998
+  nears is above its W 16 value.
+- bnone and right repeat row 173 prompt by prompt on all four outputs.
+  The naming token is among the q4 tokens on every prompt, no id is
+  missing in the pair read, and every jq error file is empty.
+- The decision numbers are `decision.json`. The splits by order and region
+  below are a view of the per-prompt outputs, not a new count.
+
+Negatives first:
+
+- **The wider window does not carry blind s.**
+  - The main read (contrast at least 2, W 64) picks the asked statement on
+    181 of 313 and takes the answer on 152, with o 114. The bar was 200
+    and 30.
+  - On the 199 exact it takes 73 (bar 120).
+  - Job's answers come 80 forward and 30 reverse, outside two to one.
+- **Job's reach is ids 0 and 1, and it picks by position.**
+  - At W 64, ids 0 and 1 stand 2.8 times as near 2997 as 2097, so both
+    count. At W 16 they stood 1.1 times as near, and neither counted.
+  - Id 0 decides 200 of job's 256 prompts. On all 200 it stands in region
+    A, the first statement, so the read picks A: right on the 100 where
+    the answer is in A, wrong on the 100 where it is in B.
+  - Job splits 128 right and 128 wrong. Id 0 wins 100 of the 128 wrong
+    picks, and 440 (10.1 times nearer job) wins 24.
+- **Rule 2 fires on the letter, on a weak test.**
+  - The asked statement holds a counting token on all 124 of job's misses
+    with an answer, against 10 of 168 at W 16.
+  - But on every one of the 124 its best is id 1 (112) or id 0 (12).
+  - The output keeps only each region's best. So whether any job wording
+    token counts beneath ids 0 and 1 is not known from it.
+- **Home's exact set is not carried.** It takes 73 of 199 at W 64, against
+  53 at W 16 and 84 at W 4. The job statement holds a token nearer 2097
+  that beats the asked best on 112 of its 115 wrong picks: 1840 (7.7
+  times) on 29, 1239 (7.2) on 27, 2175 (6.4) on 26, 816 (3.3) on 21.
+- **Blind same falls.** Its main read picks 152 of 313 at W 64, against
+  246 at W 16.
+- Guesses 3, 7, 8, 9 and 10 failed (below).
+- One window over the whole TRAIN stream, crossing records, and one
+  contrast rule. Ids and counts only.
+
+What each read gives on blind s:
+
+| read | 313: asked statement picked | other | none | a | o | 199 exact: picked | a |
+|---|---|---|---|---|---|---|---|
+| contrast at least 2, W 16 (row 174's main) | 139 | 82 | 92 | 116 | 78 | 58 | 53 |
+| contrast at least 2, W 64 (main) | 181 | 132 | 0 | 152 | 114 | 84 | 73 |
+| contrast over 1, W 64 | 181 | 132 | 0 | 152 | 114 | 84 | 73 |
+| contrast at least 4, W 64 | 81 | 32 | 200 | 70 | 32 | 59 | 53 |
+| nq (name pairs over chance), W 64 | 181 | 132 | 0 | 152 | 114 | 80 | 70 |
+| row 172's pair read, W 16 | 201 | 112 | 0 | 162 | 102 | 76 | 66 |
+| row 172's pair read, W 64 | 204 | 109 | 0 | 164 | 99 | 82 | 74 |
+
+The main read and nq agree on all 313 prompts at W 64, and differ on 102
+of the 199 exact.
+
+The named tokens at W 64 (near each name, and job over home per stand of
+each name, rounded down to the tenth):
+
+| token | near 2997 | near 2097 | stands | job over home | at W 16 |
+|---|---|---|---|---|---|
+| 0 | 14,387 | 2,226 | 519,606 | 2.8 | 1.1 |
+| 1 | 14,381 | 2,236 | 519,581 | 2.8 | 1.1 |
+| 440 | 1,691 | 74 | 15,556 | 10.1 | 33.8 |
+| 450 | 15,506 | 8,806 | 2,807,824 | 0.7 | 0.9 |
+| 2485 | 374 | 283 | 32,143 | 0.5 | 0.5 |
+| 582 | 621 | 845 | 85,601 | 0.3 | 0.2 |
+| 261 | 38,845 | 24,471 | 11,606,795 | 0.7 | 0.8 |
+| 280 | 9,966 | 9,435 | 4,190,817 | 0.4 | 0.7 |
+| 315 | 75,357 | 23,538 | 9,030,314 | 1.4 | 0.4 |
+| 714 | 12,539 | 5,628 | 2,146,819 | 0.9 | 0.5 |
+| 1146 | 2,218 | 2,679 | 391,491 | 0.3 | 0.2 |
+
+From W 16 to W 64, near 2997 grew about ten times for ids 0 and 1 and six
+times for 315. Near 2097 grew four and two times. The window moves these
+common tokens toward the job name.
+
+Guesses:
+
+1. Instrument: held.
+2. Under 3 minutes at under 9 GB: held (1 min 31 s, 8.17 GB).
+3. Ids 0 and 1 between two thirds and one and a half times as near job as
+   home: failed (2.8 each).
+4. 440 at least 4 times nearer job: held (10.1).
+5. The main read picks the asked statement on more than 139: held (181).
+6. The answer on fewer than 200: held (152).
+7. At most 53 answers on the 199 exact: failed (73).
+8. The asked statement holds no counting token on more than half of job's
+   misses with an answer: failed (0 of 124).
+9. Job's orders within two to one: failed (80 and 30).
+10. Row 172's pair read picks fewer than its 201: failed (204).
+
+Reading:
+- The wider window does reach job's statements, but through ids 0 and 1,
+  which stand one in each statement region. A pick decided by them is a
+  pick by position. That is the instrument's limit, not the statements'
+  wording near the job name.
+- The contrast cancels a token's own stands, but not a change in where a
+  token stands relative to each name. At W 64, ids 0 and 1, and 315, stand
+  in the job name's wider surroundings more than in the home name's.
+- On home's exact set, the tokens that beat the asked statement change
+  with the window (W 16: 2175, 919, 3099; W 64: 1840, 1239, 2175, 816). At
+  every window they stand in job's statement.
+- By the plan's rule (the second case, on the letter), the next is a plan
+  for TRAIN wording variety. That is a build, so the owner's word comes
+  first. The plan must name the tokens that win wrong picks at W 16 and
+  W 64, and it must meet ids 0 and 1.
+- A candidate for that plan's sheet, not a result here: the W 64 contrast
+  read with ids 0 and 1 left out. It is jq over this count, with no new
+  pass. It would tell whether any job wording token counts beneath them.
