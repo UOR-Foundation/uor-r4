@@ -28,3 +28,5 @@ uor-chat --discrete artifact.d11 --prompt-ids "$PREFIX_IDS" --max-tokens 2
 uor-chat --discrete artifact.d11 --tokenizer "$TOKENIZER" --protocol 2 \
   --say "$ORIGINAL_USER_TEXT" --max-tokens 2
 ```
+
+The finite cold replay matched 5 of 5 CUDA rows using the original marker fallback. The trained artifact was reopened from the saved archive, verified against the member manifest, and matched 1,461 of 1,461 CUDA rows. Both CLI entry points then reproduced the reopened artifact's causal emissions on three post-fit prompts. [Finite receipt](FINITE.json) · [Fitted receipt](FITTED.json)

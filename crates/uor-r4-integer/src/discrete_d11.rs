@@ -4625,7 +4625,7 @@ impl IntegerDiscreteModel {
     }
 
     /// The causal geometric read shared by prediction and the contextual
-    /// source projector. It does not invoke any role or source selector.
+    /// source projector. A fitted occurrence can supply the trunk pointer.
     fn causal_geometric_read(
         &self,
         prefix: &[u32],
