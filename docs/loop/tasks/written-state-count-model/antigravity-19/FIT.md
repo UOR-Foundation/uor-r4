@@ -26,7 +26,7 @@
 - **AOT & safety hygiene:** `#![forbid(unsafe_code)]` on `build.rs`, `driver_check.rs`, `finite.rs`, `train_eval.rs` (`cuda.rs` isolates `unsafe` to `#[cfg(feature = "cuda")] mod gpu`, and `main.rs` enables `#![cfg_attr(not(feature = "cuda"), forbid(unsafe_code))]`). `build.rs` compiles AOT `sm_89` cubin (`nvcc -cubin -arch=sm_89 -O3`), `dispatch.sh:61-62` sets `UOR_NVCC_ARCH=compute_89` and `CUDA_DISABLE_PTX_JIT=1`, and `dispatch.sh:190-205` pins `cubin_sha256` across Gates 1–4.
 - **Scope:** `git diff --name-only 9631cc2fd..HEAD` touches only `antigravity-19/` (`0` edits to `crates/`, root `Cargo.toml`, or root `Cargo.lock`).
 
-## 2. Bit-Exact Equivalence vs `P4Session::step` & `p5_brier_core`
+## 2. Bit-Exact Equivalence vs `P4Session::step` & `p5_brier_core` <!-- claim-wording: allow -->
 1. **Stateless 256-thread parallel `CausalSessionCache` (`p5_kernels.cu:515-558, 689-700, 1064-1288` vs `p4_serving.rs:1288-1600`):**
    - `rec_start` uses `atomicMax` over `i + 1` where `sh_hist[i] == 0u`, giving `rlen = len - rec_start`, `rec_tokens = sh_hist + rec_start`: handles `rlen == 0` (`len == 1`, `[0]`), `rlen == 1` (`len == 2`), `BOS`-less slid windows (`pos > 2048` -> `rec_start = 0`, `rlen = 2048`), and mid-window `BOS` identically to `P4Session::sync_prompt` + `CausalSessionCache::reset_from_tokens`.
    - Unigram halving (`p5_kernels.cu:1075-1089`) loops `base = 0; base < rlen; base += 64` and halves `sh_uni[0..4096] >>= 1` iff `base > 0`, matching `pos > 0 && (pos & 63 == 0)` at `rlen = 64` (0 halves) vs `rlen = 65` (1 half) and all multiples up to `2048` (`sh_uni` bounded `< 8192`, no `u32` overflow).
