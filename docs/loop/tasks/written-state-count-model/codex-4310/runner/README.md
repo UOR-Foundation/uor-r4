@@ -15,6 +15,7 @@ The build emits sm_89 CUBIN and PTX by default. Audit `p4_parity_batch_kernel`, 
 - `learned.uors4g01` stores the checked 124-byte sidecar.
 - `measurement.json` records device artifact identity, input identities, per-cell losses and supports, replay counts and elapsed stage times.
 - `teacher-records.jsonl` stores paired per-record GPU measures. The `zero` arm loads the learned gate in disabled mode.
+- `parity-fixtures.jsonl` records 16 fixed open DEV prefixes and the fixed historical-EOS prompt with all six treatments for cold replay.
 - `teacher-witnesses.jsonl` preserves the first available held nonzero transfer, changed winner and abstention for exact CLI replay.
 - `generation.jsonl` stores token streams and raw trace digests for the fixed free-running prompts.
 

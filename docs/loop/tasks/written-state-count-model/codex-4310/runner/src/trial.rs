@@ -889,6 +889,8 @@ pub fn run(args: Vec<OsString>) -> Result<()> {
             targets.push(prior_eos.gold[0]);
             let batch = runner.gpu.prepare(&runner.p4_gpu, &prefixes, &targets)?;
             let mut parity_words = 0;
+            let mut parity_writer =
+                BufWriter::new(File::create(out.join("parity-fixtures.jsonl"))?);
             for arm in ARMS {
                 let evaluation = runner.gpu.evaluate(
                     &batch,
@@ -903,7 +905,34 @@ pub fn run(args: Vec<OsString>) -> Result<()> {
                 )?;
                 parity_words +=
                     runner.verify_ordinary(&prefixes, &batch, &evaluation, arm, &restored)?;
+                for (i, ((prefix, route), &step)) in prefixes
+                    .iter()
+                    .zip(&batch.route)
+                    .zip(&evaluation.rows)
+                    .enumerate()
+                {
+                    let (kind, id, domain) = parity_dev.get(i).map_or_else(
+                        || ("prior-eos", prior_eos.id.clone(), "conversation"),
+                        |p| {
+                            (
+                                "open-dev-anchor",
+                                format!("dev-tune:{}:{}", p.record, p.target_at),
+                                "d87-dev-tune",
+                            )
+                        },
+                    );
+                    let words = &evaluation.scores[i * WORDS..(i + 1) * WORDS];
+                    emit(
+                        &mut parity_writer,
+                        json!({
+                            "kind": kind, "id": id, "domain": domain, "prefix": prefix,
+                            "gold": targets[i], "arm": arm.name,
+                            "step": trace_step(route, step, prefix, words, arm.client_mode.is_none()),
+                        }),
+                    )?;
+                }
             }
+            parity_writer.flush()?;
             let parity_ms = parity_started.elapsed().as_millis();
 
             let teacher_started = Instant::now();
