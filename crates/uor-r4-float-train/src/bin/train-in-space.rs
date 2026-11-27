@@ -899,10 +899,16 @@ fn main() -> Result<()> {
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
             "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
             "--head-margin" => {
-                uor_r4_float_train::in_space_long::set_head_margin(f64::from(number(&value)? as f32))
+                let m: f64 = value
+                    .parse()
+                    .map_err(|_| FloatTrainError::Invalid("--head-margin wants a number".to_owned()))?;
+                uor_r4_float_train::in_space_long::set_head_margin(m);
             }
             "--tail-weight" => {
-                uor_r4_float_train::in_space_long::set_tail_weight(f64::from(number(&value)? as f32))
+                let w: f64 = value
+                    .parse()
+                    .map_err(|_| FloatTrainError::Invalid("--tail-weight wants a number".to_owned()))?;
+                uor_r4_float_train::in_space_long::set_tail_weight(w);
             }
             "--profile" => config.profile = number(&value)?,
             "--time-without-quantizers" => time_quantizers = switch(&value)?,
