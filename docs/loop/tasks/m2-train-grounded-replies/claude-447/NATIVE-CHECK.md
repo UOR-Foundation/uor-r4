@@ -9312,3 +9312,244 @@ Reading:
   nearness to the other group's naming token.
 - This count names two things that plan must meet: 2997's counting pairs in
   both statements, and the tie between ids 0 and 1.
+
+## The name-contrast read: plan and expectations (2026-11-27)
+
+After the owner's "Plan contrast read", following row 173. Written and
+committed before any read on wick.
+
+Row 173 found that the question's naming token has counting pairs in both
+statements. Its pairs are over chance near the asked statement's words, and
+just as often near the other statement's. A test against chance cannot
+tell the statements apart through them. Row 173 also found that ids 0 and
+1, which stand beside almost every token, settle home and the exact set by
+a hair.
+
+This read asks one thing of each statement token: does it stand nearer the
+asked group's naming token than the other group's?
+
+**No new pass over D87, no build.**
+- It is jq over row 172's W 16 and W 4 count reports
+  (`runs/c447/kind87/count-w16.json`, `count-w4.json`) on wick, with the
+  panels, key and sets row 172 read. Both naming tokens are spans in both
+  reports.
+- It is not a model read and not a milestone count.
+
+The read (`kindcon.jq`):
+- For a prompt of group g, ng is g's naming token and no is the other
+  group's (row 171: 2997 job, 2097 home).
+- A token s that stands in exactly one statement region, other than ng and
+  no, gets a contrast:
+  c(s) = (near(ng, s) ÷ stands(ng)) ÷ (near(no, s) ÷ stands(no)).
+  - It says how much nearer s stands to the asked name than to the other,
+    per stand of each name.
+  - The stands of s cancel. So a token that stands beside everything, as
+    ids 0 and 1 do, scores near 1, and a rare token gains nothing from
+    being rare.
+- **Main:** s counts where near(ng, s) is at least 100 and c(s) is at least
+  2. Each region's best is its highest c, compared by cross products. The
+  read picks the region of the higher best: both on an exact tie, none
+  where no token counts.
+- If ng is not among the prompt's q4 tokens, the read picks none.
+- **Also reported:** c over 1 (gt1), c at least 4 (ge4), and the main rule
+  at W 4.
+- The value read, bnone and right are row 167's.
+- There is no test against chance. A token can count while it stands under
+  chance near both names, if it stands at least twice as near the asked
+  one.
+
+What is counted besides the reads:
+- On each miss of the main read (wrong, none or both): whether the asked
+  statement holds a counting token. Prompts with no answer in reach are
+  tallied apart.
+- On the wrong picks: the winning token and its contrast, and the asked
+  statement's best.
+- For ids 0 and 1, 440, row 171's named statement tokens, 714 and 1146:
+  near to each name, stands, and job over home in tenths.
+
+The run (`kindcon-run.sh`, written to wick after this commit):
+1. Hashes every input.
+2. Reads blind s and blind same, each on row 171's 313 missed and 199
+   exact, at W 16 and W 4.
+3. On each of the eight outputs, checks that bnone and right repeat row 173
+   prompt by prompt. At W 16 it also checks that nq repeats row 173's
+   name-pair read prompt by prompt, pick and value taken. nq is computed
+   here again, from the same pairs.
+
+If that control is false anywhere, nothing else is quoted.
+
+```
+# claude-447: the name-contrast read. Row 173's name-pair read (nq) with each statement token scored against the other group's naming token in place of chance. For a prompt of group g, with naming token ng and the other group's no ($naming), a token s in exactly one statement region (not ng or no) has contrast c(s) = (near(ng, s) / stands(ng)) / (near(no, s) / stands(no)): how much nearer s stands to the asked name than to the other, per stand of each; the stands of s cancel. It counts where near(ng, s) is at least $least and c(s) is at least 2 (main), over 1 (gt1) or at least 4 (ge4). Each region's best is its highest c, compared by cross products; the read picks the region of the higher best, both on an exact tie, none where no token counts, and none where ng is not among the prompt's q4 tokens. The value read, bnone and right are row 167's. Control: nq, row 173's over-chance name-pair read, repeated. For each prompt $ix of one panel (input), $cnt a `kin-probe count` report. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | ($least|tonumber) as $lst | [0, 1, 3] as $c
+| $cnt[0] as $k | $k.tokens as $N | (2 * $k.window) as $W2
+| ($k.spans | to_entries | map({key: (.value[0]|tostring), value: .key}) | from_entries) as $sidx
+| ($k.words | to_entries | map({key: (.value|tostring), value: .key}) | from_entries) as $widx
+| def blocks($tok; $bs): reduce $bs[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def ckey($tok): blocks($tok; $c);
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  def geo:
+    (.prompt + .reference[0:3]) as $t | (.prompt|length) as $start | ($start - 4) as $a | .reference[3] as $w
+    | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $st
+    | ([$st[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+         | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+    | {t: $t, st: $st, ans: $ans,
+       A: [$t[range(0; $st[0])]], B: [$t[range($st[0] + 1; $st[1])]],
+       Q: ([range($a - 4; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]] | unique)};
+  def pairof($q; $s): ($sidx[$q|tostring]) as $si | ($widx[$s|tostring]) as $wi
+    | if $si == null or $wi == null then empty
+      else {k: "\($q) \($s)", n: $k.near[$si][$wi], sq: $k.span_stands[$si], ss: $k.word_stands[$wi], same: ($q == $s)} end;
+  def counts: .sq > 0 and .ss > 0 and .n >= $lst and (.n * $N) > (.sq * .ss * $W2);
+  def over($x; $y): ($x.n * $y.sq * $y.ss) > ($y.n * $x.sq * $x.ss);
+  def best(f): reduce f as $x (null; if . == null or over($x; .) then $x else . end);
+  def con($ng; $no; $s): ($sidx[$ng|tostring]) as $a | ($sidx[$no|tostring]) as $b | ($widx[$s|tostring]) as $wi
+    | if $a == null or $b == null or $wi == null then empty
+      else {s: $s, ng: $k.near[$a][$wi], no: $k.near[$b][$wi], tg: $k.span_stands[$a], to: $k.span_stands[$b]} end;
+  def cpass($m; $strict): .tg > 0 and .to > 0 and .ng >= $lst
+    and (if $strict then (.ng * .to) > ($m * .no * .tg) else (.ng * .to) >= ($m * .no * .tg) end);
+  def cover($x; $y): ($x.ng * $y.no) > ($y.ng * $x.no);
+  def cbest(f): reduce f as $x (null; if . == null or cover($x; .) then $x else . end);
+  def ctenths: if .no == 0 or .tg == 0 then null else (.ng * .to * 10 / (.no * .tg)) | floor end;
+  def pickby($r; $ba; $bb; ov):
+    if $ba == null and $bb == null then {picked: [], by: null}
+    elif $bb == null then {picked: [$r.st[0]], by: $ba}
+    elif $ba == null then {picked: [$r.st[1]], by: $bb}
+    elif ([$ba, $bb] | ov) then {picked: [$r.st[0]], by: $ba}
+    elif ([$bb, $ba] | ov) then {picked: [$r.st[1]], by: $bb}
+    else {picked: $r.st, by: null} end;
+  def plabel($r; $picked):
+    if ($picked|length) == 0 then "none" elif ($picked|length) > 1 then "both"
+    elif $r.ans != null and $picked[0] == $r.ans.s then "one, right" else "one, wrong" end;
+  def brief: if . == null then null else {s, ng, no, tenths: ctenths} end;
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| ($panel | map(geo)) as $G
+| [$ix[0][] as $i | $panel[$i] as $row | $G[$i] as $r
+   | $r.t as $t | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it | $id[-1] as $g
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | $r.ans as $ans | $naming[$g] as $ng | $naming[if $g == "job" then "home" else "job" end] as $no
+   | ([$vals[] | select(.g == $g and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | [$t[] | ckey(.)] as $tk
+   | def take($ss):
+       ([$ss[] as $s
+          | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+          | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+       | if $ch == null then "none" else $t[$ch.k] as $tok
+         | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+           elif $isval[$tok|tostring] then "v" else "w" end end;
+     def read($pp): {pick: plabel($r; $pp.picked), cat: (if ($pp.picked|length) == 1 then take($pp.picked) else "none" end)};
+     (if $ans == null then null elif $ans.s == $r.st[0] then "A" else "B" end) as $asked
+     | ($r.A | unique) as $ua | ($r.B | unique) as $ub
+     | ($r.Q | any(.[]; . == $ng)) as $inq
+     | ([($ua - $ub)[] | select(. != $ng and . != $no) | con($ng; $no; .) | . + {side: "A"}]
+        + [($ub - $ua)[] | select(. != $ng and . != $no) | con($ng; $no; .) | . + {side: "B"}]
+        | if $inq then . else [] end) as $cs
+     | def cread($m; $strict): ($cs | map(select(cpass($m; $strict)))) as $p
+         | pickby($r; cbest($p[] | select(.side == "A")); cbest($p[] | select(.side == "B")); cover(.[0]; .[1]));
+       ([(($ua - $ub)[] | {s: ., side: "A"}), (($ub - $ua)[] | {s: ., side: "B"})]
+        | map(.side as $sd | pairof($ng; .s) | . + {side: $sd}) | map(select(counts and (.same | not)))
+        | if $inq then . else [] end) as $ps
+     | pickby($r; best($ps[] | select(.side == "A")); best($ps[] | select(.side == "B")); over(.[0]; .[1])) as $nq
+     | cread(2; false) as $main
+     | ($cs | map(select(cpass(2; false)))) as $p2
+     | {i: $i, g: $g, o: $id[-2], asked: $asked, name_in_q: $inq,
+        bnone: take($r.st), right: (if $ans == null then "none" else take([$ans.s]) end),
+        nq: read($nq),
+        main: (read($main) + {by: ($main.by | brief)}),
+        gt1: read(cread(1; true)), ge4: read(cread(4; false)),
+        ask_best: (cbest($p2[] | select(.side == $asked)) | brief),
+        other_best: (cbest($p2[] | select(.side != $asked)) | brief)}]
+| . as $pp
+| def sumread(f): {pick: tally(f | .pick), cat: tally(f | .cat),
+                   a_by_order: (map(select((f | .cat) == "a")) | tally("\(.g) \(.o)"))};
+  ($pp | map(select(.main.pick == "one, wrong"))) as $wrong
+  | {prompts: length, tokens: $N, window: $k.window, least: $lst, by_group: tally(.g), asked: tally(.asked),
+     name_absent: ($pp | map(select(.name_in_q | not)) | length),
+     bnone: tally(.bnone), right: tally(.right),
+     nq: sumread(.nq), main: sumread(.main), gt1: sumread(.gt1), ge4: sumread(.ge4),
+     wrong: {n: ($wrong | length),
+             asked_holds: ($wrong | tally(if .asked == null then "no answer" elif .ask_best == null then "no" else "yes" end)),
+             top: ($wrong | map("\(.g) \(.main.by.s) \(.main.by.tenths)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:10]),
+             asked_top: ($wrong | map(select(.ask_best != null) | "\(.g) \(.ask_best.s) \(.ask_best.tenths)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:10])},
+     miss: ($pp | map(select(.main.pick != "one, right"))
+            | {n: length, pick: tally(.main.pick), asked_holds: tally(if .asked == null then "no answer" elif .ask_best == null then "no" else "yes" end)}),
+     named: ([0, 1, 440, 450, 2485, 582, 261, 280, 315, 714, 1146]
+             | map(. as $s | ([con($naming.job; $naming.home; $s)] | first) as $x
+                   | if $x == null then {s: $s, listed: false}
+                     else {s: $s, listed: true, job: $x.ng, home: $x.no, stands: $k.word_stands[$widx[$s|tostring]], job_over_home: ($x | ctenths)} end)),
+     per_prompt: $pp}
+```
+
+Checked before this plan, on row 171's hand-built paraphrase panel, with
+synthetic count reports (naming tokens 46 and 47, 1,000 stands each, floor
+30):
+- **Name pairs at ten times chance.** Every read picks the asked statement
+  on 16 of 16.
+- **A statement token near both names** ((46, 20) and (47, 20) at ten times
+  chance, beside (46, 30) and (47, 31)). nq ties on the 8 home prompts and
+  picks both. The contrast gives 20 a c of 1, so it never counts, and every
+  contrast read is right on 16.
+- **A statement token that stands once in the count** (row 172's second
+  test). nq is wrong on 8, because that token is far over chance near
+  either name. Its contrast is 1, so the contrast reads are right on 16.
+- **A token three times nearer the asked name.** It counts in the main read
+  and gt1, but not in ge4, which picks none on those 8.
+- **A token near both names in one statement only** (row 172's tie test).
+  The job prompts are right. The home prompts have no token at least
+  twice as near home, so the read picks none on 8. The miss tally reports
+  "no" on those 8.
+- On six reports and both hand-built panels, nq here equals row 173's nq
+  prompt by prompt, and bnone and right repeat. The control fails when one
+  pick is changed by hand.
+- The table of named tokens gives 100 tenths for 320 near job against 32
+  near home, and 5 for 32 against 64.
+
+Expectations, my guesses:
+
+1. Instrument: the control holds on all eight outputs, and every jq error
+   file is empty. ng is among the q4 tokens on every prompt (name absent 0).
+   If either fails, nothing else is quoted (9 in 10).
+2. At W 16, ids 0 and 1 each stand between two thirds and one and a half
+   times as near job as home (tenths 6 to 15), so neither counts in the
+   main read (7 in 10).
+3. The main read picks the asked statement on more of blind s's 313 than
+   nq's 145 (7 in 10).
+4. It picks the asked statement on at least 205 of the 313 (4 in 10).
+5. It takes the answer on fewer than 200 of the 313 (8 in 10).
+6. It picks none on at most 60 of the 313 (5 in 10).
+7. On the 199 exact it takes the answer on at least 100 (4 in 10).
+8. At W 4 the main rule picks the asked statement on fewer of the 313 than
+   at W 16 (6 in 10).
+9. Wherever job's answer count is at least 50, job's two orders are within
+   two to one (8 in 10).
+10. On at least half of the main read's misses with an answer, the asked
+    statement holds a counting token (5 in 10).
+
+What the read decides, judged on the main read on blind s (the 313 and the
+199 exact):
+- **The answer on at least 200 of the 313, with o at most 30 and job's
+  orders within two to one, and at least 120 of the 199 exact.**
+  - Then the naming contrast in ordinary D87 text carries blind s's link.
+  - Next is a plan to read blind q and blind qs the same way. Their ids need
+    a new count with the existing binary, so the plan comes first.
+  - A pass there leads to a build plan for the contrast table in the
+    reader: a sheet, a non-author FIT and the owner's word.
+- **Otherwise, the asked statement holds no counting token on at least half
+  of the misses with an answer.**
+  - Then within 16 places D87 sets no token of those asked statements
+    clearly nearer the asked name.
+  - Next is a plan for a count at a wider window (W 64) with the existing
+    binary. That is a new pass over D87, about a minute, and no build.
+- **Otherwise.**
+  - Then D87's name-near tokens stand in both statements, and the panel's
+    wording is not tied to its name in D87.
+  - The link must come from TRAIN in the panel's format. Next is a plan for
+    TRAIN wording variety, which is a build: plan first, then the owner's
+    word.
+- A variant (gt1, ge4, W 4) that passes where the main read does not is
+  named as a candidate for the next plan's sheet, never as this read's
+  result.
