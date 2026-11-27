@@ -70,6 +70,9 @@
 #define CFG_CARRY 25
 // As carry, only where the row holds a next-token slot (Reads::carry_held).
 #define CFG_CARRY_HELD 26
+// A pointer gives way to the row's next-token read where that names another
+// token (Reads::next_first).
+#define CFG_NEXT_FIRST 27
 
 // flags: the form table is full, the row table is full, more forms were kept
 // than the buffer holds, a prompt is longer than its work row.
@@ -787,6 +790,7 @@ extern "C" __global__ void train_write(const u32* cfg, const u32* tok, const u32
         at.stay = cfg[CFG_STAY];
         at.carry = cfg[CFG_CARRY];
         at.carry_held = cfg[CFG_CARRY_HELD];
+        at.next_first = cfg[CFG_NEXT_FIRST];
         at.words = trunk.words;
         at.stands = trunk.stands;
         u32 own;
@@ -1011,6 +1015,7 @@ extern "C" __global__ void train_missed(const u32* cfg, const u32* tok, const u3
         at.stay = cfg[CFG_STAY];
         at.carry = cfg[CFG_CARRY];
         at.carry_held = cfg[CFG_CARRY_HELD];
+        at.next_first = cfg[CFG_NEXT_FIRST];
         at.words = trunk.words;
         at.stands = trunk.stands;
         u32 own;
@@ -1124,6 +1129,7 @@ extern "C" __global__ void free_walk(const u32* cfg, const u32* tok, const u32* 
         at.stay = cfg[CFG_STAY];
         at.carry = cfg[CFG_CARRY];
         at.carry_held = cfg[CFG_CARRY_HELD];
+        at.next_first = cfg[CFG_NEXT_FIRST];
         at.words = trunk.words;
         at.stands = trunk.stands;
         u32 own;

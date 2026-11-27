@@ -777,6 +777,12 @@ pub struct Reads {
     /// the same token: the next-token read stands before the pointer or
     /// copy read that names it, whatever their rank.
     pub carry_held: bool,
+    /// Where the first ranked slot that names a token here is a pointer and
+    /// the row holds a next-token slot, right at least as often as the read
+    /// trusts, that names another token, the next-token read answers: the
+    /// next id of the run being read goes before a pointer naming another
+    /// prompt's value, whatever their rank.
+    pub next_first: bool,
 }
 
 /// The stand choice and, for the octonion bind, its table.
@@ -1177,6 +1183,17 @@ impl HeldRow {
             .ranked(at.stand.reads.precise)
             .filter(|&(_, count)| count >= least)
             .find_map(|(entry, _)| entry.name(at))?;
+        // Under `next_first` a pointer gives way to the row's next-token read
+        // where that names another token.
+        let named = match named.by {
+            Entry::Pointer { .. } if at.stand.reads.next_first => (0..MAX_SLOTS)
+                .any(|slot| self.count[slot] >= least && self.entry[slot] == Entry::Next)
+                .then(|| Entry::Next.name(at))
+                .flatten()
+                .filter(|next| next.token != named.token)
+                .unwrap_or(named),
+            _ => named,
+        };
         Some(Named {
             // Under `explain` a read right even once that names the same
             // token as the trusted slot is where the token was read.
@@ -5405,6 +5422,48 @@ mod tests {
         );
     }
 
+    /// A row ranks a pointer that names 5 from place 5 above its next-token
+    /// slot. Under `next_first` the next-token read answers where it names
+    /// another token (8 from place 3 after a copied run ending at place 2);
+    /// off, where the row holds no next-token slot, or where the next-token
+    /// read names the pointer's own token (5 from place 1), the pointer
+    /// answers.
+    #[test]
+    fn a_next_token_read_goes_before_a_pointer_naming_another_token() {
+        let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
+        let stand = Stand::default();
+        let at = Place {
+            tokens: &tokens,
+            floor: 0,
+            start: 9,
+            cursor: Some(2),
+            stand: &stand,
+        };
+        let pointer = Entry::pointer(&at, 1, 2, false, 5).expect("a pointer reads 5");
+        assert_eq!(
+            pointer.name(&at).map(|named| (named.token, named.source)),
+            Some((5, Some(5)))
+        );
+        let read = |next_first: bool, cursor: Option<usize>, slots: &[(Entry, u32)]| {
+            let reads = Reads {
+                next_first,
+                ..Reads::default()
+            };
+            read_with(reads, cursor, slots)
+        };
+        let both = [(pointer, 5), (Entry::Next, 2)];
+        assert_eq!(read(false, Some(2), &both), Some((5, Some(5))));
+        assert_eq!(read(true, Some(2), &both), Some((8, Some(3))));
+        assert_eq!(read(true, Some(2), &[(pointer, 5)]), Some((5, Some(5))));
+        // After place 0 the next-token read names 5 too: the pointer answers.
+        assert_eq!(read(true, Some(0), &both).map(|(token, _)| token), Some(5));
+        // A copy read ranked first is not given way by the rule.
+        assert_eq!(
+            read(true, Some(0), &[(Entry::Copy, 5), (Entry::Next, 2)]),
+            read(false, Some(0), &[(Entry::Copy, 5), (Entry::Next, 2)])
+        );
+    }
+
     /// [`HeldRow::read`] of a row of `slots` (entry, times right) at place
     /// 9 of `[9, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6]` under the carry choices.
     fn read_held(
@@ -5413,13 +5472,24 @@ mod tests {
         cursor: Option<usize>,
         slots: &[(Entry, u32)],
     ) -> Option<(u32, Option<usize>)> {
+        let reads = Reads {
+            carry,
+            carry_held,
+            ..Reads::default()
+        };
+        read_with(reads, cursor, slots)
+    }
+
+    /// [`HeldRow::read`] of a row of `slots` (entry, times right) at place
+    /// 9 of `[9, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6]` under `reads`.
+    fn read_with(
+        reads: Reads,
+        cursor: Option<usize>,
+        slots: &[(Entry, u32)],
+    ) -> Option<(u32, Option<usize>)> {
         let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
         let stand = Stand {
-            reads: Reads {
-                carry,
-                carry_held,
-                ..Reads::default()
-            },
+            reads,
             ..Stand::default()
         };
         let at = Place {

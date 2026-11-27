@@ -5334,3 +5334,77 @@ next slot, at the fourth id in the reader's own row. A rule that puts
 the next-token slot ahead of a pointer naming a different id, where the
 row holds a next slot, is the open test; the carry rules do not reach
 it.
+
+## The next-token read before a pointer naming another id: source, plan and expectations (2026-11-27)
+
+After the owner's "Test next-first rule". Written and committed before
+any build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- The rule is read from rows 146 and 155: in every traced loss of the
+  order-free reader a pointer slot named a wrong id where the row also
+  held a next-token slot that named the wanted one. That is 104 losses on
+  seed 1 and 2 prompts on seed 2. The rule is made to fit them, on
+  development panels read many times. Where a pointer is right and the
+  next-token read names something else, the rule can lose replies.
+- The rule changes which slot answers, not its rank in the row. It
+  applies to pointers only; a copy read ranked first is left as it is.
+  Like `carry`, it changes the train's walk as well as serving.
+- Two seeds, same-lab work. No bar.
+
+Source, `crates/uor-r4-discrete`:
+
+- `conjunction.rs`: `Reads::next_first`. In `HeldRow::read`, where the
+  first ranked slot that names a token here is a pointer, the row holds
+  a next-token slot right at least `least` times, and that read names
+  another token, the next-token read answers. Its place and record follow
+  from that slot.
+- `saved.rs`: bit 9 of the saved read choices (values up to 1023).
+- `flat.rs`, `trained.rs` (`reader_named` gains `next_first`),
+  `reader_read_device.rs` (parameter 26), `reader_train_device.rs`
+  (`CFG_NEXT_FIRST` 27, cfg of 28 words).
+- `reader_common.cuh`: `Place::next_first`; in `row_answer` after the
+  ranked pick, the same rule at least `ROW_RIGHT`. `reader_train.cu` sets
+  it at its three places; `reader_read.cu` from parameter 26.
+- `conjunction-probe`: `nextfirst` in both choice lists; the gpu-train
+  report gains `next_token_read_before_a_pointer_naming_another`.
+
+Laptop: 102 conjunction tests pass. The new test reads a row whose
+pointer, ranked above its next-token slot, names 5 from place 5. Under
+`nextfirst`, after a copied run ending at place 2, the next-token read
+answers 8 from place 3. Without the choice, without a next-token slot,
+or where the next-token read also names 5, the pointer answers. A copy
+read ranked first is unchanged. With the rule set aside, the test fails.
+The driver-source pin is unchanged.
+
+Plan, wick 4090, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v115` built from this commit:
+
+- The crate cuda tests.
+- Host saves of seed 1 `readfree4` and seed 2 `readfree4` without the
+  choice, to check that they are still 1bb90b8679fc and 41f976f155a7.
+- On each seed (`data/m2fmt`, `data/m2fmt-s2`), two arms:
+  `n2rf1-readfree4-nextfirst` and the in-order `n2rf1-nextfirst`. Each is
+  a host save, `reader-gpu-train` against it, and `reader-gpu` of the
+  GPU-written file on the fifteen panels.
+
+Expectations, my guesses:
+
+1. The two check saves are unchanged (9 in 10).
+2. For all four arms the GPU-written reader is the host file, the same
+   on a second run, and the GPU read equals the host on all sixty
+   readings (8 in 10).
+3. Seed 2: `readfree4,nextfirst` gets blind same 512, blind s 199 and
+   blind stated 512 (5 in 10).
+4. Seed 1: `readfree4,nextfirst` gets 512 on m2-reply512 (5 in 10).
+5. `readfree4,nextfirst` gives the in-order counts on all fifteen panels
+   on both seeds (3 in 10).
+6. The in-order reader with `nextfirst` keeps every count on both seeds
+   (5 in 10).
+7. No panel count of an order-free `nextfirst` arm falls more than 5
+   below `readfree4`'s on its seed (6 in 10).
+
+If 1 fails, the change moved readers it should not have, and nothing
+else here is read.

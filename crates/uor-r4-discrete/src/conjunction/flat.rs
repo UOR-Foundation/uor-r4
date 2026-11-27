@@ -97,6 +97,9 @@ pub struct Flat {
     /// As `carry`, only where the row holds a next-token slot
     /// ([`Reads::carry_held`]).
     pub carry_held: bool,
+    /// A pointer gives way to the row's next-token read where that names
+    /// another token ([`Reads::next_first`]).
+    pub next_first: bool,
 }
 
 /// A pair row as a read needs it: output, copy-read trust, row trust.
@@ -229,11 +232,12 @@ impl Flat {
             named: reads.named,
             carry: reads.carry,
             carry_held: reads.carry_held,
+            next_first: reads.next_first,
             ..Reads::default()
         };
         if reads != wanted || asked.stand_by() != StandBy::Pair {
             return Err(invalid(
-                "flat tables are laid out for the pair stand read precise,across, with or without stay, named, carry and carry_held",
+                "flat tables are laid out for the pair stand read precise,across, with or without stay, named, carry, carry_held and next_first",
             ));
         }
         // A form keyed a kept token at a time is found by the kernel with the
@@ -361,6 +365,7 @@ impl Flat {
             named: reads.named,
             carry: reads.carry,
             carry_held: reads.carry_held,
+            next_first: reads.next_first,
         })
     }
     /// The frames the trunk holds after `kept`, six bits a block, stepped as
@@ -558,6 +563,7 @@ mod tests {
         named: false,
         carry: false,
         carry_held: false,
+        next_first: false,
     };
 
     /// Every form and every saved row is found at its own index by the
