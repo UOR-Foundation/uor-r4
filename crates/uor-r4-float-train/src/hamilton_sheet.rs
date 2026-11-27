@@ -2478,7 +2478,14 @@ fn score_dev_panel(
         if scored_indices.is_empty() {
             continue;
         }
+        let mem = |what: &str, d: &[usize]| {
+            if std::env::var_os("UOR_MEM_TRACE").is_some() {
+                let n: usize = d.iter().product();
+                eprintln!("[mem] {what} {:?} {:.1} MiB", d, (n * 4) as f64 / 1048576.0);
+            }
+        };
         let hidden = model.hidden(&flat_ids, batch_len, chunk[0].input_ids.len())?;
+        mem("panel forward", &[batch_len, chunk[0].input_ids.len(), 384]);
         let idx_tensor = Tensor::from_vec(scored_indices, scored_targets.len(), model.device())?;
         let scored_hidden = hidden.index_select(&idx_tensor, 0)?;
         let eval_hidden = if q12_writer {
@@ -2490,9 +2497,13 @@ fn score_dev_panel(
         } else {
             scored_hidden
         };
+        mem("eval_hidden", eval_hidden.dims());
         let candidates = writer.candidates(&eval_hidden)?;
+        mem("candidates", candidates.token_ids().dims());
         let metrics = writer.metrics(&candidates, &scored_targets, SHEET_RIVALS, 8)?;
+        mem("metrics done", candidates.token_ids().dims());
         let batch_preds = writer.write(&eval_hidden)?.to_vec1::<u32>()?;
+        mem("write done", eval_hidden.dims());
 
         if let Some(ref tbl_i32) = table_q12_host {
             if q12_checked_rows == 0 {

@@ -262,6 +262,32 @@ fn geometric_partition(
         assign[i] = i % k;
     }
     let mut cent = vec![0.0f64; k * width];
+    // Seed the centroids from the identity partition's own means. Starting them at zero (the state
+    // after the Lloyd swap) made every point tie at the first assignment, so cell 0 took the whole
+    // table and nearly every centroid stayed at the origin -- dead cells whose address scores are
+    // meaningless. This is the failure the e-means paper's crowded-cluster split exists to prevent;
+    // initialising removes the cause instead.
+    {
+        let mut counts = vec![0usize; k];
+        for i in 0..vocab {
+            let c = i % k;
+            counts[c] += 1;
+            for (d, v) in cent[c * width..(c + 1) * width]
+                .iter_mut()
+                .zip(&flat[i * width..(i + 1) * width])
+            {
+                *d += f64::from(*v);
+            }
+        }
+        for c in 0..k {
+            if counts[c] > 0 {
+                let n = counts[c] as f64;
+                for d in cent[c * width..(c + 1) * width].iter_mut() {
+                    *d /= n;
+                }
+            }
+        }
+    }
     // e-means (Meta FAIR, 2026): mini-batch updates with an exponential moving average, with the
     // batch and step set by its scaling laws rather than swept. Measured on this exact shape
     // (8,192 x 384 -> 256 cells, 8 passes) it reaches 19 % lower inertia than Lloyd in the same
@@ -785,7 +811,19 @@ impl NativeVectorWriter {
         }
         self.check(query)?;
         let query = query.to_dtype(DType::F32)?;
+        // Detaching the table alone was not enough: the query still carried a graph, so every column
+        // chunk's intermediates were kept alive through it and a second pass over the same inventory
+        // (write after candidates, or recall after the panel metrics) went over the card. Both
+        // operands detach together, in the one place that owns the operator.
+        let query = if WRITER_DETACHED.with(std::cell::Cell::get) {
+            query.detach()
+        } else {
+            query
+        };
         let rows = query.dim(0)?;
+        if std::env::var_os("UOR_MEM_TRACE").is_some() {
+            eprintln!("[mem] candidates enter rows {rows} width {}", self.spec.width);
+        }
         let address_scores = self.address_scores(&query)?;
         let addresses = Tensor::from_vec(
             (0..CELLS as u32).collect::<Vec<_>>(),
@@ -825,6 +863,9 @@ impl NativeVectorWriter {
         // `(rows, count, width)` is 537 M elements at 4,096 rows, 8,192 tokens and width 512; the
         // chunk keeps the intermediate inside a fraction of the same budget, and the per-column
         // score is independent, so the result is unchanged.
+        if std::env::var_os("UOR_MEM_TRACE").is_some() {
+            eprintln!("[mem] candidates count {count} cell_ids {:?}", cell_ids.dims());
+        }
         let table = if WRITER_DETACHED.with(std::cell::Cell::get) {
             self.table.detach()
         } else {
