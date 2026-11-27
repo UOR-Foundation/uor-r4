@@ -29,6 +29,7 @@ case "$phase" in
   trap 'echo $? > raw/fit.exit' EXIT
   date -u +%FT%T.%NZ > raw/started
   fit raw/fit
+  cmp schedule.jsonl raw/fit/schedule.jsonl
   fit raw/repeated
   for f in first-period.i16le joint.i16le schedule.jsonl authenticated.jsonl; do cmp "raw/fit/$f" "raw/repeated/$f"; done
   for f in first-period.i16le joint.i16le; do
