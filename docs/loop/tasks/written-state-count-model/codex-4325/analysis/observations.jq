@@ -19,4 +19,4 @@ need($k!=null and $ref!=null and .prefix==$ref.prefix and .positions==$ref.posit
 {pair_id,side,contrast,family,context:$k.context,question:$k.question,group:$k.context_id,
  selector:$k.operative_clause_ordinal,one:$k.one_word_clause_ordinal,axis:($k.pair_axis//"direct-count-control"),
  cohort:($k.cohort//$k.partition//$k.origin//null),length:(.prefix|length),expected,positions,ids,
- directive:$k.directive,reply:$k.reply,learned:trajectory($r;"learned"),ceiling:trajectory($r;"both")}
+ directive:$k.directive,reply:$k.reply,learned:trajectory($r;"learned"),after_supplied_first:trajectory($r;"first"),ceiling:trajectory($r;"both")}
