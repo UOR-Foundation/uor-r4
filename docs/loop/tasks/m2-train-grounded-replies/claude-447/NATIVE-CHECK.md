@@ -5150,3 +5150,71 @@ Expectations, my guesses:
 
 If 1 fails, v114 moved a seed-2 reader it should not have, and nothing
 else here is read.
+
+## The carry rules on the second TRAIN seed: result (2026-11-27)
+
+Plan commit `4def1ba98558`. wick 4090, `runs/c447/s2carry1`,
+`conjunction-probe-v114` 952923480247, TRAIN stream `data/m2fmt-s2`
+(tokens c5ecf61ce3f4, mask 225bd338e019), trunk key 05df76adf882. No
+source change, no build, no bar.
+
+Negatives first:
+
+- On seed 2 the order-free reader does not lose the two m2-reply512
+  replies seed 1 lost; it is 512 there. It loses 2 elsewhere instead:
+  blind same 510, blind s 197, blind stated 510, against the in-order
+  reader's 512, 199 and 512.
+- Neither carry rule moves a single count on seed 2. The gain of rows
+  152 and 153 is the two seed-1 replies those rules were built from,
+  not a fix of the order-free train.
+- Which prompts are lost, and whether blind same and blind stated lose
+  the same two, is not read. The planned slot trace ran on
+  m2-reply512, where nothing is lost (512 exact), so it locates
+  nothing.
+- Only the TRAIN stream's seed changed; panels, tokenizer, trunk key
+  and choices are seed 1's. Development panels read many times,
+  same-lab work.
+
+Check: the in-order `n2rf1` host save on seed 2 is `87d0f929e5ec`, row
+145's file built by v106.
+
+Train: for all four arms the GPU-written reader is the host file, the
+same on a second run, and the GPU found every row and slot the host
+holds. Order-free kernels 1,990, 1,980 and 2,010 ms; in-order 136,928
+ms.
+
+Exact of 512, GPU read of the GPU-written file, equal to the host read
+on all sixty readings:
+
+| panel | readfree4 | readfree4,carry | readfree4,carryheld | in-order (row 145) | in-order, carryheld |
+|---|---|---|---|---|---|
+| reader | 41f976f155a7 | 7debaa6c95f3 | f80b1e151888 | 87d0f929e5ec | 845666867fb4 |
+| m2-reply512 | 512 | 512 | 512 | 512 | 512 |
+| blind same | **510** | **510** | **510** | 512 | 512 |
+| blind s | **197** | **197** | **197** | 199 | 199 |
+| blind swapped, untold | 0 | 0 | 0 | 0 | 0 |
+| blind q | 60 | 60 | 60 | 60 | 60 |
+| blind qs | 9 | 9 | 9 | 9 | 9 |
+| blind stated swapped | **510** | **510** | **510** | 512 | 512 |
+| third same | 512 | 512 | 512 | 512 | 512 |
+| third s | 382 | 382 | 382 | 382 | 382 |
+| third swapped, untold | 0 | 0 | 0 | 0 | 0 |
+| third q | 16 | 16 | 16 | 16 | 16 |
+| third qs | 1 | 1 | 1 | 1 | 1 |
+| third stated swapped | 512 | 512 | 512 | 512 | 512 |
+
+Held rows 416,532 order-free and 497,115 in-order; 22,296 forms;
+30,021 slots anchored on the reply order-free, 13,777 in-order.
+
+Bytes differing (`cmp -l`, choice word included): off against carry
+125, off against carryheld 125, carry against carryheld 34, in-order
+against in-order carryheld 32.
+
+Expectations: 1 held, 2 held, 3 failed (`readfree4` is 512 on
+m2-reply512), 4 held, 5 failed (blind same, s and stated stay 2
+short), 6 held.
+
+So the order-free train's few losses depend on the stream, and the
+carry rules, which change only the place an id is read from, recover
+the seed-1 pair and nothing on seed 2. Closing the order-free gap on
+both seeds needs the lost places read on seed 2 first.
