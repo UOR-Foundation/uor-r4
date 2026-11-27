@@ -5886,3 +5886,67 @@ Guesses, written before the run:
 A miss on 3 or 4 would mean the changed in-order train walk, not only the
 read, matters. A miss on 2 would mean a token slot agrees with a wrong
 pointer elsewhere.
+
+### Result (2026-11-27)
+
+wick 4090, `conjunction-probe-v117` (source `4ad4943f5c68`), `runs/c447/nt1`.
+Development panels, no bar.
+
+Negatives first:
+
+- **`nexttoken` reads no panel higher than the best reader already had.**
+  - The in-order `nexttoken` tables are byte-identical to the in-order
+    `n2rf1` tables on both seeds. Only 33 bytes differ: the choice byte at
+    offset 66 and the 32-byte digest.
+  - Its counts equal `n2rf1`'s on all fifteen panels on both seeds.
+  - What the rule does is undo row 158's in-order cost. It adds no reply
+    over the reader that `nextvalue` was meant to improve on.
+- Equal counts are not shown to be the same replies prompt by prompt. Only
+  the counts and the table bytes are compared.
+- The seed-1 order-free reader still reads 510 on m2-reply512, as under
+  `nextvalue` and readfree4.
+- Two seeds; development panels read many times; same-lab work.
+
+| reader | m2-reply512 | blind same | blind s | stated (blind, third) | third s | q (blind, third) | qs (blind, third) |
+|---|---|---|---|---|---|---|---|
+| seed 1 readfree4,`nexttoken` (d574b4b52081) | 510 | 512 | 199 | 512, 512 | 382 | 76, 16 | 11, 1 |
+| seed 1 in-order `nexttoken` (d246b8c5a89a) | 512 | 512 | 199 | 512, 512 | 382 | 76, 16 | 11, 1 |
+| seed 1 in-order `nextvalue` (row 158) | 468 | 468 | 196 | 468, 468 | 379 | 76, 16 | 11, 1 |
+| seed 1 in-order `n2rf1` | 512 | 512 | 199 | 512, 512 | 382 | 76, 16 | 11, 1 |
+| seed 2 readfree4,`nexttoken` (b88bb532269e) | 512 | 512 | 199 | 512, 512 | 382 | 60, 16 | 9, 1 |
+| seed 2 in-order `nexttoken` (6fc960f9b083) | 512 | 512 | 199 | 512, 512 | 382 | 60, 16 | 9, 1 |
+| seed 2 in-order `nextvalue` (row 158) | 468 | 468 | 193 | 468, 468 | 376 | 60, 16 | 9, 1 |
+| seed 2 in-order `n2rf1` | 512 | 512 | 199 | 512, 512 | 382 | 60, 16 | 9, 1 |
+
+Swapped and untold read 0 on every arm, as the controls should.
+
+Checks:
+- On all four arms, the GPU train equals the host save and is the same
+  twice. The order-free control equals the file.
+- The GPU and host reads agree on every panel.
+- Host checks reproduce readfree4 on both seeds (1bb90b8679fc,
+  41f976f155a7) and seed-1 readfree4,`nextvalue` (e99852bdeb13). The new
+  bit leaves the old choices' files unchanged.
+- In-order training holds 503597 rows on seed 1 and 497115 on seed 2, the
+  `n2rf1` counts, against row 158's 495101 and 489417.
+- The order-free `nexttoken` tables are byte-identical to `nextvalue`'s
+  (33 bytes differ), and the order-free counts equal `nextvalue`'s on all
+  fifteen panels on both seeds. Row 155's seed-2 gain stays.
+- The crate's CUDA `conjunction::` tests passed (104). With the rule set
+  aside, the new host test fails (8 for 5).
+
+Guesses:
+
+1. GPU equals host, same twice, reads agree: held.
+2. Order-free counts equal `nextvalue`'s: held.
+3. Seed-1 in-order recovers to 512 on same/stated, 199 on blind s: held.
+4. Seed 2 the same: held.
+5. q and qs do not move: held.
+
+Reading:
+- A pointer that a trusted token slot agrees with is never overruled by the
+  next-token read. With that rule, both readers keep everything `nextvalue`
+  gained, and the in-order reader loses nothing.
+- One choice word now gives each reader its best count yet on both seeds.
+- No panel goes past what the in-order `n2rf1` reader already read. So this
+  closes the next-first line as a repair, not as a gain.
