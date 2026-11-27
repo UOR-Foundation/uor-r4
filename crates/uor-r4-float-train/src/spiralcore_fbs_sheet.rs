@@ -136,6 +136,15 @@ fn is_query(name: &str) -> bool {
     name.ends_with(".spiralcore_fbs")
 }
 
+/// How many scored rows one head call may hold.
+///
+/// The readout compares every row against the whole vocabulary, so its memory is `rows x vocab`. At
+/// 8,192 words a 16,384-row panel asks for a 537 MB candidate table plus its rivals, and at a 1,024
+/// wide panel that is what overflowed a 32 GB card while the model itself used three: a 16-window
+/// panel passed, 32 did not. Chunking here bounds the readout instead of the panel, which is the
+/// difference between "n = 1024 does not fit" and "n = 1024 fits on a 24 GB card".
+const HEAD_ROWS: usize = 4096;
+
 fn batch_loss(
     model: &StackModel,
     ids: &[u32],
@@ -145,15 +154,39 @@ fn batch_loss(
     time: usize,
     q12_query: bool,
 ) -> Result<Tensor> {
+    if scored.len() != targets.len() {
+        return Err(invalid("the panel's scored rows and targets differ in length"));
+    }
     let hidden = model.hidden(ids, batch, time)?;
-    let idx = Tensor::from_vec(scored.to_vec(), scored.len(), model.device())?;
-    let query = hidden.index_select(&idx, 0)?;
-    let query = if q12_query {
-        hs::q12_query(&query)?
-    } else {
-        query
-    };
-    model.native_head_loss(&query, targets, hs::SHEET_RIVALS)
+    if std::env::var_os("UOR_EVAL_TRACE").is_some() {
+        eprintln!("[eval-trace] batch_loss hidden batch {batch} time {time} rows {}", scored.len());
+    }
+    let mut total: Option<Tensor> = None;
+    let mut rows = 0usize;
+    // Row chunks, not window chunks: the stream is cheap and the readout is not.
+    for (rows_at, targets_at) in scored.chunks(HEAD_ROWS).zip(targets.chunks(HEAD_ROWS)) {
+        let idx = Tensor::from_vec(rows_at.to_vec(), rows_at.len(), model.device())?;
+        let query = hidden.index_select(&idx, 0)?;
+        let query = if q12_query {
+            hs::q12_query(&query)?
+        } else {
+            query
+        };
+        if std::env::var_os("UOR_EVAL_TRACE").is_some() {
+            eprintln!("[eval-trace] head chunk rows {}", rows_at.len());
+        }
+        let loss = model.native_head_loss(&query, targets_at, hs::SHEET_RIVALS)?;
+        let weighted = loss.affine(rows_at.len() as f64, 0.0)?;
+        total = Some(match total {
+            Some(sum) => sum.add(&weighted)?,
+            None => weighted,
+        });
+        rows += rows_at.len();
+    }
+    match total {
+        Some(sum) if rows > 0 => Ok(sum.affine(1.0 / rows as f64, 0.0)?),
+        _ => Err(invalid("the panel has no scored rows")),
+    }
 }
 
 /// The mean `MarginHinge(rivals = 8)` loss over every scored row of `windows`, in float or in the
@@ -182,7 +215,12 @@ pub fn panel_loss_d11(model: &StackModel, windows: &[CausalWindow]) -> Result<f6
 fn scored_panel_loss(model: &StackModel, windows: &[CausalWindow], q12_query: bool) -> Result<f64> {
     let mut total = 0.0f64;
     let mut rows = 0usize;
-    for chunk in windows.chunks(hs::SHEET_EVAL_BATCH) {
+    // A forward holds SHEET_EVAL_BATCH * SHEET_CONTEXT positions whatever the panel's width, as the
+    // other panel paths do: at 512 that is 6 windows, at 1,024 it is 3. Chunking by windows instead
+    // doubled the positions a forward held at 1,024 and took a 32 GB card to 32,012 MiB.
+    let width = windows.first().map_or(hs::SHEET_CONTEXT, |w| w.input_ids.len()).max(1);
+    let per_forward = (hs::SHEET_EVAL_BATCH * hs::SHEET_CONTEXT / width).clamp(1, hs::SHEET_EVAL_BATCH);
+    for chunk in windows.chunks(per_forward) {
         // The panel's own width, so a run evaluated at another n indexes and forwards at that n.
         let time = chunk[0].input_ids.len();
         let mut ids = Vec::with_capacity(chunk.len() * time);

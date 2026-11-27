@@ -67,35 +67,55 @@ mixing" from "long-range geometric mixing":
 The comparison the last three rounds could not make: at n = 192 no panel contained a lag past 128, so a
 long-range operator had nothing long-range to use.
 
-## Results, seed 1 (provisional until seed 2 lands)
+## Results, two seeds
 
-Two arms ran at once on the pod's two GPUs; `sh4` ran alone afterwards.
+| arm | seed 1 | seed 2 | mean | vs control | vs `short8` |
+|---|---|---|---|---|---|
+| A `ctl` | 6.094 | 6.112 | 6.103 | - | - |
+| B `short8` | 5.929 | 5.966 | 5.948 | **-0.156** | - |
+| C `sh4` | 5.910 | 5.923 | 5.917 | **-0.186** | **-0.031** |
 
-| arm | rank bits | openings | top-1 | top-8 | admitted | train s |
-|---|---|---|---|---|---|---|
-| A `ctl` | 6.094 | **4/49** | 5,473 | 6,652 | 8,276 | 2,301 |
-| B `short8` | 5.929 | **18/49** | 6,312 | 7,793 | 9,515 | 2,622 |
-| C `sh4` | **5.910** | **17/49** | **7,086** | **8,743** | **10,729** | 2,146 |
+Both seeds put B and C ahead of the control from step 1,024 onward, and both put C ahead of B
+(-0.019, -0.043). The two comparisons are not equally strong:
 
-Against the control: B **-0.165**, C **-0.184**. Against each other: C **-0.019**, inside the 0.02-0.05
-noise floor. Both mixing arms lead from step 1,024 onward and never give it back.
+- **Mixing helps at n = 512: replicated.** -0.156 and -0.186 across two seeds against a 0.02-0.05 noise
+  floor. The same 8-tap filter was a *draw* at n = 192 (5.997 vs 5.957), so the benefit appears exactly
+  where the window is long enough for a mixer to carry something the recurrence cannot.
+- **The SH long-range filter is ahead of the short one, but not yet outside the noise.**
+  -0.031 mean, negative in both seeds, and it wins top-1 and top-8 by 12-72 % while the bits nearly tie.
+  A sign that is consistent across seeds plus a large ranking-metric gap is worth a third seed or a
+  learnable degree bank; it is not a win to claim on bits alone.
 
 ### What this says, and what it does not
 
-- **Mixing earns its keep at n = 512, and did not at n = 192.** The same 8-tap filter was a draw at the
-  old setting (5.997 vs 5.957). At twice the window the recurrence has to carry information twice as
-  far with the same parameters, and a mixing sublayer now pays for itself. This is the first measured
-  lever other than width.
-- **The spherical-harmonic long-range filter does not yet beat an 8-tap box.** `-0.019` is a draw. The
-  SH arm does win top-1 and top-8 by 12 % while the bits tie, so the ranking metrics and the rank-bits
-  metric disagree; that disagreement is the thread worth pulling, not a claim to make.
-- **The openings jump is not evidence for long-range lags.** It goes 4/49 -> 17-18/49 in *both* mixing
-  arms, and the 8-tap box cannot see past lag 7. Mixing raises general quality, and openings follow.
-- **Not comparable across runs.** The n = 512 control (6.094) is worse than the n = 192 control (~6.01):
+- **Openings (4/49 -> 17-20/49) are not evidence for long-range lags.** The jump appears in *both*
+  mixing arms, and the 8-tap box cannot see past lag 7. Mixing raises general quality; openings follow.
+- **Not comparable across runs.** The n = 512 control (6.10) is worse than the n = 192 control (~6.01):
   a longer window is a harder fitting problem at a fixed token budget. Only the three arms above are
   comparable to each other.
-- **tokens/s is not a controlled comparison here.** `ctl` and `short8` shared the two GPUs; `sh4` ran
-  alone. The numbers (16.4k, 14.4k, 17.6k) are indicative only.
+- **tokens/s is not controlled.** `ctl` and `short8` shared the two GPUs; `sh4` ran alone.
 
-Seed 2 of all three arms is running with the identical binary and budget; the result table above is
-marked provisional until it agrees or disagrees.
+## Why n = 1,024 failed on a 32 GB card, and what it was not
+
+The first n = 1,024 launch died with `out of memory` right after the startup line. The harmonic operator
+was not the cause and neither was the model: training at `6 x 1,024` runs in ~3 GB.
+
+The cause was the panel **loss** pass:
+
+- `scored_panel_loss` chunked 16 **windows** rather than 16 *positions*: 8,192 positions a forward at
+  n = 512, 16,384 at n = 1,024;
+- that pass runs **with autograd** (unlike the eval passes), so the whole 6-layer graph was retained;
+- measured peak: **32,012 MiB**, the card to the megabyte.
+
+An opt-in trace (`UOR_EVAL_TRACE=1`) named it: `panel-d11 done` printed, then nothing until the allocator
+failed inside `panel_loss_d11`. The fix bounds every panel forward by positions
+(`SHEET_EVAL_BATCH * SHEET_CONTEXT` = 3,072), as the other panel paths already did, and chunks the
+readout at 4,096 rows because its cost is `rows x vocab`. The full 89-window panel at n = 1,024 then ran
+to completion; training sits at ~6 GB and the eval spike at ~21.5 GB.
+
+**The general lesson.** Spherical mixing removed the `n^2` *mixing* term — that is real and tested. It
+does not remove the *readout*, which still compares every scored row against all 8,192 vocabulary
+vectors: a dense angular nearest-neighbour whose memory is `rows x vocab`. At a wide panel that readout,
+not the harmonic operator, is the bottleneck. A geometric readout (hierarchical/codebook addressing) is
+a separate piece of work, not something the SH mixer inherits.
+

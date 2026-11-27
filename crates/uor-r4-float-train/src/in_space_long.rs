@@ -16889,13 +16889,26 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
             crate::flock_read_hamming::hamming_reads().as_ref(),
             crate::flock_read_memory::turn_memory().as_ref(),
         )?;
+        // UOR_EVAL_TRACE=1 names the pass that is running and the rows it holds. An out-of-memory
+        // during evaluation otherwise reports only "out of memory", after a startup line, with no
+        // way to tell the panel loss from the vocabulary readout.
+        let eval_trace = std::env::var_os("UOR_EVAL_TRACE").is_some();
+        let trace = |what: &str, rows: usize| {
+            if eval_trace {
+                eprintln!("[eval-trace] step {step} {what} rows {rows}");
+            }
+        };
         let (dev, dev_loss, nearest, written) = if config.train_as_served {
             hs::with_served_surrogate_training(config.seed, step, || {
+                trace("panel-d11 start", dev_windows.len());
                 let (dev, _) = hs::evaluate_dev_panel_d11(model, &dev_windows)?;
+                trace("panel-d11 done", dev.scored_rows);
                 let dev_loss =
                     crate::spiralcore_fbs_sheet::panel_loss_d11(model, &dev_windows)?;
+                trace("panel-loss-d11 done", 0);
                 let (nearest, written) =
                     nearest_reading(model, &dev_windows, &dev_mask, config.seed, step, true)?;
+                trace("nearest done", 0);
                 Ok((dev, dev_loss, nearest, written))
             })?
         } else {
