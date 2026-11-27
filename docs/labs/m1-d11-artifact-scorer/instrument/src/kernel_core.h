@@ -133,8 +133,8 @@ typedef struct {
     int32_t recurrence[32];
     int32_t recurrent_frames[4];
     int32_t recurrence_sum[32];
-    // Same level-word ordering as the portable active trace, for enabled
-    // levels only. Word 3 (eligible count) is left unused by this instrument.
+    // Flock/Relation uses portable active-trace ordering for enabled levels,
+    // omitting word 3 (eligible count). Route records its chosen node and frame.
     uint32_t routes[4][D11_MAX_STAGES][28];
     uint32_t prior_selected, pool_size, positive_candidates;
     uint32_t writer_candidates;
@@ -255,7 +255,7 @@ D11_HD static int32_t d11_snap(const int32_t* x, int32_t n) {
 // route_read (:856-918), one block.
 D11_HD static int32_t d11_route_block(
     const D11Model* m, const uint32_t* prefix, int32_t length, const D11Plan* p,
-    int32_t block, int32_t* out, D11RowProbe* probe) {
+    int32_t block, int32_t* out, D11RowProbe* probe = 0) {
     const int32_t* query = d11_token_block(m, prefix[length - 1], block);
     int32_t node = 0;
     int32_t root = 0;
@@ -317,7 +317,7 @@ D11_HD static int32_t d11_route_block(
 D11_HD static int32_t d11_flock_relation_block(
     const D11Model* m, const uint32_t* prefix, int32_t length, const D11Plan* p,
     D11Scratch* s, int32_t block, int32_t relation_active, int32_t* out,
-    D11RowProbe* probe) {
+    D11RowProbe* probe = 0) {
     int32_t blocks = m->blocks;
     int32_t stages = m->stages;
     int32_t n_nodes = p->node_count;
@@ -683,7 +683,7 @@ D11_HD static void d11_trunk_consider_candidate(const uint32_t* trunk, int32_t v
 D11_HD static int32_t d11_trunk_apply_joint_pointer_gate(
     const D11Model* m, const uint32_t* prefix, int32_t length, int32_t* q,
     int32_t mode, int32_t source, uint32_t target, D11PointerTrace* trace,
-    D11RowProbe* probe) {
+    D11RowProbe* probe = 0) {
     if (m->blocks != 4) {
         return D11_ERR_SHAPE;
     }

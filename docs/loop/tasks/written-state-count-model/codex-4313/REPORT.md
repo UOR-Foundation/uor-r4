@@ -22,7 +22,7 @@ Neither checkpoint passed the strict two-label comparison under both assignments
 
 ## Rank against space and the prior
 
-Ranks start at one. The unigram prior ranks all 4,096 original IDs by count with lower ID breaking ties. The gate considers candidates from the last-token, read and recurrence tables and the native successor. Native gate ranks cover eligible positive scores plus the genuine fallback winner when no mass exists. The full-vocabulary comparison places the unsupported tail after positive eligible candidates, in prior order. The writer admits geometric cells, then ranks their IDs by coordinate distance and lower ID. An excluded ID has no native writer rank.
+Ranks start at one. The unigram prior ranks all 4,096 original IDs by count with lower ID breaking ties. The gate considers candidates from the last-token, read and recurrence tables and the native successor. For equal positive gate scores, the higher unigram count wins, followed by the lower original ID. Native gate ranks cover eligible positive scores plus the genuine fallback winner when no mass exists. The full-vocabulary comparison places the unsupported tail after positive eligible candidates, in prior order. The writer admits geometric cells, then ranks their IDs by coordinate distance and lower ID. An excluded ID has no native writer rank.
 
 | Across 800 controlled rows | Reasoning-first | Answer-first |
 |---|---:|---:|
@@ -84,3 +84,5 @@ The original checkpoint digests matched the signed-off #4312 receipts. The 4090 
 Wick's 4090 was occupied. The rented RTX 4090 completed both checkpoints and reverse replays in 13.64 seconds. Provider uptime was 358 seconds at $0.869/h, or approximately $0.086 at the compute rate. The ZFS copies were rehashed before release, and the private-store download reproduced the archived measurements. [Compute receipt](evidence/compute.json) and [pinned original measurements, methods, and private CSV](https://huggingface.co/datasets/caseyallard/uor-r4-store/blob/9988b98ee4c47c4bd4bdba3eb54542ad65a6f2bf/results/codex/question-swap-20261127/measurements.tar.zst).
 
 The separate [pinned static readbacks and reconstruction source](https://huggingface.co/datasets/caseyallard/uor-r4-store/blob/03aa4470583b11a7f0a76bd9b98246d107d45678/results/codex/question-swap-20261127/static-readbacks.tar.zst) retain the full sparse-table audit, donor census and alternate-boundary data. Both archives are available at that revision. [Archive and CSV checksums](evidence/storage.sha256).
+
+Pre-merge review found that the earlier #4312 trainer used the original shared helper signature. Restoring the default disabled tap allows that existing call to compile. Reassembling the question-swap scorer with the corrected header reproduced the exact PTX and device binary used on the rented GPU. [Compile and binary identities](evidence/build-compatibility.json).
