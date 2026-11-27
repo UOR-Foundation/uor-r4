@@ -7540,3 +7540,72 @@ What the count decides:
 - **Neither reaches 200.** The word before the value does not tell the
   answer from o. Next is a count of a read whose stand must also follow the
   question's name, as a second anchor.
+
+### Result (2026-11-27)
+
+Plan `0555dd5104ae`. wick host, jq only, `runs/c447/kinbefore1`, program as
+committed (`kinbefore1.jq` 80ec4080bd3b). No build, no train, no GPU.
+Development panels, no bar.
+
+Negatives first:
+
+- **A before word learned on blind same reaches nothing on blind s.** b1
+  from blind same reaches 0 of blind s's 313: 286 find no token, and 27
+  take the other group's answer. b2 reaches 29 and b4 32. None of blind s's
+  256 job misses has blind same's top job before word before its answer.
+- **The 57 home misses all have a before word other than their group's top
+  one**, from either panel. So b1 reaches none of them even on blind s's
+  own counts. b4 from blind s reaches 54 of them.
+- **b1 from blind s's own items leaves 69 of the 313 with no token** (57
+  home, 12 job).
+- All six guesses held. Guesses 2 and 6 hold only for a before set learned
+  on the same wording it is read on.
+- A pointer holds one before word; b2, b4 and ball are wider than a slot.
+  With blocks 0 1 3 the value set is a short value list. The before word is
+  taken at the answer's nearest place behind a stand. o, s and x named by
+  how the ids relate. Ids and counts only.
+
+What the read takes on blind s's 313, by where the before set is learned:
+
+| before set | from blind s: a | o | v | none | job a, fwd / rev | from blind same: a | o | v | none |
+|---|---|---|---|---|---|---|---|---|---|
+| bnone (row 167) | 127 | 116 | 70 | 0 | 44 / 56 | 127 | 116 | 70 | 0 |
+| b1 | 244 | 0 | 0 | 69 | 122 / 122 | 0 | 27 | 0 | 286 |
+| b2 | 261 | 17 | 0 | 35 | 115 / 117 | 29 | 28 | 0 | 256 |
+| b4, ball | 282 | 17 | 10 | 4 | 113 / 115 | 32 | 60 | 10 | 211 |
+| bown, control | 307 | 1 | 0 | 5 | 126 / 126 | 307 | 1 | 0 | 5 |
+
+Other runs:
+- Blind same from its own items: b1 reaches 283 of its 313, b2 299, b4
+  294.
+- Blind s's 199 exact (all home): b1 reaches 189 from either panel. The 10
+  others have a before word other than the top one.
+
+The answer's before words in the source panels, places per group (of 252):
+- blind same: home 244, 4, 4; job 228, 16, 4, 4;
+- blind s: home 189, 33, 26, 4; job 244, 4, 4.
+
+Guesses:
+
+1. Control, bnone repeats row 167 (127, 116, 70) and bown reaches at least
+   290: held (307).
+2. b1 from blind s's own items reaches at least 200 of its 313: held (244).
+3. b1 from blind same reaches at most half of that on blind s: held (0).
+4. With the own-panel b1, o takes at most 30: held (0).
+5. Job's orders within two to one with the own-panel b1: held (122 / 122).
+6. On blind same, b1 from blind same reaches at least 200: held (283).
+
+Reading:
+- Within one wording, one word just before the value tells the answer
+  from the other group's answer: o falls from 116 to 0, and the read
+  reaches 244 of blind s's 313 and 283 of blind same's. Job's orders are
+  even.
+- That word belongs to the wording. Blind same's top job before word never
+  stands before blind s's job answers. In the 27 prompts where the read
+  finds it before a value, that value is the other group's answer. A row
+  learned on the grammar's
+  wording, as TRAIN's are, would hold the wrong word for the other hand.
+- By the plan's rule (only a set from the panel's own items reaches 200),
+  the next count puts the before word's trunk class in place of its id,
+  across the two wordings. It asks whether the two wordings' before words
+  share a class that the other group's before word does not.
