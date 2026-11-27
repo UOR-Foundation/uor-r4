@@ -6767,3 +6767,155 @@ Reading:
   prompts' values (leave one out), cut to the 8 most common. The read takes
   the nearest token of any class in the set behind any stand of the 3-back
   anchor.
+
+## A class read from a set a row could hold: plan and expectations (2026-11-27)
+
+After the owner's "Plan class-set count", following row 164. Written and
+committed before any count on wick.
+
+Row 164's reads were each handed the answer's own class. This count hands
+each read a class set instead, built without the prompt's answer:
+- **The unit left out is the item, not the prompt.** Each of the panel's 64
+  items has 8 prompts: 2 question forms × 2 statement orders × 2 groups.
+  One item gives the same value to its 4 prompts in a group. Leaving out the
+  prompt alone would leave its 3 siblings, each carrying the answer.
+- **The set.** For a prompt in group g, take g's value in each of the other
+  63 items (one per item), find each value's class in the read's blocks,
+  and rank the classes by how many items they hold (ties: lower class
+  first). Keep the top 1, 2, 4 or 8 (k1, k2, k4, k8), or every class (kall).
+  The answer's own class alone (kown) is the control: it is row 164's
+  count.
+- **The read.** Over every stand of the anchor, take the nearest token whose
+  class is in the set: behind the stand (every behind) or on either side
+  (every either), within 16 places, with row 164's ties. It is right if
+  that token is the answer.
+- **Cover.** A set covers a prompt if the answer's class is in it. A read
+  can only be right where its set covers, so reach over cover says how
+  often another set-class token stands nearer than the answer.
+
+The picks, for each group and kind (every behind or every either, at each
+size):
+- **most:** the read right most often on blind same's 313, as in row 164.
+- **fixed:** 3 back, blocks 1 and 3, the read row 164's "most" picked. It is
+  named before the count.
+- **both:** the largest lesser count of blind same and blind s. It looks at
+  blind s, so it is an upper bound, not a rule.
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- The set comes from the panel's other items, not TRAIN's rows. Whether
+  TRAIN's values fall in the same classes is not counted.
+- Values recur across items: each of a group's 18 value ids is in 2 to 12 of
+  the 64 items. So leaving an item out still leaves its value in the set
+  when another item shares it. A held set would see the same if TRAIN's
+  values come from the same list. This is not a test on values never seen.
+- The set is per group, taken from the prompt's id. A row would hold the
+  set of the group its question asks for; that the right row is reached is
+  not counted here.
+- A kall set holds up to 18 classes, more than one slot's room. It is in
+  the count to show what the cut costs, not as a slot.
+- Stands found by token equality. Development panels read many times,
+  same-lab work, no bar. Ids and counts only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinset1`:
+- Panels, prompt sets and key as rows 163 and 164.
+- `kinset1.jq` (below), with `R=16`, on each panel for each set: four
+  outputs.
+- `kinrank2.jq` (below), with `$c` = blind same's 313 and `$d` = blind s's
+  313, applied to blind s's 313, blind s's 199 and blind same's 199.
+
+```jq
+# claude-447: class-set reads at reference place 3. For each prompt $ix of one panel (input), the set is the trunk classes of its group's values in the other items (its own item left out), cut to the k most common (k1, k2, k4, k8, kall), with the answer's own class alone as the control (kown). Over every stand of the anchor, the nearest token whose class is in the set, behind or on either side. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach
+| def ckey($tok; $c): reduce $c[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def classes: [[0],[1],[2],[3],[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def sizes: ["k1", "k2", "k4", "k8", "kall", "kown"];
+  . as $panel
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | [$vals[] | select(.g == $id[-1] and .item != $it) | .v] as $others
+   | [classes[] as $c | ($c|map(tostring)|join("")) as $cn
+      | ([$others[] | ckey(.; $c)] | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | map(.k)) as $ranked
+      | ckey($w; $c) as $wk
+      | {cn: $cn, wk: $wk, tk: [$t[] | ckey(.; $c)],
+         sets: ([["k1", $ranked[0:1]], ["k2", $ranked[0:2]], ["k4", $ranked[0:4]], ["k8", $ranked[0:8]], ["kall", $ranked], ["kown", [$wk]]]
+                | map({name: .[0], has: ((.[1] | map({(tostring): true}) | add) // {})}))}] as $byc
+   | {i: $i, g: $id[-1], o: $id[-2],
+      cover: [$byc[] as $x | $x.sets[] | select(.has[$x.wk|tostring]) | "\($x.cn) \(.name)"],
+      right: [range(0; 16) as $b | ($start - 1 - $b) as $a | select($a >= 1)
+        | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+        | select($stands | length > 0)
+        | $byc[] as $x | $x.sets[] as $set
+        | [$stands[] as $s
+           | ([range($s+1; ([$s+1+$reach, $a] | min)) as $k | select($set.has[$x.tk[$k]|tostring]) | $k] | first) as $f
+           | ([range(([$s-$reach, 0] | max); $s) as $k | select($set.has[$x.tk[$k]|tostring]) | $k] | last) as $l
+           | (if $f != null then {k: $f, d: ($f - $s), s: $s, dir: 0} else empty end),
+             (if $l != null then {k: $l, d: ($s - $l), s: $s, dir: 1} else empty end)] as $cand
+        | ([$cand[] | select(.dir == 1)] | sort_by(.d, -.s) | first) as $eb
+        | ($cand | sort_by(.d, -.s, .dir) | first) as $ee
+        | (if $eb != null and $t[$eb.k] == $w then "\($b) \($x.cn) every behind \($set.name)" else empty end),
+          (if $ee != null and $t[$ee.k] == $w then "\($b) \($x.cn) every either \($set.name)" else empty end)]}]
+| . as $pp
+| {prompts: length, by_group: tally(.g),
+   any_by_kind: ([["every behind", "every either"][] as $v | sizes[] as $k | "\($v) \($k)" as $vk
+      | {($vk): ($pp | tally("\(.g) \(any(.right[]; endswith($vk)))"))}] | add),
+   cover_13: ([sizes[] as $k | {($k): ($pp | tally("\(.g) \(any(.cover[]; . == "13 \($k)"))"))}] | add),
+   per_prompt: $pp}
+```
+
+```jq
+# claude-447: per group and class-set kind, one read picked three ways: most (right most often on blind same's 313, $c), fixed (3 back, blocks 1 and 3, row 164's pick), both (largest lesser count of blind same and blind s, $d; an upper bound). How many input prompts each reaches, by statement order.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def counts($pp; $g; $v): [$pp[] | select(.g == $g) | .right[] | select(endswith($v))] | group_by(.) | map({key: .[0], value: length}) | from_entries;
+($c[0].per_prompt) as $same | ($d[0].per_prompt) as $sb | .per_prompt as $in
+| [($in | map(.g) | unique)[] as $g
+   | ["every behind", "every either"][] as $kind | ["k1", "k2", "k4", "k8", "kall", "kown"][] as $k | "\($kind) \($k)" as $v
+   | counts($same; $g; $v) as $cs | counts($sb; $g; $v) as $ds
+   | ($cs | to_entries | sort_by(-.value, .key) | first | .key) as $most
+   | ($cs | to_entries | map(. + {low: ([.value, ($ds[.key] // 0)] | min)}) | sort_by(-.low, .key) | first | .key) as $both
+   | {group: $g, kind: $v, prompts: ([$in[] | select(.g == $g)] | length),
+      picks: ([{rule: "most", read: $most}, {rule: "fixed", read: "3 13 \($v)"}, {rule: "both", read: $both}]
+        | map(. as $p | ($p.read // "") as $r
+          | . + {on_same: ($cs[$r] // 0), on_blind_s: ($ds[$r] // 0),
+                 input: ([$in[] | select(.g == $g and any(.right[]; . == $r))] | length),
+                 input_by_order: ([$in[] | select(.g == $g and any(.right[]; . == $r)) | .o] | tally(.))}))}]
+```
+
+A hand-built panel of six prompts checked the programs before this plan:
+- the item left out takes its siblings' values with it;
+- a nearer set-class token takes the read from the answer;
+- kown matches the answer's class.
+
+Expectations, my guesses:
+
+1. Control: kown repeats row 164. The fixed every-behind read reaches 303,
+   301, 192 and 193, and some every-either read reaches all of 313, 313, 199
+   and 199 (9 in 10). If this fails, nothing else is quoted.
+2. The k8 set in blocks 1 and 3 covers at least 180 of blind s's 313 (6 in
+   10).
+3. The fixed every-behind read at k8 reaches at least 4 in 5 of the blind-s
+   misses its set covers (5 in 10).
+4. The fixed every-behind read at kall reaches at least 250 of blind s's 313
+   (5 in 10).
+5. For job, the fixed every-behind read at k8 reaches each statement order
+   within two to one of the other on blind s (7 in 10).
+6. The fixed every-behind read at k8 reaches at least 140 of blind s's 199
+   exact (5 in 10).
+
+What the count decides:
+- **Guesses 3 and 5 hold, and some set of 8 or fewer reaches at least 200
+  of blind s's 313.** A set a row could hold names the value without being
+  told it. Next is a build plan for that read: a slot holding back, blocks
+  and up to 8 class keys, filled by TRAIN from its own rows' values. It
+  would need a sheet with a non-author FIT and a GPU train on wick, and the
+  owner's word before the build.
+- **Cover is high but reach is low** (guess 3 fails). Another set-class
+  token stands nearer than the answer. Next is a count of those tokens:
+  where they stand, and whether they are the other person's value.
+- **Cover is low** (guess 2 fails, kall reaches). The cut to 8 is the limit.
+  Next is a count of a set kept per anchor word rather than per group.
