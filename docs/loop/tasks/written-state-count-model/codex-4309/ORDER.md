@@ -1,6 +1,6 @@
 # ORDER: written-state-count-model, codex-4309 (P5 alias update and campaign timing)
 
-Lab: codex. [Written-state model](../../../../roadmap/items/written-state-count-model.md), #4063. Base `bab4404c8`.
+Lab: codex. Item: [Written-state model](../../../../roadmap/items/written-state-count-model.md). References #4063. Base `bab4404c8`.
 
 ## Goal
 
