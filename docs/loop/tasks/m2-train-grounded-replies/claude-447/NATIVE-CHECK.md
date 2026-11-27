@@ -6250,3 +6250,67 @@ Expectations, my guesses:
 
 If guess 1 fails, the count does not measure what the reads do, and
 nothing else is quoted.
+
+### Result (2026-11-27)
+
+Plan `d5dfde1dc9db`. wick host, jq only. The planned folder name
+`runs/c447/reach1` was already taken by a 25 November run. The script's
+guard stopped before writing anything, so the count ran in
+`runs/c447/bsreach1` with the program unchanged.
+
+Negatives first:
+
+- **In the other hand's statements the value never follows the reply's
+  third id.**
+  - On blind s, for all 313 misses, the token before the value's latest
+    stand in the prompt is none of the reply's first three ids.
+  - On blind same, the reply's third id stands right before the value
+    in 280 of the 313 (226 job, 54 home).
+- **The copy read has nothing to find.** The reply's second and third ids
+  never stand as a pair in a blind-s prompt for any of the 313. On blind
+  same they do in 297, and the copy then names the value in all 297.
+- **The next-token read has nothing to follow for home.** In all 57 home
+  misses the reply's third id does not stand in the prompt at all. In the
+  199 home replies blind s gets right it does, and the token after its
+  latest stand is the value in all 199.
+- For job misses the third id stands in 121 prompts, but another id follows
+  it every time. It does not stand in the other 135.
+- Which words these are is not read: no text is printed. The count uses the
+  third id's latest stand for the next-token read, an approximation.
+- Development panels, same-lab work, no bar.
+
+| | blind same: 313 blind-s misses | blind s: 313 misses | blind s: 199 exact (home) |
+|---|---|---|---|
+| reply's 2nd and 3rd ids stand as a pair in the prompt | 297 (job 240, home 57) | 0 | 28 |
+| the copy names the value | 297 | 0 | 28 |
+| reply's 3rd id stands in the prompt | 303 (job 246, home 57) | 121 (job 121, home 0) | 199 |
+| token after its latest stand is the value | 219 (job 162, home 57) | 0 | 199 |
+| the 3rd id stands right before the value | 280 (job 226, home 54) | 0 | 187 |
+
+Added after the plan (ids only, nothing printed but counts): within each
+group the reply's third id is one id (one for home, one for job) on both
+panels. Before the value, the prompts put 4 distinct ids for home on
+both panels, and 7 (blind same) or 8 (blind s) for job.
+
+Guesses:
+
+1. Blind same, copy names the value for at least 238 job prompts (240) and
+   the token after the third id is the value for all 57 home: held. The
+   count measures what the reads do.
+2. Blind s job misses, the pair stands nowhere in nine in ten: held (256 of
+   256).
+3. Blind s home: after the third id is never the value in the 57 misses and
+   always in the 199 exact: held (in the 57 the third id does not stand).
+4. Blind s, before the value is none of the reply's first three ids in
+   most: held (all 313).
+
+Reading:
+- Each group's reply opens with a fixed frame from the grammar's question,
+  and the frame's last id is one id. The copy and next-token reads find the
+  value only where the statement puts that frame word right before it.
+- The other hand wrote statements that put other words there. So in 313
+  prompts the frame word is either missing or followed by something else,
+  and neither read can reach the value.
+- These two reads are tied to the grammar's surface wording. The rows are
+  fine; to reach the value, a read would have to find it by something
+  other than the word before it.
