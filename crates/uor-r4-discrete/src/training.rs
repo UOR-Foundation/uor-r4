@@ -304,25 +304,31 @@ impl DriverConfig {
             ));
         }
         // K = 1 keeps the 64-row lanes/baseline bound; the rows_v1 block path
-        // (K > 1) scores and commits up to `corpus::MAX_BATCH_ROWS` rows.
+        // (K > 1) scores and commits up to `corpus::MAX_BATCH_ROWS` rows. At
+        // K = 1 a count outside 1..=MAX_BATCH_ROWS falls to the shared refusal below.
         let max_rows = if self.coordinate_block.is_one() {
             64
         } else {
             corpus::MAX_BATCH_ROWS
         };
-        if !(1..=max_rows).contains(&self.batch_rows) {
+        let in_range = (1..=corpus::MAX_BATCH_ROWS).contains(&self.batch_rows);
+        if (in_range || !self.coordinate_block.is_one())
+            && !(1..=max_rows).contains(&self.batch_rows)
+        {
             return Err(invalid(format!(
                 "batch_rows must be 1..={max_rows} at coordinate_block {}",
                 self.coordinate_block.get()
             )));
         }
         if self.schema != DRIVER_SCHEMA
+            || !in_range
             || self.train.split != Split::Train
             || self.dev.split != Split::Dev
         {
-            return Err(invalid(
-                "driver needs current schema and separate declared TRAIN/DEV roles",
-            ));
+            return Err(invalid(format!(
+                "driver needs current schema, rows1..{} and separate declared TRAIN/DEV roles",
+                corpus::MAX_BATCH_ROWS
+            )));
         }
         for pin in [
             &self.train.tokens,
@@ -2269,6 +2275,44 @@ mod tests {
             })),
             "coordinate_block 1 cursor carries no block fields"
         );
+        Ok(())
+    }
+    #[test]
+    fn driver_config_admits_4096_rows_and_refuses_out_of_range() -> Result<()> {
+        let base = metadata_fixture(1, ReadSpec::Route)?.config.clone();
+        for rows in [1u32, 64, 256, 1024, corpus::MAX_BATCH_ROWS] {
+            let mut cfg = base.clone();
+            cfg.batch_rows = rows;
+            cfg.coordinate_block = CoordinateBlock(64);
+            cfg.counterfactual_path = CounterfactualPath::RowsV1;
+            cfg.validate()?;
+        }
+        let expected = format!(
+            "driver needs current schema, rows1..{} and separate declared TRAIN/DEV roles",
+            corpus::MAX_BATCH_ROWS
+        );
+        for bad_rows in [0u32, corpus::MAX_BATCH_ROWS + 1] {
+            let mut cfg = base.clone();
+            cfg.batch_rows = bad_rows;
+            assert_eq!(refusal(cfg.validate()), expected);
+        }
+        // Verify cursor & block schedule advance cleanly at 4,096 rows and K = 64.
+        let mut driver = block_fixture(
+            64,
+            ReadSpec::Pick,
+            SPEC24,
+            SchedulePolicy::CanonicalVectorThenReadV1,
+        )?;
+        driver.config.batch_rows = corpus::MAX_BATCH_ROWS;
+        driver.config.validate()?;
+        let cursor = driver.initial_cursor();
+        let block = driver.block_at(&cursor)?;
+        assert_eq!(block.kind, CoordinateKind::VectorBlock);
+        assert!(!block.coordinates.is_empty());
+        let next = driver.advance_block(&cursor, true, 1)?;
+        driver.validate_cursor(&next)?;
+        assert_eq!(next.completed_batches, 1);
+        assert_eq!(next.accepted_updates, 1);
         Ok(())
     }
     #[test]
