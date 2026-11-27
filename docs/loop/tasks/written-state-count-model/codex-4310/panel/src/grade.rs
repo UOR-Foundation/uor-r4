@@ -104,6 +104,9 @@ fn exposure(
         return Err("generation must trace every emitted token".into());
     }
     for (index, step) in generated.steps.iter().enumerate() {
+        if step.s4_source.is_some() != (generated.arm != "frozen") {
+            return Err("source trace presence disagrees with the selected arm".into());
+        }
         let context_len = row.prefix.len() + index;
         if step.token_id != generated.tokens[index]
             || step.context_tokens != context_len.min(P4_CONTEXT)
@@ -216,7 +219,7 @@ pub(crate) fn run(
             || generated
                 .tokens
                 .iter()
-                .any(|&id| usize::from(id) >= tokenizer.vocab_size())
+                .any(|&id| id == BOS || usize::from(id) >= tokenizer.vocab_size())
             || generated.ended_eos != (generated.tokens.last() == Some(&EOS))
             || (!generated.ended_eos && generated.tokens.len() != row.cap)
             || generated.tokens[..generated.tokens.len() - 1].contains(&EOS)

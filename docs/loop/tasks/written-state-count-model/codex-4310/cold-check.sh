@@ -76,8 +76,6 @@ done < "$out/plan.jsonl"
 wait_group
 cat "$out"/[0-9][0-9][0-9]-match.json > "$out/matches.jsonl"
 jq -ne --argjson n "$i" --slurpfile matched "$out/matches.jsonl" '$n==($matched|length)' > /dev/null
-jq -es 'if length<14 or any(.[]; .passed!=true) then error("incomplete cold parity") else
-  {cases:length, signed_words:([.[].steps]|add)*4095, steps:([.[].steps]|add),
-   groups:(group_by(.kind)|map({kind:.[0].kind,cases:length,steps:([.[].steps]|add)}))} end' \
+jq -es --slurpfile plan "$out/plan.jsonl" -f "$(dirname "$comparator")/cold-summary.jq" \
   "$out/matches.jsonl" > "$out/summary.json"
 cat "$out/summary.json"

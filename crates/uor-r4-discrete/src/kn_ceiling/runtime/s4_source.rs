@@ -279,6 +279,7 @@ mod tests {
                 assert_eq!(scores, base);
             }
         }
-        assert_eq!(run(S4SourceMode::Disabled, role_scores, Some(2)).1, base);
+        let (_, disabled_scores) = run(S4SourceMode::Disabled, role_scores, Some(2));
+        assert_eq!(disabled_scores, base);
     }
 }
