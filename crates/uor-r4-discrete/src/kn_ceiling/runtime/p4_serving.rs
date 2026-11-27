@@ -1812,6 +1812,11 @@ impl P4Session {
         let tail = &self.history[tail_start..];
         for i in 0..tail.len() {
             for j in (i + 1)..tail.len() {
+                // A squarefree conjunction needs distinct IDs. Repeated tokens are
+                // routine during decoding and should never allocate an error.
+                if tail[i] == tail[j] {
+                    continue;
+                }
                 if let Ok(pk) = s4_pair_key(tail[i], tail[j]) {
                     self.pair_keys_buf.push(pk);
                 }
