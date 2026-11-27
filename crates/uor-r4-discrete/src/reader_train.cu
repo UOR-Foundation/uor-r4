@@ -72,7 +72,8 @@
 #define CFG_CARRY_HELD 26
 // A pointer gives way to the row's next-token read where that names another
 // token (Reads::next_first, bit 0), not where the pointer names the end under
-// bit 1 (Reads::next_keeps_end).
+// bit 1 (Reads::next_keeps_end), nor where a trusted token slot names its id
+// under bit 2 (Reads::next_keeps_token).
 #define CFG_NEXT_FIRST 27
 
 // flags: the form table is full, the row table is full, more forms were kept

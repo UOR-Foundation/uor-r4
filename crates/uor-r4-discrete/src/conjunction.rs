@@ -789,6 +789,10 @@ pub struct Reads {
     /// its answer: the next-token read gives way only where the pointer
     /// names a value, so a reply still stops where the pointer says so.
     pub next_keeps_end: bool,
+    /// Under `next_first`, a pointer keeps its answer where a token slot
+    /// the read trusts in the same row names the same id: two slots agree on
+    /// the value, so the next-token read does not overrule them.
+    pub next_keeps_token: bool,
 }
 
 /// The stand choice and, for the octonion bind, its table.
@@ -1191,8 +1195,16 @@ impl HeldRow {
             .find_map(|(entry, _)| entry.name(at))?;
         // Under `next_first` a pointer gives way to the row's next-token read
         // where that names another token; under `next_keeps_end`, not where
-        // the pointer names the end.
-        let keeps = at.stand.reads.next_keeps_end && named.token == at.eos;
+        // the pointer names the end; under `next_keeps_token`, not where a
+        // trusted token slot names the pointer's id.
+        let agrees = || {
+            (0..MAX_SLOTS).any(|slot| {
+                self.count[slot] >= least
+                    && matches!(self.entry[slot], Entry::Token(token) if token == named.token)
+            })
+        };
+        let keeps = (at.stand.reads.next_keeps_end && named.token == at.eos)
+            || (at.stand.reads.next_keeps_token && agrees());
         let named = match named.by {
             Entry::Pointer { .. } if at.stand.reads.next_first && !keeps => (0..MAX_SLOTS)
                 .any(|slot| self.count[slot] >= least && self.entry[slot] == Entry::Next)
@@ -5513,6 +5525,49 @@ mod tests {
         assert_eq!(read(true, 1), Some((8, Some(3))));
         // Without the choice the next-token read answers either way.
         assert_eq!(read(false, 5), Some((8, Some(3))));
+    }
+
+    /// Under `next_keeps_token` a pointer keeps its answer where a token slot
+    /// the read trusts names the same id; a token slot naming another id, or
+    /// one right too few times, leaves the next-token read to answer.
+    #[test]
+    fn a_pointer_a_token_slot_agrees_with_keeps_its_answer() {
+        let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
+        let read = |next_keeps_token: bool, token: u32, token_right: u32| {
+            let stand = Stand {
+                reads: Reads {
+                    next_first: true,
+                    next_keeps_token,
+                    ..Reads::default()
+                },
+                ..Stand::default()
+            };
+            let at = Place {
+                tokens: &tokens,
+                floor: 0,
+                start: 9,
+                cursor: Some(2),
+                stand: &stand,
+                eos: 1,
+            };
+            let pointer = Entry::pointer(&at, 1, 2, false, 5).expect("a pointer reads 5");
+            let mut row = HeldRow::default();
+            row.entry[0] = pointer;
+            row.count[0] = 5;
+            row.entry[1] = Entry::Next;
+            row.count[1] = 2;
+            row.entry[2] = Entry::Token(token);
+            row.count[2] = token_right;
+            row.read(&at, 2).map(|named| named.token)
+        };
+        // A trusted token slot names 5 too: the pointer keeps 5.
+        assert_eq!(read(true, 5, 3), Some(5));
+        // A token slot naming another id: the next-token read answers.
+        assert_eq!(read(true, 7, 3), Some(8));
+        // A token slot right fewer times than the read trusts does not count.
+        assert_eq!(read(true, 5, 1), Some(8));
+        // Without the choice the next-token read answers.
+        assert_eq!(read(false, 5, 3), Some(8));
     }
 
     /// [`HeldRow::read`] of a row of `slots` (entry, times right) at place

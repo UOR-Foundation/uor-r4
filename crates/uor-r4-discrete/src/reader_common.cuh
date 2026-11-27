@@ -57,7 +57,8 @@ struct Place {
     u32 carry_held = 0;
     // A pointer gives way to the row's next-token read where that names
     // another token (Reads::next_first, bit 0); bit 1, not where the pointer
-    // names the end (Reads::next_keeps_end).
+    // names the end (Reads::next_keeps_end); bit 2, not where a trusted
+    // token slot names the pointer's id (Reads::next_keeps_token).
     u32 next_first = 0;
     // The id that ends a reply.
     u32 eos = 0;
@@ -419,8 +420,19 @@ __device__ static Answer row_answer(const u32* row, const Place& at, u32* missed
     }
     // Under next_first a pointer gives way to the row's next-token read where
     // that names another token, and under bit 1 not where the pointer names
-    // the end (HeldRow::read).
-    const bool keeps = (at.next_first & 2u) != 0u && answer.named.token == at.eos;
+    // the end, under bit 2 not where a trusted token slot names the pointer's
+    // id (HeldRow::read).
+    bool keeps = (at.next_first & 2u) != 0u && answer.named.token == at.eos;
+    if ((at.next_first & 4u) != 0u) {
+        for (u32 slot = 0; slot < MAX_SLOTS && !keeps; ++slot) {
+            const u32* entry = row + slot * SLOT_WORDS;
+            if (entry[0] != 1u || entry[5] < ROW_RIGHT) {
+                continue;
+            }
+            Named token = name(entry, at);
+            keeps = token.ok && token.token == answer.named.token;
+        }
+    }
     if ((at.next_first & 1u) != 0u && !keeps && row[by * SLOT_WORDS] == 2u) {
         for (u32 slot = 0; slot < MAX_SLOTS; ++slot) {
             const u32* entry = row + slot * SLOT_WORDS;

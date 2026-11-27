@@ -102,6 +102,9 @@ pub struct Flat {
     pub next_first: bool,
     /// Not where the pointer names the end ([`Reads::next_keeps_end`]).
     pub next_keeps_end: bool,
+    /// Not where a trusted token slot names the pointer's id
+    /// ([`Reads::next_keeps_token`]).
+    pub next_keeps_token: bool,
 }
 
 /// A pair row as a read needs it: output, copy-read trust, row trust.
@@ -236,11 +239,12 @@ impl Flat {
             carry_held: reads.carry_held,
             next_first: reads.next_first,
             next_keeps_end: reads.next_keeps_end,
+            next_keeps_token: reads.next_keeps_token,
             ..Reads::default()
         };
         if reads != wanted || asked.stand_by() != StandBy::Pair {
             return Err(invalid(
-                "flat tables are laid out for the pair stand read precise,across, with or without stay, named, carry, carry_held, next_first and next_keeps_end",
+                "flat tables are laid out for the pair stand read precise,across, with or without stay, named, carry, carry_held, next_first, next_keeps_end and next_keeps_token",
             ));
         }
         // A form keyed a kept token at a time is found by the kernel with the
@@ -370,6 +374,7 @@ impl Flat {
             carry_held: reads.carry_held,
             next_first: reads.next_first,
             next_keeps_end: reads.next_keeps_end,
+            next_keeps_token: reads.next_keeps_token,
         })
     }
     /// The frames the trunk holds after `kept`, six bits a block, stepped as
@@ -569,6 +574,7 @@ mod tests {
         carry_held: false,
         next_first: false,
         next_keeps_end: false,
+        next_keeps_token: false,
     };
 
     /// Every form and every saved row is found at its own index by the

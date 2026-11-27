@@ -41,6 +41,7 @@ pub const READS: Reads = Reads {
     carry_held: false,
     next_first: false,
     next_keeps_end: false,
+    next_keeps_token: false,
 };
 
 /// Replies: runs of adjacent TRAIN targets, as `[start, end)`.
@@ -272,7 +273,7 @@ impl Tables {
     ) -> Result<Reader> {
         self.reader_named(
             vocabulary, window, bos, eos, slots, open, trunk, stay, false, false, false, false,
-            false, rest, keys,
+            false, false, rest, keys,
         )
     }
 
@@ -280,7 +281,8 @@ impl Tables {
     /// where `named` ([`Reads::named`]), the carry choices where `carry`
     /// ([`Reads::carry`]) and `carry_held` ([`Reads::carry_held`]), and the
     /// next-first choices where `next_first` ([`Reads::next_first`]) and
-    /// `next_keeps_end` ([`Reads::next_keeps_end`]).
+    /// `next_keeps_end` ([`Reads::next_keeps_end`]) and `next_keeps_token`
+    /// ([`Reads::next_keeps_token`]).
     #[allow(clippy::too_many_arguments)]
     pub fn reader_named(
         &self,
@@ -297,6 +299,7 @@ impl Tables {
         carry_held: bool,
         next_first: bool,
         next_keeps_end: bool,
+        next_keeps_token: bool,
         rest: Option<super::trunk_key::Keyed>,
         keys: u8,
     ) -> Result<Reader> {
@@ -335,6 +338,7 @@ impl Tables {
                 carry_held,
                 next_first,
                 next_keeps_end,
+                next_keeps_token,
                 ..READS
             })
             .with_trunk(trunk)?
@@ -583,8 +587,8 @@ mod tests {
         let held = tables(&host);
         let keys = crate::conjunction::KEYS_ALL;
         let ours = held.reader_named(
-            VOCABULARY, 192, 0, 1, 8, true, None, false, true, false, false, false, false, None,
-            keys,
+            VOCABULARY, 192, 0, 1, 8, true, None, false, true, false, false, false, false, false,
+            None, keys,
         )?;
         assert_eq!(differences(&ours, &host), Differences::default());
         assert_eq!(ours.to_bytes(1), host.to_bytes(1));

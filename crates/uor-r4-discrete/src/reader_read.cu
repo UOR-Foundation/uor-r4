@@ -159,7 +159,9 @@ __device__ static bool named_here(const u32* row_keys, const u32* row_slots, u32
 // holds it (Reads::carry), and whether only where the row holds a next-token
 // slot (Reads::carry_held); and whether a pointer gives way to the row's
 // next-token read where that names another token (Reads::next_first, bit 0),
-// not where the pointer names the end under bit 1 (Reads::next_keeps_end).
+// not where the pointer names the end under bit 1 (Reads::next_keeps_end),
+// nor where a trusted token slot names its id under bit 2
+// (Reads::next_keeps_token).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
