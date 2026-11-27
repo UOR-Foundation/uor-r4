@@ -6314,3 +6314,156 @@ Reading:
 - These two reads are tied to the grammar's surface wording. The rows are
   fine; to reach the value, a read would have to find it by something
   other than the word before it.
+
+## A read that finds the value by its trunk class: plan and expectations (2026-11-27)
+
+After the owner's "Plan the read", following row 162. Written and committed
+before any count on wick.
+
+The idea. A pointer anchors on a question token (the name asked about),
+finds that token's latest earlier stand in the prompt, and reads a fixed
+number of places ahead, bound to the word before the value. Both the
+distance and the word come from the grammar's wording.
+
+The new read, a **class pointer**, keeps the anchor and the stand, but
+drops the distance and the word. It reads the first token after the stand,
+within a reach, whose trunk class equals the class the slot holds. The
+class is read from the trunk key the reader is built beside:
+- the key gives every token a root in each of 4 blocks (16 roots a block);
+- a class is the token's roots in one block or in two blocks.
+
+TRAIN would write the slot at an output error, as it writes pointers now.
+The slot is the question token's place, the blocks, and the target's roots
+in those blocks. It is integer table lookups only (D85). Train and serve
+read it with the same operator.
+
+What the key allows (counted on wick, from `data/seed1-trunk-key.json`
+alone, before this plan):
+- 4096 tokens have 4008 distinct root rows, so all four blocks together
+  are nearly the token itself, and no use as a class.
+- One block has 16 classes. Two blocks have 256, or 85 for blocks 1 and 2.
+  These are the classes counted.
+
+Negatives first:
+
+- **Step 1 is a count over ids, not a read.** Nothing is trained or built
+  for it.
+  - It says whether a class pointer could reach the value at reference
+    place 3, the place every blind-s miss departs at.
+  - It does not say what TRAIN would hold, or how the slot would rank
+    against the token slots that answer there now.
+- **The trunk roots were not made to class values.** The count asks whether
+  they happen to separate the value from the other hand's words between
+  the name and the value. If they do not, the read can still be planned
+  over the reader's own class codes (its writer cells), which this count
+  does not test.
+- **The stand is found by token equality.** The readers compare stands as
+  their stand key codes them. The count uses token ids, as row 162 did.
+- **A reply's later value ids are not counted.** After the first value id is
+  read from the prompt, the next-token read can go on from that place.
+  Whether it does on blind s is not counted here.
+- Development panels read many times, same-lab work, no bar. Ids and counts
+  only; no prompt text leaves wick.
+
+Plan, step 1. wick host, a new folder `runs/c447/kinreach1` (checked free),
+jq only:
+- Panels: blind s and blind same.
+- Prompt sets: row 162's sets, `runs/c447/bsreach1/{missed,exact}.json`
+  (the 313 blind-s misses and the 199 exact).
+- Key: `data/seed1-trunk-key.json`, the key both seeds' readers are built
+  beside.
+
+For each prompt:
+- The reference place is 3, and the wanted id is the reference's fourth id.
+- For each question token from 1 to 16 places before the reply, find its
+  latest earlier stand.
+- For each of the ten classes, take the first token after the stand, within
+  16 places and before the question token, whose class equals the wanted
+  id's. The read is right if that token is the wanted id.
+- The mirror, the nearest such token before the stand, is counted too, for
+  statements that put the value before the name.
+
+A second program, `kinbest1.jq`, picks for each group (home, job) the three
+reads right on most of the 313 on blind same. Blind same is the grammar's
+wording, which TRAIN's rows were written in. It then counts how many
+prompts of the group those reads reach on blind s.
+
+```jq
+# claude-447: whether a pointer bound to the value's trunk class ($key roots, one or two blocks) reaches reference place 3, from the latest stand of a question token, for the prompts $ix of one panel (input). Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach
+| def cls($tok; $c): [$c[] as $b | ($roots[$tok] // $roots[0])[$b]];
+  def classes: [[0],[1],[2],[3],[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+  . as $panel
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w
+   | {i: $i, g: ($row.id|split("-")|.[-1]),
+      hits: [range(0; 16) as $b | ($start - 1 - $b) as $a | select($a >= 1)
+             | ([range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] | last) as $s
+             | select($s != null)
+             | classes[] as $c | cls($w; $c) as $wc
+             | ([range($s+1; ([$s+1+$reach, $a] | min)) as $k | select(cls($t[$k]; $c) == $wc) | $k] | first) as $f
+             | ([range(([$s-$reach, 0] | max); $s) as $k | select(cls($t[$k]; $c) == $wc) | $k] | last) as $l
+             | {b: $b, c: ($c|map(tostring)|join("")),
+                fwd: ($f != null and $t[$f] == $w), back: ($l != null and $t[$l] == $w)}]}]
+| map({i, g, right: ([.hits[] | select(.fwd) | "\(.b) \(.c) ahead"] + [.hits[] | select(.back) | "\(.b) \(.c) behind"])})
+| {prompts: length, by_group: tally(.g),
+   any_read: tally("\(.g) \((.right|length) > 0)"),
+   any_ahead: tally("\(.g) \(any(.right[]; endswith("ahead")))"),
+   any_behind: tally("\(.g) \(any(.right[]; endswith("behind")))"),
+   any_one_block: tally("\(.g) \(any(.right[]; (split(" ")[1]|length) == 1))"),
+   any_two_blocks: tally("\(.g) \(any(.right[]; (split(" ")[1]|length) == 2))"),
+   per_prompt: .}
+```
+
+```jq
+# claude-447: per group, the three class reads right on most prompts of blind same ($c, kinreach1 output), and how many prompts of the input (kinreach1 output) they reach.
+($c[0].per_prompt) as $same | .per_prompt as $s
+| [($s | map(.g) | unique)[] as $g
+   | ([$same[] | select(.g == $g) | .right[]] | group_by(.) | map({r: .[0], n: length}) | sort_by(-.n)) as $ranked
+   | ($ranked[0].r) as $best | [$ranked[0:3][].r] as $top3
+   | {group: $g, prompts: ([$s[] | select(.g == $g)] | length),
+      reads_on_same: $ranked[0:3],
+      best_reaches: ([$s[] | select(.g == $g and any(.right[]; . == $best))] | length),
+      top3_reach: ([$s[] | select(.g == $g and any(.right[]; . as $r | $top3 | index([$r]) != null))] | length)}]
+```
+
+Runs: `kinreach1.jq` with `R=16` on each panel for each set (four
+outputs). Then `kinbest1.jq` with `$c` = blind same's 313, on blind s's 313
+and on blind s's 199.
+
+Expectations, my guesses:
+
+1. Control: on blind same, some class read reaches the value for at least
+   nine in ten of the 313 (7 in 10). If this fails, the class pointer does
+   not reach the value even in the grammar's wording. Nothing else is then
+   quoted, and step 2 is not run.
+2. On blind s, some class read reaches the value for at least 200 of the
+   313 (5 in 10).
+3. On blind s, the three reads each group's blind-same prompts favour reach
+   at least half of the 313: 157 or more (4 in 10).
+4. Two-block classes reach more blind-s misses than one-block classes,
+   because an in-between word shares a single root with the value more
+   often (6 in 10).
+5. For the 199 exact, the home group's favoured reads also reach the value
+   in at least nine in ten (6 in 10).
+6. The read ahead of the stand reaches more than the read behind it, on
+   both panels (7 in 10).
+
+What step 1 decides:
+- **Guess 3 holds.** Step 2 builds the class pointer:
+  - a new slot kind in `conjunction.rs`, read in `Entry::name` and written
+    in `HeldRow::take` beside the pointers;
+  - the reader format and its version;
+  - unit tests, including one where a class pointer reads a value through
+    reworded statements, and the replay oracle;
+  - a pre-registration with a non-author FIT before the GPU train on wick
+    (seed 1), then reads of blind s, blind same and the standing
+    development panels, so a loss elsewhere shows.
+- **Guess 3 fails but guess 2 holds.** The reach is there but no single
+  read carries it. Step 2 is first a count of how TRAIN's three-slot limit
+  and the ranking would hold several class reads.
+- **Guess 2 fails.** The trunk roots do not class the value apart from the
+  other hand's words. The next plan counts the same read over the reader's
+  own class codes.
