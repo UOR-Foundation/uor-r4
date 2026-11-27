@@ -8801,3 +8801,137 @@ What the count decides, judged on the main read only:
   wording variety, which is a build: plan first, then the owner's word.
 - A window or span that passes where the main read does not is named as a
   candidate for the next plan's sheet, never as this count's result.
+
+### Result (2026-11-27)
+
+Plan `15068ca17cb6`. wick host, `runs/c447/kind87`, run script
+`kind87-run.sh` (17b39e662f5c), programs as committed (`kind87ids.jq`
+47d55176daef, `kind87read.jq` a2e1c6560899). The existing `kin-probe`
+binary (e54b92a2d83d) over `data/src/train.tokens.u16` (sha256
+c6cba29ead4c…). No build, no train, no GPU. Development panels, no bar.
+- The fixture gave `[9,[4,1],[3],[[2,1]]]`.
+- The count saw 2,091,560,033 tokens, 31 spans and 258 words. W 16 took
+  43 s and W 4 took 29 s, each at 8.17 GB peak.
+- No id is missing in any of the eight outputs, and every jq error file is
+  empty.
+- bnone and right repeat row 171 on blind s's 313: 127, 116 and 235, 19.
+- Ids 0 and 1 are listed words. Token 1 stands 519,581 times, so the one
+  header word that reads as 1 changes nothing quoted.
+- The summaries are counts read from the outputs with `kind87-sum.jq`, a
+  view that counts nothing new.
+
+Negatives first:
+
+- **The D87 pair read does not carry blind s.** The main read (q4, other
+  pairs, W 16, strict) picks the answer's statement on 201 of blind s's
+  313. It takes the answer on 162, with the other group's answer 102. The
+  bar was 200 and 30.
+  - Job picks the answer's statement on 168 of 256 and the other on 88.
+    Home picks it on 33 of 57 and the other on 24.
+  - Job's orders are level: 57 and 79.
+- **On blind s's 199 exact the main read is below bnone.** It picks the
+  answer's statement on 76 and takes the answer on 66 (bnone 73, right
+  149).
+- **Row 171's deciding pairs stand near chance in D87.** At W 16, (2997,
+  450) is 1.3 times chance, and home's pairs are 1.0 to 1.8 times, except
+  (2097, 582) at 5.3. They do count by the plan's test (near at least 100
+  and over chance), but the read never decides through them.
+- **The pairs that decide are far over chance and not about which
+  statement is asked.**
+  - (652, 714), two of the job question's own tokens, is 9.0 times chance
+    with 818,260 near, and 33.5 times at W 4. It decides 74 prompts, wrong
+    on 36.
+  - (617, 1) is 12.0 times chance. It decides 53, wrong on 24.
+  - (2997, 440) is 58.3 times chance. It decides 48, wrong on 24.
+  - (1541, 1146) is 10.1 times chance. It decides 47, wrong on 23.
+- Guesses 3, 7 and 9 failed (below).
+- One pair rule and one chance formula. The chance test is over the whole
+  TRAIN stream, user turns and replies, with windows crossing records.
+  Four of the five counting named pairs are under twice chance, so the
+  second rule fires on a weak test. Ids and counts only.
+
+What each read takes on blind s's 313:
+
+| read | answer's statement picked | a | o |
+|---|---|---|---|
+| bnone (row 167) | | 127 | 116 |
+| right (control) | | 235 | 19 |
+| row 171: pair learned on blind same | 141 | 112 | 118 |
+| row 171: pair learned on blind s's other bases | 303 | 235 | 19 |
+| D87, W 16, q4, other (main) | 201 | 162 | 102 |
+| D87, W 16, q4, all | 192 | 155 | 108 |
+| D87, W 16, q8, other | 207 | 166 | 99 |
+| D87, W 16, q8, all | 202 | 163 | 103 |
+| D87, W 4, q4 (other and all the same) | 172 | 138 | 114 |
+| D87, W 4, q8 (other and all the same) | 180 | 144 | 109 |
+
+No D87 read picks both statements or none, so loose equals strict.
+
+On blind s's 199 exact (right 149, bnone 73):
+- At W 16, q4: other picks the answer's statement on 76 and takes the
+  answer on 66; all, 97 and 83.
+- At W 4, q4: 81 and 70.
+- (617, 1) decides 157 of the 199 in the main read.
+
+On blind same (the grammar's wording):
+- **The 313 at W 16, q4.** `all` picks the answer's statement on 303 and
+  takes the answer on 235 (o 19), the right control. It does that through
+  the self pairs (1541, 1541) on all 256 job prompts (131 times chance) and
+  (2097, 2097) on all 57 home (67.9). `other` picks 258 and takes 204 (o
+  62), through (2997, 1541) on 208 (13.1 times chance).
+- **The 199 exact at W 16, q4.** `all` picks 193 and takes 149, the right
+  control, through (2097, 2097). `other` takes 80 through (617, 1).
+
+The named pairs:
+
+| pair | W 16 near | W 16 times chance | W 4 near | W 4 times chance |
+|---|---|---|---|---|
+| (2997, 450) | 5,850 | 1.3 | 252 | 0.2 |
+| (2997, 2485) | 81 (under 100) | 1.6 | 7 | 0.5 |
+| (2097, 582) | 306 | 5.3 | 93 (under 100) | 6.4 |
+| (2097, 261) | 12,198 | 1.5 | 6,054 | 3.1 |
+| (2097, 280) | 2,843 | 1.0 | 502 | 0.7 |
+| (2097, 315) | 11,478 | 1.8 | 6,359 | 4.1 |
+| (2097, 2097) | 2,002 | 67.9 | 111 | 15.0 |
+
+Stands: 2997 98,673; 2097 43,898; 450 2,807,824; 315 9,030,314.
+
+Guesses:
+
+1. Instrument and controls: held.
+2. At least four of the six named pairs count at W 16: held (five; (2997,
+   2485) has 81 near).
+3. (2997, 450) at least twice chance at W 16: failed (1.3).
+4. The main read picks the answer's statement on more than 141: held
+   (201).
+5. The main read takes the answer on fewer than 200: held (162).
+6. `all` takes the answer no more often than `other` on blind s at q4:
+   held (155 against 162).
+7. The main read takes the answer on at least 120 of the 199 exact:
+   failed (66).
+8. W 4 picks the answer's statement on fewer than W 16 at q4: held (172
+   against 201).
+9. Job's orders within two to one wherever job's answer count is at least
+   50: held at W 16 and on blind same, failed at W 4 on blind s (32 and 82
+   at q4, 37 and 83 at q8).
+
+Reading:
+- Ordinary D87 text does not tie blind s's question word to its own
+  statement words much more than to any word: 1.0 to 1.8 times chance,
+  except (2097, 582).
+- What D87 does tie are collocations such as (652, 714), and pairs whose
+  statement token is in the asked statement on only about half the prompts
+  each decides. Those decide the read and pick little better than chance
+  between the statements: on blind s, job 168 against 88, and on the exact
+  set below bnone.
+- Where the statement repeats the question's word (blind same), D87's self
+  pairs pick the asked statement as well as row 171's ceiling. That is the
+  shared word, which D87 does not supply on blind s.
+- Rows 167 to 172 together: a picked stand gives the right control's 235.
+  Only a pair learned on blind s's own wording picks it, and D87's
+  nearness does not.
+- By the plan's rule (the second case, on a weak test), the next is a jq
+  count over this count's outputs, with no new pass over D87. It asks which
+  pairs outrank the deciding ones where the read goes wrong, by kind: a
+  value, a name piece, a question function token. It comes before any read
+  is changed.
