@@ -306,6 +306,17 @@
   },
   "train_sha": "5875b173ad19aefbdd38929af8d88c15344333e941f44128d5e0a67b50102a0a",
   "trunk_sha": "04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c147d",
+  "dispatched_work": {
+    "coordinate_slots": 3072,
+    "slots_with_no_affected_row": 505,
+    "arm_batches_with_no_affected_row": 2,
+    "all_nominal_destinations": 46080,
+    "distinct_nominal_destinations": 32473,
+    "all_destinations_with_affected_rows": 38505,
+    "distinct_destinations_with_affected_rows": 27193,
+    "all_destination_row_combinations": 33032430,
+    "distinct_destination_row_combinations": 23264914
+  },
   "same_input_timing": {
     "all_us": {
       "min": 70956,
