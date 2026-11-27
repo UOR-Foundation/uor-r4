@@ -4981,3 +4981,67 @@ of reply 275 and place 14 of reply 283 the reader still reads 322 by a
 pointer, but from the place after the last copied one, so the next
 place stands under [617, 2097, 315, 4096] (142,618 rows) and is
 answered.
+
+## The narrow carry rule, only where the row holds a next-token slot: source, plan and expectations (2026-11-27)
+
+After the owner's "Test narrow rule". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- "Next before a pointer in the row's rank" is read here as: where the
+  row holds a next-token slot right at least the read's least count,
+  the next-token read's place goes first over a higher-ranked pointer
+  or copy read naming the same id. The slot that names the id does not
+  change; only the place it is read from. Moving the next-token slot up
+  the rank itself, so that it names the id, is not tested.
+- A new read choice, `carryheld`, beside `carry` (row 152); like it, it
+  changes serving as well as the train.
+- Development panels read many times, one seed, same-lab work. No bar.
+
+Source, `crates/uor-r4-discrete`:
+
+- `conjunction.rs`: `Reads::carry_held`; in `HeldRow::source_of` the
+  `carry` rule applies under `carry_held` only where a slot of the row
+  is the next-token read, right at least `least` times.
+- `saved.rs`: bit 8 of the saved read choices.
+- `flat.rs`, `trained.rs`, `reader_read_device.rs` (parameter 25),
+  `reader_train_device.rs` (`CFG_CARRY_HELD` 26).
+- `reader_common.cuh`: `Place::carry_held`, `holds_next`, in
+  `row_answer` (least `ROW_RIGHT`); `reader_train.cu` `row_source`
+  (least 1).
+- `conjunction-probe`: `carryheld` in both choice lists.
+
+Laptop: 101 conjunction tests pass. The carry test now also checks
+that under `carryheld` a copy read naming 8 from place 7 moves to place
+3 only when the row holds a next-token slot, and stays at 7 when the
+row has none or when place 3 holds another id. With the `carry_held`
+term set aside the test fails. rustfmt is clean on my lines.
+
+Plan, wick 4090, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v114`:
+
+- The crate cuda tests.
+- Host saves of `readfree4` (choice off) and `readfree4,carry`, to
+  check that neither reader moves.
+- Two arms, as row 152's: `n2rf1-readfree4-carryheld` and the in-order
+  `n2rf1-carryheld`. Each is a host save, `reader-gpu-train` against
+  it, and `reader-gpu` on the fifteen panels.
+- `walk-trace` of the `readfree4-carryheld` reader on m2-reply512 rows
+  275, 283, 274 and 276.
+
+Expectations, my guesses:
+
+1. The two host saves are 1bb90b8679fc and a9a7a8102a08 (9 in 10).
+2. For both arms the GPU-written reader is the host file and the GPU
+   read equals the host read on every panel (8 in 10).
+3. `readfree4,carryheld` is exact on 512 of m2-reply512 (4 in 10): it
+   does only if the rows that read 322 by the pointer at the two lost
+   places also hold a next-token slot.
+4. No panel count of `readfree4,carryheld` falls more than 5 below
+   `readfree4`'s (7 in 10).
+5. `n2rf1-carryheld` keeps every count of the in-order reader (7 in 10).
+
+If 1 fails, the change moved readers it should not, and nothing else
+here is read.

@@ -773,6 +773,10 @@ pub struct Reads {
     /// copied run goes on and the reply so far keeps one run where the next
     /// id of the run is the one read.
     pub carry: bool,
+    /// As `carry`, only where the row holds a next-token slot that names
+    /// the same token: the next-token read stands before the pointer or
+    /// copy read that names it, whatever their rank.
+    pub carry_held: bool,
 }
 
 /// The stand choice and, for the octonion bind, its table.
@@ -1240,11 +1244,13 @@ impl HeldRow {
             .find(|named| named.token == target && named.source.is_some())
             .and_then(|named| named.source)?;
         // Under `carry` the next-token read's place goes first where it
-        // names the same token.
-        let next = at
-            .stand
-            .reads
-            .carry
+        // names the same token; under `carry_held` only where the row holds
+        // a next-token slot.
+        let reads = at.stand.reads;
+        let held = || {
+            (0..MAX_SLOTS).any(|slot| self.count[slot] >= least && self.entry[slot] == Entry::Next)
+        };
+        let next = (reads.carry || (reads.carry_held && held()))
             .then(|| Entry::Next.name(at))
             .flatten()
             .filter(|named| named.token == target)
@@ -5370,24 +5376,7 @@ mod tests {
     fn a_carried_read_goes_on_with_the_run_where_its_next_place_names_the_same_token() {
         let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
         let read = |carry: bool, cursor: Option<usize>, first: Entry| {
-            let stand = Stand {
-                reads: Reads {
-                    carry,
-                    ..Reads::default()
-                },
-                ..Stand::default()
-            };
-            let at = Place {
-                tokens: &tokens,
-                floor: 0,
-                start: 9,
-                cursor,
-                stand: &stand,
-            };
-            let mut row = HeldRow::default();
-            row.entry[0] = first;
-            row.count[0] = 5;
-            row.read(&at, 1).map(|named| (named.token, named.source))
+            read_held(carry, false, cursor, &[(first, 5)])
         };
         assert_eq!(read(false, Some(2), Entry::Copy), Some((8, Some(7))));
         assert_eq!(read(true, Some(2), Entry::Copy), Some((8, Some(3))));
@@ -5397,6 +5386,55 @@ mod tests {
         // A token slot alone reads 8 from no place, with or without carry.
         assert_eq!(read(true, Some(2), Entry::Token(8)), Some((8, None)));
         assert_eq!(read(false, Some(2), Entry::Token(8)), Some((8, None)));
+        // Under `carry_held` the place moves only where the row holds a
+        // next-token slot, ranked below the copy read or not.
+        let copy = (Entry::Copy, 5);
+        let next = (Entry::Next, 2);
+        assert_eq!(read_held(false, true, Some(2), &[copy]), Some((8, Some(7))));
+        assert_eq!(
+            read_held(false, true, Some(2), &[copy, next]),
+            Some((8, Some(3)))
+        );
+        assert_eq!(
+            read_held(false, true, Some(0), &[copy, next]),
+            Some((8, Some(7)))
+        );
+        assert_eq!(
+            read_held(false, false, Some(2), &[copy, next]),
+            Some((8, Some(7)))
+        );
+    }
+
+    /// [`HeldRow::read`] of a row of `slots` (entry, times right) at place
+    /// 9 of `[9, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6]` under the carry choices.
+    fn read_held(
+        carry: bool,
+        carry_held: bool,
+        cursor: Option<usize>,
+        slots: &[(Entry, u32)],
+    ) -> Option<(u32, Option<usize>)> {
+        let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
+        let stand = Stand {
+            reads: Reads {
+                carry,
+                carry_held,
+                ..Reads::default()
+            },
+            ..Stand::default()
+        };
+        let at = Place {
+            tokens: &tokens,
+            floor: 0,
+            start: 9,
+            cursor,
+            stand: &stand,
+        };
+        let mut row = HeldRow::default();
+        for (slot, &(entry, count)) in slots.iter().enumerate() {
+            row.entry[slot] = entry;
+            row.count[slot] = count;
+        }
+        row.read(&at, 1).map(|named| (named.token, named.source))
     }
 
     /// A reply id read from a place stands as a copied run, or as its own

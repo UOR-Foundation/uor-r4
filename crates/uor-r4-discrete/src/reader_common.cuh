@@ -53,7 +53,20 @@ struct Place {
     // A token read from a place is read from cursor + 1 where that place
     // holds it (Reads::carry).
     u32 carry = 0;
+    // As carry, only where the row holds a next-token slot (Reads::carry_held).
+    u32 carry_held = 0;
 };
+
+// Whether the row holds a next-token slot right at least `least` times.
+__device__ static bool holds_next(const u32* row, u32 least) {
+    for (u32 slot = 0; slot < MAX_SLOTS; ++slot) {
+        const u32* entry = row + slot * SLOT_WORDS;
+        if (entry[0] == 3u && entry[5] >= least) {
+            return true;
+        }
+    }
+    return false;
+}
 
 struct Named {
     u32 ok;
@@ -412,8 +425,10 @@ __device__ static Answer row_answer(const u32* row, const Place& at, u32* missed
         }
     }
     // Under carry the next-token read's place goes first where it names the
-    // same token (HeldRow::source_of).
-    if (at.carry != 0u && source != NONE && at.cursor != NONE && at.cursor + 1u < at.start &&
+    // same token, under carry_held only where the row holds a next-token
+    // slot (HeldRow::source_of).
+    bool carry = at.carry != 0u || (at.carry_held != 0u && holds_next(row, ROW_RIGHT));
+    if (carry && source != NONE && at.cursor != NONE && at.cursor + 1u < at.start &&
         at.tok[at.cursor + 1u] == answer.named.token) {
         source = at.cursor + 1u;
     }
