@@ -8186,3 +8186,236 @@ def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {}
    places: (map(.g as $g | .answer as $an | .places[] | "\($g) \($an): \(.)") | group_by(.) | map({(.[0]): length}) | add),
    pick_nearest: tally("\(.g) \(.pick_nearest)")}
 ```
+
+## The question's link to the asked statement: plan and expectations (2026-11-27)
+
+After the owner's "Plan question-link count", following row 170. Written
+and committed before any count on wick.
+
+Row 170 picked the read's stand by a question token that stands at exactly
+one earlier place. On blind same that picks the asked statement (253 of
+313 at q4). On blind s it picks it on 26: blind s's naming tokens stand
+after the second stand, for either asked statement. This count asks how
+blind s's question could name the asked statement instead. It tries three
+links, from a word the two share to a pair a row would have to hold:
+- **A shared word.** A question id that stands in one statement and not
+  the other, at any count.
+- **A shared trunk class.** The same with the trunk class of the question
+  token and of the statement tokens, for each of row 169's twelve block
+  choices.
+- **A pair.** A question token and a statement token that go together
+  across the other bases, with the statement token in the asked statement.
+  Learned on blind s's own wording or on blind same's.
+
+Checked before this plan (ids and places only, all 512 prompts of each
+panel):
+- Each panel has 64 items: 32 bases of 2 swaps each, 16 prompts per base.
+  Both panels hold the same id at every index.
+- A region as wide as the stands' gap fits before the first stand on only
+  117 of blind s's 512 prompts and 80 of blind same's. So the first region
+  is every place before the first stand.
+
+The count:
+- **Regions.** A: the places before the 3-back anchor's first stand. B:
+  the places between its two stands. The asked region is the one whose
+  stand the answer stands behind, by row 170's rule. A prompt with no
+  answer behind a stand is left out of learning.
+- **The question's tokens.** As row 170: the K places before the anchor
+  (K = 4, q4, or 8, q8), the three places after it and the reply's first
+  three ids, other than the anchor's token.
+- **Shared.** For a key (the id, or the trunk class of one of row 169's
+  twelve block choices), a question key that stands in exactly one region
+  picks that region's stand. Keys in both regions, or in neither, pick
+  both or none.
+- **Pair.** Learned by ids over a learning panel's prompts from the other
+  31 bases; the read's base, both swaps, is left out.
+  - Each prompt adds 1 to a pair (question token, statement token) when the
+    statement token stands in the asked region only, and takes 1 when it
+    stands in the other only.
+  - The read picks the region of the pair with the best positive score:
+    both on a tie, none when no score is positive.
+  - Learned on the read panel itself (own) and on blind same (same).
+  - The group is not in the pair's key. Keyed by the asked group, any
+    question token would pair with the job statement's words, and the id's
+    label, not the question, would pick.
+- **The read.** Row 170's: the nearest value-class token behind the one
+  picked stand. Strict reads nothing on both or none; loose falls back to
+  every stand.
+- **Controls.** bnone (row 167) and right, as in row 170.
+- **Tallies.** For each read: what it takes, and what the question picks.
+  Where each q4 question id stands: in the asked statement only, the other
+  only, both, or neither. The top asked-only ids, and the q4 tokens by
+  group. For the pair reads: the deciding pairs, and whether the question
+  token and the statement token are the same id.
+- **Panels.** Blind s and blind same, each on the 313 and the 199.
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- The regions are places, not statements. A holds anything before the
+  first statement; B can hold the end of the first statement.
+- The own pair read learns on the panel it reads, other bases only. If the
+  wording is fixed across bases, it is a ceiling for a row learned on that
+  wording, not a held-out result.
+- One pick rule for pairs: the best single pair. Pairs by id only, not by
+  class.
+- q4 and q8 are guesses at the question's span (row 170). Development
+  panels read many times, same-lab work, no bar. The value set is a short
+  value list. Ids and counts only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinqlink1`:
+- Panels, prompt sets and key as rows 163 to 170; blind same's panel also
+  as `lsame`.
+- `kinqlink1.jq` (below), with `R=16`, for blind s and blind same, each on
+  the 313 and the 199: four outputs.
+
+```jq
+# claude-447: which question tokens stand in which statement, and row 167's read with its stand picked by the question through a shared id, a shared trunk class, or a learned pair. Regions: A, the places before the 3-back anchor's first stand; B, the places between its two stands. The question's tokens: the K places before the anchor, the places after it and the reply's first three ids (K = 4 or 8), other than the anchor's own token. Shared (key: the id or one of twelve trunk classes): a question key that stands in exactly one region picks that region's stand; both regions or neither otherwise. Pair (ids, no group): over a learning panel's other bases (both swaps left out), a pair (question token, token in exactly one region) adds 1 for each prompt where that token stands in the asked region only and takes 1 where it stands in the other only; the read picks the region of the best positive pair, both on a tie. The read takes the nearest value-class token behind the picked stand (strict: none if both or none; loose: every stand then). Controls: bnone (row 167) and right. For each prompt $ix of one panel (input); pairs learned on the input panel (own) and on $lsame (blind same). Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def set(f): map(f | tostring) | map({(.): true}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | [0, 1, 3] as $c
+| def blocks($tok; $bs): reduce $bs[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def ckey($tok): blocks($tok; $c);
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def base($id): $id | split("-") | .[0:-4] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  def geo:
+    (.prompt + .reference[0:3]) as $t | (.prompt|length) as $start | ($start - 4) as $a | .reference[3] as $w
+    | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $st
+    | ([$st[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+         | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+    | {t: $t, st: $st, ans: $ans, b: base(.id),
+       A: [$t[range(0; $st[0])]], B: [$t[range($st[0] + 1; $st[1])]],
+       Q: ([4, 8] | map(. as $K | [range($a - $K; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]] | unique))};
+  def learn($rows; $qi):
+    reduce ($rows[] | select(.ans != null) | . as $r
+            | (if $r.ans.s == $r.st[0] then 1 else -1 end) as $sa
+            | (($r.A | unique) - ($r.B | unique)) as $wa | (($r.B | unique) - ($r.A | unique)) as $wb
+            | $r.Q[$qi][] as $q
+            | (($wa[] | {k: "\($q) \(.)", s: $sa}), ($wb[] | {k: "\($q) \(.)", s: (0 - $sa)}))
+            | . + {b: $r.b}) as $e
+      ({T: {}, U: {}}; .T[$e.k] += $e.s | .U[$e.b][$e.k] += $e.s);
+  def pairpick($r; $qi; $tab):
+    (($r.A | unique) - ($r.B | unique)) as $wa | (($r.B | unique) - ($r.A | unique)) as $wb
+    | ($tab.U[$r.b] // {}) as $u
+    | def sc($k): (($tab.T[$k] // 0) - ($u[$k] // 0));
+      ([$r.Q[$qi][] as $q | $wa[] as $w | "\($q) \($w)" as $k | {k: $k, s: sc($k), same: ($q == $w)}] | max_by(.s) // {s: 0}) as $ba
+    | ([$r.Q[$qi][] as $q | $wb[] as $w | "\($q) \($w)" as $k | {k: $k, s: sc($k), same: ($q == $w)}] | max_by(.s) // {s: 0}) as $bb
+    | if ([$ba.s, $bb.s] | max) <= 0 then {picked: [], by: null}
+      elif $ba.s == $bb.s then {picked: $r.st, by: null}
+      elif $ba.s > $bb.s then {picked: [$r.st[0]], by: $ba} else {picked: [$r.st[1]], by: $bb} end;
+  def sharedpick($r; $qi; $kf):
+    def kk: if $kf == null then . else blocks(.; $kf) end;
+    ($r.A | set(kk)) as $fa | ($r.B | set(kk)) as $fb
+    | [$r.Q[$qi][] | kk | tostring | {a: ($fa[.] // false), b: ($fb[.] // false)}] as $m
+    | (if any($m[]; .a and (.b | not)) then [$r.st[0]] else [] end) + (if any($m[]; .b and (.a | not)) then [$r.st[1]] else [] end);
+  def plabel($r; $picked):
+    if ($picked|length) == 0 then "none" elif ($picked|length) > 1 then "both"
+    elif $r.ans != null and $picked[0] == $r.ans.s then "one, right" else "one, wrong" end;
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| ($panel | map(geo)) as $G | ($lsame[0] | map(geo)) as $GS
+| [[0, 1][] as $qi | {own: learn($G; $qi), same: learn($GS; $qi)}] as $tabs
+| [null, [0], [1], [2], [3], [0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3], [0, 1, 2], [1, 2, 3]] as $keys
+| [$ix[0][] as $i | $panel[$i] as $row | $G[$i] as $r
+   | $r.t as $t | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | $r.ans as $ans
+   | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | [$t[] | ckey(.)] as $tk
+   | def take($ss):
+       ([$ss[] as $s
+          | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+          | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+       | {cat: (if $ch == null then "none" else $t[$ch.k] as $tok
+                | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+                  elif $isval[$tok|tostring] then "v" else "w" end end)};
+     def read($picked):
+       {pick: plabel($r; $picked),
+        strict: (if ($picked|length) == 1 then take($picked) else {cat: "none"} end),
+        loose: (if ($picked|length) == 1 then take($picked) else take($r.st) end)};
+     (if $ans == null then null elif $ans.s == $r.st[0] then [$r.A, $r.B] else [$r.B, $r.A] end) as $ao
+     | {i: $i, g: $id[-1], o: $id[-2],
+        bnone: take($r.st), right: (if $ans == null then {cat: "none"} else take([$ans.s]) end),
+        where: (if $ao == null then [] else ($ao[0] | set(.)) as $fs | ($ao[1] | set(.)) as $fo
+                | [$r.Q[0][] | tostring as $q | {q: $q, place: (if $fs[$q] and ($fo[$q] | not) then "asked only"
+                     elif $fo[$q] and ($fs[$q] | not) then "other only" elif $fs[$q] then "both" else "neither" end)}] end),
+        shared: [[0, 1][] as $qi | $keys[] as $kf
+          | {span: ["q4", "q8"][$qi], key: (if $kf == null then "id" else ($kf | map(tostring) | join(" ")) end)} + read(sharedpick($r; $qi; $kf))],
+        pair: [[0, 1][] as $qi | ["own", "same"][] as $src | pairpick($r; $qi; $tabs[$qi][$src]) as $pp
+          | {span: ["q4", "q8"][$qi], src: $src, by: $pp.by} + read($pp.picked)]}]
+| . as $pp
+| def sumread(f): {cat: tally("\(.g) \((f | .cat))"), a_by_order: (map(select((f | .cat) == "a")) | tally("\(.g) \(.o)"))};
+  def sumsel: {pick: tally("\(.g) \(.pick)"), strict: sumread(.strict), loose: sumread(.loose)};
+  {prompts: length, by_group: tally(.g), bnone: sumread(.bnone), right: sumread(.right),
+   q4_tokens: ([$pp[] | .g as $g | $G[.i].Q[0][] | "\($g) \(.)"] | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:16]),
+   where_q4: ([$pp[] | .g as $g | .where[] | "\($g) \(.place)"] | group_by(.) | map({(.[0]): length}) | (add // {})),
+   asked_only_q4: ([$pp[] | .g as $g | .where[] | select(.place == "asked only") | "\($g) \(.q)"] | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:8]),
+   shared: ([$pp[] | .g as $g | .o as $ord | .shared[] | . + {g: $g, o: $ord}] | group_by(.span + " " + .key)
+            | map({key: (.[0].span + " " + .[0].key), value: sumsel}) | from_entries),
+   pair: ([$pp[] | .g as $g | .o as $ord | .pair[] | . + {g: $g, o: $ord}] | group_by(.span + " " + .src)
+          | map({key: (.[0].span + " " + .[0].src), value: (sumsel + {
+              same_word: tally("\(.g) \(if .by == null then "no pair" else .by.same end)"),
+              top_pairs: (map(select(.by != null) | "\(.g) \(.by.k)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:8])})})
+          | from_entries),
+   per_prompt: $pp}
+```
+
+Checked before this plan, on hand-built panels: two bases of two swaps,
+both orders and both groups, with values that recur across items.
+- **Grammar's wording** (the question repeats the role word). The id, the
+  class keys with blocks 0 and 1, and both pair reads pick the answer's
+  statement and take the answer on 16 of 16. bnone takes the other group's
+  answer at the tie on 8.
+- **Paraphrased role word in the question.** The id picks none. The pair
+  learned on the paraphrased panel's other base takes the answer on 16,
+  through the paraphrase pair. The pair learned on the grammar's panel
+  picks none at q4.
+- **Test key that gives the paraphrase the role word's trunk class.** The
+  class keys with blocks 0 and 1 take the answer. Block 0 alone collides
+  with other tokens and picks both.
+- On these short panels q8 takes the second statement as question, row
+  170's named risk.
+- On a 512-row synthetic panel of 46-token prompts the program runs in 4
+  seconds.
+
+Expectations, my guesses:
+
+1. Control: bnone and right repeat row 170 on blind s's 313: 127, 116, 70
+   and 235, 19, 54, 5. If either fails, nothing else is quoted (9 in 10).
+2. On blind same's 313, the shared id at q4 picks exactly one region on at
+   least 250, and the answer's on at least 9 in 10 of those (5 in 10).
+3. On blind s's 313, the shared id at q4 picks the answer's region on at
+   most 80 (6 in 10).
+4. On blind s's 313 at q4, no class key of two or more blocks picks the
+   answer's region more than 50 times beyond the id (6 in 10).
+5. On blind s's 313 at q4, each single-block key picks both regions on at
+   least 150 (6 in 10).
+6. The pair learned on blind s's other bases picks the answer's region on
+   at least 200 of blind s's 313 at q4 (5 in 10).
+7. The pair learned on blind same picks the answer's region on at most 60
+   of blind s's 313 at q4 (5 in 10).
+8. Wherever job's answer count is at least 50, job's two statement orders
+   are within two to one (8 in 10).
+
+What the count decides:
+- **A class key of two or more blocks, or the pair learned on blind same,
+  reaches at least 200 of blind s's 313 (q4 or q8, strict or loose), with o
+  at most 30 and job's orders within two to one.** A link the grammar's
+  wording teaches carries to blind s. Next is a build plan for the read
+  with that link: a sheet that tests it on a panel not read here, a
+  non-author FIT, a GPU train on wick, and the owner's word before the
+  build.
+- **Otherwise, the pair learned on blind s's other bases reaches it on the
+  same terms.** The link is a pair of words a row must hold, and blind s's
+  wording teaches it, not the grammar's. Next is a plan for a count of
+  whether the D87 corpus holds the deciding pairs near each other. That
+  count is a Rust host count on wick, so it is a build: plan first, then
+  the owner's word.
+- **Otherwise.** No shared word, class or pair in the span tells blind s's
+  two statements apart. Next is a count of whether blind s's job and home
+  questions differ at all, inside the span and before it, by id across
+  bases.
