@@ -10,7 +10,7 @@ s4-output-runner finite
 s4-output-runner run P4_D11 R_UORT DEV_TUNE_UORT FIT_JSONL HELD_JSONL OUT_DIR
 ```
 
-The build emits sm_89 CUBIN and PTX by default. Audit `p4_parity_batch_kernel`, `s4_fit_accumulate`, `s4_fit_commit`, and `s4_forward` in the exact build. The runner requires pinned P4 and panel identities and creates a new results directory:
+The build emits sm_89 CUBIN and PTX by default. Audit all five entries in the exact build, including `p4_parity_batch_kernel`, `p4_bar_a_windows_kernel`, `s4_fit_accumulate`, `s4_fit_commit` and `s4_forward`. The runner requires pinned P4 and panel identities and creates a new results directory.
 
 - `learned.uors4g01` stores the checked 124-byte sidecar.
 - `measurement.json` records device artifact identity, input identities, per-cell losses and supports, replay counts and elapsed stage times.
