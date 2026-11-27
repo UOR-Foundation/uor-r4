@@ -5542,3 +5542,60 @@ Expectations, my guesses:
 4. In most of those, the first ranked naming slot of the row is a pointer
    naming the wanted id: the read threw away a right pointer (5 in 10).
 5. The place most losses depart at is 3, the first value (4 in 10).
+
+### Result (2026-11-27)
+
+wick host, `conjunction-probe-v115` as built, `runs/c447/nflost1`. No build,
+no train, no GPU.
+
+Negatives first:
+
+- **Every lost reply is a missed stop.** On both panels the id each lost
+  reply wants at its departure is the end of the reply (id 1). A pointer
+  ranked first in the reply's own row names that end. The next-token slot
+  names a further id, and the rule takes it, so the reply runs on.
+- The rule never takes the right id where the pointer is wrong. No reply is
+  gained, and the two seed-2 prompts of row 155 are not on these panels'
+  seed.
+- It is not shown here whether the changed train walk (row 156: more held
+  rows, three times the empty reads) has the same cause. Up to the departing
+  place both readers copy the same way on every lost reply at the modal
+  place. The losses are at the read.
+- Seed 1 only, two panels, development panels read many times, same-lab
+  work. No bar.
+
+| | m2-reply512 | blind s |
+|---|---|---|
+| trace exact, `readfree4` / `nextfirst` | 510 / 132 | 199 / 37 |
+| lost / gained / neither | 378 / 0 / 2 | 162 / 0 / 313 |
+| lost by the next-token slot | 378 | 162 |
+| ... where a read pointer, ranked first, names the wanted id | 378 | 162 |
+| the wanted id is the end (id 1) | 378 | 162 |
+| answering row | own, 378 | own, 162 |
+| place most depart at | 10 (86) | 14 (40) |
+| empty-read pass | 294 | 158 |
+
+On both panels every lost reply's row reads the same kinds of slot:
+- three pointers, each naming the wanted id;
+- a token slot naming the wanted id, and one naming another id;
+- the copy and the next-token slot, both naming the id the reply went on
+  with.
+
+Retraced at the place most depart at, `readfree4` names the end there by a
+pointer in all 86 (m2-reply512) and all 40 (blind s). Its copied runs up to
+that place equal the `nextfirst` reader's.
+
+Guesses:
+
+1. The trace equals the GPU read: held.
+2. Nothing is gained: held.
+3. Over half the losses depart by the next-token slot: held (all).
+4. A first-ranked pointer naming the wanted id in most of them: held (all).
+5. Modal place 3: failed (10 and 14, the reply's end).
+
+Reading. The next-token slot, read in the middle of a copied value, names
+the id that follows in the source. At the end of a reply the right answer
+is to stop, and a pointer names that stop. Row 155's two seed-2 losses were
+the other way round: a pointer named a wrong *value*, not the end. So a
+narrower rule could give way to the next-token read only where the pointer
+names an id other than the end. That is untested.
