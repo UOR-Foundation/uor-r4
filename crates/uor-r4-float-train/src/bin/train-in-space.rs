@@ -898,6 +898,9 @@ fn main() -> Result<()> {
             "--carry-windows" => config.carry_windows = number(&value)?,
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
             "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
+            "--head-margin" => {
+                uor_r4_float_train::in_space_long::set_head_margin(f64::from(number(&value)? as f32))
+            }
             "--tail-weight" => {
                 uor_r4_float_train::in_space_long::set_tail_weight(f64::from(number(&value)? as f32))
             }

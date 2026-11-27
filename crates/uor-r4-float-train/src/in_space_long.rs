@@ -2077,7 +2077,10 @@ fn rival_hinge(rival: &Tensor, target: &Tensor, cell: bool) -> Result<Tensor> {
     // The margin must be in the score's units: the score is `-mean|q - v|` over `width` lanes, so a
     // margin of 1.0 asks for a separation 512 times the per-lane gradient and can never saturate.
     // `--token-margin` sets it to a reachable fraction of the score (codex-50).
-    let margin = TOKEN_MARGIN.with(|cell| cell.get());
+    rival_hinge_at(rival, target, cell, TOKEN_MARGIN.with(|cell| cell.get()))
+}
+
+fn rival_hinge_at(rival: &Tensor, target: &Tensor, cell: bool, margin: f64) -> Result<Tensor> {
     if cell {
         Ok(hinge(&rival.max_keepdim(1)?, target, margin)?.mean_all()?)
     } else {
@@ -2118,6 +2121,18 @@ pub fn set_tail_weight(w: f64) {
 
 fn tail_weight() -> f64 {
     TAIL_WEIGHT.with(std::cell::Cell::get)
+}
+
+/// The head term's margin: `--head-margin` when set, else the token margin.
+pub fn set_head_margin(m: f64) {
+    HEAD_MARGIN.with(|cell| cell.set(m.max(0.0)));
+}
+
+fn head_margin() -> f64 {
+    match HEAD_MARGIN.with(std::cell::Cell::get) {
+        m if m > 0.0 => m,
+        _ => TOKEN_MARGIN.with(|cell| cell.get()),
+    }
 }
 
 fn nearest_loss(model: &StackModel, query: &Tensor, targets: &[u32], cell: bool) -> Result<Tensor> {
@@ -2195,7 +2210,7 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
     let tail = rival_hinge(&rival, &target_score, cell)?;
     let w = tail_weight();
     let loss = if w > 0.0 && !cell {
-        let head = rival_hinge(&rival, &target_score, true)?;
+        let head = rival_hinge_at(&rival, &target_score, true, head_margin())?;
         head.add(&tail.affine(w, 0.0)?)?
     } else {
         tail
@@ -2211,6 +2226,8 @@ thread_local! {
     /// Weight of the wide tail term when the head term is present. Zero keeps the historical
     /// objective (a mean hinge over `RIVALS` alone).
     static TAIL_WEIGHT: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+    /// The head term's own margin. Zero means "the token margin", so nothing changes unless set.
+    static HEAD_MARGIN: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
