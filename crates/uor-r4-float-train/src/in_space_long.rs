@@ -3010,6 +3010,11 @@ pub struct NearestReading {
     /// likelihood, can be compared against a published dense model's *true* bits per token, and a
     /// bound that is already worse than another model's truth settles the comparison (codex-57).
     pub rank_bits: f64,
+    /// Rows whose dense argmin (the exact full-vocabulary answer) is among the reader's candidates.
+    #[serde(default)]
+    pub recall_hits: usize,
+    #[serde(default)]
+    pub recall_rows: usize,
     /// The rows the rank sum covers.
     pub rank_rows: usize,
     /// Reply rows that copy the prompt ([`copies_prompt`]): the reply's previous token and its
@@ -3085,6 +3090,8 @@ thread_local! {
     /// `(sum, rows)` of `log2(rank + 1)` accumulated by [`row_picks`] for the reading that started
     /// it: `nearest_reading` resets it before the pass and reads it back after.
     static RANK_BITS: std::cell::Cell<(f64, usize)> = const { std::cell::Cell::new((0.0, 0)) };
+    /// (rows, hits): the dense argmin is among the reader's candidates.
+    static SERVED_RECALL: std::cell::Cell<(usize, usize)> = const { std::cell::Cell::new((0, 0)) };
 }
 
 fn nearest_reading(
@@ -3096,6 +3103,7 @@ fn nearest_reading(
     served: bool,
 ) -> Result<(NearestReading, WriterReading)> {
     RANK_BITS.set((0.0, 0));
+    SERVED_RECALL.set((0, 0));
     let (mut all_queries, mut opening_queries) = (Vec::new(), Vec::new());
     let picks = row_picks(
         model,
@@ -3118,6 +3126,9 @@ fn nearest_reading(
         },
     )?;
     let (mut reading, written) = fold_picks(&picks);
+    let (recall_rows, recall_hits) = SERVED_RECALL.get();
+    reading.recall_rows = recall_rows;
+    reading.recall_hits = recall_hits;
     let (bits_sum, bits_rows) = RANK_BITS.get();
     if bits_rows > 0 {
         reading.rank_bits = bits_sum / bits_rows as f64;
@@ -3282,6 +3293,26 @@ fn row_picks(
             };
             let scores = nearest_scores(&query, &table)?;
             let best = scores.argmax(1)?.to_vec1::<u32>()?;
+            // Recall of the exact answer inside the reader's candidate set, over the rows the dense
+            // scores just ranked. A reader that cannot hold the answer scores zero here however good
+            // the model is.
+            {
+                let served = model.native_vector_writer()?.candidates(&query.detach())?;
+                let ids = served.token_ids().to_vec2::<u32>()?;
+                let valid = served.valid().to_vec2::<u8>()?;
+                let mut hits = 0usize;
+                for (row, &answer) in best.iter().enumerate() {
+                    if ids[row]
+                        .iter()
+                        .zip(valid[row].iter())
+                        .any(|(&id, &ok)| ok != 0 && id == answer)
+                    {
+                        hits += 1;
+                    }
+                }
+                let (rows, held) = SERVED_RECALL.get();
+                SERVED_RECALL.set((rows + best.len(), held + hits));
+            }
             // The target's rank under the same metric as `nearest`, as a rank-code length
             // (codex-57): one pass over the scores this eval already computed, so bits per token
             // costs nothing extra, and reproducing `nearest` from it is the instrument's check.
@@ -16660,6 +16691,19 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
             && config.harmonic_band == 0
     );
 
+    // The contract in one line: what is trained, what is graded, what is served. The reader was
+    // measured with a spec built from a constant while the head was trained with another, and that
+    // mismatch was invisible for the whole project.
+    println!(
+        "[in-space] contract: objective {:?}, cells {}, keep {}, address {}, score {}, degree {}, metric served+dense",
+        config.objective,
+        crate::native_vector_writer::writer_cells_name(),
+        crate::native_vector_writer::readout_keep(config.kept_cells),
+        config.writer_address.as_deref().unwrap_or("ports"),
+        crate::native_vector_writer::writer_score_name(),
+        crate::native_vector_writer::writer_score_degree()
+    );
+
     arms::set_fbs_arm(Some(config.fbs_arm));
     crate::geometric_stack::set_retention_rates(config.retain_rates);
     crate::geometric_stack::set_folded_scores(config.fold_scores);
@@ -16958,7 +17002,7 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
         };
         append_line(&progress, &serde_json::to_string(&point)?)?;
         println!(
-            "[in-space] step {} epoch {:.2} train_loss {} dev top-1 {}/{} nearest {} (openings {}/{}, commonest {}) top-8 {} admitted {} bits {:.4} dev_loss {:.5} (token {:.5} address {:.5}) train {:.0}s",
+            "[in-space] step {} epoch {:.2} train_loss {} dev top-1 {}/{} nearest {} (openings {}/{}, commonest {}) top-8 {} admitted {} bits {:.4} recall {}/{} dev_loss {:.5} (token {:.5} address {:.5}) train {:.0}s",
             step,
             point.epoch,
             train_loss_mean.map_or("-".to_owned(), |v| format!("{v:.5}")),
@@ -16971,6 +17015,8 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
             dev.top8_hits,
             dev.admitted_target_hits,
             nearest.rank_bits,
+            nearest.recall_hits,
+            nearest.recall_rows,
             dev_loss,
             dev.token_margin,
             dev.address_margin,

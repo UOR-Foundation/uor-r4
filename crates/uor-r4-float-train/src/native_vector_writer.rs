@@ -83,6 +83,40 @@ pub enum Cells {
     All,
 }
 
+static READOUT_KEEP: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// The number of cells the reader visits, shared by the model's head and the panel's writer. Zero
+/// means "the spec's own count": before this the eval built its `WriterSpec` from a constant, so
+/// `--kept-cells` changed the trained head and never the reader being measured.
+pub fn set_readout_keep(cells: usize) {
+    READOUT_KEEP.store(cells, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn readout_keep(default: usize) -> usize {
+    match READOUT_KEEP.load(std::sync::atomic::Ordering::Relaxed) {
+        0 => default,
+        n => n,
+    }
+}
+
+/// The reader's cell partition, for the startup contract line.
+pub fn writer_cells_name() -> &'static str {
+    match writer_cells() {
+        Cells::Identity => "identity",
+        Cells::Geometric => "geometric",
+        Cells::All => "all",
+    }
+}
+
+/// The reader's score, for the startup contract line.
+pub fn writer_score_name() -> &'static str {
+    if writer_kernel().is_some() { "kernel" } else { "l1" }
+}
+
+pub fn writer_score_degree() -> usize {
+    writer_kernel().unwrap_or(0)
+}
+
 thread_local! {
     /// 0 = the historical negative mean L1 displacement; 1 = the mixer's zonal kernel on the dot
     /// product. One flag switches addressing, candidate scoring and the margin together, so a run

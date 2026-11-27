@@ -1245,6 +1245,7 @@ fn main() -> Result<()> {
     uor_r4_float_train::harmonic_mix::set_harmonic_band(config.harmonic_band);
     uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
     uor_r4_float_train::harmonic_mix::set_harmonic_sh(config.harmonic_sh);
+    uor_r4_float_train::native_vector_writer::set_readout_keep(config.kept_cells);
     uor_r4_float_train::native_vector_writer::set_writer_cells(match config.writer_cells {
         1 => uor_r4_float_train::native_vector_writer::Cells::Geometric,
         2 => uor_r4_float_train::native_vector_writer::Cells::All,

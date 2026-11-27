@@ -2382,7 +2382,7 @@ pub fn write_q12_rows(model: &StackModel, queries: &[f32]) -> Result<Vec<u32>> {
     let spec = WriterSpec {
         vocabulary: model.config.vocab_size,
         width,
-        kept_cells: SHEET_KEPT_CELLS,
+        kept_cells: crate::native_vector_writer::readout_keep(SHEET_KEPT_CELLS),
     };
     let table = model
         .variables()
@@ -2413,7 +2413,7 @@ fn score_dev_panel(
     let spec = WriterSpec {
         vocabulary: model.config.vocab_size,
         width: model.config.width,
-        kept_cells: SHEET_KEPT_CELLS,
+        kept_cells: crate::native_vector_writer::readout_keep(SHEET_KEPT_CELLS),
     };
     let table_tensor = model
         .variables()
@@ -2982,7 +2982,7 @@ pub fn admission_dev_panel(
     let spec = WriterSpec {
         vocabulary: model.config.vocab_size,
         width: model.config.width,
-        kept_cells: SHEET_KEPT_CELLS,
+        kept_cells: crate::native_vector_writer::readout_keep(SHEET_KEPT_CELLS),
     };
     let table = model
         .variables()
