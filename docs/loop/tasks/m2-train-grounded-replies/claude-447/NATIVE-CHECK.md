@@ -9553,3 +9553,138 @@ What the read decides, judged on the main read on blind s (the 313 and the
 - A variant (gt1, ge4, W 4) that passes where the main read does not is
   named as a candidate for the next plan's sheet, never as this read's
   result.
+
+### Result (2026-11-27)
+
+Plan `0e6485fe1d4a`. wick host, `runs/c447/kindcon`, run script
+`kindcon-run.sh` (68fb1218b112), `kindcon.jq` as committed (fe8a9ba778c6).
+jq over row 172's W 16 and W 4 count reports: no new pass over D87, no
+build, no train, no GPU. Development panels, no bar.
+- The eight outputs took 2.0 s together. Every jq error file is empty, and
+  every input is hashed in `inputs.sha256`.
+- The control holds on all eight outputs. bnone and right repeat row 173
+  prompt by prompt, and at W 16 nq repeats row 173's name-pair read prompt
+  by prompt.
+- ng is among the q4 tokens on every prompt (name absent 0).
+- At W 4, nq on blind s's 313 again gives 145 right and 168 wrong. That is
+  a coincidence of totals: the two reports' hashes differ, and the two
+  reads differ on 120 prompts.
+- The tables are counts read from the outputs. The split by group is a view
+  of the per-prompt outputs, not a new count.
+
+Negatives first:
+
+- **The name contrast does not carry blind s.**
+  - The main read (W 16, at least twice as near) picks the asked statement
+    on 139 of the 313, under nq's 145. It takes the answer on 116, with o
+    78. The bar was 200 and 30.
+  - It picks none on 92.
+  - On the 199 exact it picks the asked statement on 58 and takes the
+    answer on 53, under row 172's 66 and bnone's 73.
+- **No variant carries it either.** Over 1 picks 173 and takes 146 (o
+  125). At least 4 picks 110. W 4 picks 120 on the 313, and on the exact
+  set picks 103 and takes 84 (bar 120).
+- **Job's statement holds no token clearly nearer the job name.**
+  - On the 313, job picks the asked statement on 84 of 256, the other on
+    80, and none on 92.
+  - On 158 of job's 168 misses with an answer, the job statement holds no
+    token with near at least 100 that stands at least twice as near 2997
+    as 2097.
+  - Its wrong picks are won by tokens in the home statement that stand
+    nearer 2997: 388 (5.1 times) on 25, 440 (33.8 times) on 24 and 275 (5.9
+    times) on 21.
+- **Home splits by set.**
+  - On the 313's 57 home prompts the contrast picks the asked statement on
+    55.
+  - On the 199 exact (all home) it picks it on 58. There the asked
+    statement holds a counting token on all 138 misses with an answer, but
+    the job statement holds one nearer 2097: 2175 (14.9 times), 919 (11.1)
+    and 3099 (6.3).
+  - 3099 wins on 26 of those and is the asked statement's best on 23
+    others, so it stands in either statement.
+- **The decision rule fires narrowly.** Its second case asks whether the
+  asked statement holds no counting token on at least half of the misses
+  with an answer.
+  - On the 313 that is 158 of 169. On the 199 exact it is 0 of 138.
+    Together it is 158 of 307, just over half.
+  - The second case holds for job. Home's exact set is the third case.
+- Guesses 3, 4, 6, 7 and 10 failed (below).
+- One contrast rule over the whole TRAIN stream, with windows crossing
+  records, and no test against chance. Ids and counts only.
+
+What each read gives on blind s:
+
+| read | 313: asked statement picked | other | none | a | o | 199 exact: picked | a |
+|---|---|---|---|---|---|---|---|
+| row 172's main (q4 other pairs, over chance) | 201 | 112 | 0 | 162 | 102 | 76 | 66 |
+| nq (row 173: name pairs over chance) | 145 | 168 | 0 | 123 | 144 | 54 | 53 |
+| contrast at least 2, W 16 (main) | 139 | 82 | 92 | 116 | 78 | 58 | 53 |
+| contrast over 1, W 16 | 173 | 140 | 0 | 146 | 125 | 58 | 53 |
+| contrast at least 4, W 16 | 110 | 72 | 131 | 91 | 67 | 58 | 53 |
+| contrast at least 2, W 4 | 120 | 166 | 27 | 103 | 130 | 103 | 84 |
+
+Job's answers by order in the main read: 36 forward and 37 reverse (W 4: 37
+and 30).
+
+The named tokens at W 16 (near each name, and job over home per stand of
+each name, rounded down to the tenth; 2997 stands 98,673 times, 2097
+43,898):
+
+| token | near 2997 | near 2097 | stands | job over home |
+|---|---|---|---|---|
+| 0 | 1,394 | 533 | 519,606 | 1.1 |
+| 1 | 1,381 | 546 | 519,581 | 1.1 |
+| 440 | 1,371 | 18 | 15,556 | 33.8 |
+| 450 | 5,850 | 2,716 | 2,807,824 | 0.9 |
+| 2485 | 81 | 69 | 32,143 | 0.5 |
+| 582 | 161 | 306 | 85,601 | 0.2 |
+| 261 | 22,882 | 12,198 | 11,606,795 | 0.8 |
+| 280 | 4,498 | 2,843 | 4,190,817 | 0.7 |
+| 315 | 12,332 | 11,478 | 9,030,314 | 0.4 |
+| 714 | 1,909 | 1,438 | 2,146,819 | 0.5 |
+| 1146 | 553 | 918 | 391,491 | 0.2 |
+
+On blind same, the W 16 main read picks the asked statement on 246 of the
+313 and takes 197 (o 67). On its 199 exact it picks 118, where nq picked
+17.
+
+Guesses:
+
+1. Instrument: held.
+2. Ids 0 and 1 between two thirds and one and a half times as near job as
+   home at W 16: held (1.1 each), so neither counts.
+3. The main read picks the asked statement on more than nq's 145: failed
+   (139).
+4. At least 205: failed.
+5. The answer on fewer than 200: held (116).
+6. None on at most 60: failed (92).
+7. At least 100 answers on the 199 exact: failed (53).
+8. W 4 picks the asked statement on fewer than W 16: held (120 against
+   139).
+9. Job's orders within two to one wherever job's answer count is at least
+   50: held (36 and 37; W 4 37 and 30).
+10. The asked statement holds a counting token on at least half of the
+    misses with an answer: failed on the 313 (11 of 169) and together (149
+    of 307), held on the 199 exact (138 of 138).
+
+Reading:
+- The contrast does what it was built to do with ids 0 and 1: each stands
+  1.1 times as near job as home, and neither counts.
+- What D87 sets nearer one name than the other does not follow the panel's
+  statements.
+  - Job's statement mostly holds no such token.
+  - Tokens D87 sets far nearer one name stand in the other group's
+    statement: 440 (33.8 times nearer job) in home's, 2175 (14.9 times
+    nearer home) in job's. 3099 stands in either: it wins 26 and is the
+    asked statement's best on 23.
+- Row 171's named job statement tokens stand nearer home's name: 450 at
+  0.9 and 2485 at 0.5. Its home tokens stand nearer their own name: 582
+  about four times, 315 about twice, 261 and 280 under one and a half
+  times. Only 582 and 315 reach the main read's twice.
+- Home on the 313 is the one place the contrast picks well (55 of 57).
+  The same group on the 199 exact picks 58.
+- By the plan's rule (the second case, narrowly), the next is a plan for a
+  count at a wider window (W 64) with the existing binary: a new pass over
+  D87, about a minute, and no build. It can only reach job's misses. Home's
+  exact set, where the nearer tokens stand in the wrong statement, is the
+  third case, which points to TRAIN wording variety.
