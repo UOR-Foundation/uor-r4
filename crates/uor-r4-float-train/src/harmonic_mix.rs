@@ -74,6 +74,26 @@ pub fn harmonic_band() -> usize {
     HARMONIC_BAND.with(Cell::get)
 }
 
+/// The operator the forward will actually run, in the precedence order of its call site. One function,
+/// so extending the operator set cannot leave a stale flag behind in the startup line again.
+pub fn harmonic_mode_name() -> &'static str {
+    if !harmonic_mix_enabled() {
+        "off"
+    } else if harmonic_transport() > 0 {
+        "transport"
+    } else if harmonic_walsh() > 0 {
+        "walsh"
+    } else if harmonic_sh() > 0 {
+        "sh"
+    } else if harmonic_taps() > 0 {
+        "taps"
+    } else if harmonic_band() > 0 {
+        "band"
+    } else {
+        "fnet"
+    }
+}
+
 pub fn harmonic_mix_enabled() -> bool {
     HARMONIC_MIX_ON.with(Cell::get)
 }
