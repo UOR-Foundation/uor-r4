@@ -7192,3 +7192,134 @@ Reading:
   row is already 4008 distinct rows over 4096 tokens. So the set nears the
   value list itself, and o, which shares that list, will stay. The next
   count must keep o's tally beside the reach.
+
+## The class read with three key blocks: plan and expectations (2026-11-27)
+
+After the owner's "Plan three-block count", following row 166. Written and
+committed before any count on wick.
+
+Row 166 found the fixed class read (3 back, blocks 1 and 3, every behind)
+mostly taking a word that only shares a value's class. This count gives the
+class more blocks and sorts what the read takes, as row 166 did.
+
+Checked before this plan (key structure, ids only): the key's blocks are not
+independent. For each block choice, the 18 values fall in some number of
+classes, and other tokens of the 4096 share those classes:
+
+| blocks | value classes | other tokens in them | classes in the vocabulary |
+|---|---|---|---|
+| 1 3 (row 166) | 15 | 226 | 256 |
+| 0 1 2 | 17 | 242 | 340 |
+| 0 1 3 | 18 | 5 | 3945 |
+| 0 2 3 | 18 | 5 | 3950 |
+| 1 2 3 | 15 | 203 | 338 |
+| 0 1 2 3 | 18 | 2 | 4008 |
+
+So blocks 0 1 3 and 0 2 3 make each value nearly its own class: the set
+nears the value list itself. Blocks 0 1 2 and 1 2 3 stay about as coarse as
+two blocks.
+
+The count:
+- **The read:** row 166's, with each of the six block choices above.
+- **The sets:** k8, kall and kown, built as in row 165 (the prompt's item
+  left out).
+- **The sorting:** row 166's categories, a, o, s, x, v, w and none, and its
+  places relative to the answer's stand.
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- The anchor (3 back) and side (every behind) are row 164's pick, made with
+  the answer's own class. Another anchor may suit a set that nears the
+  value list; that is not counted.
+- With three or four blocks, a class is nearly a token. A slot holding such
+  a set holds a short value list, not a geometric region.
+- The sets come from the panel's other items, not TRAIN's rows. o, s and x
+  are named by how the ids relate, not by reading the statements.
+- Stands found by token equality. Development panels read many times,
+  same-lab work, no bar. Ids and counts only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinthree1`:
+- Panels, prompt sets and key as rows 163 to 166.
+- `kinthree1.jq` (below), with `R=16`, on each panel for each set: four
+  outputs.
+
+```jq
+# claude-447: the fixed class read (3 back, every behind) with classes of two blocks (1 3), three blocks (0 1 2, 0 1 3, 0 2 3, 1 2 3) or all four, and the set k8, kall or kown (as kinset1). For each prompt $ix of one panel (input), the token it takes, sorted as in kinnear1: a, o, s, x, v, w, none; and where it stands against the answer's nearest place behind a stand. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach
+| def ckey($tok; $c): reduce $c[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def blocks: [[1,3],[0,1,2],[0,1,3],[0,2,3],[1,2,3],[0,1,2,3]];
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | ($start - 4) as $a
+   | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+   | ([$stands[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+        | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+   | {i: $i, g: $id[-1], o: $id[-2], answer_behind: ($ans != null),
+      reads: [blocks[] as $c | ($c|map(tostring)|join("")) as $cn
+        | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.; $c)] | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | map(.k)) as $ranked
+        | ckey($w; $c) as $wk | [$t[] | ckey(.; $c)] as $tk
+        | [["k8", $ranked[0:8]], ["kall", $ranked], ["kown", [$wk]]][]
+        | .[0] as $name | ((.[1] | map({(tostring): true}) | add) // {}) as $has
+        | ([$stands[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+            | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+        | {blocks: $cn, size: $name, covered: ($has[$wk|tostring] // false),
+           cat: (if $ch == null then "none" else $t[$ch.k] as $tok
+                 | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+                   elif $isval[$tok|tostring] then "v" else "w" end end),
+           rel: (if $ch == null then "none" elif $t[$ch.k] == $w then "right" elif $ans == null then "answer not behind"
+                 elif $ch.s == $ans.s then "same stand, nearer" elif $ch.d < $ans.d then "other stand, nearer"
+                 else "other stand, tie" end)}]}]
+| . as $pp
+| {prompts: length, by_group: tally(.g), answer_behind: tally("\(.g) \(.answer_behind)"),
+   by_read: ([$pp[] | .g as $g | .o as $ord | .reads[] | . + {g: $g, ord: $ord, key: "\(.blocks) \(.size)"}]
+     | group_by(.key)
+     | map({(.[0].key): {cat: tally("\(.g) \(.cat)"), rel: tally("\(.g) \(.rel)"), covered: tally("\(.g) \(.covered)"),
+                         a_by_order: (map(select(.cat == "a")) | tally("\(.g) \(.ord)"))}}) | add),
+   per_prompt: $pp}
+```
+
+Checks before this plan:
+- On row 166's two hand-built panels, the blocks 1 3 reads match
+  `kinnear1.jq`'s, prompt by prompt.
+- On a third panel, a non-value token shares a value's class in blocks 1 and
+  3 but not in block 0. Blocks 1 3 and 1 2 3 take it (w); the choices with
+  block 0 take the answer.
+
+Expectations, my guesses:
+
+1. Control: blocks 1 3 repeat row 166 on blind s's 313: at kall a 56, o 49,
+   v 10, w 198; k8 a 55; kown a 301 (9 in 10). If this fails, nothing else
+   is quoted.
+2. With blocks 0 1 3 or 0 2 3 at kall, w takes at most 10 of blind s's 313
+   (8 in 10).
+3. The better of those two at kall reaches at least 150 of blind s's 313 (4
+   in 10).
+4. In that read, o is the largest wrong category (7 in 10).
+5. All four blocks at kall reach within 5 of that read (8 in 10).
+6. For job, that read reaches each statement order within two to one of
+   the other on blind s (7 in 10).
+
+What the count decides:
+- **Some read with a set of 8 or fewer reaches at least 200 of blind s's
+  313, with job's orders within two to one.** Next is a build plan for that
+  read, with a sheet, a non-author FIT, a GPU train on wick, and the owner's
+  word before the build.
+- **o is the largest wrong category and no read reaches 200.** The set
+  cannot tell the asked group's value from the other's, since both come from
+  one list. Next is a count of the read also bound to the word just before
+  the value (the pointer's `before` field). It asks whether that word
+  differs between the answer and o.
+- **s, x or v is the largest.** The read takes a value of the wrong
+  statement. Next is a count of a read whose stand must also follow the
+  question's name, as a second anchor.
