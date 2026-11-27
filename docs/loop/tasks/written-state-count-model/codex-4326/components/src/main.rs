@@ -7,6 +7,8 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::Path;
 
+mod geometry;
+
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 const WORDS: usize = 4096;
@@ -264,8 +266,14 @@ fn reconstruct(source: &Path, dest: &Path) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    let [source, dest] = args.as_slice() else {
-        return Err("usage: release-component-accounting FIT_INPUT NEW_COMPONENT_STATE_DIR".into());
-    };
-    reconstruct(Path::new(source), Path::new(dest))
+    match args.as_slice() {
+        [source, dest] => reconstruct(Path::new(source), Path::new(dest)),
+        [mode, prior, roots, components, dest] if mode == "geometry" => geometry::run(
+            Path::new(prior),
+            Path::new(roots),
+            Path::new(components),
+            Path::new(dest),
+        ),
+        _ => Err("usage: release-component-accounting FIT_INPUT NEW_COMPONENT_STATE_DIR | geometry PRIOR_RUN ROOTS COMPONENT_STATE_DIR NEW_GEOMETRY_DIR".into()),
+    }
 }
