@@ -1,5 +1,5 @@
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::Path;
@@ -134,14 +134,45 @@ fn slide(prefix: &mut Vec<u32>, token: u32) {
 }
 
 // Ordinary clean-room client replay of recorded, preselected device witnesses.
-fn replay(artifact: &str, witness_file: &str) -> Result<(), String> {
+fn replay(artifact: &str, witness_file: &str, prompts: &str, replies: &str) -> Result<(), String> {
     let bytes = fs::read(artifact).map_err(|e| e.to_string())?;
     let (_, client) = d11::artifact::ArtifactTables::from_bytes(&bytes)?;
     let rows: Vec<Witness> = read_rows(witness_file)?;
-    if rows.is_empty() {
-        return Err("no parity witnesses".into());
+    let prompts = check_set(prompts)?;
+    let generated: Vec<Reply> = read_rows(replies)?;
+    let by_id: BTreeMap<_, _> = generated.iter().map(|r| (&r.id, &r.tokens)).collect();
+    if by_id.len() != prompts.len() || generated.len() != prompts.len() {
+        return Err("incomplete reply roster".into());
+    }
+    let mut planned = BTreeMap::new();
+    for domain in ["conversation", "open", "prose", "recall"] {
+        let mut candidates: Vec<_> = prompts.iter().filter(|p| p.domain == domain).collect();
+        candidates.sort_by(|a, b| a.id.cmp(&b.id));
+        for p in [candidates[0], candidates[candidates.len() - 1]] {
+            let tokens = by_id.get(&p.id).ok_or("missing anchor reply")?;
+            if tokens.is_empty()
+                || tokens.len() > p.cap
+                || tokens
+                    .iter()
+                    .position(|&t| t == EOS)
+                    .map_or(tokens.len() != p.cap, |i| i + 1 != tokens.len())
+            {
+                return Err("invalid anchor completion".into());
+            }
+            let mut prefix = p.prefix.clone();
+            for (offset, &token) in tokens.iter().enumerate() {
+                planned.insert((p.id.as_str(), offset), (prefix.clone(), token));
+                slide(&mut prefix, token);
+            }
+        }
     }
     for w in &rows {
+        let (prefix, token) = planned
+            .remove(&(w.id.as_str(), w.offset))
+            .ok_or("unexpected or duplicate witness")?;
+        if prefix != w.prefix || token != w.prediction {
+            return Err("witness differs from anonymous rollout".into());
+        }
         let observed = client
             .evaluate_prefix_traced(&w.prefix)
             .map_err(|e| e.to_string())?;
@@ -176,6 +207,9 @@ fn replay(artifact: &str, witness_file: &str) -> Result<(), String> {
             ));
         }
     }
+    if !planned.is_empty() {
+        return Err("missing registered cold trajectory steps".into());
+    }
     println!(
         "{}",
         serde_json::json!({"checks":rows.len(),"read_vector":true,"admitted_cells":true,
@@ -188,7 +222,7 @@ fn replay(artifact: &str, witness_file: &str) -> Result<(), String> {
 fn run(args: &[String]) -> Result<(), String> {
     match args {
         [op, file] if op == "check-prompts" => { println!("{}", check_set(file)?.len()); Ok(()) }
-        [op, artifact, witnesses] if op == "replay" => replay(artifact, witnesses),
+        [op, artifact, witnesses, prompts, replies] if op == "replay" => replay(artifact, witnesses, prompts, replies),
         #[cfg(feature = "cuda")]
         [op, artifact, opaque_arm, input, out] if op == "generate" || op == "teacher" => {
             if !hex_id(opaque_arm) { return Err("require an opaque arm identifier".into()); }

@@ -18,6 +18,7 @@ trap on_exit EXIT
 export CUDA_DISABLE_PTX_JIT=1
 test "$(sha256sum "$go" | cut -d' ' -f1)" = "$go_sha"
 jq -e '.authorized and .fit_verdict=="TEST FITNESS: FIT"' "$go" >/dev/null
+test "$(sha256sum approved-files.sha256 | cut -d' ' -f1)" = "$(jq -er .approved_files_sha256 "$go")"
 sha256sum -c approved-files.sha256
 test "$(sha256sum "$key" | cut -d' ' -f1)" = "$(jq -er .blind_mapping_sha256 "$go")"
 date -u +%FT%TZ > "$out/started"

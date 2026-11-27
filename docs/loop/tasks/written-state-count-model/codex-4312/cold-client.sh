@@ -15,7 +15,7 @@ for arm in reasoning-first answer-first; do
     artifact="$run/train/$arm/artifact.d11"
     source="$run/generate-$code"
     mkdir "$out/$arm"
-    "$evaluator" replay "$artifact" "$source/witnesses.jsonl" > "$out/$arm/readback.json"
+    "$evaluator" replay "$artifact" "$source/witnesses.jsonl" "$prompts" "$source/replies.jsonl" > "$out/$arm/readback.json"
     jq -rcs 'group_by(.domain)[]|sort_by(.id)|[first,last][]|[.id,(.prefix|join(","))]|@tsv' "$prompts" |
         while IFS=$'\t' read -r id prefix; do
             expected=$(jq -rc --arg id "$id" 'select(.id==$id)|.tokens' "$source/replies.jsonl")
