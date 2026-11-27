@@ -27,7 +27,7 @@ Every input digest is verified before computation; any mismatch halts with a non
 |---|---|---:|---|
 | Base D11 trunk (`seed1`) | `/home/callard/uor-codex/20261118-diagnostics/inputs/seed1.d11` | `86,536,132` | `04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c147d` |
 | Bound trunk tokenizer | `/home/callard/uor-codex/20261118-diagnostics/inputs/tokenizer.json` | `265,393` | `a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377` |
-| `A1s` fit manifest | `/mnt/plexpool/uor-r4-corpus/runs/20261125-antigravity-uorknc03/gate5-eval/fit/identity/a1s.manifest.json` | `1,004` (verified at pack) | `26f8f2225a8a0735400a647e37f2f97d86cde9f2de8d847ef791469a6d6b02ec` |
+| `A1s` fit manifest | `/mnt/plexpool/uor-r4-corpus/runs/20261125-antigravity-uorknc03/gate5-eval/fit/identity/a1s.manifest.json` | `2,523` | `26f8f2225a8a0735400a647e37f2f97d86cde9f2de8d847ef791469a6d6b02ec` |
 | `A1s` Pick weights (`UORS5W02`) | `/mnt/plexpool/uor-r4-corpus/runs/20261125-antigravity-uorknc03/gate5-eval/fit/identity/a1s.weights` | `98,604` | `e2fbf41d38d9dbe3449cdbb85c8bd335c5ee1f803e35bc7993070d65c0d33293` |
 | Full-`C` count trie (`UORKNC03`) | `/mnt/plexpool/uor-r4-corpus/runs/20261125-antigravity-uorknc03/gate3-fullc/full-c.v3` | `3,804,378,885` | `75ccb234e669cb6b707ffe4091822a91a225e0875a0e99edf9f21f8f2ec3f233` |
 | `S3` Golden-Shell (`UORS3T02`) | `/mnt/plexpool/uor-r4-corpus/runs/20261125-antigravity-p2-fallback-devtune/tables/golden_shell.uors3t02` | `99,999,994` | `e4c4d1a8c571828221271c76f9062c05e87d0a7f3cc4e1922ff62dd1d8b2c42c` |

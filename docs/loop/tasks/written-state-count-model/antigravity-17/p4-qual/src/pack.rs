@@ -22,7 +22,7 @@ pub const PIN_S2_S01: &str = "85307b88f6bbc43d57fe8fe896789f9c8ea97e8e25bc24b074
 pub const PIN_S2_ERRS: &str = "8c97d916e7fef4a54b547389a61caf8f68124fb0a2f7cafa44823725fc032a10";
 pub const PIN_S4: &str = "cd0e43859bcd72acfa08342d7ff08a0827c582c4cd8e1592218e6ca4c43f8771";
 pub const PIN_S6: &str = "5783ba3b8b03cb4e9c35ed335b89c8ff36797175e9e1b8d9db40ddfd64f46a2d";
-pub const PIN_C_SHA: &str = "cd3adfe938e3d9ee6cf3be92266810d57c5cb943568aa27d4d9a3e5e606b7f09";
+pub const PIN_C_SHA: &str = "cd3adfe949ee34a62bc8d5e48592e091fcece796618d7910d1667d014a4bae2a";
 
 pub const MAX_DEPLOYED_BYTES: u64 = 4_000_000_000;
 

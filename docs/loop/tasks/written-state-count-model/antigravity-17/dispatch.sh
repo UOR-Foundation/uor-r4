@@ -169,19 +169,25 @@ echo "=== Gate 4: Bar A (chat-v0-p2 heldout.u16) GPU PRLL scoring ==="
     --out "$OUT_DIR/evidence/bar_a_report.json"
 
 echo "=== Cross-check cubin_sha256 & pass flags across all Gate 1-4 evidence ==="
-python3 - "$CUBIN_SHA" "$OUT_DIR/evidence" <<'PY'
-import json, os, sys
-cubin_sha, ev_dir = sys.argv[1:3]
+python3 - "$CUBIN_SHA" "$OUT_DIR" <<'PY'
+import hashlib, json, os, sys
+cubin_sha, out_dir = sys.argv[1:3]
+ev_dir = os.path.join(out_dir, "evidence")
 g1 = json.load(open(os.path.join(ev_dir, "gate1_audit.json")))
 g2 = json.load(open(os.path.join(ev_dir, "finite.json")))
 g3p = json.load(open(os.path.join(ev_dir, "pack_manifest.json")))
 g3f = json.load(open(os.path.join(ev_dir, "parity_fixture_summary.json")))
 g4 = json.load(open(os.path.join(ev_dir, "bar_a_report.json")))
 
+fix_sha = hashlib.sha256(open(os.path.join(out_dir, "artifacts", "cuda_parity_96.json"), "rb").read()).hexdigest()
 assert g1["pass"] is True and g1["cubin_sha256"] == cubin_sha
 assert g2["pass"] is True and g2["cubin_sha256"] == cubin_sha
 assert g3p["within_4gb_cap"] is True
 assert g3f["pass"] is True and g3f["cubin_sha256"] == cubin_sha
+assert g3f["prompt_count"] >= 64
+assert g3f["wick_cuda_vs_cpu_step_diffs"] == 0
+assert g3f["wick_cuda_vs_cpu_score_word_diffs"] == 0
+assert g3f["fixture_sha256"] == fix_sha
 assert g4["cubin_sha256"] == cubin_sha
 assert g4["determinism_repeat_diffs"] == 0
 assert g4["cpu_spot_checks"]["diffs"] == 0
