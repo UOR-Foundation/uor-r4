@@ -6919,3 +6919,84 @@ What the count decides:
   where they stand, and whether they are the other person's value.
 - **Cover is low** (guess 2 fails, kall reaches). The cut to 8 is the limit.
   Next is a count of a set kept per anchor word rather than per group.
+
+### Result (2026-11-27)
+
+Plan `651e034d711e`. wick host, jq only, `runs/c447/kinset1`, programs
+as committed (`kinset1.jq` 268cb3dac510, `kinrank2.jq` 2a1f1d64cda0). No
+build, no train, no GPU. Development panels, no bar.
+
+Negatives first:
+
+- **A set built without the answer reads the value far less often than
+  the answer's own class.** On blind s's 313, the fixed read (3 back,
+  blocks 1 and 3, every behind) reaches 301 with the answer's class (kown),
+  but 56 with the top class (k1), 65 with k2, 71 with k4, 55 with k8 and 56
+  with every class (kall).
+- **Guesses 2, 3, 4 and 6 failed.**
+- **Another set-class token stands nearer than the answer, more often as
+  the set grows.** The fixed read reaches 56 of the 57 prompts its k1 set
+  covers, 65 of 95 at k2, 71 of 126 at k4, 55 of 126 at k8, and 56 of 313
+  at kall.
+- **Leaving out the prompt's item demotes its class at the tie line.**
+  - Counted after the plan, ids only: each group's values fall in 15
+    classes of blocks 1 and 3, holding 12, 8, 6, 5, 5, 4, 4, 4, 4 and
+    six × 2 items.
+  - Left out, a 5- or 4-item class drops behind the classes it tied with,
+    since ties go to the lower class.
+  - So k4 and k8 cover the same 26 of 64 items a group: the classes of 12,
+    8 and 6 items.
+  - This is the panel's flat spread meeting the tie rule. A set from
+    TRAIN's own counts would draw the line elsewhere; that is not counted.
+- **The home and job values fall in the same 15 classes with the same item
+  counts** (counted after the plan). So a job set holds every home value's
+  class, and a set cannot tell the two apart.
+- **"most" for the every-either kind picks wording-word anchors again**
+  (7, 8 or 11 back): for example kall, 240 on blind same and 2 on blind s.
+- Stands found by token equality. Ids and counts only.
+
+Cover in blocks 1 and 3 (blind s 313 / blind s 199, the same on blind
+same): k1 57 / 39, k2 95 / 65, k4 126 / 82, k8 126 / 82, kall 313 / 199,
+kown 313 / 199.
+
+Reach on blind s's 313 (home + job), the 199 exact on blind s in brackets:
+
+| set | fixed, every behind | most, every behind | both, every either (upper bound) | any read, every behind | any read, every either |
+|---|---|---|---|---|---|
+| k1 | 56 (39) | 57 (39) | 57 (38) | 60 | 82 |
+| k2 | 65 (46) | 71 (49) | 64 (47) | 83 | 123 |
+| k4 | 71 (45) | 81 (51) | 69 (45) | 110 | 138 |
+| k8 | 55 (37) | 87 (50) | 47 (37) | 123 | 128 |
+| kall | 56 (32) | 60 (32) | 52 (32) | 81 | 163 |
+| kown, control | 301 (192) | 301 (192) | 271 (168) | 308 | 313 |
+
+Guesses:
+
+1. Control, kown repeats row 164 (fixed 303 / 301 / 192 / 193; every
+   either reaches 313 / 313 / 199 / 199): held.
+2. The k8 set covers at least 180 of blind s's 313: failed (126).
+3. The fixed read at k8 reaches at least 4 in 5 of the blind-s misses its
+   set covers: failed (55 of 126).
+4. The fixed read at kall reaches at least 250 of blind s's 313: failed
+   (56).
+5. For job, the fixed read at k8 reaches each order within two to one:
+   held (22 / 24).
+6. The fixed read at k8 reaches at least 140 of blind s's 199: failed (37).
+
+Reading:
+- No one read with a set of 8 or fewer reaches 200 of blind s's 313; the
+  best is 87 ("most", every behind, k8). The "any read" columns let each
+  prompt take its own read, so they are upper bounds, and they reach 138 at
+  most. By the plan's rule, nothing is built.
+- Both failure branches showed. At k8 the cover is cut by the tie line
+  (126). At kall the cover is whole, but the read reaches 56. The plan's
+  rule for that branch is a count of the tokens that stand nearer than the
+  answer.
+- Statement order is not the trouble here: job's orders stay even at every
+  size (k8: 22 / 24).
+- That the home and job values share one class table names a first suspect
+  for the nearer token: the same person's value for the other group. The
+  next count, for the fixed read at kall, sorts each nearer token as:
+  - the same person's other-group value;
+  - another person's same-group value;
+  - or any other word, by its distance from the stand.
