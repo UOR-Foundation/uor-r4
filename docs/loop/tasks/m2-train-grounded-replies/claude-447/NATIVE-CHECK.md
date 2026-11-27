@@ -5218,3 +5218,49 @@ So the order-free train's few losses depend on the stream, and the
 carry rules, which change only the place an id is read from, recover
 the seed-1 pair and nothing on seed 2. Closing the order-free gap on
 both seeds needs the lost places read on seed 2 first.
+
+## Which prompts the seed-2 order-free reader loses: plan and expectations (2026-11-27)
+
+After the owner's "Trace lost prompts". Written and committed before
+any trace on wick. No source change, no build, no train, no GPU.
+
+Negatives first:
+
+- Nothing is measured.
+- A trace says where a reply first leaves the reference and which slot
+  named the wrong id there, not why the order-free train left that
+  slot ahead; the train's counts are not read.
+- One seed (seed 2 only), development panels read many times,
+  same-lab work. Ids and counts only; no prompt text leaves wick.
+
+Plan, wick host, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v114` 952923480247 as built. Two seed-2
+readers: in-order `n2rf1` (`seed2/n2rf1.uorrdr`, 87d0f929e5ec) and
+order-free `readfree4` (`s2carry1/n2rf1-readfree4.uorrdr`,
+41f976f155a7). Three panels: blind same, blind s, blind stated
+swapped. The method is row 146's, with its two jq programs copied
+unchanged from `runs/c447/settled1`:
+
+1. `slot-trace` of each reader on each panel.
+2. By prompt: exact in both, lost, gained, exact in neither; for the
+   lost, the place the reply departs, the slot and row that named the
+   wrong id, and whether the wanted id stands in the prompt and which
+   slots name it.
+3. The in-order reader traced again with the control place set to the
+   place most lost replies depart at, to read which slot names the
+   right id there.
+4. The lost prompt indexes compared across the three panels.
+
+Expectations, my guesses:
+
+1. The trace's exact counts equal the GPU read's: in-order 512, 199,
+   512; order-free 510, 197, 510 (9 in 10).
+2. No prompt is gained on any of the three (8 in 10).
+3. Blind same and blind stated lose the same two prompt indexes (6 in
+   10).
+4. Every lost reply departs at the fourth id, place 3 (6 in 10).
+5. The order-free reader names the wrong id by a pointer slot in every
+   lost reply (5 in 10).
+6. Blind s loses the same two indexes as blind same (4 in 10).
+
+If 1 fails for a reader on a panel, nothing from that trace is quoted.
