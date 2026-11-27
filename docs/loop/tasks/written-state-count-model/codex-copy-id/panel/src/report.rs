@@ -238,6 +238,13 @@ fn validate_event(event: &Event, prefix: &[u32]) -> Result<()> {
             && event.source_id.is_none_or(|id| id < 4096),
         "writer token outside vocabulary",
     )?;
+    require(
+        event.read_pos.is_none_or(|pos| pos < prefix.len())
+            && event
+                .source_id
+                .is_none_or(|id| event.claim_pos.and_then(|pos| prefix.get(pos)) == Some(&id)),
+        "recorded reader or claimed token differs from the causal prefix",
+    )?;
     if let Some((pos, id)) = event.causal_successor {
         require(
             prefix.get(pos) == Some(&id),
@@ -382,6 +389,7 @@ fn bind(
                 && Some(other) != row.gold_pos
                 && bad.read_pos == row.gold_pos
                 && bad.claim_pos == Some(other)
+                && bad.source_id == Some(row.target)
                 && bad.gate_id == correct.gate_id
                 && bad.native_proposal == correct.native_proposal,
             "same-ID wrong-occurrence control did not reach its independent witness",
