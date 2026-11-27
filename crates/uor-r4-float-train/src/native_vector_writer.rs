@@ -138,6 +138,8 @@ thread_local! {
     /// `--kept-cells` never reached the readout being measured; this reaches it without touching the
     /// model's head or the serialized spec.
     static WRITER_KEEP: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    /// How many of a cell's own members address it (0 = the centroid).
+    static WRITER_PROBES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
     /// The geometric partition, built once per table: k-means is a host pass and must not run on
     /// every writer construction (the writer is built per forward).
     static GEOMETRIC_IDS: std::cell::RefCell<Option<(u64, u8, Vec<u32>, Vec<u8>)>> =
@@ -219,6 +221,11 @@ fn score_query_against(query: &Tensor, vectors: &Tensor) -> Result<Tensor> {
     // Ranking stays the metric the model was trained under, so serving parity holds. The kernel
     // belongs to the index (which cell a row is sent to), not to the final comparison.
     Ok(query.unsqueeze(1)?.broadcast_sub(vectors)?.abs()?.mean(2)?.neg()?)
+}
+
+/// Address each cell by its best `n` members instead of its centroid.
+pub fn set_writer_probes(n: usize) {
+    WRITER_PROBES.with(|cell| cell.set(n));
 }
 
 /// Override how many cells the reader visits (0 restores the spec's own count).
@@ -832,6 +839,39 @@ impl NativeVectorWriter {
         // cell's centroid over all lanes, instead of two 8D ports against the 16 orbit roots. The
         // ports read 16 of the width's coordinates; the centroid reads all of them, and it is
         // derived from the same table and the same partition.
+        if WRITER_PROBES.with(std::cell::Cell::get) > 0 {
+            // Address a cell by its best few members rather than its centroid. A cell of 32 spread
+            // members has a mean that is far from every one of them, so the centroid ranks the cell
+            // containing the answer too low; the best member is what the ranking will actually use.
+            let per_cell = WRITER_PROBES.with(std::cell::Cell::get).clamp(1, self.slots);
+            let rows = query.dim(0)?;
+            let cols = self.ids.narrow(1, 0, per_cell)?;
+            let ok = self.valid.narrow(1, 0, per_cell)?;
+            let mut parts = Vec::new();
+            let mut start = 0usize;
+            while start < CELLS {
+                // Bound the probe chunk: cells x probes x rows x width is the whole cost, and 32 x 32
+                // at a wide panel is a card-sized intermediate.
+                let n = 8.min(CELLS - start);
+                let ids = cols.narrow(0, start, n)?.flatten_all()?;
+                let valid = ok.narrow(0, start, n)?.flatten_all()?;
+                let vectors = self.table.index_select(&ids, 0)?.reshape((1, n * per_cell, self.spec.width))?;
+                let score = query
+                    .unsqueeze(1)?
+                    .broadcast_sub(&vectors)?
+                    .abs()?
+                    .mean(2)?
+                    .neg()?
+                    .reshape((rows, n, per_cell))?;
+                let masked = valid
+                    .reshape((1, n, per_cell))?
+                    .broadcast_as((rows, n, per_cell))?
+                    .where_cond(&score, &Tensor::full(ABSENT_SCORE, (rows, n, per_cell), self.table.device())?)?;
+                parts.push(masked.max(2)?);
+                start += n;
+            }
+            return Ok(Tensor::cat(&parts, 1)?);
+        }
         if writer_cells() == Cells::Orthant {
             // Hamming distance between the query's 8-bit code and each cell's, as an agreement count
             // (higher is nearer). Same cells and same bits the partition used, so addressing cannot

@@ -336,6 +336,9 @@ pub struct LongConfig {
     /// convolution. Left out of `config.json` when zero.
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub harmonic_sh: usize,
+    /// Causal Walsh butterfly stages (0 = off).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_walsh: usize,
     /// The readout's cell partition: 0 identity (token id mod 256), 1 geometric (k-means on the
     /// table), 2 all cells (the exact reference, no index).
     #[serde(default, skip_serializing_if = "is_zero_usize")]
@@ -19042,6 +19045,9 @@ mod tests {
             harmonic_band: 0,
             harmonic_taps: 0,
             harmonic_sh: 0,
+            harmonic_walsh: 0,
+            writer_cells: 0,
+            writer_degree: 0,
             train_window: 0,
             objective: PointObjective::Sheet,
             token_margin: None,

@@ -684,6 +684,7 @@ fn main() -> Result<()> {
         harmonic_taps: 0,
         train_window: 0,
         harmonic_sh: 0,
+        harmonic_walsh: 0,
         writer_cells: 0,
         writer_degree: 0,
         hamming_copy_key: 1,
@@ -926,6 +927,7 @@ fn main() -> Result<()> {
             "--harmonic-taps" => config.harmonic_taps = number(&value)? as usize,
             "--train-window" => config.train_window = number(&value)? as usize,
             "--harmonic-sh" => config.harmonic_sh = number(&value)? as usize,
+            "--harmonic-walsh" => config.harmonic_walsh = number(&value)? as usize,
             "--writer-cells" => {
                 config.writer_cells = match value.as_str() {
                     "identity" => 0,
@@ -940,6 +942,9 @@ fn main() -> Result<()> {
                 }
             }
             "--writer-degree" => config.writer_degree = number(&value)? as usize,
+            "--writer-probes" => {
+                uor_r4_float_train::native_vector_writer::set_writer_probes(number(&value)? as usize)
+            }
             "--writer-anchor" => config.writer_anchor = switch(&value)?,
             "--init-from" => config.init_from = Some(PathBuf::from(value)),
             "--address-memory" => {
@@ -1246,6 +1251,7 @@ fn main() -> Result<()> {
     uor_r4_float_train::harmonic_mix::set_harmonic_band(config.harmonic_band);
     uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
     uor_r4_float_train::harmonic_mix::set_harmonic_sh(config.harmonic_sh);
+    uor_r4_float_train::harmonic_mix::set_harmonic_walsh(config.harmonic_walsh);
     uor_r4_float_train::native_vector_writer::set_readout_keep(config.kept_cells);
     uor_r4_float_train::native_vector_writer::set_writer_cells(match config.writer_cells {
         1 => uor_r4_float_train::native_vector_writer::Cells::Geometric,

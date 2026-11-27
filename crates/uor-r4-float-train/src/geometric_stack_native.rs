@@ -1813,7 +1813,14 @@ impl StackModel {
                 let sh = crate::harmonic_mix::harmonic_sh();
                 let taps = crate::harmonic_mix::harmonic_taps();
                 let band = crate::harmonic_mix::harmonic_band();
-                let delta = if sh > 0 {
+                let walsh = crate::harmonic_mix::harmonic_walsh();
+                let delta = if walsh > 0 {
+                    // Causal Walsh butterfly: alternating signs, the Walsh convention.
+                    let gains: Vec<f32> = (0..walsh)
+                        .map(|k| if k % 2 == 0 { 1.0 } else { -1.0 })
+                        .collect();
+                    crate::harmonic_mix::walsh_delta(&x, 0.1, &gains)?
+                } else if sh > 0 {
                     crate::harmonic_mix::sh_causal_delta(&x, 0.1, sh)?
                 } else if taps > 0 {
                     // A box filter of `taps` positions: causal, and the first mixing form that can be

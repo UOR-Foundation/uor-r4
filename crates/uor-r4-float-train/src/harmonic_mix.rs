@@ -23,6 +23,8 @@ thread_local! {
     static HARMONIC_TAPS: Cell<usize> = const { Cell::new(0) };
     /// When non-zero, the forward uses spherical-harmonic mixing up to this degree.
     static HARMONIC_SH: Cell<usize> = const { Cell::new(0) };
+    /// When non-zero, the forward uses a causal Walsh butterfly of this many stages.
+    static HARMONIC_WALSH: Cell<usize> = const { Cell::new(0) };
 }
 
 /// Set by the trainer before a forward; off by default.
@@ -40,6 +42,14 @@ pub fn set_harmonic_taps(taps: usize) {
 
 pub fn set_harmonic_sh(degree: usize) {
     HARMONIC_SH.with(|value| value.set(degree));
+}
+
+pub fn set_harmonic_walsh(levels: usize) {
+    HARMONIC_WALSH.with(|value| value.set(levels));
+}
+
+pub fn harmonic_walsh() -> usize {
+    HARMONIC_WALSH.with(Cell::get)
 }
 
 pub fn harmonic_sh() -> usize {
@@ -272,6 +282,48 @@ pub fn banded_delta(x: &Tensor, alpha: f64, keep: usize) -> Result<Tensor> {
     cropped.broadcast_mul(&scale)?.affine(alpha, 0.0)
 }
 
+/// A causal Walsh butterfly.
+///
+/// The Walsh-Hadamard stage `k` pairs position `t` with `t XOR 2^k`. Causally, that partner is in the
+/// past exactly when bit `k` of `t` is set (then it equals `t - 2^k`); when the bit is clear the
+/// partner is in the future and the position keeps its own value. So each stage is
+///
+///     y_t = x_t + gain_k * [ bit_k(t) ] * x_{t - 2^k}
+///
+/// and the operator is the product of `levels` stages: a lower-triangular, dyadic, +/-1 transform with
+/// a receptive field of `2^levels - 1`. Cost is one masked shift and add per stage, `O(time log time)`,
+/// and every operation is a sign and an add -- exact on Z/256Z.
+pub fn causal_walsh(x: &Tensor, gains: &[f32]) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    let device = x.device();
+    let mut y = x.clone();
+    for (k, &gain) in gains.iter().enumerate() {
+        let stride = 1usize << k;
+        if stride >= time || gain == 0.0 {
+            continue;
+        }
+        let pad = Tensor::zeros((batch, stride, width), DType::F32, device)?;
+        let shifted = Tensor::cat(&[&pad, &y.narrow(1, 0, time - stride)?], 1)?;
+        let mask: Vec<f32> = (0..time)
+            .map(|t| if t & stride != 0 { 1.0 } else { 0.0 })
+            .collect();
+        let mask = Tensor::from_vec(mask, (1, time, 1), device)?;
+        let term = shifted.broadcast_mul(&mask)?.affine(f64::from(gain), 0.0)?;
+        y = y.add(&term)?;
+    }
+    Ok(y)
+}
+
+/// The Walsh butterfly as a bounded residual, with the same injection discipline as the other mixers.
+pub fn walsh_delta(x: &Tensor, alpha: f64, gains: &[f32]) -> Result<Tensor> {
+    let scale = row_rms(x)?;
+    let normalised = x.broadcast_div(&scale)?;
+    let mixed = causal_walsh(&normalised, gains)?;
+    let mixed_scale = row_rms(&mixed)?;
+    let unit = mixed.broadcast_div(&mixed_scale)?;
+    unit.broadcast_mul(&scale)?.affine(alpha, 0.0)
+}
+
 /// The spherical-harmonic mixing residual, in the causal form.
 ///
 /// The operator is the dyadic filter [`uor_r4_core::sh_mix::dyadic_taps`] builds: lags `1, 2, 4, ...`
@@ -441,6 +493,70 @@ mod tests {
         for (l, r) in a.iter().zip(b.iter()) {
             assert!((l - r).abs() < 1e-6);
         }
+    }
+
+    #[test]
+    fn the_causal_walsh_butterfly_never_reads_ahead() {
+        let dev = device();
+        let time = 16;
+        let base = signal(1, time, 2, &dev);
+        let mut changed: Vec<f32> = base.flatten_all().unwrap().to_vec1().unwrap();
+        for lane in 0..2 {
+            changed[10 * 2 + lane] += 5.0;
+        }
+        let changed = Tensor::from_vec(changed, (1, time, 2), &dev).unwrap();
+        let gains = [1.0f32, -1.0, 1.0, -1.0];
+        let a = causal_walsh(&base, &gains).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = causal_walsh(&changed, &gains).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        for t in 0..10 {
+            for lane in 0..2 {
+                let at = t * 2 + lane;
+                assert!((a[at] - b[at]).abs() < 1e-6, "position {t} moved from a change at 10");
+            }
+        }
+        // 11 has bit 0 set, so stage 0 reads 10. 12 has bits 0 and 1 clear; it reads 8, not 10, so it
+        // must NOT move -- the test pins the masking, not just the direction.
+        let moved: f32 = (0..2).map(|l| (a[11 * 2 + l] - b[11 * 2 + l]).abs()).sum();
+        assert!(moved > 1e-6, "position 11 should carry the change");
+        let still: f32 = (0..2).map(|l| (a[12 * 2 + l] - b[12 * 2 + l]).abs()).sum();
+        assert!(still < 1e-6, "position 12 does not read 10 and must not move");
+    }
+
+    #[test]
+    fn zero_walsh_gains_leave_the_signal_alone() {
+        let dev = device();
+        let x = signal(2, 8, 3, &dev);
+        let y = causal_walsh(&x, &[0.0f32; 4]).unwrap();
+        let a = x.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = y.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        for (l, r) in a.iter().zip(&b) {
+            assert!((l - r).abs() < 1e-6);
+        }
+    }
+
+    #[test]
+    fn the_walsh_mask_is_the_bit_itself() {
+        // A unit at position 0 must reach position 1 (bit 0 set) and position 2 (bit 1 set), and the
+        // two-stage product must compose at 3 (both bits set).
+        let dev = device();
+        let mut values = vec![0.0f32; 8];
+        values[0] = 1.0;
+        let x = Tensor::from_vec(values, (1, 8, 1), &dev).unwrap();
+        let y = causal_walsh(&x, &[1.0f32; 3]).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        // A delta at 0 propagates once per stage along the bit structure: with three stages every
+        // position 0..7 reads exactly one earlier position, so the result is all ones.
+        for (t, v) in y.iter().enumerate() {
+            assert!((v - 1.0).abs() < 1e-6, "position {t} = {v}");
+        }
+        // And a single stage shows the mask alone: only odd positions read their predecessor.
+        let one = causal_walsh(&x, &[1.0f32, 0.0, 0.0])
+            .unwrap()
+            .flatten_all()
+            .unwrap()
+            .to_vec1::<f32>()
+            .unwrap();
+        assert!((one[0] - 1.0).abs() < 1e-6 && (one[1] - 1.0).abs() < 1e-6);
+        assert!(one[2].abs() < 1e-6 && one[3].abs() < 1e-6, "even positions read nothing at stage 0");
     }
 
     #[test]
