@@ -1756,7 +1756,9 @@ impl P4Session {
     pub fn sync_prompt(&mut self, context: &[u16]) -> Result<()> {
         let bos_start = context.iter().rposition(|&id| id == 0).unwrap_or(0);
         let rec = &context[bos_start..];
-        if rec.is_empty() || rec.len() > P4_MAX_CONTEXT || rec.contains(&1) {
+        // Literal dialogue keeps the EOS of each completed assistant turn in the
+        // record. Only the last token determines whether this prompt is open.
+        if rec.is_empty() || rec.len() > P4_MAX_CONTEXT || rec.last() == Some(&1) {
             return Err(invalid(
                 "P4 decoding needs an open causal record <= 2048 tokens",
             ));

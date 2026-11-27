@@ -1060,6 +1060,13 @@ fn p4_deployment_end_to_end_bit_exact_and_uor_chat_cli() {
     )
     .is_err());
 
+    // Preserve previous assistant turns while opening the next response.
+    let dialogue = [0, 5, 7, 1, 9, 7];
+    sess.sync_prompt(&dialogue).unwrap();
+    assert_eq!(sess.history(), &dialogue);
+    assert!(sess.sync_prompt(&[0, 5, 7, 1]).is_err());
+    assert!(sess.observe_generated(1).is_err());
+
     // BOS-less prompt and >2048 sliding window must match cold sync_prompt(history) bit-for-bit
     sess.sync_prompt(&[2, 5, 7]).unwrap();
     let (id_bosless, tr_bosless) = sess.step(&p4.inner, true, true).unwrap();
