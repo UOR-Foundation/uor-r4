@@ -7787,3 +7787,91 @@ What the count decides:
   wordings without letting the other group's answer back in. Next is a
   count of a read whose stand must also follow the question's name, as a
   second anchor.
+
+### Result (2026-11-27)
+
+Plan `23a8b40a560c`. wick host, jq only, `runs/c447/kinbclass1`, program
+as committed (`kinbclass1.jq` c2b0689d18f6). No build, no train, no GPU.
+Development panels, no bar.
+
+Negatives first:
+
+- **No block choice carries blind same's top before class to blind s.** c1
+  from blind same reaches 0 of blind s's 313 for all thirteen choices.
+  Blind same's top job before class is never blind s's own before class,
+  for any one, two or three blocks. Blind same's top job before word
+  differs from blind s's job before words in each of the four key blocks.
+- **The best cross read is block 1 at c4: 188 of 313.** In block 1, blind
+  same's job before words fall in three classes (228, 16 and 8 places of
+  252), and c4 holds all three. The third, two rare words, shares block 1
+  with blind s's job before words. It lets the other group's answer back in
+  (56) and other values (69): three classes of a 16-class block admit about
+  3 in 16 of the vocabulary.
+- **In block 1 the prompt's own before class equals the other group's in
+  62 of blind s's 313.** So block 1's own-class control falls to 229 (o 32,
+  v 47), against 307 with the id.
+- Guess 3 failed (no single block reaches 100 at c1 from blind same: 0).
+  Guess 4 failed (the most own-equals-o is 62, in block 1, not 100).
+- Thirteen choices tried on development panels. A pointer holds one
+  before word; c2, c4 and call are wider than a slot. The value set is a
+  short value list. o, s and x named by how the ids relate. Ids and counts
+  only.
+
+What the read takes on blind s's 313, by key blocks for the before class:
+
+| before class | from blind same: c1 a | c2 a | c4 a (o, v) | from blind s: c1 a (o) | own class = o's |
+|---|---|---|---|---|---|
+| id (row 168) | 0 | 29 | 32 (60, 10) | 244 (0) | 1 |
+| block 0 | 0 | 28 | 31 (231, 25) | 244 (0) | 1 |
+| block 1 | 0 | 17 | 188 (56, 69) | 190 (22) | 62 |
+| block 2, or blocks 1 2 | 0 | 25 | 44 (60, 73) | 244 (0) | 2 |
+| block 3 | 0 | 29 | 33 (57, 47) | 244 (0) | 2 |
+| blocks 0 1, 0 2, 0 3, 1 3, 2 3, 0 1 2, 1 2 3 | 0 | 29 | 32 (57 to 60, 10 to 26) | 244 (0) | 1 |
+
+Job's two orders with block 1, c4 from blind same: 83 / 88. Non-value
+words take up to 51 reads at c4 from blind same (blocks 3, 0 1, 0 3, 1 3).
+
+Other runs:
+- bnone repeats row 167 (127, 116, 70). The own-class control reaches 307
+  for every choice except blocks 1 (229) and 2 or 1 2 (301).
+- Blind same from its own items: c1 reaches 283 of its 313 for every
+  choice except blocks 0 (280), 1 (269) and 3 (277). One block lets o back
+  in at c2 (block 0: 126).
+- Blind s's 199 exact (all home): c1 reaches 189 from either panel for
+  every choice except block 0 (179). Home's top before word is shared by the
+  two wordings.
+
+The answer's before words in the source panels, job places (of 252):
+- blind same: 4 words (228, 16, 4, 4); 3 classes in block 1 or 2.
+- blind s: 3 words (244, 4, 4); all one class in block 1.
+
+Guesses:
+
+1. Control, the id choice repeats row 168 and bnone row 167: held (244, 0,
+   307; 127, 116, 70).
+2. No two- or three-block choice from blind same reaches 100 at c1 or c2:
+   held (29 at most).
+3. At least one single block from blind same reaches 100 at c1: failed (0
+   for each).
+4. At least one single block puts the own class equal to o's in 100 or
+   more: failed (62, block 1).
+5. From blind s's own items, every two-block choice except 1 2 reaches 240
+   at c1 with o at most 30: held (244, o 0, for each; 1 2 too).
+6. Job's orders within two to one wherever job's answer count is at least
+   50: held.
+
+Reading:
+- The trunk key does not put the two wordings' job before words together.
+  Blind same's top one differs from blind s's in each of the four blocks,
+  so no class of one to three blocks holds both. Only two rare words of
+  blind same (8 of 252 places) share block 1 with blind s's, and reading
+  through them lets o and other values in. Within one wording, every class
+  choice of two or more blocks reads as the id does (244 on blind s, 283 on
+  blind same).
+- Home is not the problem: its top before word is shared by the wordings
+  (189 of the 199 exact from either panel).
+- By the plan's rule (otherwise), the next count adds a second anchor: the
+  read's stand must also follow the question's name. It asks whether the
+  question's own words, which a row learned on either wording would hold,
+  tell the answer from the other group's answer where the before word
+  cannot.
