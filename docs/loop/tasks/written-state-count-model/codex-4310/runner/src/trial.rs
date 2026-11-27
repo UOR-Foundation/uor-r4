@@ -439,7 +439,11 @@ impl Runner<'_> {
                 if index == 5 {
                     let learned = conditioned[i].gate;
                     let pooled = scored.gate;
-                    if learned.source != pooled.source || learned.rival != pooled.rival {
+                    if learned.source != pooled.source
+                        || learned.source_pos != pooled.source_pos
+                        || learned.rival != pooled.rival
+                        || learned.resolved_role != pooled.resolved_role
+                    {
                         return Err(fail(
                             "role-blind eligibility or authenticated source differs",
                         ));
@@ -863,7 +867,18 @@ pub fn run(args: Vec<OsString>) -> Result<()> {
             }
 
             let parity_started = Instant::now();
-            let (mut prefixes, mut targets) = corpus_inputs(&dev, &dev_draw[..16]);
+            let parity_dev: Vec<_> = dev_draw
+                .iter()
+                .copied()
+                .filter(|&pos| dev.prefix(pos).last() != Some(&1))
+                .take(16)
+                .collect();
+            if parity_dev.len() != 16 {
+                return Err(fail(
+                    "fewer than sixteen open DEV-tune prefixes for ordinary replay",
+                ));
+            }
+            let (mut prefixes, mut targets) = corpus_inputs(&dev, &parity_dev);
             let prior_eos = held_panel
                 .iter()
                 .find(|row| row.free_run && row.domain == "conversation" && row.prefix.contains(&1))
@@ -925,7 +940,7 @@ pub fn run(args: Vec<OsString>) -> Result<()> {
                 "held_panel": {"sha256": hex::encode(held_panel_sha), "records": held_panel.len(), "targets": held_panel.iter().map(|row| row.gold.len()).sum::<usize>()},
                 "r_only_fit": r_only,
                 "complete_fit": fitted,
-                "raw_ordinary_parity": {"dev_records": 16, "prior_eos_record": prior_eos.id, "arms": ARMS.len(), "words": parity_words, "natural_witness_words": witness_words},
+                "raw_ordinary_parity": {"dev_records": parity_dev.len(), "dev_draw_sha256": sample_digest(&dev, &parity_dev), "prior_eos_record": prior_eos.id, "arms": ARMS.len(), "words": parity_words, "natural_witness_words": witness_words},
                 "generated_steps": generated_steps,
                 "timing_ms": {
                     "load_and_finite": load_ms, "r_fit": r_fit_ms, "fit_with_panel": complete_fit_ms,
