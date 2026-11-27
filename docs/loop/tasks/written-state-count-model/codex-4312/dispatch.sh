@@ -37,10 +37,10 @@ for arm in reasoning-first answer-first; do
     artifact="$out/train/$arm/artifact.d11"
     want=$(jq -er .artifact_d11_sha256 "$out/train/$arm/training-receipt.json")
     test "$(sha256sum "$artifact" | cut -d' ' -f1)" = "$want"
-    bin/visible-answer-eval generate "$artifact" "$code" panel/prompts.jsonl "$out/generate-$code"
+    bin/visible-answer-eval-pod generate "$artifact" "$code" panel/prompts.jsonl "$out/generate-$code"
 done
 for arm in reasoning-first answer-first; do
     code=$(jq -er --arg arm "$arm" '.[$arm]' "$key")
-    bin/visible-answer-eval teacher "$out/train/$arm/artifact.d11" "$code" panel/teacher.jsonl "$out/teacher-$code"
+    bin/visible-answer-eval-pod teacher "$out/train/$arm/artifact.d11" "$code" panel/teacher.jsonl "$out/teacher-$code"
 done
 date -u +%FT%TZ > "$out/completed"
