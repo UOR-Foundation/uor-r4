@@ -5264,3 +5264,73 @@ Expectations, my guesses:
 6. Blind s loses the same two indexes as blind same (4 in 10).
 
 If 1 fails for a reader on a panel, nothing from that trace is quoted.
+
+## Which prompts the seed-2 order-free reader loses: result (2026-11-27)
+
+Plan commit `02f9937dc3d0`. wick host, `runs/c447/s2lost1`,
+`conjunction-probe-v114` 952923480247 as built; in-order `n2rf1`
+87d0f929e5ec against order-free `readfree4` 41f976f155a7, both trained
+on seed 2. Row 146's jq programs copied unchanged (d1dd6d518937,
+86c1f31aea52). No build, no train, no GPU. No bar.
+
+Negatives first:
+
+- This says where and by which slot, not why. The order-free train
+  leaves a pointer slot of a shared row ahead of the next-token slot at
+  two places; the train's counts there were not read.
+- The pointer names a wrong id, not the right id from a wrong place.
+  That is why neither carry rule (rows 152, 153) helps on seed 2: both
+  move only the place of an id the pointer already names correctly.
+- Which question form or value prompts 453 and 461 share is not read.
+- Seed 2 only, development panels read many times, same-lab work. Ids
+  and counts only.
+
+Check first: the trace's exact counts equal the GPU read's on all six
+(in-order 512, 199, 512; order-free 510, 197, 510).
+
+By prompt, of 512:
+
+| panel | exact in both | lost | gained | exact in neither |
+|---|---|---|---|---|
+| blind same | 510 | 2 | 0 | 0 |
+| blind s | 197 | 2 | 0 | 313 |
+| blind stated swapped | 510 | 2 | 0 | 0 |
+
+The same two prompts, 453 and 461, are lost on all three panels. Each
+lost reply:
+
+| panel | prompt | departs at place | order-free names | wanted | by | row |
+|---|---|---|---|---|---|---|
+| blind same | 453 | 8 | 273 | 841 | pointer | shared, 12 read |
+| blind same | 461 | 9 | 841 | 273 | pointer | shared, 12 read |
+| blind s | 453 | 8 | 273 | 841 | pointer | shared, 12 read |
+| blind s | 461 | 9 | 841 | 273 | pointer | shared, 12 read |
+| blind stated | 453 | 9 | 841 | 273 | pointer | shared, 12 read |
+| blind stated | 461 | 8 | 273 | 841 | pointer | shared, 12 read |
+
+- In all six the wanted id stands in the prompt and is held both in the
+  answering row and in another row. The copy and the next-token slot
+  name it; no pointer does. Every loss is in the pass for an empty read.
+- The two prompts cross: where one wants 841 the reader writes 273, and
+  where the other wants 273 it writes 841. On the stated panel, whose
+  values are swapped, the two prompts trade places and ids.
+- With the control place set to place 8, the in-order reader names the
+  right id by the next-token slot (3 of 3), over the same copied run.
+
+Expectations:
+
+1. Held: the trace's exact counts equal the GPU read's on all six.
+2. Held: no prompt is gained.
+3. Held: blind same and blind stated lose the same two indexes.
+4. Failed: the lost replies depart at places 8 and 9, not 3.
+5. Held: a pointer slot names the wrong id in every lost reply.
+6. Held: blind s loses the same two indexes as blind same.
+
+So on seed 2 the order-free gap is one pair of prompts and one pattern,
+late in the reply: a pointer slot of a shared row, holding another
+prompt's value, stands ahead of the next-token slot. On seed 1 (row
+146) the settled order-free reader's pointer also stood ahead of the
+next slot, at the fourth id in the reader's own row. A rule that puts
+the next-token slot ahead of a pointer naming a different id, where the
+row holds a next slot, is the open test; the carry rules do not reach
+it.
