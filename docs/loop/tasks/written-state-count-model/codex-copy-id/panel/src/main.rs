@@ -121,10 +121,12 @@ impl Case {
         let mut found = None;
         for pos in self.context_start..self.context_end {
             let bytes = tokenizer.decode_bytes(&[self.prefix[pos]]);
-            if self.prefix[pos] == id && cursor + 1 >= start && cursor + bytes.len() <= end {
-                if found.replace(pos).is_some() {
-                    return None;
-                }
+            if self.prefix[pos] == id
+                && cursor + 1 >= start
+                && cursor + bytes.len() <= end
+                && found.replace(pos).is_some()
+            {
+                return None;
             }
             cursor += bytes.len();
         }

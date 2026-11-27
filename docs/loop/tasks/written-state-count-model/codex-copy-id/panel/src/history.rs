@@ -173,10 +173,12 @@ impl History {
     }
 
     pub fn screens(&self, root: &Path, tokenizer: &ByteBpeTokenizer) -> Result<Prior> {
-        let mut prior = Prior::default();
-        prior.bank = BufReader::new(File::open(root.join(BANK))?)
-            .lines()
-            .collect::<io::Result<_>>()?;
+        let mut prior = Prior {
+            bank: BufReader::new(File::open(root.join(BANK))?)
+                .lines()
+                .collect::<io::Result<_>>()?,
+            ..Prior::default()
+        };
         for row in read_jsonl::<HistoricalRow>(&root.join(OLD_ROWS))? {
             prior.prefixes.insert(row.prefix);
         }
