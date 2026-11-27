@@ -6059,3 +6059,114 @@ Expectations, my guesses:
 
 If guess 1 fails for a reader on a panel, nothing from that trace is
 quoted.
+
+### Result (2026-11-27)
+
+Plan `308c4fbc902a`. wick host, `conjunction-probe-v117` as built,
+`runs/c447/bslost1`. No build, no train, no GPU. Development panels, no bar.
+
+Negatives first:
+
+- **Every job reply is missed, and every miss is at the first value id.**
+  The 199 exact replies are all home replies. The 313 misses are 57 home
+  and 256 job. All 313 depart at place 3, the fourth id of the reply and
+  the first id of the value, on all three readers.
+- **The miss is not a missing row.** Each miss reads 12 held rows, and the
+  reply's own row answers or the ladder does. The wanted id stands in the
+  prompt every time. But no slot of the answering row names it, and no
+  other row read names it either.
+- **The slots that carry the value in the grammar's wording find nothing
+  here.** On blind same, at that place, the job value comes from the copy
+  slot and the home value from the next-token slot. On blind s the copy and
+  next-token slots of the answering row name nothing in every miss.
+  - The trace's `copy_names_it` and `next_names_it` are false for all 313:
+    no copy or next-token read TRAIN could write there names the wanted id.
+  - Only a pointer could: TRAIN's pointer search finds one for 47 home and
+    58 job misses. No held row holds such a pointer.
+- Why the copy and next-token reads miss in the other hand's wording is not
+  read here. That needs the prompt text, which stays on wick and was not
+  printed.
+- Development panels read many times, same-lab work, no bar.
+
+Check first: the trace's exact count equals the GPU read's for all six
+(blind s 199, blind same 512, on seed-1 `n2rf1`, seed-1 `nexttoken` and
+seed-2 `n2rf1`).
+
+The three readers by prompt on blind s, seed-1 `n2rf1` as the reference:
+
+| reader | exact in both | lost | gained | missed by both | missed at the same place with the same id |
+|---|---|---|---|---|---|
+| seed-1 in-order `nexttoken` | 199 | 0 | 0 | 313 | 313 |
+| seed-2 in-order `n2rf1` | 199 | 0 | 0 | 313 | 45 |
+
+The seed-1 `n2rf1` and `nexttoken` traces are byte-identical files on both
+panels (blind s 53a61070c9b8, blind same 93415c537900). Row 160 compared
+only counts; on these two panels the replies are the same, prompt by
+prompt.
+
+The misses, seed 1 (`n2rf1` and `nexttoken` alike), with seed 2 where it
+differs:
+
+| | home | job |
+|---|---|---|
+| exact | 199 | 0 |
+| missed | 57 | 256 |
+| missed, forward / reverse statements | 29 / 28 | 128 / 128 |
+| missed per question form (q0 to q5) | 7 to 11 each | 40 to 44 each |
+| depart at place 3 (the first value id) | 57 | 256 |
+| answered there by: own row's token slot / ladder / own row's pointer | 32 / 25 / 0 (seed 2: 39 / 18 / 0) | 144 / 67 / 45 (seed 2: 211 / 0 / 45) |
+| wanted id stands in the prompt | 57 | 256 |
+| wanted id named by any slot of a row read | 0 | 0 |
+| a pointer TRAIN could write there names it | 47 | 58 |
+| a copy or next-token read could name it | 0 | 0 |
+| answering row's read pointers all name nothing | 32 | 144 |
+| ... and no answering-row pointer's anchor stands in the prompt | 26 | 144 |
+| a read pointer names the wrong id (its anchor stands) | 0 | 45 |
+| held rows read at the place | 12 in every miss | 12 in every miss |
+
+In every miss the answering row reads a token slot naming the id the reply
+went with. Its copy slot, and its next-token slot where it has one, name
+nothing.
+
+Control, blind same traced with the control place at 3 (exact 512): which
+slot names the right id there for the replies blind s misses.
+
+| | home | job |
+|---|---|---|
+| seed 1: next / copy / pointer | 57 / 0 / 0 | 2 / 238 / 16 |
+| seed 2: next / copy / pointer | 57 / 0 / 0 | 44 / 196 / 16 |
+| copied run up to place 3 equal on both panels (seed 1) | 0 of 57 | 212 of 256 |
+
+For comparison, row 134 counted on blind s that the token after the latest
+earlier stand of the reply's third id is the wanted id on 199 home rows and
+0 job rows. The readers' exact replies are 199 home and 0 job. The counts
+agree; the two sets were not compared prompt by prompt.
+
+Guesses:
+
+1. The trace equals the GPU read for all six: held.
+2. The three readers get the same 199 exact: held (and the same 313
+   missed).
+3. Every job reply missed, all 199 exact are home: held.
+4. Seven in ten depart at place 3: held (all 313).
+5. In most job misses the wanted id stands in the prompt, no read slot
+   names it, and the pointers name nothing because their anchor does not
+   stand: held narrowly. The wanted id stands and no read slot names it in
+   all 256. But the pointers name nothing for want of an anchor in 144;
+   45 have a wrong pointer whose anchor stands, and 67 read no row slot.
+6. Most home misses read no held row: failed. Every miss reads 12 rows;
+   32 home misses are answered by a token slot and 25 by the ladder.
+7. On blind same a pointer names the right job id at that place: failed.
+   The copy slot does (238 of 256 on seed 1, 196 on seed 2).
+
+Reading:
+- In the grammar's wording the first value id is carried by the copy slot
+  (job) or the next-token slot (home). Both read from where the reply's
+  previous ids stand in the prompt.
+- In the other hand's wording, neither can reach the value for any missed
+  reply. A token slot fills in, naming a value TRAIN saw there.
+- So blind s is a reach problem, not a row problem. The rows exist and are
+  read. What fails is the read slots that point back into the prompt.
+- A pointer could reach the value in 105 of 313, and only for those would a
+  new held pointer help. The other 208 have no read of the kinds TRAIN
+  writes that names the value at that place.
