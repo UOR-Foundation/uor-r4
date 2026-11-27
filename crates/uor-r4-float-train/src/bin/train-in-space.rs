@@ -897,6 +897,7 @@ fn main() -> Result<()> {
             "--micro-batch" => config.micro_batch = number(&value)?,
             "--carry-windows" => config.carry_windows = number(&value)?,
             "--fast-rivals" => config.fast_rivals = switch(&value)?,
+            "--rivals" => uor_r4_float_train::in_space_long::set_rivals(number(&value)? as usize),
             "--profile" => config.profile = number(&value)?,
             "--time-without-quantizers" => time_quantizers = switch(&value)?,
             "--fused-quantize" => fused_quantize = Some(switch(&value)?),

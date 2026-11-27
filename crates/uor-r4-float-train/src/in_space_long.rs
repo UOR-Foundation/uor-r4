@@ -2100,6 +2100,15 @@ pub fn set_token_margin(margin: f64) {
 /// [`PointObjective::Nearest`] or [`PointObjective::Cell`]: the target against the whole table's
 /// `SHEET_RIVALS` nearest wrong tokens. Their choice carries no gradient; their displacement and
 /// the target's do.
+/// How many rivals the hinge reads; set from `--rivals`, defaulting to the historical eight.
+fn rivals() -> usize {
+    RIVALS.with(std::cell::Cell::get)
+}
+
+pub fn set_rivals(n: usize) {
+    RIVALS.with(|cell| cell.set(n.clamp(1, 256)));
+}
+
 fn nearest_loss(model: &StackModel, query: &Tensor, targets: &[u32], cell: bool) -> Result<Tensor> {
     nearest_loss_on(&table(model)?, query, targets, cell)
 }
@@ -2132,17 +2141,17 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
     // hinge forms read: the mean over them (nearest) and the nearest one alone (cell). It was
     // gated off for the cell objective with no reason in the code; the cell form reads a subset of
     // the same tensor, so it takes the same pass.
-    let (rivals, target_ids) = if FAST_RIVALS.with(|on| on.get()) {
+    let (rival_rows, target_ids) = if FAST_RIVALS.with(|on| on.get()) {
         check_fused_targets(targets, rows, table.dim(0)?)?;
         let target_ids = Tensor::from_vec(targets.to_vec(), rows, device)?;
-        let rivals = crate::top8_positions::nearest_positions(
+        let rival_rows = crate::top8_positions::nearest_positions(
             query,
             table,
             &target_ids,
-            hs::SHEET_RIVALS,
+            rivals(),
         )?;
         stage_clock::mark("objective.table_search");
-        (rivals, target_ids)
+        (rival_rows, target_ids)
     } else {
         let scores = nearest_scores(query, table)?;
         let target_ids = Tensor::from_vec(targets.to_vec(), (rows, 1), device)?;
@@ -2150,14 +2159,14 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
             .unsqueeze(0)?
             .broadcast_as(scores.shape())?
             .broadcast_ne(&target_ids)?;
-        let rivals = best_positions(&scores, &allowed, hs::SHEET_RIVALS)?;
+        let rival_rows = best_positions(&scores, &allowed, rivals())?;
         stage_clock::mark("objective.table_search");
-        (rivals, target_ids)
+        (rival_rows, target_ids)
     };
     let rival_vectors =
         table
-            .index_select(&rivals.flatten_all()?, 0)?
-            .reshape((rows, hs::SHEET_RIVALS, width))?;
+            .index_select(&rival_rows.flatten_all()?, 0)?
+            .reshape((rows, rivals(), width))?;
     let rival = query
         .unsqueeze(1)?
         .broadcast_sub(&rival_vectors)?
@@ -2175,6 +2184,9 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
 }
 
 thread_local! {
+    /// How many wrong tokens the hinge pushes the target above. `SHEET_RIVALS` was a compile-time 8,
+    /// so the ordering past rank 8 was never trained -- and the rank code measures exactly that tail.
+    static RIVALS: std::cell::Cell<usize> = const { std::cell::Cell::new(8) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -2987,7 +2999,7 @@ fn query_loss(
     targets: &[u32],
 ) -> Result<Tensor> {
     match objective {
-        PointObjective::Sheet => model.native_head_loss(query, targets, hs::SHEET_RIVALS),
+        PointObjective::Sheet => model.native_head_loss(query, targets, rivals()),
         PointObjective::Voronoi => voronoi_loss(model, query, targets, root_separation()?.0 / 2.0),
         PointObjective::Nearest => nearest_loss(model, query, targets, false),
         PointObjective::Cell => nearest_loss(model, query, targets, true),
