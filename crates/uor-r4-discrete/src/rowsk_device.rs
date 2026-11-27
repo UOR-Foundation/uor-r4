@@ -371,7 +371,10 @@ impl Device {
                 .arg(&mut flag);
             // SAFETY: block*rows*16 cost and flag words; one thread per
             // (coordinate, row, lane), ordered after the baseline on this stream.
-            unsafe { launch.launch(launch_config(triples)) }.map_err(cuda)?;
+            // Grid Y selects the coordinate, as the row-parallel kernel reads it.
+            let mut grid = launch_config(per);
+            grid.grid_dim.1 = block;
+            unsafe { launch.launch(grid) }.map_err(cuda)?;
         }
 
         profile_mark(&self.stream, &mut clock, 2, false)?;
