@@ -8047,3 +8047,142 @@ What the count decides:
   by trunk class, and the pairs of question and statement tokens across
   items. It asks whether the link is a word the two share, or a pair of
   words a row would have to hold.
+
+### Result (2026-11-27)
+
+Plan `00d337422445`. wick host, jq only, `runs/c447/kinqname1`, program as
+committed (`kinqname1.jq` 575ba7b9a502). No build, no train, no GPU.
+Development panels, no bar.
+
+Negatives first:
+
+- **Guess 1 failed on the right control: 235 of blind s's 313, not 272.**
+  bnone repeats row 167 exactly (127, 116, 70). The plan says nothing else
+  is quoted after a failed control. So I checked the instrument first, in
+  an added read not in the plan (`kinqdiag1.jq`, in
+  `runs/c447/kinqname1/diag`).
+  - Behind the answer's own stand, a value-class token stands nearer than
+    the answer on 73 of the 313. That is exactly right's 73 misses; 5 more
+    have no answer behind a stand.
+  - The program reads as planned; my 272 was wrong. It counted only row
+    167's 36 "same stand, nearer". Where row 167 read the other stand, 37
+    more prompts also have a nearer value behind the answer's own stand.
+  - With the instrument cleared and no read near the bar, I quote the rest
+    below, read after a failed guess 1.
+- **No read reaches 200 of blind s's 313.** q4 strict reaches 21 and loose
+  101; q8 strict 49 and loose 104. Loose stays below bnone's 127.
+- **On blind s the question picks the answer's stand on 26 of 313 (q4) and
+  65 (q8).** q4 picks no stand on 225 and the other stand on 62. With q4
+  strict the other group's answer takes 48 (guess 4 failed: at most 30).
+- **On blind s the question's naming tokens stand after the second stand,
+  for either asked statement** (the added read). Of 303 naming places
+  (q4):
+  - 212 stand after the second stand;
+  - 62 in the other statement;
+  - 26 in the asked statement before its value;
+  - 3 where the answer stands behind no stand.
+  On blind same, 370 of 395 stand in the asked statement before its value.
+- Picking the nearest stand on either side does not mend it (the added
+  read): on blind s it picks the answer's stand on 68 of 313.
+- q4 and q8 are guesses at the question's span. The value set is a short
+  value list. o, s and x named by how the ids relate. Ids and counts only.
+
+What the read takes on each panel's 313:
+
+| read | blind s: a | o | v | none | blind same: a | o | v | none |
+|---|---|---|---|---|---|---|---|---|
+| bnone (row 167) | 127 | 116 | 70 | 0 | 127 | 116 | 70 | 0 |
+| right (control) | 235 | 19 | 54 | 5 | 235 | 19 | 54 | 5 |
+| q4 strict | 21 | 48 | 19 | 225 | 197 | 17 | 51 | 48 |
+| q4 loose | 101 | 141 | 71 | 0 | 214 | 38 | 61 | 0 |
+| q8 strict | 49 | 68 | 32 | 164 | 201 | 19 | 45 | 48 |
+| q8 loose | 104 | 139 | 70 | 0 | 219 | 38 | 56 | 0 |
+
+Which stand the question picks, on each panel's 313:
+
+| pick | blind s, q4 | blind s, q8 | blind same, q4 | blind same, q8 |
+|---|---|---|---|---|
+| the answer's stand | 26 | 65 | 253 | 255 |
+| the other stand | 62 | 84 | 12 | 10 |
+| both | 0 | 5 | 4 | 48 |
+| none | 225 | 159 | 44 | 0 |
+
+The naming tokens, q4, by id and times: blind same job 435 (168), 1541
+(128), home 315 (57), 2097 (35); blind s job 1541 (128), 435 (102), 960
+(19), 500 (15), home 2097 (22), 960 (11).
+
+Blind s's 199 exact (all home): q4 picks the answer's stand on 193, on
+both panels, and strict reaches 149, the right control's 149. Token 315
+is a q4 naming token on all 199, on both panels. Among the 313 it names
+on all 57 home prompts of blind same and on none of blind s's 57.
+
+Guesses:
+
+1. Control, bnone repeats row 167 and right reaches 272: failed. bnone
+   held; right is 235, and the added read shows the program right and my
+   expectation wrong.
+2. On blind same's 313, q4 picks one stand on at least 250, the answer's
+   on 9 in 10 of those: held (265; 253 the answer's).
+3. On blind s's 313, q4 picks the answer's stand on at most 150: held (26).
+4. With q4 strict on blind s, o at most 30: failed (48).
+5. q8 picks both stands more often than q4 on each panel: held (blind s 0
+   to 5, blind same 4 to 48).
+6. Job's orders within two to one wherever job's answer count is at least
+   50: held.
+
+Reading:
+- On the grammar's wording, the question's own word picks the asked
+  statement. q4 picks the answer's stand on 253 of blind same's 313, and q8
+  strict reads 201, near the right control's 235.
+- On blind s, a question token that stands once before the question
+  mostly stands after the second stand (212 of 303 places), the same for
+  either asked statement, so it picks no stand. Whether blind s's job
+  statements hold a question word that also stands elsewhere is not
+  counted here.
+- Home's word carries where blind s repeats it. On the 199 exact, token
+  315 names a statement on all 199 and q4 picks the answer's stand on 193.
+  On blind s's 57 missed home prompts, 315 names none.
+- Rows 168 to 170 agree. On blind s's job statements, neither the word
+  before the value (by id, row 168; by trunk class, row 169) nor a
+  question word standing once before the question (by id, this row) ties
+  the read to the grammar's wording.
+- By the plan's rule (otherwise; right at 235, not 272), the next count
+  asks how blind s's question names the asked job statement. It counts
+  which question and statement tokens stand in each statement, by id and by
+  trunk class. It also counts whether a pair of question and statement
+  words recurs across items, which a row would have to hold.
+
+The added read, not in the plan, run after the count on blind s's and
+blind same's 313 (`kinqdiag1.jq` 97149c1fb83a, wick
+`runs/c447/kinqname1/diag`, same key and `R=16`):
+
+```jq
+# claude-447, an added read not in the plan of 00d337422445: (1) the right control checked prompt by prompt: where bnone read the other stand and right does not take the answer, whether a value-class token stands behind the answer's own stand nearer than the answer; (2) where the q4 question tokens that name a statement stand, against the anchor's two stands and the answer's place, and what picking the nearest stand on either side would give. Ids and places only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | [0, 1, 3] as $c
+| def ckey($tok): reduce $c[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  . as $panel
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | ($start - 4) as $a | ($a - 4) as $q0
+   | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $st
+   | ([$st[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+        | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+   | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | (if $ans == null then null else [range($ans.k + 1; $ans.s) as $k | select($has[ckey($t[$k])|tostring]) | $k] end) as $nearer
+   | ([range($q0; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]] | unique) as $qt
+   | [$qt[] as $q | [range(0; $q0) as $j | select($t[$j] == $q) | $j] as $ps | select(($ps | length) == 1) | $ps[0]] as $named
+   | ([$named[] as $p | $st | min_by((. - $p) | if . < 0 then -. else . end)] | unique) as $pn
+   | {g: $id[-1], answer: (if $ans == null then "not behind" elif $ans.s == $st[0] then "behind the first stand" else "behind the second stand" end),
+      value_nearer_own_stand: (if $ans == null then "n/a" else ($nearer | length > 0) end),
+      places: [$named[] as $p | (if $p < $st[0] then "before the first stand" elif $p < $st[1] then "between the stands" else "after the second stand" end)
+               + (if $ans == null then "" elif $p < $ans.k then ", before the answer" else ", after the answer" end)],
+      pick_nearest: (if ($pn | length) == 0 then "none" elif ($pn | length) > 1 then "both"
+                     elif $ans != null and $pn[0] == $ans.s then "one, right" else "one, wrong" end)}]
+| {prompts: length, answer: tally("\(.g) \(.answer)"), value_nearer_own_stand: tally("\(.g) \(.value_nearer_own_stand)"),
+   places: (map(.g as $g | .answer as $an | .places[] | "\($g) \($an): \(.)") | group_by(.) | map({(.[0]): length}) | add),
+   pick_nearest: tally("\(.g) \(.pick_nearest)")}
+```
