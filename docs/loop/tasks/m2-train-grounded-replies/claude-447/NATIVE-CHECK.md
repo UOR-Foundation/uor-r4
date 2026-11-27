@@ -5666,3 +5666,80 @@ Expectations, my guesses:
 
 If guess 1 fails, the change moved readers it should not have, and nothing
 else here is read.
+
+### Result (2026-11-27)
+
+wick 4090, `conjunction-probe-v116` built from 0448677636db,
+`runs/c447/nv1`. A power cut stopped the first attempt while the build was
+copying the binary; nothing had been trained or read. The cut folder and
+the empty binary are kept as `runs/c447/nv1-cut1` and
+`conjunction-probe-v116.cut1-empty`. The ten changed sources were touched
+so the crate rebuilt in full. All inputs were checked against their hashes
+before the rerun.
+
+Negatives first:
+
+- **The in-order reader with `nextvalue` loses replies on both seeds.**
+  m2-reply512, blind same, blind stated and third same/stated fall from
+  512 to 468. Blind s falls to 196 (seed 1) and 193 (seed 2), and third s
+  to 379 and 376. These losses are not traced.
+- On seed 1 the order-free `nextvalue` reader moves no count. Its two
+  m2-reply512 losses (510, row 149) remain.
+- The order-free gain is two prompts on three panels of one seed, on
+  development panels read many times. It is the case the rule was fitted
+  to (row 155), so it is not evidence the rule generalizes.
+- Same-lab work, no bar.
+
+Checks:
+
+- The 103 conjunction tests pass in the cuda build.
+- The check saves are unchanged: seed 1 `readfree4` 1bb90b8679fc, seed 1
+  `readfree4,nextfirst` acaf8923f085, seed 2 `readfree4` 41f976f155a7.
+- On all four arms the GPU-written reader is the host file and the same on
+  a second run, and the GPU read equals the host on all sixty readings.
+
+**The order-free train is unmoved.** The `readfree4,nextvalue` readers
+(seed 1 e99852bdeb13, seed 2 defd3f90e22b) hold the same rows and the same
+empty-read replies as `readfree4`: 417665 and 4067, 416532 and 4201. Each
+differs from the `readfree4` file in 33 bytes, which are the saved choice
+byte (bit 9 and 10) and the 32-byte digest. So on the order-free reader,
+`nextvalue` changes serving only, on tables byte-identical to `readfree4`.
+Row 156's train-walk change under `nextfirst` came from the missed stops.
+
+| panel | s1 readfree4 | s1 readfree4,nextvalue | s1 in-order nextvalue | s2 readfree4 | s2 readfree4,nextvalue | s2 in-order nextvalue |
+|---|---|---|---|---|---|---|
+| m2-reply512 | 510 | 510 | 468 | 512 | 512 | 468 |
+| blind same | 512 | 512 | 468 | 510 | **512** | 468 |
+| blind s | 199 | 199 | 196 | 197 | **199** | 193 |
+| blind q / qs | 76 / 11 | 76 / 11 | 76 / 11 | 60 / 9 | 60 / 9 | 60 / 9 |
+| blind stated | 512 | 512 | 468 | 510 | **512** | 468 |
+| third same | 512 | 512 | 468 | 512 | 512 | 468 |
+| third s | 382 | 382 | 379 | 382 | 382 | 376 |
+| third q / qs | 16 / 1 | 16 / 1 | 16 / 1 | 16 / 1 | 16 / 1 | 16 / 1 |
+| third stated | 512 | 512 | 468 | 512 | 512 | 468 |
+| swapped, untold | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The in-order `nextvalue` readers hold 495101 rows (seed 1, files
+338a8449a788) and 489417 (seed 2, 6d01a5193dfa).
+
+On seed 2 the order-free `nextvalue` reader now gives the in-order
+counts of row 154 on every panel: 512, 512, 199, 512.
+
+Guesses:
+
+1. Checks unchanged: held.
+2. GPU equals host: held.
+3. Seed 2 recovers 512, 199, 512: held.
+4. Seed 1 at least 510 on m2-reply512: held (510).
+5. No order-free fall over 5: held (no fall).
+6. The in-order reader keeps its counts: failed (468).
+
+Reading. On the order-free reader the rule does what row 155 asked:
+where a shared row's pointer names the other prompt's value, the
+next-token read names the right one, and nowhere else does the read
+change. The in-order reader is a different case: its train walk changes.
+Seed 2 holds 489417 rows against in-order `n2rf1`'s 497115. Seed 1 holds
+495101 against row 153's in-order `carryheld` 503597, which on seed 2
+equals `n2rf1`'s count. And it loses 44 replies on the same-wording panels. Why it loses them is not known; a
+trace of the seed-1 in-order `nextvalue` reader on m2-reply512 against
+in-order `n2rf1` would show where.
