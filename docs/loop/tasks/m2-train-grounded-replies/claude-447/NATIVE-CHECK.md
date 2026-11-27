@@ -9970,3 +9970,228 @@ Reading:
 - A candidate for that plan's sheet, not a result here: the W 64 contrast
   read with ids 0 and 1 left out. It is jq over this count, with no new
   pass. It would tell whether any job wording token counts beneath them.
+
+## TRAIN wording variety for the named reader: plan and expectations (2026-11-27)
+
+After the owner's "Plan TRAIN variety", given in answer to "Plan TRAIN
+wording variety, which is a build?". Written and committed before any
+TRAIN is drawn, trained or read on wick. The sheet is
+[m2-train-variety-named-reader-2026-11-27.md](../../../../harness/prep/m2-train-variety-named-reader-2026-11-27.md);
+its FIT and my pre-run review come before the run.
+
+Negatives first:
+
+- Nothing is measured yet. No source change and no build: the binary is
+  `conjunction-probe-v106` and the reader is `n2rf1`. "A build" here is a
+  new TRAIN stream, not new code.
+- This is not the first wording told in TRAIN. Rows 41 and 54 to 57 told
+  one more job or home opening each, to an older reader (`68cacae1…`, frame
+  tables and a kin table):
+  - A told statement that shares no token with the question was not read.
+  - `My home is in` cost 1,702 replies through a last word shared with the
+    job statements and a value piece.
+  - A clean third home wording cost nothing and gained nothing.
+
+  The named reader has not been trained on more than the base grammar's
+  two openings a role.
+- The added wording is this lab's development wording and the fresh
+  level's sixteen statements, by a fresh-context agent of the same lab.
+  All of it was read and tuned against as development panels, and those
+  panels become TRAIN wording for this reader. They are not read here.
+- The blind and third q and qs panels ask four questions that also stand
+  in the development levels. The rule below leaves them out of TRAIN, so
+  those panels test only questions TRAIN still lacks.
+- One draw of the variety stream; `base` and `n2` are not trained; the
+  order-free and carry readers are not covered. Development panels, no
+  milestone number.
+
+What is fixed before this plan: the grammar, with ids and counts only,
+and no panel or reader count.
+- **Recipe.** `m2-format` reads no case to draw TRAIN. Row 41 made row
+  33's stream again byte for byte from the old grammar with no cases.
+  The run checks this first for the base grammar against `data/m2fmt`
+  (`bfbf581256a1`).
+- **The variety grammar** is `var-grammar.jq` below over the base grammar
+  and the four development wording files: `reword-dev-20261121` (frame,
+  near, relation), `20261122b` (relation questions), `20261123` (nohead)
+  and `reword-fresh-20261124` (fresh).
+  - It holds 19 job openings, 18 home openings and 20 questions a role,
+    against the base's 2, 2, 6 and 6.
+  - Before the left-out step, 1 opening and 4 questions equal one of the
+    read panels' (blind and third, either role). The 4 are all of the read
+    panels' questions. They are left out, and the check gives 0.
+  - No opening or question stands in both roles. Exactly one last token
+    ends an opening of each role (row 56's first cause, reported, not
+    removed).
+  - The pool falls from 2,534 to 2,443, and no opening token is in it.
+  - sha256 `a7825f4e3490d772…`.
+- **The tokens rows 174 and 175 named** (ids only):
+  - Wrong picks at W 16: 440; on home's exact set, 2175, 919 and 3099.
+    At W 64: 1840, 1239, 2175 and 816.
+  - In the base grammar none of them stands in an opening or question.
+    440, 2175, 919, 1840, 1239 and 816 are pool tokens, that is TRAIN
+    values.
+  - In the variety grammar, 919 stands in one job opening, and 1840 in
+    one home opening and one job question; both leave the pool. 440, 2175,
+    1239 and 816 stay values; 3099 is in neither.
+  - The job name of rows 172 to 175, 2997, stands in no opening or
+    question of either grammar, only in the job reply. The home name,
+    2097, stands in 2 home openings and 4 home questions of the base and
+    in 5 and 11 of the variety grammar.
+- **Ids 0 and 1** (BOS and EOS) stand at fixed places of every turn, in
+  both roles, in every TRAIN case and every panel prompt, so TRAIN gives
+  them no role, with or without variety.
+  - Rows 174 and 175 found them deciding by position in a D87 count. The
+    reader does not read D87.
+  - Whether a pair row on id 1 decides the reader's blind s picks is not
+    counted here.
+  - The candidate of row 175, the W 64 contrast read with ids 0 and 1
+    left out, is a D87 count. It is not taken by this plan.
+
+The run (wick 4090, `runs/c447/var1`, script `var1-run.sh`, laptop copy
+`local/c443/r117/`; all steps and pins in the sheet):
+1. The pins; the recipe check; the grammar, pinned, with its facts, the
+   left-out check and the overlap of the read openings' ids.
+2. The variety stream `data/m2fmt-var`: 20,000 cases, seed 1.
+3. `n2rf1` trained on it (`var`) and on `data/m2fmt` (`ctl`), as the
+   seed-2 run trained: host `reader-save`, `reader-gpu-train` against it,
+   and `reader-gpu` on the fifteen panels.
+
+Expectations, my guesses:
+
+1. `RECIPE OK` (9 in 10).
+2. Both GPU trains equal the host, the same on a second run, and all 30
+   reads equal the host replay (9 in 10).
+3. `ctl` gives seed 1's earlier counts on all fifteen panels, blind q 76
+   and qs 11 included (8 in 10).
+4. `var` keeps 512 on `m2-reply512` and both stated panels, and at least
+   504 on blind same and third same (6 in 10).
+5. `var` stays 0 on every swapped and untold panel (8 in 10).
+6. `var` blind s above 199 (5 in 10); at least 231 (3 in 10); at least 256
+   (2 in 10).
+7. `var` third s at least 382 (5 in 10).
+8. `var`'s q and qs counts within 16 of `ctl`'s on all four (6 in 10).
+9. On blind and on third, more of the read job openings' distinct ids
+   stand in job openings only than in home openings only, and the same
+   for home (6 in 10).
+10. `var`'s host file holds more held rows than `ctl`'s (8 in 10).
+
+What the run decides, by the sheet's bar, on `var` against `ctl`:
+- **Cost**: `var` under 504 on any of the five panels `ctl` answers in
+  full, or above 0 on a swapped or untold panel.
+  - Next: a trace of the lost prompts against row 56's two causes,
+    before any other plan.
+- **PASS**: no cost, `var` blind s at least 256, and third s at least
+  `ctl`'s less 32. TRAIN in the panel's format carries the link for
+  these wordings.
+  - Next: a sheet for a panel whose statements a new hand writes, never
+    in any TRAIN, read once by `var` and `ctl`.
+- **Partial**: neither, and blind s or third s at least 32 above `ctl`.
+  - Next: a trace of which bases gained, from the reports and host reads
+    of `var`. No train.
+- **None**: otherwise. TRAIN wording variety at this size closes for
+  `n2rf1` at this configuration.
+  - Next: a host trace of where `var`'s replies copy from on blind s's
+    misses. No train.
+- A `ctl` count that differs from seed 1's is reported first, and the
+  comparison uses `ctl`'s counts.
+
+The programs (`jq` 1.7 on wick). Fixtures checked by hand on the laptop,
+from a base grammar with one opening and one question a role, two level
+files and one read file:
+- The grammar keeps the shared job opening once and leaves out the read
+  opening and the read question.
+- The pool keeps only the tokens of no opening or question.
+- The check gives 1 opening and 1 question before the left-out step and
+  0 after it.
+- The facts report a question in both roles and a pool token in an
+  opening.
+- The overlap counts own 2 and neither 1 for each role.
+
+`var-grammar.jq`:
+
+```jq
+# The variety grammar: the base grammar ($base) with the statement openings
+# and questions of every wording level in the input files added to each role
+# (index 0 job, 1 home), except any that equals an opening or question of a
+# read panel's wording ($x, the read wording files, either role). An opening
+# or question already there is not added twice; each role's list is sorted
+# by id. Every token of an opening or question is taken out of the value
+# pool.
+# Use: jq -n --slurpfile base BASE --slurpfile x READ_LEVELS -f var-grammar.jq LEVELS...
+$base[0] as $g
+| [$x[] | .levels[]] as $xl
+| def keyset(f): [f] | map({key: tojson, value: true}) | from_entries;
+  {statements: keyset($xl[] | (.statements // [])[]?[]),
+   queries: keyset($xl[] | (.queries // [])[]?[])} as $out
+| [inputs | .levels[]] as $lv
+| def grow(k): [range(0; 2) as $r
+    | ($g[k][$r] + [$lv[] | ((.[k] // [])[$r] // [])[] | select($out[k][tojson] | not)])
+    | unique];
+  grow("statements") as $st
+| grow("queries") as $q
+| keyset($st[][][], $q[][][]) as $used
+| $g + {statements: $st, queries: $q,
+        pool: [$g.pool[] | select($used[tojson] | not)]}
+```
+
+`var-facts.jq`:
+
+```jq
+# Facts of a grammar, ids and counts only: openings and questions a role,
+# the pool's size, openings and questions that stand in both roles, last
+# tokens an opening of each role ends in that an opening of the other ends
+# in too, and tokens of an opening or question still in the pool.
+# Use: jq -c -f var-facts.jq GRAMMAR
+. as $g
+| def keyset(f): [f] | map({key: tojson, value: true}) | from_entries;
+  keyset($g.statements[0][]) as $s0
+| keyset($g.queries[0][]) as $q0
+| keyset($g.statements[0][] | last) as $l0
+| keyset($g.statements[1][] | last) as $l1
+| keyset($g.statements[][][], $g.queries[][][]) as $used
+| {statements: [$g.statements[] | length], queries: [$g.queries[] | length],
+   pool: ($g.pool | length),
+   shared_statements: [$g.statements[1][] | select($s0[tojson])] | length,
+   shared_queries: [$g.queries[1][] | select($q0[tojson])] | length,
+   shared_last: [$l1 | keys[] | select($l0[.])] | length,
+   used_in_pool: [$g.pool[] | select($used[tojson])] | length}
+```
+
+`var-check.jq`:
+
+```jq
+# How many openings and questions of the variety grammar ($v) equal an
+# opening or question, of either role, of the wording levels in the input
+# files (the read panels' wordings). Counts only; the gate wants 0.
+# Use: jq -n --slurpfile v GRAMMAR -f var-check.jq LEVELS...
+$v[0] as $g
+| [inputs | .levels[]] as $lv
+| ([$lv[] | (.statements // [])[]?[]] | map({key: tojson, value: true}) | from_entries) as $ro
+| ([$lv[] | (.queries // [])[]?[]] | map({key: tojson, value: true}) | from_entries) as $rq
+| {statements: [$g.statements[][] | select($ro[tojson])] | length,
+   queries: [$g.queries[][] | select($rq[tojson])] | length,
+   read_statements: ($ro | length), read_queries: ($rq | length)}
+| .equal = .statements + .queries
+```
+
+`var-overlap.jq`:
+
+```jq
+# For each role, the ids of the read panels' statement openings (input files)
+# by where they stand among the variety grammar's ($v) openings: in an
+# opening of the same role only, of the other role only, of both, of
+# neither. Distinct ids, counts only.
+# Use: jq -n --slurpfile v GRAMMAR -f var-overlap.jq LEVELS...
+$v[0] as $g
+| [inputs | .levels[]] as $lv
+| def ids(r): [$g.statements[r][][]] | map({key: tostring, value: true}) | from_entries;
+  [range(0; 2) as $r
+   | ids($r) as $own | ids(1 - $r) as $other
+   | [$lv[] | ((.statements // [])[$r] // [])[][]] | unique
+   | {role: (["job", "home"][$r]), ids: length,
+      own: [.[] | select(($own[tostring] // false) and ($other[tostring] | not))] | length,
+      other: [.[] | select(($other[tostring] // false) and ($own[tostring] | not))] | length,
+      both: [.[] | select(($own[tostring] // false) and ($other[tostring] // false))] | length,
+      neither: [.[] | select(($own[tostring] | not) and ($other[tostring] | not))] | length}]
+```
