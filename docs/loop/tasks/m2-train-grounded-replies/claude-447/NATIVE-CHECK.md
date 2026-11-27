@@ -5743,3 +5743,45 @@ Seed 2 holds 489417 rows against in-order `n2rf1`'s 497115. Seed 1 holds
 equals `n2rf1`'s count. And it loses 44 replies on the same-wording panels. Why it loses them is not known; a
 trace of the seed-1 in-order `nextvalue` reader on m2-reply512 against
 in-order `n2rf1` would show where.
+
+## Where the in-order next-value reader loses replies: plan and expectations (2026-11-27)
+
+After the owner's "Trace in-order losses". Written and committed before
+any trace on wick.
+
+Negatives first:
+
+- This is a trace, not a fix. Nothing is trained.
+- Seed 1 only, on m2-reply512 (512 to 468) and blind s (199 to 196).
+- The in-order train walk changed under `nextvalue` (row 158: about 8500
+  fewer held rows), so the two readers' tables differ. The trace can split
+  the losses two ways:
+  - The departing slot is `next` and a read pointer in the same row names
+    the wanted id: the read rule threw away a right pointer.
+  - The departing slot is anything else: the rows differ.
+- It cannot say why the walk wrote different rows.
+- Development panels read many times, same-lab work, no bar.
+
+Plan, wick host, a new folder `runs/c447/nvlost1`, `conjunction-probe-v116`
+as built (no build). This is row 157's method and programs unchanged
+(`settled1.jq`, `settled1-ctl.jq`, `nflost1.jq`), with the in-order
+`n2rf1` reader (`runs/c447/stop1/n2rf1.uorrdr`, 813187f374b3) as the
+reference:
+
+- Host `slot-trace` of the reference and of the in-order `nextvalue`
+  reader (`runs/c447/nv1/s1-n2rf1-nextvalue.uorrdr`, 338a8449a788).
+- The cross-table and by-slot tally.
+- The reference traced again at the place most losses depart.
+- The first twelve lost replies a panel, listed by prompt.
+
+Expectations, my guesses:
+
+1. The trace's exact counts equal the GPU read: 512 and 468, 199 and 196
+   (9 in 10).
+2. Nothing is gained (6 in 10).
+3. Over half the losses depart by the next-token slot over a read pointer
+   naming the wanted id: the read, not the rows (5 in 10).
+4. Those losses are values, not ends: the wanted id is not the end (8 in
+   10, since the end is kept).
+5. The losses on m2-reply512 are the 44 replies of one shape: the same
+   place and copied run for most of them (4 in 10).
