@@ -10,6 +10,7 @@ use std::time::Instant;
 use std::{fs, path::Path};
 #[cfg(feature = "cuda")]
 use uor_r4_count_runtime::p4_serving::{P4Session, P4_MAX_CONTEXT, P4_VOCAB};
+use uor_r4_count_runtime::FrozenPickMixture;
 #[cfg(feature = "cuda")]
 use uor_r4_discrete::p5_brier_core::{
     extract_s1_from_uorlut01, full_vocab_brier_q32, p5_random_block_coords, p5_schedule_block,
@@ -1424,6 +1425,92 @@ pub fn run_eval_devtest(args: EvalDevTestArgs<'_>) -> Result<()> {
     }
 }
 
+/// Rewrite `seed1_bytes` (`UORLUT01`) with `s1_state`, re-bind `fit_json`'s
+/// `prepared.trunk_sha256` and `UORS5W02` header digest (without altering any
+/// weight words or `S0`/`S2`/`S3`/`S4`/`S6` payloads), pack `p5.d11` via
+/// `write_p4_deployment`, and cold-reload verify `identity_pick_codes()`.
+pub fn rebind_and_pack_p5_deployment(
+    p4_state_bytes: &[u8],
+    seed1_bytes: &[u8],
+    s1_state: &P5S1State,
+    out_p5_path: &Path,
+) -> Result<(String, String, u64)> {
+    if out_p5_path.exists() {
+        return Err(fail("out_p5_path already exists (L-002 refuse overwrite)"));
+    }
+    let p5_trunk_bytes = rewrite_uorlut01_s1(seed1_bytes, s1_state)?;
+    let p5_trunk_sha = hex::encode(Sha256::digest(&p5_trunk_bytes));
+
+    let raw = split_uorp4a01_sections(p4_state_bytes)?;
+    let orig_fit_sha: [u8; 32] = Sha256::digest(raw.fit_json).into();
+    let orig_a1s = FrozenPickMixture::from_bytes(raw.a1s_weights, orig_fit_sha)
+        .map_err(|e| fail(format!("decode existing A1s weights: {e}")))?;
+    if raw.a1s_weights.len() < 12 {
+        return Err(fail("truncated A1s weights header"));
+    }
+    let highest = u32::from_le_bytes(raw.a1s_weights[8..12].try_into()?);
+
+    let mut fit_val: Value = serde_json::from_slice(raw.fit_json)?;
+    let prep_obj = fit_val
+        .get_mut("prepared")
+        .and_then(|v| v.as_object_mut())
+        .ok_or_else(|| fail("fit_json missing prepared object"))?;
+    prep_obj.insert("trunk_sha256".to_owned(), json!(p5_trunk_sha));
+    let p5_fit_json = serde_json::to_vec(&fit_val)?;
+    let p5_fit_sha: [u8; 32] = Sha256::digest(&p5_fit_json).into();
+
+    let p5_a1s_bytes = FrozenPickMixture::with_rule(
+        highest,
+        p5_fit_sha,
+        orig_a1s.weights().to_vec(),
+        orig_a1s.rule(),
+    )
+    .map_err(|e| fail(format!("re-bind A1s weights to P5 trunk: {e}")))?
+    .to_bytes();
+
+    write_p4_deployment(
+        &p5_trunk_bytes,
+        &p5_fit_json,
+        &p5_a1s_bytes,
+        raw.counts_v3,
+        raw.s3_compact,
+        raw.s2_skip_compact,
+        raw.s4_table,
+        raw.s6_weights,
+        out_p5_path,
+    )
+    .map_err(|e| fail(format!("write_p4_deployment p5.d11: {e}")))?;
+
+    let p5_bytes = fs::metadata(out_p5_path)?.len();
+    let cold = load_client_artifact(out_p5_path, false)
+        .map_err(|e| fail(format!("cold reload p5.d11: {e}")))?;
+    let artifact_sha = match cold {
+        ClientArtifactFile::Embedded {
+            model,
+            state_bytes: sb,
+            expected_state_sha256: es,
+            identity: id,
+        } => {
+            if model
+                .identity_pick_codes()
+                .map_err(|e| fail(format!("cold p5 pick codes: {e}")))?
+                != s1_state.derive_pick_codes_4()?
+            {
+                return Err(fail("cold p5.d11 identity_pick_codes != trained S1"));
+            }
+            let bound = DiscreteCountModel::bind_embedded(model, &sb, &es, id)
+                .map_err(|e| fail(format!("cold bind p5.d11: {e}")))?;
+            bound
+                .identity
+                .as_ref()
+                .map(|x| x.artifact_sha256.clone())
+                .unwrap_or_default()
+        }
+        ClientArtifactFile::Legacy(_) => return Err(fail("cold p5.d11 parsed as Legacy")),
+    };
+    Ok((p5_trunk_sha, artifact_sha, p5_bytes))
+}
+
 /// Conditional Gate 5: ONLY packs `p5.d11` (`<= 4.000 GB`) if `devtest_p5_report.json`
 /// reached `verdict == "P5_QUALIFIED"`. Otherwise records an explicit skip receipt freezing
 /// `S1` at `seed1.d11` (`DECISION.md:342`).
@@ -1455,15 +1542,10 @@ pub fn run_pack_if_pass(
         return Ok(());
     }
 
-    if out_p5_path.exists() {
-        return Err(fail("out_p5_path already exists (L-002 refuse overwrite)"));
-    }
     let _ = verify_file_sha256(p4_path, PIN_P4_D11_SHA256, "p4.d11")?;
     let seed1_bytes = verify_file_sha256(seed1_path, PIN_SEED1_D11_SHA256, "seed1.d11")?;
     let tok_bytes = verify_file_sha256(tokenizer_path, PIN_TOKENIZER_SHA256, "tokenizer.json")?;
     let s1_state = P5S1State::from_bytes(&fs::read(s1_ckpt_path)?)?;
-    let p5_trunk_bytes = rewrite_uorlut01_s1(&seed1_bytes, &s1_state)?;
-    let p5_trunk_sha = hex::encode(Sha256::digest(&p5_trunk_bytes));
 
     let reloaded =
         load_client_artifact(p4_path, false).map_err(|e| fail(format!("load p4.d11: {e}")))?;
@@ -1471,51 +1553,10 @@ pub fn run_pack_if_pass(
         ClientArtifactFile::Embedded { state_bytes, .. } => state_bytes,
         ClientArtifactFile::Legacy(_) => return Err(fail("p4.d11 parsed as Legacy")),
     };
-    let raw = split_uorp4a01_sections(&state_bytes)?;
-    write_p4_deployment(
-        &p5_trunk_bytes,
-        raw.fit_json,
-        raw.a1s_weights,
-        raw.counts_v3,
-        raw.s3_compact,
-        raw.s2_skip_compact,
-        raw.s4_table,
-        raw.s6_weights,
-        out_p5_path,
-    )
-    .map_err(|e| fail(format!("write_p4_deployment p5.d11: {e}")))?;
-
-    let p5_bytes = fs::metadata(out_p5_path)?.len();
+    let (p5_trunk_sha, artifact_sha, p5_bytes) =
+        rebind_and_pack_p5_deployment(&state_bytes, &seed1_bytes, &s1_state, out_p5_path)?;
     let total_deployed = p5_bytes + (tok_bytes.len() as u64);
     let within_cap = total_deployed <= MAX_DEPLOYED_BYTES;
-
-    // Cold reload verification!
-    let cold = load_client_artifact(out_p5_path, false)
-        .map_err(|e| fail(format!("cold reload p5.d11: {e}")))?;
-    let artifact_sha = match cold {
-        ClientArtifactFile::Embedded {
-            model,
-            state_bytes: sb,
-            expected_state_sha256: es,
-            identity: id,
-        } => {
-            if model
-                .identity_pick_codes()
-                .map_err(|e| fail(format!("cold p5 pick codes: {e}")))?
-                != s1_state.derive_pick_codes_4()?
-            {
-                return Err(fail("cold p5.d11 identity_pick_codes != trained S1"));
-            }
-            let bound = DiscreteCountModel::bind_embedded(model, &sb, &es, id)
-                .map_err(|e| fail(format!("cold bind p5.d11: {e}")))?;
-            bound
-                .identity
-                .as_ref()
-                .map(|x| x.artifact_sha256.clone())
-                .unwrap_or_default()
-        }
-        ClientArtifactFile::Legacy(_) => return Err(fail("cold p5.d11 parsed as Legacy")),
-    };
 
     let rep = json!({
         "schema": "uor-r4.p5-pack-status/1",

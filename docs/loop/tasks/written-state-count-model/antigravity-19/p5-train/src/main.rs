@@ -379,4 +379,154 @@ mod tests {
         assert_eq!(rel_change_ppm(990, 1000), -10_000);
         assert_eq!(micro_bpb(4096 * 100, 100), 1_000_000);
     }
+
+    #[test]
+    fn rebind_and_pack_p5_deployment_round_trips_modified_s1_end_to_end() {
+        use crate::train_eval::rebind_and_pack_p5_deployment;
+        use serde_json::json;
+        use sha2::{Digest, Sha256};
+        use uor_r4_count_runtime::{FrozenPickMixture, PickClassRule};
+        use uor_r4_discrete::d11_export::DiscreteLutHeader;
+        use uor_r4_discrete::metadata::BinderPlan;
+        use uor_r4_discrete::normalization_mechanism::NormalizationMode;
+        use uor_r4_discrete::snapshot::Snapshot;
+        use uor_r4_discrete::trunk::{
+            build_trunk_norm_frames, build_trunk_step_table, export_trunk_d11, TrunkTables,
+            TrunkTrainRow, KEPT_CELLS_DEFAULT,
+        };
+        use uor_r4_discrete::{ObjectivePolicy, ReadInitialization, ReadSpec, Spec};
+        use uor_r4_integer::discrete_d11::count_deployment::{
+            load_client_artifact, write_p4_deployment, ClientArtifactFile,
+        };
+
+        let bundle = build_synthetic_p5_bundle().expect("synth bundle");
+        let s1_orig = P5S1State::reseeded(P5_VOCAB, P5_BLOCKS, 1001, [0x11; 32]).expect("s1_orig");
+        let s1_trained =
+            P5S1State::reseeded(P5_VOCAB, P5_BLOCKS, 2002, [0x11; 32]).expect("s1_trained");
+        assert_ne!(s1_orig.roots, s1_trained.roots);
+
+        let spec = Spec {
+            vocabulary: 4096,
+            blocks: 4,
+            context: 192,
+            kept_cells: KEPT_CELLS_DEFAULT as u32,
+        };
+        let stages = BinderPlan::new(spec.context as usize)
+            .expect("plan")
+            .stages();
+        let read_spec = ReadSpec::Relation { kept: 8, sweeps: 1 };
+        let gate_count = read_spec
+            .gate_count(spec.blocks, stages as u32)
+            .expect("gates") as usize;
+        let snap = Snapshot {
+            schema: uor_r4_discrete::SCHEMA.to_owned(),
+            spec,
+            read_spec,
+            objective_policy: ObjectivePolicy::NearestAddressMarginV1,
+            read_initialization: ReadInitialization::ActiveLeafV1,
+            normalization_mode: NormalizationMode::ScaleMatchedSnapV1,
+            position: None,
+            address_metric: Default::default(),
+            seed: 1,
+            epoch: 0,
+            table: s1_orig.to_discrete_table().expect("table"),
+            routes: vec![0u32; 4 * stages],
+            gates: vec![0i32; gate_count],
+            operator_kappa:
+                "blake3:a0ea3a10dd10c5f4856b0d881d33d94c3293bad0e68bd07a47918e2bb82c819b".to_owned(),
+            composition_kappa:
+                "blake3:f2986c8e68dcb30a9cb511a42547179a87b66ef212a87b728765d03e70e640b0".to_owned(),
+            kernel_sha256: "a".repeat(64),
+            source_sha256: "b".repeat(64),
+            geometry_sha256: "c".repeat(64),
+        };
+        let step_table = build_trunk_step_table(spec.blocks, 0).expect("step_table");
+        let norm_frames = build_trunk_norm_frames(spec.blocks, 0).expect("norm_frames");
+        let tables = TrunkTables::build(&[
+            TrunkTrainRow {
+                read_code: 100,
+                rec_code: 7,
+                rec_shuf_code: 7,
+                rec_unit_code: 7,
+                query_token: 9,
+                target_token: 2777,
+            },
+            TrunkTrainRow {
+                read_code: 200,
+                rec_code: 20,
+                rec_shuf_code: 20,
+                rec_unit_code: 20,
+                query_token: 9,
+                target_token: 50,
+            },
+        ])
+        .expect("trunk tables");
+        let seed_d11 =
+            export_trunk_d11(&snap, &step_table, &norm_frames, &tables).expect("export trunk d11");
+        let _hdr: DiscreteLutHeader = {
+            let hlen = u64::from_le_bytes(seed_d11[8..16].try_into().unwrap()) as usize;
+            serde_json::from_slice(&seed_d11[16..16 + hlen]).expect("hdr")
+        };
+        let seed_sha = hex::encode(Sha256::digest(&seed_d11));
+        let counts_sha = hex::encode(Sha256::digest(&bundle.counts_v3));
+
+        // Build a valid P4 fit manifest & bound A1s weights for seed_d11.
+        let fit_json = serde_json::to_vec(&json!({
+            "schema": "uor-r4.d37.r-fit/1",
+            "arm": "a1s",
+            "pick_classes": 5,
+            "weight_format": "UORS5W02",
+            "q32_weight_words": (3 * 16) * 5 * 6,
+            "prepared": {
+                "format": "uor-r4.d37.r-preparation/1",
+                "pick_mode": "identity",
+                "trunk_sha256": seed_sha,
+                "c_sha256": hex::encode(bundle.c_sha),
+                "r_sha256": hex::encode(bundle.r_sha),
+                "compact_sha256": counts_sha,
+            }
+        }))
+        .expect("fit_json");
+        let fit_sha: [u8; 32] = Sha256::digest(&fit_json).into();
+        let mut a1s_w = vec![0u64; (3 * 16) * 5 * 6];
+        for b in 0..(48 * 5) {
+            a1s_w[b * 6] = 1u64 << 32;
+        }
+        let a1s_bytes = FrozenPickMixture::with_rule(2, fit_sha, a1s_w, PickClassRule::Five)
+            .expect("a1s")
+            .to_bytes();
+
+        let tmp_dir =
+            std::env::temp_dir().join(format!("p5-train-pack-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp_dir);
+        std::fs::create_dir_all(&tmp_dir).expect("mkdir");
+        let p4_path = tmp_dir.join("p4.d11");
+        let p5_path = tmp_dir.join("p5.d11");
+
+        write_p4_deployment(
+            &seed_d11,
+            &fit_json,
+            &a1s_bytes,
+            &bundle.counts_v3,
+            &bundle.s3_compact,
+            &bundle.s2_compact,
+            &bundle.s4_bytes,
+            &bundle.s6_bytes,
+            &p4_path,
+        )
+        .expect("write synth p4.d11");
+
+        let p4_state_bytes = match load_client_artifact(&p4_path, false).expect("load p4") {
+            ClientArtifactFile::Embedded { state_bytes, .. } => state_bytes,
+            ClientArtifactFile::Legacy(_) => panic!("expected Embedded"),
+        };
+
+        let (p5_trunk_sha, artifact_sha, p5_bytes) =
+            rebind_and_pack_p5_deployment(&p4_state_bytes, &seed_d11, &s1_trained, &p5_path)
+                .expect("rebind and pack p5.d11");
+        assert_ne!(p5_trunk_sha, seed_sha);
+        assert_eq!(artifact_sha.len(), 64);
+        assert!(p5_bytes > 0);
+        let _ = std::fs::remove_dir_all(&tmp_dir);
+    }
 }

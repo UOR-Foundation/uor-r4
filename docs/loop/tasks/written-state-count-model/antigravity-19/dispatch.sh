@@ -191,7 +191,11 @@ assert g1["pass"] is True and g1["cubin_sha256"] == cubin_sha
 assert g2["pass"] is True and g2["cubin_sha256"] == cubin_sha
 assert g2["row_brier_diffs_vs_p4_session"] == 0 and g2["rowsk_diffs"] == 0
 assert all(g2["bvgk_cases"].values())
+assert g2["slide_batch_check"]["row_diffs"] == 0 and g2["slide_batch_check"]["rowsk_diffs"] == 0
+assert g2["slide_batch_check"]["slid_rows_checked"] >= 7
+assert g2["multi_arm_eval"]["records_exhaustively_checked"] == 6
 assert g2["multi_arm_eval"]["eval_rec_diffs"] == 0 and g2["multi_arm_eval"]["eval_spot_diffs"] == 0
+assert g2["multi_arm_eval"]["slide_positions_checked"] >= 10 and g2["multi_arm_eval"]["slide_tail_diffs"] == 0
 assert g2["driver_4096_check"]["pass"] is True and g2["driver_4096_check"]["cuda_executed"] is True
 assert g3["pass"] is True and g3["cubin_sha256"] == cubin_sha
 t_s1 = g3["arms"]["s1_p5_from_seed1"]["trials"]

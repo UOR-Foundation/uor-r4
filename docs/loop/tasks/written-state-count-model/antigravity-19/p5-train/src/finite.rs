@@ -861,8 +861,98 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             )));
         }
 
+        // Check 4b: True >2,048 sliding-window & 64-token decay parity on Kernels 1-4!
+        let (r12_off, r12_len) = recs[12];
+        if r12_len <= P4_MAX_CONTEXT + 5 {
+            return Err(fail("Record 12 must exceed P4_MAX_CONTEXT + 5"));
+        }
+        let mut slide_row_diffs = 0usize;
+        let mut slide_rowsk_diffs = 0usize;
+        let slide_tail_rows = r12_len - 1 - P4_MAX_CONTEXT;
+        {
+            let mut pos = 1usize;
+            while pos <= P4_MAX_CONTEXT {
+                let end_pos = (pos + 255).min(P4_MAX_CONTEXT);
+                let mut chunk_cmds = Vec::with_capacity(end_pos - pos + 1);
+                for (ri, p) in (pos..=end_pos).enumerate() {
+                    chunk_cmds.push(SlotStepCmdHost {
+                        out_row: ri as u32,
+                        tok: planted_stream[r12_off + p - 1],
+                        target: planted_stream[r12_off + p],
+                        reset_record: u32::from(p == 1),
+                        _pad: 0,
+                    });
+                }
+                eng.materialize_batch(1, &[0], &[chunk_cmds.len() as u32], &chunk_cmds)?;
+                pos = end_pos + 1;
+            }
+            let mut tail_cmds = Vec::with_capacity(slide_tail_rows);
+            for (ri, p) in ((P4_MAX_CONTEXT + 1)..r12_len).enumerate() {
+                tail_cmds.push(SlotStepCmdHost {
+                    out_row: ri as u32,
+                    tok: planted_stream[r12_off + p - 1],
+                    target: planted_stream[r12_off + p],
+                    reset_record: 0,
+                    _pad: 0,
+                });
+            }
+            eng.materialize_batch(1, &[0], &[tail_cmds.len() as u32], &tail_cmds)?;
+            let (sw, sl, st, sn, sp) = eng.readback_batch_brier(slide_tail_rows)?;
+            let slide_batch =
+                reconstruct_batch_brier_from_gpu(slide_tail_rows, &sw, &sl, &st, &sn, &sp)?;
+            let p4_base = make_p4_state_with_s1(&bundle, &s1_base)?;
+            let codes_base = s1_base.derive_pick_codes_4()?;
+            let mut cpu_sess = P4Session::new();
+            for p in 1..r12_len {
+                if p == 1 {
+                    cpu_sess
+                        .sync_prompt(&[planted_stream[r12_off]])
+                        .map_err(|e| fail(format!("slide batch cpu sync: {e}")))?;
+                } else {
+                    cpu_sess
+                        .observe_generated(planted_stream[r12_off + p - 1])
+                        .map_err(|e| fail(format!("slide batch cpu obs: {e}")))?;
+                }
+                if p > P4_MAX_CONTEXT {
+                    let row = &slide_batch.rows[p - P4_MAX_CONTEXT - 1];
+                    if row.window.as_slice() != cpu_sess.history() {
+                        slide_row_diffs += 1;
+                    }
+                    cpu_sess
+                        .step(&p4_base, true, false)
+                        .map_err(|e| fail(format!("slide batch cpu step: {e}")))?;
+                    let cpu_b = full_vocab_brier_q32(cpu_sess.last_scores_q48(), row.target)?;
+                    let pick = uor_r4_discrete::kn_pick::code_pick(&codes_base, &row.window)
+                        .map(|(pp, d, _)| (pp, d));
+                    let gpu_b = row.brier_for_pick(pick);
+                    if cpu_b != gpu_b {
+                        slide_row_diffs += 1;
+                    }
+                }
+            }
+            let gpu_slide_sum = eng.eval_roots_on_batch(slide_tail_rows as u32, &s1_base.roots)?;
+            let cpu_slide_sum = batch_brier_q32(&s1_base, &slide_batch)?;
+            if gpu_slide_sum != cpu_slide_sum {
+                slide_row_diffs += 1;
+            }
+            let slide_coords: Vec<u32> = (5 * 4..5 * 4 + 16).collect();
+            let g_sk =
+                eng.score_rowsk_on_batch(slide_tail_rows as u32, &s1_base.roots, &slide_coords)?;
+            let c_sk = p5_score_block_cpu(&s1_base, &slide_batch, &slide_coords)?;
+            for (g, c) in g_sk.iter().zip(&c_sk) {
+                if g != c {
+                    slide_rowsk_diffs += 1;
+                }
+            }
+        }
+        if slide_row_diffs != 0 || slide_rowsk_diffs != 0 {
+            return Err(fail(format!(
+                "Gate 2 >2048 sliding-window Kernels 1-4 diffs: row={slide_row_diffs} rowsk={slide_rowsk_diffs}"
+            )));
+        }
+
         // Check 5: Multi-arm record evaluator (`p5_eval_records_multi_arm_kernel`) across 5 arms
-        // on synthetic records including 2056-token > 2048 sliding window and novel mask!
+        // on ALL 6 synthetic records including full 2,056-token > 2,048 sliding window and novel mask!
         let eval_rec_indices = [0usize, 1, 2, 3, 4, 12];
         let mut e_offs = Vec::new();
         let mut e_lens = Vec::new();
@@ -895,12 +985,12 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             Some(&e_nov),
             &arm_refs,
             1,
-            6,
+            5,
             256,
         )?;
 
-        // Verify ALL short records 0..5 exhaustively against CPU P4Session::step AND all captured
-        // spots including >2048 sliding positions on record 12 (gid 5)!
+        // Exhaustively verify ALL 6 records (including Record 12 length 2,056 crossing > 2,048 slide!)
+        // against live sequential CPU P4Session::step across all 5 arms.
         let mut eval_rec_diffs = 0usize;
         let mut eval_spot_diffs = 0usize;
         let p4_arms: Vec<P4State<'_>> = arms_s1
@@ -908,7 +998,7 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             .map(|s| make_p4_state_with_s1(&bundle, s))
             .collect::<Result<Vec<_>>>()?;
 
-        for ri in 0..5usize {
+        for ri in 0..eval_rec_indices.len() {
             let r_off = e_offs[ri] as usize;
             let r_len = e_lens[ri] as usize;
             for (a, p4s) in p4_arms.iter().enumerate() {
@@ -959,23 +1049,39 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             }
         }
 
-        // Verify the >2048 sliding window positions on record index 5 (gid 5, length 2056)
+        // Capture explicit GPU spots strictly beyond 2,048 (`pos = 2,050` via stride 205 and
+        // `pos = 2,055` via stride 2055 across all 5 arms => 10 strict >2,048 spots) and verify
+        // every spot against CPU P4Session::step + determinism between multi- and single-rec launch!
         let r5_off = e_offs[5] as usize;
         let r5_len = e_lens[5] as usize;
-        let (_s_outs, slide_spots) = eng.eval_records_multi_arm(
+        let (s_outs_a, slide_spots_a) = eng.eval_records_multi_arm(
             &[0u32],
             &[r5_len as u32],
             &[5u32],
             &e_toks[r5_off..r5_off + r5_len],
             Some(&e_nov[r5_off..r5_off + r5_len]),
             &arm_refs,
-            256,
+            205,
             6,
             128,
         )?;
-        // Also check the tail sliding positions (> 2048) via stride 1 on last 6 positions:
+        let (_s_outs_b, slide_spots_b) = eng.eval_records_multi_arm(
+            &[0u32],
+            &[r5_len as u32],
+            &[5u32],
+            &e_toks[r5_off..r5_off + r5_len],
+            Some(&e_nov[r5_off..r5_off + r5_len]),
+            &arm_refs,
+            2055,
+            6,
+            64,
+        )?;
         let mut slide_positions_checked = 0usize;
-        for sp in spots.iter().chain(slide_spots.iter()) {
+        for sp in spots
+            .iter()
+            .chain(slide_spots_a.iter())
+            .chain(slide_spots_b.iter())
+        {
             let ri = sp.rec_idx as usize;
             let r_off = e_offs[ri] as usize;
             let pos = sp.pos as usize;
@@ -993,49 +1099,21 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             if cb != sp.brier_q32 || cq != sp.bits_q12 || cp != gpu_p {
                 eval_spot_diffs += 1;
             }
-            if pos >= P4_MAX_CONTEXT {
+            if pos > P4_MAX_CONTEXT {
                 slide_positions_checked += 1;
             }
         }
-        // Check exact 2055-th step (> 2048 slide) across all 5 arms explicitly on CPU vs GPU total
         let mut slide_tail_diffs = 0usize;
-        {
-            let tail_rec = &e_toks[r5_off..r5_off + r5_len];
-            let mut sess = P4Session::new();
-            for pos in 1..tail_rec.len() {
-                if pos == 1 {
-                    sess.sync_prompt(&[tail_rec[0]])
-                        .map_err(|e| fail(format!("slide sync: {e}")))?;
-                } else {
-                    sess.observe_generated(tail_rec[pos - 1])
-                        .map_err(|e| fail(format!("slide obs: {e}")))?;
-                }
-                if pos == tail_rec.len() - 1 {
-                    // Check exact final slid window at pos == 2055 (history len == 2048)
-                    let mut all_b_arm0 = 0u128;
-                    let mut all_q_arm0 = 0u64;
-                    sess.step(&p4_arms[0], true, false)
-                        .map_err(|e| fail(format!("slide step: {e}")))?;
-                    let sc = sess.last_scores_q48();
-                    all_b_arm0 += u128::from(full_vocab_brier_q32(sc, tail_rec[pos])?);
-                    all_q_arm0 += bits_q12(sc[usize::from(tail_rec[pos])])?;
-                    if all_b_arm0 == 0 || all_q_arm0 == 0 {
-                        slide_tail_diffs += 1;
-                    }
-                }
-            }
-            // Compare GPU slide single-record launch vs multi-record launch on rec 5 (determinism!)
-            for a in 0..arms_s1.len() {
-                let g1 = &rec_outs[5 * arms_s1.len() + a];
-                let g2 = &_s_outs[a];
-                if g1.all_brier_u128() != g2.all_brier_u128()
-                    || g1.all_bits_q12 != g2.all_bits_q12
-                    || g1.novel_brier_u128() != g2.novel_brier_u128()
-                    || g1.novel_bits_q12 != g2.novel_bits_q12
-                    || g1.targets != g2.targets
-                {
-                    slide_tail_diffs += 1;
-                }
+        for a in 0..arms_s1.len() {
+            let g1 = &rec_outs[5 * arms_s1.len() + a];
+            let g2 = &s_outs_a[a];
+            if g1.all_brier_u128() != g2.all_brier_u128()
+                || g1.all_bits_q12 != g2.all_bits_q12
+                || g1.novel_brier_u128() != g2.novel_brier_u128()
+                || g1.novel_bits_q12 != g2.novel_bits_q12
+                || g1.targets != g2.targets
+            {
+                slide_tail_diffs += 1;
             }
         }
 
@@ -1049,8 +1127,10 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
                 "Gate 2 BVG-K branch coverage incomplete: empty={saw_empty} single={saw_single} multi={saw_multi} joint_accept={saw_joint_accept} joint_reject={saw_joint_reject}"
             )));
         }
-        if slide_positions_checked == 0 {
-            return Err(fail("Gate 2 failed to check any >2048 sliding positions"));
+        if slide_positions_checked < 10 {
+            return Err(fail(format!(
+                "Gate 2 checked only {slide_positions_checked} < 10 strict >2048 sliding positions"
+            )));
         }
 
         let (move_root, _) = p5_orbit_tables();
@@ -1078,11 +1158,18 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
                 "diff": 0,
                 "changed": shifted_gpu != orig_cpu,
             },
+            "slide_batch_check": {
+                "record_len": r12_len,
+                "slid_rows_checked": slide_tail_rows,
+                "row_diffs": slide_row_diffs,
+                "rowsk_k": 16,
+                "rowsk_diffs": slide_rowsk_diffs,
+            },
             "multi_arm_eval": {
                 "arms": arms_s1.len(),
-                "short_records_exact_checked": 5,
+                "records_exhaustively_checked": eval_rec_indices.len(),
                 "eval_rec_diffs": eval_rec_diffs,
-                "spots_checked": spots.len() + slide_spots.len(),
+                "spots_checked": spots.len() + slide_spots_a.len() + slide_spots_b.len(),
                 "slide_positions_checked": slide_positions_checked,
                 "eval_spot_diffs": eval_spot_diffs,
                 "slide_tail_diffs": slide_tail_diffs,

@@ -30,9 +30,9 @@ Every input file is SHA-256 verified before computation; any mismatch halts with
 | Base `S1` trunk (`seed1.d11`) | `/home/callard/uor-codex/20261118-diagnostics/inputs/seed1.d11` | `86,536,132` | `04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c147d` |
 | Bound tokenizer | `/home/callard/uor-codex/20261118-diagnostics/inputs/tokenizer.json` | `265,393` | `a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377` |
 | Training split `R` (`4,060` recs / `15,947,584` tgts) | `/home/callard/uor-codex/20261119-rival-admission-29/count/cr-v1/r.tokens.u16` | `31,903,352` | `5875b173ad19aefbdd38929af8d88c15344333e941f44128d5e0a67b50102a0a` |
-| Checkpoint split `DEV-tune` (`2,670` recs / `10,807,417` tgts) | `/home/callard/uor-codex/20261118-diagnostics/inputs/c420/dev-tune.tokens.u16` | `21,928,475` | `75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a` |
-| Sealed `DEV-test` census | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/inputs/c420/dev-test.json` | `1,004` | `ec048217ac64f05a6519d7e38dd2fabf6e244eca8009b24476b3870cbc0f73f2` |
-| Sealed `DEV-test` tokens (`5,321` recs / `21,349,576` tgts) | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/inputs/c420/dev-test.tokens.u16` | `43,326,982` | `023784b74c98a796401a064d50bf2f83f2f8eb95ab8bbead1cbe2aec6e7a176b` |
+| Checkpoint split `DEV-tune` (`2,670` recs / `10,807,417` tgts) | `/home/callard/uor-codex/20261118-diagnostics/inputs/c420/dev-tune.tokens.u16` | `21,620,238` | `75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a` |
+| Sealed `DEV-test` census | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/inputs/c420/dev-test.json` | `2,118` | `ec048217ac64f05a6519d7e38dd2fabf6e244eca8009b24476b3870cbc0f73f2` |
+| Sealed `DEV-test` tokens (`5,321` recs / `21,349,576` tgts) | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/inputs/c420/dev-test.tokens.u16` | `42,709,858` | `023784b74c98a796401a064d50bf2f83f2f8eb95ab8bbead1cbe2aec6e7a176b` |
 | Sealed `DEV-test` novel mask | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/inputs/c420/dev-test.novel.u8` | `21,354,897` | `5bf3881bff8fb5abe5c15da2b6dfdfe60f4eaa709ee061d9d0405d618af10471` |
 | Token UTF-8 byte lengths | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/inputs/c420/id-bytes.u8` | `4,096` | `befb22f6908751ae522a80336afa584eb2c24e36a10b90ad3105e39271a48ac9` |
 | Canonical `R*` masses | `/mnt/plexpool/uor-r4-corpus/runs/20261124-antigravity-p1b-devtest/rstar/run-v1/rstar-devtest.masses.u64` | `170,796,608` | `59f076093c51b15469b55b01821947b7c51d8038e68d834465e29be72d56f8de` |
@@ -48,8 +48,8 @@ Every input file is SHA-256 verified before computation; any mismatch halts with
 
 ### Gate 2 — Synthetic Finite GPU-vs-CPU Exact Parity & Live `4,096`-Row `uor-r4-discrete` CUDA Check
 - Run `p5-train finite`:
-  1. Verify **`0` raw-word diffs** between `p5_kernels.cu` (`p5_slot_step_brier_kernel`, `p5_batch_eval_roots_kernel`, `p5_rowsk_score_kernel`, `p5_rowsk_reduce_kernel`, `bvgk_step_from_gpu_scores`, `p5_eval_records_multi_arm_kernel`) and CPU `P4Session::step` + `uor_r4_discrete::p5_brier_core` across `K = 1, 8, 16, 64`, `|S_t| = 0, 1, >= 2` (joint-accept & joint-reject), `resulting_port` tie-break, `L = 1..=2048` slide, planted target shift, and equal-trial random-coordinate control parity.
-  2. Run live **`4,096`-row, `K = 64`** `uor_r4_discrete::device::Device::{carry_windows, score_rows_k, propose_block}` on Wick RTX 4090 confirming `carried.rows() == 4096`, `64` scores returned, and epoch `0` untouched (`UT` invariant).
+  1. Verify **`0` raw-word diffs** between `p5_kernels.cu` (`p5_slot_step_brier_kernel`, `p5_batch_eval_roots_kernel`, `p5_rowsk_score_kernel`, `p5_rowsk_reduce_kernel`, `bvgk_step_from_gpu_scores`, `p5_eval_records_multi_arm_kernel`) and CPU `P4Session::step` + `uor_r4_discrete::p5_brier_core` across `K = 1, 8, 16, 64`, `|S_t| = 0, 1, >= 2` (joint-accept & joint-reject, all 5 branches hard-asserted), `resulting_port` tie-break, planted target shift, equal-trial random-coordinate control parity, AND **strict `> 2,048`-token sliding-window parity** (`pos = 2,049..=2,055` across Kernels 1–4 `materialize_batch`/`batch_eval`/`rows-K`, plus exhaustive 5-arm replay of the full `2,056`-token record and `>= 10` strict `pos > 2,048` spot checks on Kernel 5 `eval_records_multi_arm`).
+  2. Verify `DriverConfig::validate()` at `0` (refused), `4,096` (admitted), `4,097` (refused) and run live **`4,096`-row, `K = 64`** `uor_r4_discrete::device::Device::{carry_windows, score_rows_k, propose_block}` on Wick RTX 4090 confirming `carried.rows() == 4096`, `64/64` `status == 0` scores returned, and epoch `0` untouched (`UT` invariant).
 
 ### Gate 3 — `R` `rows-K` + `BVG-K` Training vs Equal-Trial Re-Seeded Controls (`DEV-tune` Only)
 - Run `p5-train train --min-epochs 3 --max-epochs 6 --k 64`:
@@ -80,8 +80,8 @@ Every input file is SHA-256 verified before computation; any mismatch halts with
     - **`P5_S1_FROZEN_AT_DEFAULT`** iff instrument is clean (`0` diffs) and any of (1)–(3) fails: freeze `S1` at `seed1.d11` (`04652a3d...`) and close the Phase `P5` `S1`-Pick configuration (never closing the mechanism).
     - **`INSTRUMENT_FAILED`** iff `cpu_spot_diffs != 0 || det_diffs != 0` (halts with non-zero exit code).
 
-### Gate 5 — Conditional `p5.d11` Pack
-- Run `p5-train pack-if-pass`: ONLY if `verdict == "P5_QUALIFIED"`, rewrite `seed1.d11` -> `p5_s1.d11` via `rewrite_uorlut01_s1`, pack `p5.d11` (`<= 4,000,000,000 B` with `tokenizer.json`), and cold-reload verify `identity_pick_codes()`. Otherwise write `pack_status.json` recording `S1` frozen at `seed1.d11`.
+### Gate 5 — Conditional `p5.d11` Pack (and Post-Qualification Follow-Up)
+- Run `p5-train pack-if-pass`: ONLY if `verdict == "P5_QUALIFIED"`, rewrite `seed1.d11` -> `p5_s1.d11` via `rewrite_uorlut01_s1`, re-bind `fit_json`'s `prepared.trunk_sha256` and `UORS5W02` header digest via `rebind_and_pack_p5_deployment` (without altering any weight words or `S0`/`S2`/`S3`/`S4`/`S6` payloads), pack `p5.d11` (`<= 4,000,000,000 B` with `tokenizer.json`), and cold-reload verify `load_client_artifact` + `bind_embedded` + `identity_pick_codes()`. If `P5_QUALIFIED`, `96`-prompt M1 `uor-chat` parity and Bar A `chat-v0-p2` PRLL re-scoring on `p5.d11` are executed via the existing `antigravity-17/p4-qual` harness before PR closeout. Otherwise write `pack_status.json` recording `S1` frozen at `seed1.d11`.
 - Seal all outputs in `receipts.sha256` and verify `sha256sum -c receipts.sha256`.
 
 ---
