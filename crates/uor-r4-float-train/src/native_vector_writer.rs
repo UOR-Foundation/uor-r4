@@ -36,7 +36,9 @@ impl WriterSpec {
             || self.width == 0
             || !self.width.is_multiple_of(8)
             || self.width > 1024
-            || !(1..=16).contains(&self.kept_cells)
+            // Up to every cell: keeping all of them is the exact full-vocabulary readout, which the
+            // budget curve needs as its endpoint.
+            || !(1..=CELLS).contains(&self.kept_cells)
         {
             return Err(invalid("native vector writer needs 256..8192 identities, whole 8D blocks <=1024, and 1..16 product cells"));
         }
@@ -88,10 +90,23 @@ thread_local! {
     static WRITER_SCORE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
     pub(crate) static WRITER_DEGREE: std::cell::Cell<usize> = const { std::cell::Cell::new(4) };
     static WRITER_CELLS: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    /// Evaluation does not need a graph through the table, and retaining one is not free: the
+    /// candidate score is built in column chunks, so a full-vocabulary eval keeps 205 chunks of
+    /// intermediates alive for a backward pass that never comes. That is what took the exact
+    /// reference over 32 GB (13 chunks fit, 205 did not).
+    static WRITER_DETACHED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// Reader-only budget override. The panel's `WriterSpec` is built from a constant, so
+    /// `--kept-cells` never reached the readout being measured; this reaches it without touching the
+    /// model's head or the serialized spec.
+    static WRITER_KEEP: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
     /// The geometric partition, built once per table: k-means is a host pass and must not run on
     /// every writer construction (the writer is built per forward).
-    static GEOMETRIC_IDS: std::cell::RefCell<Option<(candle_core::TensorId, Vec<u32>, Vec<u8>)>> =
+    static GEOMETRIC_IDS: std::cell::RefCell<Option<(u64, Vec<u32>, Vec<u8>)>> =
         const { std::cell::RefCell::new(None) };
+    /// The partition is rebuilt whenever this changes. Keying on the table's TensorId was wrong: an
+    /// in-place optimiser step does not change it, so the k-means ran once on the initial table and
+    /// every later eval addressed with a partition the trained table no longer matched.
+    static WRITER_GENERATION: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
 }
 
 /// Choose the readout partition for this process.
@@ -164,6 +179,21 @@ fn score_query_against(query: &Tensor, vectors: &Tensor) -> Result<Tensor> {
     // Ranking stays the metric the model was trained under, so serving parity holds. The kernel
     // belongs to the index (which cell a row is sent to), not to the final comparison.
     Ok(query.unsqueeze(1)?.broadcast_sub(vectors)?.abs()?.mean(2)?.neg()?)
+}
+
+/// Override how many cells the reader visits (0 restores the spec's own count).
+pub fn set_writer_keep(cells: usize) {
+    WRITER_KEEP.with(|cell| cell.set(cells));
+}
+
+/// Score without building a graph through the table (evaluation only).
+pub fn set_writer_detached(on: bool) {
+    WRITER_DETACHED.with(|cell| cell.set(on));
+}
+
+/// Tell the writer that the table has moved: the geometric partition is rebuilt on the next use.
+pub fn set_writer_generation(generation: u64) {
+    WRITER_GENERATION.with(|cell| cell.set(generation));
 }
 
 fn writer_cells() -> Cells {
@@ -470,10 +500,15 @@ impl NativeVectorWriter {
                 "native vector writer requires CUDA; no host fallback",
             ));
         }
-        spec.validate()?;
         if table.dtype() != DType::F32 || table.dims() != [spec.vocabulary, spec.width] {
             return Err(invalid("shared vector table shape/dtype differs"));
         }
+        let mut spec = spec;
+        let keep = WRITER_KEEP.with(std::cell::Cell::get);
+        if keep > 0 {
+            spec.kept_cells = keep.clamp(1, CELLS);
+        }
+        spec.validate()?;
         let g = crate::spiralcore_fbs::ProjectionPlan::new(8, 8)?;
         let roots = Tensor::from_vec(
             g.geometry
@@ -488,10 +523,11 @@ impl NativeVectorWriter {
         let slots = spec.vocabulary.div_ceil(CELLS);
         let (ids, valid) = match writer_cells() {
             Cells::Geometric => {
+                let generation = WRITER_GENERATION.with(std::cell::Cell::get);
                 let cached = GEOMETRIC_IDS.with(|cell| {
                     cell.borrow()
                         .as_ref()
-                        .filter(|(id, _, _)| *id == table.id())
+                        .filter(|(at, _, _)| *at == generation)
                         .map(|(_, ids, valid)| (ids.clone(), valid.clone()))
                 });
                 match cached {
@@ -499,7 +535,7 @@ impl NativeVectorWriter {
                     None => {
                         let pair = geometric_partition(table, &spec, slots)?;
                         GEOMETRIC_IDS.with(|cell| {
-                            *cell.borrow_mut() = Some((table.id(), pair.0.clone(), pair.1.clone()));
+                            *cell.borrow_mut() = Some((generation, pair.0.clone(), pair.1.clone()));
                         });
                         pair
                     }
@@ -654,7 +690,17 @@ impl NativeVectorWriter {
     /// `MAX_QUERY_ROWS`. At the sheet's shape this is the whole panel; at width 512 and 32 slots it
     /// is 2,048 rows.
     pub fn max_query_rows(&self) -> Result<usize> {
-        Ok(MAX_QUERY_ROWS)
+        // A row's cost is its candidate count, so the row bound has to follow it: with sixteen cells
+        // a row holds 512 candidates and 65,536 rows are fine; with all 256 cells a row holds 8,192
+        // and the same row count asks for 426 M candidates at once -- which is what took the exact
+        // reference over 32 GB. The bound keeps each materialised candidate tensor near 32 M.
+        let cells = if writer_cells() == Cells::All {
+            CELLS
+        } else {
+            self.spec.kept_cells
+        };
+        let per_row = cells.saturating_mul(self.slots).max(1);
+        Ok((32 * 1024 * 1024 / per_row).clamp(256, MAX_QUERY_ROWS))
     }
 
     /// The candidate inventory for `query`, in row chunks no larger than [`Self::max_query_rows`].
@@ -717,7 +763,10 @@ impl NativeVectorWriter {
         let mut left = address_scores.detach();
         let mut cells = Vec::new();
         let keep = if writer_cells() == Cells::All { CELLS } else { self.spec.kept_cells };
-        for _ in 0..keep {
+        // The exact reference needs no selection at all: every cell is a candidate. Running the
+        // 256-iteration top-k loop and then discarding it is what pushed this mode over 32 GB.
+        let all_cells = writer_cells() == Cells::All;
+        for _ in 0..(if all_cells { 0 } else { keep }) {
             // Exact score tie -> smallest cell identity, never a score epsilon.
             let best = left.max_keepdim(1)?;
             let tied = left.broadcast_eq(&best)?;
@@ -729,7 +778,11 @@ impl NativeVectorWriter {
             )?;
             cells.push(cell);
         }
-        let cell_ids = Tensor::cat(&cells, 1)?;
+        let cell_ids = if all_cells {
+            addresses.clone()
+        } else {
+            Tensor::cat(&cells, 1)?
+        };
         let flat = cell_ids.flatten_all()?;
         let count = cell_ids.dim(1)? * self.slots;
         let token_ids = self.ids.index_select(&flat, 0)?.reshape((rows, count))?;
@@ -738,6 +791,11 @@ impl NativeVectorWriter {
         // `(rows, count, width)` is 537 M elements at 4,096 rows, 8,192 tokens and width 512; the
         // chunk keeps the intermediate inside a fraction of the same budget, and the per-column
         // score is independent, so the result is unchanged.
+        let table = if WRITER_DETACHED.with(std::cell::Cell::get) {
+            self.table.detach()
+        } else {
+            self.table.clone()
+        };
         let budget = MAX_CANDIDATE_VECTOR_ELEMENTS / 4;
         let chunk_cols = (budget / (rows * self.spec.width).max(1)).max(1);
         let mut parts = Vec::new();
@@ -745,8 +803,7 @@ impl NativeVectorWriter {
         while start < count {
             let n = chunk_cols.min(count - start);
             let cols = token_ids.narrow(1, start, n)?;
-            let vectors = self
-                .table
+            let vectors = table
                 .index_select(&cols.flatten_all()?, 0)?
                 .reshape((rows, n, self.spec.width))?;
             self.check(&vectors)?;

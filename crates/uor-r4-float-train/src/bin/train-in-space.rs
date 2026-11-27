@@ -1113,12 +1113,17 @@ fn main() -> Result<()> {
                 }
                 config.writer_address = Some(value.clone());
             }
+            "--writer-keep" => {
+                let keep = usize::try_from(number(&value)?)
+                    .map_err(|_| FloatTrainError::Invalid("--writer-keep too big".to_owned()))?;
+                uor_r4_float_train::native_vector_writer::set_writer_keep(keep);
+            }
             "--kept-cells" => {
                 let kept = usize::try_from(number(&value)?)
                     .map_err(|_| FloatTrainError::Invalid("--kept-cells too big".to_owned()))?;
-                if !(1..=16).contains(&kept) {
+                if !(1..=256).contains(&kept) {
                     return Err(FloatTrainError::Invalid(
-                        "--kept-cells must be 1..=16 (the native writer's cells)".to_owned(),
+                        "--kept-cells must be 1..=256 (the native writer's cells)".to_owned(),
                     ));
                 }
                 config.kept_cells = kept;

@@ -161,3 +161,43 @@ e-means (Meta FAIR, 2026) is the same objective with mini-batch EMA updates. Mea
 19 % lower inertia for the same time, so it is adopted for the partition. The paper's 10-45x is a
 GPU/10^6-10^10-point result and does not appear at 8k points; the gain here is partition quality, not
 speed. Batch and step come from the paper's scaling laws (B = 1,024, alpha = 0.456 at this shape).
+
+## The readout: what the numbers actually measure
+
+Three findings, each checked against the code rather than inferred.
+
+**1. The headline metric never touches the reader.** `PointObjective::Nearest` "decodes as the whole
+table's nearest token, not the writer's pick", and `nearest_scores` scans all 8,192 rows. Three readout
+arms with different partitions returned *identical* dense numbers (bits 6.9904, dense top-1 5,503) — the
+same model, three readers. Training is dense for this objective too.
+
+**2. The reader is a serving-only stage, and it discards most answers.** On that one model, over the same
+52,074 rows:
+
+| reader | served top-1 | dense top-1 | served/dense | writer loss |
+|---|---|---|---|---|
+| identity cells + ports (historical) | 907 | 5,503 | 16.5 % | 2.615 |
+| e-means cells + centroids | 762 | 5,503 | 13.8 % | 2.000 |
+| e-means cells + SH kernel (d = 8) | 381 | 5,503 | **6.9 %** | 2.009 |
+
+So a better partition lowers the loss but not the top-1, and the shared kernel is **twice as bad** as
+plain centroid addressing for this job. "One mathematics on both sides" is elegant and, as an
+*addressing* function at d = 8, wrong.
+
+**3. The exact-reference endpoint is still blocked.** Keeping all 256 cells (and the `all` mode) fails
+in the reader with a single allocation the size of the card, and it fails at **one window**, so it scales
+with the 8,192-candidate inventory rather than with rows. Three contributing causes were found and fixed
+on the way (row bound, graph retention, selection loop), plus a genuine bug at one window
+(`gather only supports contiguous tensors` in the all-cells path). The remaining allocation is not in the
+candidate construction (bounded at ~134 MB) and is the next thing to instrument, per tensor, in
+`candidates_unchunked` / `margin_rows`.
+
+Until that lands, the split between "the 512-candidate budget" and "the reader's own path" is **not**
+known, and should not be guessed.
+
+### Where this leaves the readout
+
+The measured fact is that the served path loses about five of every six top-1 answers the model has. The
+cheapest correct fix is therefore not a better index but **serving densely** — 8,192 x 384 = 3.1 M
+multiply-adds per token — with the cell index kept only as an accelerator whose recall is measured. That
+is a serving decision for the owner, not a training one.

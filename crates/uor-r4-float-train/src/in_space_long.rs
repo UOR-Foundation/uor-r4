@@ -16899,12 +16899,17 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
         // UOR_EVAL_TRACE=1 names the pass that is running and the rows it holds. An out-of-memory
         // during evaluation otherwise reports only "out of memory", after a startup line, with no
         // way to tell the panel loss from the vocabulary readout.
+        // The readout's geometric partition follows the table: rebuilt once per reported step.
+        crate::native_vector_writer::set_writer_generation(step as u64);
         let eval_trace = std::env::var_os("UOR_EVAL_TRACE").is_some();
         let trace = |what: &str, rows: usize| {
             if eval_trace {
                 eprintln!("[eval-trace] step {step} {what} rows {rows}");
             }
         };
+        // Evaluation builds no graph: the writer's candidate score would otherwise retain one
+        // through the table for every column chunk it scores.
+        crate::native_vector_writer::set_writer_detached(true);
         let (dev, dev_loss, nearest, written) = if config.train_as_served {
             hs::with_served_surrogate_training(config.seed, step, || {
                 trace("panel-d11 start", dev_windows.len());
@@ -16933,6 +16938,7 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
                 nearest_reading(model, &dev_windows, &dev_mask, config.seed, step, false)?;
             (dev, dev_loss, nearest, written)
         };
+        crate::native_vector_writer::set_writer_detached(false);
         let point = Checkpoint {
             step,
             epoch: (step * config.batch) as f64 / usable.len() as f64,
