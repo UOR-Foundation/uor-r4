@@ -7323,3 +7323,71 @@ What the count decides:
 - **s, x or v is the largest.** The read takes a value of the wrong
   statement. Next is a count of a read whose stand must also follow the
   question's name, as a second anchor.
+
+### Result (2026-11-27)
+
+Plan `e9b6c8e9a24f`. wick host, jq only, `runs/c447/kinthree1`, program as
+committed (`kinthree1.jq` b3b65eb52bba). No build, no train, no GPU.
+Development panels, no bar.
+
+Negatives first:
+
+- **No read reaches 200 of blind s's 313.** The best is 127, with blocks
+  0 1 3, 0 2 3 or all four and every class in the set. With the top 8
+  classes it is 81. By the plan's rule, nothing is built.
+- **Guess 3 failed** (150 wanted, 127).
+- **The other group's answer now takes the read most often.** With blocks
+  0 1 3 at kall, the 186 wrong reads are o 116 and v 70. None take a
+  non-value word, and none take the swap item's values.
+- **The wrong value stands behind the other stand.** It does in 131 of
+  the 186 (14 more are ties); it stands behind the answer's own stand in
+  36. In 5 the answer is not within 16 places behind either stand.
+- **Blocks 0 1 2 take a non-value word in every prompt** (313 of 313 at k8
+  and kall). Even with the answer's own class they reach 242 of 313,
+  against 301 for blocks 1 3.
+- With three or four blocks the set is a short value list, not a geometric
+  region. o, s and x are named by how the ids relate. Ids and counts only.
+
+What the read takes on blind s's 313. Blind same's 313 gives the same
+counts at kall:
+
+| blocks, set | a | o | s, x | v | w | none | job a, forward / reverse |
+|---|---|---|---|---|---|---|---|
+| 1 3, kall (row 166) | 56 | 49 | 0 | 10 | 198 | 0 | 22 / 22 |
+| 0 1 3, kall | 127 | 116 | 0 | 70 | 0 | 0 | 44 / 56 |
+| 0 2 3, kall | 127 | 116 | 0 | 70 | 0 | 0 | 44 / 56 |
+| 0 1 2 3, kall | 127 | 116 | 0 | 70 | 0 | 0 | 44 / 56 |
+| 1 2 3, kall | 56 | 49 | 0 | 10 | 198 | 0 | 22 / 22 |
+| 0 1 2, kall | 0 | 0 | 0 | 0 | 313 | 0 | 0 / 0 |
+| 0 1 3, k8 (covers 142) | 81 | 136 | 0 | 62 | 16 | 18 | 32 / 36 |
+| 0 1 3, kown | 308 | 0 | 0 | 0 | 0 | 5 | 126 / 126 |
+
+Blind s's 199 exact with blocks 0 1 3 at kall: a 73, o 84, v 42.
+
+Guesses:
+
+1. Control, blocks 1 3 repeat row 166 (kall a 56, o 49, v 10, w 198; k8 a
+   55; kown a 301): held.
+2. Blocks 0 1 3 or 0 2 3 at kall leave w at most 10: held (0).
+3. The better of those reaches at least 150: failed (127).
+4. o is the largest wrong category in that read: held (116 of 186).
+5. All four blocks reach within 5 of it: held (127, the same).
+6. Job's orders within two to one: held (44 / 56).
+
+Reading:
+- Three blocks with block 0 make the set a list of the values, and the
+  non-value words drop out (198 to 0). The reach more than doubles, 56 to
+  127.
+- What remains is the value list itself:
+  - Home and job share one list, so the set cannot tell the asked group's
+    value from the other's.
+  - The anchor's two stands sit by both values. Whichever value stands
+    nearer to its stand wins, and for 131 of the wrong reads that is the
+    value by the other stand.
+  - Another value id (v, 70) is the next most common pick. The longer items
+    hold more values than o, s and x name; which statement each sits in is
+    not read here.
+- By the plan's rule (o largest, no read at 200), the next count binds the
+  read also to the word just before the value (the pointer's `before`
+  field). It asks whether that word differs between the answer and o, and
+  between the answer and v.
