@@ -5843,3 +5843,46 @@ act, and neither is tested:
   here, absent in row 155).
 
 Each is fitted to the same two traces on development panels.
+
+## A pointer a token slot agrees with keeps its answer (plan, 2026-11-27)
+
+The owner's "Test token rule", after row 159. Row 159 found that every
+reply the in-order `nextvalue` reader loses is lost in one way: a
+first-ranked pointer naming the wanted id gives way to the next-token read,
+although a token slot in the same row names the same id. Row 155's seed-2
+losses, which `nextvalue` was written for, have no token slot agreeing with
+the wrong pointer.
+
+The rule. A new read choice `Reads::next_keeps_token` (saved bit 11; device
+read word bit 2). Under `next_first`, a pointer also keeps its answer where
+a slot read in the same row (right at least `least` times) is a token slot
+naming the pointer's id. Host `HeldRow::read` and device `row_answer` change
+together. The choice word `nexttoken` sets `next_first`, `next_keeps_end` and
+`next_keeps_token`, so it is `nextvalue` plus this rule. A new host test pins
+it, with a negative gate: the test must fail with the rule set aside.
+
+Run (wick 4090, `conjunction-probe-v117`, `runs/c447/nt1`), the same as row
+158 (`nv1`):
+- build; run the crate's CUDA `conjunction::` tests; host checks of readfree4
+  on both seeds;
+- on each seed, two arms, readfree4,nexttoken and in-order nexttoken. Each is
+  a host reader-save, a GPU train checked against it, and a GPU read of the
+  GPU-written file on the fifteen panels.
+
+The comparison is against row 158's `nextvalue` readers and row 153's
+in-order `n2rf1` readers. Development panels, no bar.
+
+Guesses, written before the run:
+1. GPU train equals the host save on all four arms, the same twice, and the
+   GPU and host reads agree on every panel.
+2. The order-free arms read the same counts as `nextvalue` on every panel on
+   both seeds, so row 155's case keeps its gain (seed 2: m2-reply512, blind
+   same and stated 512, blind s 199).
+3. The seed-1 in-order arm recovers row 159's losses: m2-reply512, blind
+   same and stated 512, blind s at least 199.
+4. Seed 2 in-order recovers the same way (from 468 to 512 on same/stated).
+5. q and qs do not move on any arm.
+
+A miss on 3 or 4 would mean the changed in-order train walk, not only the
+read, matters. A miss on 2 would mean a token slot agrees with a wrong
+pointer elsewhere.
