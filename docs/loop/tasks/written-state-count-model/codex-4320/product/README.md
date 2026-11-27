@@ -68,3 +68,39 @@ Wick receipt root is `/mnt/plexpool/uor-r4-corpus/runs/20261127-codex-postperiod
 digests, attribution and deliberate position/EOS error checks. The first
 cold-only instrument attempt expected the relation read mode and rejected the
 packed flock mode. Its error is preserved under `product-finite-v1`.
+
+## Held comparison
+
+Cold Wick Ryzen 9 9950X replay matched all 400 device rows, all 1,600
+trajectories and all 5,800 writer transitions. The cold load and comparison
+took 3.80 seconds. There were 600 EOS-ending trajectories across the four arms.
+After supplying the correct second word on the 200 CONTINUE prompts, the native
+fourth step emitted EOS zero times.
+
+The gate selected LF (201) uniquely on every native third step across 194 read
+codes and 361 recurrence codes. The period-query count for LF was 84,915 and
+was sufficient by itself to win on every row. The combined gate score for LF
+was 84,983–221,161. Removing the pointer boost, the read-address terms, or the
+recurrence-address terms individually left the winner unchanged. The pointer
+followed the period at the directive-to-assistant boundary in 200 rows,
+an internal directive period in 188 rows, and the period just before the
+fact-to-question separator in 12 rows.
+
+The writer rotates to LF's four roots `[10,11,8,12]`. Both LF and `g` (73)
+then have distance zero in admitted cell 172. They are the only two tokens at
+zero distance on every row. The lower original ID wins, so the writer emits
+`g`. EOS is at distance 20 and outside the admitted cells on every row. The
+requested next word was a positive scored candidate on one row and was outside
+the admitted writer cells on every row.
+
+Four raw-ID and protocol-2 text client checks matched cold native replay on
+all writer fields and committed IDs. Both requests in the lake pair emitted
+` lake.gth` with IDs `[1808,16,73,1010]`. Their expected replies were
+`lake.` and `lake. beetle`. Both requests in the anchor pair emitted
+` anchor.gth` with IDs `[3984,16,73,1010]`. Their expected replies were
+`anchor.` and `anchor. chess`. All four reached the cap without EOS.
+
+The Wick `product-qualified-v1` directory contains the cold JSONL, attribution,
+ordinary-client readback, artifact identity, source digests and timing.
+Its sibling `product-qualified-v1.sha256` passed readback and has SHA-256
+`434a9b9b8a3254873908f7786c28c6ff7d3d443498491dcf1d929f0cefeca9ab`.
