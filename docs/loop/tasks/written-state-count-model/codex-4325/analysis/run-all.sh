@@ -4,6 +4,7 @@ root=${1:?Wick study root}; here=$(cd "$(dirname "$0")" && pwd)
 sibling=$(dirname "$root")
 old="$sibling/20261127-codex-release-factorial"; scope="$sibling/20261127-codex-scope-trace"; prior="$sibling/20261127-codex-period-margin"
 (cd "$root/measured-v1" && sha256sum --strict --quiet -c OUTPUTS.sha256)
+(cd "$root" && sha256sum --strict --quiet -c measured-v1/wick.sha256)
 (cd "$old/measured-v1" && sha256sum --strict --quiet -c OUTPUTS.sha256)
 prepare_model() {
  local model=$1 file
