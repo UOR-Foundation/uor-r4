@@ -374,24 +374,274 @@ impl P5S1State {
     }
 }
 
+struct ValidatedSection {
+    name: String,
+    kind: String,
+    rel_off: usize,
+    bytes: usize,
+}
+
+fn sha256_hex_bytes(bytes: &[u8]) -> String {
+    let digest = Sha256::digest(bytes);
+    let mut out = String::with_capacity(64);
+    for byte in digest {
+        use std::fmt::Write;
+        let _ = write!(&mut out, "{byte:02x}");
+    }
+    out
+}
+
+fn section_kind_width(kind: &str) -> Result<usize> {
+    match kind {
+        "u8" | "i8" => Ok(1),
+        "u16" | "i16" => Ok(2),
+        "u32" | "i32" => Ok(4),
+        "u64" | "i64" => Ok(8),
+        _ => Err(invalid(format!("unsupported UORLUT01 section kind {kind}"))),
+    }
+}
+
+fn validate_uorlut01_tables(
+    header: &serde_json::Value,
+    data_start: usize,
+    total_len: usize,
+) -> Result<Vec<ValidatedSection>> {
+    if let Some(matrices) = header.get("matrices") {
+        let arr = matrices
+            .as_array()
+            .ok_or_else(|| invalid("UORLUT01 matrices must be an array"))?;
+        if !arr.is_empty() {
+            return Err(invalid("discrete UORLUT01 requires empty matrices"));
+        }
+    }
+    let tables = header["tables"]
+        .as_array()
+        .ok_or_else(|| invalid("UORLUT01 missing tables array"))?;
+    let data_len = total_len
+        .checked_sub(data_start)
+        .ok_or_else(|| invalid("UORLUT01 data_start exceeds file length"))?;
+    #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+    struct ByteSpan {
+        start: usize,
+        end: usize,
+    }
+
+    let mut seen_names = std::collections::BTreeSet::new();
+    let mut sections = Vec::with_capacity(tables.len());
+    let mut spans: Vec<ByteSpan> = Vec::with_capacity(tables.len());
+
+    for entry in tables {
+        let name = entry["name"]
+            .as_str()
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| invalid("UORLUT01 table missing non-empty name"))?;
+        if !seen_names.insert(name.to_owned()) {
+            return Err(invalid(format!("UORLUT01 duplicate section {name}")));
+        }
+        let kind = entry["kind"]
+            .as_str()
+            .ok_or_else(|| invalid(format!("UORLUT01 section {name} missing kind")))?;
+        let width = section_kind_width(kind)?;
+        let elem_len = entry["len"]
+            .as_u64()
+            .ok_or_else(|| invalid(format!("UORLUT01 section {name} missing len")))?;
+        let elem_len_usize =
+            usize::try_from(elem_len).map_err(|_| invalid("UORLUT01 section len overflow"))?;
+        let rel_off_u64 = entry["span"]["offset"]
+            .as_u64()
+            .ok_or_else(|| invalid(format!("UORLUT01 section {name} missing offset")))?;
+        let span_bytes_u64 = entry["span"]["bytes"]
+            .as_u64()
+            .ok_or_else(|| invalid(format!("UORLUT01 section {name} missing bytes")))?;
+        let rel_off = usize::try_from(rel_off_u64)
+            .map_err(|_| invalid("UORLUT01 section offset overflow"))?;
+        let span_bytes = usize::try_from(span_bytes_u64)
+            .map_err(|_| invalid("UORLUT01 section bytes overflow"))?;
+        if !rel_off.is_multiple_of(UORLUT01_ALIGN) {
+            return Err(invalid(format!(
+                "UORLUT01 section {name} offset not 64-byte aligned"
+            )));
+        }
+        let expected_bytes = elem_len_usize
+            .checked_mul(width)
+            .ok_or_else(|| invalid(format!("UORLUT01 section {name} byte size overflow")))?;
+        if span_bytes != expected_bytes {
+            return Err(invalid(format!(
+                "UORLUT01 section {name} span.bytes {span_bytes} != len * width ({expected_bytes})"
+            )));
+        }
+        let rel_end = rel_off
+            .checked_add(span_bytes)
+            .ok_or_else(|| invalid("UORLUT01 section end overflow"))?;
+        if rel_end > data_len {
+            return Err(invalid(format!(
+                "UORLUT01 section {name} span out of bounds"
+            )));
+        }
+        spans.push(ByteSpan {
+            start: rel_off,
+            end: rel_end,
+        });
+        sections.push(ValidatedSection {
+            name: name.to_owned(),
+            kind: kind.to_owned(),
+            rel_off,
+            bytes: span_bytes,
+        });
+    }
+
+    spans.sort_unstable();
+    let mut i = 1usize;
+    while i < spans.len() {
+        if spans[i].start < spans[i - 1].end {
+            return Err(invalid(
+                "UORLUT01 table sections have overlapping byte spans",
+            ));
+        }
+        i += 1;
+    }
+    Ok(sections)
+}
+
+fn require_validated_section<'a>(
+    sections: &'a [ValidatedSection],
+    name: &str,
+    expected_kind: &str,
+) -> Result<&'a ValidatedSection> {
+    let sec = sections
+        .iter()
+        .find(|s| s.name == name)
+        .ok_or_else(|| invalid(format!("UORLUT01 missing section {name}")))?;
+    if sec.kind != expected_kind {
+        return Err(invalid(format!(
+            "UORLUT01 section {name} kind mismatch (expected {expected_kind}, got {})",
+            sec.kind
+        )));
+    }
+    Ok(sec)
+}
+
+fn recompute_d11_snapshot_sha256(
+    typed: &crate::d11_export::DiscreteLutHeader,
+    sections: &[ValidatedSection],
+    data: &[u8],
+    new_table: Vec<i32>,
+    new_cells: &[u32],
+    new_epoch: u64,
+) -> Result<String> {
+    let spec = crate::Spec {
+        vocabulary: typed.shape.vocabulary,
+        blocks: typed.shape.blocks,
+        context: typed.shape.context,
+        kept_cells: typed.shape.kept_cells,
+    };
+    spec.validate()?;
+    let stages = crate::metadata::BinderPlan::new(spec.context as usize)?.stages() as u32;
+    if typed.shape.stages != stages {
+        return Err(invalid(
+            "UORLUT01 discrete stages differ from context BinderPlan",
+        ));
+    }
+    let read_spec = match (
+        typed.shape.read_mode.as_str(),
+        typed.shape.read_kept,
+        typed.shape.read_sweeps,
+    ) {
+        ("route", 0, 0) => crate::ReadSpec::Route,
+        ("flock", kept, 0) => crate::ReadSpec::Flock { kept },
+        ("relation", kept, sweeps) => crate::ReadSpec::Relation { kept, sweeps },
+        _ => {
+            return Err(invalid(
+                "unsupported discrete read_mode/kept/sweeps in UORLUT01 snapshot rewrite",
+            ));
+        }
+    };
+    read_spec.validate(spec)?;
+    let objective_policy = match typed.shape.objective_policy.as_str() {
+        "nearest_address_margin_v1" => crate::ObjectivePolicy::NearestAddressMarginV1,
+        "occupied_cell_rank_hinge_v1" => crate::ObjectivePolicy::OccupiedCellRankHingeV1,
+        _ => return Err(invalid("unsupported objective_policy in UORLUT01")),
+    };
+    let read_initialization = match typed.shape.read_initialization.as_str() {
+        "zero_gates_v1" => crate::ReadInitialization::ZeroGatesV1,
+        "active_leaf_v1" => crate::ReadInitialization::ActiveLeafV1,
+        _ => return Err(invalid("unsupported read_initialization in UORLUT01")),
+    };
+    read_initialization.validate(read_spec)?;
+
+    let routes_sec = require_validated_section(sections, "discrete.routes", "u32")?;
+    let gates_sec = require_validated_section(sections, "discrete.gates", "i32")?;
+    let expected_routes = (spec.blocks as usize)
+        .checked_mul(stages as usize)
+        .and_then(|n| n.checked_mul(4))
+        .ok_or_else(|| invalid("UORLUT01 discrete.routes byte size overflow"))?;
+    let expected_gates = (read_spec.gate_count(spec.blocks, stages)? as usize)
+        .checked_mul(4)
+        .ok_or_else(|| invalid("UORLUT01 discrete.gates byte size overflow"))?;
+    if routes_sec.bytes != expected_routes || gates_sec.bytes != expected_gates {
+        return Err(invalid(
+            "UORLUT01 discrete.routes or discrete.gates byte length mismatch",
+        ));
+    }
+    let routes: Vec<u32> = data[routes_sec.rel_off..routes_sec.rel_off + routes_sec.bytes]
+        .chunks_exact(4)
+        .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+        .collect();
+    let gates: Vec<i32> = data[gates_sec.rel_off..gates_sec.rel_off + gates_sec.bytes]
+        .chunks_exact(4)
+        .map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+        .collect();
+
+    let snapshot = crate::snapshot::Snapshot {
+        schema: typed.source.snapshot_schema.clone(),
+        spec,
+        read_spec,
+        objective_policy,
+        read_initialization,
+        normalization_mode: crate::normalization_mechanism::NormalizationMode::ScaleMatchedSnapV1,
+        position: None,
+        address_metric: Default::default(),
+        seed: typed.shape.seed,
+        epoch: new_epoch,
+        table: new_table,
+        routes,
+        gates,
+        operator_kappa: typed.source.operator_kappa.clone(),
+        composition_kappa: typed.source.composition_kappa.clone(),
+        kernel_sha256: typed.source.kernel_sha256.clone(),
+        source_sha256: typed.source.source_sha256.clone(),
+        geometry_sha256: typed.source.geometry_sha256.clone(),
+    };
+    let expected_cells = crate::d11_export::validate_and_extract_cells(&snapshot)?;
+    if new_cells != expected_cells.as_slice() {
+        return Err(invalid(
+            "rewritten snapshot cells disagree with validate_and_extract_cells",
+        ));
+    }
+    let snapshot_bytes = serde_json::to_vec(&snapshot).map_err(|e| invalid(e.to_string()))?;
+    Ok(sha256_hex_bytes(&snapshot_bytes))
+}
+
 /// Extract `P5S1State` directly from any valid `UORLUT01` (`seed1.d11`) container
-/// (4-table or 19-table trunk), validating `discrete.table` and `discrete.cells`.
+/// (4-table or 19-table trunk), validating all declared table spans, `discrete.table`,
+/// and `discrete.cells`.
 pub fn extract_s1_from_uorlut01(bytes: &[u8]) -> Result<P5S1State> {
     let (header, data_start) = parse_uorlut01_header(bytes)?;
-    let vocab = header["shape"]["vocabulary"]
+    let sections = validate_uorlut01_tables(&header, data_start, bytes.len())?;
+    let vocab_u64 = header["shape"]["vocabulary"]
         .as_u64()
-        .ok_or_else(|| invalid("UORLUT01 missing shape.vocabulary"))? as usize;
-    let blocks = header["shape"]["blocks"]
+        .ok_or_else(|| invalid("UORLUT01 missing shape.vocabulary"))?;
+    let blocks_u64 = header["shape"]["blocks"]
         .as_u64()
-        .ok_or_else(|| invalid("UORLUT01 missing shape.blocks"))? as usize;
+        .ok_or_else(|| invalid("UORLUT01 missing shape.blocks"))?;
+    let vocab = usize::try_from(vocab_u64).map_err(|_| invalid("UORLUT01 vocabulary overflow"))?;
+    let blocks = usize::try_from(blocks_u64).map_err(|_| invalid("UORLUT01 blocks overflow"))?;
     let epoch = header["shape"]["epoch"]
         .as_u64()
         .ok_or_else(|| invalid("UORLUT01 missing shape.epoch"))?;
 
-    let (table_off, table_bytes) =
-        find_uorlut01_section(&header, data_start, bytes.len(), "discrete.table", "i32")?;
-    let (cells_off, cells_bytes) =
-        find_uorlut01_section(&header, data_start, bytes.len(), "discrete.cells", "u32")?;
+    let table_sec = require_validated_section(&sections, "discrete.table", "i32")?;
+    let cells_sec = require_validated_section(&sections, "discrete.cells", "u32")?;
 
     let expected_table_bytes = vocab
         .checked_mul(blocks)
@@ -401,17 +651,18 @@ pub fn extract_s1_from_uorlut01(bytes: &[u8]) -> Result<P5S1State> {
     let expected_cells_bytes = vocab
         .checked_mul(4)
         .ok_or_else(|| invalid("UORLUT01 discrete.cells size overflow"))?;
-    if table_bytes != expected_table_bytes || cells_bytes != expected_cells_bytes {
+    if table_sec.bytes != expected_table_bytes || cells_sec.bytes != expected_cells_bytes {
         return Err(invalid(
             "UORLUT01 discrete.table or discrete.cells byte length mismatch",
         ));
     }
 
-    let raw_table: Vec<i32> = bytes[table_off..table_off + table_bytes]
+    let data = &bytes[data_start..];
+    let raw_table: Vec<i32> = data[table_sec.rel_off..table_sec.rel_off + table_sec.bytes]
         .chunks_exact(4)
         .map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]))
         .collect();
-    let raw_cells: Vec<u32> = bytes[cells_off..cells_off + cells_bytes]
+    let raw_cells: Vec<u32> = data[cells_sec.rel_off..cells_sec.rel_off + cells_sec.bytes]
         .chunks_exact(4)
         .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
         .collect();
@@ -427,71 +678,86 @@ pub fn extract_s1_from_uorlut01(bytes: &[u8]) -> Result<P5S1State> {
     Ok(state)
 }
 
-/// Losslessly rewrite `discrete.table` and `discrete.cells` inside a `UORLUT01`
-/// container (`seed1.d11` -> `p5_s1.d11`) to carry `state`'s updated `S1` orbit
-/// roots while preserving every other section byte-for-byte (`D85`).
+/// Losslessly rewrite `discrete.table`, `discrete.cells`, `shape.epoch`, and (when
+/// `source` is present) `source.snapshot_sha256` inside a `UORLUT01` container
+/// (`seed1.d11` -> `p5_s1.d11`) to carry `state`'s updated `S1` orbit roots and epoch
+/// while preserving every non-`S1` payload section byte-for-byte (`D85`).
 pub fn rewrite_uorlut01_s1(base_bytes: &[u8], state: &P5S1State) -> Result<Vec<u8>> {
     state.validate()?;
-    let (header, data_start) = parse_uorlut01_header(base_bytes)?;
-    let vocab = header["shape"]["vocabulary"]
+    let (mut header, data_start) = parse_uorlut01_header(base_bytes)?;
+    let sections = validate_uorlut01_tables(&header, data_start, base_bytes.len())?;
+    let vocab_u64 = header["shape"]["vocabulary"]
         .as_u64()
-        .ok_or_else(|| invalid("UORLUT01 missing shape.vocabulary"))? as usize;
-    let blocks = header["shape"]["blocks"]
+        .ok_or_else(|| invalid("UORLUT01 missing shape.vocabulary"))?;
+    let blocks_u64 = header["shape"]["blocks"]
         .as_u64()
-        .ok_or_else(|| invalid("UORLUT01 missing shape.blocks"))? as usize;
+        .ok_or_else(|| invalid("UORLUT01 missing shape.blocks"))?;
+    let vocab = usize::try_from(vocab_u64).map_err(|_| invalid("UORLUT01 vocabulary overflow"))?;
+    let blocks = usize::try_from(blocks_u64).map_err(|_| invalid("UORLUT01 blocks overflow"))?;
     if vocab != state.vocab || blocks != state.blocks {
         return Err(invalid(format!(
             "UORLUT01 shape ({vocab}, {blocks}) != P5S1State ({}, {})",
             state.vocab, state.blocks
         )));
     }
-    let (table_off, table_bytes) = find_uorlut01_section(
-        &header,
-        data_start,
-        base_bytes.len(),
-        "discrete.table",
-        "i32",
-    )?;
-    let (cells_off, cells_bytes) = find_uorlut01_section(
-        &header,
-        data_start,
-        base_bytes.len(),
-        "discrete.cells",
-        "u32",
-    )?;
-    let table_end = table_off
-        .checked_add(table_bytes)
-        .ok_or_else(|| invalid("UORLUT01 discrete.table end overflow"))?;
-    let cells_end = cells_off
-        .checked_add(cells_bytes)
-        .ok_or_else(|| invalid("UORLUT01 discrete.cells end overflow"))?;
-    if !(table_end <= cells_off || cells_end <= table_off) {
-        return Err(invalid(
-            "UORLUT01 discrete.table and discrete.cells spans overlap",
-        ));
-    }
+    let table_sec = require_validated_section(&sections, "discrete.table", "i32")?;
+    let cells_sec = require_validated_section(&sections, "discrete.cells", "u32")?;
 
     let new_table = state.to_discrete_table()?;
     let new_cells = state.derive_cells()?;
-    if new_table.len() * 4 != table_bytes || new_cells.len() * 4 != cells_bytes {
+    if new_table.len() * 4 != table_sec.bytes || new_cells.len() * 4 != cells_sec.bytes {
         return Err(invalid(
             "rewritten discrete.table or discrete.cells byte length mismatch",
         ));
     }
 
-    let mut out = base_bytes.to_vec();
+    let mut data = base_bytes[data_start..].to_vec();
     for (i, &val) in new_table.iter().enumerate() {
-        let pos = table_off + i * 4;
-        out[pos..pos + 4].copy_from_slice(&val.to_le_bytes());
+        let pos = table_sec.rel_off + i * 4;
+        data[pos..pos + 4].copy_from_slice(&val.to_le_bytes());
     }
     for (i, &val) in new_cells.iter().enumerate() {
-        let pos = cells_off + i * 4;
-        out[pos..pos + 4].copy_from_slice(&val.to_le_bytes());
+        let pos = cells_sec.rel_off + i * 4;
+        data[pos..pos + 4].copy_from_slice(&val.to_le_bytes());
     }
+
+    let header_json = if header.get("source").is_some() {
+        let mut typed: crate::d11_export::DiscreteLutHeader =
+            serde_json::from_value(header).map_err(|e| invalid(format!("UORLUT01 header: {e}")))?;
+        let new_snap_sha = recompute_d11_snapshot_sha256(
+            &typed,
+            &sections,
+            &data,
+            new_table,
+            &new_cells,
+            state.epoch,
+        )?;
+        typed.shape.epoch = state.epoch;
+        typed.source.snapshot_sha256 = new_snap_sha;
+        serde_json::to_vec(&typed).map_err(|e| invalid(e.to_string()))?
+    } else {
+        let shape_obj = header
+            .get_mut("shape")
+            .and_then(|v| v.as_object_mut())
+            .ok_or_else(|| invalid("UORLUT01 missing shape object"))?;
+        shape_obj.insert("epoch".to_owned(), serde_json::json!(state.epoch));
+        serde_json::to_vec(&header).map_err(|e| invalid(e.to_string()))?
+    };
+
+    let mut out = Vec::with_capacity(16 + header_json.len() + UORLUT01_ALIGN + data.len());
+    out.extend_from_slice(UORLUT01_MAGIC);
+    out.extend_from_slice(&(header_json.len() as u64).to_le_bytes());
+    out.extend_from_slice(&header_json);
+    let pad = (UORLUT01_ALIGN - out.len() % UORLUT01_ALIGN) % UORLUT01_ALIGN;
+    out.resize(out.len() + pad, 0);
+    out.extend_from_slice(&data);
+
     // Fail-closed round-trip verification before returning.
     let reloaded = extract_s1_from_uorlut01(&out)?;
-    if reloaded.roots != state.roots {
-        return Err(invalid("UORLUT01 rewrite round-trip root mismatch"));
+    if reloaded.roots != state.roots || reloaded.epoch != state.epoch {
+        return Err(invalid(
+            "UORLUT01 rewrite round-trip root or epoch mismatch",
+        ));
     }
     Ok(out)
 }
@@ -518,57 +784,6 @@ fn parse_uorlut01_header(bytes: &[u8]) -> Result<(serde_json::Value, usize)> {
     let header: serde_json::Value = serde_json::from_slice(&bytes[16..unaligned])
         .map_err(|e| invalid(format!("UORLUT01 header JSON: {e}")))?;
     Ok((header, data_start))
-}
-
-fn find_uorlut01_section(
-    header: &serde_json::Value,
-    data_start: usize,
-    total_len: usize,
-    name: &str,
-    expected_kind: &str,
-) -> Result<(usize, usize)> {
-    let tables = header["tables"]
-        .as_array()
-        .ok_or_else(|| invalid("UORLUT01 missing tables array"))?;
-    let mut matches = tables.iter().filter(|t| t["name"].as_str() == Some(name));
-    let entry = matches
-        .next()
-        .ok_or_else(|| invalid(format!("UORLUT01 missing section {name}")))?;
-    if matches.next().is_some() {
-        return Err(invalid(format!("UORLUT01 duplicate section {name}")));
-    }
-    if entry["kind"].as_str() != Some(expected_kind) {
-        return Err(invalid(format!(
-            "UORLUT01 section {name} kind mismatch (expected {expected_kind})"
-        )));
-    }
-    let rel_off = entry["span"]["offset"]
-        .as_u64()
-        .ok_or_else(|| invalid(format!("UORLUT01 section {name} missing offset")))?;
-    let sec_bytes = entry["span"]["bytes"]
-        .as_u64()
-        .ok_or_else(|| invalid(format!("UORLUT01 section {name} missing bytes")))?;
-    let rel_usize =
-        usize::try_from(rel_off).map_err(|_| invalid("UORLUT01 section offset overflow"))?;
-    let len_usize =
-        usize::try_from(sec_bytes).map_err(|_| invalid("UORLUT01 section bytes overflow"))?;
-    if !rel_usize.is_multiple_of(UORLUT01_ALIGN) {
-        return Err(invalid(format!(
-            "UORLUT01 section {name} offset not 64-byte aligned"
-        )));
-    }
-    let abs_off = data_start
-        .checked_add(rel_usize)
-        .ok_or_else(|| invalid("UORLUT01 absolute offset overflow"))?;
-    let abs_end = abs_off
-        .checked_add(len_usize)
-        .ok_or_else(|| invalid("UORLUT01 section end overflow"))?;
-    if abs_end > total_len {
-        return Err(invalid(format!(
-            "UORLUT01 section {name} span out of bounds"
-        )));
-    }
-    Ok((abs_off, len_usize))
 }
 
 /// Exact full-vocabulary (`1..vocab`) multi-class integer Q32 Brier score of a Q48
@@ -1163,6 +1378,29 @@ pub fn p5_random_coord_step_cpu(
     p5_bvgk_step_cpu(state, batch, &coords)
 }
 
+/// Dispatch one `P5ControlMode` batch step on `state`, matching the exact block
+/// cardinality (`15 * coords.len()` trials) of the canonical schedule at `batch_idx`
+/// even on non-divisible tail blocks.
+pub fn p5_step_control_cpu(
+    mode: P5ControlMode,
+    state: &mut P5S1State,
+    batch: &P5BatchBrier,
+    k: usize,
+    batch_idx: u64,
+    rng_state: &mut u64,
+) -> Result<P5BlockRecord> {
+    state.validate()?;
+    let canonical = p5_schedule_block(state.roots.len(), k, batch_idx)?;
+    match mode {
+        P5ControlMode::GeometricDefault | P5ControlMode::ReseededCanonical { .. } => {
+            p5_bvgk_step_cpu(state, batch, &canonical)
+        }
+        P5ControlMode::ReseededRandomCoords { .. } => {
+            p5_random_coord_step_cpu(state, batch, canonical.len(), rng_state)
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1437,13 +1675,15 @@ mod tests {
         let (move_root, _) = p5_orbit_tables();
         updated.roots[0] = move_root[usize::from(updated.roots[0])][3];
         updated.roots[3] = move_root[usize::from(updated.roots[3])][5];
+        updated.epoch = 123;
         let rewritten = rewrite_uorlut01_s1(&lut, &updated).unwrap();
-        assert_eq!(rewritten.len(), lut.len());
+        let (_, new_data_start) = parse_uorlut01_header(&rewritten).unwrap();
         // Sentinel section outside discrete.table / discrete.cells is byte-identical.
-        let s_pos = data_start + extra_off as usize;
+        let s_pos = new_data_start + extra_off as usize;
         assert_eq!(&rewritten[s_pos..s_pos + 4], &extra_sentinel);
         let reloaded = extract_s1_from_uorlut01(&rewritten).unwrap();
         assert_eq!(reloaded.roots, updated.roots);
+        assert_eq!(reloaded.epoch, 123);
         assert_eq!(
             reloaded.derive_cells().unwrap(),
             updated.derive_cells().unwrap()
@@ -1452,6 +1692,67 @@ mod tests {
             reloaded.derive_pick_codes_4().unwrap(),
             updated.derive_pick_codes_4().unwrap()
         );
+
+        // Adversarial UORLUT01 containers: overlapping non-S1 span, overlapping table/cells,
+        // duplicate section name, and non-empty matrices must all fail closed.
+        let build_lut = |h: serde_json::Value| -> Vec<u8> {
+            let hb = serde_json::to_vec(&h).unwrap();
+            let mut buf = Vec::new();
+            buf.extend_from_slice(UORLUT01_MAGIC);
+            buf.extend_from_slice(&(hb.len() as u64).to_le_bytes());
+            buf.extend_from_slice(&hb);
+            let hp = (64 - buf.len() % 64) % 64;
+            buf.resize(buf.len() + hp, 0);
+            buf.extend_from_slice(&blob);
+            buf
+        };
+        let overlap_non_s1 = build_lut(serde_json::json!({
+            "schema": "uor-r4.lut-discrete/1",
+            "shape": { "vocabulary": vocab, "blocks": blocks, "epoch": 7 },
+            "tables": [
+                { "name": "discrete.table", "kind": "i32", "len": table.len(), "span": { "offset": t_off, "bytes": table_raw.len() } },
+                { "name": "discrete.cells", "kind": "u32", "len": cells.len(), "span": { "offset": c_off, "bytes": cells_raw.len() } },
+                { "name": "extra.overlap", "kind": "u32", "len": 1, "span": { "offset": t_off, "bytes": 4 } }
+            ]
+        }));
+        assert!(extract_s1_from_uorlut01(&overlap_non_s1).is_err());
+        assert!(rewrite_uorlut01_s1(&overlap_non_s1, &updated).is_err());
+
+        let overlap_s1 = build_lut(serde_json::json!({
+            "schema": "uor-r4.lut-discrete/1",
+            "shape": { "vocabulary": vocab, "blocks": blocks, "epoch": 7 },
+            "tables": [
+                { "name": "discrete.table", "kind": "i32", "len": table.len(), "span": { "offset": t_off, "bytes": table_raw.len() } },
+                { "name": "discrete.cells", "kind": "u32", "len": cells.len(), "span": { "offset": t_off, "bytes": cells_raw.len() } }
+            ]
+        }));
+        assert!(extract_s1_from_uorlut01(&overlap_s1).is_err());
+        assert!(rewrite_uorlut01_s1(&overlap_s1, &updated).is_err());
+
+        let dup_sec = build_lut(serde_json::json!({
+            "schema": "uor-r4.lut-discrete/1",
+            "shape": { "vocabulary": vocab, "blocks": blocks, "epoch": 7 },
+            "tables": [
+                { "name": "discrete.table", "kind": "i32", "len": table.len(), "span": { "offset": t_off, "bytes": table_raw.len() } },
+                { "name": "discrete.cells", "kind": "u32", "len": cells.len(), "span": { "offset": c_off, "bytes": cells_raw.len() } },
+                { "name": "extra.sentinel", "kind": "u32", "len": 1, "span": { "offset": extra_off, "bytes": 4 } },
+                { "name": "extra.sentinel", "kind": "u32", "len": 1, "span": { "offset": extra_off, "bytes": 4 } }
+            ]
+        }));
+        assert!(extract_s1_from_uorlut01(&dup_sec).is_err());
+        assert!(rewrite_uorlut01_s1(&dup_sec, &updated).is_err());
+
+        let nonempty_matrices = build_lut(serde_json::json!({
+            "schema": "uor-r4.lut-discrete/1",
+            "shape": { "vocabulary": vocab, "blocks": blocks, "epoch": 7 },
+            "matrices": [ { "name": "illegal" } ],
+            "tables": [
+                { "name": "discrete.table", "kind": "i32", "len": table.len(), "span": { "offset": t_off, "bytes": table_raw.len() } },
+                { "name": "discrete.cells", "kind": "u32", "len": cells.len(), "span": { "offset": c_off, "bytes": cells_raw.len() } }
+            ]
+        }));
+        assert!(extract_s1_from_uorlut01(&nonempty_matrices).is_err());
+        assert!(rewrite_uorlut01_s1(&nonempty_matrices, &updated).is_err());
 
         // Mutated public-field state with invalid root must fail closed everywhere.
         let mut mutated = updated.clone();
@@ -1462,6 +1763,7 @@ mod tests {
         assert!(mutated.derive_cells().is_err());
         assert!(mutated.derive_pick_codes_4().is_err());
         assert!(rewrite_uorlut01_s1(&lut, &mutated).is_err());
+        let _ = data_start;
     }
 
     #[test]
@@ -1704,7 +2006,18 @@ mod tests {
         for c in 0..8usize {
             s1.roots[c] = move_root[usize::from(s1.roots[c])][(c % 15) + 1];
         }
+        s1.epoch = 42;
         let updated_d11 = rewrite_uorlut01_s1(&base_d11, &s1).unwrap();
+        // Verify full Snapshot round-trip (recomputed source.snapshot_sha256 & updated shape.epoch).
+        let restored = crate::d11_export::import_d11(&updated_d11).unwrap();
+        assert_eq!(restored.epoch, 42);
+        assert_eq!(restored.table, s1.to_discrete_table().unwrap());
+        assert_eq!(restored.routes, snap.routes);
+        assert_eq!(restored.gates, snap.gates);
+        let reloaded_s1 = extract_s1_from_uorlut01(&updated_d11).unwrap();
+        assert_eq!(reloaded_s1.epoch, 42);
+        assert_eq!(reloaded_s1.roots, s1.roots);
+
         let served =
             uor_r4_integer::discrete_d11::IntegerDiscreteModel::from_bytes(&updated_d11).unwrap();
         assert_eq!(served.cells(), s1.derive_cells().unwrap().as_slice());
@@ -1718,5 +2031,19 @@ mod tests {
             })
             .collect();
         assert_eq!(served.packed_codebook_roots(), expected_packed);
+
+        // Also exercise p5_step_control_cpu across all three P5ControlMode variants.
+        let (r0, _, _) = synthetic_nonpick_row(16, vec![0, 2, 4, 6, 11, 12, 2, 5], 6, 808);
+        let batch = P5BatchBrier::new(vec![r0]).unwrap();
+        for mode in [
+            P5ControlMode::GeometricDefault,
+            P5ControlMode::ReseededCanonical { seed: 10 },
+            P5ControlMode::ReseededRandomCoords { seed: 20 },
+        ] {
+            let mut st = s1.clone();
+            let mut rng = 99u64;
+            let rec = p5_step_control_cpu(mode, &mut st, &batch, 8, 0, &mut rng).unwrap();
+            assert_eq!(rec.committed_loss, batch_brier_q32(&st, &batch).unwrap());
+        }
     }
 }
