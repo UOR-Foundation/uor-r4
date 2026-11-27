@@ -1,4 +1,5 @@
 # Cohorts have been sealed and the per-model summaries independently derived from wire token IDs.
+def decide($fresh;$oldcomparisons):
 ($fresh|map(.crossed.contexts.exact))as $q |
 ($fresh|map(.crossed.equal_length_contexts.exact))as $eq |
 ($fresh[3].crossed_families|map(.family as $family |.stats.contexts.exact as $j |
@@ -7,6 +8,6 @@
 {fresh_quartets:$q,fresh_equal_length_quartets:$eq,improved_families:$families,
  more_quartets:($q[3]>($q[:3]|max)),equal_length_gain:($eq[3]>($eq[:3]|max)),multiple_families:(($families|length)>=2),
  retained_all:($loss==0),prior_pair_identity_losses_summed_by_model_and_split:$loss,
- fresh_sides_preserved:([$fresh[:2][]|.scoped] as $b|$fresh[3].scoped as $j|all($b[];.exact_short<=$j.exact_short and .exact_long<=$j.exact_long))} |
+ fresh_sides_preserved:(all(["scoped","direct"][]; . as $slice | $fresh[3][$slice] as $j | all($fresh[:2][]; .[$slice].exact_short<=$j.exact_short and .[$slice].exact_long<=$j.exact_long)))} |
  .+{joint_advantage:(.more_quartets and .equal_length_gain and .multiple_families)} |
- .+{advance_to_source_discovery:(.joint_advantage and .retained_all and .fresh_sides_preserved)}
+ .+{advance_to_source_discovery:(.joint_advantage and .retained_all and .fresh_sides_preserved)};
