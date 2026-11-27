@@ -6467,3 +6467,93 @@ What step 1 decides:
 - **Guess 2 fails.** The trunk roots do not class the value apart from the
   other hand's words. The next plan counts the same read over the reader's
   own class codes.
+
+### Result (2026-11-27)
+
+Plan `9fa257bdb4fa`. wick host, jq only, `runs/c447/kinreach1`, programs
+as committed (`kinreach1.jq` d9619865beca, `kinbest1.jq` d04e6d863442). No
+build, no train, no GPU. Development panels, no bar.
+
+Negatives first:
+
+- **The class reads the grammar's wording favours do not reach blind s.**
+  On blind same, the reads right most often anchor on the question token 8
+  places before the reply (home) or 11 places (job). On blind s, those
+  reads reach the value in 4 of the 313 misses (home 4, job 0), and in 18
+  of the 199 exact.
+- **The favoured anchor is another wording word.** The question is the same
+  on both panels: the anchor token is equal in all 313. But in the blind-s
+  prompts it stands earlier in only 4 home and 18 job misses. On blind same
+  it stands in 46 and 216.
+- **`kinbest1.jq`'s "three reads" were one read.** Its top three per group
+  were the same anchor with three block pairs, tied. So guess 3 tested one
+  read, not three.
+- **The read that reaches on both panels depends on statement order.** One
+  class read, from the question token 3 places before the reply to the
+  nearest value-class token behind that token's latest stand, reaches the
+  value as often on blind s as on blind same (blind s: 32 home and 137 job
+  of the 313, and 102 of the 199). But it reaches mostly one statement
+  order: job forward 35 against reverse 102; home exact forward 79 against
+  reverse 23.
+- The stand is found by token equality, not the readers' stand key. Ids and
+  counts only; no prompt text was printed.
+
+The four sets (a "read" is a question token from 1 to 16 places before the
+reply and a class of one or two blocks; "ahead" and "behind" are the
+directions from that token's latest stand):
+
+| | blind same, the 313 | blind s, the 313 | blind same, the 199 | blind s, the 199 |
+|---|---|---|---|---|
+| some class read reaches the value | 306 (home 50, job 256) | 259 (home 49, job 210) | 178 | 142 |
+| ... reading ahead | 302 | 201 | 172 | 104 |
+| ... reading behind | 205 | 198 | 132 | 116 |
+| ... with a one-block class | 305 | 250 | 177 | 134 |
+| ... with a two-block class | 306 | 259 | 178 | 142 |
+| blind same's favoured read (home 8 ahead, job 11 ahead) | 179 (home 41, job 138) | 4 (home 4, job 0) | 148 | 18 |
+| 3 places back, blocks 1 and 3, behind | 166 (home 32, job 134) | 169 (home 32, job 137) | 102 | 102 |
+
+Added after the plan (ids only, from the same outputs and the panels'
+ids):
+- On blind s, the anchors that reach most are 1 to 4 places before the
+  reply (job: 3 and 4 reach 137 each; home: 3 and 4 reach 32 each). On
+  blind same, 8 and 11 lead and 3 and 4 follow close (job 134).
+- The anchor at 8 (home) and 11 (job) stands earlier in the prompt in 46
+  home and 216 job misses on blind same, and in 4 and 18 on blind s.
+- The "3 places back, blocks 1 and 3, behind" read by statement order
+  (forward / reverse):
+
+  | | home forward | home reverse | job forward | job reverse |
+  |---|---|---|---|---|
+  | the 313, blind same | 23 / 29 | 9 / 28 | 32 / 128 | 102 / 128 |
+  | the 313, blind s | 23 / 29 | 9 / 28 | 35 / 128 | 102 / 128 |
+  | the 199, either panel | 79 / 99 | 23 / 100 | | |
+
+Guesses:
+
+1. Control, some class read reaches at least nine in ten of the 313 on
+   blind same: held (306).
+2. Some class read reaches at least 200 of the 313 on blind s: held (259).
+3. The reads blind same favours reach at least 157 on blind s: failed (4).
+4. Two-block classes reach more blind-s misses than one-block: held
+   narrowly (259 against 250).
+5. Home's favoured reads reach nine in ten of the 199 exact: failed (18).
+6. Ahead reaches more than behind on both panels: held for the 313 (blind
+   same 302 against 205, blind s 201 against 198). Failed for blind s's
+   199 (104 against 116).
+
+Reading:
+- A read by the value's trunk class (two blocks of roots) can reach the
+  first value id without the frame word. Some such read reaches 259 of the
+  313 blind-s misses.
+- The reads the grammar's wording favours anchor on a question word the
+  grammar's statements repeat and the other hand's mostly do not. So a
+  class pointer TRAIN would favour carries the same wording tie, one step
+  removed.
+- The read anchored near the end of the question, where the name sits by
+  this count's evidence (not read as text), reaches equally on both panels.
+  But it takes the name's latest stand, so it reaches mostly one statement
+  order.
+- By the plan's rule (guess 3 failed, guess 2 held), the build is not run.
+  The next step is a count, not a build, of a class read that:
+  - is chosen per prompt over every stand of the anchor, not only the latest;
+  - is ranked so a read from an anchor that stands on both panels leads.
