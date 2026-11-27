@@ -4,7 +4,7 @@ The four states preserve the original 20,483-word linked prefix and its 4,096-wo
 
 On Wick, the predecessor is `/mnt/plexpool/uor-r4-corpus/runs/20261127-codex-joint-release` and the component run is `/mnt/plexpool/uor-r4-corpus/runs/20261127-codex-release-components`. The latter holds the measured files in `components-v1` and the audited ledgers in `geometry-v3`. For a fresh restoration, set `UNIT` to the #4326 task directory, `PRIOR` to the restored [#4325 run root](../../codex-4325/RESTORE.md), and `NEW` to an existing scratch parent.
 
-Set `ROOTS` to the `roots` member included in the sealed component packet under `components-source-v1/base-full-v1/roots`. On Wick this came from `/mnt/plexpool/uor-r4-corpus/runs/20261127-codex-shared-source/staging/base-full-v1.tar.zst`, archive SHA-256 `472dd6345d367ff0455e8ca528037cc94ca625ac49f9d09a3118e1f8b8032a1a`. This member consists of 4,096 packed 16-bit roots in little-endian 32-bit words and has SHA-256 `875a0857dfef840d88a64c90a5777a6154a1674cde08a71429e2cca93fb7bb5a`.
+Set `ROOTS` to the `roots` member included in the sealed component packet as `frozen-roots.u32le`. On Wick this came from `/mnt/plexpool/uor-r4-corpus/runs/20261127-codex-shared-source/staging/base-full-v1.tar.zst`, archive SHA-256 `472dd6345d367ff0455e8ca528037cc94ca625ac49f9d09a3118e1f8b8032a1a`. This member consists of 4,096 packed 16-bit roots in little-endian 32-bit words and has SHA-256 `875a0857dfef840d88a64c90a5777a6154a1674cde08a71429e2cca93fb7bb5a`.
 
 ```sh
 CARGO_TARGET_DIR="$NEW/components-target" cargo build --offline --locked \
@@ -14,7 +14,7 @@ ACCOUNT="$NEW/components-target/debug/release-component-accounting"
 (cd "$NEW/components" && sha256sum --strict -c SHA256SUMS)
 cmp "$NEW/components/full.i16le" "$PRIOR/measured-v1/raw/fit/joint.i16le"
 
-"$ACCOUNT" geometry "$PRIOR" "$ROOTS" "$NEW/geometry"
+"$ACCOUNT" geometry "$PRIOR" "$ROOTS" "$NEW/components" "$NEW/geometry"
 (cd "$NEW/geometry" && sha256sum geometry.json *.jsonl > SHA256SUMS)
 ```
 
