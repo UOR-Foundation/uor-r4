@@ -7609,3 +7609,181 @@ Reading:
   the next count puts the before word's trunk class in place of its id,
   across the two wordings. It asks whether the two wordings' before words
   share a class that the other group's before word does not.
+
+## The class read bound to the before word's trunk class: plan and expectations (2026-11-27)
+
+After the owner's "Plan before-class count", following row 168. Written
+and committed before any count on wick.
+
+Row 168 bound row 167's class read to the word just before the value.
+Within one wording that word tells the answer from the other group's
+answer (o falls from 116 to 0). Learned on blind same, the grammar's
+wording, the top word reaches 0 of blind s's 313, because the job before
+word differs between the wordings. This count puts the before word's trunk
+class in place of its id.
+
+Checked before this plan, in the key only (no prompts),
+`data/seed1-trunk-key.json`, 4096 tokens:
+
+| key blocks | classes | tokens per class, median | largest class |
+|---|---|---|---|
+| one block (each of 0, 1, 2, 3) | 16 | 256 or 257 | 261 to 266 |
+| two blocks 0 1, 0 2, 0 3, 1 3, 2 3 | 256 | 16 | 19 to 22 |
+| two blocks 1 2 | 85 | 1 | 258 |
+| three blocks 0 1 2, 1 2 3 | 340, 338 | 15, 16 | 18, 19 |
+
+Blocks 1 and 2 are tied: most tokens sit alone in their class, and one
+class holds 258. Blocks 0 1 3 and 0 2 3 nearly name the token (row 167), so
+they are left out.
+
+The count:
+- **The before class.** For a choice of key blocks, a token's class is its
+  roots in those blocks. Thirteen choices: the id itself (row 168's binding,
+  as a check), each one block, each two blocks, and 0 1 2 and 1 2 3.
+- **The before set.** As row 168, with classes in place of words. Take the
+  classes of the answer's before words in the group's other items of a
+  source panel and rank them by count. Keep the top 1, 2 or 4 (c1, c2, c4),
+  or every one (call). cown, the control, is the class of the prompt's own
+  before word.
+- **The read.** Row 168's read: over every stand, the nearest token behind
+  it whose value class (blocks 0 1 3) is in the value set and whose previous
+  token's class is in the before set. Sorted as in row 166. bnone, with no
+  binding, is row 167's read.
+- **Two tallies per choice.**
+  - Whether the prompt's own before class is in c1.
+  - Whether it equals the class of the word before the other group's
+    answer, at that answer's nearest place behind a stand. Where it does,
+    the binding cannot tell the two apart.
+- **Sources.** As row 168: each panel from its own other items, and blind
+  s from blind same.
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- Thirteen block choices are tried on development panels. A choice that
+  reaches the bar here is picked after the fact, and needs a panel not read
+  here before it counts.
+- A class of 16 tokens (two blocks) or about 256 (one block) may hold words
+  that share nothing but a key value. Whether the key puts the two
+  wordings' before words together is what this asks. It is not known
+  beforehand.
+- The before word is taken at the answer's nearest place behind a stand. A
+  pointer's `before` field holds one word, so c2, c4 and call are wider
+  than one slot.
+- The value set is a short value list (row 167). o, s and x named by how
+  the ids relate. Stands by token equality. Development panels read many
+  times, same-lab work, no bar. Ids and counts only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinbclass1`:
+- Panels, prompt sets and key as rows 163 to 168.
+- `kinbclass1.jq` (below), with `R=16`, for blind same from blind same,
+  blind s from blind s, and blind s from blind same, each on the 313 and the
+  199: six outputs.
+
+```jq
+# claude-447: row 168's read (3 back, every behind, value class blocks 0 1 3, every value class of the group's other items) bound to the trunk class of the word just before the value, in place of its id. For each choice of key blocks for that class (id, each one block, each two, 0 1 2 and 1 2 3), the before set is the classes of the answer's before words (at its nearest place behind a stand) in the group's other items of the source panel $src, ranked by count: c1, c2, c4, call; cown is the class of the prompt's own before word (the control); bnone has no binding (row 167's read). Also per choice: whether the prompt's own before class is in c1, and whether it equals the class of the word before the other group's answer. For each prompt $ix of one panel (input), the token taken, sorted as in kinnear1. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | [0, 1, 3] as $c
+| def ck($tok; $bl): if $bl == null then $tok else reduce $bl[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b])) end;
+  def ckey($tok): ck($tok; $c);
+  def choices: [null, [0], [1], [2], [3], [0,1], [0,2], [0,3], [1,2], [1,3], [2,3], [0,1,2], [1,2,3]];
+  def cname($bl): if $bl == null then "id" else $bl | map(tostring) | join("") end;
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  def placew($row; $w):
+    ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length - 4) as $a
+    | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+    | ([$stands[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+        | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first);
+  def beforew($row; $w): placew($row; $w) as $p | if $p == null or $p.k < 1 then null else ($row.prompt + $row.reference[0:3])[$p.k - 1] end;
+  def sizes: ["c1", "c2", "c4", "call", "cown"];
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| ($src[0] | map({item: item(.id), g: (.id|split("-")|.[-1]), b: beforew(.; .reference[3])}) | map(select(.b != null))) as $bw
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | ($start - 4) as $a
+   | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+   | placew($row; $w) as $ans
+   | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | [$t[] | ckey(.)] as $tk
+   | beforew($row; $w) as $own | beforew($row; $o) as $obef
+   | [$bw[] | select(.g == $id[-1] and .item != $it) | .b] as $others
+   | def take($bset; $tb):
+       ([$stands[] as $s
+          | ([range(([$s-$reach, 0] | max); $s) as $k
+              | select($has[$tk[$k]|tostring] and ($bset == null or ($k >= 1 and $bset[$tb[$k-1]|tostring])))
+              | $k] | last) as $l
+          | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+       | {cat: (if $ch == null then "none" else $t[$ch.k] as $tok
+                | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+                  elif $isval[$tok|tostring] then "v" else "w" end end),
+          rel: (if $ch == null then "none" elif $t[$ch.k] == $w then "right" elif $ans == null then "answer not behind"
+                elif $ch.s == $ans.s then "same stand, nearer" elif $ch.d < $ans.d then "other stand, nearer"
+                else "other stand, tie" end)};
+     {i: $i, g: $id[-1], o: $id[-2], answer_behind: ($ans != null), bnone: take(null; null),
+      by_choice: [choices[] as $bl | cname($bl) as $cn
+        | ([$others[] | ck(.; $bl)] | group_by(.) | map({b: .[0], n: length}) | sort_by(-.n, .b) | map(.b)) as $ranked
+        | (if $own == null then null else ck($own; $bl) end) as $ownc
+        | (if $obef == null then null else ck($obef; $bl) end) as $oc
+        | [$t[] | ck(.; $bl)] as $tb
+        | {blocks: $cn, own_in_c1: ($ownc != null and (($ranked[0:1] | index([$ownc])) != null)),
+           own_eq_o: ($ownc != null and $ownc == $oc),
+           reads: [[["c1", $ranked[0:1]], ["c2", $ranked[0:2]], ["c4", $ranked[0:4]], ["call", $ranked],
+                    ["cown", (if $ownc == null then [] else [$ownc] end)]][]
+             | .[0] as $name | ((.[1] | map({(tostring): true}) | add) // {}) as $bset
+             | {size: $name} + take($bset; $tb)]}]}]
+| . as $pp
+| {prompts: length, by_group: tally(.g), answer_behind: tally("\(.g) \(.answer_behind)"),
+   bnone: {cat: ($pp | tally("\(.g) \(.bnone.cat)")), a_by_order: ($pp | map(select(.bnone.cat == "a")) | tally("\(.g) \(.o)"))},
+   src_before: ([choices[] as $bl | {(cname($bl)): ($bw | group_by(.g) | map({(.[0].g): (map(ck(.b; $bl))
+                  | {classes: (unique | length), top: (group_by(.) | map(length) | sort | reverse | .[0:4])})}) | add)}] | add),
+   by_choice: ([choices[] | cname(.) as $cn
+     | ($pp | map(.g as $g | .o as $ord | .by_choice[] | select(.blocks == $cn) | . + {g: $g, ord: $ord})) as $rows
+     | {($cn): {own_in_c1: ($rows | tally("\(.g) \(.own_in_c1)")), own_eq_o: ($rows | tally("\(.g) \(.own_eq_o)")),
+                reads: ([sizes[] as $n | {($n): ($rows | map(.g as $g | .ord as $ord | .reads[] | select(.size == $n) | . + {g: $g, ord: $ord})
+                  | {cat: tally("\(.g) \(.cat)"), rel: tally("\(.g) \(.rel)"), a_by_order: (map(select(.cat == "a")) | tally("\(.g) \(.ord)"))})}] | add)}}] | add),
+   per_prompt: $pp}
+```
+
+Checked before this plan, on row 168's hand-built panel and its second
+wording, whose job before word differs:
+- The id choice gives row 168's reads exactly.
+- A block that every before word shares takes the other group's answer,
+  even with the prompt's own class, and marks the own class equal to o's.
+- With a key where the two wordings' job before words share block 1 but
+  not block 3, block 1 (and 0 1) learned on the first wording takes the
+  answer on the second. Block 3 (and 1 3) takes nothing.
+
+Expectations, my guesses:
+
+1. Control: the id choice repeats row 168 on blind s's 313 (c1 from blind
+   s 244, from blind same 0; cown 307), and bnone repeats row 167 (127, 116,
+   70). If it fails, nothing else is quoted (9 in 10).
+2. No two- or three-block choice from blind same reaches 100 of blind s's
+   313 at c1 or c2 (7 in 10).
+3. At least one single block from blind same reaches 100 of blind s's 313 at
+   c1 (3 in 10).
+4. At least one single block puts the own before class equal to o's in 100
+   or more of blind s's 313 (4 in 10).
+5. From blind s's own items, every two-block choice except 1 2 reaches at
+   least 240 of its 313 at c1, with o at most 30 (6 in 10).
+6. Wherever job's answer count is at least 50, job's two statement orders
+   are within two to one (8 in 10).
+
+What the count decides:
+- **Some choice's c1 or c2 from blind same reaches at least 200 of blind
+  s's 313, with o at most 30 and job's orders within two to one.** A held
+  before class carries to the other hand's wording. Next is a build plan
+  for the read with that choice named: a sheet that tests it on a panel not
+  read here, a non-author FIT, a GPU train on wick, and the owner's word
+  before the build.
+- **Otherwise.** The before word's class does not carry across the
+  wordings without letting the other group's answer back in. Next is a
+  count of a read whose stand must also follow the question's name, as a
+  second anchor.
