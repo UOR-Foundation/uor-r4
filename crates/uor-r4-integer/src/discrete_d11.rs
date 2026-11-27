@@ -30,6 +30,7 @@ pub use s2_expert::{s2_route_key, S2ExpertPrediction, S2ExpertRead, S2RankedToke
 mod assertion_retrieval;
 #[path = "contextual_source.rs"]
 pub mod contextual_source;
+pub mod native_opening;
 pub mod pair_rank;
 mod rival_admission;
 pub use assertion_retrieval::pack_assertion_retrieval;
@@ -1292,6 +1293,7 @@ impl DiscreteTrunkTables {
         prefix: &[u32],
         q_blocks: &mut [[i32; 8]],
         codebook_roots: &[[u8; 4]],
+        opening_choice: Option<u16>,
     ) -> Result<TrunkPointerObservation> {
         if q_blocks.len() != 4 {
             return Err(invalid("joint-pointer trunk gate requires 4 blocks"));
@@ -1307,12 +1309,14 @@ impl DiscreteTrunkTables {
         let pointer_succ = orbit_root_causal_successor(prefix, codebook_roots)?;
         let query_token = u16::try_from(prefix[prefix.len() - 1])
             .map_err(|_| invalid("query token overflows u16"))?;
-        let chosen_tok = self.select_level3_joint_pointer_global(
-            query_token,
-            read_code,
-            rec_code,
-            pointer_succ.map(|(_, token)| token),
-        );
+        let chosen_tok = opening_choice.unwrap_or_else(|| {
+            self.select_level3_joint_pointer_global(
+                query_token,
+                read_code,
+                rec_code,
+                pointer_succ.map(|(_, token)| token),
+            )
+        });
         let target_roots = codebook_roots
             .get(usize::from(chosen_tok))
             .copied()
@@ -1339,6 +1343,7 @@ impl DiscreteTrunkTables {
 #[derive(Clone, Debug)]
 pub struct IntegerDiscreteModel {
     count_mixer: Option<crate::count_mixer::CountMixer>,
+    opening: Option<native_opening::State>,
     role_policy: Option<RolePolicy>,
     contextual_source: Option<contextual_source::SourcePolicy>,
     pair_rank: Option<pair_rank::Policy>,
@@ -2469,6 +2474,14 @@ impl IntegerDiscreteModel {
         reader: R,
         expected_len: Option<u64>,
     ) -> Result<Self> {
+        Self::read_reader(reader, expected_len, true)
+    }
+
+    fn read_reader<R: std::io::Read>(
+        reader: R,
+        expected_len: Option<u64>,
+        allow_opening: bool,
+    ) -> Result<Self> {
         use std::io::Read;
 
         let mut reader = HashingReader::new(reader);
@@ -2504,6 +2517,20 @@ impl IntegerDiscreteModel {
             schema: String,
         }
         let schema = serde_json::from_slice::<Schema>(&encoded_header)?.schema;
+        if schema == native_opening::SCHEMA {
+            if !allow_opening {
+                return Err(invalid("nested native opening artifacts are invalid"));
+            }
+            let expected_body = expected_len
+                .map(|len| {
+                    len.checked_sub(16 + header_len)
+                        .ok_or_else(|| invalid("native opening header exceeds file size"))
+                })
+                .transpose()?;
+            let mut model = native_opening::read_from(&mut reader, &encoded_header, expected_body)?;
+            model.artifact_sha256 = reader.finalize();
+            return Ok(model);
+        }
         if !matches!(
             schema.as_str(),
             DISCRETE_TRUNK_SCHEMA | DISCRETE_S2_SCHEMA | DISCRETE_S2_EXPERT_SCHEMA
@@ -2720,6 +2747,7 @@ impl IntegerDiscreteModel {
         let artifact_sha256 = reader.finalize();
         Ok(Self {
             count_mixer: None,
+            opening: None,
             role_policy: None,
             contextual_source: None,
             pair_rank: None,
@@ -2764,6 +2792,16 @@ impl IntegerDiscreteModel {
             schema: String,
         }
         let schema = serde_json::from_slice::<Schema>(encoded_header)?.schema;
+        if schema == native_opening::SCHEMA {
+            if !allow_role {
+                return Err(invalid("nested native opening artifacts are invalid"));
+            }
+            let mut reader = &bytes[end_header..];
+            let expected_body = Some(reader.len() as u64);
+            let mut model = native_opening::read_from(&mut reader, encoded_header, expected_body)?;
+            model.artifact_sha256 = hex::encode(Sha256::digest(bytes));
+            return Ok(model);
+        }
         if matches!(
             schema.as_str(),
             pair_rank::SCHEMA | pair_rank::CANDIDATE_SCHEMA
@@ -3115,6 +3153,7 @@ impl IntegerDiscreteModel {
         let artifact_sha256 = hex::encode(Sha256::digest(bytes));
         Ok(Self {
             count_mixer: None,
+            opening: None,
             role_policy: None,
             contextual_source: None,
             pair_rank: None,
@@ -3193,6 +3232,9 @@ impl IntegerDiscreteModel {
 
     /// Schema of the artifact loaded by this instance.
     pub fn artifact_schema(&self) -> &'static str {
+        if self.opening.is_some() {
+            return native_opening::SCHEMA;
+        }
         if let Some(bindings) = self.pair_rank_bindings() {
             return bindings.geometry.schema();
         }
@@ -4485,6 +4527,22 @@ impl IntegerDiscreteModel {
         self.evaluate_prefix_internal(prefix, true)
     }
 
+    /// Identity of the native state and frozen D11 trunk in the loaded artifact.
+    pub fn native_opening_identity(&self) -> Option<native_opening::Identity<'_>> {
+        self.opening.as_ref().map(native_opening::identity)
+    }
+
+    /// Score two original IDs and canonical space at a fitted opening, and
+    /// verify which original ID the ordinary geometric writer emits.
+    pub fn observe_native_opening(
+        &self,
+        prefix: &[u32],
+        target: u32,
+        rival: u32,
+    ) -> Result<Option<native_opening::Observation>> {
+        native_opening::observe(self, prefix, target, rival)
+    }
+
     /// The causal geometric read shared by prediction and the contextual
     /// source projector. It does not invoke any role or source selector.
     fn causal_geometric_read(
@@ -4505,11 +4563,31 @@ impl IntegerDiscreteModel {
         };
         let pointer = match (&self.trunk, self.state_transport_knockout) {
             (Some(trunk), false) => {
-                Some(trunk.apply_joint_pointer_gate(prefix, &mut blocks, &self.codebook_roots)?)
+                let choice = match &self.opening {
+                    Some(head) => head.decide(self, prefix)?.map(|decision| decision.selected),
+                    None => None,
+                };
+                Some(trunk.apply_joint_pointer_gate(
+                    prefix,
+                    &mut blocks,
+                    &self.codebook_roots,
+                    choice,
+                )?)
             }
             _ => None,
         };
         Ok(((blocks, relation_scores, relation_trace), pointer))
+    }
+
+    fn validate_prefix(&self, prefix: &[u32]) -> Result<()> {
+        let context = self.shape.context as usize;
+        if prefix.is_empty() || prefix.len() > context {
+            return Err(invalid("prefix length must be in 1..=context"));
+        }
+        if prefix.iter().any(|&tok| tok >= self.shape.vocabulary) {
+            return Err(invalid("prefix token ID outside vocabulary"));
+        }
+        Ok(())
     }
 
     fn evaluate_prefix_internal(
@@ -4517,14 +4595,8 @@ impl IntegerDiscreteModel {
         prefix: &[u32],
         retain_trace: bool,
     ) -> Result<DiscreteTracedPrefixEvaluation> {
+        self.validate_prefix(prefix)?;
         let vocab = self.shape.vocabulary;
-        let context = self.shape.context as usize;
-        if prefix.is_empty() || prefix.len() > context {
-            return Err(invalid("prefix length must be in 1..=context"));
-        }
-        if prefix.iter().any(|&tok| tok >= vocab) {
-            return Err(invalid("prefix token ID outside vocabulary"));
-        }
         if let Some(table) = self.active_s2() {
             let read = table.predict_expert(prefix)?;
             let best = read.top8[0];
@@ -4877,9 +4949,9 @@ mod tests {
         }
     }
 
-    fn build_discrete_uorlut01(
+    fn build_discrete_uorlut01<const BLOCKS: usize>(
         shape: DiscreteLutShape,
-        tokens: &[[[i32; 8]; 2]],
+        tokens: &[[[i32; 8]; BLOCKS]],
         routes: &[u32],
         gates: &[i32],
     ) -> Vec<u8> {
@@ -4888,7 +4960,7 @@ mod tests {
             .iter()
             .map(|blocks| {
                 let r0 = root_id(&blocks[0]).unwrap() as u32;
-                let r1 = root_id(&blocks[1]).unwrap() as u32;
+                let r1 = root_id(&blocks[BLOCKS - 1]).unwrap() as u32;
                 (r0 << 4) + r1
             })
             .collect();
@@ -4938,15 +5010,199 @@ mod tests {
                 geometry_sha256: "33".repeat(32),
             },
         };
-        let json = serde_json::to_vec(&header).unwrap();
+        encode_discrete_fixture(&header, &blob)
+    }
+
+    fn encode_discrete_fixture(header: &DiscreteLutHeader, blob: &[u8]) -> Vec<u8> {
+        let json = serde_json::to_vec(header).unwrap();
         let mut out = Vec::with_capacity(16 + json.len() + ALIGN + blob.len());
         out.extend_from_slice(MAGIC);
         out.extend_from_slice(&(json.len() as u64).to_le_bytes());
         out.extend_from_slice(&json);
         let pad = (ALIGN - out.len() % ALIGN) % ALIGN;
         out.resize(out.len() + pad, 0);
-        out.extend_from_slice(&blob);
+        out.extend_from_slice(blob);
         out
+    }
+
+    #[test]
+    fn native_opening_packs_and_replays_the_gate_and_ordinary_writer() {
+        use std::io::Cursor;
+
+        use super::native_opening::{self, Mode};
+
+        let shape = DiscreteLutShape {
+            vocabulary: 4096,
+            blocks: 4,
+            context: 192,
+            kept_cells: 4,
+            stages: expected_stages(192).unwrap(),
+            read_mode: "route".to_owned(),
+            read_kept: 0,
+            read_sweeps: 0,
+            read_position: 0,
+            objective_policy: "nearest_address_margin_v1".to_owned(),
+            read_initialization: "zero_gates_v1".to_owned(),
+            seed: 7,
+            epoch: 1,
+        };
+        let steps = 4 * shape.stages as usize;
+        let mut tokens = vec![[A; 4]; shape.vocabulary as usize];
+        tokens[5] = [NEG_A; 4];
+        tokens[6] = [B; 4];
+        tokens[9] = [B; 4];
+        tokens[native_opening::SPACE as usize] = [D_ROOT; 4];
+        let bare = build_discrete_uorlut01(shape, &tokens, &vec![0; steps], &vec![0; steps]);
+        let header_end = 16 + u64::from_le_bytes(bare[8..16].try_into().unwrap()) as usize;
+        let mut header: DiscreteLutHeader = serde_json::from_slice(&bare[16..header_end]).unwrap();
+        let mut blob = bare[header_end.next_multiple_of(ALIGN)..].to_vec();
+        header.schema = DISCRETE_TRUNK_SCHEMA.to_owned();
+        let mut priors = vec![0u32; 4097];
+        priors[1] = 20;
+        priors[6] = 10;
+        priors[7] = 10;
+        priors[native_opening::SPACE as usize + 1] = 15;
+        for (name, values) in [
+            ("discrete.trunk.step_candidates", [0u32; 64].as_slice()),
+            ("discrete.trunk.norm_candidates", [0u32; 4].as_slice()),
+            ("discrete.trunk.unigram", priors.as_slice()),
+        ]
+        .into_iter()
+        .chain(SPARSE_TRUNK_TABLE_NAMES.iter().map(|&name| (name, &[][..])))
+        {
+            let data: Vec<u8> = values.iter().flat_map(|x| x.to_le_bytes()).collect();
+            header.tables.push(SectionSpec {
+                name: name.to_owned(),
+                kind: SectionKind::U32,
+                len: values.len(),
+                span: push_section(&mut blob, &data),
+            });
+        }
+        let base = encode_discrete_fixture(&header, &blob);
+        let frozen = IntegerDiscreteModel::from_bytes(&base).unwrap();
+        // With identity frames and one question token the four roots are
+        // unchanged. NEG_A is root 1 and B is root 14 in each block.
+        let a_code = 0x1111u16;
+        let b_code = 0xeeeeu16;
+        let a_key =
+            (4 << native_opening::LEVEL_SHIFT) | native_opening::MARKER_BUCKET | u32::from(a_code);
+        let b_key =
+            (4 << native_opening::LEVEL_SHIFT) | native_opening::MARKER_BUCKET | u32::from(b_code);
+        let mut rows = vec![
+            (0, 1, 0, -1),
+            (0, 1, 5, 0),
+            (0, 1, 6, 0),
+            (native_opening::MARKER_BUCKET, 6, 5, -1),
+            (native_opening::MARKER_BUCKET, 6, 6, 2),
+            (native_opening::MARKER_BUCKET, 6, 9, 3),
+            (a_key, 4, 5, 2),
+            (a_key, 4, 6, -1),
+            (a_key, 4, native_opening::SPACE, 0),
+            (b_key, 3, 5, 6),
+        ];
+        rows.sort_unstable();
+        let tsv: String = rows
+            .into_iter()
+            .map(|(key, support, token, score)| format!("{key}\t{support}\t{token}\t{score}\n"))
+            .collect();
+        let pack = |mode, tsv: &str| {
+            let mut bytes = Vec::new();
+            native_opening::write_artifact(
+                Cursor::new(&base),
+                tsv.as_bytes(),
+                mode,
+                [7; 32],
+                &mut bytes,
+            )
+            .unwrap();
+            bytes
+        };
+        let bytes = pack(Mode::Marker, &tsv);
+        let served = IntegerDiscreteModel::from_reader(Cursor::new(&bytes)).unwrap();
+        assert_eq!(
+            served.artifact_sha256(),
+            IntegerDiscreteModel::from_bytes(&bytes)
+                .unwrap()
+                .artifact_sha256(),
+        );
+        let identity = served.native_opening_identity().unwrap();
+        assert_eq!(identity.base_sha256, frozen.artifact_sha256());
+        assert_eq!(identity.fit_sha256, "07".repeat(32));
+
+        let with_marker = |first| {
+            let mut prefix = vec![first];
+            prefix.extend(native_opening::ASSISTANT_MARKER);
+            prefix
+        };
+        let a = with_marker(5);
+        let b = with_marker(6);
+        let opened = served.observe_native_opening(&a, 5, 6).unwrap().unwrap();
+        assert_eq!(opened.question_state, Some(a_code));
+        assert_eq!(opened.key, Some(a_key));
+        assert_eq!(opened.support, 4);
+        assert_eq!(opened.scores, [2, -1, 0]);
+        assert_eq!(opened.ranks, [1, 4096, 3]);
+        assert_eq!((opened.selected, opened.emitted), (5, 5));
+        assert_eq!(served.evaluate_prefix(&a).unwrap().prediction, 5);
+
+        let swapped = served.observe_native_opening(&b, 5, 6).unwrap().unwrap();
+        assert_eq!(swapped.question_state, Some(b_code));
+        assert_eq!(swapped.key, Some(native_opening::MARKER_BUCKET));
+        assert_eq!((swapped.selected, swapped.emitted), (9, 6));
+        let marker_only = served
+            .observe_native_opening(&native_opening::ASSISTANT_MARKER, 5, 6)
+            .unwrap()
+            .unwrap();
+        assert_eq!(marker_only.question_state, Some(0));
+
+        let mut near_miss = a.clone();
+        near_miss[1] += 1;
+        let miss = served
+            .observe_native_opening(&near_miss, 5, 6)
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            (miss.question_state, miss.key, miss.support),
+            (None, Some(0), 1)
+        );
+        assert_eq!(miss.scores, [0, 0, 0]);
+        assert_eq!(miss.ranks, [2, 3, 1]);
+        assert_eq!(miss.emitted, native_opening::SPACE);
+
+        let colon_bytes = pack(Mode::Colon, "0\t1\t0\t-1\n");
+        let colon = IntegerDiscreteModel::from_bytes(&colon_bytes).unwrap();
+        for prefix in [&a, &b, &near_miss] {
+            let observation = colon.observe_native_opening(prefix, 0, 5).unwrap().unwrap();
+            assert_eq!(observation.question_state, None);
+            assert_eq!(observation.keys, [0, 1 << 20, 2 << 20, 3 << 20, 4 << 20]);
+            assert_eq!(observation.scores, [-1, 0, 0]);
+            assert_eq!(observation.ranks, [4096, 2, 1]);
+            assert_eq!(observation.emitted, native_opening::SPACE);
+        }
+
+        let none = IntegerDiscreteModel::from_bytes(&pack(Mode::Marker, "")).unwrap();
+        let missing = none.observe_native_opening(&a, 5, 6).unwrap().unwrap();
+        assert_eq!(
+            (missing.key, missing.support, missing.scores),
+            (None, 0, [0; 3])
+        );
+        assert_eq!((missing.selected, missing.emitted), (0, 0));
+        let non_colon = &[6, native_opening::SPACE];
+        assert!(served
+            .observe_native_opening(non_colon, 5, 6)
+            .unwrap()
+            .is_none());
+        assert_eq!(
+            served.evaluate_prefix_traced(non_colon).unwrap(),
+            frozen.evaluate_prefix_traced(non_colon).unwrap()
+        );
+
+        let mut tampered = bytes.clone();
+        *tampered.last_mut().unwrap() ^= 1;
+        assert!(IntegerDiscreteModel::from_reader(Cursor::new(tampered)).is_err());
+        let mut trailing = bytes;
+        trailing.push(0);
+        assert!(IntegerDiscreteModel::from_reader(Cursor::new(trailing)).is_err());
     }
 
     #[test]
