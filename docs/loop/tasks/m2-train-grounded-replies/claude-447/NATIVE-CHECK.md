@@ -5482,3 +5482,63 @@ step that would say why is a slot trace of the seed-1 `nextfirst` reader
 on m2-reply512 against `readfree4`, row 146's method: it would show where
 the lost replies depart, and whether the next-token slot or the changed
 train named the wrong id.
+
+## Where the next-first reader loses replies: plan and expectations (2026-11-27)
+
+After the owner's "Trace next-first losses". Written and committed before
+any trace on wick.
+
+Negatives first:
+
+- This is a trace, not a fix, and nothing is trained.
+- It reads seed 1 only, on m2-reply512 and blind s.
+- The host slot trace walks the reader's own read (`Asked::answer`, which
+  applies `next_first` from the saved choices). So its `by_slot` shows the
+  slot that named the departing id under the rule.
+- It can split the losses two ways. Where `by_slot` is `next` and a read
+  pointer in the same row names the wanted id, the read rule threw a right
+  pointer away. Where the departing slot is anything else, the rows
+  themselves differ, which is the changed train walk. It cannot say why the
+  train walk wrote different rows.
+- Development panels read many times, same-lab work, no bar.
+
+Plan, wick host, a new folder `runs/c447/nflost1`, `conjunction-probe-v115`
+as built (no build):
+
+- Host `slot-trace` of seed 1 `readfree4` (`runs/c447/carry1/n2rf1-readfree4.uorrdr`,
+  1bb90b8679fc) and seed 1 `readfree4,nextfirst`
+  (`runs/c447/nf1/s1-n2rf1-readfree4-nextfirst.uorrdr`, acaf8923f085) on
+  m2-reply512 and blind s.
+- Row 146's cross-table (`settled1.jq`, unchanged) with `readfree4` as the
+  reference.
+- A new tally `nflost1.jq` (below) over the replies `readfree4` gets exact
+  and `nextfirst` does not.
+- `readfree4` traced again at the place most losses depart, with
+  `settled1-ctl.jq` (unchanged).
+
+```jq
+# claude-447: by which slot the next-first reader (input) loses the replies the readfree4 reader ($a) gets exact.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def top(n): to_entries | sort_by(-.value) | .[0:n] | from_entries;
+def first_naming: [.answering_row_slots[]? | select(.read and .names != "nothing")] | sort_by(.rank) | .[0];
+[range(0; (.trace|length)) as $i | select($a[0].trace[$i].outcome=="exact" and .trace[$i].outcome!="exact") | .trace[$i]] as $lost
+| ($lost | map(select(.by_slot=="next"))) as $next
+| {lost: ($lost|length), by_slot: ($lost|tally(.by_slot)), by_row: ($lost|tally(.by_row)),
+   next_where_a_read_pointer_names_the_wanted_id: ($next|map(select(any(.answering_row_slots[]?; .kind=="pointer" and .read and .names=="the wanted id")))|length),
+   next_where_the_first_ranked_naming_slot_is_a_pointer_naming_it: ($next|map(select(first_naming | (.kind=="pointer" and .names=="the wanted id")))|length),
+   next_row_read_slots: ($next|tally([.answering_row_slots[]? | select(.read) | "\(.kind):\(.names)"] | sort | join(","))|top(8)),
+   not_next_row_read_slots: ($lost|map(select(.by_slot!="next"))|tally("\(.by_slot) <- " + ([.answering_row_slots[]? | select(.read) | "\(.kind):\(.names)"] | sort | join(",")))|top(8)),
+   place: ($lost|tally(.place)), place_slot: ($lost|tally("\(.place) \(.by_slot)")|top(10)),
+   copied: ($lost|tally(.copied|map(tostring)|join(""))|top(6)),
+   empty_pass: ($lost|tally(.empty_pass)), rows_read: ($lost|tally(.rows_read)|top(6))}
+```
+
+Expectations, my guesses:
+
+1. The trace's exact counts equal the GPU read's: 510 and 132 on
+   m2-reply512, 199 and 37 on blind s (9 in 10).
+2. `nextfirst` gains no reply `readfree4` misses (7 in 10).
+3. More than half the lost replies depart by the next-token slot (6 in 10).
+4. In most of those, the first ranked naming slot of the row is a pointer
+   naming the wanted id: the read threw away a right pointer (5 in 10).
+5. The place most losses depart at is 3, the first value (4 in 10).
