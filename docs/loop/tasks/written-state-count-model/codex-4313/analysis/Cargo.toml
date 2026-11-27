@@ -1,5 +1,6 @@
 [package]
 name = "question-swap-counts"
+default-run = "question-swap-counts"
 version = "0.1.0"
 edition = "2021"
 publish = false
