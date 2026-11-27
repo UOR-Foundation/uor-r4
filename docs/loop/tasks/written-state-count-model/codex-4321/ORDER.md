@@ -1,5 +1,7 @@
 # Train a native EOS or verified-address action from wording
 
+Item: [Written-state count model](../../../../roadmap/items/written-state-count-model.md)
+
 Lab: codex. References [written-state count model](../../../../roadmap/items/written-state-count-model.md), issue #4063 and [the post-period trace](../codex-4320/REPORT.md). The cancel probe recovered the #4320 negative and its #4319 packed artifact on Wick. Freeze the existing writer, authenticated copy and model parameters. Supply the opening word, its original position and the first period. Train the weights that choose between EOS and the next verified original source address, once after the period and again after every copied follow-up. The model receives the same ordered factual address inventory on both sides. Count source selection as supplied and action choice as learned.
 
 Use two independently reported paired contrasts over sequences A., A. B and A. B C. In the primary contrast the same factual B is final on one wording and followed by C on the other. Also test stop at the first period versus following it with B. Use matched factual words, frozen source positions and opposite directives. Each row provides a further eligible address D so exhaustion cannot reveal the last requested action. A point of failure is the first wrong committed token on the self-fed trajectory. Independently score the matched decisions at the common prefix and full exact pairs through emitted EOS.
