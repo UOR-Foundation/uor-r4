@@ -2109,6 +2109,17 @@ pub fn set_rivals(n: usize) {
     RIVALS.with(|cell| cell.set(n.clamp(1, 256)));
 }
 
+/// Two-term objective: the nearest rival's hinge (the head) plus `w` times the mean hinge over all
+/// `RIVALS` (the tail). The head keeps the exact answer sharp; the tail orders the deep ranks that the
+/// rank code measures. `w = 0` (the default) is the historical single-term mean.
+pub fn set_tail_weight(w: f64) {
+    TAIL_WEIGHT.with(|cell| cell.set(w.max(0.0)));
+}
+
+fn tail_weight() -> f64 {
+    TAIL_WEIGHT.with(std::cell::Cell::get)
+}
+
 fn nearest_loss(model: &StackModel, query: &Tensor, targets: &[u32], cell: bool) -> Result<Tensor> {
     nearest_loss_on(&table(model)?, query, targets, cell)
 }
@@ -2178,7 +2189,17 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
         .abs()?
         .mean_keepdim(1)?
         .neg()?;
-    let loss = rival_hinge(&rival, &target_score, cell)?;
+    // One mean hinge (historical), or head + weighted tail when `--tail-weight` is set. The head is
+    // the nearest rival alone: the term that keeps the exact answer sharp while the tail orders the
+    // deep ranks.
+    let tail = rival_hinge(&rival, &target_score, cell)?;
+    let w = tail_weight();
+    let loss = if w > 0.0 && !cell {
+        let head = rival_hinge(&rival, &target_score, true)?;
+        head.add(&tail.affine(w, 0.0)?)?
+    } else {
+        tail
+    };
     stage_clock::mark("objective.hinge");
     Ok(loss)
 }
@@ -2187,6 +2208,9 @@ thread_local! {
     /// How many wrong tokens the hinge pushes the target above. `SHEET_RIVALS` was a compile-time 8,
     /// so the ordering past rank 8 was never trained -- and the rank code measures exactly that tail.
     static RIVALS: std::cell::Cell<usize> = const { std::cell::Cell::new(8) };
+    /// Weight of the wide tail term when the head term is present. Zero keeps the historical
+    /// objective (a mean hinge over `RIVALS` alone).
+    static TAIL_WEIGHT: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
