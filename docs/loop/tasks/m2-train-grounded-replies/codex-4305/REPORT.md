@@ -31,6 +31,8 @@ Each single-prompt signed win requires a unique complete native read with the ex
 
 ## Checks run at the head
 
+The archived pre-run ORDER preserves the released wording. The repository copy gained the explicit lab and roadmap-item labels required by the project policy check after the run.
+
 The physical RTX 4090 fixture passed 22 assertions. A separate verifier reproduced the original 4/4 and 24/24 guard identities and the two old GPU captures. All three current unassisted captures were byte-identical to the ordinary original reader. Independent replay checked 470,671 native fields and 3,220,843 route fields over 520 prompts and nine arms. It agreed on every named win, both supplied controls and absence/tie decisions. An initial host reducer rejected a legal tied native read with a null tuple ordinal on the historical panel. We preserved that attempt, repaired the reducer to use the established native convention, tested the blank-ordinal tie and regraded the same physical captures. Every fresh arm produced unique tuples on all 256 rows. [Independent verification](audit/README.md) · [Readback counts](evidence/replay.json)
 
 Vast reported 664 seconds of RTX 4090 uptime at $1.309/hour, approximately $0.24 at that rate. The complete qualified device job took five seconds, including I/O and process overhead. Wick extracted and verified all 153 original rental job files before deletion of the pod. The run qualified source decisions only. [Device receipt](evidence/compute.json) · [Restore and cold verification](RESTORE.md)
