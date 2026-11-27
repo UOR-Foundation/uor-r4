@@ -8556,3 +8556,248 @@ Reading:
   2485), and home's (2097, 582), (2097, 261), (2097, 280) and (2097, 315).
   It is a Rust host count on wick, so it is a build: plan first, then the
   owner's word.
+
+## The D87 pair count: plan and expectations (2026-11-27)
+
+After the owner's "Plan D87 pair count", following row 171. Written and
+committed before any count on wick.
+
+Row 171 found that blind s's question names the asked statement through a
+pair: question token 2997 with statement token 450 for job, and 2097 with
+582, 261 or 280 for home. A pair table learned on blind s's own wording
+picks the asked statement on 303 of 313, but it learns on the panel it
+reads. This count asks whether ordinary D87 text holds those pairs near
+each other. If it does, a pair table counted from D87, not from any panel,
+would pick the asked statement.
+
+**No build.** Row 171 called this count a build. It is not: `kin-probe
+count` already counts it, and that binary is built on wick.
+- The source is `crates/uor-r4-discrete/src/bin/kin-probe.rs` (claude-443).
+  Its count code is unchanged since `f092275e7` (22 November).
+- The binary is wick's `target/release/kin-probe` (sha256
+  `e54b92a2d83ddb6503ab525ea425b33f4bf1da4ab2c33047b16b31e494c69a01`, built
+  24 November).
+- So this is a host count with an existing binary: no build, no train, no
+  GPU. It is not a model read and not a milestone count.
+
+The stream:
+- wick's `data/src/train.tokens.u16`: the D87 TRAIN stream, native u16. Its
+  UORT header names 2,091,560,001 tokens and vocabulary 4096. It holds user
+  turns and replies.
+- It is a tokenized copy of D87 on wick, not the protected shards. It is
+  only read, and nothing leaves wick.
+- The reader that reads these panels carries a kin table counted over
+  268,433,031 tokens of D87's native slice (`runs/kin/t15`), so the panels'
+  ids are D87's. Every id in both panels is under 4096 (largest 4031 and
+  3903).
+
+The ids (`kind87ids.jq`):
+- **Spans:** each question token at q8 over all 512 prompts of both panels
+  (row 171's span), each as a one-token span. q4's tokens are among them.
+- **Words:** each token that stands in exactly one statement region of a
+  prompt.
+- Checked before this plan (panel ids only): 17 q4 tokens, 31 q8 tokens and
+  258 words. All the named deciding tokens are listed.
+
+The count. `kin-probe count STREAM W WORDS SPANS OUT` gives, for each span
+and word:
+- near: the stands of the span with the word within W places before or
+  after it, each stand counted once a word;
+- how often each stands at all, and the stream's length N.
+
+W is 16 (the main read) and 4. It runs on one host thread and reads the
+stream whole, about 8.4 GB at peak. My guess is a few minutes a window.
+
+Instrument limits, stated before the count:
+- The binary reads the stream as raw u16 from byte 0. So the 64-byte header
+  adds 32 words (ids 0 and 1 among them), and N is 2,091,560,033. An id 0
+  or 1 stands at most 26 times too often.
+- A window crosses record boundaries.
+- Chance is taken as stands(q) × stands(s) × 2W ÷ N. A stand counts a word
+  once, so for a frequent word this is above the true chance count, and the
+  read's chance test is stricter there.
+
+The read (`kind87read.jq`) is row 171's program with the learned pair score
+replaced by D87's:
+- A pair (question token q, a token s in exactly one region) counts where
+  near is at least 100 and near × N > stands(q) × stands(s) × 2W.
+- Each region's best pair is the one furthest over chance, compared by
+  cross products, with no scaling.
+- The read picks the region of the better best pair: both on an exact tie,
+  none where no pair counts.
+- **other:** q and s are different ids. **all:** any pair.
+- The value read, bnone and right are row 171's.
+- **Main read:** q4, other, W 16, strict. Also reported: loose, all, q8 and
+  W 4.
+- The seven named pairs (row 171's six and blind same's (2097, 2097)) are
+  reported with near, stands, whether each counts, and times chance in
+  tenths.
+- jq's numbers are exact to 2^53, and the cross products here can pass
+  that, so two pairs within about one part in 10^15 may be misordered.
+- No panel is learned from, so this read is held out from both panels.
+
+The run (`kind87-run.sh`, written to wick after this commit):
+1. Hashes every input.
+2. Counts a nine-token stream whose counts are known by hand (W 1, words 7
+   and 9, span 5), and stops unless it gives `[9,[4,1],[3],[[2,1]]]`.
+3. Lists the ids.
+4. Counts D87 at W 16, then W 4, with time and peak memory.
+5. Reads blind s and blind same on row 171's 313 missed and 199 exact.
+
+```
+# claude-447: the ids the D87 pair count reads, from every prompt of the two panels $a and $b (ids only). Spans: each question token at q8 (the 8 places before the 3-back anchor, the places after it and the reply's first three ids, other than the anchor's token), as row 171; q4's are among them. Words: each token that stands in exactly one statement region of a prompt (A: the places before the anchor's first stand; B: the places between its two stands).
+def geo:
+  (.prompt + .reference[0:3]) as $t | (.prompt|length) as $start | ($start - 4) as $a
+  | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $st
+  | ([$t[range(0; $st[0])]] | unique) as $A | ([$t[range($st[0] + 1; $st[1])]] | unique) as $B
+  | {q4: [range($a - 4; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]],
+     q8: [range($a - 8; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]],
+     words: (($A - $B) + ($B - $A)), stands: ($st | length)};
+[$a[0][], $b[0][]] | map(geo)
+| {prompts: length, two_stands: map(select(.stands == 2)) | length,
+   q4: (map(.q4[]) | unique), q8: (map(.q8[]) | unique), words: (map(.words[]) | unique)}
+| . + {n_q4: (.q4 | length), n_q8: (.q8 | length), n_words: (.words | length)}
+```
+
+```
+# claude-447: row 167's read with its stand picked by a pair (question token, statement token) counted on the D87 TRAIN stream. $cnt is a `kin-probe count` report: for each question token (span) and statement token (word), how many stands of the span have the word within W places before or after it (near), and how often each stands at all. Regions: A, the places before the 3-back anchor's first stand; B, the places between its two stands. The question's tokens: the K places before the anchor, the places after it and the reply's first three ids (K = 4 or 8), other than the anchor's own token, as row 171. A pair of a question token and a token in exactly one region counts where near is at least $least and over chance: near * N > stands(q) * stands(s) * 2W. The read picks the region of the pair furthest over chance, compared by cross products (near(x) * stands(y's q) * stands(y's s) against the same for y), both on an exact tie, none where no pair counts. "other": the two ids differ; "all": any pair. The read takes the nearest value-class token behind the picked stand (strict: none if both or none; loose: every stand then). Controls: bnone (row 167) and right. For each prompt $ix of one panel (input). Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def set(f): map(f | tostring) | map({(.): true}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | ($least|tonumber) as $lst | [0, 1, 3] as $c
+| $cnt[0] as $k | $k.tokens as $N | (2 * $k.window) as $W2
+| ($k.spans | to_entries | map({key: (.value[0]|tostring), value: .key}) | from_entries) as $sidx
+| ($k.words | to_entries | map({key: (.value|tostring), value: .key}) | from_entries) as $widx
+| def blocks($tok; $bs): reduce $bs[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def ckey($tok): blocks($tok; $c);
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def base($id): $id | split("-") | .[0:-4] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  def geo:
+    (.prompt + .reference[0:3]) as $t | (.prompt|length) as $start | ($start - 4) as $a | .reference[3] as $w
+    | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $st
+    | ([$st[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+         | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+    | {t: $t, st: $st, ans: $ans, b: base(.id),
+       A: [$t[range(0; $st[0])]], B: [$t[range($st[0] + 1; $st[1])]],
+       Q: ([4, 8] | map(. as $K | [range($a - $K; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]] | unique))};
+  def pairof($q; $s): ($sidx[$q|tostring]) as $si | ($widx[$s|tostring]) as $wi
+    | if $si == null or $wi == null then empty
+      else {k: "\($q) \($s)", n: $k.near[$si][$wi], sq: $k.span_stands[$si], ss: $k.word_stands[$wi], same: ($q == $s)} end;
+  def counts: .sq > 0 and .ss > 0 and .n >= $lst and (.n * $N) > (.sq * .ss * $W2);
+  def over($x; $y): ($x.n * $y.sq * $y.ss) > ($y.n * $x.sq * $x.ss);
+  def best(f): reduce f as $x (null; if . == null or over($x; .) then $x else . end);
+  def d87pick($r; $qi; $all):
+    (($r.A | unique) - ($r.B | unique)) as $wa | (($r.B | unique) - ($r.A | unique)) as $wb
+    | best($r.Q[$qi][] as $q | $wa[] as $w | pairof($q; $w) | select(counts and ($all or (.same | not)))) as $ba
+    | best($r.Q[$qi][] as $q | $wb[] as $w | pairof($q; $w) | select(counts and ($all or (.same | not)))) as $bb
+    | if $ba == null and $bb == null then {picked: [], by: null}
+      elif $bb == null then {picked: [$r.st[0]], by: $ba}
+      elif $ba == null then {picked: [$r.st[1]], by: $bb}
+      elif over($ba; $bb) then {picked: [$r.st[0]], by: $ba}
+      elif over($bb; $ba) then {picked: [$r.st[1]], by: $bb}
+      else {picked: $r.st, by: null} end;
+  def plabel($r; $picked):
+    if ($picked|length) == 0 then "none" elif ($picked|length) > 1 then "both"
+    elif $r.ans != null and $picked[0] == $r.ans.s then "one, right" else "one, wrong" end;
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| ($panel | map(geo)) as $G
+| [[2997, 450], [2997, 2485], [2097, 582], [2097, 261], [2097, 280], [2097, 315], [2097, 2097]]
+  | map(. as $p | ([pairof($p[0]; $p[1])] | first) as $x
+        | if $x == null then {k: "\($p[0]) \($p[1])", listed: false}
+          else $x + {listed: true, counts: ($x | counts),
+                     tenths: (if $x.sq > 0 and $x.ss > 0 then ($x.n * $N * 10 / ($x.sq * $x.ss * $W2) | floor) else null end)} end) as $dec
+| [$ix[0][] as $i | $panel[$i] as $row | $G[$i] as $r
+   | $r.t as $t | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | $r.ans as $ans
+   | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | [$t[] | ckey(.)] as $tk
+   | def take($ss):
+       ([$ss[] as $s
+          | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+          | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+       | {cat: (if $ch == null then "none" else $t[$ch.k] as $tok
+                | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+                  elif $isval[$tok|tostring] then "v" else "w" end end)};
+     def read($picked):
+       {pick: plabel($r; $picked),
+        strict: (if ($picked|length) == 1 then take($picked) else {cat: "none"} end),
+        loose: (if ($picked|length) == 1 then take($picked) else take($r.st) end)};
+     ((($r.A | unique) - ($r.B | unique)) + (($r.B | unique) - ($r.A | unique))) as $words
+     | {i: $i, g: $id[-1], o: $id[-2],
+        miss: {q: ([$r.Q[1][] | select($sidx[tostring] == null)] | length), w: ([$words[] | select($widx[tostring] == null)] | length)},
+        bnone: take($r.st), right: (if $ans == null then {cat: "none"} else take([$ans.s]) end),
+        pair: [[0, 1][] as $qi | [false, true][] as $all | d87pick($r; $qi; $all) as $pp
+          | {span: ["q4", "q8"][$qi], set: (if $all then "all" else "other" end), by: $pp.by} + read($pp.picked)]}]
+| . as $pp
+| def sumread(f): {cat: tally("\(.g) \((f | .cat))"), a_by_order: (map(select((f | .cat) == "a")) | tally("\(.g) \(.o)"))};
+  def sumsel: {pick: tally("\(.g) \(.pick)"), strict: sumread(.strict), loose: sumread(.loose)};
+  {prompts: length, window: $k.window, tokens: $N, least: $lst, by_group: tally(.g),
+   missing: {q: (map(.miss.q) | add), w: (map(.miss.w) | add)},
+   bnone: sumread(.bnone), right: sumread(.right), deciding: $dec,
+   pair: ([$pp[] | .g as $g | .o as $ord | .pair[] | . + {g: $g, o: $ord}] | group_by(.span + " " + .set)
+          | map({key: (.[0].span + " " + .[0].set), value: (sumsel + {
+              same_word: tally("\(.g) \(if .by == null then "no pair" else .by.same end)"),
+              top_pairs: (map(select(.by != null) | "\(.g) \(.by.k)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:8]),
+              wrong_pairs: (map(select(.pick == "one, wrong") | "\(.g) \(.by.k)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:8])})})
+          | from_entries),
+   per_prompt: $pp}
+```
+
+Checked before this plan, on row 171's hand-built panels, with synthetic
+count reports (near 32 is chance at N 10^6, W 16 and 1,000 stands):
+- **Deciding pairs at ten times chance** ((46, 30) job, (47, 31) home).
+  Every read picks the answer's statement on 16 of 16 and takes the answer
+  on 16, as the right control. bnone takes 8.
+- **A rare pair at 281 times chance with 90 stands near.** With the floor
+  of 100 it is left out, and the read is as above. Without the floor it
+  picks the job statement on every prompt, so home is wrong on 8.
+- **Self pairs at 100 times chance and misleading other pairs at 10 times**
+  (the grammar panel). `all` picks right on 16 through the self pairs, and
+  `other` picks wrong on 16.
+- **An exact tie** gives both, and strict none.
+- The named-pair table gives 100 tenths for 320 near at chance 32. A pair
+  under the floor is shown as not counting.
+
+Expectations, my guesses:
+
+1. Instrument: the fixture matches the hand count, and no question or
+   statement id is missing in any of the eight outputs. bnone and right
+   repeat row 171 on blind s's 313 (127, 116 and 235, 19). If any fails,
+   nothing else is quoted (9 in 10).
+2. At W 16, at least four of row 171's six named pairs count (6 in 10).
+3. At W 16, (2997, 450) is at least twice chance (5 in 10).
+4. The main read picks the answer's statement on more of blind s's 313
+   than the grammar's pair did, 141 (7 in 10).
+5. The main read takes the answer on fewer than 200 of blind s's 313 (6 in
+   10).
+6. On blind s at q4, `all` takes the answer no more often than `other` (6
+   in 10).
+7. On blind s's 199 exact, the main read takes the answer on at least 120,
+   against the right control's 149 (6 in 10).
+8. At q4, W 4 picks the answer's statement on fewer of blind s's 313 than
+   W 16 (5 in 10).
+9. Wherever job's answer count is at least 50, job's two orders are within
+   two to one (8 in 10).
+
+What the count decides, judged on the main read only:
+- **It takes the answer on at least 200 of blind s's 313, with o at most
+  30 and job's orders within two to one, and on at least 120 of the 199
+  exact.** Ordinary D87 text holds the link. Next is a build plan for the
+  stand pick from a D87 pair table in the reader: a sheet that tests it on
+  a panel not read here, a non-author FIT, a GPU train on wick, and the
+  owner's word before the build.
+- **Otherwise, at least four of the six named pairs count at W 16.** D87
+  holds the pairs, but other pairs outrank them. Next is a jq count over
+  this count's outputs, with no new pass over D87: which pairs outrank the
+  deciding ones where the read goes wrong, by kind (a value, a name piece,
+  a question function token). It comes before any read is changed.
+- **Otherwise.** D87 does not hold blind s's link within 16 places, and the
+  link must come from TRAIN in the panel's format. Next is a plan for TRAIN
+  wording variety, which is a build: plan first, then the owner's word.
+- A window or span that passes where the main read does not is named as a
+  candidate for the next plan's sheet, never as this count's result.
