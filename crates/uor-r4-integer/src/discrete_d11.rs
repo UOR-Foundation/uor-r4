@@ -2474,13 +2474,13 @@ impl IntegerDiscreteModel {
         reader: R,
         expected_len: Option<u64>,
     ) -> Result<Self> {
-        Self::read_reader(reader, expected_len, true)
+        Self::read_reader(reader, expected_len, false)
     }
 
     fn read_reader<R: std::io::Read>(
         reader: R,
         expected_len: Option<u64>,
-        allow_opening: bool,
+        opening_base: bool,
     ) -> Result<Self> {
         use std::io::Read;
 
@@ -2502,7 +2502,12 @@ impl IntegerDiscreteModel {
             preamble[14],
             preamble[15],
         ]);
-        if header_len > MAX_HEADER {
+        let max_header = if opening_base {
+            native_opening::MAX_BASE_HEADER
+        } else {
+            MAX_HEADER
+        };
+        if header_len > max_header {
             return Err(invalid("UORLUT01 header length out of bounds"));
         }
         let mut encoded_header = Vec::new();
@@ -2517,10 +2522,10 @@ impl IntegerDiscreteModel {
             schema: String,
         }
         let schema = serde_json::from_slice::<Schema>(&encoded_header)?.schema;
+        if opening_base && schema != DISCRETE_TRUNK_SCHEMA {
+            return Err(invalid("native opening requires a plain nested D11 trunk"));
+        }
         if schema == native_opening::SCHEMA {
-            if !allow_opening {
-                return Err(invalid("nested native opening artifacts are invalid"));
-            }
             let expected_body = expected_len
                 .map(|len| {
                     len.checked_sub(16 + header_len)
@@ -2543,6 +2548,12 @@ impl IntegerDiscreteModel {
         }
 
         let parsed = parse_and_validate_lut_header(&encoded_header, true)?;
+        if opening_base {
+            native_opening::validate_base(
+                &parsed.header.shape,
+                parsed.header.tokenizer_sha256.as_deref(),
+            )?;
+        }
         let unaligned = 16 + (header_len as usize);
         let data_start = unaligned + (ALIGN - unaligned % ALIGN) % ALIGN;
         read_exact_zeros(
@@ -5057,6 +5068,7 @@ mod tests {
         let mut header: DiscreteLutHeader = serde_json::from_slice(&bare[16..header_end]).unwrap();
         let mut blob = bare[header_end.next_multiple_of(ALIGN)..].to_vec();
         header.schema = DISCRETE_TRUNK_SCHEMA.to_owned();
+        header.tokenizer_sha256 = Some(native_opening::CANONICAL_TOKENIZER_SHA256.to_owned());
         let mut priors = vec![0u32; 4097];
         priors[1] = 20;
         priors[6] = 10;
@@ -5196,6 +5208,63 @@ mod tests {
             served.evaluate_prefix_traced(non_colon).unwrap(),
             frozen.evaluate_prefix_traced(non_colon).unwrap()
         );
+
+        let outer_end = 16 + u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
+        let envelope: serde_json::Value = serde_json::from_slice(&bytes[16..outer_end]).unwrap();
+        let state_offset = outer_end + base.len();
+        let rewrap = |envelope: &serde_json::Value, nested: &[u8]| {
+            let json = serde_json::to_vec(envelope).unwrap();
+            [
+                MAGIC.as_slice(),
+                &(json.len() as u64).to_le_bytes(),
+                &json,
+                nested,
+                &bytes[state_offset..],
+            ]
+            .concat()
+        };
+        for tokenizer in [None, Some("55".repeat(32))] {
+            header.tokenizer_sha256 = tokenizer;
+            let wrong_base = encode_discrete_fixture(&header, &blob);
+            let error = native_opening::write_artifact(
+                Cursor::new(&wrong_base),
+                tsv.as_bytes(),
+                Mode::Marker,
+                [7; 32],
+                Vec::new(),
+            )
+            .unwrap_err();
+            assert!(error.to_string().contains("canonical tokenizer"));
+
+            let mut wrong_envelope = envelope.clone();
+            wrong_envelope["base_bytes"] = wrong_base.len().into();
+            wrong_envelope["base_sha256"] = hex::encode(Sha256::digest(&wrong_base)).into();
+            let incompatible = rewrap(&wrong_envelope, &wrong_base);
+            let error = IntegerDiscreteModel::from_reader(Cursor::new(&incompatible)).unwrap_err();
+            assert!(error.to_string().contains("canonical tokenizer"));
+            assert!(IntegerDiscreteModel::from_bytes(&incompatible).is_err());
+        }
+        let mut nested = Cursor::new(&bare);
+        let error = IntegerDiscreteModel::read_reader(&mut nested, Some(bare.len() as u64), true)
+            .unwrap_err();
+        assert!(error.to_string().contains("plain nested D11"));
+        assert_eq!(nested.position(), header_end as u64);
+
+        let mut oversized = envelope.clone();
+        oversized["state_bytes"] = u32::MAX.into();
+        let wrapped = rewrap(&oversized, &base);
+        let outer_oversized_end = 16 + u64::from_le_bytes(wrapped[8..16].try_into().unwrap());
+        let mut cursor = Cursor::new(&wrapped);
+        assert!(IntegerDiscreteModel::from_reader(&mut cursor).is_err());
+        assert_eq!(cursor.position(), outer_oversized_end);
+
+        let mut bad_dimensions = bytes.clone();
+        bad_dimensions[state_offset + 8..state_offset + 12]
+            .copy_from_slice(&u32::MAX.to_le_bytes());
+        let mut cursor = Cursor::new(&bad_dimensions);
+        let error = IntegerDiscreteModel::from_reader(&mut cursor).unwrap_err();
+        assert!(error.to_string().contains("state dimensions disagree"));
+        assert_eq!(cursor.position(), (state_offset + 16) as u64);
 
         let mut tampered = bytes.clone();
         *tampered.last_mut().unwrap() ^= 1;

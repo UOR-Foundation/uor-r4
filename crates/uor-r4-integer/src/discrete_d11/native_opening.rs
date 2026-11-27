@@ -9,7 +9,7 @@ use std::{
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use super::{HashingReader, IntegerDiscreteModel, DISCRETE_TRUNK_SCHEMA, MAGIC};
+use super::{DiscreteLutShape, HashingReader, IntegerDiscreteModel, MAGIC};
 use crate::{invalid, Result};
 
 pub const SCHEMA: &str = "uor-r4.lut-discrete-native-opening/1";
@@ -22,12 +22,17 @@ pub const LEVEL_SHIFT: u32 = 20;
 pub const MARKER_BUCKET: u32 = 0x10000;
 pub const QUESTION_MASKS: [u32; 5] = [0, 0xf, 0xff, 0xfff, 0xffff];
 pub const MIN_SUPPORT: u32 = 4;
+pub const CANONICAL_TOKENIZER_SHA256: &str =
+    "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
+// The nested artifact has a fixed 19-section directory. The measured header
+// is 4,010 bytes, and 32 KiB also accommodates canonical pretty printing.
+pub(super) const MAX_BASE_HEADER: u64 = 32 * 1024;
 const STATE_MAGIC: &[u8; 8] = b"UOROPN01";
 const STATE_HEADER: usize = 16;
 const ROW_BYTES: usize = 12;
 const ENTRY_BYTES: usize = 6;
 // Five ordinary keys and one marker key for every root projection.
-const MAX_ROWS: usize = QUESTION_MASKS[0] as usize
+const MAX_MARKER_ROWS: usize = QUESTION_MASKS[0] as usize
     + QUESTION_MASKS[1] as usize
     + QUESTION_MASKS[2] as usize
     + QUESTION_MASKS[3] as usize
@@ -39,6 +44,19 @@ const MAX_ROWS: usize = QUESTION_MASKS[0] as usize
 pub enum Mode {
     Colon,
     Marker,
+}
+
+impl Mode {
+    fn max_rows(self) -> usize {
+        match self {
+            Self::Colon => QUESTION_MASKS.len(),
+            Self::Marker => MAX_MARKER_ROWS,
+        }
+    }
+
+    fn max_state_bytes(self) -> usize {
+        STATE_HEADER + self.max_rows() * (ROW_BYTES + VOCABULARY as usize * ENTRY_BYTES)
+    }
 }
 
 #[derive(Deserialize, Serialize)]
@@ -155,24 +173,27 @@ fn valid_key(mode: Mode, key: u32) -> bool {
             && payload & !(MARKER_BUCKET | mask) == 0)
 }
 
+fn state_dimensions(mode: Mode, header: &[u8], size: usize) -> Result<(usize, usize)> {
+    if header.len() < STATE_HEADER || header.get(..8) != Some(STATE_MAGIC.as_slice()) {
+        return Err(invalid("missing native opening state header"));
+    }
+    let rows = read_u32(header, 8) as usize;
+    let entries = read_u32(header, 12) as usize;
+    if rows > mode.max_rows()
+        || entries < rows
+        || entries > rows * VOCABULARY as usize
+        || STATE_HEADER + rows * ROW_BYTES + entries * ENTRY_BYTES != size
+    {
+        return Err(invalid("native opening state dimensions disagree"));
+    }
+    Ok((rows, entries))
+}
+
 impl State {
     fn new(envelope: Envelope, bytes: Box<[u8]>) -> Result<Self> {
-        if bytes.get(..8) != Some(STATE_MAGIC.as_slice()) || bytes.len() < STATE_HEADER {
-            return Err(invalid("missing native opening state header"));
-        }
-        let rows = read_u32(&bytes, 8) as usize;
-        let entries = read_u32(&bytes, 12) as usize;
-        let data_start = STATE_HEADER + rows.min(MAX_ROWS) * ROW_BYTES;
-        if rows > MAX_ROWS
-            || entries > rows * VOCABULARY as usize
-            || entries
-                .checked_mul(ENTRY_BYTES)
-                .and_then(|size| size.checked_add(data_start))
-                != Some(bytes.len())
-            || ((rows == 0) != (entries == 0))
-            || (rows != 0 && read_u32(&bytes, STATE_HEADER + 8) != 0)
-        {
-            return Err(invalid("native opening state dimensions disagree"));
+        let (rows, entries) = state_dimensions(envelope.mode, &bytes, bytes.len())?;
+        if rows != 0 && read_u32(&bytes, STATE_HEADER + 8) != 0 {
+            return Err(invalid("native opening first row has an invalid offset"));
         }
         let state = Self {
             mode: envelope.mode,
@@ -388,14 +409,15 @@ pub(super) fn identity(state: &State) -> Identity<'_> {
     }
 }
 
-fn require_base(model: &IntegerDiscreteModel) -> Result<()> {
-    if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
-        || model.shape.vocabulary != VOCABULARY
-        || model.shape.context != CONTEXT
-        || model.shape.blocks != 4
-    {
+pub(super) fn validate_base(shape: &DiscreteLutShape, tokenizer: Option<&str>) -> Result<()> {
+    if shape.vocabulary != VOCABULARY || shape.context != CONTEXT || shape.blocks != 4 {
         return Err(invalid(
             "native opening carrier requires a plain 4096-ID, four-block, 192-context D11 trunk",
+        ));
+    }
+    if tokenizer != Some(CANONICAL_TOKENIZER_SHA256) {
+        return Err(invalid(
+            "native opening carrier requires the canonical tokenizer",
         ));
     }
     Ok(())
@@ -410,7 +432,7 @@ pub(super) fn read_from(
     let body_size = envelope.base_bytes.checked_add(envelope.state_bytes as u64);
     if envelope.schema != SCHEMA
         || envelope.base_bytes == 0
-        || envelope.state_bytes < STATE_HEADER
+        || !(STATE_HEADER..=envelope.mode.max_state_bytes()).contains(&envelope.state_bytes)
         || body_size.is_none()
         || expected_body.is_some_and(|len| body_size != Some(len))
     {
@@ -433,14 +455,16 @@ pub(super) fn read_from(
     }
     let mut trunk_reader = (&mut *reader).take(envelope.base_bytes);
     let mut model =
-        IntegerDiscreteModel::read_reader(&mut trunk_reader, Some(envelope.base_bytes), false)?;
-    require_base(&model)?;
+        IntegerDiscreteModel::read_reader(&mut trunk_reader, Some(envelope.base_bytes), true)?;
     if trunk_reader.limit() != 0 || model.artifact_sha256() != envelope.base_sha256 {
         return Err(invalid("native opening base digest or length mismatch"));
     }
-    let mut bytes = Vec::new();
+    let mut state_header = [0; STATE_HEADER];
+    reader.read_exact(&mut state_header)?;
+    state_dimensions(envelope.mode, &state_header, envelope.state_bytes)?;
+    let mut bytes = state_header.to_vec();
     (&mut *reader)
-        .take(envelope.state_bytes as u64)
+        .take((envelope.state_bytes - STATE_HEADER) as u64)
         .read_to_end(&mut bytes)?;
     if bytes.len() != envelope.state_bytes || reader.read(&mut [0u8; 1])? != 0 {
         return Err(invalid("native opening state length mismatch"));
@@ -505,8 +529,7 @@ pub fn write_artifact(
 ) -> Result<()> {
     let base_bytes = base.seek(std::io::SeekFrom::End(0))?;
     base.rewind()?;
-    let model = IntegerDiscreteModel::read_reader(&mut base, Some(base_bytes), false)?;
-    require_base(&model)?;
+    let model = IntegerDiscreteModel::read_reader(&mut base, Some(base_bytes), true)?;
     let base_sha256 = model.artifact_sha256().to_owned();
     drop(model);
     let bytes = encode_state(tsv)?.into_boxed_slice();
