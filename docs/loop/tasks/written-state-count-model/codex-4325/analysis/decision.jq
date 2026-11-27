@@ -4,7 +4,7 @@ def decide($fresh;$oldcomparisons):
 ($fresh|map(.crossed.equal_length_contexts.exact))as $eq |
 ($fresh[3].crossed_families|map(.family as $family |.stats.contexts.exact as $j |
  select(all($fresh[:3][]; (.crossed_families[]|select(.family==$family)|.stats.contexts.exact)<$j))|.family)) as $families |
-([$oldcomparisons[]|.pair_identities[]|select(.to=="joint" and .cohort=="all")|(.lost|length)]|add)as $loss |
+([$oldcomparisons[]|.pair_identities[]|select(.to=="joint" and (.cohort=="all" or .cohort=="selector_edge"))|(.lost|length)]|add)as $loss |
 {fresh_quartets:$q,fresh_equal_length_quartets:$eq,improved_families:$families,
  more_quartets:($q[3]>($q[:3]|max)),equal_length_gain:($eq[3]>($eq[:3]|max)),multiple_families:(($families|length)>=2),
  retained_all:($loss==0),prior_pair_identity_losses_summed_by_model_and_split:$loss,

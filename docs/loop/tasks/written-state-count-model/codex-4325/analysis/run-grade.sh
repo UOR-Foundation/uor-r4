@@ -20,5 +20,5 @@ for model in balanced linked first-period joint; do
  jq -nc --slurpfile panel "$p/rows.jsonl" --slurpfile keys "$p/keys.jsonl" --slurpfile rows "$file" -f "$here/observations.jq" > "$out/$model.rows.jsonl"
  jq -s --arg split "$split" -f "$here/results.jq" "$out/$model.rows.jsonl" > "$out/$model.json"
 done
-jq -n --slurpfile balanced "$out/balanced.rows.jsonl" --slurpfile linked "$out/linked.rows.jsonl" --slurpfile first "$out/first-period.rows.jsonl" --slurpfile joint "$out/joint.rows.jsonl" -f "$here/compare.jq" > "$out/comparison.json"
+jq -n --arg split "$split" --slurpfile balanced "$out/balanced.rows.jsonl" --slurpfile linked "$out/linked.rows.jsonl" --slurpfile first "$out/first-period.rows.jsonl" --slurpfile joint "$out/joint.rows.jsonl" -f "$here/compare.jq" > "$out/comparison.json"
 (cd "$out" && sha256sum *.json *.jsonl > SHA256SUMS)
