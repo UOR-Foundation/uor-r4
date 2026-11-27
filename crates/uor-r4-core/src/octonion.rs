@@ -88,6 +88,23 @@ pub fn similarity(a: &O, b: &O) -> f64 {
     mul8(a, &conj8(b))[0]
 }
 
+/// Cayley–Dickson transport: rotate a value by the relative orientation of a query and a key.
+///
+///     transport(q, k, v) = (q * conj(k)) * v
+///
+/// `q * conj(k)` is the similarity (its real part) plus a rotation (the imaginary part); multiplying `v`
+/// by it turns the value by the relative orientation before it is accumulated. This is the operator a
+/// dot-product mixer does not have: it couples positions by a rotation, not only by a scalar weight.
+///
+/// Two identities decide whether it is worth anything, and both are tested below:
+/// - `transport(q, k, k) = |k|^2 q`: transporting the key itself collapses to the similarity (this is
+///   alternativity, `(a b) b = a (b b)`), so the operator is only non-trivial for a value that is not
+///   the key.
+/// - `|transport(q, k, v)| = |q| |k| |v|`: composition, so a transported value cannot grow.
+pub fn transport8(q: &O, k: &O, v: &O) -> O {
+    mul8(&mul8(q, &conj8(k)), v)
+}
+
 /// The 8-bit code of an octonion: the sign of each component. In a hypercube index this is the cell
 /// id -- 2^8 = 256 cells, which is exactly the writer's `CELLS`.
 pub fn code8(a: &O) -> u8 {
@@ -189,6 +206,53 @@ mod tests {
         assert!((p[0] - q[0]).abs() < 1e-12 && (p[1] - q[1]).abs() < 1e-12);
         for i in 2..8 {
             assert!(p[i].abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn transporting_the_key_is_the_similarity() {
+        // Alternativity: (q conj(k)) k = |k|^2 q. If this failed, the operator would be doing something
+        // other than the algebra says.
+        for seed in 1..20u64 {
+            let q = sample(seed);
+            let k = sample(seed + 500);
+            let got = mul8(&mul8(&q, &conj8(&k)), &k);
+            let k2 = norm2_8(&k);
+            for i in 0..8 {
+                assert!((got[i] - k2 * q[i]).abs() < 1e-10 * k2.max(1.0), "component {i}");
+            }
+        }
+    }
+
+    #[test]
+    fn transporting_a_different_value_is_not_scalar_weighting() {
+        // The whole claim: with v distinct from q and k, the transport is not dot(q,k) * v.
+        let mut differed = 0;
+        for seed in 1..40u64 {
+            let q = sample(seed);
+            let k = sample(seed + 900);
+            let v = sample(seed + 1800);
+            let t = transport8(&q, &k, &v);
+            let w = dot8(&q, &k);
+            let scaled: O = std::array::from_fn(|i| w * v[i]);
+            let gap: f64 = t.iter().zip(&scaled).map(|(a, b)| (a - b) * (a - b)).sum();
+            let size: f64 = t.iter().map(|a| a * a).sum();
+            if gap > 0.1 * size.max(1e-12) {
+                differed += 1;
+            }
+        }
+        assert!(differed >= 30, "transport collapsed to scalar weighting in {differed}/39 cases");
+    }
+
+    #[test]
+    fn a_transported_value_cannot_grow() {
+        for seed in 1..30u64 {
+            let q = sample(seed);
+            let k = sample(seed + 40);
+            let v = sample(seed + 80);
+            let lhs = norm2_8(&transport8(&q, &k, &v));
+            let rhs = norm2_8(&q) * norm2_8(&k) * norm2_8(&v);
+            assert!((lhs - rhs).abs() < 1e-9 * rhs.max(1.0), "{lhs} vs {rhs}");
         }
     }
 

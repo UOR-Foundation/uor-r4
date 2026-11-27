@@ -25,6 +25,8 @@ thread_local! {
     static HARMONIC_SH: Cell<usize> = const { Cell::new(0) };
     /// When non-zero, the forward uses a causal Walsh butterfly of this many stages.
     static HARMONIC_WALSH: Cell<usize> = const { Cell::new(0) };
+    /// When non-zero, the forward uses Cayley-Dickson transport mixing over this many dyadic lags.
+    static HARMONIC_TRANSPORT: Cell<usize> = const { Cell::new(0) };
 }
 
 /// Set by the trainer before a forward; off by default.
@@ -42,6 +44,14 @@ pub fn set_harmonic_taps(taps: usize) {
 
 pub fn set_harmonic_sh(degree: usize) {
     HARMONIC_SH.with(|value| value.set(degree));
+}
+
+pub fn set_harmonic_transport(lags: usize) {
+    HARMONIC_TRANSPORT.with(|value| value.set(lags));
+}
+
+pub fn harmonic_transport() -> usize {
+    HARMONIC_TRANSPORT.with(Cell::get)
 }
 
 pub fn set_harmonic_walsh(levels: usize) {
@@ -282,6 +292,92 @@ pub fn banded_delta(x: &Tensor, alpha: f64, keep: usize) -> Result<Tensor> {
     cropped.broadcast_mul(&scale)?.affine(alpha, 0.0)
 }
 
+/// Conjugate along the last axis, for the doubling recursion (component 0 keeps its sign).
+fn cd_conj_last(t: &Tensor, n: usize) -> Result<Tensor> {
+    let axis = t.rank() - 1;
+    let head = t.narrow(axis, 0, 1)?;
+    let tail = t.narrow(axis, 1, n - 1)?.neg()?;
+    Tensor::cat(&[&head, &tail], axis)
+}
+
+/// Cayley–Dickson multiplication along the last axis, by the same doubling the core uses:
+/// `(a0, a1)(b0, b1) = (a0 b0 - conj(b1) a1, b1 a0 + a1 conj(b0))`.
+fn cd_mul_last(a: &Tensor, b: &Tensor, n: usize) -> Result<Tensor> {
+    if n == 1 {
+        return Ok(a.mul(b)?);
+    }
+    let axis = a.rank() - 1;
+    let h = n / 2;
+    let (a0, a1) = (a.narrow(axis, 0, h)?, a.narrow(axis, h, h)?);
+    let (b0, b1) = (b.narrow(axis, 0, h)?, b.narrow(axis, h, h)?);
+    let left = cd_mul_last(&a0, &b0, h)?;
+    let cross = cd_mul_last(&cd_conj_last(&b1, h)?, &a1, h)?;
+    let right = cd_mul_last(&b1, &a0, h)?;
+    let back = cd_mul_last(&a1, &cd_conj_last(&b0, h)?, h)?;
+    Tensor::cat(&[&left.sub(&cross)?, &right.add(&back)?], axis)
+}
+
+/// Shift a (batch, time, blocks, 8) tensor forward by `lag`, zero-filling the front: `out_t = in_{t-lag}`.
+fn shift_blocks(x: &Tensor, lag: usize) -> Result<Tensor> {
+    let (batch, time, blocks, lanes) = x.dims4()?;
+    if lag >= time {
+        return Tensor::zeros((batch, time, blocks, lanes), DType::F32, x.device());
+    }
+    let pad = Tensor::zeros((batch, lag, blocks, lanes), DType::F32, x.device())?;
+    Tensor::cat(&[&pad, &x.narrow(1, 0, time - lag)?], 1)
+}
+
+/// Causal Cayley–Dickson transport mixing over a dyadic lag set.
+///
+/// At position `t` and lag `s`, the query `x_t` meets the key `x_{t-s}` and the value `x_{t-2s}`:
+///
+///     w = Re(q * conj(k)),   r = (q * conj(k)) * v,   out_t += w * r
+///
+/// The weight is the similarity; the rotation is the part a dot-product mixer cannot express. Both
+/// reads are strictly in the past (`s >= 1`), so the operator is causal by construction; cost is one
+/// CD product pair per lag per 8-lane block, `O(time * lags * width)` with `lags = log2 time`.
+pub fn transport_mix(x: &Tensor, lags: &[usize]) -> Result<Tensor> {
+    let (batch, time, width) = x.dims3()?;
+    if width % 8 != 0 {
+        return Err(candle_core::Error::Msg(
+            "transport needs a width that is a whole number of octonions".to_owned(),
+        ));
+    }
+    let blocks = width / 8;
+    let xb = x.reshape((batch, time, blocks, 8))?;
+    let mut acc: Option<Tensor> = None;
+    for &lag in lags {
+        if lag >= time {
+            continue;
+        }
+        let key = shift_blocks(&xb, lag)?;
+        let value = shift_blocks(&xb, 2 * lag)?;
+        // q * conj(k)
+        let pair = cd_mul_last(&xb, &cd_conj_last(&key, 8)?, 8)?;
+        let weight = pair.narrow(3, 0, 1)?; // the real part is the similarity
+        let rotated = cd_mul_last(&pair, &value, 8)?;
+        let term = rotated.broadcast_mul(&weight)?;
+        acc = Some(match acc {
+            Some(sum) => sum.add(&term)?,
+            None => term,
+        });
+    }
+    match acc {
+        Some(sum) => Ok(sum.reshape((batch, time, width))?),
+        None => Ok(Tensor::zeros((batch, time, width), DType::F32, x.device())?),
+    }
+}
+
+/// The transport residual, with the same normalise-both-sides injection as the other mixers.
+pub fn transport_delta(x: &Tensor, alpha: f64, lags: &[usize]) -> Result<Tensor> {
+    let scale = row_rms(x)?;
+    let normalised = x.broadcast_div(&scale)?;
+    let mixed = transport_mix(&normalised, lags)?;
+    let mixed_scale = row_rms(&mixed)?;
+    let unit = mixed.broadcast_div(&mixed_scale)?;
+    unit.broadcast_mul(&scale)?.affine(alpha, 0.0)
+}
+
 /// A causal Walsh butterfly.
 ///
 /// The Walsh-Hadamard stage `k` pairs position `t` with `t XOR 2^k`. Causally, that partner is in the
@@ -493,6 +589,48 @@ mod tests {
         for (l, r) in a.iter().zip(b.iter()) {
             assert!((l - r).abs() < 1e-6);
         }
+    }
+
+    #[test]
+    fn cd_tensor_product_matches_the_core_algebra() {
+        // The tensor path and the scalar path must agree, or the mixer is multiplying something else.
+        let dev = device();
+        let a: [f64; 8] = [0.3, -0.7, 1.1, 0.2, -0.4, 0.9, -0.2, 0.5];
+        let b: [f64; 8] = [-0.6, 0.4, 0.8, -1.2, 0.7, -0.3, 0.1, 0.6];
+        let want = uor_r4_core::octonion::mul8(&a, &b);
+        let af: Vec<f32> = a.iter().map(|&v| v as f32).collect();
+        let bf: Vec<f32> = b.iter().map(|&v| v as f32).collect();
+        let ta = Tensor::from_vec(af, (1, 1, 1, 8), &dev).unwrap();
+        let tb = Tensor::from_vec(bf, (1, 1, 1, 8), &dev).unwrap();
+        let got = cd_mul_last(&ta, &tb, 8).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        for i in 0..8 {
+            assert!((f64::from(got[i]) - want[i]).abs() < 1e-5, "component {i}: {} vs {}", got[i], want[i]);
+        }
+    }
+
+    #[test]
+    fn the_transport_never_reads_ahead() {
+        let dev = device();
+        let time = 32;
+        let base = signal(1, time, 16, &dev);
+        let mut changed: Vec<f32> = base.flatten_all().unwrap().to_vec1().unwrap();
+        for lane in 0..16 {
+            changed[20 * 16 + lane] += 5.0;
+        }
+        let changed = Tensor::from_vec(changed, (1, time, 16), &dev).unwrap();
+        let lags = [1usize, 2, 4, 8];
+        let a = transport_mix(&base, &lags).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        let b = transport_mix(&changed, &lags).unwrap().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+        // Strictly earlier positions cannot move; position 20 itself may, because it is the query.
+        for t in 0..20 {
+            for lane in 0..16 {
+                let at = t * 16 + lane;
+                assert!((a[at] - b[at]).abs() < 1e-6, "position {t} moved from a change at 20");
+            }
+        }
+        // Lag 1 makes 21 read 20 as key; it must move.
+        let moved: f32 = (0..16).map(|l| (a[21 * 16 + l] - b[21 * 16 + l]).abs()).sum();
+        assert!(moved > 1e-6, "position 21 should transport 20");
     }
 
     #[test]

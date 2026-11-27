@@ -685,6 +685,7 @@ fn main() -> Result<()> {
         train_window: 0,
         harmonic_sh: 0,
         harmonic_walsh: 0,
+        harmonic_transport: 0,
         writer_cells: 0,
         writer_degree: 0,
         hamming_copy_key: 1,
@@ -928,6 +929,7 @@ fn main() -> Result<()> {
             "--train-window" => config.train_window = number(&value)? as usize,
             "--harmonic-sh" => config.harmonic_sh = number(&value)? as usize,
             "--harmonic-walsh" => config.harmonic_walsh = number(&value)? as usize,
+            "--harmonic-transport" => config.harmonic_transport = number(&value)? as usize,
             "--writer-cells" => {
                 config.writer_cells = match value.as_str() {
                     "identity" => 0,
@@ -1252,6 +1254,7 @@ fn main() -> Result<()> {
     uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
     uor_r4_float_train::harmonic_mix::set_harmonic_sh(config.harmonic_sh);
     uor_r4_float_train::harmonic_mix::set_harmonic_walsh(config.harmonic_walsh);
+    uor_r4_float_train::harmonic_mix::set_harmonic_transport(config.harmonic_transport);
     uor_r4_float_train::native_vector_writer::set_readout_keep(config.kept_cells);
     uor_r4_float_train::native_vector_writer::set_writer_cells(match config.writer_cells {
         1 => uor_r4_float_train::native_vector_writer::Cells::Geometric,

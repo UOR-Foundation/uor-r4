@@ -339,6 +339,9 @@ pub struct LongConfig {
     /// Causal Walsh butterfly stages (0 = off).
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub harmonic_walsh: usize,
+    /// Cayley-Dickson transport mixing over this many dyadic lags (0 = off).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub harmonic_transport: usize,
     /// The readout's cell partition: 0 identity (token id mod 256), 1 geometric (k-means on the
     /// table), 2 all cells (the exact reference, no index).
     #[serde(default, skip_serializing_if = "is_zero_usize")]
@@ -19048,6 +19051,7 @@ mod tests {
             harmonic_taps: 0,
             harmonic_sh: 0,
             harmonic_walsh: 0,
+            harmonic_transport: 0,
             writer_cells: 0,
             writer_degree: 0,
             train_window: 0,

@@ -1813,11 +1813,22 @@ impl StackModel {
                 let sh = crate::harmonic_mix::harmonic_sh();
                 let taps = crate::harmonic_mix::harmonic_taps();
                 let band = crate::harmonic_mix::harmonic_band();
+                let transport = crate::harmonic_mix::harmonic_transport();
                 let walsh = crate::harmonic_mix::harmonic_walsh();
-                let delta = if walsh > 0 {
+                let delta = if transport > 0 {
+                    // Cayley-Dickson transport over dyadic lags: lag 2^k, key at t-2^k, value at
+                    // t-2^(k+1). Causal, and the only operator here that rotates a value rather
+                    // than weighting it.
+                    let lags: Vec<usize> = (0..transport).map(|k| 1usize << k).collect();
+                    crate::harmonic_mix::transport_delta(&x, 0.1, &lags)?
+                } else if walsh > 0 {
                     // Causal Walsh butterfly: alternating signs, the Walsh convention.
+                    // Alternating signs are the Walsh convention (a high-pass at each scale);
+                    // UOR_WALSH_PLUS=1 runs the smoothing cascade (all +1) instead, the shape the
+                    // dyadic SH arm uses.
+                    let plus = std::env::var_os("UOR_WALSH_PLUS").is_some();
                     let gains: Vec<f32> = (0..walsh)
-                        .map(|k| if k % 2 == 0 { 1.0 } else { -1.0 })
+                        .map(|k| if plus || k % 2 == 0 { 1.0 } else { -1.0 })
                         .collect();
                     crate::harmonic_mix::walsh_delta(&x, 0.1, &gains)?
                 } else if sh > 0 {
