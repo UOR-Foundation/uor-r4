@@ -7,7 +7,9 @@ The private Hub stores a compressed 2.69 MB delta and research packet. This perm
 Recover the unchanged #4314 marker artifact `d782af466c2ebdfba1304158a3f995b50937c434de6ee5a505f8c49cc944f143` using the [parent restore instructions](../codex-4314/compute/README.md). Its own frozen answer-first base, tokenizer and corrected causal tape are pinned there. Build the two product binaries from this repository, and use the unpacked delta as the working directory.
 
 ```sh
-cargo build --release -p uor-r4-integer --bin pack-native-occurrence --bin verify-native-occurrence
+# REPO is the absolute repository path. Run from the unpacked delta directory.
+cargo build --manifest-path "$REPO/Cargo.toml" --release --locked -p uor-r4-integer \
+  --features p1-count-serving --bin pack-native-occurrence --bin verify-native-occurrence
 # PACK and VERIFY are the absolute paths to those release binaries.
 FIT_SHA=$(sha256sum measurement-v1/fit/fit.json | cut -d' ' -f1)
 "$PACK" pack "$MARKER" measurement-v1/fit/weights.i16le product-inputs-v1/token-classes.u8 artifact.d11 "$FIT_SHA"
