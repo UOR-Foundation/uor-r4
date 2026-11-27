@@ -5950,3 +5950,112 @@ Reading:
 - One choice word now gives each reader its best count yet on both seeds.
 - No panel goes past what the in-order `n2rf1` reader already read. So this
   closes the next-first line as a repair, not as a gain.
+
+## Where the readers miss blind s: plan and expectations (2026-11-27)
+
+After the owner's "Trace blind s". Written and committed before any trace
+on wick.
+
+Every reader so far reads 199 of 512 on blind s. Blind s is blind same
+with the other hand's statements. The two panels hold the same 512
+replies in the same order (checked: every reference is equal by index).
+So blind same, which every reader gets whole, is the control: the same
+reply in the grammar's wording.
+
+Negatives first:
+
+- This is a trace, not a fix. Nothing is trained or built.
+- It says where each missed reply leaves the reference, which slot named
+  the wrong id there, and what the row held. It does not say why the train
+  wrote those rows.
+- Row 134 traced blind s with an older reader (`rf1`). It found the home
+  replies read no held row at the fourth id and the job replies read one.
+  The current readers are not traced on blind s by group.
+- Development panels read many times, same-lab work, no bar. Ids and counts
+  only; no prompt text leaves wick.
+
+Plan, wick host, a new folder `runs/c447/bslost1`,
+`conjunction-probe-v117` as built (no build).
+
+Readers:
+- seed 1 in-order `n2rf1` (`runs/c447/stop1/n2rf1.uorrdr`, 813187f374b3);
+- seed 1 in-order `nexttoken` (`runs/c447/nt1/s1-n2rf1-nexttoken.uorrdr`,
+  d246b8c5a89a);
+- seed 2 in-order `n2rf1` (`runs/c447/seed2/n2rf1.uorrdr`, 87d0f929e5ec).
+
+Steps:
+1. Host `slot-trace` of each reader on blind s and blind same.
+2. Row 146's cross-table (`settled1.jq`, unchanged), seed-1 `n2rf1` as the
+   reference. This compares the three readers' blind-s replies prompt by
+   prompt, which row 160 did not.
+3. A new tally `bslost1.jq` (below) over the replies each reader misses on
+   blind s. It splits them by the panel id's parts (home or job, forward or
+   reverse statements, question form). Then by where they depart, the slot
+   and row that named the wrong id, and whether any slot or another row
+   names the wanted id. It also asks whether the answering row's pointers
+   find their anchor token in the prompt at all.
+4. Each reader traced again on blind same with the control place set to the
+   place most blind-s misses depart at. `bslost1-ctl.jq` (below) reads,
+   for the misses departing there, which slot names the right id in the
+   grammar's wording.
+
+```jq
+# claude-447: the replies the reader (input) misses on blind s, split by the panel id ($p) parts.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def top(n): to_entries | sort_by(-.value) | .[0:n] | from_entries;
+[range(0; (.trace|length)) as $i | {i: $i, t: .trace[$i], g: ($p[0][$i].id | split("-"))}] as $r
+| ($r | map(select(.t.outcome != "exact"))) as $m
+| {prompts: ($r|length), exact: ($r|map(select(.t.outcome=="exact"))|length),
+   exact_by_group: ($r|map(select(.t.outcome=="exact"))|tally(.g[-1])),
+   missed_by_group: ($m|tally(.g[-1])),
+   missed_by_order: ($m|tally("\(.g[-1]) \(.g[-2])")),
+   missed_by_question: ($m|tally("\(.g[-1]) \(.g[-3])")),
+   missed_by_length: ($m|tally("\(.g[-1]) \(.g[2])")),
+   outcome: ($m|tally("\(.g[-1]) \(.t.outcome)")),
+   place: ($m|tally("\(.g[-1]) \(.t.place)")|top(10)),
+   place_slot_row: ($m|tally("\(.g[-1]) \(.t.place) \(.t.by_slot) \(.t.by_row)")|top(12)),
+   rows_read_zero: ($m|tally("\(.g[-1]) \(.t.rows_read==0)")),
+   empty_pass: ($m|tally("\(.g[-1]) \(.t.empty_pass)")),
+   wanted_in_prompt: ($m|tally("\(.g[-1]) \(.t.it_stands_in_the_prompt)")),
+   named_by_pointer_copy_next: ($m|tally("\(.g[-1]) \(.t.a_pointer_names_it) \(.t.copy_names_it) \(.t.next_names_it)")),
+   wanted_in_answering_row: ($m|tally("\(.g[-1]) \(.t.in_the_answering_row != null)")),
+   wanted_in_another_row: ($m|tally("\(.g[-1]) \(.t.in_another_row != null)")),
+   wanted_is_end: ($m|tally("\(.g[-1]) \(.t.wanted==1)")), named_is_end: ($m|tally("\(.g[-1]) \(.t.named==1)")),
+   answering_pointer_anchor_stands: ($m|tally("\(.g[-1]) " + ([.t.pointers_held[]? | select(.answering_row) | (.anchor.stands > 0)] | unique | map(tostring) | join(",")))),
+   answering_read_pointer_names: ($m|tally("\(.g[-1]) " + ([.t.answering_row_slots[]? | select(.read and .kind=="pointer") | .names] | unique | join(",")))),
+   row_read_slots: ($m|tally("\(.g[-1]) " + ([.t.answering_row_slots[]? | select(.read) | "\(.kind):\(.names)"] | sort | join(",")))|top(8)),
+   rows_elsewhere: ($m|tally("\(.g[-1]) history \((.t.rows_elsewhere.same_history // 0) > 0) tail \((.t.rows_elsewhere.same_history_and_tail // 0) > 0) form \((.t.rows_elsewhere.same_history_tail_and_form // 0) > 0)")),
+   copied: ($m|tally("\(.g[-1]) " + (.t.copied|map(tostring)|join("")))|top(8)),
+   modal_place: ($m|map(.t.place)|group_by(.)|sort_by(-length)|(.[0][0] // null)),
+   missed_prompt_indexes: ($m|map(.i))}
+```
+
+```jq
+# claude-447: for the blind-s misses (input) departing at place $P, which slot names the right id on blind same ($c, traced with that control place).
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($c[0].trace) as $k | ($P|tonumber) as $q
+| [range(0; (.trace|length)) as $i | select(.trace[$i].outcome != "exact" and .trace[$i].place == $q) | {s: .trace[$i], k: $k[$i], g: ($p[0][$i].id | split("-"))}]
+| {place: $q, missed_there: length, same_right_by: tally("\(.g[-1]) \(.k.control_by_slot)"),
+   pair: tally("\(.g[-1]) same \(.k.control_by_slot), s \(.s.by_slot)"),
+   same_copied_equals_s: tally("\(.g[-1]) \(.k.control_copied == .s.copied)")}
+```
+
+Expectations, my guesses:
+
+1. The trace's exact counts equal the GPU read's: 199 on blind s and 512 on
+   blind same, all three readers (9 in 10).
+2. The three readers get the same 199 blind-s replies exact (7 in 10).
+3. Every job reply is missed, and the 199 exact are all home replies, so
+   57 home and 256 job are missed (6 in 10).
+4. At least seven in ten misses depart at one place, the fourth id
+   (place 3) (6 in 10).
+5. In most job misses the wanted id stands in the prompt but no read slot
+   of the answering row names it. Its pointers name nothing, because their
+   anchor token does not stand in the reworded prompt (5 in 10).
+6. In most home misses no held row is read at the departing place (5 in
+   10).
+7. On blind same, at that place, a pointer names the right id for most of
+   the job misses (5 in 10).
+
+If guess 1 fails for a reader on a panel, nothing from that trace is
+quoted.
