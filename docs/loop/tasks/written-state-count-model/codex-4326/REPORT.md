@@ -29,7 +29,7 @@ Across the 256 scoped rows the four states completed 24, 8, 128 and 128 respecti
 
 For the original TRAIN rows with opposed selector siblings, 7,769 of the 8,432 realized period writes (92.1%) landed on an address visited by both siblings. Such a write moves both period scores by the same amount and cannot change their separation. Only 663 writes changed their separation. The imbalance was greater in matched direct post-B training, where 1,077 of 1,104 writes (97.6%) landed on shared addresses. In 42 of the 69 direct post-B slots that wrote anything, every write was shared. Furthermore, on all 64 exposed held direct pairs, the post-B component *reduced* the longer-minus-shorter score difference. The first-period component *increased* it on all 64. These findings motivate spending matched updates on the coordinates that can move the two instructions in different directions. They do not establish transfer. [Address and write accounting](evidence/geometry.json) · [Paired margins and token traces](evidence/grade.md)
 
-## Checks run
+## Checks run at the head
 
 An initial device manifest enumerated only the zero residual. The author and independent pre-run reviewer both caught it. No research rows ran under that manifest. The corrected gate binds all four expected weight hashes, code, seven tapes and the physical 4090. The finite device test checked the same-token wrong-address and missing-address controls and the fixed stop after C. [FIT](FIT.md) · [Device authorization](evidence/go.json) · [Finite controls](evidence/finite.json)
 
