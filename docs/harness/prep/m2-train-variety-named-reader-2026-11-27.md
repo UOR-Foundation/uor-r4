@@ -45,8 +45,8 @@ No model file is loaded as a starting point. Two readers are counted from TRAIN 
 | `var-check.jq` | `fdd5014b09571877699ac06a53271965093c3d69bd17aeebf5181cb6059b194a` |
 | `var-overlap.jq` | `50f83a1a0c1de55d3b754e6ea8e234ce831ffa5deafb213649feeba9f615486a` |
 | the variety grammar the run writes | `a7825f4e3490d7727d7bc2e0e1472ce624d6e9bc90155571ef29ddc8f996f424` |
-| `pins.sha256` (the first eighteen rows) | `28a6ef0eb8621aa3b6b61d714054e2e5dcd91307b4024d3dd5fafbb792b705dc` |
-| run script `var1-run.sh` | `bb7a5d0d66fde7fa769619bc677f8c2364e9fb2a613399a64fc27bca9b3745c7` |
+| `pins.sha256` (31 rows: the rows above but the grammar and itself, the other twelve panels read, and the run script) | `a3dc48c4399a12d32d18b3edff2f7657d5f5d31ee9222bd7099be18778d84933` |
+| run script `var1-run.sh` | `4f228da9ef948c57e315f985d1f48afa1fbe3c442136d14e7b6e66e66f6cdc18` |
 
 **Reader choices** (both readers):
 - vocabulary 4096, window 192, reply limit 48, BOS 0, EOS 1, 8 slots;
@@ -69,6 +69,7 @@ These are the choices of the seed-2 run (`runs/c447/seed2-run.sh`), whose seed-2
     - one last token ends an opening of each role;
     - no opening token is in the pool;
     - before the left-out step, 1 opening and 4 questions equalled a read panel's (all 4 of the read panels' questions); after it, none.
+    - Row 56's second cause, a value piece in an opening, is present. The added openings bring 149 ids the base openings lack. Some are also value ids of the panels' references (each reference less its three-id reply opening, its period and EOS): 12 of `m2-reply512`'s 78 distinct value ids, 27 of blind same's and blind s's 133, and 11 of third same's and third s's 80. The development values lie outside the pool by design, so "no opening token in the pool" cannot show this. The fitness reader counted 13 of 77, 32 of 133 and 14 of 79 by a definition it did not state.
   - The stream's sha256 is printed by the run; it is fixed by the pinned grammar and seed.
 - **TRAIN `ctl`.** `data/m2fmt`, unchanged: the stream every earlier `n2rf1` was trained on.
 - **Panels.** For each reader, the thirteen development panels and the two stated swapped panels of the seed-2 run:
@@ -82,7 +83,7 @@ These are the choices of the seed-2 run (`runs/c447/seed2-run.sh`), whose seed-2
 
 One script on wick, `runs/c447/var1/var1-run.sh`. The laptop copy, not committed, is `local/c443/r117/var1-run.sh`. It runs in the new folder `runs/c447/var1`, and it refuses an existing `inputs.sha256` or an existing `data/m2fmt-var`.
 
-1. **Pins.** Hash every input. `sha256sum -c pins.sha256` prints `PINS OK inputs`, or stops.
+1. **Pins.** Hash every file `pins.sha256` lists: the inputs, all fifteen panels and the script itself. `sha256sum -c pins.sha256` prints `PINS OK inputs`, or stops. A GPU reading that is not a number stops the run, and every stop also prints on stderr, so it reaches the run log from inside the GPU wait.
 2. **Recipe.** `m2-format` of the base grammar with no cases, 20,000 cases at seed 1, into `base-again`. It must equal `data/m2fmt`'s tokens and mask byte for byte, `RECIPE OK`, or the run stops.
 3. **Grammar.** Write the variety grammar with `var-grammar.jq`. Its sha256 must be the pin (`PINS OK grammar`), or the run stops. Then:
    - print its facts (`var-facts.jq`);
@@ -92,7 +93,7 @@ One script on wick, `runs/c447/var1/var1-run.sh`. The laptop copy, not committed
 5. **Readers.** For `var` (`data/m2fmt-var`), then `ctl` (`data/m2fmt`), each as the seed-2 script does:
    - `reader-save` on the host;
    - `reader-gpu-train` against that file, which exits with an error unless every form, held row, slot and pair row equals the host's;
-   - `reader-gpu` of the GPU-written file on the fifteen panels, each read exiting with an error unless `equal`.
+   - `reader-gpu` of the GPU-written file on the fifteen panels, each read exiting with an error unless `equal`. A reader whose GPU train did not exit 0 is not read.
    - The run waits while another job holds more than 6 GB of the GPU.
 6. Hash every output. Record the counts in NATIVE-CHECK.md and the notebook.
 
@@ -102,7 +103,7 @@ One script on wick, `runs/c447/var1/var1-run.sh`. The laptop copy, not committed
 - `PINS OK inputs`, `RECIPE OK` and `PINS OK grammar`;
 - `equal` 0 from the check;
 - both host saves exiting 0;
-- both GPU trains exiting 0 with `equal`, `gpu_reader_bytes_are_the_file` and `gpu_reader_bytes_are_the_same_on_a_second_run` true;
+- both GPU trains exiting 0 with `equal`, `host_trained_bytes_are_the_file`, `gpu_reader_bytes_are_the_file` and `gpu_reader_bytes_are_the_same_on_a_second_run` true (the command exits 1 when `equal` is false; the second-run and host fields are only printed, so the bar asks for them by name);
 - every read exiting 0 with `equal` true.
 
 **Not a count.** A parity failure (GPU-trained bytes or a GPU read that is not the host's) is Not PASS. It is a finding for the finite kernel tests, not a count, and it is not run again under this sheet. A crash, a refused folder, a pin or the 12-hour wait is an instrument stop and gives no count.
@@ -136,7 +137,7 @@ The counts are `gpu_count.exact` of 512.
 - **GPU.**
   - Two `reader-gpu-train` commands, each training `n2rf1` on the GPU three times (the file, a second run and a control). The seed-2 run took kernel times of 109 to 198 s a train, so about 10 to 20 minutes in all.
   - Thirty reads of seconds each.
-- **Total.** Under 40 minutes of the shared 4090, $0, no rental. GPU memory stays under the earlier runs' (the stream is the same size).
+- **Total.** Under 40 minutes of the shared 4090, $0, no rental, plus any wait for another job. The variety stream has the same number of cases and more tokens, since its openings are longer. GPU memory was under 6 GB for the earlier reads of this size on the 24 GB card.
 
 ## Stop rule
 
@@ -148,6 +149,32 @@ What each outcome unlocks:
 - **None.** TRAIN wording variety at this size closes for `n2rf1`. Next is a host trace of where `var`'s replies copy from on blind s's misses. No train.
 - **Cost.** A trace of the lost prompts against row 56's two causes (a shared last token, a value piece in an opening), before any other plan.
 
-Fitness read: pending.
+Fitness read. Read 1 was by a fresh-context reader that is not the author (same lab). It read the sheet, the script, its pins and the four jq programs, and the source of `m2-format`, `reader-save`, `reader-gpu-train` and `reader-gpu`. On wick, read-only, it also read the seed-2 script and the wording and grammar files.
 
-TEST FITNESS: PENDING - no fitness read yet.
+Verdict: FIT WITH NOTES, no blocker, and the pre-run review passed.
+
+What it confirmed:
+- The laptop files hash to the pins, and every pinned path on wick exists with a matching hash. Neither output folder exists yet.
+- Through pipes only, the grammar program gives the pinned grammar and every stated fact. The check gives 0, and 5 without the left-out step.
+- No read opening or question can reach TRAIN whole.
+- The argument orders and the Bar's field names are as in the source, and step 5 is the seed-2 script's logic.
+- The Bar can be decided from printed lines.
+
+Its six notes are written in above:
+1. The value-piece count (the author's own count, with its definition).
+2. `host_trained_bytes_are_the_file` named in the valid run.
+3. No reads of a reader whose train did not exit 0.
+4. A GPU reading that is not a number now stops the run, and a stop reaches the run log.
+5. All fifteen panels and the script are now pinned.
+6. The stream is the same size in cases, not in tokens.
+
+The script's and the pins file's sha256 above are those after these changes, which the reader did not see.
+
+Not checked by the reader:
+- that seed 1's `n2rf1` gave 199 and 382 with v106 (the control-first rule covers a mismatch);
+- that the worktree source is what v106 was built from;
+- the run itself.
+
+No other lab has read this sheet.
+
+TEST FITNESS: FIT - read 1, a fresh-context reader that is not the author (same lab, claude), with notes and no blocker; the notes are written in. No other lab has read this sheet.
