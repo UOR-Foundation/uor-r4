@@ -2210,8 +2210,11 @@ fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) 
     let tail = rival_hinge(&rival, &target_score, cell)?;
     let w = tail_weight();
     let loss = if w > 0.0 && !cell {
+        // tail + w * head: the wide mean is the main term and the nearest rival is the addition.
+        // (The first version had this inverted, `head + w*tail`, which kept the hardest pair at full
+        // weight and made every weight worse than either end.)
         let head = rival_hinge_at(&rival, &target_score, true, head_margin())?;
-        head.add(&tail.affine(w, 0.0)?)?
+        tail.add(&head.affine(w, 0.0)?)?
     } else {
         tail
     };
