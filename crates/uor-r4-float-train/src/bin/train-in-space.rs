@@ -930,10 +930,11 @@ fn main() -> Result<()> {
                 config.writer_cells = match value.as_str() {
                     "identity" => 0,
                     "geometric" => 1,
+                    "orthant" => 3,
                     "all" => 2,
                     other => {
                         return Err(FloatTrainError::Invalid(format!(
-                            "--writer-cells takes identity, geometric or all, not {other}"
+                            "--writer-cells takes identity, geometric, orthant or all, not {other}"
                         )))
                     }
                 }
@@ -1248,6 +1249,7 @@ fn main() -> Result<()> {
     uor_r4_float_train::native_vector_writer::set_readout_keep(config.kept_cells);
     uor_r4_float_train::native_vector_writer::set_writer_cells(match config.writer_cells {
         1 => uor_r4_float_train::native_vector_writer::Cells::Geometric,
+        3 => uor_r4_float_train::native_vector_writer::Cells::Orthant,
         2 => uor_r4_float_train::native_vector_writer::Cells::All,
         _ => uor_r4_float_train::native_vector_writer::Cells::Identity,
     });

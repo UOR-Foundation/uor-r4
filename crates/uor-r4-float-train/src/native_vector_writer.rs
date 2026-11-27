@@ -80,6 +80,10 @@ pub fn set_writer_centroids(on: bool) {
 pub enum Cells {
     Identity,
     Geometric,
+    /// The hypercube index: a cell is the sign pattern of the first eight lanes (the octonion code,
+    /// 2^8 = 256 cells), addressed by Hamming distance. No centroids, no clustering, no capacity
+    /// solver -- a token over a cell's capacity moves to a cell one bit away.
+    Orthant,
     All,
 }
 
@@ -104,6 +108,7 @@ pub fn writer_cells_name() -> &'static str {
     match writer_cells() {
         Cells::Identity => "identity",
         Cells::Geometric => "geometric",
+        Cells::Orthant => "orthant",
         Cells::All => "all",
     }
 }
@@ -135,7 +140,7 @@ thread_local! {
     static WRITER_KEEP: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
     /// The geometric partition, built once per table: k-means is a host pass and must not run on
     /// every writer construction (the writer is built per forward).
-    static GEOMETRIC_IDS: std::cell::RefCell<Option<(u64, Vec<u32>, Vec<u8>)>> =
+    static GEOMETRIC_IDS: std::cell::RefCell<Option<(u64, u8, Vec<u32>, Vec<u8>)>> =
         const { std::cell::RefCell::new(None) };
     /// The partition is rebuilt whenever this changes. Keying on the table's TensorId was wrong: an
     /// in-place optimiser step does not change it, so the k-means ran once on the initial table and
@@ -148,6 +153,7 @@ pub fn set_writer_cells(mode: Cells) {
     let code = match mode {
         Cells::Identity => 0,
         Cells::Geometric => 1,
+        Cells::Orthant => 3,
         Cells::All => 2,
     };
     WRITER_CELLS.with(|cell| cell.set(code));
@@ -233,9 +239,114 @@ pub fn set_writer_generation(generation: u64) {
 fn writer_cells() -> Cells {
     match WRITER_CELLS.with(std::cell::Cell::get) {
         1 => Cells::Geometric,
+        3 => Cells::Orthant,
         2 => Cells::All,
         _ => Cells::Identity,
     }
+}
+
+/// The hypercube partition: cell = the sign pattern of the first eight lanes, which is the octonion
+/// code (`sh_mix::code8` is the same bit convention). 2^8 = 256 cells, so the cell count falls out of
+/// the algebra rather than being chosen, and a token over capacity moves to the cell one bit away --
+/// the least confident bit first -- instead of being re-clustered.
+fn orthant_partition(table: &Tensor, spec: &WriterSpec, slots: usize) -> Result<(Vec<u32>, Vec<u8>)> {
+    let (vocab, width) = (spec.vocabulary, spec.width);
+    let flat = table
+        .flatten_all()?
+        .to_device(&candle_core::Device::Cpu)?
+        .to_dtype(DType::F32)?
+        .to_vec1::<f32>()?;
+    if flat.len() != vocab * width || width < 8 {
+        return Err(invalid("the writer table is too narrow for an 8-bit orthant index"));
+    }
+    let mut members: Vec<Vec<usize>> = vec![Vec::new(); CELLS];
+    let mut confidence = vec![0.0f32; vocab];
+    for i in 0..vocab {
+        let row = &flat[i * width..(i + 1) * width];
+        let mut code = 0u8;
+        let mut weakest = 0usize;
+        let mut weakest_abs = f32::INFINITY;
+        // Which octet carries the code. Lane 0..8 is the writer's first port; the argument for it is
+        // that the port is already the addressing frame. UOR_ORTHANT_OFFSET lets the same build try
+        // another octet (e.g. width-8, the second port) without a rebuild.
+        let offset: usize = std::env::var("UOR_ORTHANT_OFFSET")
+            .ok()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0)
+            .min(width - 8);
+        for bit in 0..8 {
+            if row[offset + bit] < 0.0 {
+                code |= 1 << bit;
+            }
+            if row[offset + bit].abs() < weakest_abs {
+                weakest_abs = row[offset + bit].abs();
+                weakest = bit;
+            }
+        }
+        confidence[i] = weakest_abs;
+        members[code as usize].push(i);
+        let _ = weakest;
+    }
+    // Capacity: the least confident members move to the nearest cell with room, one bit flip first.
+    let mut overflow: Vec<usize> = Vec::new();
+    for cell in members.iter_mut() {
+        if cell.len() > slots {
+            cell.sort_by(|&a, &b| confidence[b].total_cmp(&confidence[a]));
+            overflow.extend(cell.drain(slots..));
+        }
+    }
+    let mut flip_order = |i: usize| -> Vec<usize> {
+        let row = &flat[i * width..(i + 1) * width];
+        let mut bits: Vec<usize> = (0..8).collect();
+        bits.sort_by(|&a, &b| row[a].abs().total_cmp(&row[b].abs()));
+        bits
+    };
+    for i in overflow {
+        let mut placed = false;
+        for bit in flip_order(i) {
+            let mut code = 0u8;
+            let offset: usize = std::env::var("UOR_ORTHANT_OFFSET")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0)
+                .min(width - 8);
+            for b in 0..8 {
+                if flat[i * width + offset + b] < 0.0 {
+                    code |= 1 << b;
+                }
+            }
+            let other = (code ^ (1 << bit)) as usize;
+            if members[other].len() < slots {
+                members[other].push(i);
+                placed = true;
+                break;
+            }
+        }
+        if !placed {
+            // Every one-bit neighbour is full: take any cell with room rather than drop the token.
+            match (0..CELLS).find(|&c| members[c].len() < slots) {
+                Some(c) => members[c].push(i),
+                None => return Err(invalid("the orthant index has no room for a token")),
+            }
+        }
+    }
+    let mut ids = Vec::with_capacity(CELLS * slots);
+    let mut valid = Vec::with_capacity(CELLS * slots);
+    for cell in members.iter() {
+        for slot in 0..slots {
+            match cell.get(slot) {
+                Some(&id) => {
+                    ids.push(id as u32);
+                    valid.push(1u8);
+                }
+                None => {
+                    ids.push(0u32);
+                    valid.push(0u8);
+                }
+            }
+        }
+    }
+    Ok((ids, valid))
 }
 
 /// K-means over the table rows with the readout's own metric (negative mean absolute displacement),
@@ -587,15 +698,34 @@ impl NativeVectorWriter {
                 let cached = GEOMETRIC_IDS.with(|cell| {
                     cell.borrow()
                         .as_ref()
-                        .filter(|(at, _, _)| *at == generation)
-                        .map(|(_, ids, valid)| (ids.clone(), valid.clone()))
+                        .filter(|(at, mode, _, _)| *at == generation && *mode == 1)
+                        .map(|(_, _, ids, valid)| (ids.clone(), valid.clone()))
                 });
                 match cached {
                     Some(pair) => pair,
                     None => {
                         let pair = geometric_partition(table, &spec, slots)?;
                         GEOMETRIC_IDS.with(|cell| {
-                            *cell.borrow_mut() = Some((generation, pair.0.clone(), pair.1.clone()));
+                            *cell.borrow_mut() = Some((generation, 1, pair.0.clone(), pair.1.clone()));
+                        });
+                        pair
+                    }
+                }
+            }
+            Cells::Orthant => {
+                let generation = WRITER_GENERATION.with(std::cell::Cell::get);
+                let cached = GEOMETRIC_IDS.with(|cell| {
+                    cell.borrow()
+                        .as_ref()
+                        .filter(|(at, mode, _, _)| *at == generation && *mode == 3)
+                        .map(|(_, _, ids, valid)| (ids.clone(), valid.clone()))
+                });
+                match cached {
+                    Some(pair) => pair,
+                    None => {
+                        let pair = orthant_partition(table, &spec, slots)?;
+                        GEOMETRIC_IDS.with(|cell| {
+                            *cell.borrow_mut() = Some((generation, 3, pair.0.clone(), pair.1.clone()));
                         });
                         pair
                     }
@@ -702,6 +832,31 @@ impl NativeVectorWriter {
         // cell's centroid over all lanes, instead of two 8D ports against the 16 orbit roots. The
         // ports read 16 of the width's coordinates; the centroid reads all of them, and it is
         // derived from the same table and the same partition.
+        if writer_cells() == Cells::Orthant {
+            // Hamming distance between the query's 8-bit code and each cell's, as an agreement count
+            // (higher is nearer). Same cells and same bits the partition used, so addressing cannot
+            // drift from membership.
+            let rows = query.dim(0)?;
+            let offset: usize = std::env::var("UOR_ORTHANT_OFFSET")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0)
+                .min(self.spec.width - 8);
+            let q8 = query.narrow(1, offset, 8)?;
+            let q_sign = q8.gt(0f32)?.to_dtype(DType::F32)?.affine(2.0, -1.0)?;
+            let mut bits = vec![0.0f32; CELLS * 8];
+            for c in 0..CELLS {
+                for b in 0..8 {
+                    bits[c * 8 + b] = if (c >> b) & 1 == 1 { -1.0 } else { 1.0 };
+                }
+            }
+            let cells = Tensor::from_vec(bits, (CELLS, 8), self.table.device())?;
+            return Ok(q_sign
+                .unsqueeze(1)?
+                .broadcast_mul(&cells.unsqueeze(0)?)?
+                .sum(2)?
+                .reshape((rows, CELLS))?);
+        }
         if let Some(degree) = writer_kernel() {
             // The kernel is evaluated where its degree structure still has range: the same two 8D
             // port blocks the port address reads, at d = 8. At d = width the kernel is `sum g_l x^l`
