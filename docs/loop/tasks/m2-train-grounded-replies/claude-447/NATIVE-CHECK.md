@@ -6170,3 +6170,83 @@ Reading:
 - A pointer could reach the value in 105 of 313, and only for those would a
   new held pointer help. The other 208 have no read of the kinds TRAIN
   writes that names the value at that place.
+
+## Why the copy and next-token reads miss on blind s: plan and expectations (2026-11-27)
+
+After the owner's "Trace reach", following row 161. Written and committed
+before any count on wick.
+
+What the two reads do at a place (`Entry::name`, `conjunction.rs`):
+- **Copy.** It takes the reply's last two ids so far, finds the latest
+  earlier place where that pair stands, and names the token after it. At
+  place 3 the pair is the reply's second and third ids.
+- **Next-token.** It names the token after the place the previous id was
+  read from. It names nothing when the previous id was not read from the
+  prompt.
+
+The trace's `wanted` at place 3 equals the panel reference's fourth id in
+all 313 misses (checked). So the reads can be counted from the panel's ids
+alone.
+
+Negatives first:
+
+- This is a count over the panels' token ids. Nothing is read, trained or
+  built. It says whether the ids the reads look for stand in the prompt,
+  and what follows them. It does not say which words those are: no text is
+  printed.
+- The next-token read follows where the previous id was read from. The
+  count uses the latest stand of the reply's third id instead, which is row
+  134's measure and an approximation of that read.
+- The search runs over the whole prompt. The read starts at the window's
+  floor; the prompts here are shorter than the context (192), so I take
+  that to be the same, but I have not checked it.
+- Development panels read many times, same-lab work, no bar.
+
+Plan, wick host, a new folder `runs/c447/reach1`, jq only. Panels blind s
+and blind same; prompt sets from row 161's seed-1 tally (`runs/c447/bslost1/blind-s.s1.tally.json`):
+the 313 blind-s misses, and the 199 exact as a contrast. A new program
+`reach1.jq` (below), run on each panel for each set.
+
+```jq
+# claude-447: what the copy and next-token reads find at reference place 3 for the prompts $ix of one panel (input). Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+. as $panel
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start | (($t|length) - 1) as $last
+   | $row.reference as $r
+   | ([range(1; $last) as $j | select($t[$j-1]==$r[1] and $t[$j]==$r[2]) | $j] | last) as $pair
+   | ([range(0; $last) as $j | select($t[$j]==$r[2]) | $j] | last) as $third
+   | ([range(0; $start) as $j | select($t[$j]==$r[3]) | $j] | last) as $value
+   | {g: ($row.id|split("-")|.[-1]),
+      pair_in_prompt: ($pair != null and $pair < $start),
+      copy_names: (if $pair == null then "nothing" elif $t[$pair+1]==$r[3] then "the wanted id" else "another id" end),
+      third_in_prompt: ([range(0;$start) as $j | select($t[$j]==$r[2])] | length > 0),
+      after_third: (if $third == null then "nothing" elif ($third+1) >= $start then "past the prompt" elif $t[$third+1]==$r[3] then "the wanted id" else "another id" end),
+      second_in_prompt: ([range(0;$start) as $j | select($t[$j]==$r[1])] | length > 0),
+      before_value: (if $value == null or $value == 0 then "none" elif $t[$value-1]==$r[2] then "the third id" elif $t[$value-1]==$r[1] then "the second id" elif $t[$value-1]==$r[0] then "the first id" else "another id" end),
+      pair_before_value: (if $value == null or $value < 2 then false else ($t[$value-2]==$r[1] and $t[$value-1]==$r[2]) end)}]
+| {prompts: length, by_group: tally(.g),
+   copy_pair_in_prompt: tally("\(.g) \(.pair_in_prompt)"),
+   copy_names: tally("\(.g) \(.copy_names)"),
+   third_id_in_prompt: tally("\(.g) \(.third_in_prompt)"),
+   after_latest_third_id: tally("\(.g) \(.after_third)"),
+   second_id_in_prompt: tally("\(.g) \(.second_in_prompt)"),
+   before_latest_value: tally("\(.g) \(.before_value)"),
+   pair_right_before_value: tally("\(.g) \(.pair_before_value)")}
+```
+
+Expectations, my guesses:
+
+1. Blind same, the 313: the copy names the wanted id for at least 238 job
+   prompts, and the token after the third id's latest stand is the wanted
+   id for all 57 home prompts (8 in 10).
+2. Blind s, job misses: the reply's second and third ids do not stand as a
+   pair anywhere in the prompt in at least nine in ten (6 in 10).
+3. Blind s, home misses: the token after the third id's latest stand is not
+   the wanted id in all 57; and for the 199 exact home prompts it is (9 in
+   10).
+4. Blind s, the 313: the token before the value's latest stand in the
+   prompt is none of the reply's first three ids in most of them (6 in 10).
+
+If guess 1 fails, the count does not measure what the reads do, and
+nothing else is quoted.
