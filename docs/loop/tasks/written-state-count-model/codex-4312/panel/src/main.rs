@@ -4,6 +4,7 @@ mod build;
 mod grade;
 mod open;
 mod rubric;
+mod stats;
 
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -158,7 +159,8 @@ fn run() -> Result<()> {
         ["grade", tok, panel, generations, arms, out] => {
             grade::run(Path::new(tok), Path::new(panel), Path::new(generations), arms.parse()?, Path::new(out))
         }
-        _ => Err("usage: visible-answer-panel build TOKENIZER COQA WIKI OASST2 BANK_DIGESTS PRIOR_FIT PRIOR_HELD CONTEXT OUT\n       visible-answer-panel grade TOKENIZER PANEL BLIND_GENERATIONS ARM_COUNT NEW_OUTPUT".into()),
+        ["stats", panel, grades, gpu_teacher, out] => stats::run(Path::new(panel), Path::new(grades), Path::new(gpu_teacher), Path::new(out)),
+        _ => Err("usage: visible-answer-panel build TOKENIZER COQA WIKI OASST2 BANK_DIGESTS PRIOR_FIT PRIOR_HELD CONTEXT OUT\n       visible-answer-panel grade TOKENIZER PANEL BLIND_GENERATIONS ARM_COUNT NEW_OUTPUT\n       visible-answer-panel stats SEALED_PANEL BLIND_GRADE_DIR BLIND_GPU_TEACHER_JSONL NEW_STATS_DIR".into()),
     }
 }
 
