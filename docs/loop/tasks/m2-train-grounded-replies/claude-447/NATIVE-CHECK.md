@@ -8419,3 +8419,140 @@ What the count decides:
   two statements apart. Next is a count of whether blind s's job and home
   questions differ at all, inside the span and before it, by id across
   bases.
+
+### Result (2026-11-27)
+
+Plan `dfa29ccfed1e`. wick host, jq only, `runs/c447/kinqlink1`, program as
+committed (`kinqlink1.jq` db6ece795c9f). The summaries are counts read
+from the four outputs. No build, no train, no GPU. Development panels, no
+bar. The control held: bnone and right repeat row 170 on blind s's 313
+(127, 116, 70 and 235, 19, 54, 5).
+
+Negatives first:
+
+- **The link is a pair that blind s's own wording teaches, not the
+  grammar's.** Learned on blind s's other bases, the pair read picks the
+  answer's statement on 303 of blind s's 313 at q4. It takes the answer on
+  235 with the other group's answer 19: the right control's 235 and 19
+  exactly.
+  - Learned on blind same, the same read picks the job statement on 98 of
+    the 256 job prompts and the other statement on 131. It takes the
+    answer on 112 (o 118), below bnone's 127.
+  - The 303 is a ceiling, not a held-out result: the own read learns on
+    the panel it reads, other bases only.
+- **No shared word or trunk class carries the read.** On blind s's 313 at
+  q4, the shared id takes the answer on 95 (o 116). The best class key of
+  two or more blocks takes 91 (blocks 1 2 3, o 110). No shared read
+  reaches 200, strict or loose.
+- **The shared reads lean to one statement order, on both panels.** That
+  fails guess 8. On blind s the shared id at q4 takes job's answer 19
+  times in the forward order and 58 in the reverse; on blind same, 15 and
+  80. The pair reads keep the orders level (96 and 96).
+- Guesses 2, 3, 5 and 7 failed too (below).
+- The regions are places. One pair pick rule. Several pairs can tie at the
+  best score (any job-only question token with the same statement token),
+  and jq's `max_by` keeps one, so a named deciding pair is the one kept.
+  The value set is a short value list. Ids and counts only.
+
+What each read takes on blind s's 313:
+
+| read | q4: answer's statement picked | a | o | q8: picked | a | o |
+|---|---|---|---|---|---|---|
+| bnone (row 167) | | 127 | 116 | | 127 | 116 |
+| right (control) | | 235 | 19 | | 235 | 19 |
+| shared id, strict | 115 | 95 | 116 | 106 | 83 | 98 |
+| shared id, loose | | 121 | 127 | | 124 | 124 |
+| class, blocks 1 2 3, strict | 111 | 91 | 110 | 77 | 58 | 82 |
+| pair learned on blind same, strict | 141 | 112 | 118 | 118 | 99 | 141 |
+| pair learned on blind same, loose | | 119 | 129 | | 104 | 148 |
+| pair learned on blind s's other bases | 303 | 235 | 19 | 285 | 224 | 31 |
+
+What the question picks at q4:
+
+| read | panel | answer's statement | other | both | none |
+|---|---|---|---|---|---|
+| shared id | blind s | 115 | 146 | 52 | 0 |
+| pair learned on blind same | blind s | 141 | 139 | 32 | 1 |
+| pair learned on blind s's other bases | blind s | 303 | 10 | 0 | 0 |
+| shared id | blind same | 150 | 5 | 158 | 0 |
+| pair, either source | blind same | 303 | 10 | 0 | 0 |
+
+The single-block keys on blind s at q4 pick both statements on 61, 90, 110
+and 10 (blocks 0 to 3).
+
+Where the question's q4 ids stand, over all question places of the 313:
+
+| panel, group | asked only | other only | both | neither |
+|---|---|---|---|---|
+| blind s, job | 264 | 313 | 856 | 961 |
+| blind s, home | 63 | 62 | 190 | 231 |
+| blind same, job | 724 | 258 | 856 | 556 |
+| blind same, home | 168 | 53 | 190 | 135 |
+
+- On blind same the top asked-only ids are job 1541 (248), 435 (232), 714
+  (126), 652 (118) and home 2097 (55), 315 (55).
+- On blind s they are job 714 (126), 652 (118) and home 714 (30), 652
+  (27). On blind s, 1541 and 435 stand in neither statement.
+- 2997, 1541, 435, 714 and 652 stand in all 256 job questions on both
+  panels.
+
+The deciding pairs at q4, on the 313:
+
+- **Blind s, learned on its other bases.** Job (2997, 450) on all 256 job
+  prompts, with scores 236 to 244. The other bases hold 248 job prompts,
+  so at most 12 of them cancel the pair. Home (2097, 582) on 28, (2097,
+  261) on 20 and (2097, 280) on 8. The question token and the statement
+  token are never the same id.
+- **Blind same.** Job (2997, 2485) on all 256, and home (2097, 2097) on 57.
+- The question token is the same on both wordings (2997 for job, 2097 for
+  home). The statement token differs: 450 on blind s, 2485 on blind same.
+
+Blind s's 199 exact (all home):
+- Learned on either panel, the pair read picks the answer's statement on
+  193 and takes the answer on 149, the right control's 149. That holds on
+  both panels.
+- Learned on blind same and read on blind s, it decides through (2097,
+  315) on 171 and (2097, 2097) on 28. Home's statement word 315 stands on
+  blind s's exact prompts as on blind same's.
+- The shared id takes 75.
+
+Guesses:
+
+1. Control, bnone and right repeat row 170: held.
+2. On blind same's 313, the shared id at q4 picks one statement on at
+   least 250, the answer's on 9 in 10: failed. It picks one on 155, the
+   answer's on 150, and both on 158.
+3. On blind s's 313, the shared id at q4 picks the answer's statement on
+   at most 80: failed (115).
+4. No class key of two or more blocks beats the id by more than 50 on
+   blind s at q4: held (best 111, id 115).
+5. Each single-block key picks both on at least 150 on blind s at q4:
+   failed (61, 90, 110, 10).
+6. The pair learned on blind s's other bases picks the answer's statement
+   on at least 200 of blind s's 313 at q4: held (303).
+7. The pair learned on blind same picks it on at most 60 of blind s's 313:
+   failed (141, at chance: 139 the other).
+8. Job's orders within two to one wherever job's answer count is at least
+   50: failed for most shared reads on both panels; held for the pair
+   reads.
+
+Reading:
+- The question names the asked job statement through one question token,
+  2997, on both wordings. Each wording answers it with its own statement
+  token: 2485 in the grammar's, 450 in blind s's.
+- A row that holds blind s's pair picks the answer's statement on 303 of
+  313 and takes the answer as often as the right control. The grammar's
+  pair does not carry: on blind s it picks at chance.
+- So the link is not a word the two share, by id or by trunk class. It is
+  a pair a row must hold, and blind s's own wording teaches it.
+- Home's pair carries where blind s keeps the home statement word 315 (the
+  199 exact). It does not carry on blind s's 57 missed home prompts, where
+  the statement is reworded.
+- Rows 167 to 171 together: the value read stays at bnone's 127 until the
+  stand is picked, and a picked stand gives the right control's 235. On
+  blind s only a pair learned on blind s's wording picks that stand.
+- By the plan's rule (the second case), the next count asks whether the
+  D87 corpus holds the deciding pairs near each other: (2997, 450), (2997,
+  2485), and home's (2097, 582), (2097, 261), (2097, 280) and (2097, 315).
+  It is a Rust host count on wick, so it is a build: plan first, then the
+  owner's word.
