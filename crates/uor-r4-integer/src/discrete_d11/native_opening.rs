@@ -9,7 +9,10 @@ use std::{
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use super::{DiscreteLutShape, HashingReader, IntegerDiscreteModel, MAGIC};
+use super::{
+    DiscreteLutShape, HashingReader, IntegerDiscreteModel, ALIGN, EDGE_TYPES, MAGIC,
+    SPARSE_TRUNK_TABLE_NAMES,
+};
 use crate::{invalid, Result};
 
 pub const SCHEMA: &str = "uor-r4.lut-discrete-native-opening/1";
@@ -27,6 +30,22 @@ pub const CANONICAL_TOKENIZER_SHA256: &str =
 // The nested artifact has a fixed 19-section directory. The measured header
 // is 4,010 bytes, and 32 KiB also accommodates canonical pretty printing.
 pub(super) const MAX_BASE_HEADER: u64 = 32 * 1024;
+// One original target contributes at most one triple to each frozen D11
+// table. The #4312 donor receipt binds the 13,983,847 eligible fit targets.
+pub(super) const MAX_BASE_TABLE_TRIPLES: usize = 13_983_847;
+const BASE_BLOCKS: u64 = 4;
+const BASE_STAGES: u64 = 5;
+const BASE_FIXED_WORDS: u64 = VOCABULARY as u64 * (BASE_BLOCKS * 8 + 2)
+    + (2 * BASE_BLOCKS + EDGE_TYPES as u64) * BASE_STAGES
+    + 64
+    + 4
+    + 1;
+// Preamble, maximum header, per-section alignment, fixed shape, and sparse triples.
+pub(super) const MAX_BASE_BYTES: u64 = 16
+    + MAX_BASE_HEADER
+    + 20 * (ALIGN as u64 - 1)
+    + 4 * BASE_FIXED_WORDS
+    + SPARSE_TRUNK_TABLE_NAMES.len() as u64 * MAX_BASE_TABLE_TRIPLES as u64 * 12;
 const STATE_MAGIC: &[u8; 8] = b"UOROPN01";
 const STATE_HEADER: usize = 16;
 const ROW_BYTES: usize = 12;
@@ -173,6 +192,12 @@ fn valid_key(mode: Mode, key: u32) -> bool {
             && payload & !(MARKER_BUCKET | mask) == 0)
 }
 
+fn valid_entry(support: u32, token: u16, score: i32) -> bool {
+    support != 0
+        && u32::from(token) < VOCABULARY
+        && i64::from(score).abs() <= 2 * i64::from(support)
+}
+
 fn state_dimensions(mode: Mode, header: &[u8], size: usize) -> Result<(usize, usize)> {
     if header.len() < STATE_HEADER || header.get(..8) != Some(STATE_MAGIC.as_slice()) {
         return Err(invalid("missing native opening state header"));
@@ -227,9 +252,8 @@ impl State {
             let row = state.row(row);
             let mut previous = None;
             for (token, score) in row.entries.chunks_exact(ENTRY_BYTES).map(entry) {
-                if u32::from(token) >= VOCABULARY
+                if !valid_entry(row.support, token, score)
                     || previous.is_some_and(|prior| prior >= token)
-                    || i64::from(score).abs() > 2 * i64::from(row.support)
                 {
                     return Err(invalid(
                         "native opening state has an invalid or unordered entry",
@@ -431,7 +455,7 @@ pub(super) fn read_from(
     let envelope: Envelope = serde_json::from_slice(header_bytes)?;
     let body_size = envelope.base_bytes.checked_add(envelope.state_bytes as u64);
     if envelope.schema != SCHEMA
-        || envelope.base_bytes == 0
+        || !(16..=MAX_BASE_BYTES).contains(&envelope.base_bytes)
         || !(STATE_HEADER..=envelope.mode.max_state_bytes()).contains(&envelope.state_bytes)
         || body_size.is_none()
         || expected_body.is_some_and(|len| body_size != Some(len))
@@ -476,19 +500,39 @@ pub(super) fn read_from(
     Ok(model)
 }
 
-fn encode_state(tsv: impl BufRead) -> Result<Vec<u8>> {
+fn encode_state(mut tsv: impl BufRead, mode: Mode) -> Result<Vec<u8>> {
+    const MAX_LINE_BYTES: usize = 64;
     let mut rows = Vec::new();
     let mut entries = Vec::new();
     let mut previous = None;
-    for (line_index, line) in tsv.lines().enumerate() {
-        let line = line?;
-        let err = || invalid(format!("invalid native opening TSV row {}", line_index + 1));
+    let mut line = Vec::with_capacity(MAX_LINE_BYTES + 1);
+    let mut line_index = 0usize;
+    loop {
+        line.clear();
+        if (&mut tsv)
+            .take((MAX_LINE_BYTES + 1) as u64)
+            .read_until(b'\n', &mut line)?
+            == 0
+        {
+            break;
+        }
+        line_index += 1;
+        let err = || invalid(format!("invalid native opening TSV row {line_index}"));
+        if line.len() > MAX_LINE_BYTES {
+            return Err(err());
+        }
+        let line = std::str::from_utf8(&line).map_err(|_| err())?;
+        let line = line
+            .strip_suffix('\n')
+            .map_or(line, |line| line.strip_suffix('\r').unwrap_or(line));
         let mut fields = line.split('\t');
         let key: u32 = fields.next().and_then(|s| s.parse().ok()).ok_or_else(err)?;
         let support: u32 = fields.next().and_then(|s| s.parse().ok()).ok_or_else(err)?;
         let token: u16 = fields.next().and_then(|s| s.parse().ok()).ok_or_else(err)?;
         let score: i32 = fields.next().and_then(|s| s.parse().ok()).ok_or_else(err)?;
         if fields.next().is_some()
+            || !valid_key(mode, key)
+            || !valid_entry(support, token, score)
             || previous.is_some_and(|(prior, count, id)| {
                 (prior, id) >= (key, token) || (prior == key && support != count)
             })
@@ -496,6 +540,9 @@ fn encode_state(tsv: impl BufRead) -> Result<Vec<u8>> {
             return Err(err());
         }
         if previous.is_none_or(|(prior, _, _)| prior != key) {
+            if rows.len() / ROW_BYTES == mode.max_rows() {
+                return Err(err());
+            }
             let start = u32::try_from(entries.len() / ENTRY_BYTES).map_err(|_| err())?;
             for value in [key, support, start] {
                 rows.extend(value.to_le_bytes());
@@ -532,7 +579,7 @@ pub fn write_artifact(
     let model = IntegerDiscreteModel::read_reader(&mut base, Some(base_bytes), true)?;
     let base_sha256 = model.artifact_sha256().to_owned();
     drop(model);
-    let bytes = encode_state(tsv)?.into_boxed_slice();
+    let bytes = encode_state(tsv, mode)?.into_boxed_slice();
     let envelope = Envelope {
         schema: SCHEMA.to_owned(),
         mode,
@@ -555,4 +602,36 @@ pub fn write_artifact(
     }
     out.write_all(&state.bytes)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use std::io::Cursor;
+
+    use super::{encode_state, Mode};
+
+    #[test]
+    fn tsv_reports_the_first_bad_row_and_bounds_its_line() {
+        for bad in [
+            "1\t1\t2\t0",
+            "0\t1\t4096\t0",
+            "0\t0\t2\t0",
+            "0\t1\t2\t3",
+            "0\t1\t1\t0",
+            "0\t2\t2\t0",
+        ] {
+            let first_two = format!("0\t1\t1\t1\n{bad}\n");
+            let input = format!("{first_two}1048576\t1\t1\t1\n");
+            let mut reader = Cursor::new(input.as_bytes());
+            let error = encode_state(&mut reader, Mode::Colon).unwrap_err();
+            assert!(error.to_string().contains("TSV row 2"));
+            assert_eq!(reader.position(), first_two.len() as u64);
+        }
+        let oversized = [b'0'; 128];
+        let mut reader = Cursor::new(oversized);
+        let error = encode_state(&mut reader, Mode::Colon).unwrap_err();
+        assert!(error.to_string().contains("TSV row 1"));
+        assert_eq!(reader.position(), 65);
+        assert!(encode_state(&b"0\t1\t1\t1\r\n0\t1\t2\t-1"[..], Mode::Colon).is_ok());
+    }
 }

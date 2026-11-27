@@ -876,7 +876,7 @@ impl DiscreteSparseCountTable {
     /// or per-key `BTreeMap` heap allocations.
     fn from_triple_bytes(slice: &[u8], vocabulary: usize) -> Result<Self> {
         let mut cursor = slice;
-        Self::from_triple_reader(&mut cursor, slice.len(), vocabulary)
+        Self::from_triple_reader(&mut cursor, slice.len(), vocabulary, false)
     }
 
     /// Stream and validate `byte_len` little-endian `[key, token, count]` triple bytes
@@ -885,6 +885,7 @@ impl DiscreteSparseCountTable {
         reader: &mut R,
         byte_len: usize,
         vocabulary: usize,
+        grow_from_payload: bool,
     ) -> Result<Self> {
         if !byte_len.is_multiple_of(12) {
             return Err(invalid(
@@ -893,16 +894,18 @@ impl DiscreteSparseCountTable {
         }
         let n = byte_len / 12;
         let mut keys = Vec::new();
-        keys.try_reserve_exact(n)
-            .map_err(|_| invalid("sparse trunk count table keys exceed available memory"))?;
         let mut tokens = Vec::new();
-        tokens
-            .try_reserve_exact(n)
-            .map_err(|_| invalid("sparse trunk count table tokens exceed available memory"))?;
         let mut counts = Vec::new();
-        counts
-            .try_reserve_exact(n)
-            .map_err(|_| invalid("sparse trunk count table counts exceed available memory"))?;
+        if !grow_from_payload {
+            keys.try_reserve_exact(n)
+                .map_err(|_| invalid("sparse trunk count table keys exceed available memory"))?;
+            tokens
+                .try_reserve_exact(n)
+                .map_err(|_| invalid("sparse trunk count table tokens exceed available memory"))?;
+            counts
+                .try_reserve_exact(n)
+                .map_err(|_| invalid("sparse trunk count table counts exceed available memory"))?;
+        }
         let mut prev: Option<(u32, u16)> = None;
         let mut strictly_sorted = true;
         // 5,120 triples (61,440 B) keeps the streaming chunk on the stack with zero heap buffer.
@@ -919,6 +922,18 @@ impl DiscreteSparseCountTable {
                     _ => crate::IntegerError::from(e),
                 })?;
             remaining -= step;
+            if grow_from_payload {
+                let records = step / 12;
+                keys.try_reserve(records).map_err(|_| {
+                    invalid("sparse trunk count table keys exceed available memory")
+                })?;
+                tokens.try_reserve(records).map_err(|_| {
+                    invalid("sparse trunk count table tokens exceed available memory")
+                })?;
+                counts.try_reserve(records).map_err(|_| {
+                    invalid("sparse trunk count table counts exceed available memory")
+                })?;
+            }
             for chunk in buf[..step].chunks_exact(12) {
                 let key = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
                 let tok_u32 = u32::from_le_bytes([chunk[4], chunk[5], chunk[6], chunk[7]]);
@@ -2484,6 +2499,11 @@ impl IntegerDiscreteModel {
     ) -> Result<Self> {
         use std::io::Read;
 
+        if opening_base && expected_len.is_some_and(|len| len > native_opening::MAX_BASE_BYTES) {
+            return Err(invalid(
+                "native opening nested trunk byte length exceeds fit layout",
+            ));
+        }
         let mut reader = HashingReader::new(reader);
         let mut preamble = [0u8; 16];
         reader
@@ -2507,7 +2527,7 @@ impl IntegerDiscreteModel {
         } else {
             MAX_HEADER
         };
-        if header_len > max_header {
+        if header_len > max_header || expected_len.is_some_and(|len| len < 16 + header_len) {
             return Err(invalid("UORLUT01 header length out of bounds"));
         }
         let mut encoded_header = Vec::new();
@@ -2556,12 +2576,6 @@ impl IntegerDiscreteModel {
         }
         let unaligned = 16 + (header_len as usize);
         let data_start = unaligned + (ALIGN - unaligned % ALIGN) % ALIGN;
-        read_exact_zeros(
-            &mut reader,
-            data_start - unaligned,
-            "UORLUT01 header padding is missing or non-zero",
-        )?;
-
         // Validate monotonic alignment layout and section metadata up front.
         let mut prev_end = 0usize;
         for entry in &parsed.header.tables {
@@ -2579,31 +2593,42 @@ impl IntegerDiscreteModel {
             }
             prev_end = end;
         }
-        if let Some(total_len) = expected_len {
-            let expected_end = (data_start as u64)
-                .checked_add(prev_end as u64)
-                .ok_or_else(|| invalid("table end overflow"))?;
-            if expected_end != total_len {
-                return Err(invalid(
-                    "discrete UORLUT01 file length disagrees with section table layout",
-                ));
-            }
+        let expected_end = (data_start as u64)
+            .checked_add(prev_end as u64)
+            .ok_or_else(|| invalid("table end overflow"))?;
+        if opening_base && expected_end > native_opening::MAX_BASE_BYTES {
+            return Err(invalid(
+                "native opening nested trunk byte length exceeds fit layout",
+            ));
         }
-        for (idx, name) in [
-            (4usize, "discrete.trunk.step_candidates"),
-            (5, "discrete.trunk.norm_candidates"),
-            (6, "discrete.trunk.unigram"),
+        if expected_len.is_some_and(|len| len != expected_end) {
+            return Err(invalid(
+                "discrete UORLUT01 file length disagrees with section table layout",
+            ));
+        }
+        for (idx, name, words) in [
+            (4usize, "discrete.trunk.step_candidates", 64),
+            (5, "discrete.trunk.norm_candidates", 4),
+            (6, "discrete.trunk.unigram", 1 + parsed.vocab),
         ] {
             let entry = &parsed.header.tables[idx];
             if entry.name != name || entry.kind != SectionKind::U32 {
                 return Err(invalid(format!("trunk table {name} name or kind mismatch")));
             }
-            validate_section_spec(entry, SectionKind::U32, entry.len)?;
+            validate_section_spec(entry, SectionKind::U32, words)?;
         }
         for (offset, name) in SPARSE_TRUNK_TABLE_NAMES.iter().enumerate() {
             let entry = &parsed.header.tables[7 + offset];
             if entry.name != *name || entry.kind != SectionKind::U32 {
                 return Err(invalid(format!("trunk table {name} name or kind mismatch")));
+            }
+            if opening_base
+                && (!entry.len.is_multiple_of(3)
+                    || entry.len / 3 > native_opening::MAX_BASE_TABLE_TRIPLES)
+            {
+                return Err(invalid(format!(
+                    "nested sparse trunk table {name} exceeds fit layout"
+                )));
             }
             validate_section_spec(entry, SectionKind::U32, entry.len)?;
         }
@@ -2641,6 +2666,11 @@ impl IntegerDiscreteModel {
                 .ok_or_else(|| invalid("missing table discrete.position_frames"))?;
             validate_section_spec(entry, SectionKind::U32, parsed.blocks * 16)?;
         }
+        read_exact_zeros(
+            &mut reader,
+            data_start - unaligned,
+            "UORLUT01 header padding is missing or non-zero",
+        )?;
 
         let mut raw_table_bytes = None;
         let mut raw_cells_bytes = None;
@@ -2668,6 +2698,7 @@ impl IntegerDiscreteModel {
                     &mut reader,
                     span_bytes,
                     parsed.vocab,
+                    opening_base,
                 )?);
             } else if parsed.has_s2 && idx == 19 {
                 let bytes = read_exact_vec(&mut reader, span_bytes, &sec_msg)?;
@@ -5223,6 +5254,74 @@ mod tests {
             ]
             .concat()
         };
+        let bounded_header = |header: &mut DiscreteLutHeader, payload: &[u8]| {
+            let mut end = 0u64;
+            for table in &mut header.tables {
+                table.span.offset = end.next_multiple_of(ALIGN as u64);
+                end = table.span.offset + table.span.bytes;
+            }
+            let mut nested = encode_discrete_fixture(header, payload);
+            let header_end = 16 + u64::from_le_bytes(nested[8..16].try_into().unwrap()) as usize;
+            let declared_len = header_end.next_multiple_of(ALIGN) as u64 + end;
+            if payload.is_empty() {
+                nested.truncate(header_end);
+            }
+            (nested, declared_len, header_end as u64)
+        };
+        for (index, words, expected) in [
+            (4, 65, "kind or length mismatch"),
+            (5, 5, "kind or length mismatch"),
+            (6, 4098, "kind or length mismatch"),
+            (
+                18,
+                3 * (native_opening::MAX_BASE_TABLE_TRIPLES + 1),
+                "exceeds fit layout",
+            ),
+        ] {
+            let mut malformed = header.clone();
+            malformed.tables[index].len = words;
+            malformed.tables[index].span.bytes = 4 * words as u64;
+            let (nested, declared_len, nested_header_end) = bounded_header(&mut malformed, &[]);
+            let mut invalid_envelope = envelope.clone();
+            invalid_envelope["base_bytes"] = declared_len.into();
+            let input = rewrap(&invalid_envelope, &nested);
+            let outer_header_end = 16 + u64::from_le_bytes(input[8..16].try_into().unwrap());
+            let declared_outer_len =
+                outer_header_end + declared_len + (bytes.len() - state_offset) as u64;
+            for outer_size in [None, Some(declared_outer_len)] {
+                let mut cursor = Cursor::new(&input);
+                let error = IntegerDiscreteModel::from_reader_with_len(&mut cursor, outer_size)
+                    .unwrap_err();
+                assert!(error.to_string().contains(expected), "{error}");
+                assert_eq!(cursor.position(), outer_header_end + nested_header_end);
+            }
+            let mut cursor = Cursor::new(&input);
+            let error =
+                IntegerDiscreteModel::from_reader_with_len(&mut cursor, Some(input.len() as u64))
+                    .unwrap_err();
+            assert!(error.to_string().contains("artifact length"));
+            assert_eq!(cursor.position(), outer_header_end);
+        }
+        let mut truncated = header.clone();
+        truncated.tables[18].len = 3 * native_opening::MAX_BASE_TABLE_TRIPLES;
+        truncated.tables[18].span.bytes = 4 * truncated.tables[18].len as u64;
+        let (nested, declared_len, _) = bounded_header(&mut truncated, &blob);
+        let mut cursor = Cursor::new(&nested);
+        let error =
+            IntegerDiscreteModel::read_reader(&mut cursor, Some(declared_len), true).unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("sparse trunk count table span out of bounds"));
+        assert_eq!(cursor.position(), nested.len() as u64);
+
+        let mut oversized_base = envelope.clone();
+        oversized_base["base_bytes"] = (native_opening::MAX_BASE_BYTES + 1).into();
+        let wrapped = rewrap(&oversized_base, &base);
+        let oversized_header_end = 16 + u64::from_le_bytes(wrapped[8..16].try_into().unwrap());
+        let mut cursor = Cursor::new(&wrapped);
+        assert!(IntegerDiscreteModel::from_reader(&mut cursor).is_err());
+        assert_eq!(cursor.position(), oversized_header_end);
+
         for tokenizer in [None, Some("55".repeat(32))] {
             header.tokenizer_sha256 = tokenizer;
             let wrong_base = encode_discrete_fixture(&header, &blob);
