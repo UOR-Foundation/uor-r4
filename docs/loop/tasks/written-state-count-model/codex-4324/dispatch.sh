@@ -8,6 +8,8 @@ jq -e '.authorized==true and .verdict=="FIT"' go.json >/dev/null
 test "$(nvidia-smi -i 0 --query-gpu=uuid --format=csv,noheader)" = "$(jq -er .uuid go.json)"
 test "$(sha256sum static.sha256 | cut -d' ' -f1)" = "$(jq -er .static_sha256 go.json)"
 test "$(sha256sum fit-verdict.md | cut -d' ' -f1)" = "$(jq -er .fit_sha256 go.json)"
+grep -Fxq "TEST FITNESS: FIT" fit-verdict.md
+grep -Fq "$(jq -er .uuid go.json)" fit-verdict.md
 grep -Fq "$(jq -er .static_sha256 go.json)" fit-verdict.md
 sha256sum --strict --quiet -c static.sha256
 test "$(cat source.commit)" = "$(jq -er .source_commit go.json)"
