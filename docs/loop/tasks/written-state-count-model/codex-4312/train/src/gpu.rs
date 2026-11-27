@@ -19,6 +19,7 @@ use uor_r4_discrete::{
 use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
 
 const CHUNK: usize = 8192;
+const THREADS: u32 = 128;
 const READBACK: usize = 1 << 20;
 const TRACES: usize = 64;
 const FAMILIES: usize = 12;
@@ -229,8 +230,15 @@ impl FitDevice {
         // The inputs and output ABI are the typed D11 scorer arrays. Rows and
         // scratch are bounded by CHUNK. The probe buffer is sized only for
         // replay, and the kernel does not access it on the count path.
+        // The default helper requests 1,024 threads even for tiny replay
+        // launches. The SM89 count kernel uses 80 registers per thread.
+        let grid = LaunchConfig {
+            grid_dim: (count.div_ceil(THREADS), 1, 1),
+            block_dim: (THREADS, 1, 1),
+            shared_mem_bytes: 0,
+        };
         unsafe {
-            launch.launch(LaunchConfig::for_num_elems(count))?;
+            launch.launch(grid)?;
         }
         if replay.is_some() {
             return Ok(self.stream.clone_dtoh(&traces)?);
@@ -252,7 +260,11 @@ impl FitDevice {
             self.stream
                 .launch_builder(&self.winner)
                 .arg(&mut self.unigram)
-                .launch(LaunchConfig::for_num_elems(1))?;
+                .launch(LaunchConfig {
+                    grid_dim: (1, 1, 1),
+                    block_dim: (1, 1, 1),
+                    shared_mem_bytes: 0,
+                })?;
         }
         let mut unigram_counts = self.stream.clone_dtoh(&self.unigram)?;
         let unigram_best_global =

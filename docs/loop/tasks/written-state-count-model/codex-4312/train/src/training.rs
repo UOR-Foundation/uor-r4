@@ -446,8 +446,10 @@ pub fn finite(out: &Path) -> Result<()> {
         plan::bos(),
     )?;
     let (model, optimizer) = visible_answer_finite_optimizer()?;
+    eprintln!("finite GPU optimizer positive and identity controls passed");
     let snapshot = model.snapshot()?;
     let geometry_replay = verify_geometry(&model, &snapshot, &corpus)?;
+    eprintln!("finite post-update CUDA and D11 geometry replay matched");
     let (steps, norms) = recurrence_frames(&snapshot)?;
     let (tables, receipt) = gpu::fit(&snapshot, &corpus, &steps, &norms, None)?;
     let cells = validate_and_extract_cells(&snapshot)?
