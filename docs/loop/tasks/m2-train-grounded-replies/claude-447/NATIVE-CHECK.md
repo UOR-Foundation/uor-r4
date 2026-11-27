@@ -5785,3 +5785,61 @@ Expectations, my guesses:
    10, since the end is kept).
 5. The losses on m2-reply512 are the 44 replies of one shape: the same
    place and copied run for most of them (4 in 10).
+
+### Result (2026-11-27)
+
+wick host, `conjunction-probe-v116` as built, `runs/c447/nvlost1`. No
+build, no train, no GPU.
+
+Negatives first:
+
+- **Every in-order loss is the read rule throwing away a right pointer,
+  in one shape.** On m2-reply512 (44 lost) and blind s (3 lost), each lost
+  reply departs at place 2, after one named id and one copied id (copied
+  `01`). The reply's own row ranks first a pointer naming the wanted id 315,
+  and a token slot also names 315. The row's next-token slot names 960, the
+  id after the copied one in the prompt. `nextvalue` takes 960. The wanted id
+  is not the end, so keeping the end does not reach these replies.
+- The changed in-order train walk (row 158) is not where these replies are
+  lost. The departing row is the reply's own, read on 6 rows, and the right
+  pointer is in it.
+- It is not shown why the order-free reader does not lose the same replies.
+- Seed 1 only, two panels, development panels read many times, same-lab
+  work, no bar.
+
+| | m2-reply512 | blind s |
+|---|---|---|
+| trace exact, in-order `n2rf1` / `nextvalue` (equals GPU) | 512 / 468 | 199 / 196 |
+| lost / gained | 44 / 0 | 3 / 0 |
+| lost at place 2 by the next-token slot, own row | 44 | 3 |
+| ... where the first-ranked naming slot is a pointer naming the wanted id | 44 | 3 |
+| wanted 315, named 960 (all listed) | 12 of 12 listed | 3 of 3 |
+| row's read slots: a pointer and a token slot naming the wanted id, next naming 960 | 44 (42 with two pointers naming nothing, 2 with three naming it) | 3 |
+
+Retraced at place 2, the in-order reader names 315 there by that pointer
+in all 44 and all 3, with the same copied run.
+
+For contrast, row 155's seed-2 losses (the case `nextvalue` was written
+for) were read again from `runs/c447/s2lost1`. There the first-ranked
+pointer names the wrong id. The next-token slot (rank 1) and the copy slot
+(rank 2) both name the wanted id, and no read token slot agrees with the
+pointer.
+
+Guesses:
+
+1. The trace equals the GPU read: held.
+2. Nothing gained: held.
+3. Over half by the next-token slot over a right pointer: held (all).
+4. Values, not ends: held.
+5. One shape: held (place 2, copied `01`, 315 wanted and 960 named on
+   every listed reply).
+
+Reading. Two differences between these traces could tell the rule where to
+act, and neither is tested:
+
+- Give way only where a read copy slot names the same id as the next-token
+  read (true in row 155, absent here).
+- Do not give way where a read token slot names the pointer's id (true
+  here, absent in row 155).
+
+Each is fitted to the same two traces on development panels.
