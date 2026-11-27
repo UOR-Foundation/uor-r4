@@ -31,11 +31,9 @@ jq -cs '[.[] | select(.arm=="learned")] | group_by(.kind) | map(first) |
   "$trial/parity-fixtures.jsonl" >> "$out/plan.jsonl"
 jq -c '{id,domain,prefix,arm,cap:1,kind,tokens:[.step.token_id],steps:[.step]}' \
   "$trial/teacher-witnesses.jsonl" >> "$out/plan.jsonl"
-i=0
-while IFS= read -r row; do
-  i=$((i+1))
-  tag=$(printf '%03d' "$i")
-  printf '%s\n' "$row" > "$out/$tag-expected.json"
+run_case() {
+  local tag=$1 arm mode ids cap
+  local -a args
   arm=$(jq -r '.arm' "$out/$tag-expected.json")
   args=()
   case "$arm" in
@@ -52,8 +50,32 @@ while IFS= read -r row; do
     "$client" --discrete "$p4" --prompt-ids "$ids" --max-tokens "$cap" --p1-trace "${args[@]}" \
     > "$out/$tag-client.json" 2> "$out/$tag-time.log"
   jq -ce --arg mode "$mode" --slurpfile ref "$out/$tag-expected.json" \
-    --slurpfile model "$trial/measurement.json" -f "$comparator" "$out/$tag-client.json" >> "$out/matches.jsonl"
+    --slurpfile model "$trial/measurement.json" -f "$comparator" "$out/$tag-client.json" > "$out/$tag-match.json"
+}
+# Every public client starts cold. Independent cases may overlap on a host with
+# sufficient memory. Per-case resource logs record that scheduling choice.
+jobs=${S4_COLD_JOBS:-1}
+[[ "$jobs" =~ ^[1-4]$ ]]
+printf '%s\n' "$jobs" > "$out/parallelism"
+i=0
+running=()
+wait_group() {
+  local pid rc=0
+  for pid in "${running[@]}"; do wait "$pid" || rc=1; done
+  running=()
+  return "$rc"
+}
+while IFS= read -r row; do
+  i=$((i+1))
+  tag=$(printf '%03d' "$i")
+  printf '%s\n' "$row" > "$out/$tag-expected.json"
+  run_case "$tag" &
+  running+=("$!")
+  if [ "${#running[@]}" -eq "$jobs" ]; then wait_group; fi
 done < "$out/plan.jsonl"
+wait_group
+cat "$out"/[0-9][0-9][0-9]-match.json > "$out/matches.jsonl"
+jq -ne --argjson n "$i" --slurpfile matched "$out/matches.jsonl" '$n==($matched|length)' > /dev/null
 jq -es 'if length<14 or any(.[]; .passed!=true) then error("incomplete cold parity") else
   {cases:length, signed_words:([.[].steps]|add)*4095, steps:([.[].steps]|add),
    groups:(group_by(.kind)|map({kind:.[0].kind,cases:length,steps:([.[].steps]|add)}))} end' \
