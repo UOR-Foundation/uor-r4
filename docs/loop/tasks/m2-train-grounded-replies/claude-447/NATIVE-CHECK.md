@@ -5045,3 +5045,59 @@ Expectations, my guesses:
 
 If 1 fails, the change moved readers it should not, and nothing else
 here is read.
+
+## The narrow carry rule, only where the row holds a next-token slot: result (2026-11-27)
+
+Source and plan commit `3cfc99de325f`. wick 4090, `runs/c447/held1`,
+`conjunction-probe-v114` 952923480247; crate cuda tests 101 pass.
+Seed 1, the `n2rf1` choices. No bar.
+
+Negatives first:
+
+- The narrow and wide rules give the same count on every panel, so
+  these panels cannot tell them apart. Their trained rows differ: 32
+  bytes beyond the choice word in the order-free files and 72 in the
+  in-order files. Which rows is not read.
+- As with the wide rule, the gain is the two replies row 151 traced, on
+  the panel they were found on; the other fourteen panels do not move.
+- The rule moves the place, not the slot: the reader still names 322
+  by the pointer at place 5 of reply 275 and place 14 of reply 283.
+  Moving the next-token slot up the rank itself is not tested.
+- One seed, development panels read many times, same-lab work. No
+  milestone number is changed.
+
+All five guesses held. The host saves of `readfree4` and
+`readfree4,carry` are 1bb90b8679fc and a9a7a8102a08 again.
+
+| arm | reader | m2-reply512 | blind s | third s | blind q | blind qs | third q | third qs |
+|---|---|---|---|---|---|---|---|---|
+| `readfree4` (row 152) | 1bb90b8679fc | 510 | 199 | 382 | 76 | 11 | 16 | 1 |
+| `readfree4,carry` (row 152) | a9a7a8102a08 | 512 | 199 | 382 | 76 | 11 | 16 | 1 |
+| `readfree4,carryheld` | 858296c2d599 | **512** | 199 | 382 | 76 | 11 | 16 | 1 |
+| in-order (`runs/c447/gpun2`) | 813187f374b3 | 512 | 199 | 382 | 76 | 11 | 16 | 1 |
+| in-order, carryheld | 7067f5785a41 | 512 | 199 | 382 | 76 | 11 | 16 | 1 |
+
+On every arm: blind and third same and stated 512, swapped and untold
+0. For both new arms the GPU-written reader is the host file, is the
+same on a second run, and the GPU read equals the host read on every
+panel (0 prompts differ); the order-free reversed control writes the
+same file. Train kernel 2,002 ms (order-free) and 141,046 ms
+(in-order); host 19.2 s and 9.4 s.
+
+So the rows that read 322 by the pointer at the two lost places do hold
+a next-token slot: the narrow rule is enough for them.
+
+Bytes that differ, beyond the saved choice word:
+
+| files | bytes |
+|---|---|
+| order-free: off against carryheld | 184 |
+| order-free: carry against carryheld | 32 |
+| in-order: off against carryheld | 32 |
+| in-order: carry against carryheld | 72 |
+
+Walk trace of the `readfree4,carryheld` reader on rows 275, 283, 274
+and 276: no departure from the reference, and every train walk has the
+reader's history at every place. The places read by a pointer or the
+copy read are the same as under `carry`: places 5 and 19 of 275, 14
+and 17 of 283.
