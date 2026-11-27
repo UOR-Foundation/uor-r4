@@ -714,7 +714,8 @@ pub enum Entry {
 }
 
 /// A place in a reply: the tokens before the target, the first token the
-/// reads may see, the reply's start and the place the last copy read.
+/// reads may see, the reply's start, the place the last copy read and the
+/// id that ends a reply.
 #[derive(Debug, Clone, Copy)]
 struct Place<'a> {
     tokens: &'a [u32],
@@ -722,6 +723,7 @@ struct Place<'a> {
     start: usize,
     cursor: Option<usize>,
     stand: &'a Stand,
+    eos: u32,
 }
 
 /// How a pointer picks the stand it reads from.
@@ -783,6 +785,10 @@ pub struct Reads {
     /// next id of the run being read goes before a pointer naming another
     /// prompt's value, whatever their rank.
     pub next_first: bool,
+    /// Under `next_first`, a pointer that names the end of the reply keeps
+    /// its answer: the next-token read gives way only where the pointer
+    /// names a value, so a reply still stops where the pointer says so.
+    pub next_keeps_end: bool,
 }
 
 /// The stand choice and, for the octonion bind, its table.
@@ -1184,9 +1190,11 @@ impl HeldRow {
             .filter(|&(_, count)| count >= least)
             .find_map(|(entry, _)| entry.name(at))?;
         // Under `next_first` a pointer gives way to the row's next-token read
-        // where that names another token.
+        // where that names another token; under `next_keeps_end`, not where
+        // the pointer names the end.
+        let keeps = at.stand.reads.next_keeps_end && named.token == at.eos;
         let named = match named.by {
-            Entry::Pointer { .. } if at.stand.reads.next_first => (0..MAX_SLOTS)
+            Entry::Pointer { .. } if at.stand.reads.next_first && !keeps => (0..MAX_SLOTS)
                 .any(|slot| self.count[slot] >= least && self.entry[slot] == Entry::Next)
                 .then(|| Entry::Next.name(at))
                 .flatten()
@@ -3058,6 +3066,7 @@ impl Asked {
             start,
             cursor,
             stand,
+            eos: self.eos,
         }
     }
     /// The held answer at a place, the index of the form it came from and
@@ -4730,6 +4739,7 @@ mod tests {
             start: 4,
             cursor: None,
             stand: &stand,
+            eos: 1,
         };
         let names = |at: &Place, back: u8, ahead: u8| {
             Entry::pointer(at, back, ahead, false, 7)
@@ -5373,6 +5383,7 @@ mod tests {
                 start: 9,
                 cursor,
                 stand: &stand,
+                eos: 1,
             };
             Entry::Copy
                 .name(&at)
@@ -5438,6 +5449,7 @@ mod tests {
             start: 9,
             cursor: Some(2),
             stand: &stand,
+            eos: 1,
         };
         let pointer = Entry::pointer(&at, 1, 2, false, 5).expect("a pointer reads 5");
         assert_eq!(
@@ -5462,6 +5474,45 @@ mod tests {
             read(true, Some(0), &[(Entry::Copy, 5), (Entry::Next, 2)]),
             read(false, Some(0), &[(Entry::Copy, 5), (Entry::Next, 2)])
         );
+    }
+
+    /// Under `next_keeps_end` a pointer that names the end of the reply
+    /// keeps its answer; one that names any other id still gives way to the
+    /// next-token read, as under `next_first` alone.
+    #[test]
+    fn a_pointer_naming_the_end_keeps_its_answer() {
+        let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
+        let read = |next_keeps_end: bool, eos: u32| {
+            let stand = Stand {
+                reads: Reads {
+                    next_first: true,
+                    next_keeps_end,
+                    ..Reads::default()
+                },
+                ..Stand::default()
+            };
+            let at = Place {
+                tokens: &tokens,
+                floor: 0,
+                start: 9,
+                cursor: Some(2),
+                stand: &stand,
+                eos,
+            };
+            let pointer = Entry::pointer(&at, 1, 2, false, 5).expect("a pointer reads 5");
+            let mut row = HeldRow::default();
+            row.entry[0] = pointer;
+            row.count[0] = 5;
+            row.entry[1] = Entry::Next;
+            row.count[1] = 2;
+            row.read(&at, 1).map(|named| (named.token, named.source))
+        };
+        // The pointer names 5. Where 5 ends a reply it keeps its answer.
+        assert_eq!(read(true, 5), Some((5, Some(5))));
+        // Where the end is another id, the next-token read answers.
+        assert_eq!(read(true, 1), Some((8, Some(3))));
+        // Without the choice the next-token read answers either way.
+        assert_eq!(read(false, 5), Some((8, Some(3))));
     }
 
     /// [`HeldRow::read`] of a row of `slots` (entry, times right) at place
@@ -5498,6 +5549,7 @@ mod tests {
             start: 9,
             cursor,
             stand: &stand,
+            eos: 1,
         };
         let mut row = HeldRow::default();
         for (slot, &(entry, count)) in slots.iter().enumerate() {
@@ -5540,6 +5592,7 @@ mod tests {
             start: 5,
             cursor: None,
             stand: &stand,
+            eos: 1,
         };
         assert_eq!(Entry::Copy.name(&at).map(|read| read.token), Some(7));
         let row = |own: u32, read: u32| {

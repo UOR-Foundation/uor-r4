@@ -130,6 +130,7 @@ pub fn train(
     carry: bool,
     carry_held: bool,
     next_first: bool,
+    next_keeps_end: bool,
     reply: u32,
     reply_first: bool,
     profile: bool,
@@ -275,7 +276,8 @@ pub fn train(
             u32::from(reply_first),
             u32::from(carry),
             u32::from(carry_held),
-            u32::from(next_first),
+            // Bit 0 next_first, bit 1 next_keeps_end.
+            u32::from(next_first) | u32::from(next_keeps_end) << 1,
         ])
     };
     let mut stats = Stats {

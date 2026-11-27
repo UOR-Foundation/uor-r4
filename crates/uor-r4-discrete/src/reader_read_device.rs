@@ -154,7 +154,8 @@ pub fn read(flat: &Flat, prompts: &[&[u32]], limit: usize) -> Result<(Vec<Read>,
         u32::from(flat.named),
         u32::from(flat.carry),
         u32::from(flat.carry_held),
-        u32::from(flat.next_first),
+        // Bit 0 next_first, bit 1 next_keeps_end.
+        u32::from(flat.next_first) | u32::from(flat.next_keeps_end) << 1,
     ];
     let mut work = vec![0u32; count * stride];
     let mut lengths = Vec::with_capacity(count);

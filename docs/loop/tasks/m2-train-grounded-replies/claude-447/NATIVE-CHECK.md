@@ -5599,3 +5599,70 @@ is to stop, and a pointer names that stop. Row 155's two seed-2 losses were
 the other way round: a pointer named a wrong *value*, not the end. So a
 narrower rule could give way to the next-token read only where the pointer
 names an id other than the end. That is untested.
+
+## The next-token read except where the pointer names the end: source, plan and expectations (2026-11-27)
+
+After the owner's "Test the narrow rule". Written and committed before any
+build, train or read on wick.
+
+Negatives first:
+
+- Nothing is measured.
+- The rule is fitted to two traces on development panels read many times.
+  Row 157 found every `nextfirst` loss to be a missed stop. Row 155 found
+  two seed-2 losses where a pointer named a wrong value.
+- Keeping the end does not say the next-token read is right where a pointer
+  names a value. Row 157 traced only the first place each reply departs, so
+  later places where the rule takes a wrong next id were not seen.
+- Like `nextfirst`, it changes the train walk as well as serving.
+- Two seeds, same-lab work, no bar.
+
+Source, `crates/uor-r4-discrete`:
+
+- `conjunction.rs`: `Reads::next_keeps_end`; host `Place` carries the
+  reader's end id. In `HeldRow::read`, under `next_first`, a pointer that
+  names the end keeps its answer.
+- `saved.rs`: bit 10, values up to 2047.
+- `flat.rs`: `Flat::next_keeps_end`.
+- `reader_read_device.rs`: parameter 26 carries bit 0 `next_first` and bit 1
+  `next_keeps_end`.
+- `reader_train_device.rs` and `trained.rs`: `train(..)` and
+  `reader_named(..)` take `next_keeps_end`, packed into `CFG_NEXT_FIRST` the
+  same way.
+- `reader_common.cuh`: `Place::eos`; `row_answer` keeps a pointer naming
+  the end under bit 1. `reader_train.cu` sets `at.eos` at its three places
+  and `reader_read.cu` sets it once.
+- `conjunction-probe`: the choice `nextvalue` sets both bits; the gpu-train
+  report gains `pointer_naming_the_end_kept`.
+
+Laptop: 103 conjunction tests pass. The new test reads a row whose pointer,
+ranked first, names 5 and whose next-token read names 8. Under `nextvalue`
+it answers 5 where 5 is the end, and 8 where the end is another id; under
+`nextfirst` alone it answers 8. With the rule set aside, the test fails
+(8 for 5). The driver-source pin test passes.
+
+Plan, wick 4090, a new folder `runs/c447/nv1`, `conjunction-probe-v116` built
+from this commit:
+
+- The crate cuda tests.
+- Host check saves on seed 1 of `readfree4` (expect 1bb90b8679fc) and
+  `readfree4,nextfirst` (expect acaf8923f085), and on seed 2 of `readfree4`
+  (expect 41f976f155a7).
+- On each seed two arms: `n2rf1-readfree4-nextvalue` and the in-order
+  `n2rf1-nextvalue`. Each is a host save, `reader-gpu-train` against it, and
+  `reader-gpu` of the GPU-written file on the fifteen panels.
+
+Expectations, my guesses:
+
+1. The three check saves are unchanged (9 in 10).
+2. GPU equals host on all four arms and sixty readings (8 in 10).
+3. Seed 2 `readfree4,nextvalue` gets blind same 512, blind s 199 and blind
+   stated 512, recovering row 155's two prompts (4 in 10).
+4. Seed 1 `readfree4,nextvalue` gets at least 510 on m2-reply512 (5 in 10).
+5. No panel count of an order-free `nextvalue` arm falls more than 5 below
+   `readfree4` on its seed (5 in 10).
+6. The in-order `nextvalue` reader keeps the in-order counts of row 153
+   (seed 1) and row 154 (seed 2) on every panel (5 in 10).
+
+If guess 1 fails, the change moved readers it should not have, and nothing
+else here is read.

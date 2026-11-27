@@ -158,7 +158,8 @@ __device__ static bool named_here(const u32* row_keys, const u32* row_slots, u32
 // place is read from the place after the last copied one where that place
 // holds it (Reads::carry), and whether only where the row holds a next-token
 // slot (Reads::carry_held); and whether a pointer gives way to the row's
-// next-token read where that names another token (Reads::next_first).
+// next-token read where that names another token (Reads::next_first, bit 0),
+// not where the pointer names the end under bit 1 (Reads::next_keeps_end).
 // work: one row of `stride` ids a prompt, the prompt first; the reply is
 // written after it. out_meta: reply ids, status, read again from the rows for
 // an empty read, and two bits: a read came up empty (1), and a held row
@@ -310,6 +311,7 @@ extern "C" __global__ void reader_read(const u32* params, const u32* forms, cons
             at.carry = params[24];
             at.carry_held = params[25];
             at.next_first = params[26];
+            at.eos = eos;
             at.words = word_codes;
             at.stands = stand_codes;
             bool has_ahead = cursor != NONE && cursor + 1u < start;
