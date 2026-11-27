@@ -684,6 +684,8 @@ fn main() -> Result<()> {
         harmonic_taps: 0,
         train_window: 0,
         harmonic_sh: 0,
+        writer_cells: 0,
+        writer_degree: 0,
         hamming_copy_key: 1,
         hamming_copy_keys: None,
         hamming_copy_latest: false,
@@ -924,6 +926,19 @@ fn main() -> Result<()> {
             "--harmonic-taps" => config.harmonic_taps = number(&value)? as usize,
             "--train-window" => config.train_window = number(&value)? as usize,
             "--harmonic-sh" => config.harmonic_sh = number(&value)? as usize,
+            "--writer-cells" => {
+                config.writer_cells = match value.as_str() {
+                    "identity" => 0,
+                    "geometric" => 1,
+                    "all" => 2,
+                    other => {
+                        return Err(FloatTrainError::Invalid(format!(
+                            "--writer-cells takes identity, geometric or all, not {other}"
+                        )))
+                    }
+                }
+            }
+            "--writer-degree" => config.writer_degree = number(&value)? as usize,
             "--writer-anchor" => config.writer_anchor = switch(&value)?,
             "--init-from" => config.init_from = Some(PathBuf::from(value)),
             "--address-memory" => {
@@ -1086,9 +1101,13 @@ fn main() -> Result<()> {
                     "centroids" => {
                         uor_r4_float_train::native_vector_writer::set_writer_centroids(true)
                     }
+                    // The cell address by the mixer's own zonal kernel, evaluated on the 8D ports.
+                    "kernel" => {
+                        uor_r4_float_train::native_vector_writer::set_writer_centroids(true)
+                    }
                     other => {
                         return Err(FloatTrainError::Invalid(format!(
-                            "--writer-address wants ports or centroids, not {other}"
+                            "--writer-address wants ports, centroids or kernel, not {other}"
                         )))
                     }
                 }
@@ -1221,6 +1240,20 @@ fn main() -> Result<()> {
     uor_r4_float_train::harmonic_mix::set_harmonic_band(config.harmonic_band);
     uor_r4_float_train::harmonic_mix::set_harmonic_taps(config.harmonic_taps);
     uor_r4_float_train::harmonic_mix::set_harmonic_sh(config.harmonic_sh);
+    uor_r4_float_train::native_vector_writer::set_writer_cells(match config.writer_cells {
+        1 => uor_r4_float_train::native_vector_writer::Cells::Geometric,
+        2 => uor_r4_float_train::native_vector_writer::Cells::All,
+        _ => uor_r4_float_train::native_vector_writer::Cells::Identity,
+    });
+    let address = config.writer_address.as_deref();
+    let kernel_address = address == Some("kernel");
+    uor_r4_float_train::native_vector_writer::set_writer_centroids(
+        kernel_address || address == Some("centroids"),
+    );
+    uor_r4_float_train::native_vector_writer::set_writer_score(
+        kernel_address,
+        if config.writer_degree == 0 { 4 } else { config.writer_degree },
+    );
     if config.lr_end.is_nan() {
         config.lr_end = config.lr;
     }

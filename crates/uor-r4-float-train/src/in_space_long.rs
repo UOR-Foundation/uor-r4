@@ -336,6 +336,13 @@ pub struct LongConfig {
     /// convolution. Left out of `config.json` when zero.
     #[serde(default, skip_serializing_if = "is_zero_usize")]
     pub harmonic_sh: usize,
+    /// The readout's cell partition: 0 identity (token id mod 256), 1 geometric (k-means on the
+    /// table), 2 all cells (the exact reference, no index).
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub writer_cells: usize,
+    /// The kernel's top degree when `writer_address` is the kernel. Shared with the mixer's bank.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub writer_degree: usize,
     /// The targets TRAIN's loss reads (claude-296): the text's own, or `mode:K`'s fixed targets
     /// ([`fixed_targets`]). Inputs, windows and masks are unchanged, and DEV and scoring read the
     /// text's own targets. Left out of `config.json` when observed, so a run without it writes

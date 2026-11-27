@@ -119,3 +119,45 @@ vectors: a dense angular nearest-neighbour whose memory is `rows x vocab`. At a 
 not the harmonic operator, is the bottleneck. A geometric readout (hierarchical/codebook addressing) is
 a separate piece of work, not something the SH mixer inherits.
 
+
+## The readout in the same mathematics
+
+The time mixer's kernel is the degree-`l` zonal kernel on `S^2`, i.e. the Legendre polynomial
+`P_l(cos gamma)`. The vocabulary side lives on `S^(d-1)`, and the same object there is the Gegenbauer
+polynomial `C_l^{(d-2)/2}(u . v)`. Since `C_l^{(1/2)} = P_l`, the mixer is the `d = 3` case of one
+function. That is now one implementation with one gains vector (`sh_mix::zonal_normalised`), and a test
+pins `zonal_from_dot(dot, 3, gains) == zonal(acos(dot), gains)` to 1e-10.
+
+### The failure that had to be fixed first
+
+Applying the kernel directly to the 384-dimensional table is wrong, and the test caught it: after the
+addition theorem's own normalisation the kernel is `C_l(x)/C_l(1) -> x^l`, and the table's cosines sit
+near zero, so every degree past the first contributes about `x^2 ~ 0.0025`. The "spherical" readout
+would have been cosine similarity wearing a costume. The fix is to evaluate the kernel where its degree
+structure still has range: **`d = 8`, on the same two 8D port blocks the writer's addressing already
+uses**.
+
+So the split is:
+
+| stage | function | why |
+|---|---|---|
+| cell membership | e-means partition of the table | a cell should hold its angular neighbours |
+| cell address | zonal kernel, `d = 8`, ports | shares the mixer's recurrence and degree bank |
+| ranking of the 512 candidates | mean-L1 (unchanged) | the metric the model was trained under; parity holds |
+
+`--writer-cells identity|geometric|all` and `--writer-address ports|centroids|kernel` select the
+stages; `all` scores the whole vocabulary and is the exact reference the index approximates.
+
+### e-means instead of Lloyd
+
+e-means (Meta FAIR, 2026) is the same objective with mini-batch EMA updates. Measured on this shape
+(8,192 x 384 -> 256 cells), 8 passes:
+
+| optimiser | inertia | wall time |
+|---|---|---|
+| Lloyd | 2.44244 | 2.210 s |
+| e-means | **1.97964** | 2.216 s |
+
+19 % lower inertia for the same time, so it is adopted for the partition. The paper's 10-45x is a
+GPU/10^6-10^10-point result and does not appear at 8k points; the gain here is partition quality, not
+speed. Batch and step come from the paper's scaling laws (B = 1,024, alpha = 0.456 at this shape).

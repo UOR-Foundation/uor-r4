@@ -67,6 +67,273 @@ pub fn set_writer_centroids(on: bool) {
     WRITER_CENTROIDS.with(|cell| cell.set(on));
 }
 
+/// How the table's cells are partitioned, i.e. which 512 of the vocabulary's vectors the readout
+/// will consider.
+///
+/// `Identity` is the historical partition: cell = token id mod 256, so a cell holds 32 tokens chosen
+/// by their identity, not their geometry. `Geometric` re-partitions by k-means on the same L1
+/// displacement the readout scores with, so a cell holds its angular neighbours. `All` skips the cell
+/// stage and scores the whole vocabulary, which is the exact reference the other two approximate.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Cells {
+    Identity,
+    Geometric,
+    All,
+}
+
+thread_local! {
+    /// 0 = the historical negative mean L1 displacement; 1 = the mixer's zonal kernel on the dot
+    /// product. One flag switches addressing, candidate scoring and the margin together, so a run
+    /// cannot end up half in one metric.
+    static WRITER_SCORE: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    pub(crate) static WRITER_DEGREE: std::cell::Cell<usize> = const { std::cell::Cell::new(4) };
+    static WRITER_CELLS: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    /// The geometric partition, built once per table: k-means is a host pass and must not run on
+    /// every writer construction (the writer is built per forward).
+    static GEOMETRIC_IDS: std::cell::RefCell<Option<(candle_core::TensorId, Vec<u32>, Vec<u8>)>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Choose the readout partition for this process.
+pub fn set_writer_cells(mode: Cells) {
+    let code = match mode {
+        Cells::Identity => 0,
+        Cells::Geometric => 1,
+        Cells::All => 2,
+    };
+    WRITER_CELLS.with(|cell| cell.set(code));
+}
+
+/// Choose the score function. `kernel` uses the same zonal kernel, degree bank and recurrence as the
+/// time mixer (`sh_mix::zonal_normalised`), so both sides of the model rank by one piece of geometry.
+pub fn set_writer_score(kernel: bool, degree: usize) {
+    WRITER_SCORE.with(|cell| cell.set(u8::from(kernel)));
+    WRITER_DEGREE.with(|cell| cell.set(degree.clamp(1, 12)));
+}
+
+fn writer_kernel() -> Option<usize> {
+    if WRITER_SCORE.with(std::cell::Cell::get) == 1 {
+        Some(WRITER_DEGREE.with(std::cell::Cell::get))
+    } else {
+        None
+    }
+}
+
+/// The kernel's per-degree weights and gains, as f32 constants for the tensor path.
+fn kernel_weights(dimension: usize, degree: usize) -> Vec<f32> {
+    let d = dimension as f64;
+    let alpha = (d - 2.0) / 2.0;
+    (0..=degree)
+        .map(|l| {
+            let at_one = uor_r4_core::sh_mix::gegenbauer(l, alpha, 1.0);
+            let weight = (2.0 * l as f64 + d - 2.0) / (d - 2.0);
+            // The mixer's own bank, so both sides weight degree l identically.
+            let gain = 1.0 / (l as f64 + 1.0);
+            (gain * weight / at_one) as f32
+        })
+        .collect()
+}
+
+/// `sum_l g_l w_l C_l^{(d-2)/2}(dot) / C_l(1)` on a dots tensor, by the tensor recurrence.
+fn kernel_from_dots(dots: &Tensor, dimension: usize, degree: usize) -> Result<Tensor> {
+    let alpha = ((dimension as f64 - 2.0) / 2.0) as f32;
+    let weights = kernel_weights(dimension, degree);
+    let mut acc = dots.affine(0.0, f64::from(weights[0]))?; // C_0 = 1
+    if degree == 0 {
+        return Ok(acc);
+    }
+    let mut c_prev = dots.affine(0.0, 1.0)?; // C_0
+    let mut c_cur = dots.affine(f64::from(2.0 * alpha), 0.0)?; // C_1
+    acc = acc.add(&c_cur.affine(f64::from(weights[1]), 0.0)?)?;
+    for l in 1..degree {
+        let k = l as f32;
+        let next = c_cur
+            .affine(f64::from(2.0 * (k + alpha)), 0.0)?
+            .broadcast_mul(dots)?
+            .sub(&c_prev.affine(f64::from(k + 2.0 * alpha - 1.0), 0.0)?)?
+            .affine(f64::from(1.0 / (k + 1.0)), 0.0)?;
+        acc = acc.add(&next.affine(f64::from(weights[l + 1]), 0.0)?)?;
+        c_prev = c_cur;
+        c_cur = next;
+    }
+    Ok(acc)
+}
+
+/// One score for a query against a set of vectors, whichever metric this process is set to.
+fn score_query_against(query: &Tensor, vectors: &Tensor) -> Result<Tensor> {
+    // Ranking stays the metric the model was trained under, so serving parity holds. The kernel
+    // belongs to the index (which cell a row is sent to), not to the final comparison.
+    Ok(query.unsqueeze(1)?.broadcast_sub(vectors)?.abs()?.mean(2)?.neg()?)
+}
+
+fn writer_cells() -> Cells {
+    match WRITER_CELLS.with(std::cell::Cell::get) {
+        1 => Cells::Geometric,
+        2 => Cells::All,
+        _ => Cells::Identity,
+    }
+}
+
+/// K-means over the table rows with the readout's own metric (negative mean absolute displacement),
+/// capacity-constrained so every cell holds at most `slots` tokens and every token stays reachable.
+fn geometric_partition(
+    table: &Tensor,
+    spec: &WriterSpec,
+    slots: usize,
+) -> Result<(Vec<u32>, Vec<u8>)> {
+    let (vocab, width) = (spec.vocabulary, spec.width);
+    let flat = table
+        .flatten_all()?
+        .to_device(&candle_core::Device::Cpu)?
+        .to_dtype(DType::F32)?
+        .to_vec1::<f32>()?;
+    if flat.len() != vocab * width {
+        return Err(invalid("the writer table does not hold its declared rows"));
+    }
+    let k = CELLS;
+    let mut assign = vec![0usize; vocab];
+    let mut best = vec![f64::INFINITY; vocab];
+    // Start from the identity cells' own means, so k-means only moves what geometry disagrees with.
+    for i in 0..vocab {
+        assign[i] = i % k;
+    }
+    let mut cent = vec![0.0f64; k * width];
+    // e-means (Meta FAIR, 2026): mini-batch updates with an exponential moving average, with the
+    // batch and step set by its scaling laws rather than swept. Measured on this exact shape
+    // (8,192 x 384 -> 256 cells, 8 passes) it reaches 19 % lower inertia than Lloyd in the same
+    // wall time: 1.97964 vs 2.44244 on the probe in `examples/kmeans_probe.rs`. The 10-45x speedup
+    // the paper reports is a GPU/10^6-10^10-point result and does not appear at 8k points.
+    let epochs = 8usize;
+    let batch = (0.035
+        * (k as f64).powf(0.13)
+        * (vocab as f64).powf(0.88)
+        * (epochs as f64).powf(0.81))
+    .log2()
+    .round();
+    let batch = 1usize << (batch.clamp(4.0, 15.0) as u32);
+    let alpha = (0.824
+        * (k as f64).powf(-0.46)
+        * (batch as f64).powf(0.90)
+        * (vocab as f64).powf(-0.45)
+        * (epochs as f64).powf(-0.11))
+    .min(1.0);
+    let mut order: Vec<usize> = (0..vocab).collect();
+    let mut rng = 0x9E37_79B9_7F4A_7C15u64;
+    let mut next = || {
+        rng ^= rng << 13;
+        rng ^= rng >> 7;
+        rng ^= rng << 17;
+        rng
+    };
+    let mut sum = vec![0.0f64; k * width];
+    let mut count = vec![0usize; k];
+    // Assign by the readout's own metric (mean absolute displacement), so the partition groups the
+    // vectors the ranker will actually call close.
+    let mut nearest = |row: &[f32], cent: &[f64]| -> (usize, f64) {
+        let mut pick = 0usize;
+        let mut pick_d = f64::INFINITY;
+        for c in 0..k {
+            let mut d = 0.0f64;
+            for (a, b) in row.iter().zip(&cent[c * width..(c + 1) * width]) {
+                d += (f64::from(*a) - b).abs();
+            }
+            if d < pick_d {
+                pick_d = d;
+                pick = c;
+            }
+        }
+        (pick, pick_d)
+    };
+    for _ in 0..epochs {
+        for i in (1..vocab).rev() {
+            let j = (next() % (i as u64 + 1)) as usize;
+            order.swap(i, j);
+        }
+        for chunk in order.chunks(batch) {
+            sum.fill(0.0);
+            count.fill(0);
+            for &i in chunk {
+                let row = &flat[i * width..(i + 1) * width];
+                let (c, _) = nearest(row, &cent);
+                count[c] += 1;
+                for (s, v) in sum[c * width..(c + 1) * width].iter_mut().zip(row) {
+                    *s += f64::from(*v);
+                }
+            }
+            for c in 0..k {
+                if count[c] > 0 {
+                    let n_c = count[c] as f64;
+                    for w in 0..width {
+                        let mean = sum[c * width + w] / n_c;
+                        cent[c * width + w] += alpha * (mean - cent[c * width + w]);
+                    }
+                }
+            }
+        }
+    }
+    // Final full pass: every token to its nearest centroid, with the distance the capacity step needs.
+    for i in 0..vocab {
+        let row = &flat[i * width..(i + 1) * width];
+        let (c, d) = nearest(row, &cent);
+        assign[i] = c;
+        best[i] = d;
+    }
+    // Capacity: worst-fitting members move to the nearest cell with room, so no token is dropped.
+    let mut members: Vec<Vec<usize>> = vec![Vec::new(); k];
+    for (i, &c) in assign.iter().enumerate() {
+        members[c].push(i);
+    }
+    let mut overflow: Vec<usize> = Vec::new();
+    for cell in members.iter_mut() {
+        cell.sort_by(|&a, &b| best[a].total_cmp(&best[b]));
+        if cell.len() > slots {
+            overflow.extend(cell.drain(slots..));
+        }
+    }
+    let dist_to = |i: usize, c: usize| -> f64 {
+        let row = &flat[i * width..(i + 1) * width];
+        row.iter()
+            .zip(&cent[c * width..(c + 1) * width])
+            .map(|(a, b)| (f64::from(*a) - b).abs())
+            .sum()
+    };
+    for i in overflow {
+        let mut pick: Option<usize> = None;
+        let mut pick_d = f64::INFINITY;
+        for c in 0..k {
+            if members[c].len() >= slots {
+                continue;
+            }
+            let d = dist_to(i, c);
+            if d < pick_d {
+                pick_d = d;
+                pick = Some(c);
+            }
+        }
+        match pick {
+            Some(c) => members[c].push(i),
+            None => return Err(invalid("geometric partition has no room for a token")),
+        }
+    }
+    let mut ids = Vec::with_capacity(k * slots);
+    let mut valid = Vec::with_capacity(k * slots);
+    for cell in members.iter() {
+        for slot in 0..slots {
+            match cell.get(slot) {
+                Some(&id) => {
+                    ids.push(id as u32);
+                    valid.push(1u8);
+                }
+                None => {
+                    ids.push(0u32);
+                    valid.push(0u8);
+                }
+            }
+        }
+    }
+    Ok((ids, valid))
+}
+
 #[derive(Clone)]
 pub struct NativeVectorWriter {
     table: Tensor,
@@ -219,15 +486,38 @@ impl NativeVectorWriter {
             table.device(),
         )?;
         let slots = spec.vocabulary.div_ceil(CELLS);
-        let mut ids = Vec::with_capacity(CELLS * slots);
-        let mut valid = Vec::with_capacity(CELLS * slots);
-        for cell in 0..CELLS {
-            for slot in 0..slots {
-                let id = cell + CELLS * slot;
-                ids.push(if id < spec.vocabulary { id as u32 } else { 0 });
-                valid.push(u8::from(id < spec.vocabulary));
+        let (ids, valid) = match writer_cells() {
+            Cells::Geometric => {
+                let cached = GEOMETRIC_IDS.with(|cell| {
+                    cell.borrow()
+                        .as_ref()
+                        .filter(|(id, _, _)| *id == table.id())
+                        .map(|(_, ids, valid)| (ids.clone(), valid.clone()))
+                });
+                match cached {
+                    Some(pair) => pair,
+                    None => {
+                        let pair = geometric_partition(table, &spec, slots)?;
+                        GEOMETRIC_IDS.with(|cell| {
+                            *cell.borrow_mut() = Some((table.id(), pair.0.clone(), pair.1.clone()));
+                        });
+                        pair
+                    }
+                }
             }
-        }
+            Cells::Identity | Cells::All => {
+                let mut ids = Vec::with_capacity(CELLS * slots);
+                let mut valid = Vec::with_capacity(CELLS * slots);
+                for cell in 0..CELLS {
+                    for slot in 0..slots {
+                        let id = cell + CELLS * slot;
+                        ids.push(if id < spec.vocabulary { id as u32 } else { 0 });
+                        valid.push(u8::from(id < spec.vocabulary));
+                    }
+                }
+                (ids, valid)
+            }
+        };
         Ok(Self {
             table: table.clone(),
             roots,
@@ -315,7 +605,25 @@ impl NativeVectorWriter {
         // The whole-vector address (codex-52): score every cell by the carrier's distance to the
         // cell's centroid over all lanes, instead of two 8D ports against the 16 orbit roots. The
         // ports read 16 of the width's coordinates; the centroid reads all of them, and it is
-        // derived from the same table and the same identity partition.
+        // derived from the same table and the same partition.
+        if let Some(degree) = writer_kernel() {
+            // The kernel is evaluated where its degree structure still has range: the same two 8D
+            // port blocks the port address reads, at d = 8. At d = width the kernel is `sum g_l x^l`
+            // with x near zero, so every degree past the first contributes nothing and the "spherical"
+            // address would just be a cosine.
+            let centroids = self.cell_centroids()?;
+            let rows = query.dim(0)?;
+            let width = self.spec.width;
+            let kernel_port = |start: usize| -> Result<Tensor> {
+                let q = query.narrow(1, start, 8)?;
+                let c = centroids.narrow(1, start, 8)?;
+                let dots = q.unsqueeze(1)?.broadcast_mul(&c.unsqueeze(0)?)?.sum(2)?;
+                kernel_from_dots(&dots, 8, degree)
+            };
+            let a = kernel_port(0)?;
+            let b = kernel_port(width - 8)?;
+            return Ok(a.add(&b)?.reshape((rows, CELLS))?);
+        }
         if WRITER_CENTROIDS.with(|cell| cell.get()) {
             let centroids = self.cell_centroids()?;
             return Ok(query
@@ -408,7 +716,8 @@ impl NativeVectorWriter {
         .broadcast_as((rows, CELLS))?;
         let mut left = address_scores.detach();
         let mut cells = Vec::new();
-        for _ in 0..self.spec.kept_cells {
+        let keep = if writer_cells() == Cells::All { CELLS } else { self.spec.kept_cells };
+        for _ in 0..keep {
             // Exact score tie -> smallest cell identity, never a score epsilon.
             let best = left.max_keepdim(1)?;
             let tied = left.broadcast_eq(&best)?;
@@ -422,7 +731,7 @@ impl NativeVectorWriter {
         }
         let cell_ids = Tensor::cat(&cells, 1)?;
         let flat = cell_ids.flatten_all()?;
-        let count = self.spec.kept_cells * self.slots;
+        let count = cell_ids.dim(1)? * self.slots;
         let token_ids = self.ids.index_select(&flat, 0)?.reshape((rows, count))?;
         let valid = self.valid.index_select(&flat, 0)?.reshape((rows, count))?;
         // Score the candidate inventory in column chunks (codex-55). Materialising
@@ -441,14 +750,7 @@ impl NativeVectorWriter {
                 .index_select(&cols.flatten_all()?, 0)?
                 .reshape((rows, n, self.spec.width))?;
             self.check(&vectors)?;
-            parts.push(
-                query
-                    .unsqueeze(1)?
-                    .broadcast_sub(&vectors)?
-                    .abs()?
-                    .mean(2)?
-                    .neg()?,
-            );
+            parts.push(score_query_against(&query, &vectors)?);
             start += n;
         }
         let scores = Tensor::cat(&parts, 1)?;

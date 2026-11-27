@@ -153,6 +153,110 @@ pub fn zonal(gamma: f64, gains: &[f64]) -> f64 {
     total
 }
 
+/// The Gegenbauer polynomial `C_l^{(alpha)}(x)`, by its three-term recurrence.
+///
+/// `alpha = 1/2` is the Legendre case: `C_l^{(1/2)} = P_l`. That identity is what makes the time
+/// mixer and the vocabulary readout one piece of mathematics rather than two that resemble each other.
+pub fn gegenbauer(l: usize, alpha: f64, x: f64) -> f64 {
+    if l == 0 {
+        return 1.0;
+    }
+    if l == 1 {
+        return 2.0 * alpha * x;
+    }
+    let (mut c0, mut c1) = (1.0, 2.0 * alpha * x);
+    for k in 1..l {
+        let k = k as f64;
+        let c2 = (2.0 * (k + alpha) * x * c1 - (k + 2.0 * alpha - 1.0) * c0) / (k + 1.0);
+        c0 = c1;
+        c1 = c2;
+    }
+    c1
+}
+
+/// The area of the unit sphere `S^{d-1}`: `2 pi^{d/2} / Gamma(d/2)`, in log space.
+pub fn sphere_area(dimension: usize) -> f64 {
+    let half = dimension as f64 / 2.0;
+    (std::f64::consts::LN_2 + half * PI.ln() - ln_gamma(half)).exp()
+}
+
+/// `ln Gamma(x)` by the Lanczos approximation. `Gamma(x)` itself overflows a f64 well before the
+/// dimensions this module uses (`Gamma(192)` is about 1e355), so the logarithm is the only form that
+/// survives.
+fn ln_gamma(x: f64) -> f64 {
+    const COEFFS: [f64; 9] = [
+        0.999_999_999_999_809_9,
+        676.520_368_121_885_1,
+        -1_259.139_216_722_402_8,
+        771.323_428_777_653_1,
+        -176.615_029_162_140_6,
+        12.507_343_278_686_905,
+        -0.138_571_095_265_720_12,
+        9.984_369_578_019_572e-6,
+        1.505_632_735_149_311_6e-7,
+    ];
+    if x < 0.5 {
+        // Reflection; the callers use d >= 3.
+        return (PI / (PI * x).sin()).ln() - ln_gamma(1.0 - x);
+    }
+    let z = x - 1.0;
+    let t = z + 7.5;
+    let mut a = COEFFS[0];
+    for (i, c) in COEFFS.iter().enumerate().skip(1) {
+        a += c / (z + i as f64);
+    }
+    0.5 * (2.0 * PI).ln() + (z + 0.5) * t.ln() - t + a.ln()
+}
+
+/// The zonal kernel on `S^{d-1}` as a function of the dot product: the addition theorem, which is
+/// exactly what a spherical-harmonic filter reduces to when every coefficient of a degree shares one
+/// gain.
+///
+///     K(u . v) = sum_l gain_l * (2l + d - 2) / ((d - 2) |S^{d-1}|) * C_l^{(d-2)/2}(u . v)
+///
+/// At `dimension = 3` this is [`zonal`] — the mixer's kernel — and a test pins that equality. At
+/// `dimension = width` it is the vocabulary readout's kernel, so one gains vector serves both.
+pub fn zonal_from_dot(dot: f64, dimension: usize, gains: &[f64]) -> f64 {
+    if dimension < 3 {
+        return 0.0;
+    }
+    let d = dimension as f64;
+    let alpha = (d - 2.0) / 2.0;
+    let sphere = sphere_area(dimension);
+    let dot = dot.clamp(-1.0, 1.0);
+    let mut total = 0.0;
+    for (l, gain) in gains.iter().enumerate() {
+        let weight = (2.0 * l as f64 + d - 2.0) / ((d - 2.0) * sphere);
+        total += gain * weight * gegenbauer(l, alpha, dot);
+    }
+    total
+}
+
+/// The same kernel with each degree divided by its value at `dot = 1`, so every term lies in
+/// `[-1, 1]` and the gains mean the same thing at every dimension. This is the form the tensor path
+/// uses: the exact kernel's constants overflow f32 at dimension 384, where `C_l(1)` is about `1e9`.
+///
+/// At `dimension = 3` this is `4 pi` times [`zonal`] — one positive constant, which cannot change a
+/// ranking.
+pub fn zonal_normalised(dot: f64, dimension: usize, gains: &[f64]) -> f64 {
+    if dimension < 3 {
+        return 0.0;
+    }
+    let d = dimension as f64;
+    let alpha = (d - 2.0) / 2.0;
+    let dot = dot.clamp(-1.0, 1.0);
+    let mut total = 0.0;
+    for (l, gain) in gains.iter().enumerate() {
+        let at_one = gegenbauer(l, alpha, 1.0);
+        if at_one == 0.0 {
+            continue;
+        }
+        let weight = (2.0 * l as f64 + d - 2.0) / (d - 2.0);
+        total += gain * weight * gegenbauer(l, alpha, dot) / at_one;
+    }
+    total
+}
+
 /// The dyadic causal filter: lags `1, 2, 4, ... < time`, each weighted by the zonal kernel at the
 /// angular offset that lag stands for (`gamma = 2 pi lag / time`) and by a recency decay.
 ///
@@ -243,6 +347,73 @@ mod tests {
             assert!((legendre(1, x) - x).abs() < 1e-12);
             assert!((legendre(2, x) - (3.0 * x * x - 1.0) / 2.0).abs() < 1e-12);
             assert!((legendre(3, x) - (5.0 * x * x * x - 3.0 * x) / 2.0).abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn gegenbauer_at_one_half_is_legendre() {
+        for x in [-0.83, -0.2, 0.0, 0.45, 0.97] {
+            for l in 0..8 {
+                assert!(
+                    (gegenbauer(l, 0.5, x) - legendre(l, x)).abs() < 1e-10,
+                    "C_{l}^{{(1/2)}}({x}) != P_{l}({x})"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn the_vocabulary_kernel_is_the_time_kernel_at_dimension_three() {
+        // One function: the zonal kernel on S^(d-1). At d = 3 it must be the mixer's kernel exactly,
+        // so the two sides of the model share one recurrence and one gains vector.
+        let gains = [1.0, 0.5, 0.333_333_333, 0.25, 0.2];
+        for dot in [-1.0f64, -0.6, -0.1, 0.0, 0.3, 0.8, 1.0] {
+            let gamma = dot.clamp(-1.0, 1.0).acos();
+            let time = zonal(gamma, &gains);
+            let vocab = zonal_from_dot(dot, 3, &gains);
+            assert!(
+                (time - vocab).abs() < 1e-10,
+                "d=3 disagrees at dot {dot}: {time} vs {vocab}"
+            );
+        }
+    }
+
+    #[test]
+    fn the_normalised_kernel_is_bounded_and_peaks_at_alignment() {
+        // At the dimension the writer's addressing actually uses (its 8D ports), the normalised
+        // kernel is O(1) and decreasing: alignment beats orthogonality at every degree.
+        let gains: Vec<f64> = (0..=4).map(|l| 1.0 / (l as f64 + 1.0)).collect();
+        let near = zonal_normalised(1.0, 8, &gains);
+        let mid = zonal_normalised(0.5, 8, &gains);
+        let far = zonal_normalised(0.0, 8, &gains);
+        assert!(near > mid && mid > far, "{near} {mid} {far}");
+        for dot in [-1.0f64, 0.0, 0.5, 1.0] {
+            let value = zonal_normalised(dot, 8, &gains);
+            assert!(value.abs() < 100.0, "kernel is not bounded at {dot}: {value}");
+        }
+    }
+
+    #[test]
+    fn the_normalised_kernel_is_dimension_light() {
+        // Once each degree is divided by its value at alignment, `C_l^alpha(x)/C_l^alpha(1)` tends to
+        // `x^l` as the dimension grows, so the kernel is a polynomial in the cosine and barely glances
+        // at d. That is what lets one implementation serve S^2 (time) and S^(d-1) (vocabulary).
+        let gains: Vec<f64> = (0..=4).map(|l| 1.0 / (l as f64 + 1.0)).collect();
+        for x in [0.0f64, 0.25, 0.5, 0.9] {
+            let small = zonal_normalised(x, 3, &gains);
+            let large = zonal_normalised(x, 384, &gains);
+            let polynomial: f64 = gains
+                .iter()
+                .enumerate()
+                .map(|(l, g)| g * x.powi(l as i32))
+                .sum();
+            assert!(
+                (large - polynomial).abs() < 0.05 * polynomial.abs().max(1e-6),
+                "d=384 should approach the polynomial at x={x}: {large} vs {polynomial}"
+            );
+            // The per-degree weight `(2l+d-2)/(d-2)` differs with d (3 at d=3, 1.005 at d=384), so
+            // the two agree in shape, not in scalar: the ranking they induce is the same one.
+            assert!(small > 0.0 && large > 0.0, "kernel should stay positive at x={x}");
         }
     }
 
