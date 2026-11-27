@@ -9688,3 +9688,163 @@ Reading:
   D87, about a minute, and no build. It can only reach job's misses. Home's
   exact set, where the nearer tokens stand in the wrong statement, is the
   third case, which points to TRAIN wording variety.
+
+## The W 64 count: plan and expectations (2026-11-27)
+
+After the owner's "Plan W 64 count", following row 174. Written and
+committed before any count on wick.
+
+Row 174 found that on 158 of job's 168 misses with an answer, job's
+statement holds no token standing at least twice as near 2997 as 2097
+within 16 places. This count asks one thing: does a wider window, 64
+places each side, bring job's statement tokens nearer the job name?
+
+**No build.** It is a new pass over the D87 TRAIN stream with the existing
+binary.
+- `kin-probe count` on wick (`target/release/kin-probe`, sha256
+  `e54b92a2d83ddb6503ab525ea425b33f4bf1da4ab2c33047b16b31e494c69a01`, as
+  row 172). The run stops if the hash differs. The binary has no window
+  limit: each stand of a span reads the places from W before it to W after
+  it, cut at the stream's ends.
+- The stream is wick's `data/src/train.tokens.u16`, as row 172. It is only
+  read, and nothing leaves wick.
+- The ids are row 172's (`runs/c447/kind87/ids.json`): 31 question tokens
+  as spans and 258 statement tokens as words.
+- Row 172's W 16 took 43 s at 8.17 GB peak. wick has about 35 GB free, and
+  its GPU is in use by another job and is not touched.
+- It is a host count, not a model read and not a milestone count. The
+  count's instrument limits are row 172's: the header adds 32 words, a
+  window crosses record boundaries, and a stand counts a word once. A
+  window of 64 crosses more boundaries than 16.
+
+The reads over the W 64 count, both unchanged programs:
+- **Main:** row 174's contrast read (`kindcon.jq`, fe8a9ba778c6): near
+  at least 100 and contrast at least 2, with the over 1 and at least 4
+  variants and nq (row 173's name pairs over chance, now at W 64).
+- **Also reported:** row 172's pair read (`kind87read.jq`, a2e1c6560899),
+  q4, other, strict, at W 64.
+- Both on blind s and blind same, each on row 161's 313 missed and 199
+  exact. The value read, bnone and right are row 167's.
+
+Why the contrast may flatten at a wider window: a token with no tie to
+either name stands near each about in proportion to the window, so its
+contrast tends to 1 as the window grows. A token with a real tie keeps a
+contrast over 1, but each near count gains more untied stands. So a wider
+window may give job's statement more tokens with near at least 100, and
+fewer of them at twice.
+
+The count control (`kind64cmp.jq`), against row 172's W 16 count:
+- Same stream length, ids and stands.
+- Every near at W 64 is at least its near at W 16, since every place within
+  16 is within 64.
+- No near passes its span's stands, since a stand counts a word once.
+- If any of these is false, the run stops before any read.
+
+```
+# claude-447: the W 64 count against row 172's W 16 count ($a, $b: two `kin-probe count` reports). Same stream, ids and stands; a span's near can only grow with the window, since every place within 16 is within 64; and no near passes its span's stands, since a stand counts a word once. Counts only.
+$a[0] as $x | $b[0] as $y
+| {window: [$x.window, $y.window],
+   same_ids: ($x.tokens == $y.tokens and $x.words == $y.words and $x.spans == $y.spans
+              and $x.word_stands == $y.word_stands and $x.span_stands == $y.span_stands),
+   grows: ([range(0; $x.near | length) as $i | range(0; $x.near[$i] | length) as $j
+            | $y.near[$i][$j] >= $x.near[$i][$j]] | all),
+   capped: ([range(0; $y.near | length) as $i | $y.near[$i][] <= $y.span_stands[$i]] | all),
+   grew: ([range(0; $x.near | length) as $i | range(0; $x.near[$i] | length) as $j
+           | select($y.near[$i][$j] > $x.near[$i][$j])] | length),
+   cells: ([$x.near[][]] | length)}
+| . + {ok: (.window == [16, 64] and .same_ids and .grows and .capped)}
+```
+
+The decision numbers (`kind64-sum.jq`), from the main read's two outputs on
+blind s:
+
+```
+# claude-447: the W 64 count's decision numbers, from the contrast read's two outputs on blind s ($m: row 161's 313 missed; $e: the 199 exact). The main read is kindcon.jq's main (contrast at least 2, near at least 100). Job's misses with an answer: job prompts the main read does not pick right, where an answer is in reach; "holds none": the asked statement holds no counting token there. Counts only.
+($m[0]) as $M | ($e[0]) as $E
+| ($M.per_prompt | map(select(.g == "job" and .main.pick != "one, right" and .asked != null))) as $jm
+| {window: $M.window, prompts: $M.prompts, exact_prompts: $E.prompts,
+   picked: ($M.main.pick["one, right"] // 0), none: ($M.main.pick.none // 0),
+   a: ($M.main.cat.a // 0), o: ($M.main.cat.o // 0),
+   job_orders: [($M.main.a_by_order["job forward"] // 0), ($M.main.a_by_order["job reverse"] // 0)],
+   exact_picked: ($E.main.pick["one, right"] // 0), exact_a: ($E.main.cat.a // 0),
+   job_misses_with_answer: ($jm | length),
+   job_asked_holds_none: ($jm | map(select(.ask_best == null)) | length)}
+| . + {bar: (.a >= 200 and .o <= 30 and .exact_a >= 120
+             and ((.job_orders | add) < 50 or ((.job_orders | min) * 2 >= (.job_orders | max))))}
+| . + {rule: (if .bar then 1 elif .job_asked_holds_none * 2 <= .job_misses_with_answer then 2 else 3 end)}
+```
+
+Checked before this commit:
+- `kind64cmp.jq` on hand-built counts: a count that grows passes. A near
+  that falls, a near above its span's stands, a changed stand, and a W 16
+  count read as W 64 each fail.
+- `kind64-sum.jq` on row 174's W 16 and W 4 outputs on wick gives row 174's
+  numbers exactly. At W 16: 139 picked, none 92, a 116, o 78, orders 36
+  and 37, exact a 53, and 158 of job's 168 misses with an answer holding
+  none, which is rule 3 under this plan's rules. At W 4: 120 picked, a 103,
+  o 130, exact a 84, and 108 of 177, also rule 3.
+- On hand-built outputs: the bar passes at its edges (a 200, o 30, orders
+  40 and 20, exact a 120). It fails at o 31 or orders 40 and 19. Rule 2
+  fires at exactly half holding none, and rule 3 above half.
+
+The run (`kind64-run.sh`, 649cf680a944, written to wick after this
+commit):
+1. Stops if `runs/c447/kind64` exists or an earlier output is missing.
+   Checks the binary's hash. Copies the programs and itself into the
+   folder and hashes every input.
+2. Counts row 172's nine-token stream at W 1 and W 64. It stops unless
+   these give `[9,[4,1],[3],[[2,1]]]` (row 172's) and `[9,[4,1],[3],[[3,3]]]`
+   (at W 64 every stand of 5 has both words in reach).
+3. Counts D87 at W 64 with row 172's ids, with time and peak memory.
+4. Runs the count control, and stops if it is false.
+5. Reads blind s and blind same on the 313 and the 199 with both programs.
+   On each, checks that bnone and right repeat row 173 prompt by prompt.
+6. Writes `decision.json` from the main read on blind s.
+
+If a control is false anywhere, nothing else is quoted.
+
+Guesses, before the count:
+1. The instrument holds: both fixtures, the count control, bnone and right
+   on all four outputs, every error file empty, name absent 0, no id
+   missing in the pair read (9/10).
+2. The W 64 count takes under 3 minutes at under 9 GB peak (8/10).
+3. Ids 0 and 1 stand between two thirds and one and a half times as near
+   job as home (tenths 6 to 15) (8/10).
+4. 440 stays at least 4 times nearer job than home (7/10).
+5. The main read picks the asked statement on more than W 16's 139 of 313
+   (4/10).
+6. It takes the answer on fewer than 200 of 313 (9/10).
+7. On the 199 exact it takes the answer at most W 16's 53 times (6/10).
+8. The asked statement holds no counting token on more than half of job's
+   misses with an answer, which is rule 3 (6/10).
+9. Job's orders within two to one wherever job's answer count is at least
+   50 (8/10).
+10. Row 172's pair read at W 64 picks the asked statement on fewer than its
+    W 16's 201 (6/10).
+
+Decision rules, judged on the main read at W 64 on blind s, from
+`decision.json`:
+1. **Bar:** at least 200 answers of 313 with o at most 30. Job's orders
+   within two to one where job's answers number at least 50. At least 120
+   answers on the 199 exact.
+   - Next: plan the blind q and qs counts (a new count of their ids with
+     the existing binary), then a build plan.
+2. **No bar, job reached:** the asked statement holds a counting token on
+   at least half of job's misses with an answer. The window reaches job's
+   statement, and the read still loses to the other statement's tokens.
+   - Next: plan TRAIN wording variety. That is a build, so the owner's word
+     comes first. The plan names the tokens that win wrong picks at W 16
+     and W 64.
+3. **Otherwise:** a wider window does not bring job's statement nearer the
+   job name.
+   - Next: plan TRAIN wording variety, a build, with the owner's word
+     first.
+   - The D87 name contrast closes at this configuration: these ids, the q4
+     naming token, and windows of 4, 16 and 64. That closes the
+     configuration, not the mechanism.
+- Home's exact set is rule 3's situation of row 174 in any case. Rules 2
+  and 3 both lead to a TRAIN plan. They differ in what that plan must
+  meet, and in whether this line closes.
+- A variant (over 1, at least 4) or row 172's pair read that passes where
+  the main read does not is named as a candidate for the next plan's
+  sheet, never as this count's result.
