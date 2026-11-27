@@ -5101,3 +5101,52 @@ and 276: no departure from the reference, and every train walk has the
 reader's history at every place. The places read by a pointer or the
 copy read are the same as under `carry`: places 5 and 19 of 275, 14
 and 17 of 283.
+
+## The carry rules on the second TRAIN seed: plan and expectations (2026-11-27)
+
+After the owner's "Run seed 2". Written and committed before any save,
+train or read on wick. No source change, no build.
+
+Negatives first:
+
+- Nothing is measured.
+- Only the TRAIN stream's seed changes (`data/m2fmt-s2`, as row 145's
+  seed-2 run). Panels, tokenizer and trunk key are seed 1's, and the
+  read choices were picked on seed 1 against these panels, read many
+  times.
+- The byte counts between readers include the saved choice word; which
+  rows differ is not read.
+- Development panels, same-lab work. No bar.
+
+Plan, wick 4090, a new folder under `runs/c447` (named after listing
+it), `conjunction-probe-v114` 952923480247 as built, TRAIN stream
+`data/m2fmt-s2`, trunk key `data/seed1-trunk-key.json`:
+
+- A host save of the in-order `n2rf1` reader on seed 2, to check it is
+  still `87d0f929e5ec` (row 145, built by v106).
+- Four arms: `n2rf1-readfree4`, `n2rf1-readfree4-carry`,
+  `n2rf1-readfree4-carryheld` and the in-order `n2rf1-carryheld`. Each
+  is a host save, `reader-gpu-train` against it, and `reader-gpu` of
+  the GPU-written file on the fifteen panels.
+- `cmp -l` byte counts between the three order-free files, and between
+  the in-order file and `n2rf1-carryheld`.
+- Host `slot-trace` of the `readfree4` reader on m2-reply512, to name
+  by number the prompts it loses, if any.
+
+Expectations, my guesses:
+
+1. The in-order host save is `87d0f929e5ec` (9 in 10).
+2. For all four arms the GPU-written reader is the host file, the same
+   on a second run, and the GPU read equals the host read on all sixty
+   readings (8 in 10).
+3. `readfree4` is below 512 on m2-reply512 on seed 2 (6 in 10).
+4. `readfree4,carry` and `readfree4,carryheld` give the same count on
+   every panel (7 in 10).
+5. `readfree4,carryheld` gives seed 2's in-order counts on every panel:
+   512 on m2-reply512 and the same and stated panels, blind s 199,
+   third s 382, blind q 60, blind qs 9, third q 16, third qs 1, and 0
+   on swapped and untold (5 in 10).
+6. `n2rf1-carryheld` keeps every in-order count of seed 2 (8 in 10).
+
+If 1 fails, v114 moved a seed-2 reader it should not have, and nothing
+else here is read.
