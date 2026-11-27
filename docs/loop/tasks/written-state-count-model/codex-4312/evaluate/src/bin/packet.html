@@ -38,6 +38,10 @@ function render(){
   get('pair').replaceChildren();
   r.replies.forEach((resp,j)=>{
     const side=j?'right':'left', b=element('article',''), h=element('h3',j?'Right reply':'Left reply'), c=element('div',resp.text||'(empty reply)');c.className='content';
+    if(resp.text && !resp.text.trim()){
+      const marks=[...resp.text].reduce((out,ch)=>{const name=ch===' '?'space':ch==='\n'?'line break':ch==='\t'?'tab':'other whitespace';out[name]=(out[name]||0)+1;return out},{});
+      c.textContent='Whitespace only ('+Object.entries(marks).map(([name,n])=>n+' '+name+(n===1?'':'s')).join(', ')+').';
+    }
     const label=element('label','Rating '),s=element('select','');
     for(const [v,t] of [['','Choose'],['0','0 · Unusable'],['1','1 · Partial'],['2','2 · Useful'],['X','Cannot judge']]){const opt=element('option',t);opt.value=v;s.append(opt)}
     s.value=a[side]||'';s.onchange=()=>{a[side]=s.value;persist()};label.append(s);
