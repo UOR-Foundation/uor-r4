@@ -8935,3 +8935,244 @@ Reading:
   pairs outrank the deciding ones where the read goes wrong, by kind: a
   value, a name piece, a question function token. It comes before any read
   is changed.
+
+## The outranking count: plan and expectations (2026-11-27)
+
+After the owner's "Plan outranking count", following row 172. Written and
+committed before any count on wick.
+
+Row 172's main read picks the asked statement on 201 of blind s's 313 and
+the other statement on 112. Pairs far over chance decide it, not the
+question's naming token. This count asks two things on those 112:
+- what kind of pair wins;
+- whether the asked statement holds a counting pair with the naming token
+  at all.
+
+It then repeats the read with each kind of pair left out.
+
+**No new pass over D87, no build.**
+- It is jq over row 172's W 16 count report
+  (`runs/c447/kind87/count-w16.json`) on wick, with the panels, key and sets
+  row 172 read.
+- It is not a model read and not a milestone count.
+
+Each counting pair of the main read gets two kinds (`kindout.jq`).
+
+The question token's kind:
+- **name:** it is the group's naming token, from row 171: 2997 for job,
+  2097 for home.
+- **other:** any other question token.
+
+The statement token's kind, the first that holds:
+- **question:** it also stands among this prompt's q4 tokens, as 714 does
+  in (652, 714).
+- **value:** its trunk class (key blocks 0, 1 and 3) is the class of a
+  value of another item in the panel, in either group.
+  - This is the class set the value read uses, widened to both groups.
+  - The prompt's own values fall here when they share a class with another
+    item's value.
+- **wording:** it stands in region A or B of at least half the panel's
+  bases. The number of bases is counted from the ids, not assumed.
+- **base:** the rest. A name piece would fall here, but no token is
+  decoded, so "base" is as near as a count can name it.
+
+What is counted, on the main read (q4, other pairs, W 16, strict):
+- On each wrong pick:
+  - the winning pair's kinds and times chance;
+  - the asked region's best counting pair and its kinds;
+  - whether the asked region holds a counting name pair, and whether the
+    other region does;
+  - whether the winner's statement token is one of the panel's values.
+- On each right pick: the winner's kinds, and whether the asked region
+  holds a counting name pair.
+- The read repeated with pairs left out:
+  - **Read-time:** -q (question kind), -v (value), -qv (both) and -w
+    (wording). These use only the prompt, the panel's prompts, and other
+    items' value classes as the value read itself does.
+  - **Diagnostics:** -b (base), and nq (name pairs only, both regions).
+  - Each reports picks, the value taken (a, o), and job's answers by order.
+
+The run (`kindout-run.sh`, written to wick after this commit):
+1. Hashes every input.
+2. Reads blind s and blind same, each on row 171's 313 missed and 199 exact.
+3. On each output, checks that the main read repeats row 172's q4-other
+   read prompt by prompt: the pick, the value taken and the deciding pair.
+   It also checks that bnone and right repeat.
+
+If that control is false anywhere, nothing else is quoted.
+
+```
+# claude-447: which pairs outrank the asked statement's pairs in row 172's read, by kind. Row 172's main read (q4, other-word pairs, $cnt a `kin-probe count` report), repeated per prompt, with each counting pair given two kinds. The question token's: "name" if it is the group's naming token ($naming; the run passes row 171's 2997 job, 2097 home), else "other". The statement token's, first that holds: "question" (it also stands among the prompt's q4 tokens), "value" (its trunk class, blocks 0 1 3, is the class of a value of another item, either group), "wording" (it stands in region A or B of at least half the panel's bases), "base" (the rest; names fall here). The read is then repeated with pairs left out by kind: -q, -v, -qv, -w (read-time: the prompt, the panel's prompts and other items' value classes, as the value read itself uses), -b and nq (only name pairs; diagnostics). For each prompt $ix of one panel (input). Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | ($least|tonumber) as $lst | [0, 1, 3] as $c
+| $cnt[0] as $k | $k.tokens as $N | (2 * $k.window) as $W2
+| ($k.spans | to_entries | map({key: (.value[0]|tostring), value: .key}) | from_entries) as $sidx
+| ($k.words | to_entries | map({key: (.value|tostring), value: .key}) | from_entries) as $widx
+| def blocks($tok; $bs): reduce $bs[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def ckey($tok): blocks($tok; $c);
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def base($id): $id | split("-") | .[0:-4] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  def geo:
+    (.prompt + .reference[0:3]) as $t | (.prompt|length) as $start | ($start - 4) as $a | .reference[3] as $w
+    | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $st
+    | ([$st[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+         | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+    | {t: $t, st: $st, ans: $ans, b: base(.id),
+       A: [$t[range(0; $st[0])]], B: [$t[range($st[0] + 1; $st[1])]],
+       Q: ([range($a - 4; $start + 3) as $j | select($j != $a and $t[$j] != $t[$a]) | $t[$j]] | unique)};
+  def pairof($q; $s): ($sidx[$q|tostring]) as $si | ($widx[$s|tostring]) as $wi
+    | if $si == null or $wi == null then empty
+      else {k: "\($q) \($s)", q: $q, s: $s, n: $k.near[$si][$wi], sq: $k.span_stands[$si], ss: $k.word_stands[$wi], same: ($q == $s)} end;
+  def counts: .sq > 0 and .ss > 0 and .n >= $lst and (.n * $N) > (.sq * .ss * $W2);
+  def over($x; $y): ($x.n * $y.sq * $y.ss) > ($y.n * $x.sq * $x.ss);
+  def best(f): reduce f as $x (null; if . == null or over($x; .) then $x else . end);
+  def tenths: (.n * $N * 10 / (.sq * .ss * $W2)) | floor;
+  def choose($r; $ps):
+    best($ps[] | select(.side == "A")) as $ba | best($ps[] | select(.side == "B")) as $bb
+    | if $ba == null and $bb == null then {picked: [], by: null}
+      elif $bb == null then {picked: [$r.st[0]], by: $ba}
+      elif $ba == null then {picked: [$r.st[1]], by: $bb}
+      elif over($ba; $bb) then {picked: [$r.st[0]], by: $ba}
+      elif over($bb; $ba) then {picked: [$r.st[1]], by: $bb}
+      else {picked: $r.st, by: null} end;
+  def plabel($r; $picked):
+    if ($picked|length) == 0 then "none" elif ($picked|length) > 1 then "both"
+    elif $r.ans != null and $picked[0] == $r.ans.s then "one, right" else "one, wrong" end;
+  def brief: if . == null then null else {k, qk, sk, tenths: tenths} end;
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| ($panel | map(geo)) as $G
+| ($G | map(.b) | unique | length) as $nb
+| ($G | group_by(.b) | map(map(.A + .B) | add | unique) | add | group_by(.)
+   | map(select(length * 2 >= $nb) | {(.[0]|tostring): true}) | (add // {})) as $wording
+| [$ix[0][] as $i | $panel[$i] as $row | $G[$i] as $r
+   | $r.t as $t | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it | $id[-1] as $g
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | $r.ans as $ans
+   | ([$vals[] | select(.g == $g and .item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $has
+   | ([$vals[] | select(.item != $it) | .v | ckey(.)] | map({(tostring): true}) | add) as $hasall
+   | ($r.Q | map({(tostring): true}) | (add // {})) as $inq
+   | [$t[] | ckey(.)] as $tk
+   | def take($ss):
+       ([$ss[] as $s
+          | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+          | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+       | if $ch == null then "none" else $t[$ch.k] as $tok
+         | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+           elif $isval[$tok|tostring] then "v" else "w" end end;
+     def read($pp): {pick: plabel($r; $pp.picked), cat: (if ($pp.picked|length) == 1 then take($pp.picked) else "none" end)};
+     (if $ans == null then null elif $ans.s == $r.st[0] then "A" else "B" end) as $asked
+     | ($r.A | unique) as $ua | ($r.B | unique) as $ub
+     | ([$r.Q[] as $q | ($ua - $ub)[] as $s | pairof($q; $s) | . + {side: "A"}]
+        + [$r.Q[] as $q | ($ub - $ua)[] as $s | pairof($q; $s) | . + {side: "B"}])
+     | map(select(counts and (.same | not))
+           | . + {qk: (if .q == $naming[$g] then "name" else "other" end),
+                  sk: (if $inq[.s|tostring] then "question" elif $hasall[ckey(.s)|tostring] then "value"
+                       elif $wording[.s|tostring] then "wording" else "base" end),
+                  isval: ($isval[.s|tostring] // false)}) as $ps
+     | choose($r; $ps) as $main
+     | {i: $i, g: $g, o: $id[-2], asked: $asked,
+        bnone: take($r.st), right: (if $ans == null then "none" else take([$ans.s]) end),
+        main: (read($main) + {by: ($main.by | brief), win_isval: (if $main.by == null then null else $main.by.isval end)}),
+        ask_best: (best($ps[] | select(.side == $asked)) | brief),
+        name_asked: (best($ps[] | select(.side == $asked and .qk == "name")) | brief),
+        name_other: (best($ps[] | select(.side != $asked and .qk == "name")) | brief),
+        drop: {"-q": read(choose($r; $ps | map(select(.sk != "question")))),
+               "-v": read(choose($r; $ps | map(select(.sk != "value")))),
+               "-qv": read(choose($r; $ps | map(select(.sk != "question" and .sk != "value")))),
+               "-w": read(choose($r; $ps | map(select(.sk != "wording")))),
+               "-b": read(choose($r; $ps | map(select(.sk != "base")))),
+               "nq": read(choose($r; $ps | map(select(.qk == "name"))))}}]
+| . as $pp
+| def sumread(f): {pick: tally(f | .pick), cat: tally(f | .cat),
+                   a_by_order: (map(select((f | .cat) == "a")) | tally("\(.g) \(.o)"))};
+  def kinds(f): tally(f | if . == null then "no pair" else "\(.qk) \(.sk)" end);
+  ($pp | map(select(.main.pick == "one, wrong"))) as $wrong
+  | ($pp | map(select(.main.pick == "one, right"))) as $right
+  | {prompts: length, bases: $nb, wording_tokens: ($wording | length), tokens: $N, window: $k.window, least: $lst,
+     by_group: tally(.g), asked: tally(.asked),
+     bnone: tally(.bnone), right: tally(.right),
+     main: sumread(.main),
+     drop: (["-q", "-v", "-qv", "-w", "-b", "nq"] | map(. as $d | {key: $d, value: ($pp | sumread(.drop[$d]))}) | from_entries),
+     wrong: {n: ($wrong | length), winner: ($wrong | kinds(.main.by)), win_isval: ($wrong | tally(.main.win_isval)),
+             asked_best: ($wrong | kinds(.ask_best)),
+             name_asked: ($wrong | tally(if .name_asked == null then "no" else "yes" end)),
+             name_other: ($wrong | tally(if .name_other == null then "no" else "yes" end)),
+             top: ($wrong | map("\(.g) \(.main.by.k) \(.main.by.qk) \(.main.by.sk) \(.main.by.tenths)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:10]),
+             asked_top: ($wrong | map(select(.ask_best != null) | "\(.g) \(.ask_best.k) \(.ask_best.qk) \(.ask_best.sk) \(.ask_best.tenths)") | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | .[0:10])},
+     right_win: {n: ($right | length), winner: ($right | kinds(.main.by)),
+                 name_asked: ($right | tally(if .name_asked == null then "no" else "yes" end))},
+     per_prompt: $pp}
+```
+
+Checked before this plan, on row 171's hand-built panels, with synthetic
+count reports. In those panels every region word stands in every base, so
+the values are "value" and the rest "wording".
+- **Deciding name pairs at ten times chance** ((46, 30) job, (47, 31)
+  home, naming tokens 46 and 47). Right on 16 of 16, and the winner's kind
+  is "name wording". -w leaves no pair, so it picks none on 16.
+- **A rare pair at 281 times chance** (row 172's second test, floor 30).
+  Home is wrong on 8. The winner is "other wording", and the asked region's
+  best is the name pair, so a name pair is present on all 8 wrong picks.
+- **Misleading pairs at ten times chance on the grammar panel**, (30, 21)
+  and (31, 20), naming 30 and 31. Wrong on 16, the winner is "name
+  wording", and the asked region holds no counting pair.
+- **An exact tie** gives both on 8.
+- **The grammar panel with (5, 30) at 100 times chance and (8, 10) at 10**
+  (naming 30 and 31, not in this count):
+  - On job, 30 stands in the question, so the winner is "other question"
+    and right. On home the same token is not in the question, so it is
+    "other wording" and wrong. 10 is "value".
+  - -q: right 4, wrong 12. -w: right 12, wrong 4. -qv: none on the 8 job
+    prompts. nq: none on 16.
+  - These follow from which statement holds 10 in each swap.
+- The control comparison holds on all five tests (16 of 16 each). It fails
+  when one pick is changed by hand.
+
+Expectations, my guesses:
+
+1. Instrument: the control holds on all four outputs, and every jq error
+   file is empty. bnone and right are 127, 116 and 235, 19 on blind s's
+   313. The main read gives 201 picks, 162 a and 102 o there, and 66 a on
+   the 199 exact. If any fails, nothing else is quoted (9 in 10).
+2. On blind s's 112 wrong picks, the winner's statement token is question
+   or value kind on at least half (5 in 10).
+3. -q takes the answer on at least 20 more of the 313 than the main read's
+   162 (4 in 10).
+4. No read-time drop takes the answer on at least 200 of the 313 with o at
+   most 30 (8 in 10).
+5. The asked region holds a counting name pair on at least half of the 112
+   wrong picks (6 in 10).
+6. Token 1, in (617, 1), is wording (7 in 10).
+7. Of the prompts nq picks one statement on, it picks the asked one on at
+   most six in ten (6 in 10).
+8. On the 199 exact, -w takes the answer on more than the main read's 66
+   (6 in 10).
+
+What the count decides, judged on blind s (the 313 and the 199 exact):
+- **A read-time drop (-q, -v, -qv or -w) passes row 172's bar.** That is:
+  the answer on at least 200 of the 313, o at most 30, job's orders within
+  two to one, and at least 120 of the 199 exact.
+  - Then one kind of pair, tied in D87 for other reasons, is what misleads
+    the read.
+  - Next is a plan to replay that drop on blind q and blind qs. Their ids
+    need a new count with the existing binary, so the plan comes first.
+- **Otherwise, the asked region holds a counting name pair on at least half
+  of the 112 wrong picks.**
+  - Then D87 holds the naming link but ranks it under other pairs.
+  - Next is a plan for a contrast read from the same count report, with no
+    new pass over D87. It would score a pair against the same statement
+    token's nearness to the other group's naming token, so a token near
+    both names counts for neither.
+- **Otherwise.**
+  - Then on most wrong picks D87 gives the naming token no counting pair in
+    the asked statement at all.
+  - The link must come from TRAIN in the panel's format. Next is a plan for
+    TRAIN wording variety, which is a build: plan first, then the owner's
+    word.
+- A diagnostic drop (-b or nq) that passes is named as a candidate for the
+  next plan's sheet, never as this count's result.
