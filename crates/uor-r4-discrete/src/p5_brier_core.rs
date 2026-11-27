@@ -542,6 +542,12 @@ fn recompute_d11_snapshot_sha256(
             "UORLUT01 discrete stages differ from context BinderPlan",
         ));
     }
+    if typed.shape.read_position != 0 {
+        return Err(invalid(format!(
+            "UORLUT01 non-Pick rewrite requires read_position == 0, got {}",
+            typed.shape.read_position
+        )));
+    }
     let read_spec = match (
         typed.shape.read_mode.as_str(),
         typed.shape.read_kept,
@@ -722,8 +728,8 @@ pub fn rewrite_uorlut01_s1(base_bytes: &[u8], state: &P5S1State) -> Result<Vec<u
     }
 
     let header_json = if header.get("source").is_some() {
-        let mut typed: crate::d11_export::DiscreteLutHeader =
-            serde_json::from_value(header).map_err(|e| invalid(format!("UORLUT01 header: {e}")))?;
+        let typed: crate::d11_export::DiscreteLutHeader = serde_json::from_value(header.clone())
+            .map_err(|e| invalid(format!("UORLUT01 header: {e}")))?;
         let new_snap_sha = recompute_d11_snapshot_sha256(
             &typed,
             &sections,
@@ -732,9 +738,22 @@ pub fn rewrite_uorlut01_s1(base_bytes: &[u8], state: &P5S1State) -> Result<Vec<u
             &new_cells,
             state.epoch,
         )?;
-        typed.shape.epoch = state.epoch;
-        typed.source.snapshot_sha256 = new_snap_sha;
-        serde_json::to_vec(&typed).map_err(|e| invalid(e.to_string()))?
+        // Mutate `header` JSON in place so optional top-level fields such as
+        // `tokenizer_sha256` are preserved verbatim alongside updated `epoch` and `snapshot_sha256`.
+        let shape_obj = header
+            .get_mut("shape")
+            .and_then(|v| v.as_object_mut())
+            .ok_or_else(|| invalid("UORLUT01 missing shape object"))?;
+        shape_obj.insert("epoch".to_owned(), serde_json::json!(state.epoch));
+        let source_obj = header
+            .get_mut("source")
+            .and_then(|v| v.as_object_mut())
+            .ok_or_else(|| invalid("UORLUT01 missing source object"))?;
+        source_obj.insert(
+            "snapshot_sha256".to_owned(),
+            serde_json::json!(new_snap_sha),
+        );
+        serde_json::to_vec(&header).map_err(|e| invalid(e.to_string()))?
     } else {
         let shape_obj = header
             .get_mut("shape")
@@ -2045,5 +2064,133 @@ mod tests {
             let rec = p5_step_control_cpu(mode, &mut st, &batch, 8, 0, &mut rng).unwrap();
             assert_eq!(rec.committed_loss, batch_brier_q32(&st, &batch).unwrap());
         }
+    }
+
+    #[test]
+    fn rewritten_19_table_trunk_preserves_tokenizer_sha_and_refuses_bad_read_position() {
+        use crate::metadata::BinderPlan;
+        use crate::snapshot::Snapshot;
+        use crate::trunk::{
+            build_trunk_norm_frames, build_trunk_step_table, export_trunk_d11, import_trunk_d11,
+            TrunkTables, TrunkTrainRow, KEPT_CELLS_DEFAULT, TRUNK_BLOCKS,
+        };
+        use crate::{ObjectivePolicy, ReadInitialization, ReadSpec, Spec, SCHEMA};
+
+        let spec = Spec {
+            vocabulary: P5_VOCAB as u32,
+            blocks: TRUNK_BLOCKS as u32,
+            context: 6,
+            kept_cells: KEPT_CELLS_DEFAULT as u32,
+        };
+        let stages = BinderPlan::new(spec.context as usize).unwrap().stages() as u32;
+        let read_spec = ReadSpec::Relation { kept: 8, sweeps: 1 };
+        let gate_len = read_spec.gate_count(spec.blocks, stages).unwrap() as usize;
+        let init_state = P5S1State::reseeded(P5_VOCAB, TRUNK_BLOCKS, 4390, [0; 32]).unwrap();
+        let snap = Snapshot {
+            schema: SCHEMA.to_owned(),
+            spec,
+            read_spec,
+            objective_policy: ObjectivePolicy::NearestAddressMarginV1,
+            read_initialization: ReadInitialization::ActiveLeafV1,
+            normalization_mode:
+                crate::normalization_mechanism::NormalizationMode::ScaleMatchedSnapV1,
+            position: None,
+            address_metric: crate::address_cells::AddressMetric::OuterL1V1,
+            seed: 1,
+            epoch: 5,
+            table: init_state.to_discrete_table().unwrap(),
+            routes: vec![u32::from(geometry::IDENTITY); (spec.blocks * stages) as usize],
+            gates: vec![0i32; gate_len],
+            operator_kappa: geometry::OPERATOR_KAPPA.to_owned(),
+            composition_kappa: geometry::COMPOSITION_KAPPA.to_owned(),
+            kernel_sha256: "11".repeat(32),
+            source_sha256: "22".repeat(32),
+            geometry_sha256: "33".repeat(32),
+        };
+        let step_table = build_trunk_step_table(spec.blocks, 0).unwrap();
+        let norm_frames = build_trunk_norm_frames(spec.blocks, 0).unwrap();
+        let train = vec![
+            TrunkTrainRow {
+                read_code: 100,
+                rec_code: 7,
+                rec_shuf_code: 7,
+                rec_unit_code: 7,
+                query_token: 9,
+                target_token: 2777,
+            },
+            TrunkTrainRow {
+                read_code: 200,
+                rec_code: 20,
+                rec_shuf_code: 20,
+                rec_unit_code: 20,
+                query_token: 9,
+                target_token: 50,
+            },
+        ];
+        let tables = TrunkTables::build(&train).unwrap();
+        let base_trunk = export_trunk_d11(&snap, &step_table, &norm_frames, &tables).unwrap();
+
+        // Inject top-level `tokenizer_sha256` (as supported by `IntegerDiscreteModel`) and re-pad.
+        let tok_sha = "aa".repeat(32);
+        let (mut hdr, data_start) = parse_uorlut01_header(&base_trunk).unwrap();
+        hdr.as_object_mut()
+            .unwrap()
+            .insert("tokenizer_sha256".to_owned(), serde_json::json!(tok_sha));
+        let rebuild = |h: &serde_json::Value, payload: &[u8]| -> Vec<u8> {
+            let hb = serde_json::to_vec(h).unwrap();
+            let mut out = Vec::new();
+            out.extend_from_slice(UORLUT01_MAGIC);
+            out.extend_from_slice(&(hb.len() as u64).to_le_bytes());
+            out.extend_from_slice(&hb);
+            let pad = (UORLUT01_ALIGN - out.len() % UORLUT01_ALIGN) % UORLUT01_ALIGN;
+            out.resize(out.len() + pad, 0);
+            out.extend_from_slice(payload);
+            out
+        };
+        let base_with_tok = rebuild(&hdr, &base_trunk[data_start..]);
+
+        let mut s1 = extract_s1_from_uorlut01(&base_with_tok).unwrap();
+        assert_eq!(s1.epoch, 5);
+        let (move_root, _) = p5_orbit_tables();
+        for c in 0..32usize {
+            s1.roots[c] = move_root[usize::from(s1.roots[c])][(c % 15) + 1];
+        }
+        s1.epoch = 42;
+        let updated = rewrite_uorlut01_s1(&base_with_tok, &s1).unwrap();
+
+        // 1. 19-table trunk round-trip (`import_trunk_d11`) verifies epoch, snapshot_sha256,
+        //    and all 15 non-S1 trunk sections.
+        let (restored_snap, restored_steps, restored_norms, restored_tables) =
+            import_trunk_d11(&updated).unwrap();
+        assert_eq!(restored_snap.epoch, 42);
+        assert_eq!(restored_snap.table, s1.to_discrete_table().unwrap());
+        assert_eq!(restored_steps, step_table);
+        assert_eq!(restored_norms, norm_frames);
+        assert_eq!(restored_tables, tables);
+
+        // 2. Integer serving loader preserves `tokenizer_sha256`, `cells`, `packed_codebook_roots`,
+        //    and `identity_pick_inventory` token_blocks bit-for-bit.
+        let served =
+            uor_r4_integer::discrete_d11::IntegerDiscreteModel::from_bytes(&updated).unwrap();
+        assert_eq!(served.tokenizer_sha256(), Some(tok_sha.as_str()));
+        assert_eq!(served.cells(), s1.derive_cells().unwrap().as_slice());
+        let expected_packed: Vec<u32> = (0..P5_VOCAB)
+            .map(|tok| {
+                let base = tok * TRUNK_BLOCKS;
+                u32::from(s1.roots[base])
+                    | (u32::from(s1.roots[base + 1]) << 4)
+                    | (u32::from(s1.roots[base + 2]) << 8)
+                    | (u32::from(s1.roots[base + 3]) << 12)
+            })
+            .collect();
+        assert_eq!(served.packed_codebook_roots(), expected_packed);
+        let (inv_table, _, _) = served.identity_pick_inventory().unwrap();
+        assert_eq!(inv_table, s1.to_discrete_table().unwrap());
+
+        // 3. Malformed non-Pick container with `read_position != 0` must be refused.
+        let mut bad_hdr = hdr;
+        bad_hdr["shape"]["read_position"] = serde_json::json!(1);
+        let bad_trunk = rebuild(&bad_hdr, &base_trunk[data_start..]);
+        assert!(rewrite_uorlut01_s1(&bad_trunk, &s1).is_err());
     }
 }
