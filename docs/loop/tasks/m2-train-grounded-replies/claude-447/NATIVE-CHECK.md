@@ -5408,3 +5408,77 @@ Expectations, my guesses:
 
 If 1 fails, the change moved readers it should not have, and nothing
 else here is read.
+
+### Result (2026-11-27)
+
+wick 4090, `conjunction-probe-v115` built from c89c65a5eea0, `runs/c447/nf1`.
+
+Negatives first:
+
+- **The next-first read loses most replies on both seeds.** It loses them
+  with the order-free and with the in-order reader alike. On m2-reply512,
+  blind same and blind stated, seed 1 falls from 510–512 to 132 and seed 2
+  to 88. Blind s falls to 37 and 33, and third s from 382 to 114 and 72.
+- It recovers neither of row 155's two seed-2 prompts as a gain: blind
+  same is 88, not 512.
+- The rule also moves the train. On seed 1 the order-free train holds
+  491885 rows instead of 417665, and its replies with an empty read rise
+  from 4067 to 12506. Seed 2 moves the same way: 491745 rows, 12960 empty.
+- I have not traced which replies the rule loses or at which place. So
+  this says that the rule as worded loses, not whether the loss comes from
+  the read or the train walk it changes.
+- Two seeds, development panels read many times, same-lab work. No bar.
+
+Checks. The crate's 102 conjunction tests pass in the cuda build. Plain
+`readfree4` saves are unchanged on both seeds: 1bb90b8679fc and
+41f976f155a7. On all four arms the GPU-written reader is the host file,
+the same on a second run, and the GPU read equals the host on all sixty
+readings (differ 0). The report key
+`next_token_read_before_a_pointer_naming_another` is true on all four.
+
+| seed | reader | file | held rows | empty reads |
+|---|---|---|---|---|
+| 1 | readfree4,nextfirst | acaf8923f085 | 491885 | 12506 |
+| 1 | in-order nextfirst | 4728cb49e721 | 564264 | 15202 |
+| 2 | readfree4,nextfirst | 12f3bd59e22c | 491745 | 12960 |
+| 2 | in-order nextfirst | bd8aafb30813 | 574774 | 18241 |
+
+Exact replies, GPU read of the GPU-written reader. Both `nextfirst`
+readers give the same count on every panel of their seed. The columns
+before them are row 152 for seed 1 `readfree4` and row 154 for seed 2.
+
+| panel | s1 readfree4 | s1 nextfirst (both) | s2 readfree4 | s2 nextfirst (both) |
+|---|---|---|---|---|
+| m2-reply512 | 510 | 132 | 512 | 88 |
+| blind same | 512 | 132 | 510 | 88 |
+| blind s | 199 | 37 | 197 | 33 |
+| blind q | 76 | 76 | 60 | 60 |
+| blind qs | 11 | 11 | 9 | 9 |
+| blind stated | 512 | 132 | 510 | 88 |
+| third same | 512 | 132 | 512 | 88 |
+| third s | 382 | 114 | 382 | 72 |
+| third q | 16 | 16 | 16 | 16 |
+| third qs | 1 | 1 | 1 | 1 |
+| third stated | 512 | 132 | 512 | 88 |
+| swapped, untold (both sets) | 0 | 0 | 0 | 0 |
+
+The q and qs panels are the same with and without the rule.
+
+Guesses:
+
+1. Checks unchanged: held.
+2. GPU equals host everywhere: held.
+3. Seed-2 recovery to 512, 199, 512: failed (88, 33, 88).
+4. Seed-1 512 on m2-reply512: failed (132).
+5. In-order counts on all panels: failed.
+6. In-order with `nextfirst` keeps every count: failed.
+7. No panel falls more than 5 below: failed.
+
+Reading. Row 155 traced only the replies the pointer got wrong. Where the
+pointer is right, the row's next-token read evidently often names another
+id, so giving way to it everywhere costs far more replies than the two it
+was written for. The rule stays a saved, off-by-default choice. A next
+step that would say why is a slot trace of the seed-1 `nextfirst` reader
+on m2-reply512 against `readfree4`, row 146's method: it would show where
+the lost replies depart, and whether the next-token slot or the changed
+train named the wrong id.
