@@ -7000,3 +7000,133 @@ Reading:
   - the same person's other-group value;
   - another person's same-group value;
   - or any other word, by its distance from the stand.
+
+## What the class read takes instead of the answer: plan and expectations (2026-11-27)
+
+After the owner's "Plan nearer-token count", following row 165. Written and
+committed before any count on wick.
+
+Row 165's fixed read (3 back, blocks 1 and 3, every behind) reaches 56 of
+blind s's 313 when its set holds every class. This count asks what it reads
+in the other 257, and where that token stands.
+
+Checked before this plan (panel structure, ids only, both panels):
+- home and job draw their values from the same id list;
+- every prompt holds its item's other-group answer, and the same-group
+  answer of its swap item (the same stem with swap0 and swap1 exchanged);
+- the answer stands in the prompt 1 to 4 times.
+
+The names say how each value is found from the ids. Which person a value
+belongs to is not read from the text.
+
+For each prompt, the token the read takes is sorted as:
+- **a:** the answer;
+- **o:** the other group's answer in the same item;
+- **s:** the swap item's answer for the same group;
+- **x:** the swap item's answer for the other group;
+- **v:** another id from the value list;
+- **w:** any other word;
+- **none:** no set-class token behind any stand.
+
+Where it stands, against the answer's nearest place behind a stand:
+- **same stand, nearer:** behind the answer's stand, between it and the
+  answer;
+- **other stand, nearer:** behind another stand, and nearer to it;
+- **other stand, tie:** at the same distance from a later stand;
+- **answer not behind:** the answer is not within 16 places behind any
+  stand.
+
+The sets are row 165's, for blocks 1 and 3: k8, kall and kown (the
+control).
+
+Negatives first:
+
+- A count over ids, not a read. Nothing is trained or built.
+- o, s and x are named by how the ids relate (group flipped, swap flipped),
+  not by reading the statements. A token equal to one of them may stand in
+  another place than that value's own statement.
+- The sets come from the panel's other items, not TRAIN's rows (row 165).
+- Stands found by token equality. Development panels read many times,
+  same-lab work, no bar. Ids and counts only.
+
+Plan, wick host, jq only, a new folder `runs/c447/kinnear1`:
+- Panels, prompt sets and key as rows 163 to 165.
+- `kinnear1.jq` (below), with `R=16`, on each panel for each set: four
+  outputs.
+
+```jq
+# claude-447: for the fixed class read (3 back, blocks 1 and 3, every behind) with the set kall, k8 or kown (as kinset1), the token each prompt $ix of one panel (input) reads, sorted by what it is: a (the answer), o (the other group's answer in the same item), s (the swap item's answer, same group), x (the swap item's other-group answer), v (another value id), w (another word), none. And where it stands against the answer's nearest place behind a stand. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+($key[0].roots) as $roots | ($R|tonumber) as $reach | [1, 3] as $c
+| def ckey($tok): reduce $c[] as $b (0; . * 16 + (($roots[$tok] // $roots[0])[$b]));
+  def item($id): $id | split("-") | .[0:-3] | join("-");
+  def flipg($s): $s[0:-1] + [(if $s[-1] == "job" then "home" else "job" end)];
+  def flips($s): $s[0:-4] + [(if $s[-4] == "swap0" then "swap1" else "swap0" end)] + $s[-3:];
+  . as $panel
+| ($panel | map({key: .id, value: .reference[3]}) | from_entries) as $val
+| ($panel | map({(.reference[3]|tostring): true}) | add) as $isval
+| ($panel | map({item: item(.id), g: (.id|split("-")|.[-1]), v: .reference[3]}) | unique_by(.item + " " + .g)) as $vals
+| [$ix[0][] as $i | $panel[$i] as $row
+   | ($row.prompt + $row.reference[0:3]) as $t | ($row.prompt|length) as $start
+   | $row.reference[3] as $w | ($row.id|split("-")) as $id | item($row.id) as $it
+   | $val[flipg($id)|join("-")] as $o | $val[flips($id)|join("-")] as $sv | $val[flipg(flips($id))|join("-")] as $x
+   | ([$vals[] | select(.g == $id[-1] and .item != $it) | .v | ckey(.)] | group_by(.) | map({k: .[0], n: length}) | sort_by(-.n, .k) | map(.k)) as $ranked
+   | ckey($w) as $wk | [$t[] | ckey(.)] as $tk
+   | ($start - 4) as $a
+   | [range(0; $a) as $j | select($t[$j] == $t[$a]) | $j] as $stands
+   | ([$stands[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($t[$k] == $w) | $k] | last) as $l
+        | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ans
+   | {i: $i, g: $id[-1], o: $id[-2], stands: ($stands | length), answer_behind: ($ans != null),
+      reads: ([["k8", $ranked[0:8]], ["kall", $ranked], ["kown", [$wk]]]
+        | map(.[0] as $name | ((.[1] | map({(tostring): true}) | add) // {}) as $has
+          | ([$stands[] as $s | ([range(([$s-$reach, 0] | max); $s) as $k | select($has[$tk[$k]|tostring]) | $k] | last) as $l
+              | if $l != null then {k: $l, d: ($s - $l), s: $s} else empty end] | sort_by(.d, -.s) | first) as $ch
+          | {size: $name, covered: ($has[$wk|tostring] // false),
+             cat: (if $ch == null then "none" else $t[$ch.k] as $tok
+                   | if $tok == $w then "a" elif $tok == $o then "o" elif $tok == $sv then "s" elif $tok == $x then "x"
+                     elif $isval[$tok|tostring] then "v" else "w" end end),
+             rel: (if $ch == null then "none" elif $t[$ch.k] == $w then "right" elif $ans == null then "answer not behind"
+                   elif $ch.s == $ans.s then "same stand, nearer" elif $ch.d < $ans.d then "other stand, nearer"
+                   else "other stand, tie" end)}))}]
+| . as $pp
+| {prompts: length, by_group: tally(.g), stands: tally("\(.g) \(.stands)"), answer_behind: tally("\(.g) \(.answer_behind)"),
+   by_size: ([["k8", "kall", "kown"][] as $n
+      | {($n): {cat: ($pp | map(.g as $g | .reads[] | select(.size == $n) | "\($g) \(.cat)") | tally(.)),
+                rel: ($pp | map(.g as $g | .reads[] | select(.size == $n) | "\($g) \(.rel)") | tally(.)),
+                covered_cat: ($pp | map(.g as $g | .reads[] | select(.size == $n and .covered) | "\($g) \(.cat)") | tally(.)),
+                wrong_by_order: ($pp | map(.g as $g | .o as $o | .reads[] | select(.size == $n and .cat != "a") | "\($g) \($o) \(.cat)") | tally(.))}}] | add),
+   per_prompt: $pp}
+```
+
+Two hand-built panels checked the program before this plan:
+- each category: o, x and none;
+- a tie between stands going to the later stand;
+- a wrong token between the answer and its stand;
+- a k8 set that does not cover the answer.
+
+Expectations, my guesses:
+
+1. Control: the "a" counts repeat row 165's fixed read on blind s's 313:
+   301 at kown, 56 at kall, 55 at k8 (9 in 10). If this fails, nothing else
+   is quoted.
+2. At kall, at least 3 in 4 of blind s's 257 wrong reads take one of the
+   prompt's other three values: o, s or x (6 in 10).
+3. o, the other group's answer in the same item, is the largest category of
+   those wrong reads (4 in 10).
+4. In at least half of those wrong reads, the token stands behind the
+   answer's own stand, between it and the answer (5 in 10).
+5. Each category's share of the wrong kall reads differs by at most 10
+   points between blind same and blind s (6 in 10).
+6. At k8, the wrong reads among covered prompts have the same largest
+   category as at kall (6 in 10).
+
+What the count decides:
+- **o is the largest.** The set cannot tell the asked group from the other.
+  Next is a count of the class read also bound to the word just before the
+  value (the pointer's `before` field). It asks whether that word differs
+  between the answer and the other group's answer.
+- **s or x is the largest.** The read finds a value of the wrong statement.
+  Next is a count of a read whose stand must also follow the question's
+  name, as a second anchor.
+- **v and w together are at least half.** Two blocks are too coarse a class.
+  Next is a count with three blocks.
