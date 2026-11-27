@@ -23,7 +23,7 @@ use uor_r4_discrete::p5_brier_core::{full_vocab_brier_q32, P5S1State, P5_BLOCKS,
 
 #[cfg(feature = "cuda")]
 use crate::{
-    cuda::{P5GpuEngine, RawP4Sections, SlotStepCmdHost, P5_MAX_PICK_POS},
+    cuda::{P5GpuEngine, RawP4Sections, RowStepCmdHost, P5_MAX_PICK_POS},
     train_eval::{bvgk_step_from_gpu_scores, split_records_on_bos},
 };
 
@@ -630,42 +630,29 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             s6_weights: &bundle.s6_bytes,
         };
         let mut eng = P5GpuEngine::new(0, &raw, 256, 16)?;
+        eng.upload_train_tokens(&planted_stream)?;
         let cubin_sha = eng.cubin_sha256().to_owned();
 
-        // Build slot commands for a rich 48-row test batch including L = 1, 2, 3, ..., 2048 slide!
+        // Build stateless row commands for a rich 101-row test batch covering L = 1, 2, 3, ..., S3, S2, cache!
         let recs = split_records_on_bos(&planted_stream)?;
-        let mut slot_offs = Vec::new();
-        let mut slot_cnts = Vec::new();
         let mut cmds = Vec::new();
-        let mut row_cursor = 0u32;
-
-        // Slot 0: Record 0 (all 7 targets, L = 1..=7)
-        // Slot 1: Record 1 (all 6 targets)
-        // Slot 2: Record 2 (all 6 targets)
-        // Slot 3: Record 3 (all 6 targets)
-        // Slots 4..8: planted records 4..8 (positions 1..=18)
         for &rec_i in &[0usize, 1, 2, 3, 4, 5, 6, 7] {
             let (off, len) = recs[rec_i];
-            slot_offs.push(cmds.len() as u32);
-            let mut cnt = 0u32;
             for pos in 1..len {
-                if row_cursor >= 120 {
+                if cmds.len() >= 120 {
                     break;
                 }
-                cmds.push(SlotStepCmdHost {
-                    out_row: row_cursor,
-                    tok: planted_stream[off + pos - 1],
+                cmds.push(RowStepCmdHost {
+                    rec_off: off as u32,
+                    pos: pos as u32,
                     target: planted_stream[off + pos],
-                    reset_record: u32::from(pos == 1),
-                    _pad: 0,
+                    _pad0: 0,
+                    _pad1: 0,
                 });
-                row_cursor += 1;
-                cnt += 1;
             }
-            slot_cnts.push(cnt);
         }
-        let num_rows = row_cursor as usize;
-        eng.materialize_batch(slot_offs.len() as u32, &slot_offs, &slot_cnts, &cmds)?;
+        let num_rows = cmds.len();
+        eng.materialize_batch(&cmds)?;
         let (wins, lens, tgts, no_pick, pick_tbl) = eng.readback_batch_brier(num_rows)?;
         let cpu_batch =
             reconstruct_batch_brier_from_gpu(num_rows, &wins, &lens, &tgts, &no_pick, &pick_tbl)?;
@@ -844,12 +831,7 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
         } else {
             500
         };
-        eng.materialize_batch(
-            slot_offs.len() as u32,
-            &slot_offs,
-            &slot_cnts,
-            &shifted_cmds,
-        )?;
+        eng.materialize_batch(&shifted_cmds)?;
         let shifted_gpu = eng.eval_roots_on_batch(num_rows as u32, &s1_base.roots)?;
         let (sw, sl, st, sn, sp) = eng.readback_batch_brier(num_rows)?;
         let shifted_batch = reconstruct_batch_brier_from_gpu(num_rows, &sw, &sl, &st, &sn, &sp)?;
@@ -870,36 +852,26 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
         let mut slide_rowsk_diffs = 0usize;
         let slide_tail_rows = r12_len - 1 - P4_MAX_CONTEXT;
         {
-            let mut pos = 1usize;
-            while pos <= P4_MAX_CONTEXT {
-                let end_pos = (pos + 255).min(P4_MAX_CONTEXT);
-                let mut chunk_cmds = Vec::with_capacity(end_pos - pos + 1);
-                for (ri, p) in (pos..=end_pos).enumerate() {
-                    chunk_cmds.push(SlotStepCmdHost {
-                        out_row: ri as u32,
-                        tok: planted_stream[r12_off + p - 1],
-                        target: planted_stream[r12_off + p],
-                        reset_record: u32::from(p == 1),
-                        _pad: 0,
-                    });
-                }
-                eng.materialize_batch(1, &[0], &[chunk_cmds.len() as u32], &chunk_cmds)?;
-                pos = end_pos + 1;
-            }
-            let mut tail_cmds = Vec::with_capacity(slide_tail_rows);
-            for (ri, p) in ((P4_MAX_CONTEXT + 1)..r12_len).enumerate() {
-                tail_cmds.push(SlotStepCmdHost {
-                    out_row: ri as u32,
-                    tok: planted_stream[r12_off + p - 1],
+            // Check 64-token decay boundaries AND all strict >2,048 slid rows in one stateless call!
+            let check_positions: Vec<usize> = [64usize, 65, 128, 129, P4_MAX_CONTEXT]
+                .into_iter()
+                .chain((P4_MAX_CONTEXT + 1)..r12_len)
+                .collect();
+            let tail_cmds: Vec<RowStepCmdHost> = check_positions
+                .iter()
+                .map(|&p| RowStepCmdHost {
+                    rec_off: r12_off as u32,
+                    pos: p as u32,
                     target: planted_stream[r12_off + p],
-                    reset_record: 0,
-                    _pad: 0,
-                });
-            }
-            eng.materialize_batch(1, &[0], &[tail_cmds.len() as u32], &tail_cmds)?;
-            let (sw, sl, st, sn, sp) = eng.readback_batch_brier(slide_tail_rows)?;
+                    _pad0: 0,
+                    _pad1: 0,
+                })
+                .collect();
+            eng.materialize_batch(&tail_cmds)?;
+            let n_check = tail_cmds.len();
+            let (sw, sl, st, sn, sp) = eng.readback_batch_brier(n_check)?;
             let slide_batch =
-                reconstruct_batch_brier_from_gpu(slide_tail_rows, &sw, &sl, &st, &sn, &sp)?;
+                reconstruct_batch_brier_from_gpu(n_check, &sw, &sl, &st, &sn, &sp)?;
             let p4_base = make_p4_state_with_s1(&bundle, &s1_base)?;
             let codes_base = s1_base.derive_pick_codes_4()?;
             let mut cpu_sess = P4Session::new();
@@ -913,8 +885,8 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
                         .observe_generated(planted_stream[r12_off + p - 1])
                         .map_err(|e| fail(format!("slide batch cpu obs: {e}")))?;
                 }
-                if p > P4_MAX_CONTEXT {
-                    let row = &slide_batch.rows[p - P4_MAX_CONTEXT - 1];
+                if let Some(ci) = check_positions.iter().position(|&cp| cp == p) {
+                    let row = &slide_batch.rows[ci];
                     if row.window.as_slice() != cpu_sess.history() {
                         slide_row_diffs += 1;
                     }
@@ -930,14 +902,14 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
                     }
                 }
             }
-            let gpu_slide_sum = eng.eval_roots_on_batch(slide_tail_rows as u32, &s1_base.roots)?;
+            let gpu_slide_sum = eng.eval_roots_on_batch(n_check as u32, &s1_base.roots)?;
             let cpu_slide_sum = batch_brier_q32(&s1_base, &slide_batch)?;
             if gpu_slide_sum != cpu_slide_sum {
                 slide_row_diffs += 1;
             }
             let slide_coords: Vec<u32> = (5 * 4..5 * 4 + 16).collect();
             let g_sk =
-                eng.score_rowsk_on_batch(slide_tail_rows as u32, &s1_base.roots, &slide_coords)?;
+                eng.score_rowsk_on_batch(n_check as u32, &s1_base.roots, &slide_coords)?;
             let c_sk = p5_score_block_cpu(&s1_base, &slide_batch, &slide_coords)?;
             for (g, c) in g_sk.iter().zip(&c_sk) {
                 if g != c {
@@ -951,19 +923,15 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             )));
         }
 
-        // Check 5: Multi-arm record evaluator (`p5_eval_records_multi_arm_kernel`) across 5 arms
+        // Check 5: Tile-balanced multi-arm record evaluator (`p5_eval_records_multi_arm_kernel`) across 5 arms
         // on ALL 6 synthetic records including full 2,056-token > 2,048 sliding window and novel mask!
         let eval_rec_indices = [0usize, 1, 2, 3, 4, 12];
-        let mut e_offs = Vec::new();
-        let mut e_lens = Vec::new();
-        let mut e_gids = Vec::new();
+        let mut e_recs: Vec<(usize, usize)> = Vec::new();
         let mut e_toks = Vec::new();
         let mut e_nov = Vec::new();
-        for (idx, &ri) in eval_rec_indices.iter().enumerate() {
+        for &ri in &eval_rec_indices {
             let (off, len) = recs[ri];
-            e_offs.push(e_toks.len() as u32);
-            e_lens.push(len as u32);
-            e_gids.push(idx as u32);
+            e_recs.push((e_toks.len(), len));
             for p in 0..len {
                 e_toks.push(planted_stream[off + p]);
                 e_nov.push(u8::from((p % 3) == 0));
@@ -977,11 +945,9 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             fresh_g.clone(),
         ];
         let arm_refs: Vec<&[u8]> = arms_s1.iter().map(|s| s.roots.as_slice()).collect();
-        let (rec_outs, spots) = eng.eval_records_multi_arm(
-            &e_offs,
-            &e_lens,
-            &e_gids,
+        let (rec_outs, spots) = eng.eval_stream_multi_arm(
             &e_toks,
+            &e_recs,
             Some(&e_nov),
             &arm_refs,
             1,
@@ -998,9 +964,7 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
             .map(|s| make_p4_state_with_s1(&bundle, s))
             .collect::<Result<Vec<_>>>()?;
 
-        for ri in 0..eval_rec_indices.len() {
-            let r_off = e_offs[ri] as usize;
-            let r_len = e_lens[ri] as usize;
+        for (ri, &(r_off, r_len)) in e_recs.iter().enumerate() {
             for (a, p4s) in p4_arms.iter().enumerate() {
                 let mut exp_all_b = 0u128;
                 let mut exp_all_q12 = 0u64;
@@ -1052,42 +1016,50 @@ pub fn run_finite(out_json: &Path) -> Result<()> {
         // Capture explicit GPU spots strictly beyond 2,048 (`pos = 2,050` via stride 205 and
         // `pos = 2,055` via stride 2055 across all 5 arms => 10 strict >2,048 spots) and verify
         // every spot against CPU P4Session::step + determinism between multi- and single-rec launch!
-        let r5_off = e_offs[5] as usize;
-        let r5_len = e_lens[5] as usize;
-        let (s_outs_a, slide_spots_a) = eng.eval_records_multi_arm(
-            &[0u32],
-            &[r5_len as u32],
-            &[5u32],
+        let (r5_off, r5_len) = e_recs[5];
+        let (s_outs_a, slide_spots_a) = eng.eval_stream_multi_arm(
             &e_toks[r5_off..r5_off + r5_len],
+            &[(0, r5_len)],
             Some(&e_nov[r5_off..r5_off + r5_len]),
             &arm_refs,
             205,
-            6,
+            1,
             128,
         )?;
-        let (_s_outs_b, slide_spots_b) = eng.eval_records_multi_arm(
-            &[0u32],
-            &[r5_len as u32],
-            &[5u32],
+        let (_s_outs_b, slide_spots_b) = eng.eval_stream_multi_arm(
             &e_toks[r5_off..r5_off + r5_len],
+            &[(0, r5_len)],
             Some(&e_nov[r5_off..r5_off + r5_len]),
             &arm_refs,
             2055,
-            6,
+            1,
             64,
         )?;
         let mut slide_positions_checked = 0usize;
-        for sp in spots
-            .iter()
-            .chain(slide_spots_a.iter())
-            .chain(slide_spots_b.iter())
-        {
+        for sp in &spots {
             let ri = sp.rec_idx as usize;
-            let r_off = e_offs[ri] as usize;
+            let (r_off, _) = e_recs[ri];
             let pos = sp.pos as usize;
             let start = pos.saturating_sub(P4_MAX_CONTEXT);
             let win = &e_toks[r_off + start..r_off + pos];
             let target = e_toks[r_off + pos];
+            let (cb, cq, cp) =
+                cpu_eval_p4_window_brier_and_bits(&p4_arms[sp.arm as usize], win, target)?;
+            let gpu_p = (sp.pick_has != 0).then_some((
+                sp.pick_pos,
+                sp.pick_dist,
+                sp.pick_class as u8,
+                sp.pick_succ as u16,
+            ));
+            if cb != sp.brier_q32 || cq != sp.bits_q12 || cp != gpu_p {
+                eval_spot_diffs += 1;
+            }
+        }
+        for sp in slide_spots_a.iter().chain(slide_spots_b.iter()) {
+            let pos = sp.pos as usize;
+            let start = pos.saturating_sub(P4_MAX_CONTEXT);
+            let win = &e_toks[r5_off + start..r5_off + pos];
+            let target = e_toks[r5_off + pos];
             let (cb, cq, cp) =
                 cpu_eval_p4_window_brier_and_bits(&p4_arms[sp.arm as usize], win, target)?;
             let gpu_p = (sp.pick_has != 0).then_some((

@@ -12,19 +12,34 @@ use uor_r4_discrete::p5_brier_core::{
 };
 
 pub const UORP4A01_HEADER_BYTES: usize = 8 + 7 * 8 + 7 * 32;
-pub const P5_SLOT_SCRATCH_BYTES: usize = 786_432;
+pub const P5_SLOT_SCRATCH_BYTES: usize = 229_376;
 pub const P5_MAX_SLOTS: usize = 256;
 pub const P5_MAX_PICK_POS: usize = P4_MAX_CONTEXT - 2; // 2046
 pub const P5_MAX_ARMS: usize = 5;
+pub const P5_EVAL_TILE_TARGETS: usize = 256;
+
+const P4_Q48_ONE: u128 = 1u128 << 48;
+const P4_KN_BASE: u128 = 1u128 << 36;
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default)]
-pub struct SlotStepCmdHost {
-    pub out_row: u32,
-    pub tok: u16,
+pub struct RowStepCmdHost {
+    pub rec_off: u32,
+    pub pos: u32,
     pub target: u16,
-    pub reset_record: u32,
-    pub _pad: u32,
+    pub _pad0: u16,
+    pub _pad1: u32,
+}
+
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct EvalTileCmdHost {
+    pub rec_local: u32,
+    pub rec_global_id: u32,
+    pub rec_off: u32,
+    pub pos_start: u32,
+    pub pos_end: u32,
+    pub first_spot_pos: u32,
 }
 
 #[repr(C)]
@@ -47,6 +62,19 @@ impl EvalArmRecordOutHost {
 
     pub fn novel_brier_u128(&self) -> u128 {
         (u128::from(self.novel_brier_hi) << 64) | u128::from(self.novel_brier_lo)
+    }
+
+    pub fn add_assign(&mut self, other: &Self) {
+        let ab = self.all_brier_u128() + other.all_brier_u128();
+        self.all_brier_lo = ab as u64;
+        self.all_brier_hi = (ab >> 64) as u64;
+        self.all_bits_q12 += other.all_bits_q12;
+        let nb = self.novel_brier_u128() + other.novel_brier_u128();
+        self.novel_brier_lo = nb as u64;
+        self.novel_brier_hi = (nb >> 64) as u64;
+        self.novel_bits_q12 += other.novel_bits_q12;
+        self.targets += other.targets;
+        self.novel_targets += other.novel_targets;
     }
 }
 
@@ -115,6 +143,10 @@ pub fn split_uorp4a01_sections(state_bytes: &[u8]) -> Result<RawP4Sections<'_>> 
         s4_table: slices[5],
         s6_weights: slices[6],
     })
+}
+
+fn rd_u16(b: &[u8], off: usize) -> Result<u16> {
+    Ok(u16::from_le_bytes(b[off..off + 2].try_into()?))
 }
 
 fn rd_u32(b: &[u8], off: usize) -> Result<u32> {
@@ -218,6 +250,190 @@ pub fn parse_uorknc03_descriptors(bytes: &[u8]) -> Result<(u32, Vec<u64>)> {
     Ok((order_count, desc))
 }
 
+fn find_esc_deg_host(esc: &[u8], count: usize, idx: u32) -> Result<u32> {
+    let mut lo = 0usize;
+    let mut hi = count;
+    while lo < hi {
+        let mid = lo + ((hi - lo) >> 1);
+        let k = rd_u32(esc, mid * 6)?;
+        if k < idx {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    if lo < count && rd_u32(esc, lo * 6)? == idx {
+        return Ok(u32::from(rd_u16(esc, lo * 6 + 4)?));
+    }
+    Err(fail(format!("missing escaped degree for idx {idx}")))
+}
+
+fn find_esc32_host(esc32: &[u8], count: usize, shared: bool, f: u32) -> Result<(u32, u32)> {
+    let stride = if shared { 8usize } else { 12usize };
+    let mut lo = 0usize;
+    let mut hi = count;
+    while lo < hi {
+        let mid = lo + ((hi - lo) >> 1);
+        let k = rd_u32(esc32, mid * stride)?;
+        if k < f {
+            lo = mid + 1;
+        } else {
+            hi = mid;
+        }
+    }
+    if lo < count && rd_u32(esc32, lo * stride)? == f {
+        let raw = rd_u32(esc32, lo * stride + 4)?;
+        let kn = if shared {
+            raw
+        } else {
+            rd_u32(esc32, lo * stride + 8)?
+        };
+        return Ok((raw, kn));
+    }
+    Err(fail(format!("missing esc32 entry for follower {f}")))
+}
+
+fn decode_inline_host(shared: bool, code: u32) -> (u32, u32) {
+    if shared {
+        let r = code + 1;
+        return (r, r);
+    }
+    match code {
+        0 => (1, 1),
+        1 => (2, 1),
+        2 => (2, 2),
+        3 => (3, 1),
+        4 => (3, 2),
+        5 => (3, 3),
+        6 => (4, 1),
+        7 => (4, 2),
+        8 => (4, 3),
+        9 => (4, 4),
+        10 => (5, 1),
+        11 => (5, 2),
+        12 => (5, 3),
+        13 => (6, 1),
+        _ => (6, 2),
+    }
+}
+
+/// Precompute Order-0 `kn_mass[4096]`, `ml0_mass[4096]`, and `raw_tot[0]` exactly once on host
+/// (100% bit-identical to Pass 1 + Pass 2 of `k = 0` in `UORKNC03`).
+pub fn precompute_uorknc03_o0(bytes: &[u8]) -> Result<(u64, Vec<u64>, Vec<u64>)> {
+    let (order_count, desc) = parse_uorknc03_descriptors(bytes)?;
+    if order_count == 0 || desc.len() < 18 {
+        return Err(fail("UORKNC03 missing Order 0"));
+    }
+    let shared = order_count == 1;
+    let fol_sb = desc[4] as usize;
+    let fol_deg = desc[5] as usize;
+    let fol_deg_esc = desc[6] as usize;
+    let fol_words = desc[7] as usize;
+    let esc16 = desc[9] as usize;
+    let esc32 = desc[10] as usize;
+    let contexts = (desc[11] & 0xFFFF_FFFF) as u32;
+    let followers = (desc[11] >> 32) as u32;
+    let fol_deg_esc_len = (desc[13] & 0xFFFF_FFFF) as usize;
+    let esc16_len = (desc[13] >> 32) as usize;
+    let esc32_len = desc[14] as usize;
+    let discounts = [desc[15], desc[16], desc[17]];
+
+    if contexts == 0 || followers == 0 {
+        return Err(fail("UORKNC03 Order 0 empty"));
+    }
+    let fs = rd_u32(bytes, fol_sb)?;
+    let deg0_raw = u32::from(bytes[fol_deg]);
+    let self_deg = if deg0_raw < 255 {
+        deg0_raw + 1
+    } else {
+        find_esc_deg_host(&bytes[fol_deg_esc..], fol_deg_esc_len, 0)?
+    };
+    let fe = fs
+        .checked_add(self_deg)
+        .ok_or_else(|| fail("Order 0 span overflow"))?;
+    if fe <= fs || fe > followers {
+        return Err(fail("Order 0 span out of bounds"));
+    }
+
+    let mut decoded: Vec<(u16, u32, u32)> = Vec::with_capacity((fe - fs) as usize);
+    let mut esc_rank = 0usize;
+    let mut raw_tot = 0u64;
+    let mut adj_tot = 0u64;
+    let mut n1 = 0u64;
+    let mut n2 = 0u64;
+    let mut n3 = 0u64;
+    for f in fs..fe {
+        let w = rd_u16(bytes, fol_words + (f as usize) * 2)?;
+        let tok = w >> 4;
+        let code = u32::from(w & 0x0f);
+        let (raw, kn) = if code < 15 {
+            decode_inline_host(shared, code)
+        } else {
+            if esc_rank >= esc16_len {
+                return Err(fail("Order 0 esc16 rank overflow"));
+            }
+            let pair = if shared {
+                let r16 = rd_u16(bytes, esc16 + esc_rank * 2)?;
+                if r16 != 0 {
+                    (u32::from(r16), u32::from(r16))
+                } else {
+                    find_esc32_host(&bytes[esc32..], esc32_len, true, f)?
+                }
+            } else {
+                let r16 = rd_u16(bytes, esc16 + esc_rank * 4)?;
+                let k16 = rd_u16(bytes, esc16 + esc_rank * 4 + 2)?;
+                if r16 != 0 {
+                    if k16 == 0 {
+                        return Err(fail("Order 0 invalid esc16 zero kn"));
+                    }
+                    (u32::from(r16), u32::from(k16))
+                } else {
+                    if k16 != 0 {
+                        return Err(fail("Order 0 invalid esc16 nonzero kn with zero raw"));
+                    }
+                    find_esc32_host(&bytes[esc32..], esc32_len, false, f)?
+                }
+            };
+            esc_rank += 1;
+            pair
+        };
+        raw_tot += u64::from(raw);
+        adj_tot += u64::from(kn);
+        match kn {
+            1 => n1 += 1,
+            2 => n2 += 1,
+            _ => n3 += 1,
+        }
+        decoded.push((tok, raw, kn));
+    }
+    if raw_tot == 0 || adj_tot == 0 {
+        return Err(fail("Order 0 zero totals"));
+    }
+
+    let gamma_num = u128::from(discounts[0]) * u128::from(n1)
+        + u128::from(discounts[1]) * u128::from(n2)
+        + u128::from(discounts[2]) * u128::from(n3);
+    let gamma0 = (gamma_num / u128::from(adj_tot)) as u64;
+    let base_kn = ((u128::from(gamma0) * P4_KN_BASE) >> 48) as u64;
+
+    let mut kn_mass = vec![base_kn; P4_VOCAB];
+    kn_mass[0] = P4_KN_BASE as u64;
+    let mut ml_mass = vec![0u64; P4_VOCAB];
+    for (tok, raw, kn) in decoded {
+        let removed = match kn {
+            1 => discounts[0],
+            2 => discounts[1],
+            _ => discounts[2],
+        };
+        let term = ((u128::from(kn) * P4_Q48_ONE - u128::from(removed)) / u128::from(adj_tot)) as u64;
+        kn_mass[usize::from(tok)] += term;
+        if raw > 0 {
+            ml_mass[usize::from(tok)] = ((u128::from(raw) << 48) / u128::from(raw_tot)) as u64;
+        }
+    }
+    Ok((raw_tot, kn_mass, ml_mass))
+}
+
 pub struct ParsedS3Slices<'a> {
     pub token_h4: &'a [u8],
     pub p_ctx_len: u32,
@@ -319,6 +535,47 @@ pub fn parse_uors6b01_weights(bytes: &[u8]) -> Result<Vec<u64>> {
     Ok(s6.weights_q32)
 }
 
+/// Partition records into `<= P5_EVAL_TILE_TARGETS`-target tiles for straggler-free GPU evaluation,
+/// precomputing exact `first_spot_pos` on host so the CUDA kernel needs zero hardware `%` or `/`.
+pub fn build_eval_tiles(
+    recs: &[(usize, usize)],
+    spot_stride: u32,
+    spot_rec_limit: u32,
+) -> Vec<EvalTileCmdHost> {
+    let mut tiles = Vec::new();
+    for (rec_local, &(ro, rl)) in recs.iter().enumerate() {
+        if rl < 2 {
+            continue;
+        }
+        let g_id = rec_local as u32;
+        let mut pos_start = 1usize;
+        while pos_start < rl {
+            let pos_end = (pos_start + P5_EVAL_TILE_TARGETS).min(rl);
+            let first_spot_pos = if spot_stride > 0 && g_id < spot_rec_limit {
+                let s = spot_stride as usize;
+                let fs = pos_start.div_ceil(s) * s;
+                if fs < pos_end {
+                    fs as u32
+                } else {
+                    0
+                }
+            } else {
+                0
+            };
+            tiles.push(EvalTileCmdHost {
+                rec_local: rec_local as u32,
+                rec_global_id: g_id,
+                rec_off: ro as u32,
+                pos_start: pos_start as u32,
+                pos_end: pos_end as u32,
+                first_spot_pos,
+            });
+            pos_start = pos_end;
+        }
+    }
+    tiles
+}
+
 #[cfg(feature = "cuda")]
 mod gpu {
     use super::*;
@@ -329,8 +586,10 @@ mod gpu {
     use std::sync::Arc;
 
     // SAFETY: Plain #[repr(C)] POD structs matching CUDA kernel ABI; all-zero bit pattern is valid.
-    unsafe impl cudarc::driver::DeviceRepr for SlotStepCmdHost {}
-    unsafe impl ValidAsZeroBits for SlotStepCmdHost {}
+    unsafe impl cudarc::driver::DeviceRepr for RowStepCmdHost {}
+    unsafe impl ValidAsZeroBits for RowStepCmdHost {}
+    unsafe impl cudarc::driver::DeviceRepr for EvalTileCmdHost {}
+    unsafe impl ValidAsZeroBits for EvalTileCmdHost {}
     unsafe impl cudarc::driver::DeviceRepr for EvalArmRecordOutHost {}
     unsafe impl ValidAsZeroBits for EvalArmRecordOutHost {}
     unsafe impl cudarc::driver::DeviceRepr for EvalSpotOutHost {}
@@ -350,10 +609,14 @@ mod gpu {
         fn_rowsk_reduce: CudaFunction,
         fn_eval_multi_arm: CudaFunction,
         cubin_sha256: String,
+        max_workers: usize,
         // Frozen P4 tables resident in VRAM
         d_knc: CudaSlice<u8>,
         d_orders: CudaSlice<u64>,
         order_count: u32,
+        d_o0_kn_mass: CudaSlice<u64>,
+        d_o0_ml_mass: CudaSlice<u64>,
+        o0_raw_tot: u64,
         d_s3_token_h4: CudaSlice<u8>,
         d_s3_h4_shell: CudaSlice<u8>,
         d_s3_p_idx: CudaSlice<u8>,
@@ -369,8 +632,10 @@ mod gpu {
         // Orbit lookup tables resident in VRAM
         d_move_root: CudaSlice<u8>,
         d_root_codes: CudaSlice<u16>,
-        // Persistent causal slot buffers (256 * 768 KB = 192 MB)
-        d_slots: CudaSlice<u8>,
+        // Device-resident token stream for stateless Kernel 1 materialization
+        d_train_tokens: CudaSlice<u16>,
+        // Compact worker scratch buffers (256 * 224 KB = 56 MB fits in RTX 4090 L2!)
+        d_workers: CudaSlice<u8>,
         // Persistent 4,096-row batch P5RowBrier buffers (~300 MB)
         d_row_windows: CudaSlice<u16>,
         d_row_lens: CudaSlice<u32>,
@@ -401,13 +666,13 @@ mod gpu {
             ordinal: usize,
             raw: &RawP4Sections<'_>,
             max_batch_rows: usize,
-            max_slots: usize,
+            max_workers: usize,
         ) -> Result<Self> {
             if max_batch_rows == 0 || max_batch_rows > P5_MAX_BATCH_ROWS {
                 return Err(fail("invalid max_batch_rows for P5GpuEngine"));
             }
-            if max_slots == 0 || max_slots > P5_MAX_SLOTS {
-                return Err(fail("invalid max_slots for P5GpuEngine"));
+            if max_workers == 0 || max_workers > P5_MAX_SLOTS {
+                return Err(fail("invalid max_workers for P5GpuEngine"));
             }
             let ctx = CudaContext::new(ordinal)?;
             let major =
@@ -430,6 +695,7 @@ mod gpu {
             let stream = ctx.default_stream();
 
             let (order_count, order_desc) = parse_uorknc03_descriptors(raw.counts_v3)?;
+            let (o0_raw_tot, o0_kn_mass, o0_ml_mass) = precompute_uorknc03_o0(raw.counts_v3)?;
             let s3 = parse_uors3c01_slices(raw.s3_compact)?;
             let s2 = parse_uors2c01_slices(raw.s2_skip_compact)?;
             let s6_w = parse_uors6b01_weights(raw.s6_weights)?;
@@ -446,6 +712,8 @@ mod gpu {
 
             let d_knc = stream.clone_htod(raw.counts_v3)?;
             let d_orders = stream.clone_htod(&order_desc)?;
+            let d_o0_kn_mass = stream.clone_htod(&o0_kn_mass)?;
+            let d_o0_ml_mass = stream.clone_htod(&o0_ml_mass)?;
             let d_s3_token_h4 = stream.clone_htod(s3.token_h4)?;
             let d_s3_h4_shell = stream.clone_htod(&flat_shell)?;
             let d_s3_p_idx = non_empty_u8(&stream, s3.p_idx)?;
@@ -465,8 +733,9 @@ mod gpu {
             let d_s6_weights = stream.clone_htod(&s6_w)?;
             let d_move_root = stream.clone_htod(&flat_move)?;
             let d_root_codes = stream.clone_htod(&root_codes_tbl)?;
+            let d_train_tokens = stream.alloc_zeros::<u16>(1)?;
 
-            let d_slots = stream.alloc_zeros::<u8>(max_slots * P5_SLOT_SCRATCH_BYTES)?;
+            let d_workers = stream.alloc_zeros::<u8>(max_workers * P5_SLOT_SCRATCH_BYTES)?;
             let d_row_windows = stream.alloc_zeros::<u16>(max_batch_rows * P4_MAX_CONTEXT)?;
             let d_row_lens = stream.alloc_zeros::<u32>(max_batch_rows)?;
             let d_row_targets = stream.alloc_zeros::<u16>(max_batch_rows)?;
@@ -490,9 +759,13 @@ mod gpu {
                 fn_rowsk_reduce,
                 fn_eval_multi_arm,
                 cubin_sha256: cubin_sha256_hex(),
+                max_workers,
                 d_knc,
                 d_orders,
                 order_count,
+                d_o0_kn_mass,
+                d_o0_ml_mass,
+                o0_raw_tot,
                 d_s3_token_h4,
                 d_s3_h4_shell,
                 d_s3_p_idx,
@@ -507,7 +780,8 @@ mod gpu {
                 d_s6_weights,
                 d_move_root,
                 d_root_codes,
-                d_slots,
+                d_train_tokens,
+                d_workers,
                 d_row_windows,
                 d_row_lens,
                 d_row_targets,
@@ -526,36 +800,43 @@ mod gpu {
             &self.cubin_sha256
         }
 
-        /// Advance `num_slots` causal record slots on GPU and materialize the exact
-        /// `P5RowBrier` tables for `num_rows` (`<= 4,096`) causal targets in VRAM.
-        pub fn materialize_batch(
-            &mut self,
-            num_slots: u32,
-            slot_cmd_offsets: &[u32],
-            slot_cmd_counts: &[u32],
-            cmds: &[SlotStepCmdHost],
-        ) -> Result<()> {
-            if num_slots == 0 || cmds.is_empty() {
-                return Err(fail("empty materialize_batch call"));
+        /// Upload a contiguous token stream (`R` or synthetic stream) to VRAM once for stateless
+        /// `materialize_batch` calls.
+        pub fn upload_train_tokens(&mut self, flat_tokens: &[u16]) -> Result<()> {
+            if flat_tokens.is_empty() {
+                return Err(fail("empty flat_tokens in upload_train_tokens"));
             }
-            let d_offs = self.stream.clone_htod(slot_cmd_offsets)?;
-            let d_cnts = self.stream.clone_htod(slot_cmd_counts)?;
+            self.d_train_tokens = self.stream.clone_htod(flat_tokens)?;
+            self.stream.synchronize()?;
+            Ok(())
+        }
+
+        /// Materialize exact `P5RowBrier` tables for `cmds.len() <= 4,096` independent causal
+        /// targets across persistent worker blocks using stateless parallel cache evaluation.
+        pub fn materialize_batch(&mut self, cmds: &[RowStepCmdHost]) -> Result<()> {
+            if cmds.is_empty() || cmds.len() > P5_MAX_BATCH_ROWS {
+                return Err(fail("invalid materialize_batch row count"));
+            }
+            let num_rows = cmds.len() as u32;
+            let num_workers = (cmds.len().min(self.max_workers)) as u32;
             let d_cmds = self.stream.clone_htod(cmds)?;
-            let mut d_status = self.stream.alloc_zeros::<u32>(num_slots as usize)?;
+            let mut d_status = self.stream.alloc_zeros::<u32>(num_workers as usize)?;
 
             let cfg = cudarc::driver::LaunchConfig {
-                grid_dim: (num_slots, 1, 1),
+                grid_dim: (num_workers, 1, 1),
                 block_dim: (256, 1, 1),
                 shared_mem_bytes: 0,
             };
             let mut b = self.stream.launch_builder(&self.fn_slot_step);
-            b.arg(&num_slots);
-            b.arg(&d_offs);
-            b.arg(&d_cnts);
+            b.arg(&num_rows);
             b.arg(&d_cmds);
+            b.arg(&self.d_train_tokens);
             b.arg(&self.d_knc);
             b.arg(&self.d_orders);
             b.arg(&self.order_count);
+            b.arg(&self.d_o0_kn_mass);
+            b.arg(&self.d_o0_ml_mass);
+            b.arg(&self.o0_raw_tot);
             b.arg(&self.d_s3_token_h4);
             b.arg(&self.d_s3_h4_shell);
             b.arg(&self.d_s3_p_idx);
@@ -574,20 +855,20 @@ mod gpu {
             b.arg(&self.d_s2_blob[2]);
             b.arg(&self.s2_ctx_len[2]);
             b.arg(&self.d_s6_weights);
-            b.arg(&mut self.d_slots);
+            b.arg(&mut self.d_workers);
             b.arg(&mut self.d_row_windows);
             b.arg(&mut self.d_row_lens);
             b.arg(&mut self.d_row_targets);
             b.arg(&mut self.d_row_no_pick);
             b.arg(&mut self.d_row_pick);
             b.arg(&mut d_status);
-            // SAFETY: Buffers sized to num_slots & max_batch_rows; audited sm_89 cubin.
+            // SAFETY: Buffers sized to num_workers & max_batch_rows; audited sm_89 cubin.
             unsafe { b.launch(cfg) }?;
             self.stream.synchronize()?;
             let st = self.stream.clone_dtoh(&d_status)?;
-            if let Some((sid, &code)) = st.iter().enumerate().find(|(_, &c)| c != 0) {
+            if let Some((wid, &code)) = st.iter().enumerate().find(|(_, &c)| c != 0) {
                 return Err(fail(format!(
-                    "p5_slot_step_brier_kernel slot {sid} failed with err_flag {code}"
+                    "p5_slot_step_brier_kernel worker {wid} failed with err_flag {code}"
                 )));
             }
             Ok(())
@@ -655,7 +936,6 @@ mod gpu {
                 return Err(fail("coords len out of 1..=64"));
             }
             let k_u32 = coords.len() as u32;
-            // Populate d_row_base_brier & d_roots_tmp for current `roots`.
             let _base_sum = self.eval_roots_on_batch(num_rows, roots)?;
 
             let mut padded_coords = vec![0u32; P5_MAX_K];
@@ -717,28 +997,27 @@ mod gpu {
             Ok(out)
         }
 
-        /// Evaluate up to `5` frozen `S1` root tables simultaneously across a chunk of
-        /// complete causal records (`<= 256` records per launch) in ONE GPU pass.
+        /// Evaluate up to `5` frozen `S1` root tables simultaneously across an entire causal
+        /// split (`DEV-tune`, `DEV-test`, or synthetic) in ONE tile-balanced GPU pass with zero
+        /// record-length stragglers and exact per-record deterministic reduction.
         #[allow(clippy::too_many_arguments)]
-        pub fn eval_records_multi_arm(
+        pub fn eval_stream_multi_arm(
             &mut self,
-            rec_offsets: &[u32],
-            rec_lens: &[u32],
-            rec_global_ids: &[u32],
             flat_tokens: &[u16],
+            recs: &[(usize, usize)],
             flat_novel: Option<&[u8]>,
             arm_roots: &[&[u8]],
             spot_stride: u32,
             spot_rec_limit: u32,
             max_spots: usize,
         ) -> Result<(Vec<EvalArmRecordOutHost>, Vec<EvalSpotOutHost>)> {
-            let num_recs = rec_offsets.len();
+            let num_recs = recs.len();
             let num_arms = arm_roots.len();
-            if num_recs == 0 || num_recs > P5_MAX_SLOTS {
-                return Err(fail("eval_records_multi_arm num_recs out of 1..=256"));
+            if num_recs == 0 {
+                return Err(fail("eval_stream_multi_arm empty recs"));
             }
             if num_arms == 0 || num_arms > P5_MAX_ARMS {
-                return Err(fail("eval_records_multi_arm num_arms out of 1..=5"));
+                return Err(fail("eval_stream_multi_arm num_arms out of 1..=5"));
             }
             let mut packed_roots = Vec::with_capacity(num_arms * P5_S1_COORDS);
             for &ar in arm_roots {
@@ -748,9 +1027,15 @@ mod gpu {
                 packed_roots.extend_from_slice(ar);
             }
 
-            let d_offs = self.stream.clone_htod(rec_offsets)?;
-            let d_lens = self.stream.clone_htod(rec_lens)?;
-            let d_gids = self.stream.clone_htod(rec_global_ids)?;
+            let tiles = build_eval_tiles(recs, spot_stride, spot_rec_limit);
+            if tiles.is_empty() {
+                return Ok((vec![EvalArmRecordOutHost::default(); num_recs * num_arms], Vec::new()));
+            }
+            let num_tiles = tiles.len();
+            let num_workers = num_tiles.min(self.max_workers) as u32;
+
+            let d_tiles = self.stream.clone_htod(&tiles)?;
+            let mut d_next_tile = self.stream.alloc_zeros::<u32>(1)?;
             let d_toks = self.stream.clone_htod(flat_tokens)?;
             let d_novel_opt = match flat_novel {
                 Some(n) => Some(self.stream.clone_htod(n)?),
@@ -758,29 +1043,28 @@ mod gpu {
             };
             let null_u64: u64 = 0;
             let d_arm_roots = self.stream.clone_htod(&packed_roots)?;
-            let mut d_out = self
+            let mut d_tile_out = self
                 .stream
-                .alloc_zeros::<EvalArmRecordOutHost>(num_recs * num_arms)?;
-            let mut d_status = self.stream.alloc_zeros::<u32>(num_recs)?;
+                .alloc_zeros::<EvalArmRecordOutHost>(num_tiles * num_arms)?;
+            let mut d_status = self.stream.alloc_zeros::<u32>(num_workers as usize)?;
             let mut d_spot_cnt = self.stream.alloc_zeros::<u32>(1)?;
             let mut d_spots = self
                 .stream
                 .alloc_zeros::<EvalSpotOutHost>(max_spots.max(1))?;
 
-            let num_recs_u32 = num_recs as u32;
+            let num_tiles_u32 = num_tiles as u32;
             let num_arms_u32 = num_arms as u32;
             let max_spots_u32 = max_spots as u32;
             let cfg = cudarc::driver::LaunchConfig {
-                grid_dim: (num_recs_u32, 1, 1),
+                grid_dim: (num_workers, 1, 1),
                 block_dim: (256, 1, 1),
                 shared_mem_bytes: 0,
             };
             let mut b = self.stream.launch_builder(&self.fn_eval_multi_arm);
-            b.arg(&num_recs_u32);
+            b.arg(&num_tiles_u32);
             b.arg(&num_arms_u32);
-            b.arg(&d_offs);
-            b.arg(&d_lens);
-            b.arg(&d_gids);
+            b.arg(&d_tiles);
+            b.arg(&mut d_next_tile);
             b.arg(&d_toks);
             if let Some(ref dn) = d_novel_opt {
                 b.arg(dn);
@@ -792,6 +1076,9 @@ mod gpu {
             b.arg(&self.d_knc);
             b.arg(&self.d_orders);
             b.arg(&self.order_count);
+            b.arg(&self.d_o0_kn_mass);
+            b.arg(&self.d_o0_ml_mass);
+            b.arg(&self.o0_raw_tot);
             b.arg(&self.d_s3_token_h4);
             b.arg(&self.d_s3_h4_shell);
             b.arg(&self.d_s3_p_idx);
@@ -810,25 +1097,31 @@ mod gpu {
             b.arg(&self.d_s2_blob[2]);
             b.arg(&self.s2_ctx_len[2]);
             b.arg(&self.d_s6_weights);
-            b.arg(&mut self.d_slots);
-            b.arg(&mut d_out);
+            b.arg(&mut self.d_workers);
+            b.arg(&mut d_tile_out);
             b.arg(&mut d_status);
             b.arg(&spot_stride);
-            b.arg(&spot_rec_limit);
             b.arg(&max_spots_u32);
             b.arg(&mut d_spot_cnt);
             b.arg(&mut d_spots);
-            // SAFETY: Device buffers sized to num_recs & num_arms; audited sm_89 cubin.
+            // SAFETY: Device buffers sized to num_tiles, num_workers & num_arms; audited sm_89 cubin.
             unsafe { b.launch(cfg) }?;
             self.stream.synchronize()?;
 
             let st = self.stream.clone_dtoh(&d_status)?;
-            if let Some((ri, &code)) = st.iter().enumerate().find(|(_, &c)| c != 0) {
+            if let Some((wi, &code)) = st.iter().enumerate().find(|(_, &c)| c != 0) {
                 return Err(fail(format!(
-                    "p5_eval_records_multi_arm_kernel rec {ri} failed with err_flag {code}"
+                    "p5_eval_records_multi_arm_kernel worker {wi} failed with err_flag {code}"
                 )));
             }
-            let out_h = self.stream.clone_dtoh(&d_out)?;
+            let tile_out_h = self.stream.clone_dtoh(&d_tile_out)?;
+            let mut rec_out = vec![EvalArmRecordOutHost::default(); num_recs * num_arms];
+            for (ti, tile) in tiles.iter().enumerate() {
+                let r = tile.rec_local as usize;
+                for a in 0..num_arms {
+                    rec_out[r * num_arms + a].add_assign(&tile_out_h[ti * num_arms + a]);
+                }
+            }
             let sc_h = self.stream.clone_dtoh(&d_spot_cnt)?;
             let n_spots = (sc_h[0] as usize).min(max_spots);
             let spots_h = if n_spots > 0 {
@@ -836,7 +1129,7 @@ mod gpu {
             } else {
                 Vec::new()
             };
-            Ok((out_h, spots_h))
+            Ok((rec_out, spots_h))
         }
     }
 }

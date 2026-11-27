@@ -7,7 +7,7 @@ set -euo pipefail
 export PATH="/usr/local/cuda/bin:$PATH"
 
 REPO_ROOT="${REPO_ROOT:-/tmp/p5-train-run/repo}"
-OUT_DIR="${OUT_DIR:-/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p5-qual}"
+OUT_DIR="${OUT_DIR:-/mnt/plexpool/uor-r4-corpus/runs/20261126-antigravity-p5-qual-r2}"
 WICK_GPU_LOCK="/home/callard/uor-codex/20261118-diagnostics/wick-codex-gpu.lock"
 FALLBACK_LOCK="/tmp/uor-antigravity-p5-qual.lock"
 

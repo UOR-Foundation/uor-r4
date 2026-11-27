@@ -1,5 +1,7 @@
 // Pure-integer AOT sm_89 CUDA kernels for Phase P5 mixed-mass Brier S1 training & evaluation.
 // Zero non-integer types, zero matrix multiply / MMA, zero squashing ops, zero hardware variable division.
+// Stateless 256-thread-parallel CausalSessionCache + precomputed Order-0 + active pick-class masking
+// for 100% bit-identical parity with CPU P4Session::step at full RTX 4090 SM utilization.
 
 #include <cuda_runtime.h>
 #include "kn_score_division.cuh"
@@ -24,11 +26,6 @@ constexpr U64 P4_KN_BASE = 1ULL << 36;
 constexpr U64 P4_NORM_BUDGET = P4_Q48_ONE - (U64)P4_VOCAB;
 constexpr U64 P4_UNIFORM_MASS = P4_Q48_ONE / (U64)P4_VOCAB;
 constexpr U32 H4_ROOTS = 120u;
-constexpr U32 TRI_CAP = 16384u;
-constexpr U32 TRI_MASK = TRI_CAP - 1u;
-constexpr U32 LCP_CAP = 16384u;
-constexpr U32 LCP_MASK = LCP_CAP - 1u;
-constexpr U32 NODE_CAP = 2048u;
 constexpr U32 P5_S1_COORDS = P4_VOCAB * 4u;
 constexpr U32 P5_MAX_ARMS = 5u;
 
@@ -60,14 +57,24 @@ struct S2DeviceView {
     U32 _pad;
 };
 
-struct SlotStepCmd {
-    U32 out_row;
-    U16 tok;
+struct RowStepCmd {
+    U32 rec_off;
+    U32 pos;
     U16 target;
-    U32 reset_record;
-    U32 _pad;
+    U16 _pad0;
+    U32 _pad1;
 };
-static_assert(sizeof(SlotStepCmd) == 16, "SlotStepCmd ABI size");
+static_assert(sizeof(RowStepCmd) == 16, "RowStepCmd ABI size");
+
+struct EvalTileCmd {
+    U32 rec_local;
+    U32 rec_global_id;
+    U32 rec_off;
+    U32 pos_start;
+    U32 pos_end;
+    U32 first_spot_pos;
+};
+static_assert(sizeof(EvalTileCmd) == 24, "EvalTileCmd ABI size");
 
 struct EvalArmRecordOut {
     U64 all_brier_lo;
@@ -97,49 +104,13 @@ struct EvalSpotOut {
 };
 static_assert(sizeof(EvalSpotOut) == 56, "EvalSpotOut ABI size");
 
-// Per-block persistent causal session cache + 4-class non-Pick Q80 working arrays (~580 KB / block).
-struct P5SlotScratch {
-    U32 uni_w[P4_VOCAB];
-    U16 uni_touched[P4_VOCAB];
-    U8 uni_seen[P4_VOCAB];
-    U32 uni_touched_len;
-    U32 rec_len;
-    U64 uni_total;
-    U16 rec_tokens[P4_MAX_CTX];
-
-    U32 bi_head[P4_VOCAB];
-    U16 bi_touched[P4_VOCAB];
-    U32 bi_touched_len;
-    U32 bi_node_used;
-    U16 bi_tok[NODE_CAP];
-    U16 bi_cnt[NODE_CAP];
-    U32 bi_next[NODE_CAP];
-
-    U32 tri_keys[TRI_CAP];
-    U32 tri_head[TRI_CAP];
-    U32 tri_touched[NODE_CAP];
-    U32 tri_touched_len;
-    U32 tri_node_used;
-    U16 tri_tok[NODE_CAP];
-    U16 tri_cnt[NODE_CAP];
-    U32 tri_next[NODE_CAP];
-
-    U64 lcp_keys[LCP_CAP];
-    U32 lcp_slots[LCP_CAP];
-    U32 lcp_touched[NODE_CAP];
-    U32 lcp_touched_len;
-    U32 lcp_list_used;
-    U16 lcp_lists[NODE_CAP * 9u];
-
-    U16 history[P4_MAX_CTX];
-    U32 history_len;
-    U32 _pad0;
-
+// Compact stateless per-worker-block Q80 working arrays (224 KB/block; 256 blocks = 56 MB fits in RTX 4090 72 MB L2!).
+struct P5WorkerScratch {
     U64 kn_mass[P4_VOCAB];
     U64 acc_lo[4][P4_VOCAB];
     U32 acc_hi[4][P4_VOCAB];
 };
-static_assert(sizeof(P5SlotScratch) <= 786432, "P5SlotScratch exceeds host P5_SLOT_SCRATCH_BYTES");
+static_assert(sizeof(P5WorkerScratch) == 229376, "P5WorkerScratch must match host P5_SLOT_SCRATCH_BYTES");
 
 __device__ __forceinline__ U16 rd16(const U8* p) {
     return (U16)p[0] | ((U16)p[1] << 8);
@@ -472,246 +443,7 @@ __device__ __forceinline__ U64 pack_skip_key_dev(U8 fam, U16 p1, U16 p2, U16 p3,
     return f;
 }
 
-// ---------- CausalSessionCache device state (exact match to p4_serving.rs) ----------
-
-__device__ __forceinline__ U32 hash_u32_dev(U32 k) {
-    return k * 0x9E3779B1u;
-}
-
-__device__ __forceinline__ U32 hash_u64_dev(U64 k) {
-    return (U32)((k * 0x9E3779B97F4A7C15ULL) >> 48);
-}
-
-__device__ void cache_init_full_parallel(P5SlotScratch* st) {
-    for (U32 i = threadIdx.x; i < P4_VOCAB; i += blockDim.x) {
-        st->uni_w[i] = 0u;
-        st->uni_seen[i] = 0u;
-        st->bi_head[i] = 0xFFFFFFFFu;
-    }
-    for (U32 i = threadIdx.x; i < TRI_CAP; i += blockDim.x) {
-        st->tri_keys[i] = 0xFFFFFFFFu;
-        st->tri_head[i] = 0xFFFFFFFFu;
-    }
-    for (U32 i = threadIdx.x; i < LCP_CAP; i += blockDim.x) {
-        st->lcp_keys[i] = 0xFFFFFFFFFFFFFFFFULL;
-        st->lcp_slots[i] = 0xFFFFFFFFu;
-    }
-    if (threadIdx.x == 0u) {
-        st->uni_touched_len = 0u;
-        st->rec_len = 0u;
-        st->uni_total = 0ULL;
-        st->bi_touched_len = 0u;
-        st->bi_node_used = 0u;
-        st->tri_touched_len = 0u;
-        st->tri_node_used = 0u;
-        st->lcp_touched_len = 0u;
-        st->lcp_list_used = 0u;
-        st->history_len = 0u;
-    }
-}
-
-__device__ void cache_reset_record_t0(P5SlotScratch* st) {
-    for (U32 i = 0u; i < st->uni_touched_len; ++i) {
-        U16 t = st->uni_touched[i];
-        st->uni_w[t] = 0u;
-        st->uni_seen[t] = 0u;
-    }
-    st->uni_touched_len = 0u;
-    st->uni_total = 0ULL;
-    st->rec_len = 0u;
-
-    for (U32 i = 0u; i < st->bi_touched_len; ++i) {
-        st->bi_head[st->bi_touched[i]] = 0xFFFFFFFFu;
-    }
-    st->bi_touched_len = 0u;
-    st->bi_node_used = 0u;
-
-    for (U32 i = 0u; i < st->tri_touched_len; ++i) {
-        U32 idx = st->tri_touched[i];
-        st->tri_keys[idx] = 0xFFFFFFFFu;
-        st->tri_head[idx] = 0xFFFFFFFFu;
-    }
-    st->tri_touched_len = 0u;
-    st->tri_node_used = 0u;
-
-    for (U32 i = 0u; i < st->lcp_touched_len; ++i) {
-        U32 idx = st->lcp_touched[i];
-        st->lcp_keys[idx] = 0xFFFFFFFFFFFFFFFFULL;
-        st->lcp_slots[idx] = 0xFFFFFFFFu;
-    }
-    st->lcp_touched_len = 0u;
-    st->lcp_list_used = 0u;
-}
-
-__device__ U32 cache_find_tri_idx(const P5SlotScratch* st, U32 key) {
-    U32 idx = hash_u32_dev(key) & TRI_MASK;
-    for (;;) {
-        U32 k = st->tri_keys[idx];
-        if (k == key) return idx;
-        if (k == 0xFFFFFFFFu) return 0xFFFFFFFFu;
-        idx = (idx + 1u) & TRI_MASK;
-    }
-}
-
-__device__ U32 cache_find_lcp_slot(const P5SlotScratch* st, U64 key) {
-    U32 idx = hash_u64_dev(key) & LCP_MASK;
-    for (;;) {
-        U64 k = st->lcp_keys[idx];
-        if (k == key) return st->lcp_slots[idx];
-        if (k == 0xFFFFFFFFFFFFFFFFULL) return 0xFFFFFFFFu;
-        idx = (idx + 1u) & LCP_MASK;
-    }
-}
-
-__device__ void cache_observe_token_t0(P5SlotScratch* st, U16 tok) {
-    if (tok == 0u) {
-        cache_reset_record_t0(st);
-        return;
-    }
-    if (tok >= P4_VOCAB) return;
-    const U32 pos = st->rec_len;
-    if (pos > 0u && ((pos & 63u) == 0u)) {
-        U64 new_tot = 0ULL;
-        for (U32 i = 0u; i < st->uni_touched_len; ++i) {
-            U16 t = st->uni_touched[i];
-            U32 nv = st->uni_w[t] >> 1;
-            st->uni_w[t] = nv;
-            new_tot += (U64)nv;
-        }
-        st->uni_total = new_tot;
-    }
-    if (st->uni_seen[tok] == 0u) {
-        st->uni_seen[tok] = 1u;
-        if (st->uni_touched_len < P4_VOCAB) {
-            st->uni_touched[st->uni_touched_len++] = tok;
-        }
-    }
-    U32 cur_w = st->uni_w[tok];
-    st->uni_w[tok] = (cur_w > 0xFFFFFFFFu - 64u) ? 0xFFFFFFFFu : (cur_w + 64u);
-    st->uni_total += 64ULL;
-
-    if (pos >= 1u) {
-        U16 p1 = st->rec_tokens[pos - 1u];
-        U32 h = st->bi_head[p1];
-        if (h == 0xFFFFFFFFu) {
-            st->bi_touched[st->bi_touched_len++] = p1;
-        }
-        bool found = false;
-        for (U32 cur = h; cur != 0xFFFFFFFFu; cur = st->bi_next[cur]) {
-            if (st->bi_tok[cur] == tok) {
-                if (st->bi_cnt[cur] < 0xFFFFu) st->bi_cnt[cur] += 1u;
-                found = true;
-                break;
-            }
-        }
-        if (!found && st->bi_node_used < NODE_CAP) {
-            U32 nid = st->bi_node_used++;
-            st->bi_tok[nid] = tok;
-            st->bi_cnt[nid] = 1u;
-            st->bi_next[nid] = h;
-            st->bi_head[p1] = nid;
-        }
-    }
-
-    if (pos >= 2u && st->tri_touched_len * 4u < TRI_CAP * 3u) {
-        U16 p2 = st->rec_tokens[pos - 2u];
-        U16 p1 = st->rec_tokens[pos - 1u];
-        U32 tkey = ((U32)p2 << 12) | (U32)p1;
-        U32 idx = hash_u32_dev(tkey) & TRI_MASK;
-        for (;;) {
-            U32 k = st->tri_keys[idx];
-            if (k == tkey) break;
-            if (k == 0xFFFFFFFFu) {
-                st->tri_keys[idx] = tkey;
-                st->tri_head[idx] = 0xFFFFFFFFu;
-                st->tri_touched[st->tri_touched_len++] = idx;
-                break;
-            }
-            idx = (idx + 1u) & TRI_MASK;
-        }
-        U32 h = st->tri_head[idx];
-        bool found = false;
-        for (U32 cur = h; cur != 0xFFFFFFFFu; cur = st->tri_next[cur]) {
-            if (st->tri_tok[cur] == tok) {
-                if (st->tri_cnt[cur] < 0xFFFFu) st->tri_cnt[cur] += 1u;
-                found = true;
-                break;
-            }
-        }
-        if (!found && st->tri_node_used < NODE_CAP) {
-            U32 nid = st->tri_node_used++;
-            st->tri_tok[nid] = tok;
-            st->tri_cnt[nid] = 1u;
-            st->tri_next[nid] = h;
-            st->tri_head[idx] = nid;
-        }
-    }
-
-    if (pos >= 3u && st->lcp_touched_len * 4u < LCP_CAP * 3u) {
-        U16 p3 = st->rec_tokens[pos - 3u];
-        U16 p2 = st->rec_tokens[pos - 2u];
-        U16 p1 = st->rec_tokens[pos - 1u];
-        U64 lkey = ((U64)p3 << 24) | ((U64)p2 << 12) | (U64)p1;
-        U32 idx = hash_u64_dev(lkey) & LCP_MASK;
-        U32 slot = 0xFFFFFFFFu;
-        for (;;) {
-            U64 k = st->lcp_keys[idx];
-            if (k == lkey) {
-                slot = st->lcp_slots[idx];
-                break;
-            }
-            if (k == 0xFFFFFFFFFFFFFFFFULL) {
-                slot = st->lcp_list_used++;
-                st->lcp_keys[idx] = lkey;
-                st->lcp_slots[idx] = slot;
-                st->lcp_touched[st->lcp_touched_len++] = idx;
-                st->lcp_lists[slot * 9u] = 0u;
-                break;
-            }
-            idx = (idx + 1u) & LCP_MASK;
-        }
-        if (slot < NODE_CAP) {
-            U16* arr = st->lcp_lists + slot * 9u;
-            U16 cnt = arr[0];
-            if (cnt < 8u) {
-                arr[0] = cnt + 1u;
-                arr[1u + cnt] = (U16)pos;
-            } else {
-                for (U32 k = 1u; k < 8u; ++k) arr[k] = arr[k + 1u];
-                arr[8] = (U16)pos;
-            }
-        }
-    }
-
-    if (pos < P4_MAX_CTX) {
-        st->rec_tokens[pos] = tok;
-        st->rec_len = pos + 1u;
-    }
-}
-
-__device__ void history_observe_t0(P5SlotScratch* st, U16 tok) {
-    if (tok == 0u) {
-        st->history[0] = 0u;
-        st->history_len = 1u;
-        cache_reset_record_t0(st);
-        return;
-    }
-    if (st->history_len == P4_MAX_CTX) {
-        for (U32 i = 1u; i < P4_MAX_CTX; ++i) {
-            st->history[i - 1u] = st->history[i];
-        }
-        st->history[P4_MAX_CTX - 1u] = tok;
-        cache_reset_record_t0(st);
-        for (U32 i = 0u; i < P4_MAX_CTX; ++i) {
-            cache_observe_token_t0(st, st->history[i]);
-        }
-        return;
-    }
-    st->history[st->history_len++] = tok;
-    cache_observe_token_t0(st, tok);
-}
-
-// ---------- Shared memory layout for 4-class non-Pick P4 evaluation ----------
+// ---------- Shared memory layout (~29.6 KB total per block <= 48 KB limit) ----------
 
 struct P5StepShared {
     U32 active_orders;
@@ -723,9 +455,10 @@ struct P5StepShared {
     U32 highest_order;
     U32 plain_b;
     U32 cache_hs;
-    U32 n_pc;     // 1 when len < 3 (slot 0 = pc 0), 4 when len >= 3 (slots 0..4 = pc 1..5)
-    U32 pc_base;  // 0 when len < 3, 1 when len >= 3
+    U32 n_pc;
     U32 err_flag;
+    U32 slot_to_pc[4];
+    U32 pc_to_slot[5];
     U64 w[4][P4_EXPERTS];
     U64 base_brier[4];
 
@@ -740,9 +473,13 @@ struct P5StepShared {
     U32 s2_start[3];
     U32 s2_end[3];
     U64 cache_def[4];
-    U32 tri_idx;
-    U32 lcp_slot;
     U64 eff_total_tmp;
+
+    U32 rec_start;
+    U32 rlen;
+    U32 cache_flags;
+    U32 sp_cnt;
+    U32 lcp_mask[64];
 
     U64 red_u64_a[256];
     U64 red_u64_b[256];
@@ -751,65 +488,125 @@ struct P5StepShared {
     U32 red_u32_c[256];
 };
 
-// Compute exact non-Pick Q80 accumulators across all relevant pick classes
-// (`pc = 0` when len < 3; `pc = 1, 2, 3, 4` when len >= 3) and exact `base_brier[s]`
-// wrt `target`, in ONE single sweep over UORKNC03, S3, S2-skip, and CausalSessionCache.
+// Compute exact non-Pick Q80 accumulators across the active subset of pick classes
+// (`active_pc_mask`: bit 0 for pc=0 when len < 3; bits 1..4 for pc=1..4 when len >= 3)
+// and exact `base_brier[s]` wrt `target`, using stateless 256-thread-parallel
+// CausalSessionCache over `sh_hist[0..len]` and precomputed Order-0 tables.
 __device__ void p5_eval_nonpick_dev(
-    P5SlotScratch* st,
+    P5WorkerScratch* st,
     P5StepShared& sh,
+    const U16* sh_hist,
+    U32 len,
+    U32* sh_uni,          // [P4_VOCAB] shared scratch (16 KB)
+    U32 active_pc_mask,
     U16 target,
     const U8* knc_artifact,
     const OrderV3* orders,
     U32 order_count,
+    const U64* d_o0_kn_mass,
+    const U64* d_o0_ml_mass,
+    U64 o0_raw_tot,
     const S3DeviceView& s3,
     const S2DeviceView& s2,
     const U64* s6_weights
 ) {
     const U32 tid = threadIdx.x;
-    const U32 len = st->history_len;
-    const U16* prefix = st->history;
 
+    // Step 1: Locate rec_start (after last BOS=0 in sh_hist[0..len]) in 256-thread parallel.
     if (tid == 0u) {
+        sh.rec_start = 0u;
+        sh.cache_flags = 0u;
         sh.err_flag = 0u;
-        sh.n_pc = (len < 3u) ? 1u : 4u;
-        sh.pc_base = (len < 3u) ? 0u : 1u;
+    }
+    __syncthreads();
+    U32 local_rz = 0u;
+    for (U32 i = tid; i < len; i += blockDim.x) {
+        if (sh_hist[i] == 0u) {
+            local_rz = i + 1u;
+        }
+    }
+    if (local_rz > 0u) {
+        atomicMax(&sh.rec_start, local_rz);
+    }
+    __syncthreads();
 
-        U32 max_k = (len + 1u < order_count) ? (len + 1u) : order_count;
-        U32 ctx_idx = 0u;
-        U32 active = 0u;
-        for (U32 k = 0u; k < max_k; ++k) {
-            const OrderV3& d = orders[k];
-            if (k == 0u) {
-                if (d.contexts == 0u) break;
-                ctx_idx = 0u;
-            } else {
-                U16 ctok = prefix[len - k];
+    const U32 rec_start = sh.rec_start;
+    const U32 rlen = len - rec_start;
+    const U16* rec_tokens = sh_hist + rec_start;
+
+    // Step 2: Single 256-thread parallel pass over rec_tokens[0..rlen] to determine
+    // exact cache hit flags (bit 0 = bi, bit 1 = tri, bit 2 = lcp).
+    if (rlen >= 2u) {
+        const U16 cp1 = rec_tokens[rlen - 1u];
+        const U16 cp2 = rec_tokens[rlen - 2u];
+        const U16 cp3 = (rlen >= 3u) ? rec_tokens[rlen - 3u] : 0u;
+        U32 flags = 0u;
+        for (U32 i = tid; i + 1u < rlen; i += blockDim.x) {
+            if (rec_tokens[i] == cp1) {
+                flags |= 1u;
+                if (i >= 1u && rec_tokens[i - 1u] == cp2) {
+                    flags |= 2u;
+                    if (rlen >= 3u && i >= 2u && rec_tokens[i - 2u] == cp3) {
+                        flags |= 4u;
+                    }
+                }
+            }
+        }
+        if (flags != 0u) {
+            atomicOr(&sh.cache_flags, flags);
+        }
+    }
+
+    // Step 3: While threads finish cache flag detection, thread 0 descends UORKNC03 (k >= 1),
+    // S3 Golden-Shell, and S2-skip binary searches.
+    if (tid == 0u) {
+        sh.rlen = rlen;
+        U32 n_act = 0u;
+        for (U32 pc = 0u; pc < 5u; ++pc) {
+            sh.pc_to_slot[pc] = 0xFFu;
+            if ((active_pc_mask & (1u << pc)) != 0u && n_act < 4u) {
+                sh.slot_to_pc[n_act] = pc;
+                sh.pc_to_slot[pc] = n_act;
+                ++n_act;
+            }
+        }
+        sh.n_pc = n_act;
+        if (n_act == 0u || order_count == 0u || o0_raw_tot == 0ULL) {
+            sh.err_flag = 1u;
+        } else {
+            sh.raw_tot[0] = o0_raw_tot;
+            U32 max_k = (len + 1u < order_count) ? (len + 1u) : order_count;
+            U32 ctx_idx = 0u;
+            U32 active = 1u;
+            for (U32 k = 1u; k < max_k; ++k) {
+                const OrderV3& d = orders[k];
+                U16 ctok = sh_hist[len - k];
                 U32 next_ctx = 0u;
                 if (!find_child(knc_artifact, d, ctx_idx, ctok, next_ctx)) break;
                 ctx_idx = next_ctx;
+                U32 fs = 0u, fe = 0u;
+                if (!span_from_sb(
+                        knc_artifact + d.fol_sb,
+                        knc_artifact + d.fol_deg,
+                        knc_artifact + d.fol_deg_esc,
+                        d.fol_deg_esc_len,
+                        ctx_idx,
+                        d.contexts,
+                        1u,
+                        fs,
+                        fe) ||
+                    fe <= fs || fe > d.followers) {
+                    sh.err_flag = 1u;
+                    break;
+                }
+                sh.f_start[k] = fs;
+                sh.f_end[k] = fe;
+                active = k + 1u;
             }
-            U32 fs = 0u, fe = 0u;
-            if (!span_from_sb(
-                    knc_artifact + d.fol_sb,
-                    knc_artifact + d.fol_deg,
-                    knc_artifact + d.fol_deg_esc,
-                    d.fol_deg_esc_len,
-                    ctx_idx,
-                    d.contexts,
-                    1u,
-                    fs,
-                    fe) ||
-                fe <= fs || fe > d.followers) {
-                sh.err_flag = 1u;
-                break;
-            }
-            sh.f_start[k] = fs;
-            sh.f_end[k] = fe;
-            active = k + 1u;
+            sh.active_orders = active;
         }
-        sh.active_orders = active;
 
-        U32 pkey = golden_shell_pkey_dev(s3.token_h4, s3.h4_shell, prefix, len);
+        U32 pkey = golden_shell_pkey_dev(s3.token_h4, s3.h4_shell, sh_hist, len);
         U16 bk = (U16)(pkey >> 16);
         sh.s3_pkey = pkey;
         sh.s3_bk = bk;
@@ -863,10 +660,10 @@ __device__ void p5_eval_nonpick_dev(
             sh.s3_slice_end = 0u;
         }
 
-        U16 p1 = (len >= 1u) ? prefix[len - 1u] : 0u;
-        U16 p2 = (len >= 2u) ? prefix[len - 2u] : 0u;
-        U16 p3 = (len >= 3u) ? prefix[len - 3u] : 0u;
-        U16 p4 = (len >= 4u) ? prefix[len - 4u] : 0u;
+        U16 p1 = (len >= 1u) ? sh_hist[len - 1u] : 0u;
+        U16 p2 = (len >= 2u) ? sh_hist[len - 2u] : 0u;
+        U16 p3 = (len >= 3u) ? sh_hist[len - 3u] : 0u;
+        U16 p4 = (len >= 4u) ? sh_hist[len - 4u] : 0u;
         U8 s2_mask = 0u;
         for (U32 fam = 0u; fam < 3u; ++fam) {
             U64 sk = pack_skip_key_dev((U8)fam, p1, p2, p3, p4);
@@ -884,41 +681,26 @@ __device__ void p5_eval_nonpick_dev(
             }
         }
         sh.s2_hit_mask = s2_mask;
-
-        const U32 rlen = st->rec_len;
-        sh.cache_def[0] = (st->uni_total == 0ULL) ? P4_UNIFORM_MASS : 1ULL;
-        bool hit_bi = (rlen >= 1u && st->bi_head[st->rec_tokens[rlen - 1u]] != 0xFFFFFFFFu);
-        sh.cache_def[1] = hit_bi ? 1ULL : P4_UNIFORM_MASS;
-
-        U32 tri_idx = 0xFFFFFFFFu;
-        if (rlen >= 2u) {
-            U32 tkey = ((U32)st->rec_tokens[rlen - 2u] << 12) | (U32)st->rec_tokens[rlen - 1u];
-            tri_idx = cache_find_tri_idx(st, tkey);
-        }
-        bool hit_tri = (tri_idx != 0xFFFFFFFFu);
-        sh.tri_idx = tri_idx;
-        sh.cache_def[2] = hit_tri ? 1ULL : P4_UNIFORM_MASS;
-
-        U32 lcp_slot = 0xFFFFFFFFu;
-        bool hit_lcp = false;
-        if (rlen >= 3u) {
-            U64 lkey = ((U64)st->rec_tokens[rlen - 3u] << 24)
-                     | ((U64)st->rec_tokens[rlen - 2u] << 12)
-                     | (U64)st->rec_tokens[rlen - 1u];
-            lcp_slot = cache_find_lcp_slot(st, lkey);
-            if (lcp_slot != 0xFFFFFFFFu && st->lcp_lists[lcp_slot * 9u] > 0u) {
-                hit_lcp = true;
-            }
-        }
-        sh.lcp_slot = hit_lcp ? lcp_slot : 0xFFFFFFFFu;
-        sh.cache_def[3] = hit_lcp ? 1ULL : P4_UNIFORM_MASS;
-        sh.cache_hs = (hit_tri || hit_lcp) ? 2u : (hit_bi ? 1u : 0u);
     }
     __syncthreads();
     if (sh.err_flag != 0u) return;
 
-    // Pass 1 over active UORKNC03 orders
-    for (U32 k = 0u; k < sh.active_orders; ++k) {
+    // Finalize cache_def & cache_hs from parallel sh.cache_flags
+    if (tid == 0u) {
+        const U32 cf = sh.cache_flags;
+        const bool hit_bi = (cf & 1u) != 0u;
+        const bool hit_tri = (cf & 2u) != 0u;
+        const bool hit_lcp = (cf & 4u) != 0u;
+        sh.cache_def[0] = (rlen > 0u) ? 1ULL : P4_UNIFORM_MASS;
+        sh.cache_def[1] = hit_bi ? 1ULL : P4_UNIFORM_MASS;
+        sh.cache_def[2] = hit_tri ? 1ULL : P4_UNIFORM_MASS;
+        sh.cache_def[3] = hit_lcp ? 1ULL : P4_UNIFORM_MASS;
+        sh.cache_hs = (hit_tri || hit_lcp) ? 2u : (hit_bi ? 1u : 0u);
+    }
+    __syncthreads();
+
+    // Pass 1 over active UORKNC03 orders k = 1..active_orders-1 (k = 0 precomputed!)
+    for (U32 k = 1u; k < sh.active_orders; ++k) {
         const OrderV3& d = orders[k];
         const bool shared = (k == (order_count - 1u));
         const U32 fs = sh.f_start[k];
@@ -992,28 +774,22 @@ __device__ void p5_eval_nonpick_dev(
     // Load weights w[0..n_pc][0..22]
     if (tid == 0u) {
         U32 h = 0u;
-        bool any_h = false;
         for (U32 k = 0u; k < sh.active_orders; ++k) {
             if (sh.raw_tot[k] > 0ULL) {
                 h = k;
-                any_h = true;
             }
         }
-        if (!any_h) {
-            sh.err_flag = 3u;
-        } else {
-            sh.highest_order = h;
-            U32 log2_h = 63u - (U32)__clzll((long long)sh.raw_tot[h]);
-            if (log2_h > 15u) log2_h = 15u;
-            U32 plain_b = h * 16u + log2_h;
-            sh.plain_b = plain_b;
-            for (U32 s = 0u; s < sh.n_pc; ++s) {
-                U32 pc = sh.pc_base + s;
-                U32 b2640 = sh.cache_hs * P4_BASE_BUCKETS + pc * 176u + plain_b;
-                const U64* w_row = s6_weights + (U64)b2640 * (U64)P4_EXPERTS;
-                for (U32 e = 0u; e < P4_EXPERTS; ++e) {
-                    sh.w[s][e] = w_row[e];
-                }
+        sh.highest_order = h;
+        U32 log2_h = 63u - (U32)__clzll((long long)sh.raw_tot[h]);
+        if (log2_h > 15u) log2_h = 15u;
+        U32 plain_b = h * 16u + log2_h;
+        sh.plain_b = plain_b;
+        for (U32 s = 0u; s < sh.n_pc; ++s) {
+            U32 pc = sh.slot_to_pc[s];
+            U32 b2640 = sh.cache_hs * P4_BASE_BUCKETS + pc * 176u + plain_b;
+            const U64* w_row = s6_weights + (U64)b2640 * (U64)P4_EXPERTS;
+            for (U32 e = 0u; e < P4_EXPERTS; ++e) {
+                sh.w[s][e] = w_row[e];
             }
         }
     }
@@ -1022,35 +798,41 @@ __device__ void p5_eval_nonpick_dev(
 
     const U32 n_pc = sh.n_pc;
 
-    // Initialize acc[0..n_pc][1..4095] and kn_mass[1..4095]
+    // Initialize acc[0..n_pc][1..4095] (including Order-0 ML_0) and kn_mass[1..4095] (post Order-0!)
     {
-        U64 b_lo[4];
-        U32 b_hi[4];
+        Wide base_acc[4];
+        U64 w1_arr[4];
+        bool any_w1 = false;
         for (U32 s = 0u; s < n_pc; ++s) {
-            Wide base_acc = (Wide)sh.w[s][12] * (Wide)P4_KN_BASE
-                          + (Wide)sh.w[s][14] * (Wide)sh.s3_def
-                          + (Wide)sh.w[s][15] * (Wide)sh.s2_def[0]
-                          + (Wide)sh.w[s][16] * (Wide)sh.s2_def[1]
-                          + (Wide)sh.w[s][17] * (Wide)sh.s2_def[2]
-                          + (Wide)sh.w[s][18] * (Wide)sh.cache_def[0]
-                          + (Wide)sh.w[s][19] * (Wide)sh.cache_def[1]
-                          + (Wide)sh.w[s][20] * (Wide)sh.cache_def[2]
-                          + (Wide)sh.w[s][21] * (Wide)sh.cache_def[3];
-            b_lo[s] = (U64)base_acc;
-            b_hi[s] = (U32)(base_acc >> 64);
+            base_acc[s] = (Wide)sh.w[s][12] * (Wide)P4_KN_BASE
+                        + (Wide)sh.w[s][14] * (Wide)sh.s3_def
+                        + (Wide)sh.w[s][15] * (Wide)sh.s2_def[0]
+                        + (Wide)sh.w[s][16] * (Wide)sh.s2_def[1]
+                        + (Wide)sh.w[s][17] * (Wide)sh.s2_def[2]
+                        + (Wide)sh.w[s][18] * (Wide)sh.cache_def[0]
+                        + (Wide)sh.w[s][19] * (Wide)sh.cache_def[1]
+                        + (Wide)sh.w[s][20] * (Wide)sh.cache_def[2]
+                        + (Wide)sh.w[s][21] * (Wide)sh.cache_def[3];
+            w1_arr[s] = sh.w[s][1];
+            if (w1_arr[s] > 0ULL) any_w1 = true;
         }
         for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
-            st->kn_mass[v] = P4_KN_BASE;
+            st->kn_mass[v] = d_o0_kn_mass[v];
+            U64 ml0 = any_w1 ? d_o0_ml_mass[v] : 0ULL;
             for (U32 s = 0u; s < n_pc; ++s) {
-                st->acc_lo[s][v] = b_lo[s];
-                st->acc_hi[s][v] = b_hi[s];
+                Wide a = base_acc[s];
+                if (ml0 > 0ULL && w1_arr[s] > 0ULL) {
+                    a += (Wide)w1_arr[s] * (Wide)ml0;
+                }
+                st->acc_lo[s][v] = (U64)a;
+                st->acc_hi[s][v] = (U32)(a >> 64);
             }
         }
     }
     __syncthreads();
 
-    // Pass 2 over active UORKNC03 orders: KN interpolation + ML_0..10
-    for (U32 k = 0u; k < sh.active_orders; ++k) {
+    // Pass 2 over active UORKNC03 orders k = 1..active_orders-1: KN interpolation + ML_1..10
+    for (U32 k = 1u; k < sh.active_orders; ++k) {
         const OrderV3& d = orders[k];
         const bool shared = (k == (order_count - 1u));
         const U64 g = sh.gamma[k];
@@ -1123,31 +905,59 @@ __device__ void p5_eval_nonpick_dev(
     }
     __syncthreads();
 
-    // S3 Golden-Shell sparse delta (reuses st->kn_mass as per-token weight buffer)
+    // S3 Golden-Shell sparse delta (primary/backoff decode directly into compact list without zeroing 4096!)
     if (sh.s3_hit_kind != 3u) {
         bool any_w14 = false;
         for (U32 s = 0u; s < n_pc; ++s) {
             if (sh.w[s][14] > 0ULL) any_w14 = true;
         }
         if (any_w14) {
-            for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
-                st->kn_mass[v] = 0ULL;
-            }
-            __syncthreads();
-            if (tid == 0u) {
-                U64 tot = 0ULL;
-                if (sh.s3_hit_kind == 0u || sh.s3_hit_kind == 1u) {
+            if (sh.s3_hit_kind == 0u || sh.s3_hit_kind == 1u) {
+                if (tid == 0u) {
                     const U8* blob = (sh.s3_hit_kind == 0u) ? s3.p_blob : s3.b_blob;
                     U32 pos = sh.s3_slice_start;
                     const U32 end = sh.s3_slice_end;
+                    U64 tot = 0ULL;
+                    U32 cnt = 0u;
                     while (pos < end) {
                         U16 tok = 0u;
                         U64 wv = 0ULL;
                         decode_compact_row_dev(blob, pos, tok, wv);
-                        st->kn_mass[tok] += wv;
+                        if (cnt < P4_VOCAB) {
+                            sh_uni[cnt] = (U32)tok;
+                            st->kn_mass[cnt] = wv;
+                            ++cnt;
+                        }
                         tot += wv;
                     }
-                } else {
+                    sh.sp_cnt = cnt;
+                    sh.eff_total_tmp = (tot > 0ULL) ? tot : 1ULL;
+                }
+                __syncthreads();
+                const U64 denom = sh.eff_total_tmp;
+                const U32 cnt = sh.sp_cnt;
+                for (U32 i = tid; i < cnt; i += blockDim.x) {
+                    U32 v = sh_uni[i];
+                    U64 wv = st->kn_mass[i];
+                    if (v > 0u && wv > 0ULL) {
+                        U64 delta = mul_div_u64(wv, P4_NORM_BUDGET, denom);
+                        for (U32 s = 0u; s < n_pc; ++s) {
+                            U64 w14 = sh.w[s][14];
+                            if (w14 > 0ULL) {
+                                add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w14 * (Wide)delta);
+                            }
+                        }
+                    }
+                }
+                __syncthreads();
+            } else {
+                // Starling-7 neighbor merge (rare): merge into st->kn_mass[0..4096]
+                for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                    st->kn_mass[v] = 0ULL;
+                }
+                __syncthreads();
+                if (tid == 0u) {
+                    U64 tot = 0ULL;
                     U16 pk_mod = sh.s3_bk % 6561u;
                     int coords[4];
                     coords[3] = (int)(pk_mod % 9u);
@@ -1181,28 +991,28 @@ __device__ void p5_eval_nonpick_dev(
                             }
                         }
                     }
+                    sh.eff_total_tmp = (tot > 0ULL) ? tot : 1ULL;
                 }
-                sh.eff_total_tmp = (tot > 0ULL) ? tot : 1ULL;
-            }
-            __syncthreads();
-            const U64 denom = sh.eff_total_tmp;
-            for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
-                U64 wv = st->kn_mass[v];
-                if (v > 0u && wv > 0ULL) {
-                    U64 delta = mul_div_u64(wv, P4_NORM_BUDGET, denom);
-                    for (U32 s = 0u; s < n_pc; ++s) {
-                        U64 w14 = sh.w[s][14];
-                        if (w14 > 0ULL) {
-                            add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w14 * (Wide)delta);
+                __syncthreads();
+                const U64 denom = sh.eff_total_tmp;
+                for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                    U64 wv = st->kn_mass[v];
+                    if (v > 0u && wv > 0ULL) {
+                        U64 delta = mul_div_u64(wv, P4_NORM_BUDGET, denom);
+                        for (U32 s = 0u; s < n_pc; ++s) {
+                            U64 w14 = sh.w[s][14];
+                            if (w14 > 0ULL) {
+                                add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w14 * (Wide)delta);
+                            }
                         }
                     }
                 }
+                __syncthreads();
             }
-            __syncthreads();
         }
     }
 
-    // S2-skip sparse deltas (families 0, 1, 2)
+    // S2-skip sparse deltas (families 0, 1, 2): unique sorted tokens decoded compactly
     for (U32 fam = 0u; fam < 3u; ++fam) {
         if ((sh.s2_hit_mask & (1u << fam)) == 0u) continue;
         bool any_wf = false;
@@ -1210,12 +1020,9 @@ __device__ void p5_eval_nonpick_dev(
             if (sh.w[s][15u + fam] > 0ULL) any_wf = true;
         }
         if (!any_wf) continue;
-        for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
-            st->kn_mass[v] = 0ULL;
-        }
-        __syncthreads();
         if (tid == 0u) {
             U64 tot = 0ULL;
+            U32 cnt = 0u;
             U32 pos = sh.s2_start[fam];
             const U32 end = sh.s2_end[fam];
             const U8* blob = s2.blob[fam];
@@ -1223,15 +1030,22 @@ __device__ void p5_eval_nonpick_dev(
                 U16 tok = 0u;
                 U64 wv = 0ULL;
                 decode_compact_row_dev(blob, pos, tok, wv);
-                st->kn_mass[tok] = wv;
+                if (cnt < P4_VOCAB) {
+                    sh_uni[cnt] = (U32)tok;
+                    st->kn_mass[cnt] = wv;
+                    ++cnt;
+                }
                 tot += wv;
             }
+            sh.sp_cnt = cnt;
             sh.eff_total_tmp = (tot > 0ULL) ? tot : 1ULL;
         }
         __syncthreads();
         const U64 denom = sh.eff_total_tmp;
-        for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
-            U64 wv = st->kn_mass[v];
+        const U32 cnt = sh.sp_cnt;
+        for (U32 i = tid; i < cnt; i += blockDim.x) {
+            U32 v = sh_uni[i];
+            U64 wv = st->kn_mass[i];
             if (v > 0u && wv > 0ULL) {
                 U64 delta = mul_div_u64(wv, P4_NORM_BUDGET, denom);
                 for (U32 s = 0u; s < n_pc; ++s) {
@@ -1245,110 +1059,235 @@ __device__ void p5_eval_nonpick_dev(
         __syncthreads();
     }
 
-    // CausalSessionCache sparse deltas (uni, bi, tri, lcp)
-    if (sh.cache_def[0] == 1ULL) {
-        const U64 utot = st->uni_total;
-        for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
-            if (v > 0u) {
-                U32 hw = st->uni_w[v];
-                if (hw > 0u) {
-                    U64 delta = mul_div_u64((U64)hw, P4_NORM_BUDGET, utot);
-                    for (U32 s = 0u; s < n_pc; ++s) {
-                        U64 w18 = sh.w[s][18];
-                        if (w18 > 0ULL) {
-                            add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w18 * (Wide)delta);
+    // ---------- Stateless 256-thread-parallel CausalSessionCache (uni, bi, tri, lcp) ----------
+
+    // Expert 18: Decayed unigram cache (exact 64-token halving over rec_tokens[0..rlen] in SMEM)
+    if (rlen > 0u) {
+        bool any_w18 = false;
+        for (U32 s = 0u; s < n_pc; ++s) {
+            if (sh.w[s][18] > 0ULL) any_w18 = true;
+        }
+        if (any_w18) {
+            for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                sh_uni[v] = 0u;
+            }
+            __syncthreads();
+            for (U32 base = 0u; base < rlen; base += 64u) {
+                if (base > 0u) {
+                    for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                        sh_uni[v] >>= 1;
+                    }
+                    __syncthreads();
+                }
+                if (tid < 64u && (base + tid) < rlen) {
+                    U16 tok = rec_tokens[base + tid];
+                    if (tok < P4_VOCAB) {
+                        atomicAdd(&sh_uni[tok], 64u);
+                    }
+                }
+                __syncthreads();
+            }
+            U64 l_utot = 0ULL;
+            for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                if (v > 0u) l_utot += (U64)sh_uni[v];
+            }
+            sh.red_u64_a[tid] = l_utot;
+            __syncthreads();
+            for (U32 stride = 128u; stride > 0u; stride >>= 1) {
+                if (tid < stride) sh.red_u64_a[tid] += sh.red_u64_a[tid + stride];
+                __syncthreads();
+            }
+            const U64 utot = sh.red_u64_a[0];
+            if (utot > 0ULL) {
+                for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                    if (v > 0u) {
+                        U32 hw = sh_uni[v];
+                        if (hw > 0u) {
+                            U64 delta = mul_div_u64((U64)hw, P4_NORM_BUDGET, utot);
+                            for (U32 s = 0u; s < n_pc; ++s) {
+                                U64 w18 = sh.w[s][18];
+                                if (w18 > 0ULL) {
+                                    add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w18 * (Wide)delta);
+                                }
+                            }
                         }
                     }
                 }
             }
-        }
-        __syncthreads();
-    }
-    if (tid == 0u) {
-        const U32 rlen = st->rec_len;
-        if (sh.cache_def[1] == 1ULL && rlen >= 1u) {
-            U32 h = st->bi_head[st->rec_tokens[rlen - 1u]];
-            U64 tot = 0ULL;
-            for (U32 cur = h; cur != 0xFFFFFFFFu; cur = st->bi_next[cur]) {
-                tot += (U64)st->bi_cnt[cur];
-            }
-            for (U32 cur = h; cur != 0xFFFFFFFFu; cur = st->bi_next[cur]) {
-                U16 nt = st->bi_tok[cur];
-                U64 delta = mul_div_u64((U64)st->bi_cnt[cur], P4_NORM_BUDGET, tot);
-                for (U32 s = 0u; s < n_pc; ++s) {
-                    U64 w19 = sh.w[s][19];
-                    if (w19 > 0ULL) {
-                        add_u96(st->acc_lo[s][nt], st->acc_hi[s][nt], (Wide)w19 * (Wide)delta);
-                    }
-                }
-            }
-        }
-        if (sh.cache_def[2] == 1ULL && sh.tri_idx != 0xFFFFFFFFu) {
-            U32 h = st->tri_head[sh.tri_idx];
-            U64 tot = 0ULL;
-            for (U32 cur = h; cur != 0xFFFFFFFFu; cur = st->tri_next[cur]) {
-                tot += (U64)st->tri_cnt[cur];
-            }
-            for (U32 cur = h; cur != 0xFFFFFFFFu; cur = st->tri_next[cur]) {
-                U16 nt = st->tri_tok[cur];
-                U64 delta = mul_div_u64((U64)st->tri_cnt[cur], P4_NORM_BUDGET, tot);
-                for (U32 s = 0u; s < n_pc; ++s) {
-                    U64 w20 = sh.w[s][20];
-                    if (w20 > 0ULL) {
-                        add_u96(st->acc_lo[s][nt], st->acc_hi[s][nt], (Wide)w20 * (Wide)delta);
-                    }
-                }
-            }
-        }
-        if (sh.cache_def[3] == 1ULL && sh.lcp_slot != 0xFFFFFFFFu) {
-            const U16* arr = st->lcp_lists + sh.lcp_slot * 9u;
-            const U32 cnt = (U32)arr[0];
-            U64 tot_w = 0ULL;
-            U16 u_tok[8];
-            U64 u_w[8];
-            U32 uniq = 0u;
-            for (U32 ci = 1u; ci <= cnt; ++ci) {
-                U32 pfp = (U32)arr[ci];
-                U32 max_l = 16u;
-                if (pfp < max_l) max_l = pfp;
-                if (rlen < max_l) max_l = rlen;
-                U32 ml = 3u;
-                while (ml < max_l) {
-                    if (st->rec_tokens[pfp - 1u - ml] != st->rec_tokens[rlen - 1u - ml]) break;
-                    ++ml;
-                }
-                U64 wv = (U64)(ml * ml);
-                tot_w += wv;
-                U16 nt = st->rec_tokens[pfp];
-                bool found = false;
-                for (U32 ui = 0u; ui < uniq; ++ui) {
-                    if (u_tok[ui] == nt) {
-                        u_w[ui] += wv;
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) {
-                    u_tok[uniq] = nt;
-                    u_w[uniq] = wv;
-                    ++uniq;
-                }
-            }
-            for (U32 ui = 0u; ui < uniq; ++ui) {
-                U16 nt = u_tok[ui];
-                U64 delta = mul_div_u64(u_w[ui], P4_NORM_BUDGET, tot_w);
-                for (U32 s = 0u; s < n_pc; ++s) {
-                    U64 w21 = sh.w[s][21];
-                    if (w21 > 0ULL) {
-                        add_u96(st->acc_lo[s][nt], st->acc_hi[s][nt], (Wide)w21 * (Wide)delta);
-                    }
-                }
-            }
+            __syncthreads();
         }
     }
-    __syncthreads();
 
-    // Compute exact base_brier[s] across all legal tokens v in 1..4095
+    // Expert 19: Bigram cache (256-thread parallel count in sh_uni)
+    if ((sh.cache_flags & 1u) != 0u && rlen >= 2u) {
+        bool any_w19 = false;
+        for (U32 s = 0u; s < n_pc; ++s) {
+            if (sh.w[s][19] > 0ULL) any_w19 = true;
+        }
+        if (any_w19) {
+            for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                sh_uni[v] = 0u;
+            }
+            __syncthreads();
+            const U16 cp1 = rec_tokens[rlen - 1u];
+            U64 l_tot = 0ULL;
+            for (U32 i = tid; i + 1u < rlen; i += blockDim.x) {
+                if (rec_tokens[i] == cp1) {
+                    U16 nt = rec_tokens[i + 1u];
+                    atomicAdd(&sh_uni[nt], 1u);
+                    l_tot += 1ULL;
+                }
+            }
+            sh.red_u64_a[tid] = l_tot;
+            __syncthreads();
+            for (U32 stride = 128u; stride > 0u; stride >>= 1) {
+                if (tid < stride) sh.red_u64_a[tid] += sh.red_u64_a[tid + stride];
+                __syncthreads();
+            }
+            const U64 bi_tot = sh.red_u64_a[0];
+            if (bi_tot > 0ULL) {
+                for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                    U32 cnt = sh_uni[v];
+                    if (v > 0u && cnt > 0u) {
+                        U64 delta = mul_div_u64((U64)cnt, P4_NORM_BUDGET, bi_tot);
+                        for (U32 s = 0u; s < n_pc; ++s) {
+                            U64 w19 = sh.w[s][19];
+                            if (w19 > 0ULL) {
+                                add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w19 * (Wide)delta);
+                            }
+                        }
+                    }
+                }
+            }
+            __syncthreads();
+        }
+    }
+
+    // Expert 20: Trigram cache (256-thread parallel count in sh_uni)
+    if ((sh.cache_flags & 2u) != 0u && rlen >= 3u) {
+        bool any_w20 = false;
+        for (U32 s = 0u; s < n_pc; ++s) {
+            if (sh.w[s][20] > 0ULL) any_w20 = true;
+        }
+        if (any_w20) {
+            for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                sh_uni[v] = 0u;
+            }
+            __syncthreads();
+            const U16 cp2 = rec_tokens[rlen - 2u];
+            const U16 cp1 = rec_tokens[rlen - 1u];
+            U64 l_tot = 0ULL;
+            for (U32 i = 1u + tid; i + 1u < rlen; i += blockDim.x) {
+                if (rec_tokens[i - 1u] == cp2 && rec_tokens[i] == cp1) {
+                    U16 nt = rec_tokens[i + 1u];
+                    atomicAdd(&sh_uni[nt], 1u);
+                    l_tot += 1ULL;
+                }
+            }
+            sh.red_u64_a[tid] = l_tot;
+            __syncthreads();
+            for (U32 stride = 128u; stride > 0u; stride >>= 1) {
+                if (tid < stride) sh.red_u64_a[tid] += sh.red_u64_a[tid + stride];
+                __syncthreads();
+            }
+            const U64 tri_tot = sh.red_u64_a[0];
+            if (tri_tot > 0ULL) {
+                for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
+                    U32 cnt = sh_uni[v];
+                    if (v > 0u && cnt > 0u) {
+                        U64 delta = mul_div_u64((U64)cnt, P4_NORM_BUDGET, tri_tot);
+                        for (U32 s = 0u; s < n_pc; ++s) {
+                            U64 w20 = sh.w[s][20];
+                            if (w20 > 0ULL) {
+                                add_u96(st->acc_lo[s][v], st->acc_hi[s][v], (Wide)w20 * (Wide)delta);
+                            }
+                        }
+                    }
+                }
+            }
+            __syncthreads();
+        }
+    }
+
+    // Expert 21: LCP cache (exact 8 most-recent matching follow positions via 64-word bitmask)
+    if ((sh.cache_flags & 4u) != 0u && rlen >= 4u) {
+        bool any_w21 = false;
+        for (U32 s = 0u; s < n_pc; ++s) {
+            if (sh.w[s][21] > 0ULL) any_w21 = true;
+        }
+        if (any_w21) {
+            if (tid < 64u) {
+                sh.lcp_mask[tid] = 0u;
+            }
+            __syncthreads();
+            const U16 cp3 = rec_tokens[rlen - 3u];
+            const U16 cp2 = rec_tokens[rlen - 2u];
+            const U16 cp1 = rec_tokens[rlen - 1u];
+            for (U32 i = 2u + tid; i + 1u < rlen; i += blockDim.x) {
+                if (rec_tokens[i - 2u] == cp3 && rec_tokens[i - 1u] == cp2 && rec_tokens[i] == cp1) {
+                    U32 pfp = i + 1u;
+                    atomicOr(&sh.lcp_mask[pfp >> 5], 1u << (pfp & 31u));
+                }
+            }
+            __syncthreads();
+            if (tid == 0u) {
+                U32 lcp_pos[8];
+                U32 cnt = 0u;
+                for (int w = 63; w >= 0 && cnt < 8u; --w) {
+                    U32 m = sh.lcp_mask[w];
+                    while (m != 0u && cnt < 8u) {
+                        U32 bit = 31u - (U32)__clz((int)m);
+                        lcp_pos[cnt++] = ((U32)w << 5) | bit;
+                        m ^= (1u << bit);
+                    }
+                }
+                U64 tot_w = 0ULL;
+                U16 u_tok[8];
+                U64 u_w[8];
+                U32 uniq = 0u;
+                for (U32 ci = 0u; ci < cnt; ++ci) {
+                    U32 pfp = lcp_pos[ci];
+                    U32 max_l = 16u;
+                    if (pfp < max_l) max_l = pfp;
+                    if (rlen < max_l) max_l = rlen;
+                    U32 ml = 3u;
+                    while (ml < max_l) {
+                        if (rec_tokens[pfp - 1u - ml] != rec_tokens[rlen - 1u - ml]) break;
+                        ++ml;
+                    }
+                    U64 wv = (U64)(ml * ml);
+                    tot_w += wv;
+                    U16 nt = rec_tokens[pfp];
+                    bool found = false;
+                    for (U32 ui = 0u; ui < uniq; ++ui) {
+                        if (u_tok[ui] == nt) {
+                            u_w[ui] += wv;
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (!found) {
+                        u_tok[uniq] = nt;
+                        u_w[uniq] = wv;
+                        ++uniq;
+                    }
+                }
+                for (U32 ui = 0u; ui < uniq; ++ui) {
+                    U16 nt = u_tok[ui];
+                    U64 delta = mul_div_u64(u_w[ui], P4_NORM_BUDGET, tot_w);
+                    for (U32 s = 0u; s < n_pc; ++s) {
+                        U64 w21 = sh.w[s][21];
+                        if (w21 > 0ULL) {
+                            add_u96(st->acc_lo[s][nt], st->acc_hi[s][nt], (Wide)w21 * (Wide)delta);
+                        }
+                    }
+                }
+            }
+            __syncthreads();
+        }
+    }
+
+    // Compute exact base_brier[s] across all legal tokens v in 1..4095 for active slots 0..n_pc
     for (U32 s = 0u; s < n_pc; ++s) {
         U64 local_sq = 0ULL;
         for (U32 v = tid; v < P4_VOCAB; v += blockDim.x) {
@@ -1373,20 +1312,20 @@ __device__ void p5_eval_nonpick_dev(
 }
 
 __device__ __forceinline__ U64 brier_for_pick_succ_dev(
-    const P5SlotScratch* st,
+    const P5WorkerScratch* st,
     const P5StepShared& sh,
-    U32 slot_pc, // 0..4 for pc = 1..5
+    U32 compact_slot,
     U16 succ,
     U16 target
 ) {
-    U64 base = sh.base_brier[slot_pc];
+    U64 base = sh.base_brier[compact_slot];
     if (succ == 0u || succ >= P4_VOCAB) return base;
-    U64 lo0 = st->acc_lo[slot_pc][succ];
-    U32 hi0 = st->acc_hi[slot_pc][succ];
+    U64 lo0 = st->acc_lo[compact_slot][succ];
+    U32 hi0 = st->acc_hi[compact_slot][succ];
     U64 q48_0 = clamp_q48_from_acc(lo0, hi0);
     U64 lo1 = lo0;
     U32 hi1 = hi0;
-    add_u96(lo1, hi1, (Wide)sh.w[slot_pc][13] * (Wide)P4_Q48_ONE);
+    add_u96(lo1, hi1, (Wide)sh.w[compact_slot][13] * (Wide)P4_Q48_ONE);
     U64 q48_1 = clamp_q48_from_acc(lo1, hi1);
     bool is_t = (succ == target);
     U64 old_term = brier_term_from_q48(q48_0, is_t);
@@ -1394,16 +1333,18 @@ __device__ __forceinline__ U64 brier_for_pick_succ_dev(
     return base - old_term + new_term;
 }
 
-// ---------- Kernel 1: Advance causal slots & materialize exact P5RowBrier batch ----------
+// ---------- Kernel 1: Stateless parallel P5RowBrier batch materialization ----------
 
 extern "C" __global__ void p5_slot_step_brier_kernel(
-    U32 num_slots,
-    const U32* slot_cmd_offsets,
-    const U32* slot_cmd_counts,
-    const SlotStepCmd* cmds,
+    U32 num_rows,
+    const RowStepCmd* cmds,
+    const U16* flat_tokens,
     const U8* knc_artifact,
     const OrderV3* orders,
     U32 order_count,
+    const U64* d_o0_kn_mass,
+    const U64* d_o0_ml_mass,
+    U64 o0_raw_tot,
     const U8* s3_token_h4,
     const U8* s3_h4_shell,
     const U8* s3_p_idx,
@@ -1416,50 +1357,51 @@ extern "C" __global__ void p5_slot_step_brier_kernel(
     const U8* s2_idx1, const U8* s2_blob1, U32 s2_ctx1,
     const U8* s2_idx2, const U8* s2_blob2, U32 s2_ctx2,
     const U64* s6_weights,
-    P5SlotScratch* slots,
+    P5WorkerScratch* workers,
     U16* out_row_windows,      // [num_rows * P4_MAX_CTX]
     U32* out_row_lens,         // [num_rows]
     U16* out_row_targets,      // [num_rows]
     U64* out_no_pick_brier,    // [num_rows]
     U64* out_pick_brier,       // [num_rows * 4 * P4_MAX_PICK_POS]
-    U32* out_slot_status       // [num_slots]
+    U32* out_worker_status     // [gridDim.x]
 ) {
-    const U32 sid = blockIdx.x;
-    if (sid >= num_slots) return;
+    const U32 wid = blockIdx.x;
     const U32 tid = threadIdx.x;
     S3DeviceView s3 = {s3_token_h4, s3_h4_shell, s3_p_idx, s3_p_blob, s3_b_idx, s3_b_blob, s3_p_ctx_len, s3_b_ctx_len};
     S2DeviceView s2 = {{s2_idx0, s2_idx1, s2_idx2}, {s2_blob0, s2_blob1, s2_blob2}, {s2_ctx0, s2_ctx1, s2_ctx2}, 0u};
-    __shared__ P5StepShared sh;
-    P5SlotScratch* st = slots + sid;
 
-    const U32 c_off = slot_cmd_offsets[sid];
-    const U32 c_cnt = slot_cmd_counts[sid];
-    if (tid == 0u) out_slot_status[sid] = 0u;
+    __shared__ P5StepShared sh;
+    __shared__ U16 sh_hist[P4_MAX_CTX];
+    __shared__ U32 sh_uni[P4_VOCAB];
+    P5WorkerScratch* st = workers + wid;
+
+    if (tid == 0u) out_worker_status[wid] = 0u;
     __syncthreads();
 
-    for (U32 ci = 0u; ci < c_cnt; ++ci) {
-        const SlotStepCmd cmd = cmds[c_off + ci];
-        if (cmd.reset_record != 0u) {
-            cache_init_full_parallel(st);
-            __syncthreads();
-        }
-        if (tid == 0u) {
-            history_observe_t0(st, cmd.tok);
+    for (U32 row = wid; row < num_rows; row += gridDim.x) {
+        const RowStepCmd cmd = cmds[row];
+        const U32 win_start = (cmd.pos > P4_MAX_CTX) ? (cmd.pos - P4_MAX_CTX) : 0u;
+        const U32 len = cmd.pos - win_start;
+        const U16* src_win = flat_tokens + (U64)cmd.rec_off + (U64)win_start;
+        U16* dst_win = out_row_windows + (U64)row * (U64)P4_MAX_CTX;
+        for (U32 i = tid; i < len; i += blockDim.x) {
+            U16 tok = src_win[i];
+            sh_hist[i] = tok;
+            dst_win[i] = tok;
         }
         __syncthreads();
 
-        p5_eval_nonpick_dev(st, sh, cmd.target, knc_artifact, orders, order_count, s3, s2, s6_weights);
+        const U32 active_mask = (len < 3u) ? 1u : 0x1Eu;
+        p5_eval_nonpick_dev(
+            st, sh, sh_hist, len, sh_uni, active_mask, cmd.target,
+            knc_artifact, orders, order_count, d_o0_kn_mass, d_o0_ml_mass, o0_raw_tot,
+            s3, s2, s6_weights
+        );
         if (sh.err_flag != 0u) {
-            if (tid == 0u) out_slot_status[sid] = sh.err_flag;
+            if (tid == 0u) out_worker_status[wid] = sh.err_flag;
             return;
         }
 
-        const U32 row = cmd.out_row;
-        const U32 len = st->history_len;
-        U16* dst_win = out_row_windows + (U64)row * (U64)P4_MAX_CTX;
-        for (U32 i = tid; i < len; i += blockDim.x) {
-            dst_win[i] = st->history[i];
-        }
         if (tid == 0u) {
             out_row_lens[row] = len;
             out_row_targets[row] = cmd.target;
@@ -1471,7 +1413,7 @@ extern "C" __global__ void p5_slot_step_brier_kernel(
             for (U32 s = 0u; s < 4u; ++s) {
                 U64* pc_tbl = row_tbl + (U64)s * (U64)P4_MAX_PICK_POS;
                 for (U32 p = 1u + tid; p <= pos_len; p += blockDim.x) {
-                    U16 succ = st->history[p + 1u];
+                    U16 succ = sh_hist[p + 1u];
                     pc_tbl[p - 1u] = brier_for_pick_succ_dev(st, sh, s, succ, cmd.target);
                 }
             }
@@ -1737,21 +1679,23 @@ extern "C" __global__ void p5_rowsk_reduce_kernel(
     }
 }
 
-// ---------- Kernel 5: Single-pass multi-arm full-vocab Brier + Q12 BPB record scorer ----------
+// ---------- Kernel 5: Stateless tile-balanced multi-arm Brier + Q12 BPB scorer ----------
 
 extern "C" __global__ void p5_eval_records_multi_arm_kernel(
-    U32 num_recs,
+    U32 num_tiles,
     U32 num_arms,
-    const U32* rec_offsets,
-    const U32* rec_lens,
-    const U32* rec_global_ids,
+    const EvalTileCmd* tiles,
+    U32* d_next_tile,               // [1] dynamic work-stealing tile index
     const U16* flat_tokens,
-    const U8* flat_novel,        // optional: null -> treat all as non-novel
-    const U8* d_arm_roots,       // [num_arms * 16384]
-    const U16* d_root_codes,     // [16]
+    const U8* flat_novel,           // optional: null -> treat all as non-novel
+    const U8* d_arm_roots,          // [num_arms * 16384]
+    const U16* d_root_codes,        // [16]
     const U8* knc_artifact,
     const OrderV3* orders,
     U32 order_count,
+    const U64* d_o0_kn_mass,
+    const U64* d_o0_ml_mass,
+    U64 o0_raw_tot,
     const U8* s3_token_h4,
     const U8* s3_h4_shell,
     const U8* s3_p_idx,
@@ -1764,173 +1708,207 @@ extern "C" __global__ void p5_eval_records_multi_arm_kernel(
     const U8* s2_idx1, const U8* s2_blob1, U32 s2_ctx1,
     const U8* s2_idx2, const U8* s2_blob2, U32 s2_ctx2,
     const U64* s6_weights,
-    P5SlotScratch* slots,
-    EvalArmRecordOut* out_rec_arms, // [num_recs * num_arms]
-    U32* out_rec_status,            // [num_recs]
-    U32 spot_stride,                // 0 = disabled; else capture 1 spot per spot_stride targets on rec_idx < spot_rec_limit
-    U32 spot_rec_limit,
+    P5WorkerScratch* workers,
+    EvalArmRecordOut* out_tile_arms, // [num_tiles * num_arms]
+    U32* out_worker_status,          // [gridDim.x]
+    U32 spot_stride,
     U32 max_spots,
-    U32* out_spot_count,            // [1] atomic counter
-    EvalSpotOut* out_spots          // [max_spots]
+    U32* out_spot_count,             // [1] atomic counter
+    EvalSpotOut* out_spots           // [max_spots]
 ) {
-    const U32 r = blockIdx.x;
-    if (r >= num_recs || num_arms == 0u || num_arms > P5_MAX_ARMS) return;
+    if (num_arms == 0u || num_arms > P5_MAX_ARMS) return;
+    const U32 wid = blockIdx.x;
     const U32 tid = threadIdx.x;
 
     S3DeviceView s3 = {s3_token_h4, s3_h4_shell, s3_p_idx, s3_p_blob, s3_b_idx, s3_b_blob, s3_p_ctx_len, s3_b_ctx_len};
     S2DeviceView s2 = {{s2_idx0, s2_idx1, s2_idx2}, {s2_blob0, s2_blob1, s2_blob2}, {s2_ctx0, s2_ctx1, s2_ctx2}, 0u};
-    __shared__ P5StepShared sh;
-    __shared__ EvalArmRecordOut acc[P5_MAX_ARMS];
-    P5SlotScratch* st = slots + r;
 
-    cache_init_full_parallel(st);
-    if (tid < num_arms) {
-        acc[tid].all_brier_lo = 0ULL;
-        acc[tid].all_brier_hi = 0ULL;
-        acc[tid].all_bits_q12 = 0ULL;
-        acc[tid].novel_brier_lo = 0ULL;
-        acc[tid].novel_brier_hi = 0ULL;
-        acc[tid].novel_bits_q12 = 0ULL;
-        acc[tid].targets = 0ULL;
-        acc[tid].novel_targets = 0ULL;
-    }
-    if (tid == 0u) out_rec_status[r] = 0u;
+    __shared__ P5StepShared sh;
+    __shared__ U16 sh_hist[P4_MAX_CTX];
+    __shared__ U32 sh_uni[P4_VOCAB];
+    __shared__ EvalArmRecordOut acc[P5_MAX_ARMS];
+    __shared__ U32 sh_tile_idx;
+    __shared__ U32 sh_active_mask;
+    __shared__ U32 arm_p_pos[P5_MAX_ARMS];
+    __shared__ U32 arm_p_dist[P5_MAX_ARMS];
+    __shared__ U32 arm_p_class[P5_MAX_ARMS];
+    __shared__ U32 arm_p_succ[P5_MAX_ARMS];
+    P5WorkerScratch* st = workers + wid;
+
+    if (tid == 0u) out_worker_status[wid] = 0u;
     __syncthreads();
 
-    const U32 r_off = rec_offsets[r];
-    const U32 r_len = rec_lens[r];
-    const U32 g_id = rec_global_ids[r];
-    if (r_len < 2u) {
-        if (tid < num_arms) out_rec_arms[r * num_arms + tid] = acc[tid];
-        return;
-    }
-
-    U32 next_spot_pos = spot_stride;
-    for (U32 pos = 1u; pos < r_len; ++pos) {
-        const U16 prev_tok = flat_tokens[r_off + pos - 1u];
-        const U16 target = flat_tokens[r_off + pos];
-        const bool hit_spot_pos = (spot_stride > 0u) && (pos == next_spot_pos);
-        if (hit_spot_pos) {
-            next_spot_pos += spot_stride;
-        }
+    for (;;) {
         if (tid == 0u) {
-            history_observe_t0(st, prev_tok);
+            sh_tile_idx = atomicAdd(d_next_tile, 1u);
         }
         __syncthreads();
-        if (target == 0u) continue; // BOS is never a scored target
+        const U32 t_idx = sh_tile_idx;
+        if (t_idx >= num_tiles) break;
 
-        p5_eval_nonpick_dev(st, sh, target, knc_artifact, orders, order_count, s3, s2, s6_weights);
-        if (sh.err_flag != 0u) {
-            if (tid == 0u) out_rec_status[r] = sh.err_flag;
-            return;
+        if (tid < num_arms) {
+            acc[tid].all_brier_lo = 0ULL;
+            acc[tid].all_brier_hi = 0ULL;
+            acc[tid].all_bits_q12 = 0ULL;
+            acc[tid].novel_brier_lo = 0ULL;
+            acc[tid].novel_brier_hi = 0ULL;
+            acc[tid].novel_bits_q12 = 0ULL;
+            acc[tid].targets = 0ULL;
+            acc[tid].novel_targets = 0ULL;
         }
+        __syncthreads();
 
-        const U32 len = st->history_len;
-        const bool is_novel = (flat_novel != nullptr) && (flat_novel[r_off + pos] == 1u);
-        const bool capture_spot = hit_spot_pos && (g_id < spot_rec_limit);
+        const EvalTileCmd tile = tiles[t_idx];
+        U32 next_spot_pos = tile.first_spot_pos;
 
-        for (U32 a = 0u; a < num_arms; ++a) {
-            U32 p_has = 0u, p_pos = 0u, p_dist = 0u, p_class = 0u, p_succ = 0u;
-            U64 brier_q32 = 0ULL;
-            U64 bits_q12 = 0ULL;
+        for (U32 pos = tile.pos_start; pos < tile.pos_end; ++pos) {
+            const U16 target = flat_tokens[tile.rec_off + pos];
+            const bool hit_spot_pos = (next_spot_pos != 0u) && (pos == next_spot_pos);
+            if (hit_spot_pos) {
+                next_spot_pos += spot_stride;
+            }
+            if (target == 0u) continue;
 
-            if (len < 3u) {
-                if (tid == 0u) {
-                    brier_q32 = sh.base_brier[0];
-                    U64 q48_t = clamp_q48_from_acc(st->acc_lo[0][target], st->acc_hi[0][target]);
-                    bits_q12 = bits_q12_dev(q48_t);
-                }
-            } else {
-                const U8* arm_roots = d_arm_roots + (U64)a * (U64)P5_S1_COORDS;
+            const U32 win_start = (pos > P4_MAX_CTX) ? (pos - P4_MAX_CTX) : 0u;
+            const U32 len = pos - win_start;
+            const U16* src_win = flat_tokens + (U64)tile.rec_off + (U64)win_start;
+            for (U32 i = tid; i < len; i += blockDim.x) {
+                sh_hist[i] = src_win[i];
+            }
+            if (tid == 0u) {
+                sh_active_mask = (len < 3u) ? 1u : 0u;
+            }
+            __syncthreads();
+
+            // Compute code_pick for all active arms FIRST so p5_eval_nonpick_dev only evaluates
+            // the distinct pick_class subset actually used at this position!
+            if (len >= 3u) {
                 const U32 t = len - 1u;
-                const U32 w_tm1 = (U32)st->history[t - 1u];
-                const U32 w_t = (U32)st->history[t];
-                const U32 q1_0 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 0u]];
-                const U32 q1_1 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 1u]];
-                const U32 q1_2 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 2u]];
-                const U32 q1_3 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 3u]];
-                const U32 q0_0 = (U32)d_root_codes[arm_roots[w_t * 4u + 0u]];
-                const U32 q0_1 = (U32)d_root_codes[arm_roots[w_t * 4u + 1u]];
-                const U32 q0_2 = (U32)d_root_codes[arm_roots[w_t * 4u + 2u]];
-                const U32 q0_3 = (U32)d_root_codes[arm_roots[w_t * 4u + 3u]];
+                const U32 w_tm1 = (U32)sh_hist[t - 1u];
+                const U32 w_t = (U32)sh_hist[t];
+                for (U32 a = 0u; a < num_arms; ++a) {
+                    const U8* arm_roots = d_arm_roots + (U64)a * (U64)P5_S1_COORDS;
+                    const U32 q1_0 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 0u]];
+                    const U32 q1_1 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 1u]];
+                    const U32 q1_2 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 2u]];
+                    const U32 q1_3 = (U32)d_root_codes[arm_roots[w_tm1 * 4u + 3u]];
+                    const U32 q0_0 = (U32)d_root_codes[arm_roots[w_t * 4u + 0u]];
+                    const U32 q0_1 = (U32)d_root_codes[arm_roots[w_t * 4u + 1u]];
+                    const U32 q0_2 = (U32)d_root_codes[arm_roots[w_t * 4u + 2u]];
+                    const U32 q0_3 = (U32)d_root_codes[arm_roots[w_t * 4u + 3u]];
 
-                U64 best_key = 0xFFFFFFFFFFFFFFFFULL;
-                for (U32 p = 1u + tid; p < t; p += blockDim.x) {
-                    const U32 wm1 = (U32)st->history[p - 1u];
-                    const U32 wp = (U32)st->history[p];
-                    U32 d = (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 0u]] ^ q1_0)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 1u]] ^ q1_1)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 2u]] ^ q1_2)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 3u]] ^ q1_3)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 0u]] ^ q0_0)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 1u]] ^ q0_1)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 2u]] ^ q0_2)
-                          + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 3u]] ^ q0_3);
-                    U64 key = ((U64)d << 32) | (0xFFFFFFFFULL - (U64)p);
-                    if (key < best_key) best_key = key;
-                }
-                sh.red_u64_a[tid] = best_key;
-                __syncthreads();
-                for (U32 stride = 128u; stride > 0u; stride >>= 1) {
-                    if (tid < stride && sh.red_u64_a[tid + stride] < sh.red_u64_a[tid]) {
-                        sh.red_u64_a[tid] = sh.red_u64_a[tid + stride];
+                    U64 best_key = 0xFFFFFFFFFFFFFFFFULL;
+                    for (U32 p = 1u + tid; p < t; p += blockDim.x) {
+                        const U32 wm1 = (U32)sh_hist[p - 1u];
+                        const U32 wp = (U32)sh_hist[p];
+                        U32 d = (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 0u]] ^ q1_0)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 1u]] ^ q1_1)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 2u]] ^ q1_2)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wm1 * 4u + 3u]] ^ q1_3)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 0u]] ^ q0_0)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 1u]] ^ q0_1)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 2u]] ^ q0_2)
+                              + (U32)__popc((U32)d_root_codes[arm_roots[wp * 4u + 3u]] ^ q0_3);
+                        U64 key = ((U64)d << 32) | (0xFFFFFFFFULL - (U64)p);
+                        if (key < best_key) best_key = key;
+                    }
+                    sh.red_u64_a[tid] = best_key;
+                    __syncthreads();
+                    for (U32 stride = 128u; stride > 0u; stride >>= 1) {
+                        if (tid < stride && sh.red_u64_a[tid + stride] < sh.red_u64_a[tid]) {
+                            sh.red_u64_a[tid] = sh.red_u64_a[tid + stride];
+                        }
+                        __syncthreads();
+                    }
+                    if (tid == 0u) {
+                        U64 bk = sh.red_u64_a[0];
+                        U32 p_dist = (U32)(bk >> 32);
+                        U32 p_pos = (U32)(0xFFFFFFFFULL - (bk & 0xFFFFFFFFULL));
+                        U32 p_class = (p_dist == 0u) ? 1u : ((p_dist == 1u) ? 2u : ((p_dist == 2u) ? 3u : 4u));
+                        arm_p_pos[a] = p_pos;
+                        arm_p_dist[a] = p_dist;
+                        arm_p_class[a] = p_class;
+                        arm_p_succ[a] = (U32)sh_hist[p_pos + 1u];
+                        sh_active_mask |= (1u << p_class);
                     }
                     __syncthreads();
                 }
-                if (tid == 0u) {
-                    U64 bk = sh.red_u64_a[0];
-                    p_has = 1u;
-                    p_dist = (U32)(bk >> 32);
-                    p_pos = (U32)(0xFFFFFFFFULL - (bk & 0xFFFFFFFFULL));
-                    U32 pc_slot = (p_dist == 0u) ? 0u : ((p_dist == 1u) ? 1u : ((p_dist == 2u) ? 2u : 3u));
-                    p_class = pc_slot + 1u;
-                    U16 succ = st->history[p_pos + 1u];
-                    p_succ = (U32)succ;
-                    brier_q32 = brier_for_pick_succ_dev(st, sh, pc_slot, succ, target);
+            }
 
-                    U64 lo_t = st->acc_lo[pc_slot][target];
-                    U32 hi_t = st->acc_hi[pc_slot][target];
-                    if (succ == target) {
-                        add_u96(lo_t, hi_t, (Wide)sh.w[pc_slot][13] * (Wide)P4_Q48_ONE);
-                    }
-                    U64 q48_t = clamp_q48_from_acc(lo_t, hi_t);
-                    bits_q12 = bits_q12_dev(q48_t);
-                }
+            p5_eval_nonpick_dev(
+                st, sh, sh_hist, len, sh_uni, sh_active_mask, target,
+                knc_artifact, orders, order_count, d_o0_kn_mass, d_o0_ml_mass, o0_raw_tot,
+                s3, s2, s6_weights
+            );
+            if (sh.err_flag != 0u) {
+                if (tid == 0u) out_worker_status[wid] = sh.err_flag;
+                return;
             }
 
             if (tid == 0u) {
-                add_u128_u64(acc[a].all_brier_lo, acc[a].all_brier_hi, brier_q32);
-                acc[a].all_bits_q12 += bits_q12;
-                acc[a].targets += 1ULL;
-                if (is_novel) {
-                    add_u128_u64(acc[a].novel_brier_lo, acc[a].novel_brier_hi, brier_q32);
-                    acc[a].novel_bits_q12 += bits_q12;
-                    acc[a].novel_targets += 1ULL;
-                }
-                if (capture_spot && out_spot_count != nullptr && out_spots != nullptr) {
-                    U32 slot_i = atomicAdd(out_spot_count, 1u);
-                    if (slot_i < max_spots) {
-                        EvalSpotOut& sp = out_spots[slot_i];
-                        sp.rec_idx = g_id;
-                        sp.pos = pos;
-                        sp.arm = a;
-                        sp.target = (U32)target;
-                        sp.brier_q32 = brier_q32;
-                        sp.bits_q12 = bits_q12;
-                        sp.pick_has = p_has;
-                        sp.pick_pos = p_pos;
-                        sp.pick_dist = p_dist;
-                        sp.pick_class = p_class;
-                        sp.pick_succ = p_succ;
-                        sp._pad = 0u;
+                const bool is_novel = (flat_novel != nullptr) && (flat_novel[tile.rec_off + pos] == 1u);
+                for (U32 a = 0u; a < num_arms; ++a) {
+                    U32 p_has = 0u, p_pos = 0u, p_dist = 0u, p_class = 0u, p_succ = 0u;
+                    U64 brier_q32 = 0ULL;
+                    U64 bits_q12 = 0ULL;
+
+                    if (len < 3u) {
+                        brier_q32 = sh.base_brier[0];
+                        U64 q48_t = clamp_q48_from_acc(st->acc_lo[0][target], st->acc_hi[0][target]);
+                        bits_q12 = bits_q12_dev(q48_t);
+                    } else {
+                        p_has = 1u;
+                        p_pos = arm_p_pos[a];
+                        p_dist = arm_p_dist[a];
+                        p_class = arm_p_class[a];
+                        p_succ = arm_p_succ[a];
+                        U32 c_slot = sh.pc_to_slot[p_class];
+                        U16 succ = (U16)p_succ;
+                        brier_q32 = brier_for_pick_succ_dev(st, sh, c_slot, succ, target);
+
+                        U64 lo_t = st->acc_lo[c_slot][target];
+                        U32 hi_t = st->acc_hi[c_slot][target];
+                        if (succ == target) {
+                            add_u96(lo_t, hi_t, (Wide)sh.w[c_slot][13] * (Wide)P4_Q48_ONE);
+                        }
+                        U64 q48_t = clamp_q48_from_acc(lo_t, hi_t);
+                        bits_q12 = bits_q12_dev(q48_t);
+                    }
+
+                    add_u128_u64(acc[a].all_brier_lo, acc[a].all_brier_hi, brier_q32);
+                    acc[a].all_bits_q12 += bits_q12;
+                    acc[a].targets += 1ULL;
+                    if (is_novel) {
+                        add_u128_u64(acc[a].novel_brier_lo, acc[a].novel_brier_hi, brier_q32);
+                        acc[a].novel_bits_q12 += bits_q12;
+                        acc[a].novel_targets += 1ULL;
+                    }
+                    if (hit_spot_pos && out_spot_count != nullptr && out_spots != nullptr) {
+                        U32 slot_i = atomicAdd(out_spot_count, 1u);
+                        if (slot_i < max_spots) {
+                            EvalSpotOut& sp = out_spots[slot_i];
+                            sp.rec_idx = tile.rec_global_id;
+                            sp.pos = pos;
+                            sp.arm = a;
+                            sp.target = (U32)target;
+                            sp.brier_q32 = brier_q32;
+                            sp.bits_q12 = bits_q12;
+                            sp.pick_has = p_has;
+                            sp.pick_pos = p_pos;
+                            sp.pick_dist = p_dist;
+                            sp.pick_class = p_class;
+                            sp.pick_succ = p_succ;
+                            sp._pad = 0u;
+                        }
                     }
                 }
             }
             __syncthreads();
         }
-    }
 
-    if (tid < num_arms) {
-        out_rec_arms[r * num_arms + tid] = acc[tid];
+        if (tid < num_arms) {
+            out_tile_arms[(U64)t_idx * (U64)num_arms + (U64)tid] = acc[tid];
+        }
+        __syncthreads();
     }
 }

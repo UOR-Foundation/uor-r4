@@ -16,7 +16,8 @@
 3. **Shared Typed Operators & Exact Objective (`R1-M6`):**
    - Standalone offline crate `docs/loop/tasks/written-state-count-model/antigravity-19/p5-train/` compiling AOT `nvcc -cubin -arch=sm_89 -O3` (`CUDA_DISABLE_PTX_JIT=1`).
    - Objective is exact full-vocabulary (`1..4,096`) multi-class integer Q32 Brier of the `22`-expert mixed `P4` Q48 probability vector (`full_vocab_brier_q32`), decomposed losslessly per row over `(pick_class in 0..5, pick_pos in 1..L-1)` with zero approximation.
-   - `256`-slot deterministic causal scheduler (`<= 16` steps/slot = `<= 4,096` causal rows/batch) evaluates non-Pick Q80 accumulators once per batch across `R`, then scores `K = 64` `S1` coordinates (`16` lanes/coord = `960` generator trials/batch) via `rows-K` (`p5_rowsk_score_kernel` + `p5_rowsk_reduce_kernel` checked `u64` sum with `status = 12` overflow guard) and commits via exact `BVG-K` (`|S_t| = 0`, `1`, or `>= 2` with GPU scratch joint verification `L(S_t) < L({best})`, `resulting_port` tie-break, `epoch += 1`).
+   - Contiguous deterministic causal row scheduler (`<= 4,096` causal rows/batch, `3,894` uniform batches/epoch across `R`'s `15,947,584` targets) evaluates non-Pick Q80 accumulators once per batch across `256` persistent worker blocks using stateless 256-thread-parallel `CausalSessionCache` in shared memory + host-precomputed Order-0 (`UORKNC03` `k = 0`) tables (`0` approximation, bit-identical to `P4Session::step`), then scores `K = 64` `S1` coordinates (`16` lanes/coord = `960` generator trials/batch) via `rows-K` (`p5_rowsk_score_kernel` + `p5_rowsk_reduce_kernel` checked `u64` sum with `status = 12` overflow guard) and commits via exact `BVG-K` (`|S_t| = 0`, `1`, or `>= 2` with GPU scratch joint verification `L(S_t) < L({best})`, `resulting_port` tie-break, `epoch += 1`).
+   - Multi-arm evaluation (`p5_eval_records_multi_arm_kernel`) partitions every split into `256`-target tiles dispatched across `256` persistent worker blocks (eliminating long-record stragglers up to `55,479` tokens), evaluates `code_pick` across all `<= 5` arms first to compute non-Pick accumulators strictly for the distinct active `pick_class` bitmask used at each position, and deterministically reduces tile outputs per record on host.
 
 ---
 
@@ -59,7 +60,7 @@ Every input file is SHA-256 verified before computation; any mismatch halts with
     3. `ctrl_reseed_canonical`: re-seeded random `S1` orbit roots (`seed = 4390`), trained with identical canonical wrapping `K = 64` `rows-K` + `BVG-K` (**exact equal trials**).
     4. `ctrl_reseed_random`: re-seeded random `S1` orbit roots (`seed = 4391`), trained with `K = 64` distinct random coordinates/batch (`coord_rng = 4392`) under identical `rows-K` + `BVG-K` (**exact equal trials**, `DECISION.md:342`).
     5. `ctrl_reseed_static`: frozen re-seeded random `S1` (`seed = 4390`, `0` updates).
-  - **Batching:** `256` causal slots × `16` steps/slot = `<= 4,096` causal rows/batch visiting **100% of `R`'s `15,947,584` targets** every epoch (`~3,894` batches/epoch = `15.2` sweeps of all `16,384` `S1` coordinates/epoch; `3` epochs = `45.6` sweeps, `> 11.2M` candidate trials/arm).
+  - **Batching:** Contiguous `<= 4,096`-row batches (`3,893 × 4,096 + 1,856 = 15,947,584`, `3,894` batches/epoch = `15.2` sweeps of all `16,384` `S1` coordinates/epoch; `3` epochs = `45.6` sweeps, `> 11.2M` candidate trials/arm) visiting **100% of `R`'s `15,947,584` targets** every epoch in canonical record order.
   - **Pre-registered `DEV-tune`-only stopping / continuation rule:** Evaluate full `DEV-tune` (`2,670` records, `10,807,417` targets) at Epoch `0` and after every epoch `e = 1..=6`. Zero `DEV-test` peeks. After `e >= 3`:
     - If `DEV-tune` Brier drop from epoch `e - 1` to `e` is `< 200` ppm (`0.02%`) **OR** cumulative `DEV-tune` drop from Epoch `0` is `< 1,000` ppm (`0.10%`), stop (saturated / negligible slope);
     - Otherwise continue up to `max_epochs = 6` (`~91` sweeps of all `16,384` coordinates).
@@ -88,7 +89,7 @@ Every input file is SHA-256 verified before computation; any mismatch halts with
 
 ## 4. Cost & Stop Conditions
 
-- **Compute cost:** `$0.00` pod spend (Wick RTX 4090 local host; `0` rented pods). Expected Wick wall time `~25–40` minutes for `3` epochs + `DEV-test` (`<= 75` minutes if `DEV-tune` slope stays `>= 200` ppm/epoch through `6` epochs).
+- **Compute cost:** `$0.00` pod spend (Wick RTX 4090 local host; `0` rented pods). Expected Wick wall time `~8–15` minutes for `3` epochs + `DEV-test` (`<= 30` minutes if `DEV-tune` slope stays `>= 200` ppm/epoch through `6` epochs). Note: an earlier attempt into `20261126-antigravity-p5-qual` was aborted by a Wick host power loss during `DEV-tune` Epoch `0` with zero checkpoints; per `L-002` that partial directory is never reused and this run writes strictly to fresh `OUT_DIR=20261126-antigravity-p5-qual-r2`.
 - **Hard stop conditions:**
   1. Any input SHA-256 mismatch, census mismatch, or existing `OUT_DIR` (`L-002`).
   2. Any PTX/SASS float or MMA opcode, or missing kernel symbol in Gate 1.

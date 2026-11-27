@@ -25,8 +25,8 @@ use uor_r4_integer::discrete_d11::count_deployment::{
 };
 
 #[cfg(feature = "cuda")]
-use crate::cuda::P5GpuEngine;
-use crate::cuda::{split_uorp4a01_sections, SlotStepCmdHost, P5_MAX_SLOTS};
+use crate::cuda::{P5GpuEngine, P5_MAX_SLOTS};
+use crate::cuda::{split_uorp4a01_sections, RowStepCmdHost};
 
 // ---------- Frozen Pinned SHA-256 Digests (verified fail-closed before compute) ----------
 
@@ -96,91 +96,57 @@ pub fn split_records_on_bos(tokens: &[u16]) -> Result<Vec<(usize, usize)>> {
     Ok(recs)
 }
 
-/// Deterministic `256`-slot causal batch scheduler that visits EVERY non-BOS target
-/// `(rec[pos - 1], rec[pos])` across all records in an epoch **exactly once**, yielding
-/// batches of `<= 4,096` causal rows (`<= 16` steps per slot per launch) while preserving
-/// exact per-slot causal `CausalSessionCache` + `history[0..2048]` continuity.
-pub struct SlotBatchScheduler<'a> {
+/// Deterministic causal row batch scheduler that visits EVERY non-BOS target
+/// `(rec_off, pos, target)` across all records in an epoch **exactly once** in canonical
+/// record order, packing contiguous `<= 4,096`-row batches (`3,893 * 4,096 + 1,856 = 15,947,584`
+/// on `R`) with zero sparse straggler tail batches.
+pub struct RowBatchScheduler<'a> {
     tokens: &'a [u16],
     recs: &'a [(usize, usize)],
-    num_slots: usize,
-    steps_per_slot: usize,
-    next_rec: usize,
-    slot_rec: Vec<Option<(usize, usize, usize)>>, // (rec_off, rec_len, next_pos)
+    batch_rows: usize,
+    rec_idx: usize,
+    pos: usize,
 }
 
-pub type ScheduledSlotBatch = (u32, Vec<u32>, Vec<u32>, Vec<SlotStepCmdHost>);
-
-impl<'a> SlotBatchScheduler<'a> {
-    pub fn new(
-        tokens: &'a [u16],
-        recs: &'a [(usize, usize)],
-        num_slots: usize,
-        steps_per_slot: usize,
-    ) -> Result<Self> {
-        if num_slots == 0 || num_slots > P5_MAX_SLOTS {
-            return Err(fail("invalid num_slots for SlotBatchScheduler"));
-        }
-        if steps_per_slot == 0 || num_slots * steps_per_slot > P5_MAX_BATCH_ROWS {
-            return Err(fail("num_slots * steps_per_slot exceeds 4096"));
+impl<'a> RowBatchScheduler<'a> {
+    pub fn new(tokens: &'a [u16], recs: &'a [(usize, usize)], batch_rows: usize) -> Result<Self> {
+        if batch_rows == 0 || batch_rows > P5_MAX_BATCH_ROWS {
+            return Err(fail("invalid batch_rows for RowBatchScheduler"));
         }
         Ok(Self {
             tokens,
             recs,
-            num_slots,
-            steps_per_slot,
-            next_rec: 0,
-            slot_rec: vec![None; num_slots],
+            batch_rows,
+            rec_idx: 0,
+            pos: 1,
         })
     }
 
-    pub fn next_batch(&mut self) -> Option<ScheduledSlotBatch> {
-        let mut slot_offs = Vec::with_capacity(self.num_slots);
-        let mut slot_cnts = Vec::with_capacity(self.num_slots);
-        let mut cmds = Vec::with_capacity(self.num_slots * self.steps_per_slot);
-        let mut row_id = 0u32;
-
-        for s in 0..self.num_slots {
-            slot_offs.push(cmds.len() as u32);
-            let mut produced = 0usize;
-            while produced < self.steps_per_slot {
-                if self.slot_rec[s].is_none() {
-                    while self.next_rec < self.recs.len() {
-                        let (off, len) = self.recs[self.next_rec];
-                        self.next_rec += 1;
-                        if len >= 2 {
-                            self.slot_rec[s] = Some((off, len, 1));
-                            break;
-                        }
-                    }
-                }
-                let Some((off, len, pos)) = self.slot_rec[s] else {
-                    break;
-                };
-                let prev = self.tokens[off + pos - 1];
-                let tgt = self.tokens[off + pos];
-                cmds.push(SlotStepCmdHost {
-                    out_row: row_id,
-                    tok: prev,
-                    target: tgt,
-                    reset_record: u32::from(pos == 1),
-                    _pad: 0,
-                });
-                row_id += 1;
-                produced += 1;
-                if pos + 1 < len {
-                    self.slot_rec[s] = Some((off, len, pos + 1));
-                } else {
-                    self.slot_rec[s] = None;
-                }
+    pub fn next_batch(&mut self) -> Option<Vec<RowStepCmdHost>> {
+        let mut cmds = Vec::with_capacity(self.batch_rows);
+        while cmds.len() < self.batch_rows && self.rec_idx < self.recs.len() {
+            let (ro, rl) = self.recs[self.rec_idx];
+            if self.pos >= rl {
+                self.rec_idx += 1;
+                self.pos = 1;
+                continue;
             }
-            slot_cnts.push(produced as u32);
+            let tgt = self.tokens[ro + self.pos];
+            if tgt != 0 {
+                cmds.push(RowStepCmdHost {
+                    rec_off: ro as u32,
+                    pos: self.pos as u32,
+                    target: tgt,
+                    _pad0: 0,
+                    _pad1: 0,
+                });
+            }
+            self.pos += 1;
         }
-
-        if row_id == 0 {
+        if cmds.is_empty() {
             None
         } else {
-            Some((row_id, slot_offs, slot_cnts, cmds))
+            Some(cmds)
         }
     }
 }
@@ -532,46 +498,15 @@ fn eval_stream_all_arms(
     Vec<crate::cuda::EvalArmRecordOutHost>,
     Vec<crate::cuda::EvalSpotOutHost>,
 )> {
-    let num_arms = arm_roots.len();
-    let mut all_outs = Vec::with_capacity(recs.len() * num_arms);
-    let mut all_spots = Vec::new();
-    let mut rec_base = 0usize;
-    while rec_base < recs.len() {
-        let end = (rec_base + P5_MAX_SLOTS).min(recs.len());
-        let chunk = &recs[rec_base..end];
-        let mut offs = Vec::with_capacity(chunk.len());
-        let mut lens = Vec::with_capacity(chunk.len());
-        let mut gids = Vec::with_capacity(chunk.len());
-        let mut flat_t = Vec::new();
-        let mut flat_n = novel.map(|_| Vec::new());
-        for (i, &(ro, rl)) in chunk.iter().enumerate() {
-            offs.push(flat_t.len() as u32);
-            lens.push(rl as u32);
-            gids.push((rec_base + i) as u32);
-            flat_t.extend_from_slice(&tokens[ro..ro + rl]);
-            if let (Some(src_n), Some(dst_n)) = (novel, flat_n.as_mut()) {
-                dst_n.extend_from_slice(&src_n[ro..ro + rl]);
-            }
-        }
-        let rem_spots = max_spots.saturating_sub(all_spots.len());
-        let (outs, spots) = eng.eval_records_multi_arm(
-            &offs,
-            &lens,
-            &gids,
-            &flat_t,
-            flat_n.as_deref(),
-            arm_roots,
-            if rem_spots > 0 { spot_stride } else { 0 },
-            spot_rec_limit,
-            rem_spots.max(1),
-        )?;
-        all_outs.extend_from_slice(&outs);
-        if rem_spots > 0 {
-            all_spots.extend_from_slice(&spots);
-        }
-        rec_base = end;
-    }
-    Ok((all_outs, all_spots))
+    eng.eval_stream_multi_arm(
+        tokens,
+        recs,
+        novel,
+        arm_roots,
+        spot_stride,
+        spot_rec_limit,
+        max_spots,
+    )
 }
 
 #[cfg(feature = "cuda")]
@@ -699,6 +634,7 @@ pub fn run_train(args: TrainArgs<'_>) -> Result<()> {
 
         let raw = split_uorp4a01_sections(&state_bytes)?;
         let mut eng = P5GpuEngine::new(0, &raw, P5_MAX_BATCH_ROWS, P5_MAX_SLOTS)?;
+        eng.upload_train_tokens(&r_tokens)?;
         let cubin_sha = eng.cubin_sha256().to_owned();
 
         // Initialize all 5 arms (2 frozen baselines + 3 trained arms with exact equal trial counts).
@@ -787,13 +723,14 @@ pub fn run_train(args: TrainArgs<'_>) -> Result<()> {
 
         for ep in 1..=args.max_epochs {
             let ep_t0 = Instant::now();
-            let mut sched = SlotBatchScheduler::new(&r_tokens, &r_recs, P5_MAX_SLOTS, 16)?;
+            let mut sched = RowBatchScheduler::new(&r_tokens, &r_recs, P5_MAX_BATCH_ROWS)?;
             let mut ep_rows = 0u64;
             let mut ep_batches = 0u64;
 
-            while let Some((num_rows, slot_offs, slot_cnts, cmds)) = sched.next_batch() {
+            while let Some(cmds) = sched.next_batch() {
+                let num_rows = cmds.len() as u32;
                 let tm = Instant::now();
-                eng.materialize_batch(P5_MAX_SLOTS as u32, &slot_offs, &slot_cnts, &cmds)?;
+                eng.materialize_batch(&cmds)?;
                 total_materialize_ms += tm.elapsed().as_millis();
 
                 let canon_coords = p5_schedule_block(P5_S1_COORDS, args.k_block, batch_idx)?;
@@ -825,7 +762,7 @@ pub fn run_train(args: TrainArgs<'_>) -> Result<()> {
                 ep_rows += u64::from(num_rows);
                 ep_batches += 1;
                 batch_idx += 1;
-                if ep_batches.is_multiple_of(500) {
+                if ep_batches.is_multiple_of(250) {
                     eprintln!(
                         "[train] ep {ep} batch {ep_batches} rows={ep_rows} s1_commits={} canon_commits={} rand_commits={} elapsed={}s",
                         st_s1.commits,

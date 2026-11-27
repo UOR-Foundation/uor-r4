@@ -173,8 +173,9 @@ fn main() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use crate::cuda::{
-        parse_uorknc03_descriptors, parse_uors2c01_slices, parse_uors3c01_slices,
-        parse_uors6b01_weights, EvalArmRecordOutHost, EvalSpotOutHost, SlotStepCmdHost,
+        build_eval_tiles, parse_uorknc03_descriptors, parse_uors2c01_slices, parse_uors3c01_slices,
+        parse_uors6b01_weights, precompute_uorknc03_o0, EvalArmRecordOutHost, EvalSpotOutHost,
+        EvalTileCmdHost, RowStepCmdHost,
     };
     use crate::driver_check::run_driver_4096_check;
     use crate::finite::{
@@ -182,7 +183,7 @@ mod tests {
     };
     use crate::train_eval::{
         bvgk_decide_and_apply, evaluate_p5_gate, mean_brier_micro, micro_bpb, paired_record_ci,
-        rel_change_ppm, split_records_on_bos, SlotBatchScheduler,
+        rel_change_ppm, split_records_on_bos, RowBatchScheduler,
     };
     use uor_r4_discrete::p5_brier_core::{
         batch_brier_q32, p5_bvgk_step_cpu, p5_score_block_cpu, P5BatchBrier, P5RowBrier, P5S1State,
@@ -191,45 +192,90 @@ mod tests {
 
     #[test]
     fn cuda_abi_struct_sizes_match_kernel_static_asserts() {
-        assert_eq!(std::mem::size_of::<SlotStepCmdHost>(), 16);
+        assert_eq!(std::mem::size_of::<RowStepCmdHost>(), 16);
+        assert_eq!(std::mem::size_of::<EvalTileCmdHost>(), 24);
         assert_eq!(std::mem::size_of::<EvalArmRecordOutHost>(), 64);
         assert_eq!(std::mem::size_of::<EvalSpotOutHost>(), 56);
     }
 
     #[test]
-    fn slot_scheduler_visits_every_causal_target_exactly_once_in_order() {
+    fn row_scheduler_and_eval_tiles_visit_every_causal_target_exactly_once() {
         let stream: Vec<u16> = vec![0, 5, 10, 42, 7, 0, 11, 12, 0, 20, 21, 22, 23, 24, 25, 0, 99];
         let recs = split_records_on_bos(&stream).expect("split");
         assert_eq!(recs.len(), 4);
         let expected_targets: usize = recs.iter().map(|&(_, l)| l - 1).sum();
         assert_eq!(expected_targets, 13);
 
-        let mut sched = SlotBatchScheduler::new(&stream, &recs, 2, 3).expect("sched");
+        let mut sched = RowBatchScheduler::new(&stream, &recs, 5).expect("sched");
         let mut seen = Vec::new();
-        let mut resets = 0usize;
-        while let Some((n_rows, offs, cnts, cmds)) = sched.next_batch() {
-            assert_eq!(n_rows as usize, cmds.len());
-            assert_eq!(offs.len(), 2);
-            assert_eq!(cnts.len(), 2);
+        let mut batch_sizes = Vec::new();
+        while let Some(cmds) = sched.next_batch() {
+            batch_sizes.push(cmds.len());
             for cmd in cmds {
-                if cmd.reset_record != 0 {
-                    resets += 1;
-                }
-                seen.push((cmd.tok, cmd.target));
+                let prev = stream[cmd.rec_off as usize + cmd.pos as usize - 1];
+                assert_eq!(stream[cmd.rec_off as usize + cmd.pos as usize], cmd.target);
+                seen.push((prev, cmd.target));
             }
         }
-        assert_eq!(resets, 4);
+        assert_eq!(batch_sizes, vec![5, 5, 3]);
         assert_eq!(seen.len(), expected_targets);
-        // Verify exact multiset equality with sequential scan of all records
         let mut expected_pairs = Vec::new();
         for &(ro, rl) in &recs {
             for pos in 1..rl {
                 expected_pairs.push((stream[ro + pos - 1], stream[ro + pos]));
             }
         }
-        seen.sort_unstable();
-        expected_pairs.sort_unstable();
         assert_eq!(seen, expected_pairs);
+
+        // Verify eval tiles cover every target and exact spot positions across tile boundaries.
+        let long_recs = vec![(0usize, 600usize), (600, 10)];
+        let tiles = build_eval_tiles(&long_recs, 197, 2);
+        let mut tile_tgts = 0usize;
+        let mut spot_positions = Vec::new();
+        for t in &tiles {
+            tile_tgts += (t.pos_end - t.pos_start) as usize;
+            let mut sp = t.first_spot_pos;
+            while sp != 0 && sp < t.pos_end {
+                spot_positions.push((t.rec_local, sp));
+                sp += 197;
+            }
+        }
+        assert_eq!(tile_tgts, 599 + 9);
+        assert_eq!(spot_positions, vec![(0, 197), (0, 394), (0, 591)]);
+    }
+
+    #[test]
+    fn precompute_uorknc03_o0_matches_compact_count_lookup_exactly() {
+        use sha2::{Digest, Sha256};
+        use uor_r4_count_runtime::CompactCountLookup;
+
+        let b = build_synthetic_p5_bundle().expect("synth bundle");
+        let (o0_raw_tot, o0_kn, o0_ml) = precompute_uorknc03_o0(&b.counts_v3).expect("o0");
+        let counts_sha: [u8; 32] = Sha256::digest(&b.counts_v3).into();
+        let lookup =
+            CompactCountLookup::from_bytes(&b.counts_v3, b.c_sha, counts_sha).expect("lookup");
+
+        let mut hits = vec![(0u64, 0u32); 4096];
+        let (_b880, _ho, totals, default_kn) = lookup
+            .visit_p4_counts(&[0], 0, |id, kn, cnts| {
+                hits[usize::from(id)] = (kn, cnts[0]);
+            })
+            .expect("visit o0");
+        assert_eq!(o0_raw_tot, totals[0]);
+        for v in 1..4096usize {
+            let (exp_kn, raw0) = if hits[v].0 > 0 {
+                hits[v]
+            } else {
+                (default_kn, 0)
+            };
+            let exp_ml = if raw0 > 0 {
+                ((u128::from(raw0) << 48) / u128::from(totals[0])) as u64
+            } else {
+                0
+            };
+            assert_eq!(o0_kn[v], exp_kn, "o0 kn mismatch at token {v}");
+            assert_eq!(o0_ml[v], exp_ml, "o0 ml mismatch at token {v}");
+        }
     }
 
     #[test]
