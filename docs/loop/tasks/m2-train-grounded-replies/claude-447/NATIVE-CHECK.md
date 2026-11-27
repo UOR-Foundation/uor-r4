@@ -9176,3 +9176,139 @@ What the count decides, judged on blind s (the 313 and the 199 exact):
     word.
 - A diagnostic drop (-b or nq) that passes is named as a candidate for the
   next plan's sheet, never as this count's result.
+
+### Result (2026-11-27)
+
+Plan `7e6c85019d67`. wick host, `runs/c447/kindout`, run script
+`kindout-run.sh` (3b8e25bcd36a), `kindout.jq` as committed (7807f590f32a).
+jq over row 172's W 16 count report: no new pass over D87, no build, no
+train, no GPU. Development panels, no bar.
+- The four outputs took 3.8 s together. Every jq error file is empty, and
+  every input is hashed in `inputs.sha256`.
+- The control holds on all four outputs. The main read repeats row 172's
+  q4-other read prompt by prompt (313, 199, 313 and 199 of each), and bnone
+  and right repeat.
+- On blind s's 313: bnone 127, 116; right 235, 19; the main read picks the
+  asked statement on 201 and takes 162 a and 102 o. On the 199 exact it
+  picks 76 and takes 66.
+- Both panels have 32 bases. 148 region tokens count as wording on blind s,
+  and 22 on blind same.
+- The tables are counts read from the outputs. The name-pair comparisons and
+  near ties below are views of the per-prompt outputs (the tenths each
+  carries), not new counts.
+
+Negatives first:
+
+- **No read-time drop carries blind s.**
+  - The best, -q, picks the asked statement on 220 of 313 and takes 174 a
+    with o 88. The bar was 200 and 30.
+  - -v changes no pick on any of the four outputs: no value-kind pair
+    decides any prompt.
+  - -w falls to 136 a with o 135.
+- **On the 199 exact no read-time drop reaches 120.** -w is the highest at
+  82 a (o 83). -q, -v and -qv change nothing there.
+- **The naming token's pairs stand in both statements.**
+  - On 107 of the 112 wrong picks the asked region holds a counting name
+    pair, so the plan's second rule fires.
+  - But the other region holds one on all 112, and its name pair is the
+    higher on 63 of the 107.
+  - Read through name pairs alone (nq), the read picks the asked statement
+    on 145 of the 313, and on 54 of the 199 exact.
+  - Over all 256 job prompts, 2997's best counting pair in the other
+    statement is higher than its best in the asked one on 151, lower on 86
+    and equal on 15; on 4 the asked one has none. On home's 57, 2097's best
+    is higher in the asked statement on 53, and is still outranked on 23 of
+    those.
+  - So the second rule fires again on a weak test.
+- **Ids 0 and 1 settle home and the exact set by a hair.**
+  - (617, 1) wins 24 of home's wrong picks on the 313 and 81 of the 123 on
+    the exact. (617, 0) is the asked region's best on 23 and 97 of them.
+  - 617 stands near 0 21,869 times and near 1 21,891 times. Ids 0 and 1
+    stand 519,606 and 519,581 times.
+  - On the exact set the winner equals the asked best to the tenth on 79 of
+    the 120 wrong picks that have one. Which of the two ids the asked
+    statement holds settles those prompts.
+- Guesses 2 and 3 failed (below).
+- Kinds are classed from ids only, so "base" cannot tell a name piece from
+  another rare token. One pair rule and one chance formula, as in row 172.
+  Ids and counts only.
+
+What wins on blind s's 112 wrong picks (main read):
+
+| winning pair | kinds (question, statement) | times chance | wrong picks |
+|---|---|---|---|
+| (652, 714) | other, question | 9.0 | 36 (job) |
+| (617, 1) | other, wording | 12.0 | 24 (home) |
+| (2997, 440) | name, base | 58.3 | 24 (job) |
+| (1541, 1146) | other, wording | 10.1 | 23 (job) |
+| (714, 1688) | other, base | 9.0 | 4 (job) |
+| (1541, 1239) | other, wording | 29.8 | 1 (job) |
+
+- By kind: other wording 48, other question 36, name base 24, other base 4,
+  value 0. No winner's statement token is one of the panel's values.
+- On the 201 right picks: other wording 136, other question 38, name base
+  24, other base 3.
+- The asked region's best on the wrong picks: other wording 84, other
+  question 18, other base 3, name wording 2, no counting pair 5. The most
+  common are (617, 0) on 23, (652, 714) on 18 (prompts where 714 stands in
+  the asked statement and another pair wins), and (1541, 627) on 17.
+
+The drops:
+
+| read | blind s 313: asked statement picked | a | o | job's a by order | 199 exact: a |
+|---|---|---|---|---|---|
+| main (row 172) | 201 | 162 | 102 | 57, 79 | 66 |
+| -q | 220 | 174 | 88 | 72, 76 | 66 |
+| -v | 201 | 162 | 102 | 57, 79 | 66 |
+| -qv | 220 | 174 | 88 | 72, 76 | 66 |
+| -w | 157 | 136 | 135 | 30, 82 | 82 |
+| -b (diagnostic) | 205 | 161 | 89 | 57, 78 | 66 |
+| nq (diagnostic) | 145 | 123 | 144 | 45, 36 | 53 |
+
+On blind same (the grammar's wording):
+- The main read picks 258 and takes 204 a.
+- -q falls to 104 picks and 98 a (o 166). The pairs it leaves out, such as
+  (2997, 1541), tie the naming token to a question word the statement
+  repeats.
+- -b rises to 278 picks and 216 a (o 38). nq gives 231 and 187.
+- On its 199 exact, (617, 1) wins all 103 wrong picks, and nq picks the
+  asked statement on 17.
+
+Guesses:
+
+1. Instrument and controls: held.
+2. The winner is question or value kind on at least half of the 112:
+   failed (question 36, value 0).
+3. -q takes at least 20 more answers than 162: failed (174, 12 more).
+4. No read-time drop reaches 200 with o at most 30: held (best -q, 174 and
+   88).
+5. The asked region holds a counting name pair on at least half of the
+   112: held (107).
+6. Token 1 is wording: held.
+7. nq picks the asked statement on at most six in ten of its one-statement
+   picks: held (145 of 313; it picks one on all 313).
+8. On the 199 exact, -w takes more than 66: held (82).
+
+Reading:
+- No single kind of pair misleads blind s's read. Four pairs of three kinds
+  win the wrong picks:
+  - two of the job question's own tokens, (652, 714);
+  - a question token with id 1, a wording token, (617, 1);
+  - the naming token with a base token, (2997, 440);
+  - a question token with a wording token, (1541, 1146).
+- Leaving out one kind gains at most 19 right picks (-q). Leaving out
+  wording loses 44.
+- D87 does hold counting pairs between the naming token and the statement
+  words, but in both statements. On job, 2997's best counting pair is
+  higher in the other statement on 151 of 256. A read that asks only
+  whether a pair is over chance cannot tell the statements apart through
+  it.
+- On home and on the exact set, the read is settled by whether the asked
+  statement holds id 0 or id 1. D87 sets those two ids beside 617 almost
+  equally often (21,869 and 21,891 times).
+- By the plan's rule (the second case, on a weak test), the next is a plan
+  for a contrast read from the same count report, with no new pass over
+  D87. It would score each pair against the same statement token's
+  nearness to the other group's naming token.
+- This count names two things that plan must meet: 2997's counting pairs in
+  both statements, and the tie between ids 0 and 1.
