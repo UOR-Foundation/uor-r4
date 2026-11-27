@@ -6690,3 +6690,80 @@ What the count decides:
   TRAIN's own rows.
 - **"both" fails too.** Reading every stand does not fix the order. Next is
   a count of what stands between the name and the value in each order.
+
+### Result (2026-11-27)
+
+Plan `ea5ac69d3743`. wick host, jq only, `runs/c447/kinreach2`, programs
+as committed (`kinreach2.jq` 8a1d077566c6, `kinrank1.jq` 18a31ed335d4). No
+build, no train, no GPU. Development panels, no bar.
+
+Negatives first:
+
+- **This count, and row 163's, gives each read the wanted id's own class.**
+  For each prompt it asks for the nearest token whose class equals the
+  answer's. A held slot would carry one class, fixed at TRAIN. So every
+  reach below is what a read that knows the right class could reach, not
+  what a held slot would read.
+  - Counted after the plan, ids only: each group's 313 misses have 18
+    distinct first value ids.
+  - In blocks 1 and 3 those are 15 classes. The 8 most common cover 192 of
+    the 256 job misses, 41 of the 57 home misses and 152 of the 199 exact.
+  - A row holds at most 8 slots, shared with its token and other reads.
+  - One-block classes are 6 to 9 a group, but they reach less (row 163).
+- **The plan's rule says build (guess 4 held), and I am not building.** The
+  rule was written before the class problem was seen. A build on this count
+  would test a slot whose class the count supplied.
+- **"most" still picks a wording-word anchor for the ahead reads**
+  (job: 11 places back, reaching 0 of 256 on blind s).
+- **"near" reaches less than "most" with every stand**, and 128 of the 199
+  exact (guess 6 wanted 150).
+- Stands found by token equality. Ids and counts only.
+
+Any read of each kind (blind same 313 / blind s 313 / blind same 199 /
+blind s 199):
+- latest ahead: 302 / 201 / 172 / 104 (row 163's numbers, repeated);
+- latest behind: 205 / 198 / 132 / 116;
+- every ahead: 313 / 310 / 199 / 194;
+- every behind: 308 / 308 / 198 / 198;
+- every either: 313 / 313 / 199 / 199.
+
+The picks (rules choose on blind same's 313):
+
+| kind, rule | read (home; job) | blind same 313 | blind s 313 | blind s 199 | blind same 199 | blind s job, forward / reverse |
+|---|---|---|---|---|---|---|
+| latest ahead, most | 8 back, blocks 0+1; 11 back, blocks 0+2 | 179 | 4 | 18 | 148 | 0 / 0 |
+| latest behind, most | 3 back, blocks 1+3 | 166 | 169 | 102 | 102 | 35 / 102 |
+| every behind, most | 3 back, blocks 1+3 | 303 | 301 | 192 | 193 | 123 / 123 |
+| every either, most | 5 back, blocks 0+2 | 274 | 270 | 170 | 172 | 109 / 110 |
+| every either, near | 0 back, blocks 2+3; 0 back, blocks 0+2 | 237 | 211 | 128 | 161 | 88 / 82 |
+| every either, both (upper bound) | 3 back, blocks 1+3; 5 back, blocks 0+2 | 273 | 271 | 168 | 171 | 109 / 110 |
+
+Guesses:
+
+1. Control, the latest reads repeat row 163 (302 and 201): held.
+2. Some "every either" read reaches at least 280 of blind s's 313: held
+   (313, with the wanted class supplied).
+3. "most" picks a wording-word anchor for job in every kind, reaching under
+   50: failed. It does so for the two ahead kinds only (11 back, 0 of 256).
+   For the behind and either kinds it picks 3 or 5 back, which reach on
+   blind s.
+4. "near" with "every either" reaches at least 157: held (211).
+5. "both" with "every either" reaches at least 200 with job's orders within
+   two to one: held (271; 109 / 110).
+6. "near" with "every either" reaches at least 150 of the 199: failed (128).
+
+Reading:
+- Reading every stand of the anchor removes the statement-order tie. The
+  best behind read reaches the same share in both orders (123 / 123), on
+  both panels (blind same 303, blind s 301).
+- Picked by "most" on the grammar's wording, that read anchors 3 places
+  before the reply and carries to the other hand's wording almost whole.
+  Picking among behind reads does not fall into the wording word the way
+  picking among ahead reads does.
+- But the reach rests on knowing the value's class. The values in a group
+  spread over 15 two-block classes, more than a row's slots. So the next
+  count is whether a read can name the value from a class set a row could
+  hold. For each prompt, the set is the classes of the group's other
+  prompts' values (leave one out), cut to the 8 most common. The read takes
+  the nearest token of any class in the set behind any stand of the 3-back
+  anchor.
