@@ -1,5 +1,9 @@
 # Inventory TRAIN supervision for release at a verified copy end
 
+Lab: codex
+
+Item: [written-state-count-model](../../../../roadmap/items/written-state-count-model.md), #4063.
+
 [codex] References #4063. Follow the source-only unit in [#4342's pickup](../codex-4342/PICKUP.md). With the source supplied in #4341, all 70 exact copies continued beyond the intended end. Supplied EOS at that end finished all 70 exact replies. Establish whether already pinned TRAIN data supports learning the requested action at the same original boundary.
 
 **Scope.** This task directory and the data notebook. Read the frozen #4314 corrected D87 TRAIN subset and #4336 extractive TRAIN custody on Wick. Write only new private Wick output, versioned source instruments, aggregate receipts, and the loop records.
