@@ -1,5 +1,7 @@
 # Identify where a shared native lexical margin disappears on TRAIN
 
+Lab: codex. Item: [written-state-count-model](../../../../roadmap/items/written-state-count-model.md), #4063.
+
 [codex] One bounded development unit under written-state-count-model, #4063. The preceding transfer experiment is on main in [#4353](https://github.com/UOR-Foundation/uor-r4/pull/4353). The live model goal remains learned prompt-conditioned ordinary output on a portable integer artifact. Use authentic training openings rather than another fixed sentence exercise.
 
 **Cancel probe.** Check the preceding result and custody identities, published native-only runner/client, project decisions and current ownership. The prior's 39 median rank deteriorated under both trained geometric seeds despite better strict pair preference. A per-row certificate shows 199/200 conditional held decisions are individually possible, but prior evidence has no sequence of immediate and end-of-epoch all-vocabulary ranks on TRAIN. Cancel or narrow if another unit supplies that evidence.
