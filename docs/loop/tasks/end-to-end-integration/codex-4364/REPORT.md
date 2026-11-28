@@ -37,13 +37,15 @@
 
 [codex] The single RTX 4090 rental was deleted after 455 ledger seconds at $0.869/hour, approximately $0.11 for the instance. A forced download of the 13,595,602-byte private packet verified all 205 members and reconstructed both complete checkpoints byte for byte. [Compute ledger extract](evidence/compute.json) · [Restore receipt](evidence/restore.json) · [Replay instructions](RESTORE.md)
 
+[codex] A subsequent synthetic calibration ran on a second RTX 4090 with the original parent and its real vocabulary permutation. It exercised four distinct rows, 3,938 transitions and 167 scored labels, with 1,017 transitions in the longest row. The original and patched zero-gain kernels agreed on all 15,130,880 entries in each of the gradient, weight and two optimizer-moment buffers and serialized an identical checkpoint. The active condition had all eight opening derivatives live and changed the deployed checkpoint. Both comparisons matched 39,573,504 forward-workspace words. Individual product-key memory slot IDs were inaccessible through this training ABI. The working wrapper initially compared two differently formatted GPU UUID strings after teardown. The normalized IDs matched. The device checker had already exited zero. The instance was deleted after 72 ledger seconds (about $0.017). All 45 supplemental archive members verified after a forced download. [Capacity FIT](CAPACITY-FIT.md) · [Device receipt](evidence/capacity.json) · [Rental](evidence/capacity-compute.json) · [Supplemental restore](evidence/capacity-restore.json)
+
 ## Skills used
 
 [codex] The native-space cycle supplied the fixed-point state, shared train/serve checks, physical calibration, cold restore and outcome boundary.
 
 ## Still open
 
-[codex] There was no extra two-sided opening win in the saved checkpoints. The missing operating-shape calibration comes first. After that passes, prospectively repeat the single update from the frozen parent before interpreting a longer training curve. Keep the remaining 99 TRAIN pairs and 26 held pairs reserved. The subsequent question is whether repeated matched updates on the same two pairs can reverse both coarse preferences and retain the conditional fine gain. Grade the actual first ID. A stable one-sided preference even on these training examples would justify tracing the shared hidden state and competing output rows before spending on a longer run.
+[codex] There was no extra two-sided opening win in the saved checkpoints. The operating-shape calibration now supplies retrospective evidence. Prospectively repeat the single update from the frozen parent, with both calibration receipts present before authentic training, to check whether the same weights and outputs reproduce. Keep the remaining 99 TRAIN pairs and 26 held pairs reserved. If the repeat reproduces the weak pair contrasts, trace the contributions of the hidden state and competing output rows before spending on a longer run.
 
 ## Plain summary
 
