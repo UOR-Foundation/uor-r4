@@ -39,6 +39,8 @@
 
 [codex] The two training archives each passed forced download and extraction of 233 members. A third independent archive bound the cold client results, physical report hashes, endpoint comparison, decoded regression and supplemental parameter and timing analyses to the two specific endpoint files. It passed forced readback of 1,461 members. To reproduce, download each file at the repository, path and immutable revision recorded in its receipt, verify the outer SHA-256, extract to a fresh directory and check its member manifest. The private raw dialogue stays with the verified archive. [Training restores](evidence/restore-arms.json) · [Independent client restore](evidence/restore-clients.json)
 
+[codex] The archival held-read command is pinned to the single completed TRAIN comparison. Two pre-read controls on Wick refused an attempted positive release against the actual negative comparison and against an altered comparison claiming a qualifying pair. Both refused before attempting a nonexistent held path. The historical training and evaluation binaries remain the exact versions bound by the launch receipts. The trainer recipe names the upstream PR fetch and the generated Linux staging directory for fresh checkouts.
+
 ## Skills used
 
 [codex] The native-space cycle fixed the native integer state, update and serving identities, physical parity checks and restart requirements. The source contrast is computed from the same scores used in the actual election. [Arithmetic](OPENING.md) · [Evaluation recipe](eval/README.md)

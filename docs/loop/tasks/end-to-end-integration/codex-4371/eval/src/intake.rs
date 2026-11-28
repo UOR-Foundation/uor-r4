@@ -299,14 +299,16 @@ pub(crate) fn held(
     release: &str,
     release_pin: &str,
 ) -> Result<Intake> {
+    // This archive has one completed, cold-verified comparison. A different
+    // experiment cannot use its own report to open this unit's reserved rows.
+    const COMPLETED_TRAIN_COMPARISON: &str =
+        "4cacb5f3e52ff3a69e8cff2d77efe4cde25f44ee87121e245267c544d4a708a9";
     // Release authentication deliberately precedes any attempt to open the held path.
     let auth: Value = serde_json::from_slice(&pinned(release, release_pin)?)?;
     require(
         auth["schema"] == "uor-r4-held-release/1"
             && auth["held_roster_sha256"] == HELD_ROSTER
-            && auth["comparison_sha256"]
-                .as_str()
-                .is_some_and(|s| s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit()))
+            && auth["comparison_sha256"] == COMPLETED_TRAIN_COMPARISON
             && auth["train_first_both_correct_max"]
                 .as_u64()
                 .is_some_and(|n| n >= 1 && n <= 89),
