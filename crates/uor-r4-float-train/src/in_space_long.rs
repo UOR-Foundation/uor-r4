@@ -98,8 +98,12 @@ pub struct LongConfig {
     pub eval_every: usize,
     pub seed: u64,
     pub lr: f64,
-    /// The learning rate falls linearly from `lr` at step 0 to `lr_end` at the last step.
+    /// The learning rate falls from `lr` at step 0 to `lr_end` at the last step: linearly, or on a
+    /// cosine when `lr_cosine` is set.
     pub lr_end: f64,
+    /// Cosine decay instead of linear. Both end at `lr_end`; only the path differs.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub lr_cosine: bool,
     /// The `rec.decay` parameters' rate as a multiple of the main rate (the sheet's is 20).
     pub decay_mult: f64,
     /// Read the recurrence's rate table as retention (`geometric_stack::set_retention_rates`).
@@ -1729,6 +1733,10 @@ fn is_six_layers(n: &usize) -> bool {
 }
 
 /// `kept_cells` at the sheet's eight ([`LongConfig::kept_cells`]).
+fn is_false(b: &bool) -> bool {
+    !*b
+}
+
 fn is_zero_usize(n: &usize) -> bool {
     *n == 0
 }
@@ -2132,6 +2140,17 @@ fn head_margin() -> f64 {
     match HEAD_MARGIN.with(std::cell::Cell::get) {
         m if m > 0.0 => m,
         _ => TOKEN_MARGIN.with(|cell| cell.get()),
+    }
+}
+
+/// The scheduled learning rate at `progress` in 0..=1: linear, or cosine when asked. Both reach
+/// `lr_end`; the cosine keeps the rate higher through the middle and drops later.
+fn scheduled_lr(config: &LongConfig, progress: f64) -> f64 {
+    if config.lr_cosine {
+        config.lr_end
+            + (config.lr - config.lr_end) * 0.5 * (1.0 + (std::f64::consts::PI * progress).cos())
+    } else {
+        config.lr + (config.lr_end - config.lr) * progress
     }
 }
 
@@ -15226,7 +15245,7 @@ pub fn run_recall(
         } else {
             step as f64 / (config.steps - 1) as f64
         };
-        let lr = config.lr + (config.lr_end - config.lr) * progress;
+        let lr = scheduled_lr(config, progress);
         anchored_update(anchor.as_ref(), &model, &mut grads, |g| {
             opt_main.update_filtered(&model, g, lr, |name| !name.ends_with("rec.decay"))
         })?;
@@ -17357,7 +17376,7 @@ pub fn run_long(data_root: &Path, out: &Path, config: &LongConfig, device: &Devi
         } else {
             step as f64 / (config.steps - 1) as f64
         };
-        let lr = config.lr + (config.lr_end - config.lr) * progress;
+        let lr = scheduled_lr(config, progress);
         anchored_update(anchor.as_ref(), &model, &mut grads, |g| {
             opt_main.update_filtered(&model, g, lr, |name| {
                 main_optimizer_updates(name, config.fbs_arm)

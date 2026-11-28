@@ -659,6 +659,7 @@ fn main() -> Result<()> {
         seed: 1,
         lr: 0.002,
         lr_end: f64::NAN,
+        lr_cosine: false,
         decay_mult: 20.0,
         retain_rates: false,
         fold_scores: false,

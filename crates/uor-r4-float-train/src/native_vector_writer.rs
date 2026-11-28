@@ -954,8 +954,16 @@ impl NativeVectorWriter {
         } else {
             self.spec.kept_cells
         };
-        let per_row = cells.saturating_mul(self.slots).max(1);
-        Ok((32 * 1024 * 1024 / per_row).clamp(256, MAX_QUERY_ROWS))
+        // A row costs its candidates in ranking, but probe addressing costs CELLS x probes per row
+        // whatever the kept count -- the bound has to follow the larger of the two, or probe mode
+        // passes 52k rows and asks for a multi-gigabyte address tensor.
+        let probes = WRITER_PROBES.with(std::cell::Cell::get);
+        let per_row = cells
+            .saturating_mul(self.slots)
+            .max(CELLS.saturating_mul(probes))
+            .max(1);
+        let budget = if probes > 0 { 8 * 1024 * 1024 } else { 32 * 1024 * 1024 };
+        Ok((budget / per_row).clamp(256, MAX_QUERY_ROWS))
     }
 
     /// The candidate inventory for `query`, in row chunks no larger than [`Self::max_query_rows`].
