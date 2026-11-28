@@ -10936,3 +10936,123 @@ pooled), in this order:
    on the rows that fit neither.
 - Whatever the rule, this is one draw of one reader, `n2rf1`. A rule here
   closes a configuration, never a mechanism.
+
+### Result (2026-11-27)
+
+Plan `3cf9c2894f40`. wick host, `runs/c447/slot2`, script `slot2-run.sh`
+(fc28e0472842), `conjunction-probe-v106 slot-trace`, no build, no GPU, no
+train.
+
+Negatives first:
+
+- **The rule is partial.** The departure is not set up at place 2.
+  - `var` names 315 at place 2 with a token slot on 648 of its 768 home
+    rows (84 in 100), under the nine in ten the rule needs. It reads it
+    from a place on 120.
+  - The token at place 2 does not separate lost rows from right ones: 39 of
+    the 54 lost rows and 609 of the 714 right rows.
+  - Ranked does not fire either. `Next` names the wanted id on 15 of the
+    54, the 15 where `var` read 315 from a place.
+- **Guess 6 fails.** The answering row holds a live slot naming the wanted
+  id on 39 of the 54, a `Copy` slot each time. It holds none on 15.
+- **Guess 8 fails.** On job rows at place 3, `var` uses a pointer on 654 of
+  768 (85 in 100) and `Copy` on 114. `ctl` uses `Copy` on 716, a pointer on
+  48 and `Next` on 4, not `Next`.
+- **Guess 9 fails.** 8 of `var`'s 10 job departures are named by a
+  pointer whose anchor stands twice before it; the other 2 are ladder
+  steps.
+- **Scope.** One draw of one reader, `n2rf1`, on three development panels.
+  No milestone number is changed.
+
+What holds:
+- **The pointer that names `var`'s wrong id anchors on 315 on all 54 lost
+  home rows.** It is the same pointer each time: anchored on the reply's
+  own place 2 (`back` 128), reading one place ahead, not wide.
+  - It reads the latest earlier stand of 315, and 315 stands twice before
+    it on all 54.
+  - On `var`'s 714 right home rows the same pointer names the right id. 315
+    stands once there on 696 and twice on 18.
+- `ctl` reads 315 from a place on all 768 of its home rows, and names the
+  value's first id with `Next` on all 768.
+- Some pointer TRAIN could write names the wanted id on all 54.
+
+Instrument:
+- `PINS OK` and `FIXTURES OK`: wick's jq gives the laptop's outputs on the
+  hand-built rows byte for byte.
+- Each trace's exact count equals the reader's own and row 176's: `var`
+  488, 492 and 492; `ctl` 512 on each.
+- No prompt has no form or stops short.
+- `var`'s departing rows, their places and the slots that named them equal
+  the cost trace's 64. `ctl` departs on none.
+- Each trace took 0.26 to 0.44 s, at 237,636 to 261,780 kB peak.
+- Outputs: `decision.json` f722a3cbd4bd, `outputs.sha256` ac25067bf17c.
+
+The pre-registered numbers (home rows unless named):
+
+| | m2-reply512 | third same | third stated | pooled |
+|---|---|---|---|---|
+| `var` lost home, departing at place 3 | 18 | 18 | 18 | 54 |
+| wrong id's pointer: anchor 315, latest stand, 2 stands | 18 | 18 | 18 | 54 |
+| right rows: same pointer names place 3 (one stand, two) | 238 (232, 6) | 238 (232, 6) | 238 (232, 6) | 714 (696, 18) |
+| `var` place 2 named by a token, read from a place | 216, 40 | 216, 40 | 216, 40 | 648, 120 |
+| the same on the lost rows | 9, 9 | 15, 3 | 15, 3 | 39, 15 |
+| `ctl` place 2 read from a place; place 3 by `Next` | 256; 256 | 256; 256 | 256; 256 | 768; 768 |
+| lost: `Next` would name the wanted id | 9 | 3 | 3 | 15 |
+| lost: answering row holds a slot naming it | `Copy` 9 | `Copy` 15 | `Copy` 15 | 39 |
+| lost: a pointer TRAIN could write names it | 18 | 18 | 18 | 54 |
+| job place 3, `var`: pointer, `Copy` | 218, 38 | 218, 38 | 218, 38 | 654, 114 |
+| job place 3, `ctl`: `Copy`, pointer, `Next` | 240, 16, 0 | 238, 16, 2 | 238, 16, 2 | 716, 48, 4 |
+| `var`'s job departures | pointer 4, ladder 2 | pointer 2 | pointer 2 | pointer 8, ladder 2 |
+
+Guesses:
+- Held: 1 (the instrument), 2 (anchor 315 on 54 of 54), 3 (latest stand
+  with two stands on 54 of 54; one stand on 696 of 714 right rows), 5
+  (`ctl` 768 of 768), 7 (54 of 54) and 10 (0.44 s and 261,780 kB at
+  most).
+- Failed: 4 (648 of 768), 6 (`Next` names it on 15; a `Copy` slot does on
+  39), 8 (`var` pointer 654 of 768; `ctl` `Copy`) and 9 (8 of 10).
+
+By rule 5 (partial), the part that holds is the read: all 54 lost home
+rows read 315 at its latest stand. Neither account of why `var`'s row picks
+that read holds as written.
+
+**Read after the rule, not pre-registered.** `later.jq` (ab2a33d381bc) ran
+in `runs/c447/slotlater1` on the same trace files, after their hashes were
+checked. Outputs: `outputs.sha256` b912bb8eeeb8.
+- **`var`'s 54 lost home rows**, by place 2:
+  - 15 read 315 from a place. `Next` would name the value's first id, and
+    the row holds `Copy` at rank 1 naming it.
+  - 24 named 315 with a token. `Next` names nothing, and the row holds
+    `Copy` at rank 1 naming it.
+  - 15 named 315 with a token, and no live slot in the row names the
+    wanted id. `Copy` would name it on all 15.
+- On all 54 the narrow pointer is first in the answering row (rank 0). It
+  records 206 to 276 right reads and 0 wrong. `Copy`, where held, records
+  58 to 83 right and 0 wrong.
+- **`ctl`** on the same 54 prompts answers with `Next`. Its answering row
+  holds two pointers of the same `back` and `ahead`:
+  - the wide one, at rank 2, naming the wanted id;
+  - the narrow one, at rank 3, naming another id.
+  - On every row the two record the same right count, 217 to 1,760, and 0
+    wrong.
+- The trace cannot say whether a wide pointer would name the wanted id for
+  `var`. Its list of pointers TRAIN could write stops at the first 3
+  (`POINTERS_ADDED`), question anchors first, and reaches no reply anchor
+  on these rows. That field is not used.
+- So in both readers' rows the narrow pointer has never been wrong in
+  TRAIN. `ctl` answers with `Next`, ranked above it. `var` ranks it first,
+  even on the 15 rows where `Next` would have read the value. Where 315
+  stands again later in the prompt, the narrow pointer reads past the asked
+  opening.
+
+Next:
+- By rule 5, as rule 4: the current source's `slot-trace`, which lists the
+  answering row's slots with TRAIN's counts (`460f70e5c`). It would show
+  whether `var`'s row holds `Next` at all, and with what counts. That is a
+  build, so the owner's word comes first.
+- This trace does not support row 177's later-sheet candidate as written.
+  15 of the 54 read 315 from a place and still lost to a pointer with no
+  wrong read. A candidate for a later sheet only, never this trace's
+  result: a variety TRAIN where 315 also stands between the asked opening
+  and the reply, so the narrow pointer can meet a wrong read. It would need
+  its own plan and FIT.
