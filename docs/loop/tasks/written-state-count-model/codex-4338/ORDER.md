@@ -1,5 +1,9 @@
 # License reciprocal natural answer spans and verify missing-fact supervision
 
+Lab: codex
+
+Item: [written-state-count-model](../../../../roadmap/items/written-state-count-model.md)
+
 [codex] Follow #4063 and the [#4337 pickup](../codex-4337/PICKUP.md). The equal-byte readers fitted 345 reachable targets and lost all ten fresh paired source decisions. The next dependency is genuine matched natural supervision with reliable source/no-source labels. Preserve the exact writer, the 24/7/7 article partition, the locked articles and every failed label. This is source qualification. No optimizer receives validation or locked labels in this unit.
 
 Freeze one original pair per each of the 149 prospective TRAIN passages using the lexicographic left/right case-ID ordering used by the pilot. Recheck exact official question identity, original annotations and spans, prompt bytes, source addresses, and the two reciprocal passages' shared original token IDs. Read both questions with their passage and exact annotated spans. Record pass, contradiction, ambiguity, or incomplete support and a case-specific rationale on each side. Retain a pair only if both questions have supported, distinct original answers. Reconcile the previous eight pilot decisions rather than silently changing an existing judgment.
