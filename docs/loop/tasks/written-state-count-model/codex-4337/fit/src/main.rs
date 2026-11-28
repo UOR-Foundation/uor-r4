@@ -28,9 +28,19 @@ struct CaseReport {
     selected_score: i32,
     no_read_score: i32,
     minimum_gold_margin: Option<i32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    strongest_gold_rival: Option<ScoredChoice>,
     swapped_gold_present: Option<bool>,
     swapped_selected: Option<Span>,
     swapped_differs: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    both_matched_gold_selected: Option<bool>,
+}
+
+#[derive(Debug, Deserialize, PartialEq, Serialize)]
+struct ScoredChoice {
+    span: Option<Span>,
+    score: i32,
 }
 
 #[derive(Debug, Deserialize, PartialEq, Serialize)]
@@ -117,7 +127,7 @@ impl Panel {
         output
     }
 
-    fn replay(&self, arm: Arm, words: &Words) -> Replay {
+    fn replay(&self, arm: Arm, words: &Words, record_rivals: bool) -> Replay {
         let mut replay = Replay {
             exact: 0,
             positive: 0,
@@ -135,14 +145,16 @@ impl Panel {
             let (index, selected_score) = winner(words, keys);
             let selected = row.choices[index];
             let gold = gold_index(row);
-            let margin = gold.and_then(|gold| {
-                let value = score(words, &keys[gold]);
+            let rival = gold.and_then(|gold| {
                 keys.iter()
                     .enumerate()
                     .filter(|(index, _)| *index != gold)
-                    .map(|(_, keys)| value - score(words, keys))
-                    .min()
+                    .map(|(index, keys)| (index, score(words, keys)))
+                    .max_by_key(|&(index, value)| (value, std::cmp::Reverse(index)))
             });
+            let margin = gold
+                .zip(rival)
+                .map(|(gold, (_, rival_score))| score(words, &keys[gold]) - rival_score);
             let swapped_selected = mate.map(|mate| {
                 let swapped = &self.rows[mate];
                 let (index, _) = winner(words, &swapped.keys[&arm]);
@@ -176,10 +188,23 @@ impl Panel {
                 selected_score,
                 no_read_score: score(words, &keys[0]),
                 minimum_gold_margin: margin,
+                strongest_gold_rival: if record_rivals {
+                    rival.map(|(index, score)| ScoredChoice {
+                        span: row.choices[index],
+                        score,
+                    })
+                } else {
+                    None
+                },
                 swapped_gold_present: mate
                     .map(|mate| row.choices.binary_search(&self.rows[mate].gold).is_ok()),
                 swapped_selected: swapped_selected.flatten(),
                 swapped_differs,
+                both_matched_gold_selected: if record_rivals {
+                    mate.map(|mate| exact && swapped_selected == Some(self.rows[mate].gold))
+                } else {
+                    None
+                },
             });
         }
         replay
@@ -206,7 +231,7 @@ struct GateReport {
 }
 
 fn coverage(panel: &Panel) -> Result<()> {
-    let zero = panel.replay(Arm::Geometry, &[0; WORDS]);
+    let zero = panel.replay(Arm::Geometry, &[0; WORDS], false);
     serde_json::to_writer(std::io::stdout().lock(), &zero)?;
     println!();
     Ok(())
@@ -219,7 +244,7 @@ fn gate_report(
     verdict: Verdict,
 ) -> Result<GateReport> {
     solve::verify(&verdict, comparisons)?;
-    let zero = panel.replay(arm, &[0; WORDS]);
+    let zero = panel.replay(arm, &[0; WORDS], false);
     let missing_targets: Vec<_> = zero
         .cases
         .iter()
@@ -241,7 +266,7 @@ fn gate_report(
                 ));
             }
             let words = <&Words>::try_from(words.as_slice())?;
-            let replay = panel.replay(arm, words);
+            let replay = panel.replay(arm, words, false);
             if replay.exact != panel.rows.len()
                 || replay.strictly_positive != panel.rows.len()
                 || replay.paired_changes != replay.paired
@@ -393,7 +418,7 @@ fn main() -> Result<()> {
         }
         [command, features, gold, arm, weights] if *command == Path::new("replay-device") => {
             let panel = Panel::read(features, gold)?;
-            let replay = panel.replay(device::arm_name(arm)?, &device::read_words(weights)?);
+            let replay = panel.replay(device::arm_name(arm)?, &device::read_words(weights)?, true);
             serde_json::to_writer(std::io::stdout().lock(), &replay)?;
             println!();
             Ok(())

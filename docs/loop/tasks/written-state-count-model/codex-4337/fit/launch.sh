@@ -34,11 +34,18 @@ fi
 cuobjdump --extract-elf all interval-cuda > extract-elf.log 2>&1
 shopt -s nullglob
 cubins=( *.cubin )
-if [[ ${#cubins[@]} != 1 ]]; then
-    echo 'expected exactly one native device image' >&2
+if [[ ${#cubins[@]} == 0 ]]; then
+    echo 'expected a native device image' >&2
     exit 1
 fi
-cuobjdump --dump-sass "${cubins[0]}" > interval.sass
+: > interval.sass
+: > cubin-symbols.txt
+for image in "${cubins[@]}"; do
+    printf '\nImage: %s\n' "$image" >> interval.sass
+    cuobjdump --dump-sass "$image" >> interval.sass
+    printf '\nImage: %s\n' "$image" >> cubin-symbols.txt
+    cuobjdump --dump-elf-symbols "$image" >> cubin-symbols.txt
+done
 sed 's@//.*@@' interval.ptx > instructions.ptx
 if grep -Eiq '\.(f16|f16x2|bf16|bf16x2|tf32|f32|f64|mma|wmma|wgmma|tcgen05|tensor)([. ;,]|$)|ex2\.approx' instructions.ptx; then
     echo 'float or tensor PTX' >&2
@@ -57,13 +64,16 @@ fi
 grep -oE '\.entry[[:space:]]+[[:alnum:]_]+' instructions.ptx |
     awk '{print $2}' | c++filt | cut -d '(' -f 1 | sort > ptx-entries.txt
 diff -u <(printf '%s\n' fit replay) ptx-entries.txt
+awk '$1 == "STT_FUNC" && $3 == "STO_ENTRY" {print $4}' cubin-symbols.txt |
+    c++filt | cut -d '(' -f 1 | sort > cubin-entries.txt
+diff -u ptx-entries.txt cubin-entries.txt
 readelf -d interval-cuda > dynamic.txt
 if grep -Eiq 'NEEDED.*(nvrtc|cublas|cudnn)' dynamic.txt; then
     echo 'prohibited runtime dependency' >&2
     exit 1
 fi
-sha256sum "${cubins[0]}" interval.sass interval.ptx instructions.ptx sass-opcodes.txt ptx-entries.txt \
-    embedded.ptx embedded-ptx.log extract-elf.log dynamic.txt > DEVICE-IMAGE.sha256
+sha256sum "${cubins[@]}" interval.sass interval.ptx instructions.ptx sass-opcodes.txt ptx-entries.txt \
+    cubin-symbols.txt cubin-entries.txt embedded.ptx embedded-ptx.log extract-elf.log dynamic.txt > DEVICE-IMAGE.sha256
 
 # Complete every frozen TRAIN-only update before any transfer tape is evaluated.
 mkdir repeat
