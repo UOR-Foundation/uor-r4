@@ -15,19 +15,19 @@ def matches:
      complete:all(.[];.correct),
      support_flip:(map(.supported)|unique|length==2),
      different_target:(map(.target)|unique|length==2),
-     pos_wins:count_if(.supported and .correct), false_copies:count_if((.supported|not) and .winner!=null)});
+     pos_wins:count_if(.supported and .correct), false_admissions:count_if((.supported|not) and .winner!=null)});
 ($gold|INDEX(.case_id)) as $truth |
 ([inputs as $d | if $truth[$d.case_id]==null then error("unmapped ID") else
   ["old_framed","expanded_frozen","expanded_fitted"][] as $a | single($a;$d;$truth[$d.case_id]) end]) as $r |
 if ($r|length)!=3*($gold|length) or ($r|map([.arm,.id])|unique|length)!=($r|length) then error("incomplete join") else
 {rows:($r|group_by([.arm,.cohort,.split])|map({arm:.[0].arm,cohort:.[0].cohort,split:.[0].split,
   n:length,positive:count_if(.supported),address_wins:count_if(.supported and .correct),
-  no_read:count_if((.supported|not) and .correct),false_copies:count_if((.supported|not) and .winner!=null),
+  no_read:count_if((.supported|not) and .correct),false_admissions:count_if((.supported|not) and .winner!=null),
   wrong_same_id:count_if(.wrong_same_id)})),
  natural_pairs:($r|map(select(.cohort=="squad"))|matches|group_by([.arm,.split,.delay])|
    map(if all(.[];.support_flip) then
      {arm:.[0].arm,split:.[0].split,delay:.[0].delay,pairs:length,strict:count_if(.complete),
-      positives:(map(.pos_wins)|add),false_copies:(map(.false_copies)|add)} else error("broken paired gold") end)),
+      positives:(map(.pos_wins)|add),false_admissions:(map(.false_admissions)|add)} else error("broken paired gold") end)),
  authored_pairs:($r|map(select(.cohort=="authored"))|matches|group_by([.arm,.split,.support_flip,.different_target])|
    map({arm:.[0].arm,split:.[0].split,support_flip:.[0].support_flip,different_target:.[0].different_target,pairs:length,strict:count_if(.complete)})),
  protected_four:[$r[] | select(.id|test("^protected-c02[1-4]$"))]}
