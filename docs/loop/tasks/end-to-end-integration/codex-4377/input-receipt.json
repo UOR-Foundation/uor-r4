@@ -1,0 +1,20 @@
+{
+  "cases": 32,
+  "correct_reference_release_ids": 32,
+  "exchanged_reference_release_ids": 0,
+  "fixed_copy_and_context_pairs": 16,
+  "full_prompt_bpe_multiset_ties": 16,
+  "independently_verified_two_sentence_sources": 4,
+  "literal_role_bpe_reencoded_rows": 32,
+  "model_executions": 0,
+  "official_train_history_equal_rows": 32,
+  "original_4376_history_equal_rows": 32,
+  "pairs": 16,
+  "prior_members_manifest_sha256": "a5c45c06c632964180d497c2f10be502ed98d867657300c7b58265d2eb942c09",
+  "quac_train_sha256": "ff5cca5a2e4b4d1cb5b5ced68b9fce88394ef6d93117426d6d4baafbcc05c56a",
+  "sealed_members_manifest_sha256": "1a71a7ef404d1ca102f52a4963253e0faf91bc143223b5fc80cebb2627625b89",
+  "sources": 4,
+  "status": "PASS",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "verifier_source_sha256": "1166cf4bfda286d76eb795616574b0f597ca5446dea047bdc2dbf246a54d5714"
+}

@@ -1,0 +1,46 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-fixed-source-instruction-4377/custody.tar.zst",
+  "revision": "ca90b631d5a650058a0a0a6d15e1cf6138467c3e",
+  "sha256": "83636d69fa546ac2a811df7a7301524f629cdf536932fa078d3a6377d0defc51",
+  "bytes": 9688829,
+  "packet_manifest_sha256": "be8f22600e28c84c1dd602d3e767e3718300eb5ec1a595fc97468c3b4c47c069",
+  "verified_members": 656,
+  "forced_restore_verified": true,
+  "forced_restore_verified_utc": "2026-11-28T19:00:49Z",
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4377.xd2RM6yr/custody.t8nu5QDh/custody.tar.zst",
+  "wick_backup_verified": true,
+  "wick_backup_verified_utc": "2026-11-28T19:00:39Z",
+  "frozen_model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+  "frozen_head_sha256": {
+    "aligned": "5ed58584f5b679244d0e0efbcc07816e784e216db726428377efdc429c4e3388",
+    "exchanged": "71e48a9fc81322fae40eb579c6ef13e938eb7df23fa1fa799a7d9e18eaa690c2"
+  },
+  "stage_manifests_sha256": {
+    "frozen": "1a71a7ef404d1ca102f52a4963253e0faf91bc143223b5fc80cebb2627625b89",
+    "frozen/cases": "1bcbc3aac57f34fd1211ac8afed0c1a1167d5a80b38948862c2c1cf8d6f3d980",
+    "device": "bba2126c0b93e52aad089227a7069bc1b6fb55355155433eb5559a17812c29a1",
+    "features": "c32dca4edf884074c8b539dfdb6ff0566ef469e875a26075a8d0f72b0d096475",
+    "scores": "091492b3f18ab2b06a2893f4cdddf6e95441d98311f90461a582f2cbd65f4c4d",
+    "served": "006e5023d9acf9851049fa45a9bbede322b7235a948403fb98c5044c98460a9f",
+    "grades": "f49723058a25d6634395640fd51313c6f2c1b1bf791e396e86d90edf7db12837",
+    "tail": "74b8a99cdc959184e935f98eb61feb938b5d726f03ad3b91a212a1875f9f865a"
+  },
+  "upstream": {
+    "release_action": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-native-release-action-4376/custody.tar.zst",
+      "revision": "b1fcdab6bc1679d02f000992f5abef540d4b9f4e",
+      "sha256": "d6ee826cdce67e2340403039e09bc58e71b81859ca09ee57213855003dd6dc2a",
+      "bytes": 16248820,
+      "packet_manifest_sha256": "ce81fc0d8077d6f79251fc9e90a88f7efe847173658d7171d29de3291735e074"
+    },
+    "checkpoint": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-matched-human-weights-4371/zero/vast-63038841-fit.tar.zst",
+      "revision": "8e7a22fb178932442470f650da5e945d8053f944",
+      "sha256": "14d62961e469ba7e250c637858c35b25694b1631920309e43d529ba9c31fb85d",
+      "bytes": 443659884
+    }
+  }
+}
