@@ -17,6 +17,8 @@ sha256sum --strict -c intake.sha256 > "$attempt/intake.log"
 case "$3" in
     finite)
         test "$#" -eq 3
+        bin/readout gpu-calibration inputs/serving.sm89.cubin inputs/historical.json inputs/base.uorbfy03 \
+            > "$attempt/serving-finite.json" 2> "$attempt/serving.stderr"
         bin/checker finite inputs/original-train.sm89.cubin > "$attempt/finite.json" 2> "$attempt/stderr.log"
         jq -e 'type == "object"' "$attempt/finite.json" > /dev/null
         ;;
