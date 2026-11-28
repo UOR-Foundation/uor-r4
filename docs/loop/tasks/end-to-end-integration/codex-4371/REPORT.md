@@ -37,6 +37,8 @@
 
 [codex] The non-author FIT rejoined the 89-pair tape, verified the two 13-member launch manifests, checked the input corruption refusals and tested collapsed, wrong, early, late and capped replies. The true physical data and CPU client results are bound to the saved endpoint hashes. The evaluator's historical fixture was omitted from launch staging. Its separate same-device postflight was queued before either primary job finished and the original evaluation outputs were preserved. Both device UUIDs matched their primary readouts and both standalone calibration records were byte-identical to the original 128-ID/Q48 receipt. [FIT](FIT.md) · [Release and timing of fixture](GO.md)
 
+[codex] The two training archives each passed forced download and extraction of 233 members. A third independent archive bound the cold client results, physical report hashes, endpoint comparison, decoded regression and supplemental parameter and timing analyses to the two specific endpoint files. It passed forced readback of 1,461 members. To reproduce, download each file at the repository, path and immutable revision recorded in its receipt, verify the outer SHA-256, extract to a fresh directory and check its member manifest. The private raw dialogue stays with the verified archive. [Training restores](evidence/restore-arms.json) · [Independent client restore](evidence/restore-clients.json)
+
 ## Skills used
 
 [codex] The native-space cycle fixed the native integer state, update and serving identities, physical parity checks and restart requirements. The source contrast is computed from the same scores used in the actual election. [Arithmetic](OPENING.md) · [Evaluation recipe](eval/README.md)
