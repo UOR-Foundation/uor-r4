@@ -5,7 +5,7 @@ The committed [aggregate](evidence/aggregate.json) contains counts, widths and e
 On Wick, use the checkout containing this unit, Rust, Cargo, jq and GNU coreutils. The standalone census ran with Rust 1.93.1. Use Rust 1.97.1 for the repository unit tests. The following paths identify the two existing verified restores used for the audit. Choose new output paths.
 
 ```bash
-unit=docs/loop/tasks/written-state-count-model/codex-long-opening
+unit=docs/loop/tasks/written-state-count-model/codex-4346
 runs=/mnt/plexpool/uor-r4-corpus/runs
 source_run="$runs/20261128-codex-directed-relation"
 tokenizer="$runs/20261125-codex-joint-paired-margins/input/tokenizer.json"
