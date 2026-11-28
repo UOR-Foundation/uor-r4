@@ -3593,10 +3593,22 @@ impl PreparedDriver {
         let propose_done = phase_started.elapsed();
         let commit = model.apply_block(&proposal)?;
         let apply_done = phase_started.elapsed();
-        BLOCK_PHASE_MICROS[0].fetch_add(host_done.as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
-        BLOCK_PHASE_MICROS[1].fetch_add((carry_done - host_done).as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
-        BLOCK_PHASE_MICROS[2].fetch_add((propose_done - carry_done).as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
-        BLOCK_PHASE_MICROS[3].fetch_add((apply_done - propose_done).as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
+        BLOCK_PHASE_MICROS[0].fetch_add(
+            host_done.as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[1].fetch_add(
+            (carry_done - host_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[2].fetch_add(
+            (propose_done - carry_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[3].fetch_add(
+            (apply_done - propose_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
         // The device commit must agree with its own record before the cursor
         // moves: a disagreement is a loud refusal, never a silent drift.
         if commit.moves as usize != record.commit_ordinals.len() || commit.joint != record.joint {

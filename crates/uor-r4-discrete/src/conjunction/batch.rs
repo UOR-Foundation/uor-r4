@@ -64,12 +64,15 @@ pub struct Batch<T> {
     pub looked_up: usize,
 }
 
+/// A reader of a batch of prompts, one read per prompt.
+pub type ReadBatch<'r, T> = dyn FnMut(&[&[u32]]) -> Result<Vec<T>> + 'r;
+
 /// Every prompt read by routes, `read` reading a batch of prompts and
 /// `seen` telling what a read holds.
 pub fn routed<T: Clone>(
     asked: &Asked,
     prompts: &[&[u32]],
-    read: &mut dyn FnMut(&[&[u32]]) -> Result<Vec<T>>,
+    read: &mut ReadBatch<'_, T>,
     seen: &dyn Fn(&T) -> Seen<'_>,
 ) -> Result<Batch<T>> {
     let routes = asked.routes();

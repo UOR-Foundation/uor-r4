@@ -231,17 +231,14 @@ fn in_parts<J: Sync, T: Send>(jobs: &[J], work: impl Fn(&[J]) -> T + Sync) -> Ve
     })
 }
 
+/// What [`Asked::walk_free`] calls at each place of a reply.
+type EachPlace<'e> = dyn FnMut(&Place, u32, &[HeldKey], &[Entry], &History) + 'e;
+
 impl Asked {
     /// Every place of a reply with its target, the rows it is written under,
     /// the reads that name the target and the reply so far as the rows see
     /// it, reading `self.rows` and writing nothing.
-    fn walk_free(
-        &self,
-        job: &Job,
-        tokens: &[u32],
-        empty: bool,
-        each: &mut dyn FnMut(&Place, u32, &[HeldKey], &[Entry], &History),
-    ) {
+    fn walk_free(&self, job: &Job, tokens: &[u32], empty: bool, each: &mut EachPlace<'_>) {
         let stand = &*self.stand;
         let mut cursor = None;
         let mut history = History::default();

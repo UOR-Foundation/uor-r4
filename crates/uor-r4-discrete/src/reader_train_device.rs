@@ -547,9 +547,7 @@ pub fn train(
                 .next_power_of_two()
                 .clamp(1 << 12, ROW_SLOTS_MOST);
             if offers.min(places) > row_slots {
-                return Err(invalid(
-                    "the held rows do not fit the largest row table",
-                ));
+                return Err(invalid("the held rows do not fit the largest row table"));
             }
             // The rows are placed twice when the first table is wider than
             // they need: the offers bound the rows from far above, and a row

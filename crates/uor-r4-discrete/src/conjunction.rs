@@ -188,7 +188,7 @@ fn first_primes(count: usize) -> Vec<u32> {
         let prime = primes
             .iter()
             .take_while(|&&p| u64::from(p) * u64::from(p) <= u64::from(candidate))
-            .all(|&p| candidate % p != 0);
+            .all(|&p| !candidate.is_multiple_of(p));
         if prime {
             primes.push(candidate);
         }
@@ -854,18 +854,17 @@ pub const KEY_PAIR_ADDRESS: u8 = 128;
 /// Every mark [`Asked::with_rest_keys`] takes.
 pub const KEYS_ANY: u8 =
     KEYS_ALL | KEY_TAIL_ADDRESS | KEY_STAND | KEY_STAND_ADDRESS | KEY_PAIR | KEY_PAIR_ADDRESS;
+// Every bit of a `u8` is one of these marks, so no `keys` marks one past
+// [`KEYS_ANY`]. A ninth mark would need a wider type and a check for it.
+const _: () = assert!(KEYS_ANY == u8::MAX);
 
-/// Whether `keys` marks at least one key, none past [`KEYS_ANY`], and no key
-/// read two ways.
+/// Whether `keys` marks at least one key and no key read two ways. None can
+/// lie past [`KEYS_ANY`], which holds every bit.
 pub fn keys_allowed(keys: u8) -> bool {
     let tails = KEY_TAIL | KEY_TAIL_ADDRESS;
     let stands = KEY_STAND | KEY_STAND_ADDRESS;
     let pairs = KEY_PAIR | KEY_PAIR_ADDRESS;
-    keys != 0
-        && keys & !KEYS_ANY == 0
-        && keys & tails != tails
-        && keys & stands != stands
-        && keys & pairs != pairs
+    keys != 0 && keys & tails != tails && keys & stands != stands && keys & pairs != pairs
 }
 
 impl Stand {
@@ -1948,12 +1947,16 @@ struct Scanned {
     under: Vec<u32>,
 }
 
+/// By told key, for each kept turn: the told turn it is placed at
+/// (`Some(Some(turn))`), none (`Some(None)`), or never asked (`None`).
+type KeptPlacements = HashMap<Vec<u32>, Vec<Option<Option<usize>>>>;
+
 /// The placements kept beside a reader, by [`Asked::told_key`]: for each
 /// kept turn the told turn it is placed at, or that it was never asked
 /// for. A copy of the reader starts with none.
 #[derive(Debug, Default)]
 struct Placements {
-    kept: std::sync::Mutex<HashMap<Vec<u32>, Vec<Option<Option<usize>>>>>,
+    kept: std::sync::Mutex<KeptPlacements>,
     reads: std::sync::atomic::AtomicU64,
 }
 
@@ -5252,7 +5255,7 @@ mod tests {
             let mut tokens = vec![bos, job];
             tokens.extend(if changed { vec![has, to] } else { vec![is] });
             tokens.extend([v, dot, eos]);
-            tokens.extend(std::iter::repeat(fill).take(filled));
+            tokens.extend(std::iter::repeat_n(fill, filled));
             tokens.extend([eos, what, job, qm, mark, you, grew, v, dot, eos]);
             tokens
         };
@@ -5414,7 +5417,6 @@ mod tests {
     /// token, or where only a token slot names 8, the place is as before.
     #[test]
     fn a_carried_read_goes_on_with_the_run_where_its_next_place_names_the_same_token() {
-        let tokens = [9u32, 5, 6, 8, 1, 5, 6, 8, 2, 5, 6];
         let read = |carry: bool, cursor: Option<usize>, first: Entry| {
             read_held(carry, false, cursor, &[(first, 5)])
         };

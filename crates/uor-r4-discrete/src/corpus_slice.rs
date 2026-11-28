@@ -5,11 +5,7 @@
 use crate::corpus::{sha256, UORT_HEADER_BYTES};
 use crate::{Error, Result};
 use serde_json::{json, Value};
-use std::{
-    fs,
-    io::Read,
-    path::Path,
-};
+use std::{fs, io::Read, path::Path};
 
 /// The most tokens one slice may hold (the loader keeps 4 bytes per token and
 /// 8 per eligible target on the host).
@@ -20,13 +16,17 @@ fn invalid(message: impl Into<String>) -> Error {
 }
 
 fn read_prefix(path: &Path, bytes: u64) -> Result<Vec<u8>> {
-    let file = fs::File::open(path).map_err(|e| invalid(format!("open {}: {e}", path.display())))?;
+    let file =
+        fs::File::open(path).map_err(|e| invalid(format!("open {}: {e}", path.display())))?;
     let mut out = Vec::new();
     file.take(bytes)
         .read_to_end(&mut out)
         .map_err(|e| invalid(format!("read {}: {e}", path.display())))?;
     if out.len() as u64 != bytes {
-        return Err(invalid(format!("{} is shorter than its header says", path.display())));
+        return Err(invalid(format!(
+            "{} is shorter than its header says",
+            path.display()
+        )));
     }
     Ok(out)
 }
@@ -49,21 +49,37 @@ pub fn cut_point(ids: &[u16], total: u64, max_tokens: u64, bos: u16) -> Result<u
 
 /// Writes `<out>/tokens.u16` and `<out>/response_mask.u8` and returns their
 /// pins and counts in the shape of a driver `CorpusSource`.
-pub fn run(tokens: &Path, mask: &Path, max_tokens: u64, bos: u16, split: &str, out: &Path) -> Result<Value> {
+pub fn run(
+    tokens: &Path,
+    mask: &Path,
+    max_tokens: u64,
+    bos: u16,
+    split: &str,
+    out: &Path,
+) -> Result<Value> {
     if !(2..=MAX_SLICE_TOKENS).contains(&max_tokens) {
         return Err(invalid("limit must be 2..=2^30 tokens"));
     }
     let header = read_prefix(tokens, UORT_HEADER_BYTES as u64)?;
-    if &header[..4] != b"UORT" || header[4..8] != 1u32.to_le_bytes() || header[20..].iter().any(|&b| b != 0) {
+    if &header[..4] != b"UORT"
+        || header[4..8] != 1u32.to_le_bytes()
+        || header[20..].iter().any(|&b| b != 0)
+    {
         return Err(invalid("source is not a canonical UORT version1 stream"));
     }
     let mut count = [0u8; 8];
     count.copy_from_slice(&header[8..16]);
     let total = u64::from_le_bytes(count);
-    let physical = fs::metadata(tokens).map_err(|e| invalid(e.to_string()))?.len();
-    let mask_len = fs::metadata(mask).map_err(|e| invalid(e.to_string()))?.len();
+    let physical = fs::metadata(tokens)
+        .map_err(|e| invalid(e.to_string()))?
+        .len();
+    let mask_len = fs::metadata(mask)
+        .map_err(|e| invalid(e.to_string()))?
+        .len();
     if physical != total * 2 + UORT_HEADER_BYTES as u64 || mask_len != total || total < 2 {
-        return Err(invalid("token and mask lengths differ from the header count"));
+        return Err(invalid(
+            "token and mask lengths differ from the header count",
+        ));
     }
     // One token past the limit is read so a record ending exactly at the limit is kept.
     let want = total.min(max_tokens + 1);
@@ -91,7 +107,12 @@ pub fn run(tokens: &Path, mask: &Path, max_tokens: u64, bos: u16, split: &str, o
     if eligible == 0 {
         return Err(invalid("slice has no eligible target"));
     }
-    if out.exists() && fs::read_dir(out).map_err(|e| invalid(e.to_string()))?.next().is_some() {
+    if out.exists()
+        && fs::read_dir(out)
+            .map_err(|e| invalid(e.to_string()))?
+            .next()
+            .is_some()
+    {
         return Err(invalid("output folder must be empty"));
     }
     fs::create_dir_all(out).map_err(|e| invalid(e.to_string()))?;
@@ -133,7 +154,8 @@ mod tests {
     }
 
     fn scratch(name: &str) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("uor-corpus-slice-{name}-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("uor-corpus-slice-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir
@@ -161,8 +183,12 @@ mod tests {
         assert_eq!(report["source"]["expected_payload_tokens"], 7);
         assert_eq!(report["source"]["expected_eligible_targets"], 3);
         assert_eq!(report["records"], 2);
-        let source: crate::corpus::CorpusSource = serde_json::from_value(report["source"].clone()).unwrap();
-        let bos = crate::corpus::BosIdentity { token: "<|bos|>".into(), id: 0 };
+        let source: crate::corpus::CorpusSource =
+            serde_json::from_value(report["source"].clone()).unwrap();
+        let bos = crate::corpus::BosIdentity {
+            token: "<|bos|>".into(),
+            id: 0,
+        };
         let loaded = crate::corpus::PreparedCorpus::load(&source, 16, &bos).unwrap();
         assert_eq!(loaded.eligible_len(), 3);
         assert!(run(&dir.join("t.u16"), &dir.join("m.u8"), 8, 0, "train", &out).is_err());

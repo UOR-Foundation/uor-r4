@@ -682,7 +682,7 @@ fn copies(args: &[String]) -> Result<(), Box<dyn Error>> {
                 earlier_longest_by_length[bucket(run.length)] += 1;
                 turns_back[(turn_of.len() - 1 - run.turn).min(4) - 1] += 1;
                 if every > 0
-                    && replies_with_a_run_of_an_earlier_turn % every == 0
+                    && replies_with_a_run_of_an_earlier_turn.is_multiple_of(every)
                     && examples.len() < most
                 {
                     let [told_start, told_end] = turn_of[run.turn];

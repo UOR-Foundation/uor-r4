@@ -49,8 +49,7 @@ pub use rows_device::{compiled_rows_image_sha256, RowsCounterfactual};
 mod rowsk_device;
 pub use rowsk_device::{
     compiled_rowsk_image_sha256, rowsk_extends_rows_source, score_phase_micros, CoordinateScore,
-    RowsKScoring,
-    MAX_COORDINATE_BLOCK,
+    RowsKScoring, MAX_COORDINATE_BLOCK,
 };
 #[path = "bvgk_device.rs"]
 mod bvgk_device;

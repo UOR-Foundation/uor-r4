@@ -113,8 +113,11 @@ impl Device {
         if !self.binding.address_metric.is_outer() {
             return Ok(scoring);
         }
-        let expected = crate::rowskb_source::generate(super::writer_bucket_device::BUCKET_SOURCE, include_str!("discrete.cu"))
-            .map_err(invalid)?;
+        let expected = crate::rowskb_source::generate(
+            super::writer_bucket_device::BUCKET_SOURCE,
+            include_str!("discrete.cu"),
+        )
+        .map_err(invalid)?;
         if ROWSKB_SOURCE != expected {
             return Err(invalid(
                 "embedded rowskb.cu differs from rowskb_source::generate(bucket.cu)",

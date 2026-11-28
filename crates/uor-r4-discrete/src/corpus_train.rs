@@ -80,7 +80,7 @@ pub fn newest_checkpoint(dir: &Path) -> Result<Option<(u64, PathBuf)>> {
             .filter(|n| n.len() == 9)
             .and_then(|n| n.parse::<u64>().ok());
         if let Some(batches) = batches {
-            if newest.as_ref().map_or(true, |(best, _)| batches > *best) {
+            if newest.as_ref().is_none_or(|(best, _)| batches > *best) {
                 newest = Some((batches, path));
             }
         }
@@ -117,6 +117,7 @@ pub fn next_chunk(completed: u64, remaining: u64, cadences: &[u64]) -> u64 {
 }
 
 /// The per-batch row lists are megabytes per evaluation; the aggregate is kept.
+#[cfg(feature = "cuda")]
 fn without_rows(mut dev: serde_json::Value) -> serde_json::Value {
     if let Some(fields) = dev.as_object_mut() {
         fields.remove("batches");
@@ -133,6 +134,7 @@ fn write_atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     fs::rename(&temp, path).map_err(|e| invalid(e.to_string()))
 }
 
+#[cfg(feature = "cuda")]
 fn append_line(path: &Path, value: &serde_json::Value) -> Result<()> {
     let mut file = fs::OpenOptions::new()
         .create(true)

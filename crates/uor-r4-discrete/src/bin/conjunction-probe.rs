@@ -261,8 +261,8 @@ fn m2_format(args: &[String]) -> Result<(), String> {
             &queries[draw.below(queries.len())],
         );
         let reply = grammar.reply(role, &values[role]);
-        mask.extend(std::iter::repeat(0u8).take(prompt.len()));
-        mask.extend(std::iter::repeat(1u8).take(reply.len()));
+        mask.extend(std::iter::repeat_n(0u8, prompt.len()));
+        mask.extend(std::iter::repeat_n(1u8, reply.len()));
         tokens.extend(prompt);
         tokens.extend(reply);
     }
@@ -2802,7 +2802,7 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
             "gpu_words": format!("{:?}", seen.words),
             "host_empty": format!("{empty:?}"),
             "gpu_empty": format!("{:?}", seen.empty),
-            "gpu_status": seen.status as u32,
+            "gpu_status": seen.status,
         })
     });
     let end = [reader.asked.eos()];

@@ -517,7 +517,8 @@ impl Frames {
     pub fn route_by(&self, prompt: &[u32], table: Option<&super::told::Told>) -> (Vec<u32>, u32) {
         // Each told turn: where it stands, how a frame reads it, and the
         // names it then tells.
-        let mut turns: Vec<(usize, usize, Option<(Vec<u32>, Framed)>, Vec<u32>)> = Vec::new();
+        type ToldTurn = (usize, usize, Option<(Vec<u32>, Framed)>, Vec<u32>);
+        let mut turns: Vec<ToldTurn> = Vec::new();
         // How near the pair stands that names a turn the table reads.
         let mut nears: Vec<Option<super::told::Nearness>> = Vec::new();
         let mut first = 0;
@@ -653,8 +654,9 @@ fn inside(marks: &super::kin::Marks, turn: &[u32]) -> Vec<bool> {
     let lengths = marks.lengths(turn.len(), |place| turn[place]);
     let mut inside = vec![false; turn.len() + 1];
     for (place, &length) in lengths.iter().enumerate() {
-        for cut in place + 1..place + usize::from(length) {
-            inside[cut] = true;
+        let cuts = inside.iter_mut().take(place + usize::from(length));
+        for cut in cuts.skip(place + 1) {
+            *cut = true;
         }
     }
     inside

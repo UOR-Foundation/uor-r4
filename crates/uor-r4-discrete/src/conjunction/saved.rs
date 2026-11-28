@@ -1969,7 +1969,6 @@ mod tests {
     #[test]
     fn each_of_the_other_keys_is_moved_alone_and_the_file_names_which() -> Result<()> {
         use crate::conjunction::trunk_key::Keyed;
-        use crate::conjunction::KEYS_ALL;
         let tables = crate::conjunction::trunk_key::tests::toy(64);
         let mut files: Vec<Vec<u8>> = Vec::new();
         let marks = (1..=crate::conjunction::KEYS_ANY)
