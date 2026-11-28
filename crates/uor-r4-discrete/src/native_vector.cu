@@ -3,6 +3,29 @@
 typedef long long s64;
 typedef unsigned long long u64;
 
+struct IndexDivision {
+    unsigned quotient;
+    unsigned remainder;
+};
+
+// The host admits positive window sizes and at most u32::MAX partial items.
+// Restoring division keeps variable index arithmetic off ptxas's floating
+// reciprocal lowering. For a single window the item is already a remainder.
+__device__ __forceinline__ IndexDivision divide_index(unsigned item, unsigned size) {
+    if (item < size) return {0, item};
+    int shift = __clz(size) - __clz(item);
+    unsigned trial = size << shift;
+    unsigned quotient = 0;
+    for (; shift >= 0; --shift) {
+        if (item >= trial) {
+            item -= trial;
+            quotient |= 1u << shift;
+        }
+        trial >>= 1;
+    }
+    return {quotient, item};
+}
+
 __device__ __forceinline__ u64 product(s64 a, s64 b) {
     return (u64)(a * b);
 }
@@ -200,7 +223,7 @@ extern "C" __global__ void native_q31_first_pick_read(
 ) {
     unsigned item = blockIdx.x * blockDim.x + threadIdx.x;
     if (item >= rows) return;
-    unsigned t = item % time;
+    unsigned t = divide_index(item, time).remainder;
     unsigned first = item - t;
     u64 at = (u64)item * (u64)width;
     for (unsigned l = 0; l < width; ++l) out[at + l] = stream[at + l];
@@ -263,7 +286,7 @@ extern "C" __global__ void native_q31_read_pick_loss(
 ) {
     unsigned item = blockIdx.x * blockDim.x + threadIdx.x;
     if (item >= rows) return;
-    unsigned t = item % time;
+    unsigned t = divide_index(item, time).remainder;
     unsigned first = item - t;
     s64* residual = residuals + (u64)item * 48ull;
     for (unsigned c = 0; c < 48; ++c) residual[c] = 0;
@@ -341,10 +364,12 @@ extern "C" __global__ void native_q31_read_gate_credit_partial(
     u64* partials
 ) {
     u64 item = (u64)blockIdx.x * (u64)blockDim.x + (u64)threadIdx.x;
-    u64 words = 2ull * (u64)width;
+    unsigned words = 2 * width;
     if (item >= words * (u64)windows) return;
-    unsigned window = (unsigned)(item / words);
-    unsigned slot = (unsigned)(item % words);
+    // The host checks this conversion via the partial item count.
+    IndexDivision division = divide_index((unsigned)item, words);
+    unsigned window = division.quotient;
+    unsigned slot = division.remainder;
     bool on_key = slot >= width;
     unsigned word = on_key ? slot - width : slot;
     unsigned j = word / 4;

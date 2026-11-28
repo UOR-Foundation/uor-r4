@@ -1,0 +1,708 @@
+{
+  "schema": "codex-4383-train-score-strata/v1",
+  "roster": {
+    "graded_train_pairs": 2818,
+    "accepted_train_pairs": 371,
+    "accepted_unique_questions": 287,
+    "matched_train_pairs": 123,
+    "scheduled_questions": 246,
+    "unscheduled_questions": 41
+  },
+  "arms": [
+    {
+      "arm": "frozen",
+      "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "read_sha256": "ab25ed8e5d04cfb2e375ef4474d27bfaded5233d6b8d37e02a0ffe7185e9042e",
+      "cases": {
+        "all": {
+          "questions": 287,
+          "correct_original_start": 1,
+          "right_id_wrong_address": 1,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 44
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 243
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 8
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 156
+            },
+            {
+              "value": "before_gold",
+              "count": 122
+            },
+            {
+              "value": "gold_start",
+              "count": 1
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 15
+          }
+        },
+        "scheduled": {
+          "questions": 246,
+          "correct_original_start": 1,
+          "right_id_wrong_address": 1,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 40
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 206
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 7
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 134
+            },
+            {
+              "value": "before_gold",
+              "count": 104
+            },
+            {
+              "value": "gold_start",
+              "count": 1
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 13
+          }
+        },
+        "unscheduled": {
+          "questions": 41,
+          "correct_original_start": 0,
+          "right_id_wrong_address": 0,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 4
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 37
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 1
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 22
+            },
+            {
+              "value": "before_gold",
+              "count": 18
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 2
+          }
+        }
+      },
+      "pairs": {
+        "all": {
+          "pairs": 371,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 190,
+          "changed_original_occurrence": 181,
+          "fixed_prefix_index": 190,
+          "both_picks_inside_passage": 278,
+          "fixed_passage_occurrence": 190
+        },
+        "scheduled_matching": {
+          "pairs": 123,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 59,
+          "changed_original_occurrence": 64,
+          "fixed_prefix_index": 59,
+          "both_picks_inside_passage": 92,
+          "fixed_passage_occurrence": 59
+        },
+        "both_questions_scheduled": {
+          "pairs": 270,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 137,
+          "changed_original_occurrence": 133,
+          "fixed_prefix_index": 137,
+          "both_picks_inside_passage": 198,
+          "fixed_passage_occurrence": 137
+        },
+        "one_question_scheduled": {
+          "pairs": 101,
+          "components": 15,
+          "passages": 41,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 53,
+          "changed_original_occurrence": 48,
+          "fixed_prefix_index": 53,
+          "both_picks_inside_passage": 80,
+          "fixed_passage_occurrence": 53
+        },
+        "neither_question_scheduled": {
+          "pairs": 0,
+          "components": 0,
+          "passages": 0,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 0,
+          "changed_original_occurrence": 0,
+          "fixed_prefix_index": 0,
+          "both_picks_inside_passage": 0,
+          "fixed_passage_occurrence": 0
+        },
+        "same_first_id": {
+          "pairs": 9,
+          "components": 7,
+          "passages": 8,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 7,
+          "changed_original_occurrence": 2,
+          "fixed_prefix_index": 7,
+          "both_picks_inside_passage": 8,
+          "fixed_passage_occurrence": 7
+        },
+        "same_first_id_scheduled_matching": {
+          "pairs": 4,
+          "components": 4,
+          "passages": 4,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 2,
+          "changed_original_occurrence": 2,
+          "fixed_prefix_index": 2,
+          "both_picks_inside_passage": 3,
+          "fixed_passage_occurrence": 2
+        },
+        "different_first_id": {
+          "pairs": 362,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 183,
+          "changed_original_occurrence": 179,
+          "fixed_prefix_index": 183,
+          "both_picks_inside_passage": 270,
+          "fixed_passage_occurrence": 183
+        }
+      }
+    },
+    {
+      "arm": "aligned",
+      "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "read_sha256": "54e38b183bda71539a9b40daeaaa6bcf4eb4b997b011764c04dffdba8512b4b0",
+      "cases": {
+        "all": {
+          "questions": 287,
+          "correct_original_start": 4,
+          "right_id_wrong_address": 1,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 24
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 263
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 11
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 137
+            },
+            {
+              "value": "before_gold",
+              "count": 135
+            },
+            {
+              "value": "gold_start",
+              "count": 4
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 23
+          }
+        },
+        "scheduled": {
+          "questions": 246,
+          "correct_original_start": 4,
+          "right_id_wrong_address": 1,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 21
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 225
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 10
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 119
+            },
+            {
+              "value": "before_gold",
+              "count": 113
+            },
+            {
+              "value": "gold_start",
+              "count": 4
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 19
+          }
+        },
+        "unscheduled": {
+          "questions": 41,
+          "correct_original_start": 0,
+          "right_id_wrong_address": 0,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 3
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 38
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 1
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 18
+            },
+            {
+              "value": "before_gold",
+              "count": 22
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 4
+          }
+        }
+      },
+      "pairs": {
+        "all": {
+          "pairs": 371,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 190,
+          "changed_original_occurrence": 181,
+          "fixed_prefix_index": 190,
+          "both_picks_inside_passage": 316,
+          "fixed_passage_occurrence": 190
+        },
+        "scheduled_matching": {
+          "pairs": 123,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 55,
+          "changed_original_occurrence": 68,
+          "fixed_prefix_index": 55,
+          "both_picks_inside_passage": 107,
+          "fixed_passage_occurrence": 55
+        },
+        "both_questions_scheduled": {
+          "pairs": 270,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 138,
+          "changed_original_occurrence": 132,
+          "fixed_prefix_index": 138,
+          "both_picks_inside_passage": 229,
+          "fixed_passage_occurrence": 138
+        },
+        "one_question_scheduled": {
+          "pairs": 101,
+          "components": 15,
+          "passages": 41,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 52,
+          "changed_original_occurrence": 49,
+          "fixed_prefix_index": 52,
+          "both_picks_inside_passage": 87,
+          "fixed_passage_occurrence": 52
+        },
+        "neither_question_scheduled": {
+          "pairs": 0,
+          "components": 0,
+          "passages": 0,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 0,
+          "changed_original_occurrence": 0,
+          "fixed_prefix_index": 0,
+          "both_picks_inside_passage": 0,
+          "fixed_passage_occurrence": 0
+        },
+        "same_first_id": {
+          "pairs": 9,
+          "components": 7,
+          "passages": 8,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 4,
+          "changed_original_occurrence": 5,
+          "fixed_prefix_index": 4,
+          "both_picks_inside_passage": 7,
+          "fixed_passage_occurrence": 4
+        },
+        "same_first_id_scheduled_matching": {
+          "pairs": 4,
+          "components": 4,
+          "passages": 4,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 1,
+          "changed_original_occurrence": 3,
+          "fixed_prefix_index": 1,
+          "both_picks_inside_passage": 3,
+          "fixed_passage_occurrence": 1
+        },
+        "different_first_id": {
+          "pairs": 362,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 186,
+          "changed_original_occurrence": 176,
+          "fixed_prefix_index": 186,
+          "both_picks_inside_passage": 309,
+          "fixed_passage_occurrence": 186
+        }
+      }
+    },
+    {
+      "arm": "exchanged",
+      "model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "read_sha256": "f652b02bff208ba8cf16fe13242ab52679118d8b8a19921e96638d24d7b568fc",
+      "cases": {
+        "all": {
+          "questions": 287,
+          "correct_original_start": 3,
+          "right_id_wrong_address": 1,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 24
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 263
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 13
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 139
+            },
+            {
+              "value": "before_gold",
+              "count": 132
+            },
+            {
+              "value": "gold_start",
+              "count": 3
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 22
+          }
+        },
+        "scheduled": {
+          "questions": 246,
+          "correct_original_start": 3,
+          "right_id_wrong_address": 1,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 21
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 225
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 12
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 121
+            },
+            {
+              "value": "before_gold",
+              "count": 110
+            },
+            {
+              "value": "gold_start",
+              "count": 3
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 18
+          }
+        },
+        "unscheduled": {
+          "questions": 41,
+          "correct_original_start": 0,
+          "right_id_wrong_address": 0,
+          "selected_role_and_range": [
+            {
+              "value": {
+                "role": "user",
+                "region": "outside_passage"
+              },
+              "count": 3
+            },
+            {
+              "value": {
+                "role": "user",
+                "region": "passage"
+              },
+              "count": 38
+            }
+          ],
+          "selected_relative_to_gold": [
+            {
+              "value": "after_start_inside_gold",
+              "count": 1
+            },
+            {
+              "value": "at_or_after_gold_end",
+              "count": 18
+            },
+            {
+              "value": "before_gold",
+              "count": 22
+            }
+          ],
+          "most_selected_ordinal": {
+            "value": 1,
+            "count": 4
+          }
+        }
+      },
+      "pairs": {
+        "all": {
+          "pairs": 371,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 196,
+          "changed_original_occurrence": 175,
+          "fixed_prefix_index": 196,
+          "both_picks_inside_passage": 315,
+          "fixed_passage_occurrence": 196
+        },
+        "scheduled_matching": {
+          "pairs": 123,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 60,
+          "changed_original_occurrence": 63,
+          "fixed_prefix_index": 60,
+          "both_picks_inside_passage": 107,
+          "fixed_passage_occurrence": 60
+        },
+        "both_questions_scheduled": {
+          "pairs": 270,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 145,
+          "changed_original_occurrence": 125,
+          "fixed_prefix_index": 145,
+          "both_picks_inside_passage": 228,
+          "fixed_passage_occurrence": 145
+        },
+        "one_question_scheduled": {
+          "pairs": 101,
+          "components": 15,
+          "passages": 41,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 51,
+          "changed_original_occurrence": 50,
+          "fixed_prefix_index": 51,
+          "both_picks_inside_passage": 87,
+          "fixed_passage_occurrence": 51
+        },
+        "neither_question_scheduled": {
+          "pairs": 0,
+          "components": 0,
+          "passages": 0,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 0,
+          "changed_original_occurrence": 0,
+          "fixed_prefix_index": 0,
+          "both_picks_inside_passage": 0,
+          "fixed_passage_occurrence": 0
+        },
+        "same_first_id": {
+          "pairs": 9,
+          "components": 7,
+          "passages": 8,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 4,
+          "changed_original_occurrence": 5,
+          "fixed_prefix_index": 4,
+          "both_picks_inside_passage": 7,
+          "fixed_passage_occurrence": 4
+        },
+        "same_first_id_scheduled_matching": {
+          "pairs": 4,
+          "components": 4,
+          "passages": 4,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 1,
+          "changed_original_occurrence": 3,
+          "fixed_prefix_index": 1,
+          "both_picks_inside_passage": 3,
+          "fixed_passage_occurrence": 1
+        },
+        "different_first_id": {
+          "pairs": 362,
+          "components": 18,
+          "passages": 86,
+          "both_own": 0,
+          "both_partner": 0,
+          "fixed_original_occurrence": 192,
+          "changed_original_occurrence": 170,
+          "fixed_prefix_index": 192,
+          "both_picks_inside_passage": 308,
+          "fixed_passage_occurrence": 192
+        }
+      }
+    }
+  ],
+  "aligned_strict_wins_over_both_controls": {
+    "all": 0,
+    "same_first_id": 0,
+    "same_first_id_scheduled_matching": 0
+  }
+}

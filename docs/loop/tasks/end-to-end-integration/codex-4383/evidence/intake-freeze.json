@@ -1,0 +1,41 @@
+{
+  "component_salt": "codex-4383/squad2-train/article-passage-question/v1",
+  "format": "codex-4383-input-freeze-v1",
+  "members": {
+    "components.json": "6a5fc9aea656f8750766760c1c752d97d51c2e43a529dce52d7178ec4530ea6f",
+    "fit-inputs.jsonl": "0760f9f71f15a2b8a641b46f286654c3fbd1438cc439bee62dc9b1e1165882a5",
+    "fit-pairs.jsonl": "62f9dd49798c0a5e0dac13f3a74cb4664bc108f48998622f9f90081a80dc75d8",
+    "internal-reserve-inputs.jsonl": "b2f518c4ab05ed666a62388762d2298a193dd58fdb2c6286887ab4206e667ed5",
+    "internal-reserve-pairs.jsonl": "714291d9b545285e340a0a8850c1c7ea10673d98174daa49c13d2b385a62201a"
+  },
+  "partitions": {
+    "fit": {
+      "all_unordered_question_id_pairs": 2819,
+      "articles": 18,
+      "components": 18,
+      "frozen_different_question_text_pairs": 2818,
+      "identical_question_text_pairs_excluded": 1,
+      "passages": 93,
+      "prior_4329_roster_questions": 186,
+      "prior_4330_fit_questions": 160,
+      "questions": 758,
+      "questions_with_prefix_trim_at_192": 5
+    },
+    "internal_reserve": {
+      "all_unordered_question_id_pairs": 1145,
+      "articles": 7,
+      "components": 7,
+      "frozen_different_question_text_pairs": 1145,
+      "passages": 37,
+      "prior_4329_roster_questions": 74,
+      "prior_4330_fit_questions": 68,
+      "questions": 304,
+      "questions_with_prefix_trim_at_192": 0
+    }
+  },
+  "prior_4329_train_roster_sha256": "5a37a98929535b0a829c7b4bb50146fc7dece1650a652d947dbc2f83456cbe88",
+  "prior_4330_train_fit_sha256": "6ecf447629ee5a4f103b38f3046afc1693f5ed6b37ef893a2d20509392ef9b01",
+  "squad_train_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "window_ids": 192
+}
