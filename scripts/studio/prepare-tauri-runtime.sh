@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-release_root='https://github.com/UOR-Foundation/uor-r4/releases/download/studio-native-runner-v0.1.0'
+release_root='https://github.com/R4-Laboratories/uor-r4/releases/download/studio-native-runner-v0.1.0'
 runtime_home="${UOR_TAURI_RUNTIME_HOME:-$repo_root/src-tauri}"
 binary_name='uor-chat-aarch64-apple-darwin'
 archive_name='studio-local.tar.gz'

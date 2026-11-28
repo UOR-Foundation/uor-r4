@@ -2218,7 +2218,7 @@ dependencies = [
 [[package]]
 name = "uor-addr"
 version = "0.2.0"
-source = "git+https://github.com/UOR-Foundation/uor-addr.git?rev=165b51e3e2113ee5d032730cde709335d4fe9b60#165b51e3e2113ee5d032730cde709335d4fe9b60"
+source = "git+https://github.com/R4-Laboratories/uor-addr.git?rev=165b51e3e2113ee5d032730cde709335d4fe9b60#165b51e3e2113ee5d032730cde709335d4fe9b60"
 dependencies = [
  "ryu",
  "uor-foundation",
@@ -2229,7 +2229,7 @@ dependencies = [
 [[package]]
 name = "uor-foundation"
 version = "0.5.2"
-source = "git+https://github.com/UOR-Foundation/UOR-Framework.git?rev=51c01382200b0179d6640b07e9c8119364ab69a1#51c01382200b0179d6640b07e9c8119364ab69a1"
+source = "git+https://github.com/R4-Laboratories/UOR-Framework.git?rev=51c01382200b0179d6640b07e9c8119364ab69a1#51c01382200b0179d6640b07e9c8119364ab69a1"
 dependencies = [
  "libm",
 ]
@@ -2237,7 +2237,7 @@ dependencies = [
 [[package]]
 name = "uor-foundation-sdk"
 version = "0.5.2"
-source = "git+https://github.com/UOR-Foundation/UOR-Framework.git?rev=51c01382200b0179d6640b07e9c8119364ab69a1#51c01382200b0179d6640b07e9c8119364ab69a1"
+source = "git+https://github.com/R4-Laboratories/UOR-Framework.git?rev=51c01382200b0179d6640b07e9c8119364ab69a1#51c01382200b0179d6640b07e9c8119364ab69a1"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2247,7 +2247,7 @@ dependencies = [
 [[package]]
 name = "uor-foundation-verify"
 version = "0.5.2"
-source = "git+https://github.com/UOR-Foundation/UOR-Framework.git?rev=51c01382200b0179d6640b07e9c8119364ab69a1#51c01382200b0179d6640b07e9c8119364ab69a1"
+source = "git+https://github.com/R4-Laboratories/UOR-Framework.git?rev=51c01382200b0179d6640b07e9c8119364ab69a1#51c01382200b0179d6640b07e9c8119364ab69a1"
 dependencies = [
  "uor-foundation",
 ]
@@ -2465,7 +2465,7 @@ version = "0.1.0"
 dependencies = [
  "blake3",
  "serde",
- "uor-addr 0.2.0 (git+https://github.com/UOR-Foundation/uor-addr.git?rev=165b51e3e2113ee5d032730cde709335d4fe9b60)",
+ "uor-addr 0.2.0 (git+https://github.com/R4-Laboratories/uor-addr.git?rev=165b51e3e2113ee5d032730cde709335d4fe9b60)",
 ]
 
 [[package]]
@@ -2589,7 +2589,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "tracing",
- "uor-addr 0.2.0 (git+https://github.com/UOR-Foundation/uor-addr.git?rev=165b51e3e2113ee5d032730cde709335d4fe9b60)",
+ "uor-addr 0.2.0 (git+https://github.com/R4-Laboratories/uor-addr.git?rev=165b51e3e2113ee5d032730cde709335d4fe9b60)",
  "uor-foundation",
  "uor-foundation-sdk",
  "uor-r4-core",
