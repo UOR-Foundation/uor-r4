@@ -1,0 +1,34 @@
+{
+  "protocol": "uor-matched-human-fit-audit/1",
+  "zero": {
+    "endpoint": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+    "bytes": 30270020,
+    "updates": 89,
+    "labels": 5900,
+    "transitions": 177717,
+    "eligible_pairs": 66,
+    "applied_pairs": 0,
+    "already_satisfied_both_first_wrong": 20,
+    "preupdate_both_first": 0
+  },
+  "paired": {
+    "endpoint": "1aaffb4589501cc1b8a58d6a04a6c7eb40a264d73508240d73d9d1ac7c46cc2e",
+    "bytes": 30270020,
+    "updates": 89,
+    "labels": 5900,
+    "transitions": 177717,
+    "eligible_pairs": 58,
+    "applied_pairs": 58,
+    "already_satisfied_both_first_wrong": 27,
+    "preupdate_both_first": 0
+  },
+  "first_active_update": 2,
+  "first_different_model_update": 2,
+  "first_different_optimizer_or_model_update": 2,
+  "split": "train",
+  "step_receipts_jsonl_sha256": "ede98370a9ae5f3727d19b7e7a5a6a994425aafb8c0eefbf5643cdd8ad1610e1",
+  "source_row_receipts_sha256": "b256b8e577f38e90793292b96a5d240e9eaa0980c08c28831a9ad0228506e584",
+  "zero_final_snapshot_manifest_sha256": "01c86e2f838eef914d3d5a558dd210191958bc484f8dc892300c0e3cea6bd87b",
+  "paired_final_snapshot_manifest_sha256": "676c001adfff77841dffc2b76b51a8fdf8239890c8b5b24ffd4e17e486b8da3e",
+  "comparator_sha256": "8838b43eb3bda4f0495b8769427a1b67f85c557169283c9b90d0995fc8010379"
+}

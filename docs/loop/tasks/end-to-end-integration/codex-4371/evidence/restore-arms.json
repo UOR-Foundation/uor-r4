@@ -1,0 +1,66 @@
+[
+  {
+    "repository": "caseyallard/uor-r4-store",
+    "path": "results/codex/20261128-matched-human-weights-4371/zero/vast-63038841-fit.tar.zst",
+    "revision": "8e7a22fb178932442470f650da5e945d8053f944",
+    "sha256": "14d62961e469ba7e250c637858c35b25694b1631920309e43d529ba9c31fb85d",
+    "bytes": 443659884,
+    "verified_members": 233,
+    "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-matched-human-weights/zero/custody/vast-63038841-BynnYRkd/fit.tar.zst",
+    "wick_backup_verified": true,
+    "forced_restore_verified": true,
+    "attempt": {
+      "arm": "zero",
+      "pod": "vast-63038841",
+      "device_manifest_sha256": "7f7e6d022da59325b38ec99bfccdc1b889d81220977c13080f88832fffe06d97",
+      "verdict": "PASS",
+      "device_exit": 0,
+      "received_from": "received/verified",
+      "scope": "private TRAIN fit and scoped training/evaluation artifacts"
+    },
+    "compute": {
+      "pod": "vast-63038841",
+      "session": "matched-human-weights-zero",
+      "gpu": "4090",
+      "uptime_s": 2938,
+      "usd_per_h": 0.869,
+      "estimated_usd": 0.7092005555555555,
+      "deleted_at": "2026-11-28T16:14:28Z",
+      "job_count": 2,
+      "primary_job_count": 1,
+      "postflight_job_count": 1
+    }
+  },
+  {
+    "repository": "caseyallard/uor-r4-store",
+    "path": "results/codex/20261128-matched-human-weights-4371/paired/vast-63039067-fit.tar.zst",
+    "revision": "26343227fd654b36518c688b5efdb12da803a88e",
+    "sha256": "e8f8deef76d3ca3ba5f8d52bc574490a04e5c6ab4bade09fcc817059cdec65e2",
+    "bytes": 444150203,
+    "verified_members": 233,
+    "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-matched-human-weights/paired/custody/vast-63039067-U7img4xK/fit.tar.zst",
+    "wick_backup_verified": true,
+    "forced_restore_verified": true,
+    "attempt": {
+      "arm": "paired",
+      "pod": "vast-63039067",
+      "device_manifest_sha256": "b408f7cdeb79b3a803eef0b9574f1a80662a9108b9ed204c107347d909829f03",
+      "verdict": "PASS",
+      "device_exit": 0,
+      "received_from": "received/verified",
+      "scope": "private TRAIN fit and scoped training/evaluation artifacts"
+    },
+    "compute": {
+      "pod": "vast-63039067",
+      "session": "matched-human-weights-paired",
+      "gpu": "4090",
+      "uptime_s": 2911,
+      "usd_per_h": 0.869,
+      "estimated_usd": 0.7026830555555555,
+      "deleted_at": "2026-11-28T16:15:00Z",
+      "job_count": 2,
+      "primary_job_count": 1,
+      "postflight_job_count": 1
+    }
+  }
+]

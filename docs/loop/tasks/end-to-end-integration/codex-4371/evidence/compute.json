@@ -1,0 +1,97 @@
+{
+  "zero": {
+    "pod": "vast-63038841",
+    "rate_usd_h": 0.869,
+    "up": "2026-11-28T15:25:26Z",
+    "down": "2026-11-28T16:14:28Z",
+    "provider_seconds": 2938,
+    "estimated_compute_usd": 0.7092005555555555,
+    "start": "2026-11-28T15:26:15Z",
+    "end": "2026-11-28T16:12:53Z",
+    "physical": {
+      "arm": "zero",
+      "artifact_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "cap": 128,
+      "count": 178,
+      "cubin_sha256": "8f5ab22af0074c38c582b17b1f92b5e5dff906b2bb366dccdadb99df7e23c713",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_cc": [
+        8,
+        9
+      ],
+      "gpu_uuid": "673377324b39416013849dd0c4730815",
+      "held_release_sha256": null,
+      "native_scope": "complete emitted trajectory, raw opening carry/shift/hidden/routes/read-slot IDs/coarse/fine; later internal CUDA state not exported",
+      "rows_sha256": "7ef837c8a977925b276aaa0232ba446b83b67c3d34a6f9e229c2d31f722c680e",
+      "schema": "uor-matched-human-physical/1",
+      "split": "train",
+      "step": 3422
+    },
+    "calibration_sha256": "823d2ec6550959b25c9aba3ab6a04bcdaa9ec2af5a29a70f47c4e94a16ecdf49",
+    "calibration_uuid": "673377324b39416013849dd0c4730815",
+    "historical": {
+      "artifact_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+      "batched_greedy_ids_checked": 128,
+      "context_len": 2048,
+      "cubin_sha256": "8f5ab22af0074c38c582b17b1f92b5e5dff906b2bb366dccdadb99df7e23c713",
+      "fixture_sha256": "dcc3019546fd1fe6e272aa71a64d694db2754b946bc82638f64b19671e47d04d",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_cc": [
+        8,
+        9
+      ],
+      "greedy_ids_checked": 128,
+      "historical": "PASS",
+      "q48_masses_checked": 128
+    },
+    "peak_sampled_mib": 942
+  },
+  "paired": {
+    "pod": "vast-63039067",
+    "rate_usd_h": 0.869,
+    "up": "2026-11-28T15:26:25Z",
+    "down": "2026-11-28T16:15:00Z",
+    "provider_seconds": 2911,
+    "estimated_compute_usd": 0.7026830555555555,
+    "start": "2026-11-28T15:27:02Z",
+    "end": "2026-11-28T16:13:27Z",
+    "physical": {
+      "arm": "paired",
+      "artifact_sha256": "1aaffb4589501cc1b8a58d6a04a6c7eb40a264d73508240d73d9d1ac7c46cc2e",
+      "cap": 128,
+      "count": 178,
+      "cubin_sha256": "8f5ab22af0074c38c582b17b1f92b5e5dff906b2bb366dccdadb99df7e23c713",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_cc": [
+        8,
+        9
+      ],
+      "gpu_uuid": "7f5ea8ee82fcdb80cec89bd4e8cc4c08",
+      "held_release_sha256": null,
+      "native_scope": "complete emitted trajectory, raw opening carry/shift/hidden/routes/read-slot IDs/coarse/fine; later internal CUDA state not exported",
+      "rows_sha256": "bf6d1fd00487726cf99574f2571cac410ef6351f2b4d5fa54c5ea3483e776eeb",
+      "schema": "uor-matched-human-physical/1",
+      "split": "train",
+      "step": 3422
+    },
+    "calibration_sha256": "823d2ec6550959b25c9aba3ab6a04bcdaa9ec2af5a29a70f47c4e94a16ecdf49",
+    "calibration_uuid": "7f5ea8ee82fcdb80cec89bd4e8cc4c08",
+    "historical": {
+      "artifact_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+      "batched_greedy_ids_checked": 128,
+      "context_len": 2048,
+      "cubin_sha256": "8f5ab22af0074c38c582b17b1f92b5e5dff906b2bb366dccdadb99df7e23c713",
+      "fixture_sha256": "dcc3019546fd1fe6e272aa71a64d694db2754b946bc82638f64b19671e47d04d",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_cc": [
+        8,
+        9
+      ],
+      "greedy_ids_checked": 128,
+      "historical": "PASS",
+      "q48_masses_checked": 128
+    },
+    "peak_sampled_mib": 942
+  },
+  "estimated_compute_usd": 1.411883611111111
+}

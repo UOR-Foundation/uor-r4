@@ -1,0 +1,16 @@
+{
+  "all_content_ids_somewhere_in_first_user_turn": 161,
+  "all_reply_content_ids_at_annotated_start": 161,
+  "both_sides_first_at_annotated_start": 74,
+  "both_sides_full_content_at_annotated_start": 73,
+  "copyable_rows_with_same_first_two_later_wrong_source": 59,
+  "copyable_rows_with_same_first_wrong_second_source": 108,
+  "first_id_at_annotated_start": 162,
+  "pairs": 89,
+  "rows": 178,
+  "schema": "uor-matched-human-static-source-coverage/1",
+  "unavailable_full_content_by_reason": {
+    "matching_start_different_later_source_id": 1,
+    "source_context_bytes_differ_from_standalone_reply": 16
+  }
+}
