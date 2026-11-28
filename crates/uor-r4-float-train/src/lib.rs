@@ -69,6 +69,12 @@ pub enum FloatTrainError {
     Safetensors(safetensors::SafeTensorError),
 }
 
+impl From<String> for FloatTrainError {
+    fn from(value: String) -> Self {
+        FloatTrainError::Invalid(value)
+    }
+}
+
 impl fmt::Display for FloatTrainError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
