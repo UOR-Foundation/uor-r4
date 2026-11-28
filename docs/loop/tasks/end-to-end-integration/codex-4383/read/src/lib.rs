@@ -334,6 +334,29 @@ impl Batch {
             shift,
         )
     }
+
+    /// Compare each labeled row with the supplied one-based rival ordinal.
+    pub fn train_reference_with_rivals(
+        &self,
+        read: &Q31FirstPickRead,
+        labels: &[Target],
+        margin: u64,
+        shift: u32,
+        rivals: &[u32],
+    ) -> Result<Q31ReadTrainStep> {
+        self.validate_read(read)?;
+        read.train_pick_step_with_rivals(
+            &self.stream,
+            &self.ids,
+            &self.table,
+            self.windows.len(),
+            self.time,
+            &self.targets(labels)?,
+            margin,
+            shift,
+            rivals,
+        )
+    }
 }
 
 #[cfg(feature = "cuda")]

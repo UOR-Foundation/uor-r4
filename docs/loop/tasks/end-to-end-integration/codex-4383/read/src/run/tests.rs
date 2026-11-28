@@ -22,9 +22,15 @@ impl Backend for FiniteReference {
         batch: &Batch,
         read: &Q31FirstPickRead,
         target: Target,
+        rivals: Option<&[u32]>,
     ) -> Result<Q31ReadTrainStep> {
-        Ok(batch.train_reference(read, &[target], MARGIN, STEP_SHIFT)?)
+        train_reference(batch, read, target, rivals)
     }
+}
+
+#[test]
+fn paired_finite_controls_pass_portable_before_physical_release() {
+    partner_finite::check(&FiniteReference).unwrap();
 }
 
 fn snapshot(position: usize, role: &str, token_id: u16, first: [i32; 2]) -> Value {
@@ -103,12 +109,19 @@ fn private_labels_drive_only_the_fixed_fit_and_score_reloads_the_same_gate() {
             .unwrap()
             .as_nanos()
     ));
-    fit(&FiniteReference, fit_input(&captures, &labels), &output).unwrap();
+    fit(
+        &FiniteReference,
+        fit_input(&captures, &labels),
+        &output,
+        RivalPolicy::StrongestWrong,
+    )
+    .unwrap();
     let repeat_output = output.with_extension("repeat");
     fit(
         &FiniteReference,
         fit_input(&captures, &labels),
         &repeat_output,
+        RivalPolicy::StrongestWrong,
     )
     .unwrap();
     for deterministic in [
@@ -144,6 +157,8 @@ fn private_labels_drive_only_the_fixed_fit_and_score_reloads_the_same_gate() {
         assert_eq!(step["side"], ["a", "a", "b", "b"][index % 4]);
         assert_eq!(step["pass"], index / cases.len() + 1);
         assert_eq!(step["pair_id"], ["01", "02"][(index / 4) % 2]);
+        assert!(step.get("target_pick").is_none());
+        assert!(step.get("designated_rival").is_none());
     }
     for case in ["left", "right", "left-two", "right-two"] {
         for arm in ["aligned", "exchanged"] {
@@ -218,6 +233,37 @@ fn private_labels_drive_only_the_fixed_fit_and_score_reloads_the_same_gate() {
     );
     assert_eq!(trace[2]["read_sha256"], manifest.gates.frozen);
     assert!(trace.iter().all(|row| row.get("target").is_none()));
+
+    let partner_output = output.with_extension("partner");
+    fit(
+        &FiniteReference,
+        fit_input(&captures, &labels),
+        &partner_output,
+        RivalPolicy::Partner,
+    )
+    .unwrap();
+    let partner_log = fs::read(partner_output.join("fit-steps.jsonl")).unwrap();
+    let partner_steps = json_lines::<Value>(&partner_log)
+        .collect::<Result<Vec<_>>>()
+        .unwrap();
+    assert_eq!(partner_steps.len(), steps.len());
+    for (partner, stock) in partner_steps.iter().zip(steps) {
+        for key in ["pass", "pair_id", "case_id", "side", "arm", "target"] {
+            assert_eq!(partner[key], stock[key], "{key}");
+        }
+        let target_position = stock["target"]["prefix_index"].as_u64().unwrap();
+        assert_eq!(partner["target_pick"], target_position - 1);
+        assert_eq!(partner["rival_pick"], 4 - target_position);
+        assert_eq!(
+            partner["designated_rival"],
+            json!({"prefix_index":5 - target_position, "token_id":47}),
+        );
+    }
+    let partner_manifest: Manifest =
+        serde_json::from_slice(&fs::read(partner_output.join("fit.json")).unwrap()).unwrap();
+    assert_eq!(partner_manifest.gates.frozen, manifest.gates.frozen);
+    assert_eq!(partner_manifest.fit_trace_sha256, sha256(&partner_log));
+    fs::remove_dir_all(partner_output).unwrap();
     fs::remove_dir_all(output).unwrap();
     fs::remove_dir_all(repeat_output).unwrap();
 }

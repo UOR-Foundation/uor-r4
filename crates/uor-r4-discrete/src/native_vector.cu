@@ -269,14 +269,16 @@ __device__ __forceinline__ s64 sign_word(s64 value) {
     return (value > 0) - (value < 0);
 }
 
-// Kernel C: per row with a target, the rival (nearest other earlier key, a
-// tie to the latest row), the hinge `max(0, d(q, k*) + m - d(q, k_r))` with
+// Kernel C: per row with a target, the designated rival or nearest other
+// earlier key (latest on ties), the hinge `max(0, d(q, k*) + m - d(q, k_r))` with
 // `m >= 1` when the rival is later, as two u64 words, and the three sign
 // residuals (query, target key, rival key), zero when the hinge is zero.
 extern "C" __global__ void native_q31_read_pick_loss(
     const s64* queries,
     const s64* keys,
     const unsigned* targets,
+    const unsigned* designated_rivals,
+    unsigned use_designated,
     unsigned rows,
     unsigned time,
     u64 margin,
@@ -300,16 +302,21 @@ extern "C" __global__ void native_q31_read_pick_loss(
     unsigned best = 0;
     bool found = false;
     u64 best_distance = ~0ull;
-    for (unsigned s = 0; s < t; ++s) {
-        if (s == a) continue;
-        u64 distance = address_distance(query, keys + (u64)(first + s) * 16ull);
-        if (distance <= best_distance) {
-            best_distance = distance;
-            best = s;
-            found = true;
+    if (use_designated) {
+        best = designated_rivals[item] - 1;
+        best_distance = address_distance(query, keys + (u64)(first + best) * 16ull);
+    } else {
+        for (unsigned s = 0; s < t; ++s) {
+            if (s == a) continue;
+            u64 distance = address_distance(query, keys + (u64)(first + s) * 16ull);
+            if (distance <= best_distance) {
+                best_distance = distance;
+                best = s;
+                found = true;
+            }
         }
+        if (!found) return;
     }
-    if (!found) return;
     rivals[item] = best + 1;
     u64 m = best > a && margin == 0 ? 1 : margin;
     const s64* target_key = keys + (u64)(first + a) * 16ull;

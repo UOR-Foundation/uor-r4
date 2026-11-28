@@ -47,7 +47,8 @@ fn opening_device(stock: &str, stock_pin: &str, rank: &str, rank_pin: &str) -> R
     )
 }
 
-fn fit_manifest(path: &Path, pin: &str, stock_pin: &str) -> Result<Manifest> {
+fn fit_manifest(path: &Path, pin: &str, training_image_pin: &str) -> Result<Manifest> {
+    check_pin(training_image_pin)?;
     let fit: Manifest = serde_json::from_slice(&pinned_bytes(path, pin)?)?;
     check_pin(&fit.model_sha256)?;
     check_pin(&fit.tokenizer_sha256)?;
@@ -58,7 +59,7 @@ fn fit_manifest(path: &Path, pin: &str, stock_pin: &str) -> Result<Manifest> {
         || fit.state_convention != STATE_CONVENTION
         || fit.carry_encoding != CARRY_ENCODING
         || fit.candidate_policy != CANDIDATE_POLICY
-        || fit.native_device_image_sha256[2] != stock_pin
+        || fit.native_device_image_sha256[2] != training_image_pin
     {
         return Err("frozen fit does not match the previous carry or stock read contract".into());
     }
@@ -152,11 +153,15 @@ pub fn dispatch() -> Result<()> {
                 &crate::finite::controls(|probe, read| device.replay(probe, read))?,
             )
         }
-        [command, stock, stock_pin, rank, rank_pin, capture, capture_pin, fit, fit_pin, arm]
-            if command == "score" =>
+        [command, stock, stock_pin, rank, rank_pin, capture, capture_pin, fit, fit_pin, arm, extra @ ..]
+            if (command == "score" && extra.is_empty())
+                || (command == "score-reloaded" && extra.len() == 1) =>
         {
+            // A different training image can produce the same lossless gate format.
+            // The scorer still loads only the original registered stock serving image.
+            let training_image_pin = extra.first().unwrap_or(stock_pin);
             let fit_path = Path::new(fit);
-            let fit = fit_manifest(fit_path, fit_pin, stock_pin)?;
+            let fit = fit_manifest(fit_path, fit_pin, training_image_pin)?;
             if fit.capture_sha256 != *capture_pin {
                 return Err("capture SHA-256 differs from the frozen 4383 fit capture".into());
             }
@@ -167,7 +172,7 @@ pub fn dispatch() -> Result<()> {
             score(&device, &captures, &read, &fit, arm)
         }
         _ => Err(
-            "usage: source-rank finite STOCK_CUBIN STOCK_SHA RANK_CUBIN RANK_SHA | score STOCK_CUBIN STOCK_SHA RANK_CUBIN RANK_SHA CAPTURE CAPTURE_SHA FIT_JSON FIT_SHA ARM".into(),
+            "usage: source-rank finite STOCK_CUBIN STOCK_SHA RANK_CUBIN RANK_SHA | score STOCK_CUBIN STOCK_SHA RANK_CUBIN RANK_SHA CAPTURE CAPTURE_SHA FIT_JSON FIT_SHA ARM | score-reloaded <same score arguments> TRAINING_CUBIN_SHA".into(),
         ),
     }
 }

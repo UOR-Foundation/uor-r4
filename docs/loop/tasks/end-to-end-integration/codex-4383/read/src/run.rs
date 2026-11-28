@@ -16,6 +16,8 @@ use crate::protocol::{
     STATE_CONVENTION, STEP_SHIFT, WIDTH,
 };
 
+mod partner_finite;
+
 trait Backend {
     fn image(&self) -> [String; 4];
     fn read(&self, batch: &Batch, read: &Q31FirstPickRead) -> Result<Q31ReadOutput>;
@@ -24,6 +26,7 @@ trait Backend {
         batch: &Batch,
         read: &Q31FirstPickRead,
         target: Target,
+        rivals: Option<&[u32]>,
     ) -> Result<Q31ReadTrainStep>;
 }
 
@@ -57,8 +60,33 @@ impl Backend for Device {
         batch: &Batch,
         read: &Q31FirstPickRead,
         target: Target,
+        rivals: Option<&[u32]>,
     ) -> Result<Q31ReadTrainStep> {
-        Ok(batch.train_device(&self.0, read, &[target], MARGIN, STEP_SHIFT)?)
+        match rivals {
+            Some(rivals) => Ok(batch.train_device_with_rivals(
+                &self.0,
+                read,
+                &[target],
+                MARGIN,
+                STEP_SHIFT,
+                rivals,
+            )?),
+            None => Ok(batch.train_device(&self.0, read, &[target], MARGIN, STEP_SHIFT)?),
+        }
+    }
+}
+
+fn train_reference(
+    batch: &Batch,
+    read: &Q31FirstPickRead,
+    target: Target,
+    rivals: Option<&[u32]>,
+) -> Result<Q31ReadTrainStep> {
+    match rivals {
+        Some(rivals) => {
+            Ok(batch.train_reference_with_rivals(read, &[target], MARGIN, STEP_SHIFT, rivals)?)
+        }
+        None => Ok(batch.train_reference(read, &[target], MARGIN, STEP_SHIFT)?),
     }
 }
 
@@ -150,6 +178,10 @@ struct FitStep<'a> {
     side: &'static str,
     arm: Arm,
     target: Source,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    target_pick: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    designated_rival: Option<Source>,
     gate_before_sha256: String,
     gate_after_sha256: String,
     accepted: bool,
@@ -171,7 +203,18 @@ struct FitTiming<'a> {
     reference_update_ns: u128,
 }
 
-fn fit(backend: &impl Backend, inputs: FitInputs<'_>, output: &Path) -> Result<()> {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum RivalPolicy {
+    StrongestWrong,
+    Partner,
+}
+
+fn fit(
+    backend: &impl Backend,
+    inputs: FitInputs<'_>,
+    output: &Path,
+    policy: RivalPolicy,
+) -> Result<()> {
     let (pairs, batches) = schedule(&inputs)?;
     let initial = batches
         .values()
@@ -203,18 +246,34 @@ fn fit(backend: &impl Backend, inputs: FitInputs<'_>, output: &Path) -> Result<(
                 let batch = batches
                     .get(&case.case_id)
                     .ok_or("matched fit case disappeared")?;
-                for (arm, read, source) in [
-                    (Arm::Aligned, &mut aligned, case.source),
-                    (Arm::Exchanged, &mut exchanged, other.source),
+                for (arm, read, source, alternate) in [
+                    (Arm::Aligned, &mut aligned, case.source, other.source),
+                    (Arm::Exchanged, &mut exchanged, other.source, case.source),
                 ] {
                     let target = Target::Source(source.into());
+                    let designated_rival = (policy == RivalPolicy::Partner).then_some(alternate);
+                    let target_pick = designated_rival
+                        .map(|_| -> Result<u32> {
+                            Ok(*batch
+                                .targets(&[target])?
+                                .last()
+                                .ok_or("missing query target")?)
+                        })
+                        .transpose()?;
+                    let rivals = designated_rival
+                        .map(|source| batch.targets(&[Target::Source(source.into())]))
+                        .transpose()?;
                     let start = Instant::now();
-                    let actual = backend.train(batch, read, target)?;
+                    let actual = backend.train(batch, read, target, rivals.as_deref())?;
                     let device_update_ns = start.elapsed().as_nanos();
                     let start = Instant::now();
-                    let reference = batch.train_reference(read, &[target], MARGIN, STEP_SHIFT)?;
+                    let reference = train_reference(batch, read, target, rivals.as_deref())?;
                     let reference_update_ns = start.elapsed().as_nanos();
-                    if actual != reference {
+                    if actual != reference
+                        || rivals
+                            .as_ref()
+                            .is_some_and(|rivals| actual.rivals != *rivals)
+                    {
                         return Err(
                             format!("physical margin update diverged at {}", case.case_id).into(),
                         );
@@ -243,6 +302,8 @@ fn fit(backend: &impl Backend, inputs: FitInputs<'_>, output: &Path) -> Result<(
                             side,
                             arm,
                             target: source,
+                            target_pick,
+                            designated_rival,
                             gate_before_sha256: sha256(&read.to_bytes()),
                             gate_after_sha256: sha256(&actual.read.to_bytes()),
                             accepted: actual.accepted,
@@ -415,14 +476,32 @@ pub fn dispatch() -> Result<()> {
             io::stdout().lock(),
             &uor_r4_discrete::native_vector_device::compiled_native_vector_image(),
         ),
+        [command] if command == "finite-partner" => {
+            write_row(io::stdout().lock(), &partner_finite::check(&Device::open()?)?)
+        }
         [command, capture, capture_pin, labels, label_pin, model_pin, tokenizer_pin, output]
-            if command == "fit" =>
+            if command == "fit" || command == "fit-partner" =>
         {
             check_pin(model_pin)?;
             check_pin(tokenizer_pin)?;
             let captures = pinned_bytes(Path::new(capture), capture_pin)?;
             let labels = pinned_bytes(Path::new(labels), label_pin)?;
-            fit(&Device::open()?, FitInputs { captures: &captures, labels: &labels, model_pin, tokenizer_pin }, Path::new(output))
+            let policy = if command == "fit-partner" {
+                RivalPolicy::Partner
+            } else {
+                RivalPolicy::StrongestWrong
+            };
+            fit(
+                &Device::open()?,
+                FitInputs {
+                    captures: &captures,
+                    labels: &labels,
+                    model_pin,
+                    tokenizer_pin,
+                },
+                Path::new(output),
+                policy,
+            )
         }
         [command, capture, capture_pin, fit_manifest, manifest_pin, arm] if command == "score" => {
             let arm = Arm::parse(arm)?;
@@ -441,7 +520,7 @@ pub fn dispatch() -> Result<()> {
                 io::stderr().lock(),
             )
         }
-        _ => Err("usage: v3-occurrence-read image | fit CAPTURE CAPTURE_SHA LABELS LABEL_SHA MODEL_SHA TOKENIZER_SHA NEW_DIR | score CAPTURE CAPTURE_SHA FIT_JSON FIT_SHA ARM".into()),
+        _ => Err("usage: v3-occurrence-read image | finite-partner | fit|fit-partner CAPTURE CAPTURE_SHA LABELS LABEL_SHA MODEL_SHA TOKENIZER_SHA NEW_DIR | score CAPTURE CAPTURE_SHA FIT_JSON FIT_SHA ARM".into()),
     }
 }
 

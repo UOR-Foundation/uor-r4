@@ -6,6 +6,8 @@ fn digest_for(arm: Arm) -> String {
         Arm::Frozen => "a",
         Arm::Aligned => "b",
         Arm::Exchanged => "c",
+        Arm::PartnerAligned => "d",
+        Arm::PartnerExchanged => "e",
     }
     .repeat(64)
 }
@@ -268,5 +270,98 @@ fn custody_paths_normalize_one_dot_prefix_and_refuse_duplicate_members() -> Resu
         hash
     );
     assert!(digest_manifest(format!("{hash}  ./a\n{hash}  a\n").as_bytes()).is_err());
+    Ok(())
+}
+
+#[test]
+fn compares_five_arms_against_independent_predictions() -> Result<()> {
+    let combined = || {
+        let (mut data, mut fit, mut expected) = fixture();
+        // Exchange the fixture shapes for the two partner arms so the
+        // policy and label interaction has nonzero signed mass.
+        for (shape, arm) in [
+            (Arm::Exchanged, Arm::PartnerAligned),
+            (Arm::Aligned, Arm::PartnerExchanged),
+        ] {
+            let pin = digest_for(arm);
+            let picks = data
+                .predictions
+                .iter()
+                .filter(|row| row.arm == shape)
+                .cloned()
+                .map(|mut row| {
+                    row.arm = arm;
+                    row.read_sha256 = pin.clone();
+                    row
+                })
+                .collect::<Vec<_>>();
+            let ranks = data
+                .ranks
+                .iter()
+                .filter(|row| row.arm == shape)
+                .cloned()
+                .map(|mut row| {
+                    row.arm = arm;
+                    row.read_sha256 = pin.clone();
+                    row
+                })
+                .collect::<Vec<_>>();
+            expected.prior_top_choices += picks.len();
+            expected.ranked_candidates +=
+                ranks.iter().map(|row| row.candidates.len()).sum::<usize>();
+            data.predictions.extend(picks);
+            data.ranks.extend(ranks);
+            fit.gates.insert(arm, pin);
+        }
+        (data, fit, expected)
+    };
+    let (data, fit, expected) = combined();
+    let (summary, rows) = grade::run(data, &fit, expected)?;
+    assert_eq!(rows.len(), 10);
+    let mut proof = Vec::new();
+    grade::paired_transitions(&rows, &mut proof)?;
+    let proof = lines::<Value>(&proof)?;
+    assert_eq!(proof.len(), 2);
+    assert_eq!(proof[0]["pair_id"], "p");
+    assert_eq!(
+        proof[0]["partner_aligned_vs_stock_aligned"]["strict_both_own"],
+        "lost"
+    );
+    assert_eq!(
+        proof[0]["partner_exchanged_vs_stock_exchanged"]["strict_both_own"],
+        "recovered"
+    );
+    let factorial = &summary["cross_arm"]["all"]["factorial"];
+    assert_eq!(
+        factorial["strict_both_own"]["label_by_policy_interaction_pairs"],
+        -4
+    );
+    assert_eq!(
+        factorial["strict_both_own"]["partner_aligned_vs_stock_aligned"]["lost"],
+        2
+    );
+    assert_eq!(
+        factorial["strict_both_own"]["partner_exchanged_vs_stock_exchanged"]["recovered"],
+        2
+    );
+    assert_eq!(
+        factorial["strict_both_partner"]["partner_aligned_vs_stock_aligned"]["recovered"],
+        2
+    );
+    let (mut data, fit, expected) = combined();
+    let control = data
+        .predictions
+        .iter()
+        .find(|row| row.case_id == "a" && row.arm == Arm::Aligned)
+        .unwrap()
+        .clone();
+    let changed = data
+        .predictions
+        .iter_mut()
+        .find(|row| row.case_id == "a" && row.arm == Arm::PartnerAligned)
+        .unwrap();
+    changed.pick = control.pick;
+    changed.selected = control.selected;
+    assert!(grade::run(data, &fit, expected).is_err());
     Ok(())
 }

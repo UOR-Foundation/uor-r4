@@ -119,3 +119,31 @@ Fit timings go into `fit-timings.jsonl` and score timings go to stderr. They
 measure elapsed calls including CUDA transfers and synchronization or portable
 reload. The finite reproduction checks that two independent fits produce
 byte-identical gate files, fit manifests, step logs and score stdout.
+
+Unit 4385 adds a separately released physical fit using the alternate
+answer occurrence as the rival at every supervised query.
+
+```text
+v3-occurrence-read finite-partner
+v3-occurrence-read fit-partner CAPTURE CAPTURE_SHA LABELS LABEL_SHA MODEL_SHA TOKENIZER_SHA NEW_DIR
+```
+
+Run `finite-partner` under the exclusive CUDA lease before fitting. The
+JSON receipt binds the device image and records both strict switch
+directions, the selected stock third-site rival, the actual designated
+ordinals, exact hinges, gate digests and input refusals. The fixture keeps
+the third site's folded address fixed while changing its largest word.
+The normalized credit changes, although the target and designated rival
+are the same. Portable and physical steps, including cold reads, must
+match on every output word.
+
+Use a distinct output directory for `fit-partner`. It follows the stock
+pair order, pass count, frozen gate, update scale and artifact filenames.
+The step log additionally includes `target_pick` and `designated_rival`,
+the latter an original `{prefix_index,token_id}` address. On aligned
+steps the target is the case's own annotated source and the rival is the
+other answer. Exchanged steps reverse those roles. The existing
+`rival_pick` reports the actual query rival and must match the resolved
+designated address. The stock manifest digest binds the complete step
+log. Use the ordinary `score` command with either fit manifest to replay
+the full candidate field without labels.

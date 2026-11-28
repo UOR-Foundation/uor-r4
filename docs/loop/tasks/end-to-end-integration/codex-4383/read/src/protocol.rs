@@ -190,6 +190,15 @@ pub struct Source {
     token_id: u16,
 }
 
+impl Source {
+    pub const fn new(prefix_index: usize, token_id: u16) -> Self {
+        Self {
+            prefix_index,
+            token_id,
+        }
+    }
+}
+
 impl From<Source> for Address {
     fn from(source: Source) -> Self {
         Self {

@@ -564,8 +564,8 @@ pub fn run(
         require(
             published.get(&key) == Some(&predict),
             format!(
-                "rank prediction differs from published 4383 pick for {}",
-                key.1
+                "rank prediction differs from independent stock score for {} ({:?})",
+                key.1, key.0
             ),
         )?;
         let ordered = checked_ranking(&inputs[&key.1], &predict, &sites)?;
@@ -573,7 +573,7 @@ pub fn run(
         require(ranks.insert(key, ordered).is_none(), "duplicate rank row")?;
     }
     require(
-        published.len() == wanted.len() * ARMS.len() && published.keys().eq(ranks.keys()),
+        published.len() == wanted.len() * fit.gates.len() && published.keys().eq(ranks.keys()),
         "prior top-pick denominator did not reproduce",
     )?;
 
@@ -601,7 +601,7 @@ pub fn run(
         )?;
         check_source(a_input, b_truth)?;
         check_source(b_input, a_truth)?;
-        for arm in ARMS {
+        for &arm in fit.gates.keys() {
             let sides = [
                 side(a_input, &ranks[&(arm, a.clone())], a_truth, b_truth)?,
                 side(b_input, &ranks[&(arm, b.clone())], b_truth, a_truth)?,
@@ -647,8 +647,10 @@ pub fn run(
         measured == expected,
         format!("rank roster mismatch: expected {expected:?}, measured {measured:?}"),
     )?;
-    let by_arm: BTreeMap<_, _> = ARMS
-        .into_iter()
+    let by_arm: BTreeMap<_, _> = fit
+        .gates
+        .keys()
+        .copied()
         .map(|arm| {
             (
                 arm,
@@ -673,7 +675,7 @@ pub fn run(
             },
         }))
     }).collect();
-    let cross_arm: BTreeMap<_, _> = SCOPES
+    let mut cross_arm: BTreeMap<_, _> = SCOPES
         .into_iter()
         .map(|scope| {
             (
@@ -686,8 +688,111 @@ pub fn run(
             )
         })
         .collect();
+    if by_arm.contains_key(&Arm::PartnerAligned) {
+        for scope in SCOPES {
+            let changes = |test: fn(&PairRank) -> bool| comparisons(&by_arm, scope, test);
+            cross_arm.get_mut(scope).ok_or("missing comparison scope")?["factorial"] = json!({
+                "strict_both_own": changes(PairRank::strict_own),
+                "strict_both_partner": changes(|row| row.strict_two_site == "both_partner"),
+                "strict_static": changes(|row| row.strict_two_site.starts_with("static_at_")),
+                "native_both_own": changes(PairRank::native_own),
+                "global_both_own": changes(PairRank::global_own),
+            });
+        }
+    }
     Ok((
         json!({"measured": measured, "arms": arms, "cross_arm": cross_arm}),
         details,
     ))
+}
+
+fn comparisons(
+    rows: &BTreeMap<Arm, Vec<&PairRank>>,
+    scope: &str,
+    test: fn(&PairRank) -> bool,
+) -> Value {
+    let winners = |arm| {
+        rows[&arm]
+            .iter()
+            .copied()
+            .filter(|row| row.in_scope(scope) && test(row))
+            .map(|row| row.pair_id.as_str())
+            .collect::<BTreeSet<_>>()
+    };
+    #[derive(Serialize)]
+    struct Change {
+        recovered: usize,
+        lost: usize,
+        retained: usize,
+    }
+    impl Change {
+        fn net(&self) -> i64 {
+            self.recovered as i64 - self.lost as i64
+        }
+    }
+    let changes = |treatment, control| {
+        let after = winners(treatment);
+        let before = winners(control);
+        Change {
+            recovered: after.difference(&before).count(),
+            lost: before.difference(&after).count(),
+            retained: before.intersection(&after).count(),
+        }
+    };
+    use Arm::*;
+    let policy_aligned = changes(PartnerAligned, Aligned);
+    let policy_exchanged = changes(PartnerExchanged, Exchanged);
+    json!({
+        "label_by_policy_interaction_pairs": policy_aligned.net() - policy_exchanged.net(),
+        "partner_aligned_vs_stock_aligned": policy_aligned,
+        "partner_exchanged_vs_stock_exchanged": policy_exchanged,
+        "partner_aligned_vs_partner_exchanged": changes(PartnerAligned, PartnerExchanged),
+        "stock_aligned_vs_stock_exchanged": changes(Aligned, Exchanged),
+        "partner_aligned_vs_frozen": changes(PartnerAligned, Frozen),
+        "partner_exchanged_vs_frozen": changes(PartnerExchanged, Frozen),
+    })
+}
+
+pub fn paired_transitions(rows: &[PairRank], mut output: impl Write) -> Result<()> {
+    let mut by_pair = BTreeMap::<&str, BTreeMap<Arm, &PairRank>>::new();
+    for row in rows {
+        by_pair
+            .entry(&row.pair_id)
+            .or_default()
+            .insert(row.arm, row);
+    }
+    let state = |after, before| match (after, before) {
+        (true, true) => "retained",
+        (true, false) => "recovered",
+        (false, true) => "lost",
+        (false, false) => "neither",
+    };
+    for (pair_id, arms) in by_pair {
+        let change = |treatment, control| -> Result<Value> {
+            let treatment: &PairRank = arms.get(&treatment).ok_or("missing treatment pair")?;
+            let control: &PairRank = arms.get(&control).ok_or("missing control pair")?;
+            Ok(json!({
+                "strict_before": control.strict_two_site,
+                "strict_after": treatment.strict_two_site,
+                "strict_both_own": state(treatment.strict_own(), control.strict_own()),
+                "native_both_own": state(treatment.native_own(), control.native_own()),
+                "global_both_own": state(treatment.global_own(), control.global_own()),
+            }))
+        };
+        use Arm::*;
+        serde_json::to_writer(
+            &mut output,
+            &json!({
+                "pair_id": pair_id,
+                "partner_aligned_vs_stock_aligned": change(PartnerAligned, Aligned)?,
+                "partner_exchanged_vs_stock_exchanged": change(PartnerExchanged, Exchanged)?,
+                "partner_aligned_vs_partner_exchanged": change(PartnerAligned, PartnerExchanged)?,
+                "partner_aligned_vs_frozen": change(PartnerAligned, Frozen)?,
+                "partner_exchanged_vs_frozen": change(PartnerExchanged, Frozen)?,
+            }),
+        )?;
+        output.write_all(b"\n")?;
+    }
+    output.flush()?;
+    Ok(())
 }
