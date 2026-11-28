@@ -64,13 +64,15 @@ claude-446's closed inventory; this REPORT is claude-447's. [claude]
 - Five tuple reads (`.0` and `.1` after a call or an index) that earlier commits of this PR added to
   `conjunction-probe.rs`, a `conjunction.rs` test and two `saved.rs` tests are now destructuring
   bindings, so the D32 presence check passes. They were not caught until `loop pr-check --local` ran
-  on the landing head. No behaviour changes. [claude]
+  on the landing head. The first rewrite dropped the probe's NO_FORM short-circuit (the same
+  counts, more host work); the final-head review found it and `92bdcef3539d` restores it, so no
+  behaviour changes. [claude]
 - **No milestone number is changed by claude-447.** The PR's change to `docs/harness/milestones.json`
   (M2 headline 512, fresh 96, `base_artifact` the D11 artifact `604fcd03…a7e4dd`) is claude-443's,
   under its decision card and reviews. [claude]
 
-Size of the whole PR against `main` at `67b224ffe5ab`: 41 code files (+26,587, -68), 25 Markdown
-files (+16,068), 11 JSON files (+321, -4), 4 TOML files (+39), 2 other (+48); 394 commits. The ORDER
+Size of the whole PR against `main` at `67b224ffe5ab`: 41 code files (+26,589, -68), 25 Markdown
+files (+16,072), 11 JSON files (+321, -4), 4 TOML files (+39), 2 other (+48); 396 commits. The ORDER
 gave no size estimate, so there is no ratio to report. [claude]
 
 ## Measurements
@@ -91,24 +93,26 @@ on GPU and host; the train took 3,531 ms of kernel time at four passes (single t
 
 ## Checks run at the head
 
-Code head `37a19598cad7`; the commit after it changes only this REPORT. [claude]
+Code head `92bdcef3539d`; the commit after it changes only this REPORT. [claude]
 
 - Laptop, host, at `37a19598cad7`: `cargo test -p uor-r4-discrete --lib` gives 575 passed, 1 failed,
   1 ignored (214 s), the same as at `3bdb973a128e`; the failure is the older guard test named above.
-  `cargo check -p uor-r4-discrete --bins` exits 0.
-- Laptop, stub nvcc, at `37a19598cad7`: `cargo check -p uor-r4-discrete --features cuda --lib --bins
-  --tests` exits 0. At `3bdb973a128e`: `cargo check -p uor-r4-integer --features reader-serving
-  --all-targets` exits 0; the commit after it changes no line that crate builds. The only warnings
-  are four old dead-code warnings in `uor-r4-core`, which this PR does not touch.
+  `92bdcef3539d` changes only the probe binary, which that suite does not build.
+- Laptop, at `92bdcef3539d`: `cargo check -p uor-r4-discrete --bins` exits 0, and with stub nvcc
+  `cargo check -p uor-r4-discrete --features cuda --lib --bins --tests` exits 0. At `3bdb973a128e`:
+  `cargo check -p uor-r4-integer --features reader-serving --all-targets` exits 0; the commits after
+  it change no line that crate builds. The only warnings are four old dead-code warnings in
+  `uor-r4-core`, which this PR does not touch.
 - rustfmt is clean on every Rust file this PR changes. clippy, host and stub CUDA: four
   `too_many_arguments` on PR lines, reported and not suppressed (`main` has 13 in this crate).
 - wick's RTX 4090 at `2065c8406f38` (real nvcc, compute_89): `cargo test -p uor-r4-discrete --lib
   --features cuda` gives 609 passed, 1 failed (the same guard test), 24 ignored (GPU tests that need
-  other labs' fixtures or settings). The two code commits after it change host code in `saved.rs`, a
-  JSON text, and tuple reads in tests and the probe. The reader's GPU train and read have no library tests: their equality with the host
-  rests on the 26 Nov order-free runs and the sheeted reads, which ran before the landing commits
-  and were not run again after them. Those commits change no kernel; they reformat two device host
-  files and rewrite host lines clippy flagged, which the host suite covers.
+  other labs' fixtures or settings). The code commits after it change host code in `saved.rs`, a
+  JSON text, and tuple reads in tests and the probe. The reader's GPU train and read have no
+  library tests: their equality with the host rests on the 26 Nov order-free runs and the sheeted
+  reads, which ran before the landing commits and were not run again after them. Those commits
+  change no kernel; they reformat two device host files and rewrite host lines clippy flagged,
+  which the host suite covers.
 - Review: sixteen fresh-context reviewers of this lab read the code M2's count rests on (the saved
   reader, the D11 carrier, the GPU train and read) in slices at `2065c8406f38` and `3bdb973a128e`.
   They found no rule breach. Two bounds they found are fixed above; the rest were checked and need
