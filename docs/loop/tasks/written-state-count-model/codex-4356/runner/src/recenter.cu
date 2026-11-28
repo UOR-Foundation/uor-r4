@@ -347,3 +347,43 @@ extern "C" __global__ void centered_election_fit(
         fit_centered<true>(n, order, targets, features, masses, roots, mode, map, center_enabled != 0, output_weights, visits, weights, offsets, slots, radii, rescanned);
     }
 }
+
+// Capture original addresses and priors for an independent constraint proof.
+// The host derives inequalities from these observations after a TRAIN gate miss.
+struct AddressObservation {
+    uint64_t prior;
+    uint32_t gold;
+    uint32_t rival;
+};
+static_assert(sizeof(AddressObservation) == 16);
+
+__device__ static uint32_t pack_observed_slots(const uint32_t slots[4]) {
+    uint32_t word = 0;
+    for (uint32_t bank = 0; bank < 4; ++bank) {
+        word |= (slots[bank] - 64 * bank) << (6 * bank);
+    }
+    return word;
+}
+
+extern "C" __global__ void lexical_observe_constraints(
+    const uint16_t* targets,
+    const Feature* features,
+    const uint64_t* masses,
+    const uint32_t* trunk,
+    const AddressMap* map,
+    uint32_t first,
+    AddressObservation* output
+) {
+    const uint32_t row = first + blockIdx.x;
+    const uint32_t* roots = trunk + ROOT_OFFSET;
+    uint32_t g[4];
+    matched_addresses(features[row], roots, 0, map, targets[row], g);
+    const uint32_t packed_gold = pack_observed_slots(g);
+    for (uint32_t token = 1 + threadIdx.x; token < VOCAB; token += blockDim.x) {
+        uint32_t r[4];
+        matched_addresses(features[row], roots, 0, map, token, r);
+        const uint64_t source = static_cast<uint64_t>(row) * (VOCAB - 1) + token - 1;
+        const uint64_t dest = static_cast<uint64_t>(blockIdx.x) * (VOCAB - 1) + token - 1;
+        output[dest] = AddressObservation{masses[source], packed_gold, pack_observed_slots(r)};
+    }
+}
