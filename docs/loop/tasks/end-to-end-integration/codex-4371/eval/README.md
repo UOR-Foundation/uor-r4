@@ -26,3 +26,5 @@ matched-human-eval compare ZERO_HELD_GPU_DIR ZERO_REPORT_SHA PAIRED_HELD_GPU_DIR
 ```
 
 Release does not tune gains or change denominators. Held input verification preserves the original role sequence and checks a unique positive passage span, both original stored token arrays and all original assistant closures. Keep tapes, role arrays, targets, traces and raw outputs private.
+
+The optional `weight_delta` binary inventories the on-disk signed parameters in two matched snapshots. It opens the registered step-3333 parent, checks the supplied SHA-256 and native step of each arm, and requires the same configuration and token permutation and coverage of all 15,130,880 parameter words. Run `weight_delta PARENT ZERO ZERO_SHA PAIRED PAIRED_SHA STEP`. Supply hashes from independently verified snapshot receipts. A parameter difference locates a change in stored weights. Its effect on replies is measured separately through the ordinary client.
