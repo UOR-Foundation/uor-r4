@@ -11,7 +11,7 @@
 
 /// SHA-256 over the driver sources, in `driver_source_sha256`'s `include_bytes!` order.
 pub const DRIVER_SOURCE_SHA256: &str =
-    "2abaee1a20819253f1c90bb0d830271921995a216af8d94afdd899c8c501e790";
+    "d80ab32524b9a5974efd6f090d98b63045c20d92fffe61bf359ca8267e4e7dab";
 
 #[cfg(test)]
 mod tests {

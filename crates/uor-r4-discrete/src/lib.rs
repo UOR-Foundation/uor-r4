@@ -15,8 +15,12 @@ pub mod bvgk_source;
 pub mod carrier;
 pub mod carrier_arms;
 pub mod carrier_fresh;
+pub mod conjunction;
 pub mod controller;
 pub mod corpus;
+pub mod corpus_overlap;
+pub mod corpus_slice;
+pub mod corpus_train;
 pub mod coverage_census;
 #[cfg(all(test, feature = "cuda"))]
 mod cpu_oracle_parity;
@@ -70,8 +74,13 @@ mod pick_read_cuda;
 pub mod position_mechanism;
 pub mod proposal_timing;
 pub mod q4_import;
+#[cfg(feature = "cuda")]
+pub mod reader_read_device;
+#[cfg(feature = "cuda")]
+pub mod reader_train_device;
 pub mod rows_source;
 pub mod rowsk_source;
+pub mod rowskb_source;
 pub mod s3_state_rows;
 pub mod snapshot;
 pub mod stage_t;
