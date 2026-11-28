@@ -1,0 +1,183 @@
+{
+  "admitted_sides": 178,
+  "artifact_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+  "candidate_pairs": 89,
+  "candidate_sides": 178,
+  "causal_transitions": 177717,
+  "distinct_components": 178,
+  "excluded_pilot_pairs": [
+    33,
+    120
+  ],
+  "excluded_same_group_pairs": [
+    5,
+    50,
+    63,
+    69,
+    71,
+    73,
+    79,
+    80,
+    81,
+    118
+  ],
+  "failed_pairs": 0,
+  "failed_sides": 0,
+  "failure_categories": {},
+  "groups_sha256": "7ddae53177ccbb16e46059973a8d454abd713ac022da8f4cfd6148d4f6aa5f71",
+  "individually_passing_sides": 178,
+  "input_quac_train_sha256": "ff5cca5a2e4b4d1cb5b5ced68b9fce88394ef6d93117426d6d4baafbcc05c56a",
+  "literal_family_pairs_descending": [
+    [
+      "6784959631e5529dae214ceab69682872e69437a2110738a84558ba2cc9c83ad",
+      73
+    ],
+    [
+      "c510497b15f59af7f016ae48ee865658efac9bb069aaa149972698908613b1c0",
+      2
+    ],
+    [
+      "078010dc3e9ad5448fbd1ca942409bb4b7d69a3efebeb0b595be068575a4843a",
+      1
+    ],
+    [
+      "2c97f6c38a34c22c83225f776d8425cc02540210fb021fa01b13e803e67d38dd",
+      1
+    ],
+    [
+      "54f886005f00921d4c29647bc2498fdcf454fc0d7e1c22a905d8e3d840f88b6b",
+      1
+    ],
+    [
+      "6422c3e3530f0dc5f4d37bcf72345d24d59d342b8352e03bdb2999d58833aa81",
+      1
+    ],
+    [
+      "70dfd94e8f453dbce16ce9484aee8800ac2ac7e09fcfd1865494e7e76bb28cb5",
+      1
+    ],
+    [
+      "7486e4484ae469dede61606557bed44375fded7cbe3abcc23515df4c93d451ad",
+      1
+    ],
+    [
+      "7f25b1e0adae19bbb06a849afed761ff751a28c281ebd2acff578fdac2285658",
+      1
+    ],
+    [
+      "97d1c2c31662923e0c496b73a063856f854f2ee33ae8b681f6bb789530b359d1",
+      1
+    ],
+    [
+      "9d798353148d565fceeb9f24ae24223dd5b8569eff31b93481bb9830f4054319",
+      1
+    ],
+    [
+      "b19cde09f53532c3880dfe0527a2d46f73530eca121879633105a2b573ce9be5",
+      1
+    ],
+    [
+      "ca82c5ce2de3bbd9a9801f14b5708ce45c82ad28b15472c841a5a65c99f34f6c",
+      1
+    ],
+    [
+      "e7cbe0cc6e96440d63abd3e35be94cd9bcec4e68df1474c6310369e007283987",
+      1
+    ],
+    [
+      "e7f706bf0f1c05b7e8398254c7b372e726cae6228d99290ad89f8260c18fdb25",
+      1
+    ],
+    [
+      "f11927073144701d344939ceb6bbe45e0df30909a508c6c7ac7d9cc950df88a0",
+      1
+    ]
+  ],
+  "literal_question_families": 16,
+  "mask_sha256": "ae4d79e63ceabecc9a1c3f0c3161bfa4c76effe3925281dc54fff3f9bf80877d",
+  "normalized_family_pairs_descending": [
+    [
+      "f0de1f2eeed23770b62c6cc90a11cdefd6c42bd427443a20dc8e4c394f714693",
+      73
+    ],
+    [
+      "cf27aa67b6f8776897e2da189941e98ae5f9ef3801340a1ccee32c8589040840",
+      2
+    ],
+    [
+      "052e911f0d84ff79fe18d4a1e03ae1f3e9389d2b80df075b9debe02fd7dfa1be",
+      1
+    ],
+    [
+      "11037e2033fa11a943e7298f1ff2e11631116409ea7735f4fffebe1a40e4f8fa",
+      1
+    ],
+    [
+      "3f81b48d6d324cdbd6ff84104608203a50fadda12a9a937bd9eff678f157a818",
+      1
+    ],
+    [
+      "50c680fe32a586052460b00322d46d9101667c802c07faaa6215107be0171c7c",
+      1
+    ],
+    [
+      "583af8c15ca80c9aab1f17e1c08760f05d9d6918a8b6581340b18c95da8427b7",
+      1
+    ],
+    [
+      "64efe9b9faee7be2e80fcd42592e450480eb5bef20dfc4fefbf5aa156656022e",
+      1
+    ],
+    [
+      "70d60ebbd3f92c5e942d749405bbb3d41475ab4f805146b4b67f4695760a9bea",
+      1
+    ],
+    [
+      "79812e6fb219a42137a5cf03d85104c56429686291358c1f17c7be1374bd8497",
+      1
+    ],
+    [
+      "888c0819393fe02e6c15f7e0260e46dd52af2a400586e392630aaf061276a072",
+      1
+    ],
+    [
+      "9c2a72d2b728959de94e22fba7feb625c0348200fe5afa71918d2bf17513942d",
+      1
+    ],
+    [
+      "b5ffd14b10e208cfdcb528cccc374f62f1f24eff255aecf309f9fae197845dab",
+      1
+    ],
+    [
+      "c22cf0242b2e247394f80821449d718edf8aff05a30571d53db6afddeaeffaf1",
+      1
+    ],
+    [
+      "cd3f91e65df8c9dce3ab3e93f373d1b6946430a7f929f662d08c124a30de077e",
+      1
+    ],
+    [
+      "db03bef7c1da68abce54b77292c93c97ae9296a8e7a1344929ada373484b3095",
+      1
+    ]
+  ],
+  "normalized_question_families": 16,
+  "original_roster_sha256": "a268cd3fed9f327b3f7c1a105a3341b0a08513d1328ab72d5e3ec44d0896bbd7",
+  "passing_pairs": 89,
+  "projection_sha256": "cab5232118d118a6618779dc051342a17a3fa585527b4581184efcae0336386e",
+  "role_protocol": "blake3:4c9778ead027688600d2211e50cbfae98ac15f932a0827c01ec2389c521fef27",
+  "schema": "uor-distinct-group-train-source-rejoin/1",
+  "scope": "archived TRAIN only",
+  "sequence_ids": 177895,
+  "supervised_ids_including_eos": 5900,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "tokens_u16le_sha256": "d8fe7e7527948b4c92de9f12ff54ece8a43a86488165e3921de6382d48604ed6",
+  "turn_counts_by_admitted_side": {
+    "3": 81,
+    "4": 51,
+    "5": 35,
+    "6": 8,
+    "7": 3
+  },
+  "verdict": "PASS"
+}
