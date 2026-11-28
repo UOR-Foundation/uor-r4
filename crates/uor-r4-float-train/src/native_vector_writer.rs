@@ -844,6 +844,13 @@ impl NativeVectorWriter {
             // members has a mean that is far from every one of them, so the centroid ranks the cell
             // containing the answer too low; the best member is what the ranking will actually use.
             let per_cell = WRITER_PROBES.with(std::cell::Cell::get).clamp(1, self.slots);
+            // The same detach the candidate path does: this branch reads the table once per cell
+            // chunk, so under eval a graph through the table keeps every chunk alive (32 of them).
+            let table = if WRITER_DETACHED.with(std::cell::Cell::get) {
+                self.table.detach()
+            } else {
+                self.table.clone()
+            };
             let rows = query.dim(0)?;
             let cols = self.ids.narrow(1, 0, per_cell)?;
             let ok = self.valid.narrow(1, 0, per_cell)?;
@@ -855,7 +862,7 @@ impl NativeVectorWriter {
                 let n = 8.min(CELLS - start);
                 let ids = cols.narrow(0, start, n)?.flatten_all()?;
                 let valid = ok.narrow(0, start, n)?.flatten_all()?;
-                let vectors = self.table.index_select(&ids, 0)?.reshape((1, n * per_cell, self.spec.width))?;
+                let vectors = table.index_select(&ids, 0)?.reshape((1, n * per_cell, self.spec.width))?;
                 let score = query
                     .unsqueeze(1)?
                     .broadcast_sub(&vectors)?
