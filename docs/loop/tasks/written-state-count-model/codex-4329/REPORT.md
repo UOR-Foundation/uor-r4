@@ -22,9 +22,9 @@ Of the 39 reviewed positive addresses, 38 ask for a field in a filename, and one
 
 **Actual client behavior.** On Wick the balanced artifact replayed five exposed natural first turns under native generation, authenticated copy and occurrence-disabled generation (15 replies). The inventory answer begins with IDs 223, 25, 24 (space and the digits of 76). The authenticated client rejected its framing and emitted 13 as token one. The tagged episode answer begins 223, 22, 24, 1 (space, the digits of 46, EOS). That client instead copied 1255 from prompt position 14 at token one; the requested first digit is at position 52. Disabling the reader on that example produced the actual space and then another space instead of ID 22. The ordinary one-shot copy action is already consumed after the first step. All three arms completed 0/5 references exactly. Three references exceed the registered cap of 12; the two shorter ones also failed. [Fitted input identities and diagnostic scope](replay/FIT.md) · [Actual commits and first errors](evidence/donor-replay.json)
 
-**Usable supervision.** From SQuAD 2.0 we prepared unmodified paragraphs and questions in paired, single-paragraph user messages. Each pair contains a verified positive answer span and an officially impossible question with its own plausible, incorrect source in the same paragraph. The tapes preserve both original coordinates and full annotated lexical IDs. They are designed for source selection. A legitimate NoRead decision does not specify a uniquely correct conversational reply. [Dataset source and license](https://rajpurkar.github.io/SQuAD-explorer/) · [Build, exclusions and limitations](supply/README.md)
+**Usable supervision.** From SQuAD 2.0 we prepared unmodified paragraphs and questions in paired, single-paragraph user messages. Each pair contains a published positive annotation whose source bytes and address reproduce, and a question the dataset marks impossible with a plausible span in the same paragraph. Semantic spot checks found answerable questions among these official NoRead labels. The tapes preserve both original coordinates and full annotated lexical IDs. They are designed for source selection. A legitimate NoRead decision does not specify a uniquely correct conversational reply. [Dataset source and license](https://rajpurkar.github.io/SQuAD-explorer/) · [Build, exclusions and limitations](supply/README.md)
 
-| Genuine QA pairs | Articles | Positive first ID is immediate | Positive needs space first | Same first original address as incorrect plausible source |
+| Published QA pairs | Articles | Positive first ID is immediate | Positive needs space first | Same first original address as annotated plausible source |
 |---|---:|---:|---:|---:|
 | TRAIN, 130 | 25 | 114 | 16 | 96 |
 | Article-disjoint reserve, 200 | 29 | 170 | 30 | 176 |
@@ -42,10 +42,12 @@ The native-space-cycle protocol governed original integer position identity, rol
 
 ## Still open
 
-The immediate fit now has positive and genuine negative inputs. It requires the same role-bounded candidate operator in fitting and ordinary serving, protection of the four earlier duplicate-address cases, and a separate causal test for after-space sources. [Next unit](PICKUP.md)
+The immediate fit has annotation-based candidates and controlled authored negatives. Independently adjudicate both sides of the natural pairs and reseal accepted pairs before using them as verified supervision. It requires the same role-bounded candidate operator in fitting and ordinary serving, protection of the four earlier duplicate-address cases, and a separate causal test for after-space sources. [Next unit](PICKUP.md)
 
 ## Plain summary
 
 The current donor alone gives misleading opening labels. There is enough verified material for a bounded comparison of source selection and abstention. The existing writer still fails on the natural examples even before it can use their verified source.
 
 A revision-pinned cold download reconstructed all 13 reproducible outputs byte for byte. The 65 packaged members and the separate manifest of 33 private Wick files were verified. [Restore and archive identity](RESTORE.md)
+
+**Correction after cold restoration.** An independent reader found published-label errors in TRAIN, article reserve and published DEV, including a reserve pair whose questions reverse the applicable entity. The 710-row mechanical verification establishes agreement with the published record. It does not measure question answerability. The sealed packet remains reproducible under its original annotations. [Question IDs and disposition](evidence/label-review.md)

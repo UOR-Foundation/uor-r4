@@ -1,6 +1,6 @@
 # Natural whole-turn source and NoRead candidates
 
-SQuAD 2.0 supplies human-authored extractive questions and adversarial questions marked impossible. The positive label is a verified original source occurrence. Every NoRead label comes from an official impossible question with an empty gold list and an exact annotated plausible distractor inside the retained passage. The model-facing user message preserves the full source paragraph and question, joined by one space, in the normal protocol-2 user role. The original text and IDs are in the Wick packet. [Published source and license](https://rajpurkar.github.io/SQuAD-explorer/)
+SQuAD 2.0 supplies human-authored extractive questions and adversarial questions marked impossible. The original address of the published positive annotation was verified mechanically. The dataset answerability labels have known semantic errors in all three splits; see the later adjudication note linked below. Every NoRead label comes from an official impossible question with an empty gold list and an exact annotated plausible distractor inside the retained passage. The model-facing user message preserves the full source paragraph and question, joined by one space, in the normal protocol-2 user role. The original text and IDs are in the Wick packet. [Published source and license](https://rajpurkar.github.io/SQuAD-explorer/)
 
 | Split | Paired paragraphs | Source articles | Same first original position | Same full annotated span | Immediate positive opening | After one space ID 223 | Complete word at immediate opening |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -33,3 +33,5 @@ target/release/whole-turn-supervision "$RUNS" "$SUPPLY/supply-inputs" "$SUPPLY/s
 ```
 
 Each `*-prompts.jsonl` row holds `case_id` and raw `prompt`. The matching private `*-truth.jsonl` row holds the official question ID, source article and paragraph, reciprocal pair ID, whole-user token bounds, exact prefix and original char/byte ranges. `gold_source` is null for impossible cases. `plausible_only` stores the exact distractor, including the diagnostic reply encoding, for impossible cases. `response_lexical_offset` measures distinct leading space IDs. `response_ids` follows canonical protocol-2 answer encoding before terminal EOS.
+
+A later reader inspected the passage and question meaning and found erroneous published labels. Use the [adjudication note](../evidence/label-review.md) with both the archived tapes and the revision-pinned preparation recipe.
