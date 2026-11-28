@@ -25,7 +25,7 @@
 
 [codex] Under the full geometric policy in the final epoch, 3,837 and 3,855 row visits made updates. Across each epoch, those updates changed individual words 38,801 and 39,021 times, with total absolute i16 displacements of 364,382,388 and 365,701,550. The target-only policy could not force a win on 3,769 and 3,775 admissions from its current words. On the original TRAIN ordinal 0, the full update moved the correct ID 93 from rank 737 to 1 and from 311 to 1. It later fell to rank 166 behind ID 166 at seed 435300 and to rank 335 behind ID 686 at seed 435301. [First-token trace](evidence/sentinel.json)
 
-[codex] A post-run inspection of the 104 reachable words found 93 and 91 at −32,768 in the two full geometric checkpoints. Neither checkpoint had a word at +32,767. Target-only instead put 62 and 60 at +32,767 and none at the lower limit. Each full-policy bank had between 33,194 and 55,789 integer steps of unused range beyond the spread between its smallest and largest active word. Those counts establish one-sided saturation. They leave open the respective contributions of saturation and conflicting prompts. [Bank limits](evidence/rails.json) · [Active ranges](evidence/bank-ranges.json)
+[codex] A post-run inspection of the 104 reachable words found 93 and 91 at −32,768 in the two full geometric checkpoints. Neither checkpoint had a word at +32,767. Target-only instead put 62 and 60 at +32,767 and none at the lower limit. Each full geometric bank had between 33,194 and 55,789 integer steps of unused range beyond the spread between its smallest and largest active word. Those counts establish one-sided saturation. They leave open the respective contributions of saturation and conflicting prompts. [Bank limits](evidence/rails.json) · [Active ranges](evidence/bank-ranges.json)
 
 ## Checks run at the head
 
@@ -43,4 +43,4 @@
 
 ## Plain summary
 
-[codex] The writer can serve a correction that puts the right token first. The training update can now make that correction on every individually attainable opening. The shared weights lose nearly all those corrections as other prompts train. The next test can distinguish an integer-range problem from a more fundamental conflict over which words the prompts share.
+[codex] The ordinary client reproduced the saved first-token elections. During training the update put the correct token first on every individually attainable opening. The shared weights lose nearly all those corrections as other prompts train. The next test can distinguish an integer-range problem from a more fundamental conflict over which words the prompts share.
