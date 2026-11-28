@@ -4,7 +4,7 @@
 
 Prepare independent table bytes from this revision with `rustc --edition=2021 table-bytes.rs -o table-bytes` then `./table-bytes PATH/TO/crates/uor-r4-integer/src/discrete_d11.rs FRESH_TABLES.bin`. Expected SHA256 is c2bb35194bc60bfdb2cfaead0e1dfd39bebe61af9c546097508c81a90a0ec741. The public runner directory also contains the captured immutable C++ initializer for this geometry. The author and independent reviewer verified every entry against the Rust table.
 
-From the restored packet, these host commands check recorded physical results. Set P to the absolute restored packet path and SCRATCH to the verified constraint directory. The last command reads the three witness TSVs in baseline, product, unary order.
+From the restored packet, these host commands check recorded physical results. Set P to the absolute restored packet path and SCRATCH to the verified constraint directory. Integer tuple bounds in the raw receipt use the native 2^32 Q48 word increment. Its real-valued column relaxes that increment. The last command reads the three witness TSVs in baseline, product, unary order.
 
 ```sh
 "$P/recount/recount" "$P/protected.tsv" "$P/attempt01/protected-raw.tsv" "$P/census/native-tables.bin"
