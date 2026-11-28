@@ -11492,3 +11492,131 @@ Next:
   Those fit rule 2's step: home openings that all end in 315, so place 2 is
   read from a place. A sheet could carry both changes only as two arms,
   each against `var`.
+
+## 315 between the opening and the reply: plan and expectations (2026-11-27)
+
+After the owner's "Plan that sheet", the answer to "Plan the sheet for a
+variety TRAIN where 315 stands between the opening and the reply?" (the
+other choice was "Plan both arms"). So this is one arm against `var`.
+Following row 179. The sheet is
+[m2-train-variety-315-between-2026-11-27.md](../../../../harness/prep/m2-train-variety-315-between-2026-11-27.md).
+Written and committed before any run on wick.
+
+The question. On all 54 lost home rows, `var`'s answering row ranks the
+narrow pointer first with no wrong read (row 179), and those rows are the
+ones where 315 stands again after the asked opening (row 177). `var`'s
+TRAIN never puts 315 in a value. Does a TRAIN that does give the narrow
+pointer wrong reads, put `Copy` or the wide pointer first, and win the rows
+back?
+
+What the code says (`conjunction-probe.rs`, `m2_format`, 185–298):
+- Each case draws, per role, a value of 1 + `below(12)` ids, each
+  `pool[below(pool.len())]`: uniform by pool place (246–248). The opening,
+  the order of the told turns, the asked role and the question follow.
+- Each `below` call takes the next word of one splitmix64 sequence,
+  whatever its bound. The number of calls a case makes does not depend on
+  the pool. So with a longer pool, each case's value lengths, openings,
+  turn order, asked role and question come out as `var`'s. Only the value
+  ids differ: the same word taken mod 2,464 instead of 2,443.
+- The variety pool holds 2,443 distinct ids and no 315. Replacing entries
+  would keep every other value id but take the replaced ids out of TRAIN's
+  values. So the change appends.
+
+The one change: 21 more pool entries, each 315 (`v315-grammar.jq`).
+- 21 is the whole number nearest to the bar panels' share of 315: 72 of
+  8,424 value ids (24 of 4,104 on `m2-reply512`, 24 of 2,160 on each third
+  panel). That gives 21 of 2,464 places, 0.85%. The rate is tuned to the
+  bar panels, and the sheet says so.
+- Expected from the draw (arithmetic): a value holds 315 about 5.3% of the
+  time over lengths 1 to 12. A home-asked case has 315 between the opening
+  and the reply about 8% of the time: in its home value, or in the job
+  value told after it.
+- So the answering rows' 206 to 276 cases would give 16 to 22 wrong reads,
+  where 2 or 3 put a slot with no wrong read first. That holds only if
+  those cases reach the same rows.
+- Not known: whether `Copy` and the wide pointer also meet wrong reads.
+
+Checked on wick through pipes before this plan (nothing written but the
+staged files):
+- The 315 grammar hashes to fba07bc0c35b. `v315-check.jq` gives `ok`
+  true: pool 2,464, 21 added, all 315; 18 home openings, 10 ending in 315.
+- `won.jq` gives the laptop's outputs on the hand-built rows, and the known
+  answers on `var1`'s reads. With `var` as the arm: 18 lost home rows on
+  each bar panel, 0 won. With `ctl` as the arm: 18 won, 0 new losses.
+- Its recount from reply ids equals the printed counts (488, 492, 492;
+  `ctl` 512).
+- The 315 stream itself, drawn once by v106 in a wick temp folder outside
+  the run folder, then removed:
+  - its mask equals the variety stream's byte for byte, with the same
+    1,685,334 tokens;
+  - 387,898 places differ, all value ids, and 3,376 of them are now 315;
+  - 315 holds 25,489 places there, against 22,113 in the variety stream.
+  - About 3,324 was expected: about 19.5 value places a case (two told
+    values and the reply's copy of the asked one), times 20,000, times
+    21/2,464.
+  - The run draws the stream again and prints the same comparison.
+
+Fitness read 1 (fresh context, same lab, not the author): FIT WITH NOTES,
+no blocker. Its four notes are written into the sheet:
+- a failed read is logged and does not stop the run;
+- `var`'s count in PASS and Cost is the one read again;
+- the reply repeats the asked value;
+- the UORT header is 64 bytes.
+The skeleton finding and step 5's printed comparison came after the read,
+and the sheet records that. My pre-run review passed (sheet).
+
+Guesses (written before the run):
+1. Instrument: `PINS OK inputs`, `RECIPE OK base` and `var`, `PINS OK
+   grammar`, `FIXTURES OK`.
+2. `var` read again gives `var1`'s reply ids on all fifteen panels.
+3. `v315`'s GPU-written file equals its host file and is the same on a
+   second run; every read is `equal`.
+4. The run's 315 stream equals the temp draw: `MASK SAME AS var`, 387,898
+   places differing, 3,376 of them 315. This is checked, not guessed.
+5. `v315` gives 0 on the four swapped and untold panels.
+6. `v315` wins back 9, 15 and 15. Those are all the lost rows where row
+   179 found `Copy` naming the wanted id, and none of the others: PASS.
+7. The 15 rows with no read slot naming the wanted id (9, 3, 3) stay lost.
+8. No cost: blind same, both stated and both s panels within 16 of `var`.
+9. At most 4 new losses on each bar panel.
+10. q and qs within 16 of `var`.
+
+Rules (the sheet's bar):
+1. **Valid run:**
+   - every OK line above;
+   - the host save exiting 0;
+   - the GPU train exiting 0 with its four parity flags true;
+   - every read `equal`;
+   - `ok` true on the three `won` lines.
+   A parity failure is Not PASS and a finding for the kernel tests. A tool
+   stop gives no count.
+2. **Control first.** `var` read again should give `var1`'s counts. A
+   difference is reported first, and the counts read again are used.
+3. **Cost** (outranks any gain), either of:
+   - `v315` more than 16 under `var` on `m2-reply512`, blind or third same,
+     s or stated;
+   - `v315` above 0 on any swapped or untold panel.
+4. **PASS:** no cost, and on `m2-reply512`, third same and third stated:
+   - won back at least 6, 10 and 10, which is two-thirds of 9, 15 and 15;
+   - the count at least `var`'s plus the same number.
+5. **Partial:** neither cost nor PASS, and won back summed over the three
+   is at least 13, a third of the 39.
+6. **None:** otherwise. Its cause comes from `v315`'s saved slot traces,
+   read on the host:
+   - if the narrow pointer still holds no wrong read in the answering row
+     of more than half of the 54, the change did not reach the rows, which
+     is a finding of the draw (L-007);
+   - otherwise it reached them and did not win them back, for this
+     configuration.
+7. **Reported only:** the q and qs counts, new losses, other wins, the 315
+   counts and the traces.
+
+Next, by outcome (the sheet's stop rule):
+- **PASS:** a sheet for the other step (home openings that do not all end
+  in 315), as its own arm against `var`, and a second draw of the 315
+  stream before any wider claim.
+- **Partial:** a host read of the traces.
+- **None:** the cause read.
+- **Cost:** a trace of the new losses.
+
+No milestone number changes.
