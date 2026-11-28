@@ -8,7 +8,7 @@ use crate::{
 use cudarc::driver::Ptx;
 use serde_json::json;
 use sha2::{Digest, Sha256};
-use std::{fs, path::Path};
+use std::{fs, io::Write, path::Path};
 use uor_r4_native_vector::{
     butterfly_rotor::loss_and_grad_64,
     butterfly_rotor_v3::{rmsnorm_forward_fast_q15, ButterflyV3Model},
@@ -242,12 +242,10 @@ fn checkpoint(
     engine.download_into(&mut saved, &mut moments)?;
     saved.step = STEP;
     let bytes = saved.to_bytes();
-    ensure(
-        ButterflyV3Model::from_bytes(&bytes)? == saved,
-        "checkpoint reload mismatch",
-    )?;
+    let parsed = ButterflyV3Model::from_bytes(&bytes)?;
+    ensure(parsed == saved, "checkpoint reload mismatch")?;
     let state = FlatV3AdamWBuffers::pack(&saved, &moments);
-    Ok((saved, state, bytes))
+    Ok((parsed, state, bytes))
 }
 
 fn forward_equal(engine: &CudaV3ButterflyEngine, base: &[i32], other: &[i32]) -> Result<usize> {
@@ -294,7 +292,200 @@ fn observe_attempt<'engine>(
     attempt
 }
 
-pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Result<()> {
+const STORED_ARMS: [(&str, &str); 2] = [
+    (
+        "zero.uorbfy03",
+        "1cfd72048fab4a613d575bd5bb1eeb8be4bf1318ef37c2edfd2bb23534e4f1e8",
+    ),
+    (
+        "active.uorbfy03",
+        "03668ee3c50df38ff1875069e861e386753580dbdf80865ce719f7da748f259c",
+    ),
+];
+const FIRST_RECEIPT: &str = include_str!("../../evidence/finite.json");
+
+fn first_receipt() -> Result<serde_json::Value> {
+    ensure(
+        sha(FIRST_RECEIPT.as_bytes())
+            == "5e5539f72098c12ede23f27d2a6f0b6c2cf561d35c5ee4bba1da73aa887d9451",
+        "first physical receipt digest mismatch",
+    )?;
+    Ok(serde_json::from_str(FIRST_RECEIPT)?)
+}
+
+fn write_export(dir: &Path, zero: &[u8], active: &[u8]) -> Result<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+        fs::DirBuilder::new().mode(0o700).create(dir)?;
+        for ((name, _), bytes) in STORED_ARMS.iter().zip([zero, active]) {
+            let mut file = fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
+                .open(dir.join(name))?;
+            file.write_all(bytes)?;
+            file.sync_all()?;
+        }
+    }
+    #[cfg(not(unix))]
+    return Err("checkpoint export requires a Unix private directory".into());
+    Ok(())
+}
+
+fn open_export(dir: &Path) -> Result<[ButterflyV3Model; 2]> {
+    let mut models = Vec::with_capacity(2);
+    for (name, expected) in STORED_ARMS {
+        let bytes = fs::read(dir.join(name))?;
+        let actual = sha(&bytes);
+        observe(
+            "stored_checkpoint",
+            json!({"file":name,"bytes":bytes.len(),"sha256":actual,"first_sha256":expected}),
+        );
+        ensure(
+            actual == expected,
+            "stored checkpoint differs from first physical run",
+        )?;
+        let parsed = ButterflyV3Model::from_bytes(&bytes)?;
+        ensure(
+            parsed.step == STEP && parsed.to_bytes() == bytes,
+            "stored checkpoint roundtrip refused",
+        )?;
+        models.push(parsed);
+    }
+    models
+        .try_into()
+        .map_err(|_| "expected exactly two stored checkpoints".into())
+}
+
+fn new_engine(model: &ButterflyV3Model) -> std::result::Result<CudaV3ButterflyEngine, String> {
+    CudaV3ButterflyEngine::new(model, &model.new_adamw_state(), 2, STRIDE - 1)
+}
+
+fn reload(
+    saved: &ButterflyV3Model,
+    tokens: &Tape,
+    groups: [usize; 2],
+) -> Result<(i64, Vec<serde_json::Value>)> {
+    let mut reloaded = new_engine(saved)?;
+    ensure(
+        reloaded.ctx.name()? == "NVIDIA GeForce RTX 4090"
+            && reloaded.ctx.compute_capability()? == (8, 9),
+        "stored readback requires a physical RTX 4090 SM89",
+    )?;
+    strongest(saved, &mut reloaded, tokens)?;
+    let workspace = reloaded.stream.clone_dtoh(&reloaded.d_act_ws)?;
+    let (witness, _, choices) = prepass(saved, &reloaded, tokens, groups, &workspace)?;
+    Ok((delta(&witness), choices))
+}
+
+fn verify_recorded(
+    zero: &(i64, Vec<serde_json::Value>),
+    active: &(i64, Vec<serde_json::Value>),
+) -> Result<()> {
+    let first = first_receipt()?;
+    ensure(
+        first["delta_reloaded_zero"] == zero.0
+            && first["delta_reloaded_active"] == active.0
+            && first["opening_reloaded_zero"] == json!(zero.1)
+            && first["opening_reloaded_active"] == json!(active.1),
+        "post-deserialization choices or reciprocal gaps differ from first physical run",
+    )
+}
+
+const ROLE_PREFIX: [u16; 13] = [0, 55, 2728, 28, 318, 2301, 16, 201, 35, 560, 652, 714, 28];
+
+fn ordinary_role_readback(models: [&ButterflyV3Model; 2]) -> Result<serde_json::Value> {
+    let raw_prefix = ROLE_PREFIX
+        .iter()
+        .flat_map(|id| id.to_le_bytes())
+        .collect::<Vec<_>>();
+    let prefix_sha = sha(&raw_prefix);
+    ensure(
+        prefix_sha == "e7f8b69d59bf78904b3236f530e4bfab9826176bec9069f4e5cccf23534ed90d",
+        "ordinary role prefix pin mismatch",
+    )?;
+    let mut query = ROLE_PREFIX.to_vec();
+    query.push(1); // EOS marks the read position. Its target mass is unused.
+    let mut mask = vec![0; query.len()];
+    mask[ROLE_PREFIX.len()] = 1;
+    let mut arms = Vec::with_capacity(2);
+    for ((checkpoint, digest), model) in STORED_ARMS.iter().zip(models) {
+        let engine = new_engine(model)?;
+        ensure(
+            engine.ctx.name()? == "NVIDIA GeForce RTX 4090"
+                && engine.ctx.compute_capability()? == (8, 9),
+            "ordinary role readback requires a physical RTX 4090 SM89",
+        )?;
+        let (_, greedy) =
+            engine.eval_records(&query, &mask, &[0], &[u32::try_from(query.len())?], false)?;
+        let gpu_id = *greedy
+            .get(ROLE_PREFIX.len())
+            .ok_or("missing physical role opening")?;
+        let mut state = model.new_session();
+        for token in &ROLE_PREFIX[..ROLE_PREFIX.len() - 1] {
+            model.step(*token, &mut state)?;
+        }
+        let step = model.step(ROLE_PREFIX[ROLE_PREFIX.len() - 1], &mut state)?;
+        let witness = json!({
+            "file":checkpoint, "checkpoint_sha256":digest, "gpu_emitted_id":gpu_id,
+            "emitted_id":step.greedy_token, "elected_group":step.greedy_coarse,
+            "elected_fine_slot":step.greedy_fine, "prefix_ids":ROLE_PREFIX,
+            "prefix_u16le_sha256":prefix_sha, "max_new_tokens":1,
+        });
+        observe("ordinary_role_opening", witness.clone());
+        ensure(
+            gpu_id == step.greedy_token,
+            "ordinary role prefix writer parity refused",
+        )?;
+        arms.push(witness);
+    }
+    Ok(json!(arms))
+}
+
+pub(crate) fn verify_export(parent: &Path, export: &Path) -> Result<()> {
+    ensure(
+        std::env::var("CUDA_DISABLE_PTX_JIT").as_deref() == Ok("1"),
+        "CUDA_DISABLE_PTX_JIT=1 required",
+    )?;
+    let bytes = fs::read(parent)?;
+    ensure(sha(&bytes) == PARENT, "fixture parent SHA mismatch")?;
+    let model = ButterflyV3Model::from_bytes(&bytes)?;
+    let groups = groups(&model)?;
+    let tape = tape(&model, groups)?;
+    let [zero, active] = open_export(export)?;
+    let ordinary = ordinary_role_readback([&zero, &active])?;
+    let zero = reload(&zero, &tape, groups)?;
+    let active = reload(&active, &tape, groups)?;
+    observe(
+        "separate_process_readback",
+        json!({
+            "delta_zero":zero.0, "delta_active":active.0, "choices_zero":zero.1, "choices_active":active.1,
+        }),
+    );
+    verify_recorded(&zero, &active)?;
+    println!(
+        "{}",
+        json!({
+            "protocol":"uor-guarded-paired-opening-export-readback/1",
+            "verdict":"PASS", "delta_zero":zero.0, "delta_active":active.0,
+            "choices_zero":zero.1, "choices_active":active.1,
+            "checkpoint_sha256":STORED_ARMS, "ordinary_role_readback":ordinary,
+        })
+    );
+    Ok(())
+}
+
+pub(crate) fn run(
+    parent: &Path,
+    paired_cubin: &Path,
+    paired_sha: &str,
+    export: Option<&Path>,
+) -> Result<()> {
+    if let Some(dir) = export {
+        ensure(!dir.exists(), "export directory already exists")?;
+        first_receipt()?;
+    }
     ensure(
         std::env::var("CUDA_DISABLE_PTX_JIT").as_deref() == Ok("1"),
         "CUDA_DISABLE_PTX_JIT=1 required",
@@ -331,11 +522,8 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
             "active_gain_q15": GAIN, "saturation_gain_q15": LIMIT,
         }),
     );
-    let engine = |model: &ButterflyV3Model| {
-        CudaV3ButterflyEngine::new(model, &model.new_adamw_state(), 2, STRIDE - 1)
-    };
-    let mut prior = engine(&model)?;
-    let mut test = engine(&model)?;
+    let mut prior = new_engine(&model)?;
+    let mut test = new_engine(&model)?;
     let uuid = |engine: &CudaV3ButterflyEngine| -> Result<String> {
         Ok(hex::encode(engine.ctx.uuid()?.bytes.map(|x| x as u8)))
     };
@@ -442,7 +630,7 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
 
     let swapped = [groups[1], groups[0]];
     let inactive_tape = tape(&model, swapped)?;
-    let mut inactive_prior = engine(&model)?;
+    let mut inactive_prior = new_engine(&model)?;
     let (inactive_exposure, inactive_rival) =
         strongest(&model, &mut inactive_prior, &inactive_tape)?;
     let inactive_ws = inactive_prior.stream.clone_dtoh(&inactive_prior.d_act_ws)?;
@@ -536,7 +724,7 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         "zero-gain optimizer state or full checkpoint mismatch",
     )?;
 
-    let mut active_engine = engine(&model)?;
+    let mut active_engine = new_engine(&model)?;
     // CUDA functions and device allocations belong to one context. Resolve a
     // fresh function from the same byte-pinned cubin in this engine's context.
     let active_cubin = fs::read(paired_cubin)?;
@@ -595,15 +783,17 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         "active full checkpoint did not change",
     )?;
 
-    let reload = |saved: &ButterflyV3Model| -> Result<_> {
-        let mut reloaded = engine(saved)?;
-        strongest(saved, &mut reloaded, &tokens)?;
-        let workspace = reloaded.stream.clone_dtoh(&reloaded.d_act_ws)?;
-        let (witness, _, choices) = prepass(saved, &reloaded, &tokens, groups, &workspace)?;
-        Ok((delta(&witness), choices))
+    let (zero_model, active_model) = if let Some(dir) = export {
+        write_export(dir, &zero_checkpoint, &active_checkpoint)?;
+        let [zero, active] = open_export(dir)?;
+        (zero, active)
+    } else {
+        (zero_model, active_model)
     };
-    let ((zero_d, zero_choices), (active_d, active_choices)) =
-        (reload(&zero_model)?, reload(&active_model)?);
+    let zero = reload(&zero_model, &tokens, groups)?;
+    let active = reload(&active_model, &tokens, groups)?;
+    let (zero_d, zero_choices) = &zero;
+    let (active_d, active_choices) = &active;
     observe(
         "reloaded_direction",
         json!({
@@ -616,9 +806,19 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         active_d > zero_d,
         "reloaded active physical gap did not move in the planted direction",
     )?;
-    println!(
-        "{}",
-        json!({
+    let ordinary = if export.is_some() {
+        let first = first_receipt()?;
+        ensure(
+            first["delta_before"] == delta(&rows)
+                && first["opening_before"] == json!(before_choices),
+            "initial fixture scores or choices differ from first physical run",
+        )?;
+        verify_recorded(&zero, &active)?;
+        Some(ordinary_role_readback([&zero_model, &active_model])?)
+    } else {
+        None
+    };
+    let mut report = json!({
             "protocol":"uor-guarded-paired-opening-finite/1", "verdict":"PASS",
             "gpu_uuid":gpu, "dim":model.cfg.dim, "layers":model.cfg.layers, "parent_sha256":PARENT,
             "paired_cubin_sha256":paired_sha, "legacy_cubin_sha256":sha(INT_V3_CUBIN_BYTES),
@@ -633,7 +833,10 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
             "opening_before":before_choices, "opening_reloaded_zero":zero_choices, "opening_reloaded_active":active_choices,
         "delta_before":delta(&rows), "delta_reloaded_zero":zero_d, "delta_reloaded_active":active_d,
             "zero_checkpoint_sha256":sha(&zero_checkpoint), "active_checkpoint_sha256":sha(&active_checkpoint),
-        })
-    );
+    });
+    if let Some(ordinary) = ordinary {
+        report["ordinary_role_readback"] = ordinary;
+    }
+    println!("{report}");
     Ok(())
 }
