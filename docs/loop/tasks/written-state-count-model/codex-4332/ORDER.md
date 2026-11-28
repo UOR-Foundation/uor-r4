@@ -1,6 +1,8 @@
 # Test native request-to-occurrence recurrence before fitting it
 
-Lab codex. Item [written-state-count-model](../../../../roadmap/items/written-state-count-model.md), issue #4063, following the merged [#4330 pickup](../codex-4330/PICKUP.md). Cancel probe checked main, PRs, item and shared GPU. Work scope is this study directory and the M4 notebook. Keep the reader, balanced artifact and ordinary writer fixed.
+Lab: codex
+
+Item: [written-state-count-model](../../../../roadmap/items/written-state-count-model.md), issue #4063, following the merged [#4330 pickup](../codex-4330/PICKUP.md). Cancel probe checked main, PRs, item and shared GPU. Work scope is this study directory and the M4 notebook. Keep the reader, balanced artifact and ordinary writer fixed.
 
 Use the original immutable D11, its existing typed recurrence over the causal prefix through an original occurrence, and the corresponding recurrence immediately before the assistant marker. Test one shared i16 table indexed by the four-block equality mask of those codes. Capture the old 16 occurrence indices and scores, both original positions, token IDs and candidate recurrence codes. Compare actual and fixed request codes, and swapped question codes. Use sealed, fresh two-question fixtures reversing which source is requested, support reversals and same-token rivals; independently check each natural passage and answer before viewing scores. Count exact impossible signed inequalities as finite representability witnesses. A changed mask alone is insufficient to prove the opposite rankings can be realized. An unchanged signed difference forbids the two opposing margins with all other scores identical. Check the fixed base score offsets explicitly.
 
