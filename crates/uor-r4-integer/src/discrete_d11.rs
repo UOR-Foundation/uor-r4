@@ -38,6 +38,8 @@ pub mod native_opening;
 pub mod native_postperiod;
 pub mod native_source_choice;
 pub mod native_span_release;
+#[path = "discrete_d11/native_occurrence/termination.rs"]
+pub mod native_termination;
 pub mod native_whole_turn;
 pub mod native_word_ending;
 pub mod pair_rank;
@@ -757,19 +759,33 @@ impl ExactCopyState {
     }
 
     pub fn valid_for(self, prefix_length: usize) -> bool {
+        self.valid_for_limit(prefix_length, 8)
+    }
+
+    fn valid_for_limit(self, prefix_length: usize, limit: u32) -> bool {
         self.prompt_end as usize <= prefix_length
             && self.active <= 1
             && ((self.source == u32::MAX && self.cursor == u32::MAX && self.active == 0)
                 || (self.source < self.prompt_end
                     && self.source <= self.cursor
                     && self.cursor <= self.prompt_end
-                    && self.cursor - self.source <= 8))
+                    && self.cursor - self.source <= limit))
     }
 
     /// Apply the final writer to a scored causal prefix. A terminator releases
     /// the cursor on its own step, which emits the ordinary native prediction.
     pub fn write(self, prefix: &[u32], prediction: u32, stops: [u32; 4]) -> Result<ExactCopyStep> {
-        if !self.valid_for(prefix.len()) {
+        self.write_with_limit(prefix, prediction, stops, 8)
+    }
+
+    fn write_with_limit(
+        self,
+        prefix: &[u32],
+        prediction: u32,
+        stops: [u32; 4],
+        limit: u32,
+    ) -> Result<ExactCopyStep> {
+        if !self.valid_for_limit(prefix.len(), limit) {
             return Err(invalid("invalid exact-copy state or original prompt fence"));
         }
         let mut step = ExactCopyStep {
@@ -782,7 +798,7 @@ impl ExactCopyState {
         if self.active == 0 {
             return Ok(step);
         }
-        step.release = if self.cursor - self.source == 8 {
+        step.release = if self.cursor - self.source == limit {
             3
         } else if self.cursor == self.prompt_end {
             2
@@ -800,6 +816,71 @@ impl ExactCopyState {
             step.state.active = 0;
         }
         Ok(step)
+    }
+}
+
+/// Finite source replay from separately supplied authority over a full protocol-2
+/// opening. Its exclusive endpoint does not change ordinary writer eligibility.
+pub struct VerifiedEndpointCopy<'a> {
+    prompt: &'a [u32],
+    state: ExactCopyState,
+    end: u32,
+}
+
+impl<'a> VerifiedEndpointCopy<'a> {
+    pub fn new(
+        opening: &'a uor_r4_tokenizer::dialogue::EncodedUserOpening,
+        authority_prompt: &[u32],
+        authorized: &native_span_release::Span,
+        claimed: &native_span_release::Span,
+    ) -> Result<Self> {
+        let prompt = opening.tokens();
+        let user = opening.user_range();
+        if opening.tokenizer_cid() != native_whole_turn::TOKENIZER_CID
+            || prompt.len() > native_interval::SOURCE_CENSUS_CONTEXT
+            || prompt != authority_prompt
+            || authorized != claimed
+        {
+            return Err(invalid("unverified original source authority"));
+        }
+        let (Some(start), Some(end), Some(ids)) =
+            (claimed.start, claimed.end, claimed.ids.as_deref())
+        else {
+            return Err(invalid("incomplete authorized source range"));
+        };
+        if (start as usize) < user.start
+            || start >= end
+            || end as usize > user.end
+            || prompt.get(start as usize..end as usize) != Some(ids)
+        {
+            return Err(invalid(
+                "authorized source range differs from the original opening",
+            ));
+        }
+        Ok(Self {
+            prompt,
+            state: ExactCopyState::new(Some(start), prompt.len() as u32),
+            end,
+        })
+    }
+
+    pub fn state(&self) -> ExactCopyState {
+        self.state
+    }
+
+    /// Observe a verified end before any next source read. The returned writer
+    /// step preserves the ordinary token on that step and after release.
+    pub fn write(&mut self, prediction: u32) -> Result<(ExactCopyStep, bool)> {
+        let limit = self.end - self.state.source;
+        let verified_end = self.state.active != 0 && self.state.cursor == self.end;
+        if verified_end {
+            self.state.active = 0;
+        }
+        let step = self
+            .state
+            .write_with_limit(self.prompt, prediction, ROLE_COPY_STOPS, limit)?;
+        self.state = step.state;
+        Ok((step, verified_end))
     }
 }
 
@@ -1280,29 +1361,39 @@ impl DiscreteTrunkTables {
         best_tok
     }
 
-    fn compute_rec_code(&self, prefix: &[u32], codebook_roots: &[[u8; 4]]) -> Result<u16> {
+    fn compute_rec_code<T: Copy + Into<u32>>(
+        &self,
+        prefix: &[T],
+        codebook_roots: &[[u8; 4]],
+    ) -> Result<u16> {
         let len = prefix.len();
         let last_pos = len - 1;
         let prev_pos = last_pos.saturating_sub(1);
         let mid_pos = last_pos / 2;
         let mut out_roots = [0u8; 4];
-        let mut prefix_acc = [0usize; MAX_CONTEXT];
         for b in 0..4 {
             let mut acc = usize::from(IDENTITY);
+            let mut prev_acc = acc;
+            let mut mid_acc = acc;
             for (pos, &tok) in prefix.iter().enumerate() {
-                let r = usize::from(codebook_roots[tok as usize][b]);
+                let r = usize::from(codebook_roots[tok.into() as usize][b]);
                 let step = usize::from(self.step_candidates[(b << 4) + r]);
                 acc = compose(step, acc);
-                prefix_acc[pos] = acc;
+                if pos == prev_pos {
+                    prev_acc = acc;
+                }
+                if pos == mid_pos {
+                    mid_acc = acc;
+                }
             }
-            let f_last = prefix_acc[last_pos];
-            let h_prev = compose(f_last, cl06_inverse(prefix_acc[prev_pos]));
-            let h_mid = compose(f_last, cl06_inverse(prefix_acc[mid_pos]));
+            let f_last = acc;
+            let h_prev = compose(f_last, cl06_inverse(prev_acc));
+            let h_mid = compose(f_last, cl06_inverse(mid_acc));
 
-            let r_start = usize::from(codebook_roots[prefix[0] as usize][b]);
-            let r_last = usize::from(codebook_roots[prefix[last_pos] as usize][b]);
-            let r_prev = usize::from(codebook_roots[prefix[prev_pos] as usize][b]);
-            let r_mid = usize::from(codebook_roots[prefix[mid_pos] as usize][b]);
+            let r_start = usize::from(codebook_roots[prefix[0].into() as usize][b]);
+            let r_last = usize::from(codebook_roots[prefix[last_pos].into() as usize][b]);
+            let r_prev = usize::from(codebook_roots[prefix[prev_pos].into() as usize][b]);
+            let r_mid = usize::from(codebook_roots[prefix[mid_pos].into() as usize][b]);
 
             let q_coords = orbit_root_coords(r_last);
             let prev_rot = action(h_prev, &orbit_root_coords(r_prev));
@@ -1386,6 +1477,7 @@ pub struct IntegerDiscreteModel {
     interval: Option<native_interval::State>,
     source_choice: Option<native_source_choice::State>,
     word_ending: Option<native_word_ending::State>,
+    termination: Option<native_termination::State>,
     role_policy: Option<RolePolicy>,
     contextual_source: Option<contextual_source::SourcePolicy>,
     pair_rank: Option<pair_rank::Policy>,
@@ -2584,6 +2676,7 @@ impl IntegerDiscreteModel {
                 | native_interval::DIRECTED_SCHEMA
                 | native_word_ending::SCHEMA
                 | native_source_choice::SCHEMA
+                | native_termination::SCHEMA
         ) {
             let expected_body = expected_len
                 .map(|len| {
@@ -2592,6 +2685,9 @@ impl IntegerDiscreteModel {
                 })
                 .transpose()?;
             let mut model = match schema.as_str() {
+                native_termination::SCHEMA => {
+                    native_termination::read_from(&mut reader, &encoded_header, expected_body)?
+                }
                 native_interval::SCHEMA | native_interval::DIRECTED_SCHEMA => {
                     native_interval::read_from(&mut reader, &encoded_header, expected_body)?
                 }
@@ -2851,6 +2947,7 @@ impl IntegerDiscreteModel {
             interval: None,
             source_choice: None,
             word_ending: None,
+            termination: None,
             role_policy: None,
             contextual_source: None,
             pair_rank: None,
@@ -2906,6 +3003,7 @@ impl IntegerDiscreteModel {
                 | native_interval::DIRECTED_SCHEMA
                 | native_word_ending::SCHEMA
                 | native_source_choice::SCHEMA
+                | native_termination::SCHEMA
         ) {
             if !allow_role {
                 return Err(invalid("nested native opening artifacts are invalid"));
@@ -2913,6 +3011,9 @@ impl IntegerDiscreteModel {
             let mut reader = &bytes[end_header..];
             let expected_body = Some(reader.len() as u64);
             let mut model = match schema.as_str() {
+                native_termination::SCHEMA => {
+                    native_termination::read_from(&mut reader, encoded_header, expected_body)?
+                }
                 native_interval::SCHEMA | native_interval::DIRECTED_SCHEMA => {
                     native_interval::read_from(&mut reader, encoded_header, expected_body)?
                 }
@@ -3294,6 +3395,7 @@ impl IntegerDiscreteModel {
             interval: None,
             source_choice: None,
             word_ending: None,
+            termination: None,
             role_policy: None,
             contextual_source: None,
             pair_rank: None,
@@ -3374,6 +3476,9 @@ impl IntegerDiscreteModel {
 
     /// Schema of the artifact loaded by this instance.
     pub fn artifact_schema(&self) -> &'static str {
+        if self.termination.is_some() {
+            return native_termination::SCHEMA;
+        }
         if let Some(interval) = &self.interval {
             return interval.schema();
         }
@@ -6014,7 +6119,9 @@ mod tests {
         // trunk, even when the later assertion and query tokens are changed.
         let recurrence = contextual_source::SourceArm::WideRecurrence;
         let trunk = model.trunk.as_ref().unwrap();
-        let code = trunk.compute_rec_code(&[0], &model.codebook_roots).unwrap();
+        let code = trunk
+            .compute_rec_code(&[0u32], &model.codebook_roots)
+            .unwrap();
         let expected: Vec<i32> = (0..4)
             .flat_map(|block| orbit_root_coords(usize::from((code >> (4 * block)) & 15)))
             .collect();
