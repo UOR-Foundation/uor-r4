@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "pair": 1,
+    "split": "train",
+    "condition": "stop",
+    "expected": 1,
+    "source_after": 2392,
+    "candidate_covers": true
+  },
+  {
+    "id": 2,
+    "pair": 1,
+    "split": "train",
+    "condition": "continue",
+    "expected": 2392,
+    "source_after": 2392,
+    "candidate_covers": true
+  },
+  {
+    "id": 3,
+    "pair": 2,
+    "split": "train",
+    "condition": "stop",
+    "expected": 1,
+    "source_after": 809,
+    "candidate_covers": true
+  },
+  {
+    "id": 4,
+    "pair": 2,
+    "split": "train",
+    "condition": "continue",
+    "expected": 809,
+    "source_after": 809,
+    "candidate_covers": true
+  },
+  {
+    "id": 5,
+    "pair": 3,
+    "split": "train",
+    "condition": "stop",
+    "expected": 1,
+    "source_after": 2771,
+    "candidate_covers": true
+  },
+  {
+    "id": 6,
+    "pair": 3,
+    "split": "train",
+    "condition": "continue",
+    "expected": 2771,
+    "source_after": 2771,
+    "candidate_covers": true
+  },
+  {
+    "id": 7,
+    "pair": 4,
+    "split": "reserved_from_public_train",
+    "condition": "stop",
+    "expected": 1,
+    "source_after": 2999,
+    "candidate_covers": true
+  },
+  {
+    "id": 8,
+    "pair": 4,
+    "split": "reserved_from_public_train",
+    "condition": "continue",
+    "expected": 2999,
+    "source_after": 2999,
+    "candidate_covers": true
+  },
+  {
+    "id": 9,
+    "pair": 5,
+    "split": "reserved_from_public_train",
+    "condition": "stop",
+    "expected": 1,
+    "source_after": 341,
+    "candidate_covers": true
+  },
+  {
+    "id": 10,
+    "pair": 5,
+    "split": "reserved_from_public_train",
+    "condition": "continue",
+    "expected": 341,
+    "source_after": 341,
+    "candidate_covers": true
+  },
+  {
+    "id": 11,
+    "pair": 6,
+    "split": "reserved_from_public_train",
+    "condition": "stop",
+    "expected": 1,
+    "source_after": 379,
+    "candidate_covers": true
+  },
+  {
+    "id": 12,
+    "pair": 6,
+    "split": "reserved_from_public_train",
+    "condition": "continue",
+    "expected": 379,
+    "source_after": 379,
+    "candidate_covers": true
+  }
+]
