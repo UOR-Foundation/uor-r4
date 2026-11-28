@@ -2,6 +2,8 @@
 
 ## What did not work, first
 
+[codex] **Pre-run qualification was incomplete.** I released the authentic update after an original-versus-zero-gain calibration using two rows, three transitions and an identity token permutation. The registered control required four rows, a 1,017-transition workspace and the actual permutation. The authentic 3,938-transition check compared forward state and could not establish zero-gain backward parity. Treat the original run as exploratory. Its saved-checkpoint outputs and parameter differences are reproducible measurements. [Original FIT](FIT-INTAKE.md) · [Release correction](GO-TRAIN.md) · [Supplemental calibration order](CAPACITY-ORDER.md)
+
 [codex] Against ordinary answer/EOS training, the opening-specific term changed no first-token decisions on these four registered TRAIN conversations. Both arms still lost the coarse election on every opening. All four reference tokens also lost to a rival inside their own fine cell. The output-ID result cannot qualify generalization, retrieval or useful chat.
 
 ## What changed
@@ -19,7 +21,7 @@
 
 [codex] Each gap is the gold score minus the strongest eligible other score in the same head, in Q15 units. The treatment's four coarse gaps were −1,761, −24,815, −29,314 and −3,889. Its four conditional fine gaps were −2,564, −6,717, −3,224 and −8,009. All four within-cell gaps moved toward their targets relative to control. Three of four coarse gaps moved toward their targets. Two of the ordinary outputs changed relative to the frozen parent under both arms. Those changes are shared with ordinary training.
 
-[codex] The device reported 3,075,695 gradient words differing between arms. Static comparison of their complete checkpoints found 40,776 differing i16 parameter words, including 9,613 tied embedding coordinates, 29 coarse centroid coordinates and 31,134 elsewhere. The gradient and moment digests come from the training receipt. Raw gradient and moment buffers were unavailable for an independent rehash. [Native update](evidence/native-update.json)
+[codex] The device reported 3,075,695 gradient words differing between arms. All eight opening derivatives were nonzero and their device traces recorded zero clamps. Static comparison of their complete checkpoints found 40,776 differing i16 parameter words, including 9,613 tied embedding coordinates, 29 coarse centroid coordinates and 31,134 elsewhere. The gradient and moment digests come from the training receipt. Raw gradient and moment buffers were unavailable for an independent rehash. [Native update](evidence/native-update.json)
 
 [codex] In every arm pair 33 favored A's target group on both conversations, and pair 120 favored B's on both. Each arm therefore got one side of each direct comparison right, with zero ties and **0/2** flips to the correct target on both sides. The treatment moved the four target-versus-partner gaps by +10, −1, −19 and +18 Q15 units relative to control. Neither coarse nor conditional fine rank changed on any of the four prompts.
 
@@ -39,7 +41,7 @@
 
 ## Still open
 
-[codex] There was no extra two-sided opening win at the registered dose. Keep the remaining 99 TRAIN pairs and 26 held pairs out of any claim from this pilot. Before expanding the cohort, test whether repeated matched updates on these same two pairs can reverse the coarse preference on both sides and retain the conditional fine gain. Predeclare the small update budget and measurement steps, repeat the ordinary-loss control, and grade the actual first ID. A stable one-sided preference even on these training examples would justify tracing the shared hidden state and competing output rows before spending on a longer run.
+[codex] There was no extra two-sided opening win in the saved checkpoints. The missing operating-shape calibration comes first. After that passes, prospectively repeat the single update from the frozen parent before interpreting a longer training curve. Keep the remaining 99 TRAIN pairs and 26 held pairs reserved. The subsequent question is whether repeated matched updates on the same two pairs can reverse both coarse preferences and retain the conditional fine gain. Grade the actual first ID. A stable one-sided preference even on these training examples would justify tracing the shared hidden state and competing output rows before spending on a longer run.
 
 ## Plain summary
 
