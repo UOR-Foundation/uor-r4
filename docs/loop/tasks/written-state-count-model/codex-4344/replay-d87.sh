@@ -37,7 +37,7 @@ args=(
   "$driver/inventory.rs"
 )
 "$rustc" "${args[@]}" --test -o "$out/source-checks"
-"$out/source-checks" --quiet
+UOR_RELEASE_TEST_TOKENIZER="$tokenizer" "$out/source-checks" --quiet
 "$rustc" "${args[@]}" -o "$out/inventory"
 "$out/inventory" "$tokenizer" "$donor" "$records" "$out/private-review.jsonl" > "$out/d87.json"
 (

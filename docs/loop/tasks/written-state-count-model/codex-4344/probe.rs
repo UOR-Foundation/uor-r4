@@ -524,6 +524,8 @@ impl Census {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::{env, fs};
+    use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 
     #[test]
     fn preserves_raw_positions_across_trim_crlf_and_unicode() {
@@ -565,5 +567,100 @@ mod tests {
             })
         ));
         assert!(matches!(source.check(&[16]), Match::Absent));
+    }
+
+    #[test]
+    fn tokenizer_replay_accepts_two_actions_at_one_original_boundary() -> Result<()> {
+        let path =
+            env::var_os("UOR_RELEASE_TEST_TOKENIZER").ok_or("missing bound test tokenizer")?;
+        let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&fs::read(path)?)
+            .ok_or("invalid bound test tokenizer")?;
+        let encoder = DialogueProtocol::literal_roles_v2(&tokenizer)?.bind(&tokenizer)?;
+        let fact = "Episode: 016; Resolution: 480p\n\n";
+        let stop = format!("{fact}Return only the episode number");
+        let more = format!("{fact}Return the episode number followed by the resolution");
+
+        let scan = |census: &mut Census, record: &str, request: &str, answer: &str| -> Result<()> {
+            let user = Message {
+                role: "user",
+                content: request,
+            };
+            let opening = encoder.encode_assistant_prefix(&[user.clone()]);
+            let whole = encoder.encode_document(&[
+                user,
+                Message {
+                    role: "assistant",
+                    content: answer,
+                },
+            ]);
+            let source = tokenizer.encode(&super::super::spaced(request));
+            let end = opening.tokens.len() - super::super::MARKER.len();
+            let start = end - source.len();
+            let answer_ids = whole
+                .tokens
+                .strip_prefix(opening.tokens.as_slice())
+                .and_then(|reply| reply.strip_suffix(&[super::super::EOS]))
+                .ok_or("fixture protocol EOS")?;
+            require(
+                whole.tokens.len() <= WINDOW
+                    && whole.response_mask.last() == Some(&1)
+                    && opening.tokens[start..end] == source,
+                "fixture exceeds EOS budget or lacks its original source",
+            )?;
+            census.scan(
+                &tokenizer,
+                &Turn {
+                    record,
+                    ordinal: 0,
+                    index: 0,
+                    user: request,
+                    answer,
+                    history: &[],
+                    history_ids: &[0],
+                    user_token_start: start,
+                    prefix: &opening.tokens,
+                    answer_ids,
+                    terminal: true,
+                },
+                &source,
+            )
+        };
+
+        let mut positive = Census::default();
+        scan(&mut positive, "stop", &stop, "016")?;
+        scan(&mut positive, "continue", &more, "016 480p")?;
+        let mut private = Vec::new();
+        let joined = positive.finish(&mut private)?;
+        assert_eq!(joined["unique_stop_candidates"], 1, "{joined}");
+        assert_eq!(joined["suffix_candidates"], 1, "{joined}");
+        assert_eq!(
+            joined["liberal_different_request_noncontiguous_pairs"], 1,
+            "{joined}"
+        );
+        let first = &positive.stops[0].first;
+        let second = &positive.switches[0].1;
+        assert_eq!(&stop[first.byte_start..first.byte_end], "016");
+        assert_eq!(&more[second.byte_start..second.byte_end], "480p");
+        assert!(first.token_end < second.token_start);
+
+        // An equal lexical value and compatible output do not repair an incorrect
+        // original address, even when the source and requests are otherwise intact.
+        positive.stops[0].first.token_start += 1;
+        let wrong_address = positive.finish(&mut Vec::new())?;
+        assert_eq!(
+            wrong_address["liberal_different_request_noncontiguous_pairs"],
+            0
+        );
+
+        let mut duplicate = Census::default();
+        scan(&mut duplicate, "stop", &stop, "016")?;
+        scan(&mut duplicate, "duplicate", &stop, "016 480p")?;
+        let duplicate_request = duplicate.finish(&mut Vec::new())?;
+        assert_eq!(duplicate_request["suffix_candidates"], 1);
+        assert_eq!(
+            duplicate_request["liberal_different_request_noncontiguous_pairs"],
+            0
+        );
+        Ok(())
     }
 }

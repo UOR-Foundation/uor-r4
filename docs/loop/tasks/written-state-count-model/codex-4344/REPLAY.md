@@ -1,6 +1,6 @@
 # Replay and verify from Wick
 
-All private work is inside `/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-grounded-release-supply`. The [custody manifest](results/WICK.sha256) hashes to `4d7eb2fc7f4e20b7017799cf8e77f8748ed05498a4f07e4eafd3bf485ef6e4d9`. It authenticates the two donor runs, both private source reviews, the review grade, and the three human census manifests. The existing donor and extractive corpus data remain in their original custody.
+All private work is inside `/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-grounded-release-supply`. The [custody manifest](results/WICK.sha256) hashes to `a27c1895a6917f3e29082ce1691ae1a4eb2f448dde5ee42d1e951e0cc8d9b7ed`. It authenticates the donor runs, both private source reviews, the review grade, and the three human census manifests. The existing donor and extractive corpus data remain in their original custody.
 
 ## Donor and human counts
 
@@ -10,7 +10,7 @@ Set `UNIT` to this checkout's absolute task directory on Wick. Use a fresh priva
 RUNS=/mnt/plexpool/uor-r4-corpus/runs
 STORE=$RUNS/20261128-codex-grounded-release-supply
 bash "$UNIT/replay-d87.sh" "$RUNS" "$STORE/d87-replay-v1"
-cmp "$STORE/d87-v2/SHA256SUMS" "$STORE/d87-replay-v1/SHA256SUMS"
+cmp "$STORE/d87-v5/SHA256SUMS" "$STORE/d87-replay-v1/SHA256SUMS"
 cmp "$UNIT/results/d87.json" "$STORE/d87-replay-v1/d87.json"
 
 bash "$UNIT/human/replay-supplement.sh" "$RUNS" "$STORE/human-replay-v1"
@@ -24,7 +24,7 @@ The retained donor review packet SHA-256 is `175d447dfe8ed8ac41a0420ba64f1aa81a1
 (
   cd "$STORE"
   sha256sum --strict -c "$UNIT/results/WICK.sha256"
-  for run in d87-v2 d87-v3 review-a-v1 review-grade-v1 human-v3 human-v4; do
+  for run in d87-v2 d87-v3 d87-v5 d87-v6 review-a-v1 review-grade-v1 human-v3 human-v4; do
     (cd "$run" && sha256sum --strict -c SHA256SUMS)
   done
   (cd review-b-v1 && sha256sum --strict -c RETURN.sha256)
