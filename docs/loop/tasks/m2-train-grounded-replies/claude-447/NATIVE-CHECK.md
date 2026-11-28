@@ -11719,3 +11719,120 @@ Next (the sheet's PASS unlock):
 - the two new losses are a trace read of their own.
 
 No milestone number changes.
+
+## The 315 arm at seed 2: plan and expectations (2026-11-27)
+
+After the owner's "Plan seed 2 draw", the answer to "Plan a second draw of
+the 315 stream at seed 2 before any wider claim?" (the other choice was
+"Trace new losses"). Following row 180. The sheet is
+[m2-train-variety-315-seed2-2026-11-27.md](../../../../harness/prep/m2-train-variety-315-seed2-2026-11-27.md).
+Written and committed before any run on wick.
+
+The question. Row 180 is one draw, and so is `var`'s cost (row 176). At
+seed 2, does the variety TRAIN lose the same home rows, and does the 315
+TRAIN win them back at no cost?
+
+The design: two new readers at seed 2.
+- `var-s2` is `n2rf1` on the variety grammar's seed-2 stream, and
+  `v315-s2` is `n2rf1` on the 315 grammar's seed-2 stream.
+- They are compared with each other. At one seed both grammars give the
+  same case skeleton, and only value ids differ. A seed-2 reader against a
+  seed-1 reader would mix the 315 change with the draw.
+- The lost rows are `var-s2`'s home rows that the seed-2 base reader
+  (`runs/c447/seed2/n2rf1`, row 134) answers. That reader answers all 512
+  of each bar panel.
+- `v315`'s file (seed 1) is read again first, as the control.
+
+Checked on wick before this plan (a temp folder, then removed; and pipes):
+- The base grammar at seed 2 makes `data/m2fmt-s2` again, byte for byte.
+- The variety and 315 grammars at seed 2:
+  - give one mask (`707b18684a6e…`) and 1,685,687 tokens each;
+  - 387,852 places differ, 3,288 of them now 315;
+  - 315 stands in 22,155 places in the variety stream and 25,443 in the
+    315 stream.
+  - The run checks both streams' sha256 against this draw.
+- `won.jq` on `v315`'s reads gives row 180's three `won` lines again, byte
+  for byte.
+- With the seed-2 base reader as the control, `var1`'s `var` gives the same
+  18, 18 and 18 lost home rows.
+
+Fitness read 1 (fresh context, same lab, not the author): FIT WITH NOTES,
+no blocker. Its four notes are written into the sheet:
+- replies that differ from row 180's are the control-first finding, not a
+  failed valid run;
+- the printed parity flags and read lines are read in full before any
+  count;
+- the 315 grammar equals the variety grammar but for the pool (checked
+  through pipes), so `won.jq` takes one home opening for all nine lines;
+- No test outranks Cost and PASS.
+The reader left two points open, and the author checked both after it:
+`Draw::below` takes one word per call, and the pin path list on wick is
+the laptop's. My pre-run review passed (sheet).
+
+Guesses (written before the run):
+1. Instrument: `PINS OK inputs`, the four `RECIPE OK` lines, `FIXTURES OK`
+   and `STREAMS OK`.
+2. `v315` read again gives row 180's reply ids on all fifteen panels.
+3. Both seed-2 files equal their host files and are the same on a second
+   run; all 45 reads are `equal`.
+4. `var-s2` loses home rows again: L is 18, 18 and 18. On the three bar
+   panels, `var-s2` gets none of seed 1's 54 lost rows right (`varon1` won
+   0, 0, 0). The loss belongs to the grammar and the panels (rows 177 and
+   178), not to the draw.
+5. `var-s2` gives 488, 492 and 492 on the bar panels, as `var` did.
+6. `v315-s2` wins back 18, 18 and 18 (`won2`): PASS.
+7. At most 2 new losses on each bar panel.
+8. No cost: `v315-s2` is within 16 of `var-s2` on the seven cost panels,
+   and 0 on the four swapped and untold panels.
+9. `won1`: `v315-s2` also wins back 18, 18 and 18 of seed 1's lost rows.
+10. Off the bar panels, `var-s2` differs from `var` by at most 16 on blind
+    and third same, s and stated. q and qs may move more, as the base
+    reader's blind q did from seed 1 to seed 2 (76 to 60).
+
+Rules (the sheet's bar):
+1. **Valid run.**
+   - every OK line above;
+   - both host saves exiting 0;
+   - both GPU trains exiting 0 with their four parity flags true;
+   - all 45 reads `equal`;
+   - `ok` true on all nine `won` lines.
+   A parity failure is Not PASS and a finding for the kernel tests. A tool
+   stop gives no count.
+2. **Control first.** `v315` read again should give row 180's reply ids. A
+   difference is reported first.
+3. **No test.** A bar panel counts when `var-s2` loses at least 6 home
+   rows on it (L, `won2`'s `home_lost`). If none counts, the seed-2
+   variety draw does not lose these rows. That is a finding about `var`'s
+   cost, not a result for 315.
+4. **Cost** (outranks any gain), either of:
+   - `v315-s2` more than 16 under `var-s2` on `m2-reply512`, blind or
+     third same, s or stated;
+   - `v315-s2` above 0 on any swapped or untold panel.
+5. **PASS:** no cost, at least one bar panel counts, and on each that
+   counts, both:
+   - won back at least ⌈2L/3⌉;
+   - `v315-s2`'s count at least `var-s2`'s plus ⌈2L/3⌉.
+6. **Partial:** none of the above, and won back summed over the counting
+   panels is at least ⌈ΣL/3⌉.
+7. **None:** otherwise. Its cause comes from the saved traces, read on the
+   host. If the narrow pointer still holds no wrong read in the answering
+   row on more than half the lost rows, the change did not reach them at
+   this draw (L-007).
+8. **Reported only:**
+   - `var-s2` against the seed-2 base reader and against `var`;
+   - `won1` and `varon1`;
+   - `v315-s2` against `v315`;
+   - q and qs, new losses and other wins;
+   - the 315 counts and the traces.
+
+Next, by outcome (the sheet's stop rule):
+- **PASS:** the 315 result holds over two draws, scoped to development
+  panels and this rate. Then a sheet for the other step (home openings
+  that do not all end in 315) as its own arm, and a host trace read of the
+  new losses on both draws.
+- **No test:** a host read of `var-s2`'s replies against row 177's rule.
+- **Partial:** a host read of both seed-2 readers' traces.
+- **None:** the cause read.
+- **Cost:** a trace of `v315-s2`'s new losses.
+
+No milestone number changes.
