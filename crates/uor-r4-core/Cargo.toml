@@ -26,7 +26,7 @@ default = ["integer-runtime"]
 # The complete transformed core. Disable this feature for build scripts that
 # need only the exact SpiralCore/prime-route metadata and must not compile the
 # integer runtime with a second feature set.
-integer-runtime = ["dep:uor-r4-integer", "uor-r4-integer/p4-only-client"]
+integer-runtime = ["dep:uor-r4-integer"]
 # Explicit CPU floating-point research boundary; never enabled by default.
 learned-reference = []
 # Measurement-only surface for the #330 isolated dot-scan microbenchmark.
