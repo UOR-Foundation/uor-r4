@@ -59,8 +59,7 @@ jq -r --slurpfile selected selected-semantic/additional-source.jsonl '
 done
 
 jq -ec --slurpfile picks selection/additional-identities.jsonl '
-  map({article,passage_sha256,family,rank,pair_id,left:.left.case_id,right:.right.case_id}) as $rows |
-  ($rows[:67]|sort_by(.pair_id)) == ($picks[:67]|sort_by(.pair_id)) and $rows[67:] == $picks[67:]
+  map({article,passage_sha256,family,rank,pair_id,left:.left.case_id,right:.right.case_id}) == $picks
 ' -s selected-semantic/additional-source.jsonl >/dev/null
 jq -c 'del(.left.prefix,.right.prefix,.left.user_bounds,.right.user_bounds)' \
     selected-semantic/additional-source.jsonl > selected-semantic/additional-rows.jsonl
@@ -68,7 +67,8 @@ jq -c 'del(.left.prefix,.right.prefix,.left.user_bounds,.right.user_bounds)' \
 cat "$prior/selected-semantic/source.jsonl" selected-semantic/additional-source.jsonl > selected-semantic/source.jsonl
 cat "$prior/selected-semantic/rows.jsonl" selected-semantic/additional-rows.jsonl > selected-semantic/rows.jsonl
 jq -ec --slurpfile picks selection/review-identities.jsonl '
-  map({article,passage_sha256,family,rank,pair_id,left:.left.case_id,right:.right.case_id}) == $picks
+  map({article,passage_sha256,family,rank,pair_id,left:.left.case_id,right:.right.case_id}) as $rows |
+  ($rows[:67]|sort_by(.pair_id)) == ($picks[:67]|sort_by(.pair_id)) and $rows[67:] == $picks[67:]
 ' -s selected-semantic/source.jsonl >/dev/null
 
 # Relative logical names make these receipts stable after restoring to a fresh path.
