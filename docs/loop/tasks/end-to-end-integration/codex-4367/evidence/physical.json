@@ -1,0 +1,17 @@
+{
+  "artifact_sha256": "1f8196ad1e66feaa4a48df69fdb04cf94c1a25a267c85fa330a1e07519f9a7fb",
+  "blind_sham_matches": 8,
+  "checkpoint_step": 3334,
+  "cubin_sha256": "8f5ab22af0074c38c582b17b1f92b5e5dff906b2bb366dccdadb99df7e23c713",
+  "elected_diagnostic_transition_matches": 8,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_cc": [
+    8,
+    9
+  ],
+  "gpu_uuid": "7f5ea8ee82fcdb80cec89bd4e8cc4c08",
+  "input_sha256": "f8c3a39301fb7d6ebfbe28e53e387d87cbac9a804f7ce32bd49ccb0f72b936c3",
+  "native_transition_matches": 8,
+  "prompts": 8,
+  "rows_sha256": "02aff1cb4026cf698352d3ebbdfddbbe9c61410b589885b2fa9c3287201a5d52"
+}
