@@ -69,3 +69,29 @@ per-case data remain in private custody. A word sequence through EOS and a
 correct original-address sequence have separate scores. Supplied actions
 establish a serving ceiling for the frozen panel and do not grade learned action
 selection or source admission.
+
+The 7- and 8-token spans yielded 16/16 exact replies through EOS with the
+original addresses when both source and action were supplied. All eight
+corresponding stop/continue pairs passed. With the same authenticated source
+and native action, all 16 first errors occurred immediately at release. Token
+offsets are zero-based. The stop target at release was EOS (ID 1), and the
+continuation target was ID 269. The native writer emitted ID 210 on all eight
+7-token rows, and IDs 16 or 465 on the eight 8-token rows. All 9-token rows
+reached the eight-token cap in the traced oracle, native and swapped arms.
+Swapped actions yielded the opposite reply through EOS and from the respective
+original addresses on all 16 rows that reached the authenticated end.
+
+On the ordinary authenticated baseline, 22 of 24 supported prompts caused an
+original-source claim and copy. Every first token and selected original copy
+address missed the labeled target. Three supported rows ended at EOS with
+incorrect replies. The unspecified and denied cases also caused false original
+claims and copies. The excluded case did not. Supplying a lexical claim without
+authority rejected the diagnostic at offset zero on all three unsupported rows.
+The ordinary fallback preserved its original behavior, including the two false
+source claims. The historical generated-period scorer triggered on 12 supported
+and one unsupported ordinary row. It triggered zero times in the correct,
+native and swapped diagnostic arms with an authenticated first span. The
+diagnostic supplies a different release condition after its own source commits.
+
+See [aggregate evidence](../evidence/panel.json) for the full action and length
+breakdown, wrong-token counts and replay checks.
