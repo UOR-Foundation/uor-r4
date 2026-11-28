@@ -4,6 +4,8 @@ The #4341 packet preserves the fixed validation complement, both source reviews,
 
 The original #4340 packet describes the earlier insufficient instrument. #4341 is the expanded development study. Scores in the #4341 trial are for development and the four protected originals. The seven and twenty locked article partitions stay in authenticated upstream custody.
 
+The completed packet contains 46,911,015 compressed bytes and 964 verified members. Wick force-downloaded the private revision, verified every member, reproduced both reports and all three derived stage manifests byte for byte, and rejected a same-length damaged packet before extraction. Reassembling the natural-geometry actual artifact from this restore reproduced its registered SHA-256 `6b7cb196d036b0ec223390ff10dbbaecc46c120468f863f9092818125a689443`. [Revision-pinned private packet](https://huggingface.co/datasets/caseyallard/uor-r4-store/resolve/54f4c3c8fe9546bf1b73f0b188cca7693ebd51d3/results/codex/natural-reciprocal-repair-20261127/matched-transfer-result.tar.zst) · [Archive receipt](evidence/archive.json)
+
 ## Download and restore
 
 Use a fresh private Wick directory, GNU coreutils, GNU tar with zstd, jq, and the authenticated `hf` command. Set `UNIT` to the directory containing this document and `WORK` to an unused absolute path. The published result receipt is `evidence/archive.json`. The archive helper can also restore a local repair checkpoint whose `packet.json` has `kind: repair`. The upload helper accepts a completed result packet.
