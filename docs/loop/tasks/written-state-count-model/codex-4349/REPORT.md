@@ -30,7 +30,7 @@ The unmodified prior mass of ID 23 was 12,884,901,744. This finite intervention 
 
 ## Checks run at the head
 
-[codex] Wick release-mode finite P4 suite passed five tests, including a real uor-chat subprocess against a synthetic serialized P4 deployment. The lexical trace covers disabled-by-omission versus zero, original-ID flips in both directions, equality after a second BOS, independent cold replay of the second step, the 2,048-ID boundary, wrong bound state and a corrupted word. The original codebook census replay was byte-identical twice on Wick. The native operator's three synthetic tests cover 1,024 action checks and bit-exact serialization. The ordered reference's five synthetic tests verify the historical window and predecessor rules. The three operator tests also ran on the M1 host. No laptop training, real model evaluation or rented GPU. [Finite checks](FINITE.md)
+[codex] Wick release-mode finite P4 suite passed five tests, including a real uor-chat subprocess against a synthetic serialized P4 deployment. The lexical trace covers disabled-by-omission versus zero, original-ID flips in both directions, equality after a second BOS, independent cold replay of the second step, the 2,048-ID boundary, wrong bound state and a corrupted word. The original codebook census replay was byte-identical twice on Wick. A private, version-pinned restore reproduced the codebook receipt. The scope review and exact-head correction are recorded in [the build decision](DECISION.md). The native operator's three synthetic tests cover 1,024 action checks and bit-exact serialization. The ordered reference's five synthetic tests verify the historical window and predecessor rules. The three operator tests also ran on the M1 host. No laptop training, real model evaluation or rented GPU. [Finite checks](FINITE.md)
 
 ## Skills used
 
@@ -38,7 +38,7 @@ The unmodified prior mass of ID 23 was 12,884,901,744. This finite intervention 
 
 ## Still open
 
-[codex] The shared host test crate compiles the historical V3 module into a dependency archive even though the finite executable links no V3 symbol. Separate that historical graph from the qualifying build and scan it before real model evaluation. Then train the new words against the strongest actual rival on first lexical content, including genuine opening spaces. Register blocked full-root matches at row level and two new wording assignments. A gain must survive self-fed ordinary replies, genuine history and fresh grading. Hardware and training time for useful language remain unknown. The compact comparator needs a real byte-matched geometric artifact and the same supervised windows.
+[codex] Exact-head review found both historical butterfly modules compiled into the original serving dependency archive. The corrected P4 build gates them out before compilation. The selected Wick native-vector archive retains the Q31 operators and has zero butterfly symbols. The archived research package still exposes them under its historical default. Audit the separately selected GPU training build before dispatch. Then train the new words against the strongest actual rival on first lexical content, including genuine opening spaces. Register blocked full-root matches at row level and two new wording assignments. A gain must survive self-fed ordinary replies, genuine history and fresh grading. Hardware and training time for useful language remain unknown. The compact comparator needs a real byte-matched geometric artifact and the same supervised windows.
 
 ## Plain summary
 

@@ -139,7 +139,7 @@ mod tests {
         let carry = Carry::from_vector(&vector([2, 5, 9, 12])).unwrap();
         assert_eq!(Carry::from_packed(0xc952), carry);
         let target = [6, 7, 4, 1];
-        let rival = [6, 7, 4, 11];
+        let rival = [6, 7, 11, 1];
         let target_prior = 55 * SCORE_UNIT_Q48 as u64;
         let rival_prior = 56 * SCORE_UNIT_Q48 as u64;
         let mut bytes = Weights([0; WEIGHT_WORDS]).to_le_bytes();
@@ -153,8 +153,8 @@ mod tests {
             rival_prior as i64
         );
 
-        let [_, _, _, target_address] = carry.addresses(target).unwrap();
-        let [_, _, _, rival_address] = carry.addresses(rival).unwrap();
+        let [_, _, target_address, _] = carry.addresses(target).unwrap();
+        let [_, _, rival_address, _] = carry.addresses(rival).unwrap();
         assert_ne!(target_address, rival_address);
         for (address, value) in [(target_address, 2i16), (rival_address, -1i16)] {
             let offset = MAGIC.len() + 2 * usize::from(address);
