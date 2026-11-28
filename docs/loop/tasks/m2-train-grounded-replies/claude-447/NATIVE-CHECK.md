@@ -10671,3 +10671,268 @@ Next:
 - A candidate for a later sheet only, never this trace's result: a variety
   TRAIN whose home openings all end in 315. It would need its own plan and
   FIT.
+
+## The slot trace: plan and expectations (2026-11-27)
+
+After the owner's "Plan slot trace", following row 177. Written and
+committed before any trace on wick.
+
+Row 177 read the cost of TRAIN variety after its rule. On every home row
+`var` names the value's first id (place 3) with a `Pointer` slot and
+`ctl` with a `Next` slot. `var` loses exactly the home rows where the asked
+opening's last token, 315, stands again later in the prompt. 315 is also
+the home reply's last id. That reading came from the slot kinds alone.
+This trace reads the slots themselves, to test it and to find where the
+two readers part.
+
+What the code says (v106's source, `95d20f1fed87`, `conjunction.rs`):
+- **A `Pointer { back, ahead, wide, before }`** anchors on a token. That
+  is the token `back` places before the reply, or, from `back` 128 up, the
+  reply's own id `back` − 128 places before its end. It reads the token
+  `ahead` places after the latest earlier stand of the anchor token, with
+  stands compared as the reader's stand codes them. Under that rule the
+  token before the read must also be `before`.
+- **`Next`** reads the token after the place the last pointer, copy or
+  `Next` read. After an id a token slot named, it names nothing, since
+  that id was read from no place.
+- So if `var` names 315 at place 2 with a token slot, `Next` cannot read
+  at place 3. Only a pointer or a token slot can then name the value's
+  first id. `ctl` names it with `Next`, so `ctl` read 315 at place 2 from
+  a place.
+- Both base home openings end in 315, but only 10 of the 18 variety home
+  openings do. In `var`'s TRAIN a read of 315 from the asked opening is
+  wrong for 8 openings in 18, while a token slot naming 315 is never
+  wrong. That is the reason row 177 guessed.
+
+**No build, no GPU, no train.** The trace runs the existing binary on the
+host, so it needs no sheet.
+- The command is `conjunction-probe-v106 slot-trace READER
+  data/seed1-trunk-key.json PANEL OUT 48 3`. v106's `slot-trace` command
+  is the current source's. For each prompt it reads the reply as the
+  reader does: again from the rows for an empty read, where the first
+  pass met one.
+- At the first place the reply leaves its reference, it records:
+  - the row and the slot that named the id;
+  - whether each reply id before it was read from a place (`copied`);
+  - every pointer slot of the rows the place reads, what each names
+    there, and its anchor: the token, its earlier stands, and which stand
+    it reads, counted from the latest;
+  - whether `Next`, `Copy` or a pointer TRAIN could write names the wanted
+    id;
+  - the best slot naming the wanted id in the answering row and in
+    another row.
+- At place 3, where the reply is right (the control place), it records
+  the slot that named the id, `copied` before it, and the pointer slots
+  with their anchors.
+- v106 does not list the answering row's other slots; that came later
+  (`460f70e5c`).
+- Readers: `runs/c447/var1/var.uorrdr` (f63e56e0836f) and `ctl.uorrdr`
+  (813187f374b3). Panels: `m2-reply512`, third same and third stated, as
+  in row 177. No other panel is read.
+- Every row is traced, so row 177's rows with an id of A are read with the
+  rest.
+
+What `slot.jq` reads on each row (ids and counts only):
+- The role, and whether `var` loses the row (row 177's lost rows).
+- **At place 3**, whether the reply departs there (`departs`), is right
+  there (`right`) or left earlier (`none`). Then:
+  - `p2`: whether the id at place 2 was read from a place (1) or named
+    (0);
+  - the slot that named place 3;
+  - where that slot is a pointer, the answering row's lowest-ranked
+    pointer naming the id: `back`, `ahead`, `wide`, its counts, its anchor
+    token, the anchor's earlier stands, and which stand it read (`latest`,
+    0 the latest);
+  - `anchor_last`: whether the anchor token is the reply opening's last id
+    (the reference's place 2, 315 for home).
+- **Where the reply departs at place 3**: whether `Next` names the wanted
+  id, whether some pointer TRAIN could write names it, whether the id
+  stands in the prompt, and the kind of the best slot naming it in the
+  answering row and in another row.
+- **Where it departs later**: the place, the row and slot that named, and
+  the naming pointer's `back`, stands and `latest`.
+- **Groups**: home lost, home right, job lost and job right. `ctl` is
+  grouped by `var`'s lost rows.
+
+The tally of one trace (`slot.jq`):
+
+```
+# claude-447: one reader's slot-trace report (v106, control place 3) on one panel, tallied at place 3 (the value's first id) and at any later departure. Input: the report; $g the base grammar, $p the panel, $c cost.jq's output for the panel (var's lost rows); $r the reader (var or ctl), $t the panel's tag. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def count(f): map(select(f)) | length;
+def best($list; $names): [$list[] | select(.answering_row and .names == $names)] | sort_by(.rank) | .[0];
+def ptr($x): if $x == null then null else
+  {back: $x.back, ahead: $x.ahead, wide: $x.wide, rank: $x.rank, right: $x.right, wrong: $x.wrong,
+   token: $x.anchor.token, stands: $x.anchor.stands, latest: $x.anchor.read_from_latest} end;
+. as $R | $g[0] as $G | $p[0] as $P | $c[0] as $C | $R.trace as $T
+| ([$C.lost_rows[] | {key: (.i | tostring), value: .}] | from_entries) as $L
+| [range(0; $P|length) as $i | $T[$i] as $s | $P[$i].reference as $f | $L[$i | tostring] as $l
+   | ($s.outcome == "departs" and $s.place == 3) as $d3
+   | ($s.control_by_slot != "") as $c3
+   | {i: $i, role: ([range(0; $G.replies|length) | select($G.replies[.] == $f[0:3])][0]),
+      lost: ($l != null), last: $f[2], outcome: $s.outcome, place: $s.place,
+      at: (if $d3 then "departs" elif $c3 then "right" else "none" end),
+      p2: (if $d3 then $s.copied[2] elif $c3 then $s.control_copied[2] else null end),
+      slot: (if $d3 then $s.by_slot elif $c3 then $s.control_by_slot else null end),
+      ptr: (if $d3 then ptr(best($s.pointers_held; "the id the reply named"))
+            elif $c3 then ptr(best($s.control_pointers_held; "the wanted id"))
+            else null end),
+      next: ($d3 and $s.next_names_it), apn: ($d3 and $s.a_pointer_names_it),
+      inp: ($d3 and $s.it_stands_in_the_prompt),
+      in_row: (if $d3 then ($s.in_the_answering_row.kind // "none") else null end),
+      in_other: (if $d3 then ($s.in_another_row.kind // "none") else null end),
+      dep: (if $s.outcome == "departs" and ($d3 | not)
+            then {place: $s.place, slot: $s.by_slot, row: $s.by_row,
+                  ptr: ptr(best($s.pointers_held; "the id the reply named"))}
+            else null end),
+      step: (if $s.outcome != "departs" then null elif $s.by_slot == "ladder" then "ladder"
+             else "\($s.by_row) \($s.by_slot)" end),
+      cost_step: ($l.by_var // null | if . == null then null else ascii_downcase end)}]
+| . as $rows
+| def group(f): [$rows[] | select(f)]
+    | {rows: length, at: tally(.at), p2: tally(.p2), slot: tally(.slot),
+       back: tally(.ptr.back), ahead: tally(.ptr.ahead), wide: tally(.ptr.wide),
+       anchor: tally(.ptr.token), anchor_last: count(.ptr != null and .ptr.token == .last),
+       stands: tally(.ptr.stands), stands2: count(.ptr != null and .ptr.stands >= 2),
+       latest: tally(.ptr.latest), next: count(.next), apn: count(.apn), inp: count(.inp),
+       in_row: tally(.in_row), in_other: tally(.in_other),
+       dep_place: tally(.dep.place), dep_slot: tally(.dep.slot), dep_row: tally(.dep.row),
+       dep_back: tally(.dep.ptr.back), dep_stands: tally(.dep.ptr.stands),
+       dep_latest: tally(.dep.ptr.latest)};
+  {reader: $r, panel: $t, prompts: ($T | length), exact_reader: $R.replies_exact_by_the_reader,
+   exact_trace: ($rows | count(.outcome == "exact")),
+   exact_expected: (if $r == "var" then $C.exact else $C.ctl_exact end),
+   stops_short: ($rows | count(.outcome == "stops short")),
+   no_form: ($rows | count(.outcome == "no form")),
+   departs: [$rows[] | select(.outcome == "departs") | [.i, .place]],
+   lost: [$C.lost_rows[] | [.i, .p]],
+   same_steps: ($rows | count(.step != null and .step == .cost_step))}
+  | . + {ok: (.prompts == ($P | length) and .exact_reader == .exact_trace
+              and .exact_trace == .exact_expected and .stops_short == 0 and .no_form == 0
+              and (if $r == "var" then .departs == .lost and .same_steps == (.departs | length)
+                   else .departs == [] end))}
+  | . + {groups: {home_lost: group(.role == 1 and .lost), home_right: group(.role == 1 and (.lost | not)),
+                  job_lost: group(.role == 0 and .lost), job_right: group(.role == 0 and (.lost | not))}}
+```
+
+The decision (`slot-pool.jq`):
+
+```
+# claude-447: the slot trace's decision, the six slot.jq summaries pooled (an array: jq -s). Home rows only decide. Set up at place 2: var names the reply opening's last id by a token on 9 in 10 of its home rows, ctl reads it from a place on 9 in 10, and the pointer that names var's wrong id anchors on that id on 9 in 10 of the lost. Ranked: var reads it from a place on 9 in 10 and Next names the wanted id on 9 in 10 of the lost. Shares are compared by cross products. Counts only.
+def tot(f): map(f) | add // 0;
+def n($t; $k): ($t[$k] // 0);
+map(select(.reader == "var")) as $V | map(select(.reader == "ctl")) as $W
+| {summaries: length, ok: all(.[]; .ok),
+   var_home: ($V | tot(.groups.home_lost.rows + .groups.home_right.rows)),
+   var_home_p2_named: ($V | tot(n(.groups.home_lost.p2; "0") + n(.groups.home_right.p2; "0"))),
+   var_home_p2_read: ($V | tot(n(.groups.home_lost.p2; "1") + n(.groups.home_right.p2; "1"))),
+   ctl_home: ($W | tot(.groups.home_lost.rows + .groups.home_right.rows)),
+   ctl_home_p2_read: ($W | tot(n(.groups.home_lost.p2; "1") + n(.groups.home_right.p2; "1"))),
+   lost_home: ($V | tot(.groups.home_lost.rows)),
+   lost_home_departs3: ($V | tot(n(.groups.home_lost.at; "departs"))),
+   lost_home_pointer: ($V | tot(n(.groups.home_lost.slot; "pointer"))),
+   lost_home_anchor_last: ($V | tot(.groups.home_lost.anchor_last)),
+   lost_home_latest0: ($V | tot(n(.groups.home_lost.latest; "0"))),
+   lost_home_stands2: ($V | tot(.groups.home_lost.stands2)),
+   lost_home_next: ($V | tot(.groups.home_lost.next)),
+   lost_home_apn: ($V | tot(.groups.home_lost.apn)),
+   lost_home_in_row_none: ($V | tot(n(.groups.home_lost.in_row; "none"))),
+   right_home_anchor_last: ($V | tot(.groups.home_right.anchor_last)),
+   right_home_stands1: ($V | tot(n(.groups.home_right.stands; "1")))}
+| . + {last: (.lost_home_anchor_last * 10 >= 9 * .lost_home),
+       var_named: (.var_home_p2_named * 10 >= 9 * .var_home),
+       var_read: (.var_home_p2_read * 10 >= 9 * .var_home),
+       ctl_read: (.ctl_home_p2_read * 10 >= 9 * .ctl_home),
+       next_there: (.lost_home_next * 10 >= 9 * .lost_home)}
+| . + {rule: (if (.ok | not) then "instrument"
+              elif (.last | not) then "not the last token"
+              elif .var_named and .ctl_read then "set up at place 2"
+              elif .var_read and .next_there then "ranked"
+              else "partial" end)}
+```
+
+Checks done before this commit:
+- Both programs ran with the laptop's jq on five hand-built rows, read by
+  `var` and by `ctl`. They gave what I worked out by hand:
+  - A departure at place 3 whose answering row holds two pointers naming
+    the reply's id. The one ranked 1 is taken over the one ranked 2. A
+    pointer ranked 0 that names another id, and a pointer of another row,
+    are passed over.
+  - A row right at place 3 by a pointer.
+  - A job row right at place 3 by `Next` that departs at place 5.
+  - A row right at place 3 by `Copy`.
+  - A departure at place 1 (`none`).
+  - `ctl`'s rows are all exact.
+- The decision program gives "not the last token" on those six summaries
+  (3 of 6). On four built sets it gives "set up at place 2", "ranked",
+  "partial" and "instrument"; the first three sit at exactly nine in ten.
+
+The run (`slot2-run.sh`, fc28e0472842, staged in `runs/c447/slot2` with
+`pins.sha256` fa0132136913, 34 files):
+1. Stops if it has run. Checks every pinned input: the binary
+   (5676c369c6e2), the key, the base grammar, the three panels, both
+   readers, row 177's three cost outputs, the programs, the hand-built rows
+   with their expected outputs, and itself.
+2. Runs both programs on the hand-built rows with wick's jq. Stops unless
+   every output equals the laptop's byte for byte.
+3. Traces each panel with `var` and `ctl`, one at a time, with time and
+   peak memory.
+4. Tallies each trace. Stops unless each passes these checks:
+   - the trace's exact count equals the reader's own
+     (`replies_exact_by_the_reader`) and row 176's (`var` 488, 492, 492;
+     `ctl` 512);
+   - no prompt has no form or stops short;
+   - for `var`, the departing rows, their places and the slots that named
+     them equal the cost trace's 64;
+   - `ctl` departs on none.
+5. Pools the six into `decision.json`.
+
+Guesses, before the trace:
+1. The instrument holds (8/10).
+2. On `var`'s 54 lost home rows, the pointer that names the wrong id
+   anchors on 315 on at least nine in ten (7/10).
+3. On those it reads the latest stand (0), and 315 stands at least twice
+   before the anchor. On `var`'s right home rows, the pointer naming the
+   right id anchors on 315 with one stand. Each holds on at least nine in
+   ten (6/10).
+4. `var` names 315 at place 2 with a token slot (p2 0) on at least nine in
+   ten of its 768 home rows (6/10).
+5. `ctl` reads it from a place (p2 1) on at least nine in ten of its home
+   rows (9/10).
+6. On the 54, `Next` does not name the wanted id, and the answering row
+   holds no slot naming it, each on at least nine in ten (6/10).
+7. Some pointer TRAIN could write names the wanted id on all 54 (7/10).
+8. On job rows at place 3, `var` names the value's first id with a pointer
+   and `ctl` with `Next`, each on at least nine in ten (4/10).
+9. Each of `var`'s 10 job departures is named by a pointer whose anchor
+   stands at least twice before it (6/10).
+10. Each trace takes under 30 s and 4 GB peak (9/10).
+
+Decision rules, from `decision.json` (home rows of the three panels,
+pooled), in this order:
+1. **Instrument.** If a pin, the hand-built rows or a step 4 check fails,
+   nothing is quoted. Next is the instrument.
+2. **Not the last token:** on fewer than nine in ten of the 54, the
+   pointer that names `var`'s wrong id anchors on 315. Row 177's post-hoc
+   account is then wrong about the read.
+   - Next: a host count of what those pointers anchor on, and that token's
+     stands, from this trace's outputs.
+3. **Set up at place 2:** guess 2 holds; `var` names 315 with a token slot
+   on at least nine in ten of its home rows; and `ctl` reads it from a
+   place on at least nine in ten of its.
+   - Then the departure is fixed one place early. `var`'s token slot for
+     315 leaves `Next` nothing to read, so the value's first id falls to a
+     latest-stand pointer.
+   - Next: a sheet for a variety TRAIN whose home openings all end in 315.
+     The 8 that do not are left out and 10 are kept. That is one change
+     against `var`, a GPU train with a FIT; its bar is written there.
+4. **Ranked:** `var` reads 315 from a place on at least nine in ten of its
+   home rows, and `Next` names the wanted id on at least nine in ten of the
+   54. The row had the right read and ranked the pointer above it.
+   - Next: the answering rows' slots with TRAIN's counts, from the current
+     source's `slot-trace`, which lists them. That is a build, so the
+     owner's word comes first.
+5. **Partial (otherwise).** The parts that hold are named. Next as rule 4,
+   on the rows that fit neither.
+- Whatever the rule, this is one draw of one reader, `n2rf1`. A rule here
+  closes a configuration, never a mechanism.
