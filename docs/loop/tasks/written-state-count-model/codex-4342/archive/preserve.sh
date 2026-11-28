@@ -31,6 +31,7 @@ copy_sealed "$run/reviewer-b-v1" PACKET.sha256 d51b74408f9864193a845d02441011f9d
 copy_sealed "$run/reviewer-return-a-v1" RETURN.sha256 efe33724cd75b4495b31946fe11876ece23d058b605ec269c4bc0660973bd4bd return-a
 copy_sealed "$run/reviewer-return-b-v1" REVIEW.sha256 1992b40fa2e8463a6eb5fdc16be7b3bf95a6f007c7e6a8253c6add214ea4feb7 return-b
 copy_sealed "$run/supply-v1" SUPPLY.sha256 77fa0cfec83255ec2d22eb28570e45224784437d39c14dd74cc2c68fa557f105 supply
+copy_sealed "$run/capture-refusal-v1" REFUSAL.sha256 323e5304c335e47532a3b851508a5b7f629e595342672d557b796bc5911210bd first-refusal
 copy_sealed "$probe" PROBE.sha256 "$3" probe
 copy_sealed "$operator" "$operator_manifest" "$6" operator
 cp "$release/uor-chat" "$release/pack-native-interval" "$stage/tools/"
