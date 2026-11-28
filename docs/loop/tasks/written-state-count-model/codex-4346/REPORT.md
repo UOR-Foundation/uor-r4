@@ -8,6 +8,8 @@ Lab: codex. [Order](ORDER.md) · [Registration](REGISTRATION.md)
 
 [codex] The first instrument attempt failed its synthetic equal-suffix check because the two names produced different source token widths. Two subsequent intake checks exposed redundant legacy arm rows in the corrected archive and different wording-family labels within a shared target group. The final instrument checks the two original arm captures plus the five corrected ones, and joins grouped records by original source bytes. The original truth retains the wording-family identities. None of the failed attempts produced a grade.
 
+[codex] The retained precursor branch briefly published two public-dataset TRAIN question IDs in its aggregate. The current aggregate omits the IDs and the complete private audit is byte-identical. No protected holdout was opened. [Custody and checksums](REPLAY.md)
+
 ## What changed
 
 [codex] The bounded census and the ordinary interval feature path share the same pre-arm Rust span iterator. The tokenizer, complete untouched opening, fact and question rules, original coordinates, lexical starts and ends, copy stops and eight-token cap are common. The census stops before key construction. It does not load an artifact. The 192-token ordinary limit, runtime and writer are outside this change. [Shared Rust iterator](../../../../../crates/uor-r4-integer/src/discrete_d11/native_interval.rs) · [Replay and custody](REPLAY.md)
