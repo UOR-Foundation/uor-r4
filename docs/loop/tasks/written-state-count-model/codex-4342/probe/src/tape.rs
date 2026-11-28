@@ -93,8 +93,8 @@ struct Word {
 
 fn words(tokens: &[Vec<u8>], bounds: [usize; 2]) -> Result<Vec<Word>> {
     let bytes = tokens[bounds[0]..bounds[1]].concat();
-    // Production treats a token cut through a multi-byte character as a
-    // range without lexical sites. The input opening itself is still UTF-8.
+    // Only legacy matching tokenizes a clipped role. Original-user word
+    // reconstruction receives the entire role, including split characters.
     let Ok(text) = std::str::from_utf8(&bytes) else {
         return Ok(Vec::new());
     };
@@ -254,8 +254,9 @@ fn candidates(
 fn derive_endpoints(
     span: Span,
     clause: [usize; 2],
-    source: &[Word],
-    query: &[Word],
+    question: [usize; 2],
+    whole_words: &[Word],
+    legacy_query: &[Word],
     anchors: &[Site],
 ) -> Endpoints {
     let anchor = anchors
@@ -268,40 +269,39 @@ fn derive_endpoints(
                 anchor.source,
             )
         });
-    let source_in_clause =
-        |word: &&Word| word.tokens.start >= clause[0] && word.tokens.end <= clause[1];
-    let source_left = source
-        .iter()
-        .rev()
-        .filter(source_in_clause)
-        .find(|word| word.tokens.end <= span.start)
-        .map(|word| word.tokens.end - 1);
-    let source_right = source
-        .iter()
-        .filter(source_in_clause)
-        .find(|word| word.tokens.start >= span.end)
-        .map(|word| word.tokens.start);
-    let query_anchor = anchor.map(|anchor| query[anchor.query].tokens);
-    let query_left = query_anchor.and_then(|anchor| {
-        query
-            .iter()
-            .rev()
-            .find(|word| word.tokens.end <= anchor.start)
-            .map(|word| word.tokens.end - 1)
-    });
-    let query_right = query_anchor.and_then(|anchor| {
-        query
-            .iter()
-            .find(|word| word.tokens.start >= anchor.end)
-            .map(|word| word.tokens.start)
-    });
+    let query_anchor = anchor.map(|anchor| &legacy_query[anchor.query]);
+    let query = query_anchor
+        .filter(|legacy| {
+            whole_words
+                .iter()
+                .any(|word| word.tokens == legacy.tokens && word.spelling == legacy.spelling)
+        })
+        .map_or([None; 2], |word| {
+            neighbors(whole_words, word.tokens, question)
+        });
     Endpoints {
-        source: [source_left, source_right],
-        query: [query_left, query_right],
-        query_anchor: query_anchor.map(|span| [span.start, span.end]),
+        source: neighbors(whole_words, span, clause),
+        query,
+        query_anchor: query_anchor.map(|word| [word.tokens.start, word.tokens.end]),
         source_anchor: anchor.map(|anchor| anchor.source),
         clause,
     }
+}
+
+fn neighbors(words: &[Word], focus: Span, bounds: [usize; 2]) -> [Option<usize>; 2] {
+    let complete = |word: &&Word| word.tokens.start >= bounds[0] && word.tokens.end <= bounds[1];
+    let left = words
+        .iter()
+        .rev()
+        .filter(complete)
+        .find(|word| word.tokens.end <= focus.start)
+        .map(|word| word.tokens.end - 1);
+    let right = words
+        .iter()
+        .filter(complete)
+        .find(|word| word.tokens.start >= focus.end)
+        .map(|word| word.tokens.start);
+    [left, right]
 }
 
 fn key_layout(keys: &Keys, no_read: bool) -> bool {
@@ -332,6 +332,7 @@ pub fn verify(
     let (fact, question) = bounds(&decoded, expected_user);
     let source_words = words(&decoded, fact)?;
     let query_words = words(&decoded, question)?;
+    let original_words = words(&decoded, expected_user)?;
     let anchors = matched_anchors(&source_words, &query_words);
     let expected_candidates = candidates(&decoded, ids, fact, &source_words);
     check(
@@ -395,8 +396,14 @@ pub fn verify(
                 "invalid candidate key address",
             )?;
             if let Some(endpoints) = &row.relation_endpoints {
-                let expected =
-                    derive_endpoints(span, clause, &source_words, &query_words, &anchors);
+                let expected = derive_endpoints(
+                    span,
+                    clause,
+                    question,
+                    &original_words,
+                    &query_words,
+                    &anchors,
+                );
                 check(
                     endpoints[candidate_index] == expected,
                     "original lexical neighbor, anchor or clause differs",
@@ -431,4 +438,99 @@ pub fn verify(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn expected_for_tokens(
+        tokens: &[&[u8]],
+        clause: [usize; 2],
+        question: [usize; 2],
+    ) -> Result<Endpoints> {
+        let tokens: Vec<_> = tokens.iter().map(|bytes| bytes.to_vec()).collect();
+        let original = words(&tokens, [0, tokens.len()])?;
+        let source = words(&tokens, clause)?;
+        let legacy = words(&tokens, question)?;
+        let anchors = matched_anchors(&source, &legacy);
+        Ok(derive_endpoints(
+            Span { start: 3, end: 4 },
+            clause,
+            question,
+            &original,
+            &legacy,
+            &anchors,
+        ))
+    }
+
+    #[test]
+    fn clipped_left_neighbor_is_unavailable() -> Result<()> {
+        let tokens = [
+            b"Amber".as_slice(),
+            b" Keeper",
+            b" sent",
+            b" Falcon",
+            b" toward",
+            b" cya",
+            b"n",
+            b" Keeper",
+            b" asks",
+            b"?",
+        ];
+        let endpoint = expected_for_tokens(&tokens, [0, 5], [6, 10])?;
+        assert_eq!(endpoint.source, [Some(2), Some(4)]);
+        assert_eq!(endpoint.query_anchor, Some([7, 8]));
+        assert_eq!(endpoint.source_anchor, Some(1));
+        assert_eq!(endpoint.query, [None, Some(8)]);
+        Ok(())
+    }
+
+    #[test]
+    fn clipped_legacy_anchor_keeps_its_identity_without_query_neighbors() -> Result<()> {
+        let tokens = [
+            b"Amber".as_slice(),
+            b" Suffix",
+            b" sent",
+            b" Falcon",
+            b" toward",
+            b" Pre",
+            b"Suffix",
+            b" asks",
+            b"?",
+        ];
+        let endpoint = expected_for_tokens(&tokens, [0, 5], [6, 9])?;
+        assert_eq!(endpoint.query_anchor, Some([6, 7]));
+        assert_eq!(endpoint.source_anchor, Some(1));
+        assert_eq!(endpoint.query, [None; 2]);
+        Ok(())
+    }
+
+    #[test]
+    fn invalid_utf8_clipped_query_preserves_original_whole_words() -> Result<()> {
+        let tokens = [
+            b"Amber".as_slice(),
+            b" Keeper",
+            b" sent",
+            b" Falcon",
+            b" toward",
+            b" \xF0\x90",
+            b"\x90\xB7",
+            b" Keeper",
+            b" asks",
+            b"?",
+        ];
+        let endpoint = expected_for_tokens(&tokens, [0, 5], [6, 10])?;
+        let original = words(&tokens.map(|bytes| bytes.to_vec()), [0, 10])?;
+        assert!(
+            original
+                .iter()
+                .any(|word| word.tokens == Span { start: 5, end: 7 })
+        );
+        assert_eq!(endpoint.source, [Some(2), Some(4)]);
+        assert_eq!(endpoint.query_anchor, None);
+        assert_eq!(endpoint.source_anchor, None);
+        assert_eq!(endpoint.query, [None; 2]);
+        Ok(())
+    }
 }
