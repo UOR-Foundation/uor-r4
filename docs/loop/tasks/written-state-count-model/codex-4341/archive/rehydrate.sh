@@ -36,6 +36,8 @@ pin "$(jq -er .pins.cold "$packet/result/FINAL-RUN.json")" "$cold/OUTPUTS.sha256
 fit_id=$(sha256 < "$device/FROZEN-WEIGHTS.sha256" | cut -d' ' -f1)
 test "$fit_id" = "$(cat "$cold/fit-id.txt")"
 mkdir "$out"
+install -m 700 "$pack" "$out/pack-native-interval"
+pin 1ddddd477cddc06b848e2add89289bf7d0f8da1d4ab6c6b9c2bf45fbb431f13d "$out/pack-native-interval"
 cd "$out"
 for mix in original natural; do
     for arm in geometry count; do
@@ -46,7 +48,7 @@ for mix in original natural; do
             if [[ $fit == zero ]]; then
                 weights=$prior/fit-input-v1/zero.words
             fi
-            "$pack" "$arm" "$base" "$weights" "$name.d11" "$fit_id" > "$name.pack.json"
+            ./pack-native-interval "$arm" "$base" "$weights" "$name.d11" "$fit_id" > "$name.pack.json"
             pin "$(member_pin "$cold/OUTPUTS.sha256" "./$name.d11")" "$name.d11"
             cmp "$cold/$name.pack.json" "$name.pack.json"
         done
