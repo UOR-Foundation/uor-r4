@@ -1,7 +1,10 @@
 #![deny(unsafe_code)]
+#![recursion_limit = "256"]
 
 #[cfg(feature = "cuda")]
 include!(concat!(env!("OUT_DIR"), "/opening-backend.rs"));
+#[cfg(feature = "cuda")]
+mod capacity;
 #[cfg(feature = "cuda")]
 #[path = "../opening_margin.rs"]
 mod rank;
@@ -452,6 +455,7 @@ fn main() -> std::process::ExitCode {
     let args = std::env::args_os().skip(1).collect::<Vec<_>>();
     let result = match args.as_slice() {
         [mode, historical] if mode == "finite" => physical::run(historical.as_ref()),
+        [mode, parent, historical] if mode == "capacity" => capacity::run(parent.as_ref(), historical.as_ref()),
         [mode, parent, roster, finite_receipt, historical, output] if mode == "one-update" => real::run(
             parent.as_ref(),
             roster.as_ref(),
@@ -460,7 +464,7 @@ fn main() -> std::process::ExitCode {
             output.as_ref(),
         ),
         _ => Err(
-            "usage: checker finite HISTORICAL_CUBIN | checker one-update PARENT ROSTER FINITE_RECEIPT HISTORICAL_CUBIN NEW_OUTPUT"
+            "usage: checker finite HISTORICAL_CUBIN | checker capacity PARENT HISTORICAL_CUBIN | checker one-update PARENT ROSTER FINITE_RECEIPT HISTORICAL_CUBIN NEW_OUTPUT"
                 .into(),
         ),
     };

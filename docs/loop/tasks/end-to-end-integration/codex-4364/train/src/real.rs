@@ -9,16 +9,16 @@ use std::{fs, path::Path};
 use uor_r4_native_vector::butterfly_rotor_v3::ButterflyV3Model;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
-const PARENT: &str = "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589";
+pub(crate) const PARENT: &str = "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589";
 pub(crate) const HISTORICAL_CUBIN_SHA: &str =
     "d7594dab97fd490bee2cad35d595a12054f64b2cdebe1eb628ac96ac8f56328a";
 const ROSTER: &str = "700c0bd3e78bd2dd8c0644d0abaea3e265538205eec20f69b9da0ccddca1ba92";
 pub(crate) const MARGIN: i32 = 256;
 pub(crate) const GAIN: i32 = 32768;
-const LR_Q8: i32 = 512;
-const WD_SHIFT: u32 = 19;
-const EPS: u64 = 16;
-const START_STEP: u64 = 3333;
+pub(crate) const LR_Q8: i32 = 512;
+pub(crate) const WD_SHIFT: u32 = 19;
+pub(crate) const EPS: u64 = 16;
+pub(crate) const START_STEP: u64 = 3333;
 const LABELS: u64 = 167;
 
 #[derive(Deserialize)]
@@ -30,7 +30,7 @@ struct Row {
     stratum: String,
 }
 
-fn require(ok: bool, error: &str) -> Result<()> {
+pub(crate) fn require(ok: bool, error: &str) -> Result<()> {
     if !ok {
         return Err(error.into());
     }
@@ -41,7 +41,7 @@ pub(crate) fn sha(bytes: &[u8]) -> String {
     hex::encode(Sha256::digest(bytes))
 }
 
-fn sha_words<const N: usize>(words: impl Iterator<Item = [u8; N]>) -> String {
+pub(crate) fn sha_words<const N: usize>(words: impl Iterator<Item = [u8; N]>) -> String {
     let mut hasher = Sha256::new();
     for word in words {
         hasher.update(word);
@@ -92,7 +92,7 @@ fn read_rows(path: &Path) -> Result<Vec<Row>> {
     Ok(rows)
 }
 
-fn eligible(model: &ButterflyV3Model) -> [u64; 65] {
+pub(crate) fn eligible(model: &ButterflyV3Model) -> [u64; 65] {
     let mut masks = [0_u64; 65];
     for (cell, original) in model.vocab_inv.chunks_exact(64).enumerate() {
         for (slot, &id) in original.iter().enumerate() {
