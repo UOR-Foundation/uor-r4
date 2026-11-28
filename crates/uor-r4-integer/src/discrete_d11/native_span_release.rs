@@ -5,7 +5,7 @@
 use serde::{Deserialize, Serialize};
 use uor_r4_tokenizer::dialogue::EncodedUserOpening;
 
-use super::{native_copy::EOS, ExactCopyState, ROLE_COPY_STOPS};
+use super::{native_copy::EOS, native_whole_turn::TOKENIZER_CID, ExactCopyState, ROLE_COPY_STOPS};
 use crate::{invalid, Result};
 
 pub const SCHEMA: &str = "uor-r4.verified-span-release/1";
@@ -127,7 +127,13 @@ pub struct Session<'a> {
 }
 
 impl<'a> Session<'a> {
+    /// Bind a user opening from the tokenizer that defines the writer's fixed token IDs.
     pub fn new(opening: &'a EncodedUserOpening, request: &Request) -> Result<Self> {
+        if opening.tokenizer_cid() != TOKENIZER_CID {
+            return Err(invalid(
+                "verified span release requires the pinned tokenizer",
+            ));
+        }
         Self::bind(opening.tokens(), opening.user_range(), request)
     }
 
@@ -276,6 +282,7 @@ impl<'a> Session<'a> {
 mod tests {
     use super::*;
     use serde_json::{json, Value};
+    use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
 
     const ORDINARY: u32 = 91;
     const PROMPT: [u32; 23] = [
@@ -296,6 +303,46 @@ mod tests {
     fn session(control: Value) -> Session<'static> {
         let request = serde_json::from_value(control).expect("diagnostic JSON");
         Session::bind(&PROMPT, 2..22, &request).expect("original prompt")
+    }
+
+    #[test]
+    fn rejects_an_alternate_tokenizer_with_a_different_eos_id() {
+        let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(
+            br#"{
+                "pre_tokenizer": {"type": "ByteLevel", "add_prefix_space": false},
+                "model": {"type": "BPE", "vocab": {"a": 0, "b": 1}, "merges": []},
+                "added_tokens": [
+                    {"id": 2, "content": "<|bos|>"},
+                    {"id": 3, "content": "<|eos|>"},
+                    {"id": 4, "content": "<|unk|>"},
+                    {"id": 5, "content": "User:"},
+                    {"id": 6, "content": "\n"},
+                    {"id": 7, "content": "Assistant:"},
+                    {"id": 8, "content": " x"}
+                ]
+            }"#,
+        )
+        .expect("valid byte BPE tokenizer");
+        let protocol = DialogueProtocol::literal_roles_v2(&tokenizer).expect("valid protocol 2");
+        assert_ne!(protocol.eos_id, EOS);
+        let opening = protocol
+            .bind(&tokenizer)
+            .expect("bound protocol")
+            .encode_single_user_opening("x")
+            .expect("valid user opening");
+        let range = opening.user_range();
+        assert_eq!(opening.tokens()[range.clone()], [8]);
+        let span = json!({"start": range.start, "end": range.end, "ids": [8]});
+        let request = serde_json::from_value(json!({
+            "authority": {"prompt_ids": opening.tokens(), "first": span},
+            "claim": {"first": span, "first_action": "stop"},
+        }))
+        .expect("complete stop request");
+        assert!(matches!(
+            Session::new(&opening, &request),
+            Err(crate::IntegerError::Invalid(message))
+                if message == "verified span release requires the pinned tokenizer"
+        ));
     }
 
     #[test]
