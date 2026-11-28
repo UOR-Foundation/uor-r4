@@ -24,7 +24,7 @@ sha2 = "0.10"
 uor-r4-core = { path = "../uor-r4-core" }
 # The FBS snapshot types and the Cl(0,6) tables (fbs_export, claude-123); no
 # features, so the native graph never compiles the serving build (D29).
-uor-r4-integer = { path = "../uor-r4-integer" }
+uor-r4-integer = { path = "../uor-r4-integer", features = ["p4-only-client"] }
 # Decodes the long run's checkpoint replies to text (in_space_long).
 uor-r4-tokenizer = { path = "../uor-r4-tokenizer" }
 uor-r4-native-vector = { path = "../uor-r4-native-vector" }

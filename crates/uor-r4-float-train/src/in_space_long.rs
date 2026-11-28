@@ -19189,6 +19189,7 @@ mod tests {
             writer_cells: 0,
             writer_degree: 0,
             train_window: 0,
+            lr_cosine: false,
             objective: PointObjective::Sheet,
             token_margin: None,
             writer_address: None,
