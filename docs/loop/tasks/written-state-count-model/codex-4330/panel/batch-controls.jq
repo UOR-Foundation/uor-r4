@@ -7,4 +7,4 @@
   ($gold | map(select(.cohort == "authored")) | group_by([.split,.family,.contrast_type]) | .[][0].case_id),
   ($gold | map(select(.cohort == "protected")) | group_by([.family,.contrast_type]) | .[][0].case_id),
   ($gold[] | select(.case_id | test("^protected-c02[1-4]$")) | .case_id)
-] | unique | .[] | $by_id[.] 
+] | unique | .[] | $by_id[.]

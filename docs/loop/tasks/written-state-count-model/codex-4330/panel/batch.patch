@@ -14,7 +14,7 @@
          let bytes = std::fs::read(path)?;
          let digest = hex::encode(Sha256::digest(&bytes));
          if model.tokenizer_sha256() != Some(digest.as_str()) {
-@@ -2987,7 +2988,36 @@
+@@ -2987,6 +2988,35 @@
          record["tokenizer_sha256"] = digest.into();
          record["protocol"] = protocol.schema.into();
      }
@@ -51,4 +51,3 @@
 +    }
      Ok(())
  }
- 
