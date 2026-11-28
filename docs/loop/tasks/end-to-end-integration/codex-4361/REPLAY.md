@@ -1,6 +1,6 @@
 # Reproduce the matched training and free-running comparison
 
-The [pre-registration](SHEET.md) freezes the contrast, references and decision rule. Use the [cohort recipe](cohort/README.md) and [training instructions](train/README.md) to rebuild. The exact source revision for the executables, including the ordinary text client and its byte checker, is `f67507ba0d7de15ca5d395c916f6060db389ec09`. The [training intake](evidence/training.sha256) pins the real starting weights, target tape, binary, kernel and historical fixture.
+The [pre-registration](SHEET.md) freezes the contrast, references and decision rule. Use the [cohort recipe](cohort/README.md) and [training instructions](train/README.md) to rebuild. The model-side executable sources, including the ordinary text client and its byte checker, are at `f67507ba0d7de15ca5d395c916f6060db389ec09`. The [training intake](evidence/training.sha256) pins the real starting weights, target tape, binary, kernel and historical fixture. Revision `c70a76f7e18c622001353c6708fc1b369b7ba678` adds the [count correction](COUNT-CORRECTION.md), its integer histogram check and the separate [control dispatcher](correct-count.sh).
 
 ## Device and client
 
@@ -15,7 +15,7 @@ cargo test --release --locked -p uor-r4-integer --no-default-features \
   --features butterfly-v3-client --bin uor-chat
 ```
 
-Use the [finite](finite.sh), [TRAIN](training.sh), [three-article device calibration](calibrate-client.sh) and [held](held.sh) scripts on an owned sm_89 GPU. Each script creates an exclusive numbered directory and verifies its inputs. A fresh experiment needs a fresh attempt root. A cold client takes an ordinary JSON message array, an independently trusted manifest SHA-256, and the two assets identified by that manifest. It prints decoded answer bytes on stdout and the termination reason on stderr.
+Use the [finite](finite.sh), [TRAIN](training.sh) and [three-article device calibration](calibrate-client.sh) scripts on an owned sm_89 GPU. For a new held run use the three model invocations in the [original dispatch](held.sh) and the integer-only count invocation from the [correction](correct-count.sh). The archived original count cubin was withdrawn before use. Each stage verifies its inputs. A fresh experiment needs a fresh output root. A cold client takes an ordinary JSON message array, an independently trusted manifest SHA-256, and the two assets identified by that manifest. It prints decoded answer bytes on stdout and the termination reason on stderr.
 
 ```sh
 uor-chat --butterfly-v3 manifest.json "$trusted_manifest_sha256" \
@@ -30,7 +30,7 @@ The private run root is `/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-grounde
 
 ```sh
 umask 077
-a=received/attempt04
+a=received/panel
 (cd "$a" && sha256sum --strict -c members.sha256)
 bin/grade inputs/tokenizer.json inputs/held.jsonl \
   cohort/complete-reservation/final/held-messages.jsonl \
