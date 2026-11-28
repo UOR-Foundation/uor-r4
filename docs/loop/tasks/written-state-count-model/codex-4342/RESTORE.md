@@ -18,3 +18,5 @@ bash "$UNIT/archive/regrade.sh" "$WORK/restored" "$BASE" "$TOKENIZER" "$WORK/reg
 ```
 
 For source-only reproduction, follow the separately pinned [inventory and qualification procedure](supply/REPLAY.md). For the previous ordinary client's raw feature and self-fed replay, use [the operator replay](operator/replay.sh) with the restored #4341 natural geometry and count states. The packet preserves the exact current Wick executables. Executable file hashes can depend on the compiler and build environment. The independent operator and grader compare the values, candidate addresses and emitted integer IDs at the model boundary.
+
+The [initial receipt](evidence/archive-initial.json) retains the first v2 client and the same TRAIN screen before exact-head review found a clipped-word defect on an unseparated synthetic question. Restore it in a different directory to run the [before-and-after witness](operator/check-window.sh) with both client executables. The final packet binds the corrected verifier and client. Existing v1 fitted artifacts are unaffected by that correction.

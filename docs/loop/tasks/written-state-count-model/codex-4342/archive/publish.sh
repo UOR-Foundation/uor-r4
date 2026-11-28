@@ -7,7 +7,7 @@ packed=$(realpath "$1")
 verification=$(realpath -m "$2")
 mkdir "$verification"
 repo=caseyallard/uor-r4-store
-path=results/codex/directed-relation-20261128/screen.tar.zst
+path=results/codex/directed-relation-20261128/complete-words.tar.zst
 restore="$here/../../codex-4338/archive/restore.sh"
 receipt="$packed/receipt.json"
 jq -e '.schema=="uor-r4-directed-relation-screen/1"' "$receipt" >/dev/null

@@ -8,13 +8,14 @@ use std::{
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use uor_r4_tokenizer::{dialogue::EncodedUserOpening, ByteBpeTokenizer};
+use uor_r4_tokenizer::{ByteBpeTokenizer, dialogue::EncodedUserOpening};
 
 use super::{
-    cl06_action, cl06_bfs, cl06_compose, cl06_inverse, native_whole_turn, native_word_ending,
-    orbit_root_coords, orbit_root_id, HashingReader, IntegerDiscreteModel, MAGIC, ROLE_COPY_STOPS,
+    HashingReader, IntegerDiscreteModel, MAGIC, ROLE_COPY_STOPS, cl06_action, cl06_bfs,
+    cl06_compose, cl06_inverse, native_whole_turn, native_word_ending, orbit_root_coords,
+    orbit_root_id,
 };
-use crate::{invalid, Result};
+use crate::{Result, invalid};
 
 pub const SCHEMA: &str = "uor-r4.lut-discrete-native-interval/1";
 pub const DIRECTED_SCHEMA: &str = "uor-r4.lut-discrete-native-interval/2";
@@ -457,12 +458,8 @@ struct Anchor {
     fact: usize,
     query: usize,
     query_end: usize,
+    whole_query: bool,
     quality: u8,
-}
-
-struct LexicalWords {
-    fact: Vec<Word>,
-    query: Vec<Word>,
 }
 
 #[derive(Clone, Copy)]
@@ -538,7 +535,7 @@ struct Prompt<'a> {
     left_edges: Vec<usize>,
     right_edges: Vec<usize>,
     anchors: Vec<Anchor>,
-    lexical_words: Option<LexicalWords>,
+    lexical_words: Option<Vec<Word>>,
     starts: Vec<bool>,
     ends: Vec<bool>,
 }
@@ -644,6 +641,9 @@ impl<'a> Prompt<'a> {
         }
         let facts = self.words(self.fact.clone());
         let question = self.words(self.query.clone());
+        // The bounded suffix of an unseparated query can begin inside a word
+        // or a UTF-8 character. Keep the original words for directed endpoints.
+        self.lexical_words = directed.then(|| self.words(0..self.ids.len()));
         for fact in &facts {
             self.starts[fact.start] = true;
             self.ends[fact.end - 1] = true;
@@ -662,15 +662,16 @@ impl<'a> Prompt<'a> {
                 fact: fact.start,
                 query: query.start,
                 query_end: query.end,
+                whole_query: self.lexical_words.as_ref().is_some_and(|words| {
+                    let first = words.partition_point(|word| word.start < query.start);
+                    words[first..]
+                        .iter()
+                        .take_while(|word| word.start == query.start)
+                        .any(|word| word.end == query.end && word.spelling == query.spelling)
+                }),
                 quality: 1
                     + 2 * u8::from(!repeated)
                     + 4 * u8::from(fact.capitalized && query.capitalized),
-            });
-        }
-        if directed {
-            self.lexical_words = Some(LexicalWords {
-                fact: facts,
-                query: question,
             });
         }
     }
@@ -782,14 +783,12 @@ impl<'a> Prompt<'a> {
         }
         if let Some(words) = &self.lexical_words {
             let relation = Relation {
-                query: anchor.map_or([None; 2], |anchor| {
-                    lexical_neighbors(
-                        &words.query,
-                        anchor.query..anchor.query_end,
-                        self.query.clone(),
-                    )
-                }),
-                source: lexical_neighbors(&words.fact, start..end, clause.clone()),
+                query: anchor
+                    .filter(|a| a.whole_query)
+                    .map_or([None; 2], |anchor| {
+                        lexical_neighbors(words, anchor.query..anchor.query_end, self.query.clone())
+                    }),
+                source: lexical_neighbors(words, start..end, clause.clone()),
             };
             slots[RELATION_BANK] = self.relation_slot(relation, arm);
             if let Some(capture) = capture {
@@ -964,6 +963,63 @@ mod tests {
         }
         assert_eq!(ordered_count_slot([11, 22, 33, 44]), 22);
         assert_eq!(ordered_count_slot([11, 22, 44, 33]), 6);
+    }
+
+    #[test]
+    fn ambiguous_query_suffix_keeps_original_word_boundaries() {
+        for (left_half, suffix, anchor_word, first_word, expected_query) in [
+            (
+                &b" cy"[..],
+                &b"an"[..],
+                " Keeper",
+                " Keeper",
+                [None, Some(5)],
+            ),
+            (
+                &b" star"[..],
+                &b"Anvil"[..],
+                " left",
+                " Anvil",
+                [None, None],
+            ),
+            (
+                &b" caf\xc3"[..],
+                &b"\xa9"[..],
+                " Keeper",
+                " Keeper",
+                [None, None],
+            ),
+        ] {
+            let mut bytes = vec![
+                b"Amber".to_vec(),
+                first_word.as_bytes().to_vec(),
+                left_half.to_vec(),
+                suffix.to_vec(),
+                anchor_word.as_bytes().to_vec(),
+                b" bird".to_vec(),
+            ];
+            bytes.extend(std::iter::repeat_n(b" x".to_vec(), 28));
+            bytes.push(b"?".to_vec());
+            let ids: Vec<u32> = (20..20 + bytes.len() as u32).collect();
+            let roots = [[1; 4]; 64];
+            let mut prompt = Prompt::new(&ids, &bytes, &roots);
+            assert_eq!(prompt.query.start, 3);
+            prompt.prepare(true);
+            for arm in DIRECTED_ARMS {
+                let mut trace = Vec::new();
+                let features = prompt.collect(arm, 0, Some(&mut trace));
+                let index = features
+                    .candidates
+                    .iter()
+                    .position(|candidate| candidate.span == (Span { start: 1, end: 2 }))
+                    .expect("complete first source word");
+                assert_eq!(trace[index].query, expected_query);
+                assert_eq!(
+                    features.candidates[index].keys[RELATION_BANK],
+                    (RELATION_BANK * SLOTS) as u16
+                );
+            }
+        }
     }
 
     #[test]

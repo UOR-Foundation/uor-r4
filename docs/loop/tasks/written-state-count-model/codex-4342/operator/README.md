@@ -35,3 +35,7 @@ done
 ```
 
 The replay checks the 264 previously registered TRAIN openings for both version-1 arms. It compares normal, self-fed `--say` traces on one of those openings and three fabricated prompts, and repacks both old containers for byte comparison. Each version-2 container uses a fabricated signed state that gives one selected candidate a weight of 100. The replay checks its cold scores and then compares the writer trace to the original writer with the identical source span supplied. The compact evidence contains synthetic inputs and traces and hashes of the historical TRAIN traces and artifacts.
+
+## Query-window boundary
+
+For an unseparated question the historical query window takes the last 32 tokens. Its first token can occur inside a word. The directed path identifies complete lexical words from the original user bytes, restricts source and query neighbors to the original bounds, and uses a query anchor only when its entire original word matches. Other banks and candidate enumeration retain the original anchor. The [ordinary-client witness](check-window.sh) compares the first v2 implementation from the [initial packet](../evidence/archive-initial.json) against the corrected executable on an exact split-word fixture. Its left query site becomes missing and the candidate key moves from 2606 to the reserved value 2560. Run it as `bash check-window.sh INITIAL_V2 FIXED_V2 BASE TOKENIZER FRESH_OUTPUT`.

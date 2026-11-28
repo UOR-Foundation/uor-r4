@@ -39,7 +39,7 @@ cp "$probe_bin" "$stage/tools/structural-probe"
 (
     cd "$stage/tools"
     printf '%s  %s\n' "$(jq -er .new_client_sha ../probe/inputs.json)" uor-chat \
-        128ed824806cca8713d0a2d72a6717c5e1698d771e8b4a3ac019dfd5809ea0a6 pack-native-interval \
+        "$(jq -er .packer_sha256 ../operator/replay/inputs.json)" pack-native-interval \
         "$(jq -er .probe_sha ../probe/inputs.json)" structural-probe | sha256sum --strict --quiet -c -
 )
 (
