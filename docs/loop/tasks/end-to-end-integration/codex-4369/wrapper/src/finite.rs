@@ -1,0 +1,535 @@
+use crate::{
+    cuda_backend::{
+        gpu::{CudaV3ButterflyEngine, INT_V3_CUBIN_BYTES},
+        FlatV3AdamWBuffers,
+    },
+    stage::{self, ensure, PairRows, Result, Tape, MARGIN, RIVAL_GAIN, STEP},
+};
+use cudarc::driver::Ptx;
+use serde_json::json;
+use sha2::{Digest, Sha256};
+use std::{fs, path::Path};
+use uor_r4_native_vector::{
+    butterfly_rotor::loss_and_grad_64,
+    butterfly_rotor_v3::{rmsnorm_forward_fast_q15, ButterflyV3Model},
+};
+
+const PARENT: &str = "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589";
+const EPOCH: u32 = 4369;
+const LIMIT: i64 = 1 << 22;
+const GAIN: i32 = 1 << 20;
+const OPENINGS: [u32; 2] = [3, 4];
+const STRIDE: usize = 7;
+const PREFIX_A: &[u16] = &[0, 42, 27];
+const PREFIX_B: &[u16] = &[0, 137, 99, 73];
+
+fn sha(bytes: &[u8]) -> String {
+    hex::encode(Sha256::digest(bytes))
+}
+
+fn masks(model: &ButterflyV3Model) -> [u64; 65] {
+    let mut masks = [u64::MAX; 65];
+    let bos = usize::from(model.vocab_perm[0]);
+    masks[1 + bos / 64] &= !(1 << (bos % 64));
+    masks
+}
+
+fn tape(model: &ButterflyV3Model, groups: [usize; 2]) -> Result<Tape> {
+    let mut tokens = Vec::new();
+    let mut mask = Vec::new();
+    let mut lens = [0; 2];
+    for (row, prefix) in [PREFIX_A, PREFIX_B].into_iter().enumerate() {
+        let label = model.vocab_inv[groups[row] * 64..(groups[row] + 1) * 64]
+            .iter()
+            .find(|&&token| token > 1)
+            .ok_or("fixture group has no content label")?;
+        let start = tokens.len();
+        tokens.extend_from_slice(prefix);
+        tokens.extend_from_slice(&[*label, 23, 1]);
+        lens[row] = u32::try_from(tokens.len() - start)?;
+        tokens.resize(start + STRIDE, 0);
+        mask.resize(start + prefix.len(), 0);
+        mask.resize(start + lens[row] as usize, 1);
+        mask.resize(start + STRIDE, 0);
+    }
+    Ok(Tape {
+        tokens,
+        mask,
+        lens,
+        openings: OPENINGS,
+        stride: STRIDE,
+    })
+}
+
+fn groups(model: &ButterflyV3Model) -> Result<[usize; 2]> {
+    let score = |prefix: &[u16]| -> Result<[i32; 64]> {
+        let mut state = model.new_session();
+        for &token in &prefix[..prefix.len() - 1] {
+            model.step(token, &mut state)?;
+        }
+        Ok(model
+            .step(prefix[prefix.len() - 1], &mut state)?
+            .coarse_scores)
+    };
+    let (a, b) = (score(PREFIX_A)?, score(PREFIX_B)?);
+    let differential = |group: usize| i64::from(a[group]) - i64::from(b[group]);
+    let low = (0..64)
+        .min_by_key(|&g| differential(g))
+        .ok_or("empty head")?;
+    let high = (0..64)
+        .max_by_key(|&g| differential(g))
+        .ok_or("empty head")?;
+    ensure(
+        differential(high) - differential(low) >= i64::from(MARGIN),
+        "fixture lacks a directional hinge",
+    )?;
+    Ok([low, high])
+}
+
+// Replay the same integer checkpoint through the legacy physical workspace
+// and ordinary native operators. The staged kernel independently checks the
+// two ordinary coarse score words against its actual device scores.
+fn prepass(
+    model: &ButterflyV3Model,
+    engine: &CudaV3ButterflyEngine,
+    tape: &Tape,
+    groups: [usize; 2],
+    ws: &[i32],
+) -> Result<(PairRows, [[i32; 64]; 2], Vec<serde_json::Value>)> {
+    let (mass, ids) = engine.eval_records(
+        &tape.tokens,
+        &tape.mask,
+        &[0, STRIDE as u64],
+        &tape.lens,
+        false,
+    )?;
+    let (dim, layers, max) = (model.cfg.dim, model.cfg.layers, engine.max_seq_len);
+    let layer_words = max * dim;
+    let record = (3 * layers + 2) * layer_words;
+    ensure(
+        ws.len() == 2 * record,
+        "unexpected physical activation extent",
+    )?;
+    let mut scores = [[0; 64]; 2];
+    let mut rows = [[0; 8]; 2];
+    let mut choices = Vec::with_capacity(2);
+    for row in 0..2 {
+        let opening = tape.openings[row] as usize;
+        let base = row * STRIDE;
+        let prehead = row * record + 3 * layers * layer_words + (opening - 1) * dim;
+        let (norm, _) =
+            rmsnorm_forward_fast_q15(&ws[prehead..prehead + dim], &model.final_norm_q12);
+        let hidden = model.head_proj.forward(&norm)?.0;
+        let mut state = model.new_session();
+        let ordinary = (0..opening)
+            .try_fold(None, |_, step| -> Result<_> {
+                let row_offset = row * record;
+                for layer in 0..layers {
+                    let carry = row_offset + (2 * layers + layer) * layer_words + step * dim;
+                    ensure(
+                        ws[carry..carry + dim] == state.carry[layer],
+                        "opening carry mismatch",
+                    )?;
+                    for tap in 1..=3 {
+                        let shift = &state.shift_hist[layer][(tap - 1) * dim..tap * dim];
+                        if let Some(previous) = step.checked_sub(tap) {
+                            let start =
+                                row_offset + (layers + layer) * layer_words + previous * dim;
+                            ensure(
+                                ws[start..start + dim] == *shift,
+                                "opening shift history mismatch",
+                            )?;
+                        } else {
+                            ensure(
+                                shift.iter().all(|&word| word == 0),
+                                "opening initial shift was nonzero",
+                            )?;
+                        }
+                    }
+                }
+                Ok(Some(model.step(tape.tokens[base + step], &mut state)?))
+            })?
+            .ok_or("missing ordinary opening transition")?;
+        scores[row] = ordinary.coarse_scores;
+        let label = tape.tokens[base + opening];
+        ensure(
+            ordinary.hidden_q15 == hidden
+                && ordinary.greedy_token == ids[base + opening]
+                && model.target_q48_mass_from_hidden(&hidden, label)? == mass[base + opening],
+            "raw prehead/ordinary writer parity refused",
+        )?;
+        ensure(
+            usize::from(model.vocab_perm[usize::from(label)]) / 64 == groups[row],
+            "fixture target mapping mismatch",
+        )?;
+        choices.push(json!({
+            "elected_group": ordinary.greedy_coarse, "elected_fine_slot": ordinary.greedy_fine,
+            "emitted_id": ordinary.greedy_token, "physical_writer_id": ids[base + opening],
+            "reference_id": label, "reference_group": groups[row], "partner_group": groups[1-row],
+            "own_score_q15": scores[row][groups[row]], "partner_score_q15": scores[row][groups[1-row]],
+        }));
+        rows[row] = [
+            row as i64,
+            i64::from(EPOCH),
+            opening as i64,
+            i64::from(label),
+            groups[row] as i64,
+            groups[1 - row] as i64,
+            i64::from(scores[row][groups[row]]),
+            i64::from(scores[row][groups[1 - row]]),
+        ];
+    }
+    Ok((rows, scores, choices))
+}
+
+fn delta(rows: &PairRows) -> i64 {
+    rows.iter().map(|r| r[6] - r[7]).sum()
+}
+
+fn clips(
+    model: &ButterflyV3Model,
+    scores: &[[i32; 64]; 2],
+    trace: &[i64],
+    groups: [usize; 2],
+    gain: i32,
+) -> [i64; 2] {
+    std::array::from_fn(|row| {
+        let own = groups[row];
+        let other = groups[1 - row];
+        let (_, legacy) = loss_and_grad_64(&scores[row], own, model.cfg.loss_kind);
+        let strongest = trace[row * 10];
+        let derivative = trace[row * 10 + 3];
+        let adjusted = |g: usize| {
+            (i64::from(legacy[g])
+                + if g == own {
+                    -derivative
+                } else if g as i64 == strongest {
+                    derivative
+                } else {
+                    0
+                })
+            .clamp(-LIMIT, LIMIT)
+        };
+        i64::from(adjusted(own) - i64::from(gain) < -LIMIT)
+            + i64::from(adjusted(other) + i64::from(gain) > LIMIT)
+    })
+}
+
+fn strongest(
+    model: &ButterflyV3Model,
+    engine: &mut CudaV3ButterflyEngine,
+    tape: &Tape,
+) -> Result<((u128, u64), Vec<i64>)> {
+    let (loss, count, trace) = engine.accumulate_opening_batch(
+        &tape.tokens,
+        &tape.mask,
+        &tape.lens,
+        tape.stride,
+        true,
+        &tape.openings,
+        &masks(model),
+        MARGIN,
+        [RIVAL_GAIN; 2],
+    )?;
+    Ok(((loss, count), trace))
+}
+
+fn checkpoint(
+    engine: &CudaV3ButterflyEngine,
+    model: &ButterflyV3Model,
+) -> Result<(ButterflyV3Model, FlatV3AdamWBuffers, Vec<u8>)> {
+    let (mut saved, mut moments) = (model.clone(), model.new_adamw_state());
+    engine.download_into(&mut saved, &mut moments)?;
+    saved.step = STEP;
+    let bytes = saved.to_bytes();
+    ensure(
+        ButterflyV3Model::from_bytes(&bytes)? == saved,
+        "checkpoint reload mismatch",
+    )?;
+    let state = FlatV3AdamWBuffers::pack(&saved, &moments);
+    Ok((saved, state, bytes))
+}
+
+fn forward_equal(engine: &CudaV3ButterflyEngine, base: &[i32], other: &[i32]) -> Result<usize> {
+    let region = engine.max_seq_len * engine.cfg.dim;
+    let record = (3 * engine.cfg.layers + 2) * region;
+    ensure(
+        base.len() == 2 * record && other.len() == base.len(),
+        "invalid workspace size",
+    )?;
+    for (left, right) in base.chunks_exact(record).zip(other.chunks_exact(record)) {
+        ensure(
+            left[..record - region] == right[..record - region],
+            "paired gradient changed forward state",
+        )?;
+    }
+    Ok(2 * (record - region))
+}
+
+pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Result<()> {
+    ensure(
+        std::env::var("CUDA_DISABLE_PTX_JIT").as_deref() == Ok("1"),
+        "CUDA_DISABLE_PTX_JIT=1 required",
+    )?;
+    let parent_bytes = fs::read(parent)?;
+    ensure(sha(&parent_bytes) == PARENT, "fixture parent SHA mismatch")?;
+    let cubin = fs::read(paired_cubin)?;
+    ensure(
+        paired_sha.len() == 64
+            && sha(&cubin) == paired_sha
+            && paired_sha == "889aafbd184105c1da5957ebd8050290a24d25fb0ccec1a3092ab5edd88cc0ac",
+        "paired cubin pin mismatch",
+    )?;
+    let model = ButterflyV3Model::from_bytes(&parent_bytes)?;
+    ensure(
+        model.step + 1 == STEP
+            && model.cfg.dim == 512
+            && model.cfg.layers == 6
+            && model.cfg.vocab == 4096
+            && model.to_bytes() == parent_bytes,
+        "fixture parent shape/step/roundtrip mismatch",
+    )?;
+    let groups = groups(&model)?;
+    let tokens = tape(&model, groups)?;
+    let eligibility = masks(&model);
+    let engine = |model: &ButterflyV3Model| {
+        CudaV3ButterflyEngine::new(model, &model.new_adamw_state(), 2, STRIDE - 1)
+    };
+    let mut prior = engine(&model)?;
+    let mut test = engine(&model)?;
+    let uuid = |engine: &CudaV3ButterflyEngine| -> Result<String> {
+        Ok(hex::encode(engine.ctx.uuid()?.bytes.map(|x| x as u8)))
+    };
+    let gpu = uuid(&prior)?;
+    ensure(
+        prior.ctx.name()? == "NVIDIA GeForce RTX 4090"
+            && prior.ctx.compute_capability()? == (8, 9)
+            && gpu == uuid(&test)?,
+        "expected one physical RTX 4090 SM89",
+    )?;
+    let module = test.ctx.load_module(Ptx::from_binary(cubin))?;
+    let kernel = module.load_function("bfy_v3_pair_batch_fwd_bwd_kernel")?;
+    let (base, rival) = strongest(&model, &mut prior, &tokens)?;
+    ensure(base.1 == 6, "wrong base label count")?;
+    let ws = prior.stream.clone_dtoh(&prior.d_act_ws)?;
+    let (rows, scores, before_choices) = prepass(&model, &prior, &tokens, groups, &ws)?;
+    let prior_grad = prior.download_grads()?;
+    let before = checkpoint(&test, &model)?.1;
+    let mut refused = Vec::new();
+    for (name, word, value, status) in [
+        (
+            "wrong_score",
+            6,
+            rows[0][6] + if rows[0][6] < LIMIT { 1 } else { -1 },
+            -3,
+        ),
+        ("wrong_address", 4, (rows[0][4] + 1) % 64, -2),
+        ("wrong_label", 3, 1, -2),
+        ("wrong_epoch", 1, i64::from(EPOCH + 1), -2),
+        ("wrong_row", 0, 1, -2),
+        ("wrong_opening", 2, rows[0][2] + 1, -2),
+    ] {
+        let mut changed = rows;
+        changed[0][word] = value;
+        let attempt = stage::launch(
+            &mut test,
+            &kernel,
+            &tokens,
+            &eligibility,
+            &changed,
+            EPOCH,
+            MARGIN,
+            GAIN,
+        )?;
+        let trace = attempt.evidence().pair;
+        ensure(
+            trace.iter().any(|r| r[0] == 1 && r[1] == status),
+            "planted invalid device witness was not refused",
+        )?;
+        ensure(
+            attempt
+                .validate(&rows, base, &rival, MARGIN, GAIN, [0; 2])
+                .is_err(),
+            "planted witness passed optimizer guard",
+        )?;
+        refused.push(json!({"case":name,"trace":trace}));
+    }
+    let after_refusals = checkpoint(&test, &model)?.1;
+    ensure(
+        before.weights == after_refusals.weights
+            && before.adam_m == after_refusals.adam_m
+            && before.adam_v == after_refusals.adam_v
+            && test.download_grads()?.iter().all(|&word| word == 0),
+        "refused attempt changed committed gradients, weights or optimizer",
+    )?;
+
+    let saturated = clips(&model, &scores, &rival, groups, LIMIT as i32);
+    ensure(
+        saturated.iter().sum::<i64>() > 0,
+        "saturation fixture did not plant clipping",
+    )?;
+    let saturation = stage::launch(
+        &mut test,
+        &kernel,
+        &tokens,
+        &eligibility,
+        &rows,
+        EPOCH,
+        MARGIN,
+        LIMIT as i32,
+    )?
+    .validate(&rows, base, &rival, MARGIN, LIMIT as i32, saturated)?;
+    let saturation_trace = saturation.evidence().pair;
+    drop(saturation);
+
+    let swapped = [groups[1], groups[0]];
+    let inactive_tape = tape(&model, swapped)?;
+    let mut inactive_prior = engine(&model)?;
+    let (inactive_exposure, inactive_rival) =
+        strongest(&model, &mut inactive_prior, &inactive_tape)?;
+    let inactive_ws = inactive_prior.stream.clone_dtoh(&inactive_prior.d_act_ws)?;
+    let (inactive_rows, _, _) = prepass(
+        &model,
+        &inactive_prior,
+        &inactive_tape,
+        swapped,
+        &inactive_ws,
+    )?;
+    ensure(
+        delta(&inactive_rows) >= i64::from(MARGIN),
+        "inactive fixture is below hinge",
+    )?;
+    let inactive = stage::launch(
+        &mut test,
+        &kernel,
+        &inactive_tape,
+        &eligibility,
+        &inactive_rows,
+        EPOCH,
+        MARGIN,
+        GAIN,
+    )?
+    .validate(
+        &inactive_rows,
+        inactive_exposure,
+        &inactive_rival,
+        MARGIN,
+        GAIN,
+        [0; 2],
+    )?;
+    ensure(
+        inactive.gradients()? == inactive_prior.download_grads()?,
+        "inactive hinge moved gradients",
+    )?;
+    let inactive_trace = inactive.evidence().pair;
+    drop(inactive);
+
+    let zero = stage::launch(
+        &mut test,
+        &kernel,
+        &tokens,
+        &eligibility,
+        &rows,
+        EPOCH,
+        MARGIN,
+        0,
+    )?
+    .validate(&rows, base, &rival, MARGIN, 0, [0; 2])?;
+    ensure(
+        zero.gradients()? == prior_grad,
+        "zero-gain full gradient differs from original strongest-rival",
+    )?;
+    let zero_trace = zero.evidence().pair;
+    let forward_words = forward_equal(&prior, &ws, &zero.forward_workspace()?)?;
+    zero.apply()?;
+    prior.apply_adamw_step(STEP, 512, 19, 16, true, true)?;
+    let (_, reference, reference_checkpoint) = checkpoint(&prior, &model)?;
+    let (zero_model, zero_state, zero_checkpoint) = checkpoint(&test, &model)?;
+    ensure(
+        reference_checkpoint == zero_checkpoint
+            && reference.weights == zero_state.weights
+            && reference.adam_m == zero_state.adam_m
+            && reference.adam_v == zero_state.adam_v,
+        "zero-gain optimizer state or full checkpoint mismatch",
+    )?;
+
+    let mut active_engine = engine(&model)?;
+    // CUDA functions and device allocations belong to one context. Resolve a
+    // fresh function from the same byte-pinned cubin in this engine's context.
+    let active_cubin = fs::read(paired_cubin)?;
+    ensure(
+        sha(&active_cubin) == paired_sha,
+        "paired cubin changed after staging",
+    )?;
+    let active_module = active_engine
+        .ctx
+        .load_module(Ptx::from_binary(active_cubin))?;
+    let active_kernel = active_module.load_function("bfy_v3_pair_batch_fwd_bwd_kernel")?;
+    let active = stage::launch(
+        &mut active_engine,
+        &active_kernel,
+        &tokens,
+        &eligibility,
+        &rows,
+        EPOCH,
+        MARGIN,
+        GAIN,
+    )?
+    .validate(&rows, base, &rival, MARGIN, GAIN, [0; 2])?;
+    let active_grad = active.gradients()?;
+    ensure(
+        active_grad.len() == prior_grad.len(),
+        "active gradient extent mismatch",
+    )?;
+    let different = active_grad
+        .iter()
+        .zip(&prior_grad)
+        .filter(|(a, b)| a != b)
+        .count();
+    ensure(
+        different > 0,
+        "live paired update left all gradients unchanged",
+    )?;
+    let active_trace = active.evidence().pair;
+    forward_equal(&prior, &ws, &active.forward_workspace()?)?;
+    active.apply()?;
+    let (active_model, _, active_checkpoint) = checkpoint(&active_engine, &model)?;
+    ensure(
+        active_checkpoint != zero_checkpoint,
+        "active full checkpoint did not change",
+    )?;
+
+    let reload = |saved: &ButterflyV3Model| -> Result<_> {
+        let mut reloaded = engine(saved)?;
+        strongest(saved, &mut reloaded, &tokens)?;
+        let workspace = reloaded.stream.clone_dtoh(&reloaded.d_act_ws)?;
+        let (witness, _, choices) = prepass(saved, &reloaded, &tokens, groups, &workspace)?;
+        Ok((delta(&witness), choices))
+    };
+    let ((zero_d, zero_choices), (active_d, active_choices)) =
+        (reload(&zero_model)?, reload(&active_model)?);
+    ensure(
+        active_d > zero_d,
+        "reloaded active physical gap did not move in the planted direction",
+    )?;
+    println!(
+        "{}",
+        json!({
+            "protocol":"uor-guarded-paired-opening-finite/1", "verdict":"PASS",
+            "gpu_uuid":gpu, "dim":model.cfg.dim, "layers":model.cfg.layers, "parent_sha256":PARENT,
+            "paired_cubin_sha256":paired_sha, "legacy_cubin_sha256":sha(INT_V3_CUBIN_BYTES),
+            "step_before":model.step, "step_after":STEP, "row_lengths":tokens.lens, "opening_indices":tokens.openings,
+            "margin_q15":MARGIN, "active_gain_q15":GAIN, "rival_gain_q15":RIVAL_GAIN,
+            "labels_per_arm":base.1, "base_loss_q15":base.0.to_string(), "forward_words_equal":forward_words,
+            "paired_prepass_rows":rows, "controls_refused_before_adamw":refused,
+            "zero_trace":zero_trace, "active_trace":active_trace, "inactive_trace":inactive_trace,
+            "saturation_trace":saturation_trace, "equal_zero_gradient_words":prior_grad.len(),
+            "equal_weight_words":reference.weights.len(), "equal_moment_m_words":reference.adam_m.len(),
+            "equal_moment_v_words":reference.adam_v.len(), "different_active_gradient_words":different,
+            "opening_before":before_choices, "opening_reloaded_zero":zero_choices, "opening_reloaded_active":active_choices,
+        "delta_before":delta(&rows), "delta_reloaded_zero":zero_d, "delta_reloaded_active":active_d,
+            "zero_checkpoint_sha256":sha(&zero_checkpoint), "active_checkpoint_sha256":sha(&active_checkpoint),
+        })
+    );
+    Ok(())
+}
