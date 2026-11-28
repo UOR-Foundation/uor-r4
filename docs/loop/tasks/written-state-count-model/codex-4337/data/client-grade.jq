@@ -114,4 +114,5 @@ grades(.) as $rows
 | {arm:$arm,summary:($rows|counts),by_tape:($rows|group_by(.tape)|map({tape:.[0].tape,results:counts})),
    matched_pairs:($rows|map(select(.swapped_case_id!=null))|group_by([.case_id,.swapped_case_id]|sort)|map(select(length==2)
      | {group:.[0].group,strict_route:all(.[]; if .supported then .selection_exact==true else (.false_selected_source|not) end),
-        strict_commit:all(.[];if .supported then .exact_both else .visible_unsupported_grade=="visible_abstention" end)})), rows:$rows}
+        strict_commit:all(.[];if .supported then .exact_both else
+          (.false_committed_source|not) and .visible_unsupported_grade=="visible_abstention" end)})), rows:$rows}
