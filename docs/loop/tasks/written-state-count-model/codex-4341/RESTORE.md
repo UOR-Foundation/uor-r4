@@ -66,7 +66,7 @@ bash "$UNIT/archive/pack.sh" result "$STAGE" "$PACKET"
 bash "$UNIT/archive/publish.sh" "$PACKET" "$VERIFICATION"
 ```
 
-`FINAL_RUN` is the top-session terminal receipt. Its schema is `uor-r4-natural-reciprocal-repair-final-run/1`, its `trial` is `finished`, and it carries the final `source_status`, `writer_status`, `locked_evaluation` and, for a graded writer, the `writer_projection` directory name. The `roots` and `pins` bind the following measured directories and their independently checked manifests. Include the failed device return and any superseded grading receipts in the `diagnostics` array as `{name,path}` entries to preserve them as separate archives within the result.
+`FINAL_RUN` is the top-session terminal receipt. Its schema is `uor-r4-natural-reciprocal-repair-final-run/1`, its `trial` is `finished`, and it carries the final `source_status`, `writer_status`, `locked_evaluation` and, for a graded writer, the `writer_projection` directory name. The `roots` and `pins` bind the following measured directories and their independently checked manifests. Include the failed device return and any superseded grading receipts in the `diagnostics` array as `{name,path}` entries. Include `manifest` and `sha256` for each sealed supplemental analysis to verify the nested manifest before staging.
 
 | Role | Source tree | Manifest |
 |---|---|---|
@@ -75,7 +75,7 @@ bash "$UNIT/archive/publish.sh" "$PACKET" "$VERIFICATION"
 | `cold` | Cold TRAIN verification directory | `OUTPUTS.sha256` |
 | `source` | Cold validation and protected source evidence | `EVIDENCE.sha256` |
 | `source_grade` | Preserved source decision | `SOURCE-GRADE.sha256` |
-| `writer` | All ordinary captures, diagnostics, validation and visibility ledgers | Per-arm `CAPTURE.sha256` and `TRACE.sha256`, projected `WRITER.sha256` |
+| `writer` | All ordinary captures, diagnostics, validation and visibility ledgers | `WRITER-MATRIX.sha256`, with per-arm capture, trace and visibility seals, projected `WRITER.sha256`, and the operations receipt |
 | `writer_grade` | Preserved writer decision | `WRITER-GRADE.sha256` |
 | `lease` | Sanitized lifecycle and off-pod receipt | `LEASE.sha256` |
 

@@ -19,6 +19,7 @@ case "$kind" in
         test -s "$stage/result/source_grade/SOURCE-GRADE.sha256"
         test -s "$stage/result/lease/LEASE.sha256"
         if [[ $(jq -er .writer_status "$stage/result/FINAL-RUN.json") != instrument_inconclusive ]]; then
+            test -s "$stage/result/writer/WRITER-MATRIX.sha256"
             test -s "$stage/result/writer_grade/WRITER-GRADE.sha256"
         fi
         ;;

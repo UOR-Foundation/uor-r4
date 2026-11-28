@@ -58,16 +58,21 @@ test "$(jq -er .source_status "$run")" = "$(jq -er .source_status "$(root source
 
 writer_status=$(jq -er .writer_status "$run")
 if [[ $writer_status != instrument_inconclusive ]]; then
+    verify writer WRITER-MATRIX.sha256
     verify writer_grade WRITER-GRADE.sha256
+    (cd "$writer" && sha256 --strict --quiet -c WRITER-OPERATIONS.sha256)
     test "$writer_status" = "$(jq -er .writer_status "$(root writer_grade)/writer-report.json")"
+    test "$(cat "$writer/matrix.exit")" = 0
     projection=$(jq -er '.writer_projection|select(IN("projected-deterministic","projected-adjudicated"))' "$run")
     (cd "$writer/$projection" && sha256 --strict --quiet -c WRITER.sha256)
     for mix in original natural; do
         for key in count geometry; do
             for fit in actual permuted zero; do
                 name=$mix.$key.$fit
+                test "$(cat "$writer/dispositions/$name.exit")" = 0
                 (cd "$writer/capture/$name" && sha256 --strict --quiet -c CAPTURE.sha256)
                 (cd "$writer/verified/$name" && sha256 --strict --quiet -c TRACE.sha256)
+                (cd "$writer/visible/$name" && sha256 --strict --quiet -c VISIBLE.sha256)
             done
         done
     done
@@ -96,9 +101,14 @@ fi
         tar --null -T - -cf - |
         tar -xf - -C "$stage/result/cold"
 )
-while IFS=$'\t' read -r name directory; do
+while IFS=$'\t' read -r name directory manifest digest; do
     [[ $name =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ && $directory == /* ]]
+    if [[ -n $manifest || -n $digest ]]; then
+        [[ $manifest =~ ^[A-Z][A-Z0-9-]*\.sha256$ ]]
+        pin "$digest" "$directory/$manifest"
+        (cd "$directory" && sha256 --strict --quiet -c "$manifest")
+    fi
     test ! -e "$stage/diagnostics/$name"
     copy_tree "$directory" "$stage/diagnostics/$name"
-done < <(jq -r '.diagnostics[] | [.name,.path] | @tsv' "$run")
+done < <(jq -r '.diagnostics[] | [.name,.path,.manifest // "",.sha256 // ""] | @tsv' "$run")
 cp "$run" "$stage/result/FINAL-RUN.json"
