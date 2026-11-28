@@ -2,7 +2,7 @@
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
@@ -117,7 +117,7 @@ struct PriorVisit {
     visit: Learning,
 }
 
-#[derive(Clone, Copy, Debug, Deserialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 struct Gauge {
     score_q48: i64,
     offsets: [i32; 4],
@@ -242,7 +242,7 @@ fn validate_visit(row: &Visit) -> Result<()> {
         && u64::from(learning.l1) >= u64::from(learning.changed_words)
         && u64::from(learning.l1) <= u64::from(learning.radius) * u64::from(learning.changed_words)
         && learning.saturated_words <= cap
-        && visit.clipped_learning_words <= cap;
+        && visit.clipped_learning_words <= learning.saturated_words;
     let no_update = learning.before == learning.after
         && learning.radius == 0
         && learning.changed_words == 0
@@ -569,6 +569,7 @@ struct Support {
 }
 
 type Words = BTreeMap<(Fit, usize), Vec<i16>>;
+type PriorVisits = BTreeMap<(Fit, u32, Addressing), (Electorate, Learning)>;
 
 fn read_words(path: &Path, masks: [u64; 4]) -> Result<Words> {
     let mut out = Words::new();
@@ -607,6 +608,179 @@ fn file_sha(path: &Path) -> Result<String> {
         file.consume(len);
     }
     Ok(hex::encode(digest.finalize()))
+}
+
+#[derive(Deserialize)]
+struct SparseElection {
+    before: Decision,
+    centered: Decision,
+    before_ceiling: Decision,
+    centered_ceiling: Decision,
+    shift_failures: u32,
+    tied_aliases: u32,
+    blocking_aliases: u32,
+}
+
+#[derive(Deserialize)]
+struct FrozenSparseRow {
+    seed: u32,
+    addressing: Addressing,
+    ordinal: u32,
+    group: u64,
+    gold: u32,
+    common: bool,
+    attainable: Decision,
+    classification: String,
+    precheck: SparseElection,
+}
+
+fn verify_frozen_sparse(
+    path: &Path,
+    old_words: &Words,
+    old_visits: &PriorVisits,
+    masks: [u64; 4],
+) -> Result<Value> {
+    let mut keys = BTreeSet::new();
+    let mut totals = BTreeMap::<_, [BTreeMap<&str, u64>; 2]>::new();
+    stream(&path.join("frozen-sparse.jsonl"), |row: FrozenSparseRow| {
+        require(
+            keys.insert((row.seed, row.addressing, row.ordinal)),
+            "duplicate frozen sparse row",
+        )?;
+        let key = (
+            Fit {
+                seed: row.seed,
+                epoch: 8,
+                policy: Policy::GoldOnly,
+            },
+            row.ordinal,
+            row.addressing,
+        );
+        let (old, _) = old_visits
+            .get(&key)
+            .ok_or("missing prior sparse checkpoint row")?;
+        let event = row.precheck;
+        require(
+            (row.group, row.gold, row.common, row.attainable)
+                == (old.group, old.gold, old.common, old.ceiling)
+                && event.before == old.checkpoint
+                && event.before == event.centered
+                && event.shift_failures == 0
+                && [event.before_ceiling, event.centered_ceiling]
+                    .into_iter()
+                    .all(|ceiling| {
+                        ceiling.valid(row.gold)
+                            && event.before.margin_q48 <= ceiling.margin_q48
+                            && ceiling.margin_q48 <= row.attainable.margin_q48
+                            && (event.blocking_aliases == 0 || !ceiling.strict())
+                    }),
+            "frozen sparse decisions or cohort disagree with the archived checkpoint",
+        )?;
+        let class = match (
+            event.before.strict(),
+            event.before_ceiling.strict(),
+            event.centered_ceiling.strict(),
+        ) {
+            (true, _, _) => "already_winning",
+            (false, true, true) => "still_feasible",
+            (false, false, true) => "rescued",
+            (false, true, false) => "newly_blocked",
+            (false, false, false) => "still_blocked",
+        };
+        require(
+            row.classification == class,
+            "frozen sparse classification differs",
+        )?;
+        for m in totals
+            .entry((row.seed, row.addressing))
+            .or_default()
+            .iter_mut()
+            .take(1 + usize::from(row.common))
+        {
+            for (field, n) in [
+                ("rows", 1),
+                ("common_rows", u64::from(row.common)),
+                ("already_winning", u64::from(class == "already_winning")),
+                ("still_feasible", u64::from(class == "still_feasible")),
+                ("rescued", u64::from(class == "rescued")),
+                ("newly_blocked", u64::from(class == "newly_blocked")),
+                ("still_blocked", u64::from(class == "still_blocked")),
+                ("rows_with_tied_alias", u64::from(event.tied_aliases != 0)),
+                ("tied_aliases", u64::from(event.tied_aliases)),
+                (
+                    "rows_with_blocking_alias",
+                    u64::from(event.blocking_aliases != 0),
+                ),
+                ("blocking_aliases", u64::from(event.blocking_aliases)),
+                (
+                    "higher_ceiling",
+                    u64::from(event.centered_ceiling.margin_q48 > event.before_ceiling.margin_q48),
+                ),
+                (
+                    "lower_ceiling",
+                    u64::from(event.centered_ceiling.margin_q48 < event.before_ceiling.margin_q48),
+                ),
+            ] {
+                *m.entry(field).or_default() += n;
+            }
+        }
+        Ok(())
+    })?;
+    require(
+        keys.len() == 4 * TRAIN_ROWS && totals.len() == 4,
+        "incomplete frozen sparse cohort",
+    )?;
+    let reported = read_json(&path.join("frozen-sparse-summary.json"))?;
+    let mut summaries = Vec::new();
+    for ((seed, address), [all, common]) in totals {
+        let arm = arm_index(false, address);
+        let words = old_words
+            .get(&(
+                Fit {
+                    seed,
+                    epoch: 8,
+                    policy: Policy::GoldOnly,
+                },
+                arm,
+            ))
+            .ok_or("missing prior sparse words")?;
+        let offsets = std::array::from_fn(|bank| {
+            let mut low = i32::from(i16::MAX);
+            let mut high = i32::from(i16::MIN);
+            for i in 0..64 {
+                if masks[bank] & (1 << i) != 0 {
+                    low = low.min(i32::from(words[64 * bank + i]));
+                    high = high.max(i32::from(words[64 * bank + i]));
+                }
+            }
+            let room_left = low - i32::from(i16::MIN);
+            let room_right = i32::from(i16::MAX) - high;
+            (room_right - room_left) / 2
+        });
+        let gauge = Gauge {
+            offsets,
+            score_q48: (1_i64 << 32) * offsets.into_iter().map(i64::from).sum::<i64>(),
+            changed_words: 26 * offsets.into_iter().filter(|&n| n != 0).count() as u32,
+            l1: 26 * offsets.into_iter().map(i32::unsigned_abs).sum::<u32>(),
+        };
+        let address = if arm == 0 {
+            "geometry"
+        } else {
+            "ordered-matched"
+        };
+        let summary =
+            json!({"seed":seed,"addressing":address,"gauge":gauge,"all":all,"common":common});
+        require(
+            all["rows"] == TRAIN_ROWS as u64
+                && common["rows"] == COMMON_ROWS as u64
+                && reported
+                    .as_array()
+                    .is_some_and(|rows| rows.len() == 4 && rows.contains(&summary)),
+            "frozen sparse counts or bank offset disagree with report",
+        )?;
+        summaries.push(summary);
+    }
+    Ok(json!(summaries))
 }
 
 #[derive(Clone, Copy, Deserialize, Eq, PartialEq)]
@@ -719,6 +893,168 @@ fn verify_held(path: &Path, population: &BTreeMap<u32, (u64, u32, bool)>) -> Res
     Ok(json!({"pass":pass, "seeds":verified}))
 }
 
+#[derive(Deserialize)]
+struct Certificate {
+    ordinal: u32,
+    group: u64,
+    gold_id: u32,
+    rival_id: u32,
+    gold_prior: u64,
+    rival_prior: u64,
+    gold_slots: [u32; 4],
+    rival_slots: [u32; 4],
+    required_difference: i64,
+}
+
+#[derive(Deserialize)]
+struct DeviceObservation {
+    ordinal: u32,
+    gold_id: u32,
+    rival_id: u32,
+    gold: CandidateObservation,
+    rival: CandidateObservation,
+}
+
+#[derive(Deserialize)]
+struct CandidateObservation {
+    prior: u64,
+    gold: u32,
+    rival: u32,
+}
+
+fn unpack(packed: u32) -> [u32; 4] {
+    std::array::from_fn(|bank| {
+        let bank = bank as u32;
+        64 * bank + ((packed >> (6 * bank)) & 63)
+    })
+}
+
+fn certificate_vector(side: &Certificate, support: [u64; 4]) -> Result<[i8; 256]> {
+    require(
+        (1..=4095).contains(&side.gold_id)
+            && (1..=4095).contains(&side.rival_id)
+            && side.gold_id != side.rival_id
+            && side.gold_prior <= 1 << 48
+            && side.rival_prior <= 1 << 48,
+        "certificate identity or Q48 prior out of range",
+    )?;
+    let valid_slot = |bank: u32, slot: u32| {
+        slot / 64 == bank && support[bank as usize] & (1_u64 << (slot % 64)) != 0
+    };
+    let mut vector = [0; 256];
+    for bank in 0..4 {
+        let (gold, rival) = (side.gold_slots[bank], side.rival_slots[bank]);
+        require(
+            valid_slot(bank as u32, gold) && valid_slot(bank as u32, rival),
+            "certificate references a slot outside the supported bank",
+        )?;
+        vector[gold as usize] += 1;
+        vector[rival as usize] -= 1;
+    }
+    let target = i128::from(side.gold_prior);
+    let rival = i128::from(side.rival_prior);
+    let threshold = i128::from(side.required_difference);
+    let step = 1_i128 << 32;
+    require(
+        vector.iter().any(|&k| k != 0)
+            && target + step * (threshold - 1) <= rival
+            && target + step * threshold > rival,
+        "certificate bound is not the exact strict Q48 threshold",
+    )?;
+    Ok(vector)
+}
+
+fn verify_certificates(
+    path: &Path,
+    population: &BTreeMap<u32, (u64, u32, bool)>,
+    masks: [u64; 4],
+) -> Result<Value> {
+    let observations_path = path.join("observations.jsonl");
+    let mut observations = BTreeMap::new();
+    stream(&observations_path, |obs: DeviceObservation| {
+        require(
+            observations
+                .insert((obs.ordinal, obs.gold_id, obs.rival_id), obs)
+                .is_none(),
+            "duplicate raw certificate observation",
+        )
+    })?;
+    let mut used = BTreeSet::new();
+    let count = stream(
+        &path.join("certificates.jsonl"),
+        |pair: [Certificate; 2]| {
+            let [left, right] = &pair;
+            require(
+                left.group != right.group,
+                "certificate pair shares a source group",
+            )?;
+            for side in &pair {
+                require(
+                    used.insert(side.ordinal)
+                        && population.get(&side.ordinal) == Some(&(side.group, side.gold_id, true)),
+                    "certificate rows overlap or are outside the common TRAIN cohort",
+                )?;
+                let key = (side.ordinal, side.gold_id, side.rival_id);
+                let sample = observations
+                    .remove(&key)
+                    .ok_or("missing raw certificate observation")?;
+                require(
+                    [
+                        sample.gold.gold,
+                        sample.gold.rival,
+                        sample.rival.gold,
+                        sample.rival.rival,
+                    ]
+                    .into_iter()
+                    .all(|address| address < (1 << 24))
+                        && sample.gold.gold == sample.gold.rival
+                        && sample.gold.gold == sample.rival.gold
+                        && sample.gold.prior == side.gold_prior
+                        && sample.rival.prior == side.rival_prior
+                        && unpack(sample.gold.gold) == side.gold_slots
+                        && unpack(sample.rival.rival) == side.rival_slots,
+                    "certificate differs from the captured GPU addresses or priors",
+                )?;
+            }
+            let a = certificate_vector(left, masks)?;
+            let b = certificate_vector(right, masks)?;
+            require(
+                a.into_iter().zip(b).all(|(l, r)| l + r == 0)
+                    && i128::from(left.required_difference) + i128::from(right.required_difference)
+                        > 0,
+                "certificate inequalities can coexist or have different incidence vectors",
+            )
+        },
+    )?;
+    require(
+        observations.is_empty(),
+        "orphan raw certificate observation",
+    )?;
+    let upper_bound = COMMON_ROWS
+        .checked_sub(count)
+        .ok_or("too many certificates")?;
+    let lower_bar = (COMMON_ROWS * 4).div_ceil(5);
+    let summary = read_json(&path.join("summary.json"))?;
+    require(
+        summary["addressing"] == "geometry"
+            && summary["rows"] == COMMON_ROWS
+            && summary["original_rivals_per_row"] == 4094
+            && summary["disjoint_certified_pairs"] == count
+            && summary["shared_strict_win_upper_bound"] == upper_bound
+            && summary["full_policy_retention_bar"] == lower_bar
+            && summary["certificates_exclude_full_retention_bar"] == (upper_bound < lower_bar),
+        "certificate-derived bound disagrees with experiment summary",
+    )?;
+    Ok(json!({
+        "disjoint_pairs":count,
+        "certified_rows":used.len(),
+        "raw_gpu_observations_compared":used.len(),
+        "shared_strict_win_upper_bound":upper_bound,
+        "full_policy_retention_bar":lower_bar,
+        "excludes_full_policy_retention_bar":upper_bound < lower_bar,
+    }))
+}
+
 fn verify(prior: &Path, current: &Path) -> Result<Value> {
     let support: Support =
         serde_json::from_reader(BufReader::new(File::open(current.join("support.json"))?))?;
@@ -742,7 +1078,6 @@ fn verify(prior: &Path, current: &Path) -> Result<Value> {
                 .all(|(key, old)| key.1 < 2 && new_words.get(key) == Some(old)),
         "uncentered replay failed for an epoch checkpoint",
     )?;
-    type PriorVisits = BTreeMap<(Fit, u32, Addressing), (Electorate, Learning)>;
     let mut old_visits = PriorVisits::new();
     let old_count = stream(&prior.join("visits.jsonl"), |row: PriorVisit| {
         row.fit.check()?;
@@ -757,6 +1092,7 @@ fn verify(prior: &Path, current: &Path) -> Result<Value> {
         )
     })?;
     require(old_count == 64 * TRAIN_ROWS, "wrong historical visit count")?;
+    let frozen_sparse = verify_frozen_sparse(current, &old_words, &old_visits, support.geometry)?;
     let mut population = BTreeMap::new();
     let mut reported = BTreeMap::<Fit, Value>::new();
     let epochs = read_json(&current.join("epochs.json"))?;
@@ -774,7 +1110,6 @@ fn verify(prior: &Path, current: &Path) -> Result<Value> {
     )?;
     let mut summaries = Vec::new();
     let mut batch: Option<(Fit, Epoch)> = None;
-    let mut previous_positions = BTreeMap::<(u32, Policy, u32), (u32, usize)>::new();
     let mut shared_positions = BTreeMap::<(u32, u32, u32), usize>::new();
     let mut gates = BTreeMap::from([(Policy::Full, true), (Policy::GoldOnly, true)]);
     let mut finish = |fit: Fit, epoch: Epoch| -> Result<()> {
@@ -843,18 +1178,17 @@ fn verify(prior: &Path, current: &Path) -> Result<Value> {
             *position == row.visit_index,
             "locked schedule differs across arms",
         )?;
-        if !row.centered && row.addressing == Addressing::Geometry {
-            let key = (row.fit.seed, row.fit.policy, row.ordinal);
-            let last = previous_positions.insert(key, (row.fit.epoch, row.visit_index));
-            let elapsed = if let Some((epoch, index)) = last {
-                require(row.fit.epoch == epoch + 1, "epoch order differs")?;
-                Some(TRAIN_ROWS + row.visit_index - index)
-            } else {
-                require(row.fit.epoch == 1, "initial epoch missing")?;
-                None
-            };
-            require(row.visits_since_prior == elapsed, "visit spacing differs")?;
-        }
+        let prior_index = if row.fit.epoch == 1 {
+            None
+        } else {
+            Some(
+                *shared_positions
+                    .get(&(row.fit.seed, row.fit.epoch - 1, row.ordinal))
+                    .ok_or("missing prior visit position")?,
+            )
+        };
+        let elapsed = prior_index.map(|index| TRAIN_ROWS + row.visit_index - index);
+        require(row.visits_since_prior == elapsed, "visit spacing differs")?;
         if batch.as_ref().is_some_and(|(fit, _)| *fit != row.fit) {
             if let Some((fit, epoch)) = batch.take() {
                 finish(fit, epoch)?;
@@ -911,6 +1245,18 @@ fn verify(prior: &Path, current: &Path) -> Result<Value> {
         };
         held_receipt.insert(policy.key(), held);
     }
+    let audit_path = current.join("joint-conflicts");
+    let conflicts_required = gate_receipt.values().any(|&p| !p);
+    require(
+        run["joint_conflicts_audit"] == conflicts_required
+            && audit_path.try_exists()? == conflicts_required,
+        "joint conflict audit dispatch disagrees with the preregistered gate",
+    )?;
+    let certificates = if conflicts_required {
+        verify_certificates(&audit_path, &population, support.geometry)?
+    } else {
+        Value::Null
+    };
     Ok(json!({
         "historical_visits_verified":old_count,
         "historical_visit_mismatches":0,
@@ -920,6 +1266,8 @@ fn verify(prior: &Path, current: &Path) -> Result<Value> {
         "epochs":summaries,
         "two_seed_gate":gate_receipt,
         "confirmation":held_receipt,
+        "frozen_sparse":frozen_sparse,
+        "joint_conflicts":certificates,
     }))
 }
 
@@ -1024,5 +1372,29 @@ mod tests {
         );
         assert_eq!(defeat["centered_retention"]["defined_resamples"], 0);
         assert_eq!(defeat["pass"], false);
+    }
+
+    #[test]
+    fn certificates_validate_strict_integer_boundary_and_support() {
+        let mut side = Certificate {
+            ordinal: 0,
+            group: 11,
+            gold_id: 2,
+            rival_id: 3,
+            gold_prior: 3,
+            rival_prior: 2,
+            gold_slots: [0, 64, 128, 192],
+            rival_slots: [1, 64, 128, 192],
+            required_difference: 0,
+        };
+        let vector = certificate_vector(&side, [3; 4]).unwrap();
+        assert_eq!(&vector[..2], &[1, -1]);
+        assert!(vector[2..].iter().all(|&v| v == 0));
+        side.required_difference = 1;
+        assert!(certificate_vector(&side, [3; 4]).is_err());
+        side.rival_prior = side.gold_prior;
+        assert!(certificate_vector(&side, [3; 4]).is_ok());
+        side.rival_slots[0] = 64;
+        assert!(certificate_vector(&side, [3; 4]).is_err());
     }
 }
