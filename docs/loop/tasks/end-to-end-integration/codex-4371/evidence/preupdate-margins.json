@@ -1,0 +1,120 @@
+{
+  "protocol": "uor-matched-human-preupdate-margins/1",
+  "split": "train",
+  "scope": "online pre-update states in matched roster order",
+  "step_receipts_jsonl_sha256": "ede98370a9ae5f3727d19b7e7a5a6a994425aafb8c0eefbf5643cdd8ad1610e1",
+  "arms": [
+    {
+      "arm": "paired",
+      "total": 89,
+      "active": {
+        "pairs": 58,
+        "positive_side_gaps": {
+          "0": 0,
+          "1": 58,
+          "2": 0
+        },
+        "ordinary_first_matches": {
+          "0": 50,
+          "1": 8,
+          "2": 0
+        },
+        "target_group_elections": {
+          "0": 44,
+          "1": 14,
+          "2": 0
+        },
+        "both_first_matches": 0,
+        "both_groups": 0,
+        "no_ids_no_groups": 44,
+        "only_one_gap_both_ids_wrong": 50,
+        "wrong_on_at_least_one_side": 58
+      },
+      "satisfied": {
+        "pairs": 31,
+        "positive_side_gaps": {
+          "0": 0,
+          "1": 31,
+          "2": 0
+        },
+        "ordinary_first_matches": {
+          "0": 27,
+          "1": 4,
+          "2": 0
+        },
+        "target_group_elections": {
+          "0": 19,
+          "1": 12,
+          "2": 0
+        },
+        "both_first_matches": 0,
+        "both_groups": 0,
+        "no_ids_no_groups": 19,
+        "only_one_gap_both_ids_wrong": 27,
+        "wrong_on_at_least_one_side": 31
+      },
+      "applied": 58
+    },
+    {
+      "arm": "zero",
+      "total": 89,
+      "active": {
+        "pairs": 66,
+        "positive_side_gaps": {
+          "0": 0,
+          "1": 66,
+          "2": 0
+        },
+        "ordinary_first_matches": {
+          "0": 58,
+          "1": 8,
+          "2": 0
+        },
+        "target_group_elections": {
+          "0": 47,
+          "1": 19,
+          "2": 0
+        },
+        "both_first_matches": 0,
+        "both_groups": 0,
+        "no_ids_no_groups": 47,
+        "only_one_gap_both_ids_wrong": 58,
+        "wrong_on_at_least_one_side": 66
+      },
+      "satisfied": {
+        "pairs": 23,
+        "positive_side_gaps": {
+          "0": 0,
+          "1": 23,
+          "2": 0
+        },
+        "ordinary_first_matches": {
+          "0": 20,
+          "1": 3,
+          "2": 0
+        },
+        "target_group_elections": {
+          "0": 16,
+          "1": 7,
+          "2": 0
+        },
+        "both_first_matches": 0,
+        "both_groups": 0,
+        "no_ids_no_groups": 16,
+        "only_one_gap_both_ids_wrong": 20,
+        "wrong_on_at_least_one_side": 23
+      },
+      "applied": 0
+    }
+  ],
+  "matched_position_contrast": {
+    "control_below_treatment_satisfied": 15,
+    "control_satisfied_treatment_below": 7,
+    "first_id_changed_pairs": 25,
+    "elected_group_tuple_changed_pairs": 18,
+    "more_correct_first_preupdate": 2,
+    "fewer_correct_first_preupdate": 1,
+    "more_target_group_elections_preupdate": 2,
+    "fewer_target_group_elections_preupdate": 2
+  }
+}
