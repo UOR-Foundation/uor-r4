@@ -11,4 +11,6 @@ The 710-row readback checked the published question IDs, official labels, source
 | Article reserve | 5ad3f788604f3c001a3ffa23 | The question uses a spelling variant of the named Sergei Fyodorov. |
 | Published DEV | 5ad050c877cf76001a686fc2 | The paragraph supplies two Los Angeles Major League Soccer teams in the requested interval; the question transposes words in the league name. |
 
+The reviewer scanned metadata for all 114 immediate TRAIN pairs and same-span one-word changes across the splits, then read selected raw passages. Two additional TRAIN pairs were flagged: 56de7016cffd8e1900b4b8c8 paired with 5a5ab76c9c0277001abe714b (the passage describes orthodox teaching as sound), and 56f75185aef2371900625b0c paired with 5ad4c5ed5b96ef001a10a009 (the question changes the precision of the stated goal of locating the Proto-Slavic homeland). This flags five TRAIN pairs, two reserve pairs and one published DEV pair.
+
 The original manifests and archive preserve the published-label instrument. Any claim about genuine answerability on a new natural training or evaluation tape requires separate passage-level review and a new seal. The controlled authored assertion/denial tape and the semantic D87 review have different provenance. Their counts are unchanged.
