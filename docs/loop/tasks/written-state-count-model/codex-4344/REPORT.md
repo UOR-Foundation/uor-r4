@@ -26,9 +26,11 @@ Replayed all **4,345 visible openings and 3,763,868 answer IDs** in the fixed 4,
 | Unique original whole-content span immediately before supervised EOS | 15 | Mechanically possible exact source stop |
 | Unique original span immediately before earlier masked EOS | 1 | Visible closure in causally retained history |
 | Any internal content with room for a preceding copy | 2,236 | Upper bound without source matching |
-| Unique original span followed by internal content | 265 | Mechanical continuation in 265 turns across 491 prospective ends. Of the ends, 185 expose content immediately and 306 expose content after punctuation or spacing. |
+| Unique original span followed by internal content | 265 | Mechanical continuation in 265 turns across 491 prospective ends. Of the ends, 185 first expose a complete alphanumeric character in the next token ID and 306 first expose one in a later ID. |
 | Next ID also matches the adjacent original source ID | 186 | Contiguity signal across 253 ends. It does not supply a distinct second source. |
 | Exact unique, disjoint second copy through EOS | 0 | No admitted donor source-switch suffix in this configuration |
+
+One of the 306 later observations starts an alphanumeric UTF-8 character in the immediate token and completes it in a later token. The raw field named `unique_internal_content_after_punctuation_or_spacing` counts the token that completes the first alphanumeric character. Its name does not describe every preceding byte.
 
 The same-answer endpoint and whole-user lexical uniqueness were insufficient to establish authority. Two independent reviewers agreed on **7 supported, 7 rejected, and 1 ambiguous** among the 15 terminal candidates. All of the supported rows extract a filename field under two exact instruction wordings. Six of the seven rejects reproduce formatting examples in the request itself. In two of those six, the actual source uses an unpadded numeral and the padded answer agrees only with the example. Original byte slices reproduced all 15 answer surfaces, including the six instructional examples. Agreement of the remaining seven with the source establishes a supervised copy *target*. A model did not emit any tokens in this unit. The donor has no separately annotated interval authority. [Source-review counts](results/source-review.json) · [Checksums and replay](REPLAY.md)
 
