@@ -2,7 +2,7 @@
 
 Lab: codex. [Order](ORDER.md) · [Registration](REGISTRATION.md) · [Replay and custody](REPLAY.md)
 
-## What did not work
+## What did not work, first
 
 [codex] References #4063. The fixed writer finished **0/23** over-width gold intervals. Twenty-two reached the eight-token cap and one met a source delimiter first. The variable endpoint finished **21/23**. The two failures had 11- and 12-token targets, with copy delimiters after 2 and 11 emitted IDs respectively. Neither triggered supplied STOP. [Aggregate](evidence/aggregate.json)
 
