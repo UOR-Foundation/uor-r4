@@ -41,12 +41,3 @@ required-features = ["cuda"]
 name = "packet-parity"
 path = "src/bin/packet-parity.rs"
 required-features = ["packet-parity"]
-[[bin]]
-name = "packet-parity"
-path = "src/bin/packet-parity.rs"
-required-features = ["packet-parity"]
-<<<<<<< HEAD
-
-
-=======
->>>>>>> origin/main
