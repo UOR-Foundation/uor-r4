@@ -9,3 +9,11 @@ Run on Wick with the built gate tools from this unit, one of the native signed c
 ```sh
 bash rivals/run.sh "$GATE_TOOLS" "$SIGNED_CAPTURE" "$ORIGINAL_KEYS" "$OUT"
 ```
+
+The full-coordinate overlap audit compares exact signed coordinate arrays. It measures whether any correctly addressed site's four-block tuple also occurs at a competing address and whether target tuples recur across the two exposed panels. This is an identity census. It neither estimates the transfer of a trained representation nor tests a tuple dictionary in live service. Supply the two native signed captures and the two exact-address keys.
+
+```sh
+jq -nc --slurpfile earlier "$EARLIER" --slurpfile recent "$RECENT" \
+    --slurpfile k0 "$EARLIER_KEY" --slurpfile k1 "$RECENT_KEY" \
+    -f rivals/tuple-overlap.jq
+```
