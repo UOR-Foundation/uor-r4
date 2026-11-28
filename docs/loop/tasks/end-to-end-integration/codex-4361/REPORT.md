@@ -12,6 +12,8 @@
 
 ## Measurements
 
+[codex] This is an opt-in cold research replay inside the ordinary CLI. The reference step allocates a forward cache and vectors on each token. This path does not meet the charter's allocation-free steady-state runtime rule. The measured result is text-client parity on the tested checkpoints. The M4 frozen runtime still requires preallocated state, measured zero steady-state allocations, transition parity and the registered target-device performance checks. [Serving boundary and build](REPLAY.md)
+
 [codex] Each row below contains the same 222 articles. The correct group is the vocabulary cell containing the first reference token. The conditional rank asks where that token would rank within its own cell, including when the model selected a different cell.
 
 | Training history or control | Correct group selected | Reference rank 1 / top 8 within its cell | First ID correct | First wrong original ID by offset | Natural EOS | Exact through EOS |
