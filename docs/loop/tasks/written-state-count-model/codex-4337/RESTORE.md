@@ -84,3 +84,32 @@ bash "$RESTORE/supply-tools/count.sh" "$REGENERATED" \
     "$REPLAY/collection-bin/uor-chat" "$BALANCED" "$TOKENIZER" "$REGENERATED/supply"
 (cd "$REGENERATED/supply" && sha256sum --strict -c "$RESTORE/next-supply-v1/OUTPUTS.sha256")
 ```
+
+## Restore the prospective pilot and corrected grading validation
+
+The 64,067-byte companion contains the frozen prospective article split, source
+picks and private semantic adjudications. Its corrected grading validation
+supersedes the derived grades preserved in the original archive. The original
+packet supplies the raw client records. The regrade reproduced all 24 original
+grade and summary pairs byte for byte across 440 sessions. The repaired grader
+rejected all 12 forged controls. [Revision-pinned private companion](https://huggingface.co/datasets/caseyallard/uor-r4-store/resolve/2219b8d7f38814b19b86a09a526903edbf00d313/results/codex/grounded-interval-fit-20261127/companion.tar.zst) · [Prospective pilot](supply/PILOT.md) · [Companion receipt](evidence/companion.json)
+
+Use fresh `COMPANION_DOWNLOAD` and `COMPANION_RESTORE` paths. The companion
+restore checks all packed members, the original pilot seals and the regrade
+validation receipt digest. The forced download matched the upload, and the
+fresh restore verified all 56 members. The restored pilot source reproduced the
+split, picks and selected source text byte for byte. A same-length corrupted
+packet was refused before extraction.
+
+```sh
+receipt="$UNIT/evidence/companion.json"
+repository=$(jq -er .repository "$receipt")
+revision=$(jq -er .revision "$receipt")
+packet=$(jq -er .path "$receipt")
+hf datasets info "$repository" --revision "$revision" --expand private,sha --json |
+    jq -e --arg revision "$revision" '.private == true and .sha == $revision'
+hf download "$repository" "$packet" --repo-type dataset --revision "$revision" \
+    --force-download --local-dir "$COMPANION_DOWNLOAD"
+bash "$UNIT/archive/restore-companion.sh" "$COMPANION_DOWNLOAD/$packet" \
+    "$receipt" "$COMPANION_RESTORE"
+```
