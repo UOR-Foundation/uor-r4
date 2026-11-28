@@ -12018,3 +12018,94 @@ Next, by outcome:
   the other-step sheet comes next.
 
 No milestone number changes.
+
+### Result (2026-11-28)
+
+Negatives first:
+- **Guess 3 failed.** The wrong id comes from a pointer on all nine, but on
+  `m2-reply512` rows 224, 320 and 380 that pointer is in a shared row
+  (`by_row` shared), not the row's own. On 107 and 99 it is the row's own,
+  but the first read slot there is `Next`, which names nothing.
+- **Guess 5 failed on rows 224, 320 and 380.** There `var-s2`'s first read
+  slot is the narrow pointer, and it names nothing. `Next` answers with the
+  wanted id at read rank 1. On the six home rows guess 5 held.
+- **No single outranking slot shape covers 5 of the 9.** The wide pointer
+  back 9, ahead 4 answers on 2 rows (seed 1). The pointer back 8, ahead 4
+  answers on 4 (seed 2). The narrow pointer answers on 3 (seed 2). By the
+  plan's Next rule the nine are scattered. They stay a reported cost, and
+  the other-step sheet comes next.
+- Why `v315-s2`'s narrow pointer reads an id on rows 224, 320 and 380 is
+  not read (below).
+- One draw at each seed. Development panels only. The pattern under
+  "After the read" was not pre-registered.
+
+By the plan's classes, all nine are **order**. On every row, a read slot
+in the 315 reader's answering row still names the wanted id. A read slot
+naming the reply's id ranks above it.
+
+| rows (seed) | cases | 315 reader: the slot that answers (right, wrong) | the slot naming the wanted id (right, wrong), read rank | variety reader: first read slot |
+|---|---|---|---|---|
+| 107, 99 (1) | 1 | pointer back 9, ahead 4, wide (33, 0) | narrow pointer (248, 40), 4 | narrow pointer, the wanted id (225, 0) |
+| 47, 39 and 283, 275 (2) | 2 | pointer back 8, ahead 4 (46, 1) | narrow pointer (273, 44), 5 | narrow pointer, the wanted id (232, 0) |
+| 224; 320, 380 (2) | 2 | narrow pointer, shared row (7, 0) | `Next` (1,044, 153), 1 | narrow pointer naming nothing (13, 0), then `Next` |
+
+Guesses:
+1. Held. Every trace and jq exits 0. The 315 reader's trace departs on
+   all nine at the places `newlost.jq` found; the variety reader's is
+   exact on all nine.
+2. Held: order on 9 of 9.
+3. Failed (above).
+4. Held. On the six home rows the first read slot is `Next` (seed 1) or
+   the pointer back 5, ahead 3 (seed 2); both name nothing. The narrow
+   pointer holds 40 and 44 wrong reads, at read rank 4 and 5.
+5. Failed on 224, 320 and 380 (above); held on the six home rows.
+6. Held. 107 and 99, 47 and 39, and 283 and 275 have equal reference ids
+   and equal slot lists. 47 and 283 are different cases with one slot
+   list: the same answering row. 320 and 380 are one case; 224 is another,
+   with the same slot list.
+
+After the read (post-hoc; host only; `runs/c447/v315s2post`, 19 outputs
+in `outputs.sha256`):
+- **The rank.** On all 18 rows listed (both readers), the read slots stand
+  in the order of right/(right+wrong+1). A slot naming nothing passes, and
+  the first slot naming an id answers.
+- **One pattern on all nine.**
+  - The slot that answers has few reads and almost no wrong reads: 7 to
+    46 right, 0 or 1 wrong, scores 0.875 to 0.971.
+  - The slot naming the wanted id has many reads and some wrong: 248 to
+    1,044 right, 40 to 153 wrong, scores 0.858 to 0.871.
+  - It is a property of the score, not of one slot shape.
+- **The home rows.**
+  - The narrow pointer is anchored at 315, one ahead: the value's first id
+    after the home opening. In the variety reader it holds no wrong read
+    and ranks first.
+  - With 315 in the pool it holds 40 and 44 wrong reads, which drop it to
+    0.858. That is the change that won back the 54.
+  - On these three cases, the first read slot that names an id is a
+    pointer anchored at id 349, four ahead. It is not in the variety
+    reader's row for that case (`var-s2` holds one slot list on all four
+    seed-2 home rows).
+  - On the two seed-2 cases, the row also holds no `Copy` and no wide reply
+    pointer. In `var-s2`'s row both name the wanted id (69, 0).
+- **Rows 224, 320 and 380.**
+  - Both readers anchor the shared row's narrow pointer at id 280 (not
+    315), and it stands 3 times in both.
+  - In `v315-s2` it stands with the word 3 times and reads an id; in
+    `var-s2`, 0 times, and it reads nothing. One prompt, one anchor; why
+    the count differs is not read.
+  - The pointer's 7 rights then outrank `Next`'s 1,044 rights with 153
+    wrong.
+
+What this says, scoped: 315 in the pool wins back the lost home rows by
+giving the narrow pointer wrong reads, so that another slot ranks first.
+The nine new losses are rows where the slot that then ranks first names
+another id. On all nine it ranks first because it has few reads and no
+wrong read, not because of its shape or what it names. That is the same
+property that let `Copy` and the wide pointer win back the 54.
+
+Next (by the plan's rule): the nine stay a reported cost of the 315 arm.
+The other-step sheet comes next. The post-hoc pattern (few reads outrank
+many reads with a few wrong) is a candidate for its own plan, from the
+geometry, after that.
+
+No milestone number changes.
