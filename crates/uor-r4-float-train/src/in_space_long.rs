@@ -2136,6 +2136,17 @@ pub fn set_head_margin(m: f64) {
     HEAD_MARGIN.with(|cell| cell.set(m.max(0.0)));
 }
 
+/// Dense hinge: `mean_k relu(margin + s_k - s_target)` equals `sum_all relu(...) / k` whenever fewer
+/// than `k` scores lie within the margin of the target, because every other term is exactly zero.
+/// That is checked per step; a violated bound is refused rather than silently changing the loss.
+pub fn set_rival_dense(on: bool) {
+    RIVAL_DENSE.with(|cell| cell.set(on));
+}
+
+fn rival_dense() -> bool {
+    RIVAL_DENSE.with(std::cell::Cell::get)
+}
+
 fn head_margin() -> f64 {
     match HEAD_MARGIN.with(std::cell::Cell::get) {
         m if m > 0.0 => m,
@@ -2182,6 +2193,38 @@ fn check_fused_targets(targets: &[u32], rows: usize, vocabulary: usize) -> Resul
 fn nearest_loss_on(table: &Tensor, query: &Tensor, targets: &[u32], cell: bool) -> Result<Tensor> {
     let (rows, width) = query.dims2()?;
     let device = query.device();
+    // The dense form of the wide hinge: one pass over the score row, no top-k selection. Exact while
+    // the count of scores inside the margin stays under k, which is the condition checked below.
+    if rival_dense() && !cell {
+        let scores = nearest_scores(query, table)?;
+        let target_ids = Tensor::from_vec(targets.to_vec(), (rows, 1), device)?;
+        let target_score = query
+            .sub(&table.index_select(&target_ids.flatten_all()?, 0)?)?
+            .abs()?
+            .mean_keepdim(1)?
+            .neg()?;
+        let margin = TOKEN_MARGIN.with(|cell| cell.get()) as f32;
+        let inside = scores
+            .broadcast_sub(&target_score)?
+            .affine(1.0, f64::from(margin))?
+            .relu()?;
+        let k = rivals();
+        let over = inside
+            .gt(0f32)?
+            .to_dtype(DType::U32)?
+            .sum(1)?
+            .max(0)?
+            .to_scalar::<u32>()? as usize;
+        if over > k {
+            return Err(invalid(format!(
+                "the dense rival hinge found {over} scores inside the margin, more than --rivals {k}; \
+                 it would not equal the top-k mean, so run with selection instead"
+            )));
+        }
+        let loss = inside.sum_all()?.affine(1.0 / (rows * k) as f64, 0.0)?;
+        stage_clock::mark("objective.hinge");
+        return Ok(loss);
+    }
     // The fused pass returns the table's `SHEET_RIVALS` nearest wrong positions, which is what both
     // hinge forms read: the mean over them (nearest) and the nearest one alone (cell). It was
     // gated off for the cell objective with no reason in the code; the cell form reads a subset of
@@ -2250,6 +2293,8 @@ thread_local! {
     static TAIL_WEIGHT: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
     /// The head term's own margin. Zero means "the token margin", so nothing changes unless set.
     static HEAD_MARGIN: std::cell::Cell<f64> = const { std::cell::Cell::new(0.0) };
+    /// Score the wide hinge on the dense score row instead of selecting the top-k rivals.
+    static RIVAL_DENSE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -3171,6 +3216,10 @@ thread_local! {
     /// `(sum, rows)` of `log2(rank + 1)` accumulated by [`row_picks`] for the reading that started
     /// it: `nearest_reading` resets it before the pass and reads it back after.
     static RANK_BITS: std::cell::Cell<(f64, usize)> = const { std::cell::Cell::new((0.0, 0)) };
+    /// (rows, bits) per rank band: rank 1, 2-8, 9-64, 65-256, 257-1024, >1024. The rank code is a sum
+    /// over rows, so this is where a deficit actually lives.
+    static RANK_BANDS: std::cell::RefCell<[(u64, f64); 6]> =
+        const { std::cell::RefCell::new([(0, 0.0); 6]) };
     /// (rows, hits): the dense argmin is among the reader's candidates.
     static SERVED_RECALL: std::cell::Cell<(usize, usize)> = const { std::cell::Cell::new((0, 0)) };
 }
@@ -3184,6 +3233,7 @@ fn nearest_reading(
     served: bool,
 ) -> Result<(NearestReading, WriterReading)> {
     RANK_BITS.set((0.0, 0));
+    RANK_BANDS.with(|bands| *bands.borrow_mut() = [(0, 0.0); 6]);
     SERVED_RECALL.set((0, 0));
     let (mut all_queries, mut opening_queries) = (Vec::new(), Vec::new());
     let picks = row_picks(
@@ -3210,6 +3260,23 @@ fn nearest_reading(
     let (recall_rows, recall_hits) = SERVED_RECALL.get();
     reading.recall_rows = recall_rows;
     reading.recall_hits = recall_hits;
+    RANK_BANDS.with(|bands| {
+        let b = bands.borrow();
+        let total: u64 = b.iter().map(|x| x.0).sum();
+        if total > 0 {
+            let names = ["r1", "r2-8", "r9-64", "r65-256", "r257-1024", "r>1024"];
+            let row: Vec<String> = names
+                .iter()
+                .zip(b.iter())
+                .map(|(n, (rows, bits))| {
+                    let share = *rows as f64 / total as f64 * 100.0;
+                    let per_row = if *rows > 0 { bits / *rows as f64 } else { 0.0 };
+                    format!("{n} {share:.1}% ({per_row:.2} b/row)")
+                })
+                .collect();
+            println!("[ranks] rows {total}: {}", row.join("  "));
+        }
+    });
     let (bits_sum, bits_rows) = RANK_BITS.get();
     if bits_rows > 0 {
         reading.rank_bits = bits_sum / bits_rows as f64;
@@ -3407,9 +3474,23 @@ fn row_picks(
                     .sum(1)?
                     .to_vec1::<f32>()?;
                 let (mut sum, mut rows) = RANK_BITS.get();
-                for count in &above {
-                    sum += ((*count as f64) + 2.0).log2();
-                }
+                RANK_BANDS.with(|bands| {
+                    let mut b = bands.borrow_mut();
+                    for count in &above {
+                        let bits = ((*count as f64) + 2.0).log2();
+                        sum += bits;
+                        let band = match *count as usize {
+                            0 => 0,
+                            1..=7 => 1,
+                            8..=63 => 2,
+                            64..=255 => 3,
+                            256..=1023 => 4,
+                            _ => 5,
+                        };
+                        b[band].0 += 1;
+                        b[band].1 += bits;
+                    }
+                });
                 rows += above.len();
                 RANK_BITS.set((sum, rows));
                 above
