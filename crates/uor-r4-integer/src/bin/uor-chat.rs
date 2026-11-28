@@ -2703,6 +2703,24 @@ impl SpanReleaseTrace {
     }
 }
 
+fn discrete_eos_ends_generation(
+    prediction: u32,
+    native_eos_enabled: bool,
+    text_eos_id: Option<u32>,
+) -> bool {
+    (native_eos_enabled && prediction == native_copy::EOS) || text_eos_id == Some(prediction)
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_keeps_raw_parity_running_through_native_eos() {
+    let eos = native_copy::EOS;
+    assert!(!discrete_eos_ends_generation(eos, false, None));
+    assert!(discrete_eos_ends_generation(eos, true, None));
+    assert!(discrete_eos_ends_generation(eos, false, Some(eos)));
+    assert!(!discrete_eos_ends_generation(7, true, Some(eos)));
+}
+
 #[cfg(test)]
 #[test]
 fn ordinary_termination_keeps_explicit_control_and_copy_sites() {
@@ -3014,6 +3032,12 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         ));
     }
     let native_no_read = cli.no_native_occurrence || use_interval;
+    let native_eos_enabled = native_no_read
+        || cli.authenticated_copy
+        || cli.word_ending
+        || use_termination
+        || alternate_count_writer;
+    let text_eos_id = text_mode.as_ref().map(|(_, protocol, _)| protocol.eos_id);
     let mut occurrence_writer = if native_no_read {
         Some(native_copy::Session::without_occurrence(&model)?)
     } else if let Some(opening) = user_opening.as_ref().filter(|_| whole_turn_copy) {
@@ -3134,6 +3158,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let mut context = prompt.to_vec();
     let decode_tokens = cli.pair_replay.project.map_or(cli.max_tokens, |_| 0);
     let mut generated_ids = Vec::with_capacity(decode_tokens);
+    let mut stopped_on_eos = false;
     let mut count_masses = Vec::new();
     #[cfg(feature = "p1-count-serving")]
     let mut p1_steps = Vec::new();
@@ -3363,20 +3388,14 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
             authenticated_steps.extend(occurrence_event);
         }
         generated_ids.push(prediction);
-        if (occurrence_writer.is_some() || word_ending.is_some() || termination_identity.is_some())
-            && prediction == native_copy::EOS
-        {
+        if discrete_eos_ends_generation(prediction, native_eos_enabled, text_eos_id) {
+            stopped_on_eos = true;
             break;
         }
-        #[cfg(feature = "p1-count-serving")]
-        if (p1.is_some() || p4.is_some()) && prediction == 1 {
-            break;
-        }
-        if text_mode
-            .as_ref()
-            .is_some_and(|(_, protocol, _)| prediction == protocol.eos_id)
-        {
-            break;
+        if prediction == native_copy::EOS && occurrence_writer.is_some() {
+            // A generate-only observer can trace the legacy raw-ID emitter,
+            // whose causal window includes EOS like any other ID.
+            occurrence_writer = Some(native_copy::Session::generate_only(&model)?);
         }
         if context.len() == context_limit {
             context.remove(0);
@@ -3469,12 +3488,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         if use_termination {
             record["decoding"] = native_termination::SCHEMA.into();
         }
-        record["stop"] = if generated_ids.last() == Some(&native_copy::EOS) {
-            "eos"
-        } else {
-            "max_tokens"
-        }
-        .into();
+        record["stop"] = if stopped_on_eos { "eos" } else { "max_tokens" }.into();
     }
     if let Some(session) = word_ending {
         record["decoding"] = native_word_ending::DECODING.into();
