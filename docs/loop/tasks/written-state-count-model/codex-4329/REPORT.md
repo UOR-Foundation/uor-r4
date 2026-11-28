@@ -46,7 +46,7 @@ The immediate fit has annotation-based candidates and controlled authored negati
 
 ## Plain summary
 
-The current donor alone gives misleading opening labels. There is enough verified material for a bounded comparison of source selection and abstention. The existing writer still fails on the natural examples even before it can use their verified source.
+The current donor alone gives misleading opening labels. The authored controls support a bounded comparison. The SQuAD pairs supply annotation-based candidates for passage-level review. The existing writer still fails on the natural examples even before it can use their verified source.
 
 A revision-pinned cold download reconstructed all 13 reproducible outputs byte for byte. The 65 packaged members and the separate manifest of 33 private Wick files were verified. [Restore and archive identity](RESTORE.md)
 
