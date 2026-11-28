@@ -11372,3 +11372,123 @@ place 3, pooled over the three panels), in this order:
 - Whatever the rule, this is one draw of one reader, `n2rf1`. A rule here
   closes a configuration, never a mechanism. Any sheet needs its own plan
   and FIT.
+
+### Result (2026-11-27)
+
+Plan `33f1b7758435`. wick host, `runs/c447/slot3`, script `slot3-run.sh`
+(48f906fd7f2e), `conjunction-probe-v117 slot-trace`, no build, no GPU, no
+train.
+
+Negatives first:
+
+- **The rule is partial.** Neither "Next missing" nor "Next outcounted"
+  fires.
+  - On 24 of the 54 lost home rows (44 in 100), `var`'s answering row holds
+    no read `Next`. That is under the nine in ten rule 2 needs. On those 24
+    the row holds no `Next` slot at all.
+  - It holds a read `Next` on 30 (56 in 100), under the nine in ten rule 3
+    needs. On all 30, `Next` has fewer rights than the narrow pointer.
+  - On 15 of the 30, `Next` names nothing, because place 2 was named by a
+    token.
+- **Guess 2 fails:** 24 of the 54 hold no read `Next`, not 49.
+- **Guess 4 fails.** `ctl`'s row puts `Next` first on all 54 prompts, but
+  never with more rights than its narrow pointer.
+  - `Next`, `Copy`, the wide pointer and the narrow pointer record the same
+    right count on every row, 217 to 1,760, with no wrong.
+  - `ranked`'s sort is stable, so on that tie `Next` comes first by its
+    place in the row.
+- **Guess 8 fails.** None of the 54 rows is full; each holds 5 or 7 slots.
+- **Row 178 was wrong** that listing the slots needed a build. The plan
+  above corrects it.
+- **Scope.** One draw of one reader, `n2rf1`, on three development panels.
+  No milestone number is changed.
+
+What holds:
+- **No slot in `var`'s answering row has a wrong read, on any of the 54.**
+  The narrow pointer is first on all 54 by right count alone. It has 206 to
+  276 right reads, against 57 to 83 for every slot naming the wanted id.
+- On 39 of the 54 the row holds read slots naming the wanted id, with no
+  wrong:
+  - `Copy` at read rank 1 and the wide pointer at read rank 2, each with 58
+    to 83 right reads;
+  - on 15 of the 39, `Next` too, at read rank 3, with 57 or 80.
+- On the other 15 the row holds no read slot naming the wanted id. Place 2
+  was named by a token, `Next` names nothing, and the row holds no `Copy`
+  or wide pointer.
+- No token slot names the wanted id on any of the 54.
+- On `var`'s 714 right home rows the narrow pointer is the first read slot
+  on all 714.
+
+Instrument:
+- `PINS OK` and `FIXTURES OK`.
+- Each v117 trace equals row 178's v106 trace on every field but the two
+  lists, on all 512 prompts. The exact counts are the same: `var` 488, 492
+  and 492; `ctl` 512 on each.
+- Every cross-check (c0 to c3) holds on every row of the six traces.
+- Each trace took 0.28 to 0.52 s, at 242,720 to 267,408 kB peak.
+- Outputs: `decision.json` 37c7ddb0b7ee, `outputs.sha256` 7da1398147f8.
+
+The pre-registered numbers (`var`'s lost home rows that depart at place 3,
+unless named):
+
+| | m2-reply512 | third same | third stated | pooled |
+|---|---|---|---|---|
+| lost home rows, departing at place 3 | 18 | 18 | 18 | 54 |
+| place 2 named by a token, read from a place | 9, 9 | 15, 3 | 15, 3 | 39, 15 |
+| no read `Next` | 0 | 12 | 12 | 24 |
+| read `Next` with fewer rights than the narrow pointer | 18 | 6 | 6 | 30 |
+| of those, `Next` names the wanted id | 9 | 3 | 3 | 15 |
+| narrow pointer first, with no wrong | 18 | 18 | 18 | 54 |
+| read `Copy` and wide pointer naming the wanted id | 9 | 15 | 15 | 39 |
+| no read slot naming the wanted id | 9 | 3 | 3 | 15 |
+| token slot naming the wanted id; full rows | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| `var` right home: narrow pointer first | 238 | 238 | 238 | 714 |
+| `ctl` on the 54: `Next` first; with more rights than the narrow pointer | 18; 0 | 18; 0 | 18; 0 | 54; 0 |
+| `ctl` right home: the same | 238; 0 | 238; 0 | 238; 0 | 714; 0 |
+
+Right reads in `var`'s answering row on the 54, by place 2 (every count
+with 0 wrong):
+
+| place 2 | rows | narrow pointer | `Next` | `Copy` and wide pointer |
+|---|---|---|---|---|
+| read from a place | 15 | 276 (9), 206 (6) | 80, 57; names the wanted id | 81, 58 |
+| named by a token, `Next` held | 15 | 261 (9), 207 (6) | 30, 24; names nothing | none |
+| named by a token, no `Next` | 24 | 238 (12), 266 (12) | none | 83, 77 |
+
+Guesses:
+- Held: 1 (the instrument), 3 (15 of the 54), 5 (714 of 714), 6 (39 of
+  the 54), 7 (none) and 9 (0.52 s and 267,408 kB at most).
+- Failed: 2 (24 of the 54), 4 (`Next` first on 54, with more rights on
+  none) and 8 (no row full).
+
+By rule 5 (partial), what holds is that the narrow pointer outranks by count
+alone. On all 54 no slot has a wrong read, and every slot naming the wanted
+id has fewer rights. The nearest rule is 3: a read `Next` on 30 of the 54,
+outcounted on all 30. Rule 2's share stands at 24 of the 54.
+
+**Read after the rule, not pre-registered.** This is arithmetic from
+`ranked` on these counts; nothing ran.
+- Take a slot with no wrong read. The narrow pointer falls below it once
+  its own wrongs w give right_other × (w + 1) > right_narrow.
+- On the 39 rows with `Copy` and the wide pointer, that is 2 wrong reads
+  where the counts are 238 and 83. It is 3 on the rest: 276 and 81, 206 and
+  58, 266 and 77.
+- On the 15 rows with no read slot naming the wanted id, no order of the
+  row's slots gives the wanted id.
+- `ctl`'s order rests on a tie. Four slots have the same record, and
+  `Next` is first by its place in the row.
+
+Next:
+- By rule 5, as rule 3: a sheet for a variety TRAIN where 315 also stands
+  between the asked opening and the reply, so the narrow pointer meets
+  wrong reads.
+  - By the arithmetic above, 2 or 3 such reads per row would put `Copy` or
+    the wide pointer first on the 39.
+  - Whether `Copy` and the wide pointer stay free of wrong reads there is
+    for that sheet to measure.
+  - It is a GPU train, one change against `var`, with its own plan and
+    FIT; its bar is written there.
+- It would not reach the 15 rows with no read slot naming the wanted id.
+  Those fit rule 2's step: home openings that all end in 315, so place 2 is
+  read from a place. A sheet could carry both changes only as two arms,
+  each against `var`.
