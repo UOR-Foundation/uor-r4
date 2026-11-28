@@ -36,6 +36,20 @@ The natural baseline used published SQuAD annotations and mechanically verified 
 
 Each four-epoch fit used the same 468 original prefixes (258 positive, 210 NoRead). It changed 228/513 signed i16 words. The two fresh fits returned the same bytes, with SHA-256 64465acceb876799cf1ebe06c36029c87f6f31863f37ead21fd07cf41aa439d0. AOT CUDA and the restored ordinary Rust reader agreed on all 3,258 arm/case decisions, all 214,776 candidates and all 3,436,416 feature indices. The finite fixture demonstrated actual post-update selection, abstention on ties, and selection of a later original address sharing a token ID. One Vast RTX 4090 cost $0.869/hour at the quoted rate; about seven minutes from provision request to deletion gives an estimated $0.10 compute charge. The provider invoice was not measured. Training and scientific device scoring ran on the rental. Wick ran build, restore and ordinary integer client work alongside its existing GPU job. [FIT](FIT.md) · [Device fit](evidence/fit.json) · [Parity](evidence/parity.json) · [Cold restoration](RESTORE.md)
 
+## Ordinary replies and the first wrong token
+
+Of 618 held single-turn prompts, 393 have a defined reference answer through EOS. All 393 fit the 16-token allowance. The other 225 are published impossible questions with no uniquely specified reply. Treating an abstention on those rows as an exact answer would inflate the score.
+
+| On the 393 held references | Original framed | Whole turn, frozen | Whole turn, fitted |
+|---|---:|---:|---:|
+| First output token correct | 37 | 19 | 13 |
+| First error at token 1 / 2 / 3 (one-based) | 356 / 30 / 7 | 374 / 13 / 6 | 380 / 10 / 3 |
+| Exact reply through natural EOS | 0 | 0 | 0 |
+
+On protected case c021 the original client copied “ green” (ID 1074) from position 19, emitted the period, then emitted “g” (73) instead of EOS (1) at token three. The expanded frozen reader copied “ green” from the wrong original address and made the same first visible error. The fitted reader copied “Wh” (759) from position 40 and failed on token one. All first decisions and fallback commits joined to their CUDA decisions across 1,086 rows per arm. The 141 incorrect fitted admissions on the 170 immediate reserve questions labelled impossible were actual authenticated copies. [Original held token errors](evidence/held-generation.json) · [Commit provenance](evidence/first-commit.json)
+
+The same normal post-load serving path ran across the panel with fresh per-prompt state. Its complete traces matched 309 cold-process calls covering 103 representative inputs in every arm. On eight additional real human requests, every arm hit the 16-token cap eight times. Reading the 24 replies found whitespace, punctuation and short fragments; none fulfilled its request. These eight prompts were a descriptive sample with no human panel grade. [Ordinary comparison and private replay](RESTORE.md)
+
 ## Checks run at the head
 
 The GPU fixture, repeated fit, reversed evaluation order, full CUDA–Rust candidate replay and cold D11 reconstruction passed. The product tests compared legacy balanced traces, authenticated initial copy, native fallback, true user-role bounds and two subsequent self-fed steps. The focused occurrence unit tests used the existing stack-test import correction only in a disposable Wick test checkout. The delivered product executable was built from the unmodified production source at its recorded pin.
