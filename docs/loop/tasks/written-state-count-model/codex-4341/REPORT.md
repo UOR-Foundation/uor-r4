@@ -31,11 +31,13 @@ Supplying the original source raised exact address sequences from 5/73 to 70/73.
 
 The proposed arm selected a source on 28/43 unsupported prompts and actually committed original-source tokens on 25/43. The frozen visibility recognizer found 12 empty responses, zero visible refusals and 31 requiring semantic review. The 31 are preserved for blinded human grading. The count of factual false claims remains unresolved. Both the source and writer results independently keep the locked articles closed. [Visibility and writer totals](evidence/writer-guard.json)
 
-All 12 ordinary arms finished their 116 prompts, including all permuted-label and zero-table controls. Together with the 146 supplied-source interventions, that gives 1,538 recorded replies. The four actual fits each completed zero of 73 supported replies through natural EOS. Unsupported source commits were 41 for historical count, 39 for historical geometry and 25 for each natural arm, on the same 43 negative prompts. [Ordinary results by arm](evidence/ordinary-arms.json)
+All 12 ordinary arms finished their 116 prompts, including all permuted-label and zero-table controls. Together with the 146 supplied-source interventions, that gives 1,538 recorded replies. The complete writer matrix took 33 minutes 44 seconds on Wick. Each of the twelve variants completed zero of 73 supported replies through natural EOS. Unsupported source commits were 41 for historical count, 39 for historical geometry and 25 for each natural arm, on the same 43 negative prompts. [Ordinary results by arm](evidence/ordinary-arms.json)
 
 ## Checks run at the head
 
 [codex] Two independent source assessments and the ordinary tokenizer established the common panel before fitting. Independent finite tests rejected forged or missing EOS, wrong original addresses, altered self-fed history and mismatching control identities. Source scores, TRAIN repeats, protected cases and partner swaps were verified against reopened artifacts. The descriptive bank audit reconstructed every natural-geometry score and all 380 own-target versus mate margins from the fitted integer table. [Independent FIT](FIT.md) · [Bank audit](analysis/banks.md)
+
+The complete private archive is 46,911,015 bytes with 964 members. Force-downloading its pinned revision reproduced both source and writer grades byte for byte. A same-length corrupted packet failed restoration. [Restore instructions](RESTORE.md) · [Archive receipt](evidence/archive.json)
 
 ## Skills used
 
