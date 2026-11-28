@@ -11620,3 +11620,102 @@ Next, by outcome (the sheet's stop rule):
 - **Cost:** a trace of the new losses.
 
 No milestone number changes.
+
+### Result (2026-11-27)
+
+Negatives first:
+- **Guess 6 failed.** `v315` won back 18, 18 and 18 lost home rows, not
+  9, 15 and 15. Every lost home row on the three bar panels came back,
+  including those where row 179 found no `Copy` naming the wanted id.
+- **Guess 7 failed.** The 15 rows with no read slot naming the wanted id
+  (9, 3, 3) did not stay lost. They came back with the rest.
+- **One new loss on each third panel** (third same row 107, third stated
+  row 99; 0 on `m2-reply512`). Both are home rows. In both, the reply
+  leaves the reference at place 3, the value's first id; the id there is
+  not 315, and the reply is one id longer. Its cause is not read.
+- The rate (21 of 2,464 pool places) was set from the bar panels' own share
+  of 315. It is one TRAIN draw at seed 1. All fifteen panels are
+  development panels; no sealed panel was read.
+- The trace reading below came after the result and was not pre-registered.
+
+The verdict by the sheet's bar: **PASS.**
+
+| panel | `var` (read again) | `v315` | change |
+|---|---|---|---|
+| `m2-reply512` | 488 | 512 | +24 |
+| blind same | 512 | 512 | 0 |
+| blind s | 199 | 199 | 0 |
+| blind swapped, untold | 0, 0 | 0, 0 | 0 |
+| blind q, qs | 48, 7 | 48, 7 | 0 |
+| blind stated | 512 | 512 | 0 |
+| third same | 492 | 511 | +19 |
+| third s | 390 | 390 | 0 |
+| third swapped, untold | 0, 0 | 0, 0 | 0 |
+| third q, qs | 8, 1 | 8, 1 | 0 |
+| third stated | 492 | 511 | +19 |
+
+| bar panel | lost home rows | won back | new losses | other wins |
+|---|---|---|---|---|
+| `m2-reply512` | 18 | 18 | 0 | 6 |
+| third same | 18 | 18 | 1 | 2 |
+| third stated | 18 | 18 | 1 | 2 |
+
+- Rule 3 (Cost): not met. No count fell; the four swapped and untold
+  panels stay at 0.
+- Rule 4 (PASS): met. Won back 18, 18, 18 against 6, 10, 10; counts 512,
+  511, 511 against at least 494, 502, 502.
+- The other wins are exactly `var`'s lost job rows from the cost trace:
+  272, 280, 324, 332, 368 and 376 on `m2-reply512`; 368 and 370 on third
+  same; 376 and 378 on third stated.
+
+Instrument (guesses 1 to 5 held):
+- `PINS OK inputs`, `RECIPE OK base`, `RECIPE OK var`, `PINS OK grammar`,
+  grammar check `ok`, `FIXTURES OK` (known answers held on all three bar
+  panels).
+- The 315 stream equals the temp draw: `MASK SAME AS var`; 315 in 22,113
+  places in the variety stream and 25,489 in the 315 stream; 387,898
+  places differ, 3,376 of them now 315. Tokens sha256 e48f0736e115, mask
+  sha256 381ff6a73bdb (the variety stream's).
+- `var` read again gives `var1`'s reply ids on all fifteen panels.
+- Host save exit 0. GPU train exit 0, with `equal`, host is file, GPU is
+  file, same on a second run and control differs all true. Reader
+  57931a9fb20b; 34,471 forms; 1,919,443 held rows; kernel 555,026 ms;
+  host train 14,762 ms.
+- All fifteen reads `equal`. `won` `ok` true on all three. The three slot
+  traces exit 0.
+- Guesses 8, 9 and 10 held: no cost, at most 1 new loss per bar panel, q
+  and qs unchanged.
+
+The traces, read after the result (v117 slot-trace at place 3, summed by
+row 179's `rows.jq` with the cost trace's lost rows, into
+`runs/c447/v315post`; host only):
+- On all 54 lost home rows, the narrow pointer in the row that now answers
+  place 3 holds 42 to 50 wrong reads, where `var`'s held none (row 179).
+  It now ranks third to sixth among the read slots.
+- The first read slot now names the wanted id on all 54: on `m2-reply512`,
+  `Copy` on 9 and the wide pointer on 9; on each third panel, `Copy` on 15
+  and the wide pointer on 3.
+- On `m2-reply512` all 18 rows now hold seven slots, with the wide pointer
+  naming the wanted id at read rank 0 or 1. In `var`, 9 of them held five
+  slots with neither the wide pointer nor `Copy` (row 179). So the 315
+  stream changed which slots those rows hold, as well as their order. That
+  is why guess 7 failed.
+- On `var`'s lost job rows, the first slot is a pointer (back 7, ahead 4)
+  naming nothing. `Copy` (read rank 2) and the wide pointer (read rank 3)
+  name the wanted id. How these rows came back is not read.
+
+What this says, scoped: on one draw of a variety TRAIN at seed 1, 21 pool
+entries of 315 gave the narrow pointer wrong reads on the answering rows.
+`Copy` or the wide pointer then ranked first, and every lost home row on
+the three bar panels came back at no cost. It does not say the same holds
+at another seed, another rate, or on panels not read here.
+
+Next (the sheet's PASS unlock):
+- a second draw of the 315 stream before any wider claim;
+- a sheet for the other step (home openings that do not all end in 315),
+  as its own arm against `var`. With all 54 lost home rows back, that arm
+  has nothing left to win on these panels; it would test the step on its
+  own.
+- the two new losses are a trace read of their own.
+
+No milestone number changes.
