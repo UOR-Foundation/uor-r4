@@ -6,6 +6,8 @@
 //! `d11-scorer panel-score SEED1_LUT SEED2_LUT PANEL_CONFIG_JSON DECISION_RECEIPT_JSON REPORT_JSON`
 //! `d11-scorer m1-close-grade OUT_GRADE_JSON OUT_FRESH_GATE_JSON`
 //! `d11-scorer toks ARTIFACT_LUT REPORT_JSON [--prompt TOKENS_JSON]`
+//! `d11-scorer copy-rollout ARTIFACT PANEL TRAINED_STATE PREDICTIONS PREVIOUS_TRACE REPORT` (CUDA)
+//! `d11-scorer role-swap ARTIFACT_LUT CASES_JSON REPORT_JSON` (CUDA)
 //!
 //! `toks` times `IntegerDiscreteModel` serving on this machine by the step-6
 //! protocol (1 warmup, 20 runs, 192-token prefill, 64-token decode).
@@ -27,6 +29,17 @@ use m1_d11_artifact_scorer_instrument as inst;
 use serde_json::Value;
 use uor_r4_discrete::training::DriverConfig;
 use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+
+#[cfg(feature = "cuda")]
+mod content_rollout;
+#[cfg(feature = "cuda")]
+mod copy_rollout;
+#[cfg(feature = "cuda")]
+mod role_swap;
+#[cfg(feature = "cuda")]
+mod span_rollout;
+#[cfg(feature = "cuda")]
+mod value_rollout;
 
 fn read_json(path: &str) -> Result<Value, String> {
     let bytes = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
@@ -59,6 +72,72 @@ fn json_bytes(value: &Value) -> Result<Vec<u8>, String> {
 
 fn run(args: &[String]) -> Result<(), String> {
     match args {
+        #[cfg(feature = "copy-completion")]
+        [cmd, artifact] if cmd == "completion-finite" => {
+            println!("{}", value_rollout::completion::finite(artifact)?);
+            Ok(())
+        }
+        #[cfg(feature = "copy-completion")]
+        [cmd, manifest, digest, artifact, bare, picks, out] if cmd == "entity-writer-action" => {
+            refuse_existing(&[out])?;
+            let result = value_rollout::completion::entity_writer::action(artifact, bare, picks, manifest, digest)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "copy-completion")]
+        [cmd, manifest, digest, artifact, bare, picks, out] if cmd == "entity-writer-crossed" => {
+            refuse_existing(&[out])?;
+            let result = value_rollout::completion::entity_writer::crossed(artifact, bare, picks, manifest, digest)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "copy-completion")]
+        [cmd, artifact, bare, picks, out] if cmd == "entity-writer" => {
+            refuse_existing(&[out])?;
+            let result = value_rollout::completion::entity_writer::run(artifact, bare, picks)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "copy-completion")]
+        [cmd, artifact, bare, picks, out] if cmd == "completion-blind" => {
+            refuse_existing(&[out])?;
+            let result = value_rollout::completion::blind(artifact, bare, picks)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "copy-completion")]
+        [cmd, paths, blind, out] if cmd == "completion-rollout" => {
+            refuse_existing(&[out])?;
+            let result = value_rollout::completion::run(paths, blind)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "cuda")]
+        [cmd, artifact, grade, span_state, span_picks, state, picks, out] if cmd == "value-rollout" => {
+            refuse_existing(&[out])?;
+            let result = value_rollout::run(artifact, grade, span_state, span_picks, state, picks)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "cuda")]
+        [cmd, artifact, grade, old_state, old_picks, state, picks, out] if cmd == "span-rollout" => {
+            refuse_existing(&[out])?;
+            let result = span_rollout::run(artifact, grade, old_state, old_picks, state, picks)?;
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "cuda")]
+        [command, artifact, grade, paths, out] if command == "content-rollout" => {
+            refuse_existing(&[out])?;
+            let result = content_rollout::run(artifact, grade, paths)?;
+            // Batch traces can be large. Preserve every raw word in compact JSON.
+            write_new(out, &serde_json::to_vec(&result).map_err(|e| e.to_string())?)
+        }
+        #[cfg(feature = "cuda")]
+        [command, artifact, panel, state, picks, prior, out] if command == "copy-rollout" => {
+            refuse_existing(&[out])?;
+            let result = copy_rollout::run(artifact, panel, state, picks, prior)?;
+            write_new(out, &json_bytes(&result)?)
+        }
+        #[cfg(feature = "cuda")]
+        [command, artifact, fixture, report] if command == "role-swap" => {
+            refuse_existing(&[report])?;
+            let result = role_swap::run(artifact, fixture)?;
+            write_new(report, &json_bytes(&result)?)
+        }
         [command, checkpoint, out, report] if command == "export" => {
             refuse_existing(&[out, report])?;
             let exported = inst::export_checkpoint(&read_json(checkpoint)?)?;
@@ -162,7 +241,7 @@ fn run(args: &[String]) -> Result<(), String> {
                   | fresh-score SEED1_LUT SEED2_LUT FRESH_CONFIG_JSON DECISION_RECEIPT_JSON REPORT_JSON \
                   | panel-score SEED1_LUT SEED2_LUT PANEL_CONFIG_JSON DECISION_RECEIPT_JSON REPORT_JSON \
                   | m1-close-grade OUT_GRADE_JSON OUT_FRESH_GATE_JSON \
-                  | toks ARTIFACT_LUT REPORT_JSON [--prompt TOKENS_JSON]"
+                  | copy-rollout ARTIFACT PANEL TRAINED_STATE PREDICTIONS PREVIOUS_TRACE REPORT | toks ARTIFACT_LUT REPORT_JSON [--prompt TOKENS_JSON]"
             .into()),
     }
 }
@@ -237,7 +316,9 @@ fn score_two_seeds(
     two_seed_gate(&receipt, &tables1.artifact_sha256, &config, panel)?;
     two_seed_gate(&receipt, &tables2.artifact_sha256, &config, panel)?;
     let command = if panel { "panel-score" } else { "fresh-score" };
-    Err(format!("{command} runs on the GPU: build with --features cuda (and UOR_NVCC_ARCH)"))
+    Err(format!(
+        "{command} runs on the GPU: build with --features cuda (and UOR_NVCC_ARCH)"
+    ))
 }
 
 #[cfg(feature = "cuda")]

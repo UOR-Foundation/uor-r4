@@ -10,11 +10,19 @@ depends_on: []
 scope: [docs/harness/prep/read-binding-on-lawful-read*, docs/labs/read-binding-on-lawful-read/**, docs/loop/tasks/read-binding-on-lawful-read/**]
 ---
 
+**November 17, 2026 · retired from the schedule under D68.** The completed Stage T line supplies no current Flock/Relation read that needs the proposed binding. P2 read and P3 pointer experiments live under #4063. Reopen when an identified read consumes this kernel and can compare wrong-value errors against its unbound read on 40 items per seed across three seeds, for 120 pooled observations. [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [antigravity-70](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/read-binding-on-lawful-read/antigravity-70/REPORT.md)
+
+### Historical registration and evidence
+
+The original rationale, acceptance criteria and work instructions follow.
+
 ## Why it matters
 
 It would give the lawful reads a training signal that worked on a softmax read.
 
 ## What is missing
+
+**November 17, 2026.** The old Stage T prerequisite has concluded. The specific Flock/Relation binding kernel and its three-seed, 120-item comparison remain outstanding. Link any new candidate to the P2 read or P3 pointer decision that would use it. [antigravity-70 report](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/read-binding-on-lawful-read/antigravity-70/REPORT.md) · [PR #4046](https://github.com/UOR-Foundation/uor-r4/pull/4046)
 
 Read binding (a teacher marks which earlier value the question asks for and the read is rewarded for landing on it) cut wrong-value errors from 47 to 30 of 120 over 3 seeds, but on a softmax read. It has not been ported to a Flock or Relation read.
 

@@ -5,6 +5,7 @@
 //! is no PTX-JIT fallback, runtime source compiler, or CPU model.
 
 use crate::carrier::{CarrierMode, CarrierSelection};
+use crate::corpus::MAX_BATCH_ROWS;
 use crate::proposal_timing::{EventDuration, HostTimings, ProposalTimings, HOST_SPANS};
 use crate::{
     address_cells::AddressMetric,
@@ -1003,12 +1004,13 @@ impl Device {
         read_spec.validate(spec)?;
         read_initialization.validate(read_spec)?;
         let snap_word = normalization_mode.device_word()?;
-        if snap_word != 0 && read_spec == ReadSpec::Route {
+        if snap_word != 0 && matches!(read_spec, ReadSpec::Route | ReadSpec::Pick) {
             return Err(invalid("snap-scale control needs a Flock or Relation read"));
         }
         if let Some(config) = &position {
             config.validate(spec, read_spec)?;
         }
+        read_spec.admits_position_word(position.as_ref().map_or(0, |c| c.mode.device_word()))?;
         let metadata = BinderPlan::new(spec.context as usize)?;
         let packed = packed_geometry();
         if packed.len() != 5120 {
@@ -1360,13 +1362,19 @@ impl Device {
         }
         // Fresh process identity even for byte-identical reloads. No carried
         // batch/proposal from another model instance becomes valid by loading.
+        // Pick admits its position word at construction; the other reads load
+        // the step table below exactly as before.
+        let construction_position = match snapshot.read_spec {
+            ReadSpec::Pick => snapshot.position.clone(),
+            _ => None,
+        };
         let mut model = Self::new_with_position(
             snapshot.spec,
             snapshot.read_spec,
             snapshot.objective_policy,
             snapshot.read_initialization,
             snapshot.normalization_mode,
-            None,
+            construction_position,
             snapshot.seed,
             ordinal,
         )?;
@@ -1445,7 +1453,7 @@ impl Device {
                 "carried batch belongs to another model/source/geometry",
             ));
         }
-        if !(1..=64).contains(&batch.rows)
+        if !(1..=MAX_BATCH_ROWS).contains(&batch.rows)
             || batch.plan.is_none()
             || batch.valid_lengths.len() != batch.rows as usize
             || batch
@@ -1455,7 +1463,7 @@ impl Device {
             || batch.ids.len() != batch.rows as usize * self.spec().context as usize
         {
             return Err(invalid(
-                "forward/proposal requires 1..64 admitted nonempty row plans",
+                "forward/proposal requires 1..4096 admitted nonempty row plans",
             ));
         }
         if targets.len() != batch.rows as usize
@@ -1476,12 +1484,13 @@ impl Device {
 
     pub fn carry(&self, identities: &[Identity]) -> Result<CarriedBatch> {
         let context = self.spec().context as usize;
-        let lengths =
-            if identities.len().is_multiple_of(context) && identities.len() / context <= 64 {
-                vec![self.spec().context; identities.len() / context]
-            } else {
-                Vec::new()
-            };
+        let lengths = if identities.len().is_multiple_of(context)
+            && identities.len() / context <= MAX_BATCH_ROWS as usize
+        {
+            vec![self.spec().context; identities.len() / context]
+        } else {
+            Vec::new()
+        };
         self.encode_carried(identities, identities.to_vec(), lengths)
     }
 
@@ -1491,7 +1500,7 @@ impl Device {
     pub fn carry_windows(&self, windows: &[Vec<Identity>]) -> Result<CarriedBatch> {
         let spec = self.spec();
         if windows.is_empty()
-            || windows.len() > 64
+            || windows.len() > MAX_BATCH_ROWS as usize
             || windows.iter().any(|w| {
                 w.is_empty()
                     || w.len() > spec.context as usize
@@ -1499,7 +1508,7 @@ impl Device {
             })
         {
             return Err(invalid(
-                "carry_windows requires 1..64 nonempty causal prefixes of length1..context with valid IDs",
+                "carry_windows requires 1..4096 nonempty causal prefixes of length1..context with valid IDs",
             ));
         }
         let mut padded = Vec::with_capacity(windows.len() * spec.context as usize);
@@ -1658,7 +1667,8 @@ impl Device {
             ReadSpec::Route => {
                 ROUTE_TRACE_HEADER_WORDS + self.metadata.stages() * ROUTE_TRACE_STAGE_WORDS
             }
-            ReadSpec::Flock { .. } | ReadSpec::Relation { .. } => {
+            // Pick writes its five words at the start of the same per-block record.
+            ReadSpec::Flock { .. } | ReadSpec::Relation { .. } | ReadSpec::Pick => {
                 FLOCK_TRACE_HEADER_WORDS + self.metadata.stages() * FLOCK_TRACE_LEVEL_WORDS
             }
         });

@@ -100,6 +100,80 @@ typedef struct {
     int32_t rel[D11_MAX_NODES];
 } D11Scratch;
 
+// Diagnostic only. Position indices refer to the source token emitted by a copy
+// (the successor, not its preceding key). -1 denotes an absent source.
+typedef struct {
+    int32_t orbit_source;
+    int32_t pair_source;
+    int32_t pair_distance;
+    int32_t effective_source;
+    uint32_t read_code;
+    uint32_t rec_code;
+    uint32_t mixed_token;
+    uint32_t writer_token;
+    uint32_t winning_score_lo, winning_score_hi;
+    uint32_t target_score_lo, target_score_hi;
+    uint32_t target_in_pool;
+} D11PointerTrace;
+
+// Optional read-only taps. Native compare/selection never reads these words.
+typedef struct {
+    uint32_t mass_lo, mass_hi;
+    uint32_t terms[6];
+    uint32_t pool_member;
+    uint32_t gate_rank, gate_full_rank, mass_ties, eligible_mass_ties;
+    uint32_t prior_count, prior_rank, prior_ties;
+    uint32_t writer_cell, writer_distance, writer_admitted;
+    uint32_t writer_rank, writer_full_rank, writer_distance_ties, writer_admitted_ties;
+} D11TokenProbe;
+
+typedef struct {
+    D11PointerTrace pointer;
+    int32_t read[32];
+    int32_t recurrence[32];
+    int32_t recurrent_frames[4];
+    int32_t recurrence_sum[32];
+    // Flock/Relation uses portable active-trace ordering for enabled levels,
+    // omitting word 3 (eligible count). Route records its chosen node and frame.
+    uint32_t routes[4][D11_MAX_STAGES][28];
+    uint32_t prior_selected, pool_size, positive_candidates;
+    uint32_t writer_candidates;
+    D11TokenProbe probes[3];
+} D11RowProbe;
+
+// Final occurrence-addressed writer. The host validates the four state words
+// and the original prompt fence before launch; the ordinary scorer validates
+// token IDs/length. io starts with state + four stop IDs and ends with the
+// ExactCopyStep words. No read crosses into the appended continuation.
+D11_HD static void d11_exact_copy_write(const uint32_t* prefix, uint32_t prediction,
+                                        uint32_t* io) {
+    uint32_t active = io[0], source = io[1], cursor = io[2], fence = io[3];
+    uint32_t emitted = prediction, exact_id = UINT32_MAX, copied = 0, release = 0;
+    if (active != 0) {
+        if (cursor - source == 8) {
+            release = 3;
+        } else if (cursor == fence) {
+            release = 2;
+        } else {
+            uint32_t id = prefix[cursor];
+            if (id == io[4] || id == io[5] || id == io[6] || id == io[7]) {
+                release = 1;
+            } else {
+                ++cursor;
+                emitted = id;
+                exact_id = id;
+                copied = 1;
+            }
+        }
+    }
+    io[0] = release == 0 ? active : 0;
+    io[2] = cursor;
+    io[4] = emitted;
+    io[5] = exact_id;
+    io[6] = copied;
+    io[7] = release;
+}
+
 D11_HD static uint32_t d11_abs_diff(int32_t a, int32_t b) {
     return a >= b ? (uint32_t)(a - b) : (uint32_t)(b - a);
 }
@@ -181,7 +255,7 @@ D11_HD static int32_t d11_snap(const int32_t* x, int32_t n) {
 // route_read (:856-918), one block.
 D11_HD static int32_t d11_route_block(
     const D11Model* m, const uint32_t* prefix, int32_t length, const D11Plan* p,
-    int32_t block, int32_t* out) {
+    int32_t block, int32_t* out, D11RowProbe* probe = 0) {
     const int32_t* query = d11_token_block(m, prefix[length - 1], block);
     int32_t node = 0;
     int32_t root = 0;
@@ -222,6 +296,13 @@ D11_HD static int32_t d11_route_block(
             }
             next_node = best == 0 ? parent->c0 : (best == 1 ? parent->c1 : parent->c2);
         }
+        if (probe != 0) {
+            uint32_t* route = probe->routes[block][stage];
+            route[1] = 1;
+            route[2] = goal;
+            route[4] = next_node;
+            route[12] = total;
+        }
         if (p->nodes[next_node].atom >= 0) {
             const int32_t* carrier = d11_token_block(m, prefix[p->nodes[next_node].atom], block);
             d11_action(total, carrier, out);
@@ -235,7 +316,8 @@ D11_HD static int32_t d11_route_block(
 // flock_or_relation_read (:919-1146), one block.
 D11_HD static int32_t d11_flock_relation_block(
     const D11Model* m, const uint32_t* prefix, int32_t length, const D11Plan* p,
-    D11Scratch* s, int32_t block, int32_t relation_active, int32_t* out) {
+    D11Scratch* s, int32_t block, int32_t relation_active, int32_t* out,
+    D11RowProbe* probe = 0) {
     int32_t blocks = m->blocks;
     int32_t stages = m->stages;
     int32_t n_nodes = p->node_count;
@@ -441,17 +523,28 @@ D11_HD static int32_t d11_flock_relation_block(
         if (found == 0) {
             continue;
         }
+        uint32_t* route = probe != 0 ? probe->routes[block][l] : 0;
         int32_t sum[8] = {0, 0, 0, 0, 0, 0, 0, 0};
         for (int32_t k = 0; k < found; ++k) {
             int32_t node = top[k];
             int32_t act = (int32_t)D11_BFS[(s->frame[node] << 4) + fq];
             int32_t carried[8];
             d11_action(act, s->payload[node], carried);
+            if (route != 0) {
+                route[4 + k] = node;
+                route[12 + k] = act;
+                route[20 + k] = d11_root_id(carried);
+            }
             for (int32_t d = 0; d < 8; ++d) {
                 sum[d] += carried[d];
             }
         }
         int32_t mroot = d11_snap(sum, found);
+        if (route != 0) {
+            route[0] = (uint32_t)(gate + 1);
+            route[1] = found;
+            route[2] = mroot;
+        }
         for (int32_t d = 0; d < 8; ++d) {
             int32_t v = (int32_t)D11_ROOTS[mroot][d];
             u[d] += gate > 0 ? v : -v;
@@ -545,14 +638,10 @@ D11_HD static void d11_trunk_sparse_key_range(const uint32_t* trunk, int32_t voc
     *out_hi = lo;
 }
 
-D11_HD static void d11_trunk_consider_candidate(const uint32_t* trunk, int32_t vocab,
+D11_HD static uint64_t d11_trunk_candidate_score(const uint32_t* trunk, int32_t vocab,
                                                 uint32_t q_key, uint32_t r_key, uint32_t c_key,
                                                 int32_t has_ptr, uint32_t ptr_tok, uint32_t tok,
-                                                uint64_t* best_s, uint32_t* best_u,
-                                                uint32_t* best_tok) {
-    if (tok >= (uint32_t)vocab) {
-        return;
-    }
+                                                uint32_t* terms = 0) {
     uint32_t qr_key = (q_key << 16) | r_key;
     uint32_t qc_key = (q_key << 16) | c_key;
     uint32_t rc_key = (r_key << 16) | c_key;
@@ -562,7 +651,25 @@ D11_HD static void d11_trunk_consider_candidate(const uint32_t* trunk, int32_t v
     uint64_t c_qc = (uint64_t)d11_trunk_sparse_get(trunk, vocab, 9, qc_key, tok);
     uint64_t c_rr = (uint64_t)d11_trunk_sparse_get(trunk, vocab, 2, rc_key, tok);
     uint64_t ptr_boost = (has_ptr && ptr_tok == tok) ? (1ULL << 8) : 0ULL;
-    uint64_t s = (c_qr << 6) + (c_qc << 5) + (c_rr << 3) + (c_r << 1) + c_q + ptr_boost;
+    if (terms != 0) {
+        terms[0] = (uint32_t)c_q;
+        terms[1] = (uint32_t)c_qr;
+        terms[2] = (uint32_t)c_r;
+        terms[3] = (uint32_t)c_qc;
+        terms[4] = (uint32_t)c_rr;
+        terms[5] = (uint32_t)ptr_boost;
+    }
+    return (c_qr << 6) + (c_qc << 5) + (c_rr << 3) + (c_r << 1) + c_q + ptr_boost;
+}
+
+D11_HD static void d11_trunk_consider_candidate(const uint32_t* trunk, int32_t vocab,
+                                                uint32_t q_key, uint32_t r_key, uint32_t c_key,
+                                                int32_t has_ptr, uint32_t ptr_tok, uint32_t tok,
+                                                uint64_t* best_s, uint32_t* best_u,
+                                                uint32_t* best_tok) {
+    if (tok >= (uint32_t)vocab) return;
+    uint64_t s = d11_trunk_candidate_score(trunk, vocab, q_key, r_key, c_key,
+                                           has_ptr, ptr_tok, tok);
     uint32_t u = trunk[70 + (int32_t)tok];
     if (s > *best_s || (s == *best_s && s > 0ULL && u > *best_u)
         || (s == *best_s && s > 0ULL && u == *best_u && tok < *best_tok)) {
@@ -572,24 +679,16 @@ D11_HD static void d11_trunk_consider_candidate(const uint32_t* trunk, int32_t v
     }
 }
 
-// DiscreteTrunkTables::apply_joint_pointer_gate (discrete_d11.rs:627-662).
-D11_HD static int32_t d11_trunk_apply_joint_pointer_gate(
-    const D11Model* m, const uint32_t* prefix, int32_t length, int32_t* q) {
-    if (m->blocks != 4) {
-        return D11_ERR_SHAPE;
-    }
-    int32_t read_roots[4];
-    for (int32_t b = 0; b < 4; ++b) {
-        read_roots[b] = d11_root_id(q + b * 8);
-        if (read_roots[b] < 0) {
-            return D11_ERR_ORBIT;
-        }
-    }
-    uint32_t r_key = ((uint32_t)read_roots[0] & 0xFu)
-        | (((uint32_t)read_roots[1] & 0xFu) << 4)
-        | (((uint32_t)read_roots[2] & 0xFu) << 8)
-        | (((uint32_t)read_roots[3] & 0xFu) << 12);
+// Shared native key for the unmodified trunk and the assistant-opening readout.
+struct D11MidpointRoots {
+    uint32_t transported;
+    uint32_t raw;
+};
 
+D11_HD static int32_t d11_trunk_recurrence(const D11Model* m, const uint32_t* prefix,
+                                           int32_t length, uint32_t* code, D11RowProbe* probe = 0,
+                                           D11MidpointRoots* midpoint = 0) {
+    if (length <= 0) return D11_ERR_PREFIX_LENGTH;
     const uint32_t* step_candidates = m->trunk + 1;
     const uint32_t* norm_candidates = m->trunk + 65;
     const uint32_t* packed_roots = m->trunk + 70 + m->vocabulary;
@@ -598,6 +697,7 @@ D11_HD static int32_t d11_trunk_apply_joint_pointer_gate(
     int32_t prev_pos = last_pos > 0 ? last_pos - 1 : 0;
     int32_t mid_pos = last_pos / 2;
     uint32_t c_key = 0u;
+    D11MidpointRoots roots{};
     for (int32_t b = 0; b < 4; ++b) {
         int32_t acc = D11_IDENTITY;
         int32_t f_prev = D11_IDENTITY;
@@ -657,20 +757,131 @@ D11_HD static int32_t d11_trunk_apply_joint_pointer_gate(
             return D11_ERR_ORBIT;
         }
         c_key |= ((uint32_t)norm_root & 0xFu) << (4 * b);
+        if (probe != 0) {
+            probe->recurrent_frames[b] = f_last;
+            for (int32_t d = 0; d < 8; ++d) {
+                probe->recurrence[8 * b + d] = normalized_block[d];
+                probe->recurrence_sum[8 * b + d] = sum_block[d];
+            }
+        }
+        if (midpoint != 0) {
+            d11_action(align_frame, mid_rot, normalized_block);
+            int32_t transported = d11_root_id(normalized_block);
+            d11_action(align_frame, mid_coords, normalized_block);
+            int32_t raw = d11_root_id(normalized_block);
+            if (transported < 0 || raw < 0) {
+                return D11_ERR_ORBIT;
+            }
+            roots.transported |= (uint32_t)transported << (4 * b);
+            roots.raw |= (uint32_t)raw << (4 * b);
+        }
     }
 
-    int32_t has_ptr = 0;
-    uint32_t ptr_tok = 0u;
+    *code = c_key;
+    if (midpoint != 0) *midpoint = roots;
+    return D11_OK;
+}
+
+// The trained gate supplies an original ID; both heads use this same writer rotation.
+D11_HD static int32_t d11_rotate_to_token(const D11Model* m, int32_t* q, uint32_t best_tok) {
+    if (best_tok >= (uint32_t)m->vocabulary || m->blocks != 4) return D11_ERR_SHAPE;
+    const uint32_t* packed_roots = m->trunk + 70 + m->vocabulary;
+    uint32_t target_packed = packed_roots[best_tok];
+    for (int32_t b = 0; b < 4; ++b) {
+        int32_t src = d11_root_id(q + b * 8);
+        if (src < 0) return D11_ERR_ORBIT;
+        int32_t dst = (int32_t)((target_packed >> (4 * b)) & 0xFu);
+        int32_t frame = (int32_t)D11_BFS[(src << 4) + dst];
+        int32_t rotated[8];
+        d11_action(frame, q + b * 8, rotated);
+        int32_t snapped_root = d11_snap(rotated, 1);
+        for (int32_t d = 0; d < 8; ++d) {
+            q[b * 8 + d] = (int32_t)D11_ROOTS[snapped_root][d];
+        }
+    }
+    return D11_OK;
+}
+
+// DiscreteTrunkTables::apply_joint_pointer_gate (discrete_d11.rs:627-662).
+D11_HD static int32_t d11_trunk_apply_joint_pointer_gate(
+    const D11Model* m, const uint32_t* prefix, int32_t length, int32_t* q,
+    int32_t mode, int32_t source, uint32_t target, D11PointerTrace* trace,
+    D11RowProbe* probe = 0) {
+    if (m->blocks != 4) {
+        return D11_ERR_SHAPE;
+    }
+    int32_t read_roots[4];
+    for (int32_t b = 0; b < 4; ++b) {
+        read_roots[b] = d11_root_id(q + b * 8);
+        if (read_roots[b] < 0) {
+            return D11_ERR_ORBIT;
+        }
+    }
+    uint32_t r_key = ((uint32_t)read_roots[0] & 0xFu)
+        | (((uint32_t)read_roots[1] & 0xFu) << 4)
+        | (((uint32_t)read_roots[2] & 0xFu) << 8)
+        | (((uint32_t)read_roots[3] & 0xFu) << 12);
+
+    const uint32_t* packed_roots = m->trunk + 70 + m->vocabulary;
+    int32_t last_pos = length - 1;
+    uint32_t c_key = 0;
+    int32_t recurrence_status = d11_trunk_recurrence(m, prefix, length, &c_key, probe);
+    if (recurrence_status != D11_OK) return recurrence_status;
+    if (probe != 0) {
+        for (int d = 0; d < 32; ++d) probe->read[d] = q[d];
+    }
+
+    int32_t natural_source = -1;
     if (length >= 2) {
         uint32_t q_code = packed_roots[prefix[last_pos]];
         for (int32_t i = 0; i < last_pos; ++i) {
             if (packed_roots[prefix[i]] == q_code) {
-                has_ptr = 1;
-                ptr_tok = prefix[i + 1];
+                natural_source = i + 1;
             }
         }
     }
 
+    int32_t effective = natural_source;
+    if (trace != 0) {
+        // Identity-transport variant of claude-408 Pick: sign-code XOR
+        // popcount equals half root L1. On ties the latest predecessor wins.
+        // Keep the trained Relation read vector and intervene only on the
+        // source-id path. This does not turn the artifact into a Pick model.
+        int32_t pair_source = -1;
+        int32_t pair_distance = -1;
+        for (int32_t i = 1; i < last_pos; ++i) {
+            uint32_t l1 = 0;
+            for (int32_t back = 0; back <= 1; ++back) {
+                uint32_t prior = packed_roots[prefix[i - back]];
+                uint32_t query = packed_roots[prefix[last_pos - back]];
+                for (int32_t b = 0; b < m->blocks; ++b) {
+                    for (int32_t d = 0; d < 8; ++d) {
+                        l1 += d11_abs_diff(D11_ROOTS[(prior >> (4*b)) & 15][d],
+                                           D11_ROOTS[(query >> (4*b)) & 15][d]);
+                    }
+                }
+            }
+            int32_t distance = (int32_t)(l1 >> 1);
+            if (pair_distance < 0 || distance <= pair_distance) {
+                pair_distance = distance;
+                pair_source = i + 1;
+            }
+        }
+        if (mode == 1) effective = pair_source;
+        if (mode == 4) effective = -1;
+        if (mode == 2 || mode == 3) {
+            if (source < 0 || source >= length) return D11_ERR_PREFIX_LENGTH;
+            if (mode == 2) effective = source;
+        }
+        trace->orbit_source = natural_source;
+        trace->pair_source = pair_source;
+        trace->pair_distance = pair_distance;
+        trace->effective_source = effective;
+        trace->read_code = r_key;
+        trace->rec_code = c_key;
+    }
+    int32_t has_ptr = effective >= 0;
+    uint32_t ptr_tok = has_ptr ? prefix[effective] : 0u;
     uint32_t q_key = prefix[last_pos];
     uint32_t best_tok = m->trunk[69];
     uint64_t best_s = 0ULL;
@@ -698,25 +909,30 @@ D11_HD static int32_t d11_trunk_apply_joint_pointer_gate(
     if (best_tok >= (uint32_t)m->vocabulary) {
         return D11_ERR_SHAPE;
     }
-    uint32_t target_packed = packed_roots[best_tok];
-    for (int32_t b = 0; b < 4; ++b) {
-        int32_t src = read_roots[b];
-        int32_t dst = (int32_t)((target_packed >> (4 * b)) & 0xFu);
-        int32_t frame = (int32_t)D11_BFS[(src << 4) + dst];
-        int32_t rotated[8];
-        d11_action(frame, q + b * 8, rotated);
-        int32_t snapped_root = d11_snap(rotated, 1);
-        for (int32_t d = 0; d < 8; ++d) {
-            q[b * 8 + d] = (int32_t)D11_ROOTS[snapped_root][d];
-        }
+    if (trace != 0) {
+        trace->mixed_token = best_tok;
+        // Observe the scored target only after the winning token is fixed.
+        uint64_t score = d11_trunk_candidate_score(m->trunk, m->vocabulary, q_key, r_key,
+                                                    c_key, has_ptr, ptr_tok, target);
+        trace->winning_score_lo = (uint32_t)best_s;
+        trace->winning_score_hi = (uint32_t)(best_s >> 32);
+        trace->target_score_lo = (uint32_t)score;
+        trace->target_score_hi = (uint32_t)(score >> 32);
+        trace->target_in_pool = (has_ptr && ptr_tok == target)
+            || d11_trunk_sparse_get(m->trunk, m->vocabulary, 7, q_key, target)
+            || d11_trunk_sparse_get(m->trunk, m->vocabulary, 0, r_key, target)
+            || d11_trunk_sparse_get(m->trunk, m->vocabulary, 1, c_key, target);
+        if (mode == 3) best_tok = prefix[source];
+        trace->writer_token = best_tok;
     }
-    return D11_OK;
+    return d11_rotate_to_token(m, q, best_tok);
 }
 
 // evaluate_prefix (:1165-1256) and observe_target (:1278-1378).
 D11_HD static void d11_evaluate_row(
     const D11Model* m, const uint32_t* prefix, int32_t length, uint32_t target, D11Scratch* s,
-    D11RowOut* out) {
+    D11RowOut* out, int32_t mode = 0, int32_t source = -1, D11PointerTrace* trace = 0,
+    D11RowProbe* probe = 0, int32_t trained_opening_id = -1) {
     out->status = D11_OK;
     out->admitted_count = 0;
     out->top8_count = 0;
@@ -727,7 +943,8 @@ D11_HD static void d11_evaluate_row(
     out->loss_ta = 0;
     out->loss_tr = 0;
     if (m->blocks < 1 || m->blocks > D11_MAX_BLOCKS || m->stages < 1 || m->stages > D11_MAX_STAGES
-        || m->kept_cells < 1 || m->kept_cells > D11_MAX_KEPT_CELLS || m->read_kept > D11_MAX_KEPT) {
+        || m->kept_cells < 1 || m->kept_cells > D11_MAX_KEPT_CELLS || m->read_kept > D11_MAX_KEPT
+        || (probe != 0 && m->blocks != 4)) {
         out->status = D11_ERR_SHAPE;
         return;
     }
@@ -755,10 +972,10 @@ D11_HD static void d11_evaluate_row(
     for (int32_t b = 0; b < m->blocks; ++b) {
         int32_t* q = out->read_vector + b * 8;
         if (m->read_mode == D11_READ_ROUTE) {
-            status = d11_route_block(m, prefix, length, p, b, q);
+            status = d11_route_block(m, prefix, length, p, b, q, probe);
         } else {
             status = d11_flock_relation_block(m, prefix, length, p, s, b,
-                                              m->read_mode == D11_READ_RELATION, q);
+                                              m->read_mode == D11_READ_RELATION, q, probe);
         }
         if (status != D11_OK) {
             out->status = status;
@@ -766,7 +983,10 @@ D11_HD static void d11_evaluate_row(
         }
     }
     if (m->trunk != 0 && m->trunk[0] != 0u) {
-        status = d11_trunk_apply_joint_pointer_gate(m, prefix, length, out->read_vector);
+        status = trained_opening_id >= 0
+            ? d11_rotate_to_token(m, out->read_vector, (uint32_t)trained_opening_id)
+            : d11_trunk_apply_joint_pointer_gate(m, prefix, length, out->read_vector,
+                                                 mode, source, target, trace, probe);
         if (status != D11_OK) {
             out->status = status;
             return;

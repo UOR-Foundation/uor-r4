@@ -284,14 +284,28 @@ const runtimeMsg = await waitForMessage((m) => m.action === 'runtime_loaded' || 
 assert(runtimeMsg.action === 'runtime_loaded', `prewarm failed: ${JSON.stringify(runtimeMsg)}`);
 assert(runtimeMsg.engine === 'uor-r4-integer/serving-wasm', `unexpected engine tag: ${runtimeMsg.engine}`);
 
-// 1b. The engine limit is advertised honestly: /1-/6 served, /7 parsed but refused.
+// 1b. Check the exact allow-list and `/10`'s explicit token-ID boundary.
 await sendToWorker({ action: 'engine_info', id: 'limit_probe' });
 const infoMsg = await waitForMessage((m) => m.action === 'engine_info_result' || m.action === 'operation_error');
 assert(infoMsg.action === 'engine_info_result', `engine_info failed: ${JSON.stringify(infoMsg)}`);
-assert(Array.isArray(infoMsg.served_schemas) && infoMsg.served_schemas.length === 7 && infoMsg.served_schemas[6] === 'uor-r4.lut-stack/7', `served schemas should be /1-/7, got ${JSON.stringify(infoMsg.served_schemas)}`);
-assert(Array.isArray(infoMsg.parse_schemas) && infoMsg.parse_schemas.includes('uor-r4.lut-stack/7'), `parse schemas should include /7, got ${JSON.stringify(infoMsg.parse_schemas)}`);
+const admittedSchemas = [1, 2, 3, 4, 5, 6, 7, 10].map((n) => `uor-r4.lut-stack/${n}`);
+assert(JSON.stringify(infoMsg.served_schemas) === JSON.stringify(admittedSchemas), `unexpected served schemas: ${JSON.stringify(infoMsg.served_schemas)}`);
+assert(JSON.stringify(infoMsg.parse_schemas) === JSON.stringify(admittedSchemas), `unexpected parsed schemas: ${JSON.stringify(infoMsg.parse_schemas)}`);
+assert(JSON.stringify(infoMsg.token_ids_only_schemas) === '["uor-r4.lut-stack/10"]', 'only /10 should require explicit token-ID mode');
 assert(Array.isArray(infoMsg.refused_schemas) && infoMsg.refused_schemas.length === 0, `no served schema should be refused now, got ${JSON.stringify(infoMsg.refused_schemas)}`);
 assert(infoMsg.turn_memory_served === true, 'engine_info should report the turn memory served');
+for (const schema of [8, 9, 10, 11]) {
+    const header = new TextEncoder().encode(JSON.stringify({ schema: `uor-r4.lut-stack/${schema}`, shape: { vocab: 40 } }));
+    const bytes = new Uint8Array(16 + header.byteLength);
+    bytes.set(new TextEncoder().encode('UORLUT01'));
+    new DataView(bytes.buffer).setBigUint64(8, BigInt(header.byteLength), true);
+    bytes.set(header, 16);
+    const id = `refuse_stack_${schema}`;
+    await sendToWorker({ action: 'load_model', id, payload: { bytes } });
+    const result = await waitForMessage((m) => m.id === id);
+    const reason = schema === 10 ? 'requires explicit token-ID mode' : 'Unsupported stack schema';
+    assert(result.action === 'operation_error' && result.error.includes(reason), `worker did not refuse /${schema} as expected: ${JSON.stringify(result)}`);
+}
 
 // 2. Load the synthetic stack via `load_model` -> `loadStack`.
 const wrongExpectedHash = 'b'.repeat(64);
@@ -1218,58 +1232,40 @@ for (const forbidden of ['fetch(', 'XMLHttpRequest', 'WebSocket', 'EventSource',
     assert(!workerSrc.includes(forbidden), `uor_model_worker.js contains forbidden network token: ${forbidden}`);
 }
 
-// 6a. The page's honest status contract: pre-alpha, M1 closed, 1 of 8 milestones.
-// These assertions fail if the honest chip is removed or the stale claims return.
-const indexHtml = readFileSync(resolve(__dirname, 'index.html'), 'utf8');
-assert(indexHtml.includes('id="projectStatus"'), 'index.html must carry the #projectStatus status chip');
-assert(/Pre-alpha[^<]*M1[^<]*1 of 8/.test(indexHtml), 'the status chip must state Pre-alpha, M1 closed and 1 of 8 milestones');
-assert(!indexHtml.includes('d36EngineStatusBanner'), 'the stale d36EngineStatusBanner banner must stay removed');
-assert(!indexHtml.includes('0/8') && !indexHtml.includes('P_succ = 35.1%'), 'the stale 0/8 and P_succ = 35.1% claims must stay removed');
-assert(!indexHtml.includes('35.1%</code> tok/s') && !indexHtml.includes('35.1% tok/s'), 'unsourced "35.1% tok/s" must not appear in index.html');
-assert(!indexHtml.includes('en.wikipedia.org/w/api.php'), 'live Wikipedia search fetch must be removed from index.html');
-assert(!indexHtml.includes('api.duckduckgo.com'), 'live DuckDuckGo search fetch must be removed from index.html');
+// 6a. Foundry Studio honest status and UOR-R4 integration contract.
+const projectShellSrc = readFileSync(resolve(__dirname, 'foundry/studio/core/src/bin/project_shell.rs'), 'utf8');
+const modelPickerSrc = readFileSync(resolve(__dirname, 'foundry/studio/vendor/prism/hologram.ModelPicker.tsx'), 'utf8');
+const r4RuntimeSrc = readFileSync(resolve(__dirname, 'foundry/studio/shell/uor-r4-runtime.mjs'), 'utf8');
+const r4PolicySrc = readFileSync(resolve(__dirname, 'foundry/studio/shell/r4.mjs'), 'utf8');
 
-// 6b. The page wires the model-source manager, the API module and this worker, and
-// marks itself ready for the model sources (data-studio-ready + uor-studio-ready).
-assert(indexHtml.includes('id="modelSourcesPanel"') && indexHtml.includes('id="modelSourceMount"'),
-    'index.html must carry the model-source panel ids (#modelSourcesPanel, #modelSourceMount)');
-assert(indexHtml.includes('id="btnOpenModelSources"'), 'index.html must carry the #btnOpenModelSources control');
-assert(indexHtml.includes('id="engineStatus"') && indexHtml.includes('id="modelStatus"'),
-    'index.html must carry the #engineStatus and #modelStatus chips');
-assert(indexHtml.includes("import { mountModelSources, ModelSources } from './assets/js/model_sources.js'"),
-    'index.html must import the model-source module');
-assert(indexHtml.includes("import { configFromSources, normalizeBaseUrl, streamChatCompletions } from './assets/js/studio_api.js'"),
-    'index.html must import the API module');
-assert(indexHtml.includes('./assets/js/uor_model_worker.js'), 'index.html must start the wasm model worker');
-assert(indexHtml.includes("document.documentElement.dataset.studioReady = '1'") && indexHtml.includes("new CustomEvent('uor-studio-ready')"),
-    'index.html must set document data-studio-ready = 1 and dispatch the uor-studio-ready event');
+assert(/Pre-alpha[^']*M1 complete[^']*1 of 8/.test(modelPickerSrc) && /Pre-alpha[^']*M1 complete[^']*1 of 8/.test(r4RuntimeSrc),
+    'Foundry UI and runtime must carry the honest Pre-alpha / M1 complete (1 of 8 milestones) label');
+assert(!projectShellSrc.includes('uor-foundation.github.io/template/frame/backdrops'),
+    'project_shell.rs must not default to an external backdrop URL');
+assert(!projectShellSrc.includes('en.wikipedia.org/w/api.php') && !projectShellSrc.includes('api.duckduckgo.com'),
+    'live Wikipedia/DuckDuckGo fetches must stay absent');
 
-// 6c. All four model-source options are offered by model_sources.js: the bundled
-// synthetic demo, a local file, a user-initiated URL and OpenAI-compatible APIs.
-const modelSourcesSrc = readFileSync(resolve(__dirname, 'assets/js/model_sources.js'), 'utf8');
-for (const marker of ["cardHeader('Demo'", "cardHeader('Local file'", "cardHeader('From URL'", "cardHeader('API'"]) {
-    assert(modelSourcesSrc.includes(marker), `model_sources.js must offer the ${marker.replace("cardHeader('", '').replace("'", '')} source`);
-}
-for (const marker of ['load-bundled', 'load-url', 'add-api', '[data-role="model-file"]']) {
-    assert(modelSourcesSrc.includes(marker), `model_sources.js must wire the ${marker} source control`);
-}
-assert(modelSourcesSrc.includes('./pkg/synthetic-stack.lut'),
-    'the bundled demo source must point at the build-produced ./pkg/synthetic-stack.lut');
-assert(modelSourcesSrc.includes('globalThis.UORModelSources = api'),
-    'model_sources.js must expose window.UORModelSources for the page');
-for (const method of ['loadLocalFile', 'loadFromUrl', 'apiConfig', 'save', 'testApi']) {
-    assert(modelSourcesSrc.includes(method), `window.UORModelSources must expose ${method}`);
-}
-assert(modelSourcesSrc.includes("uor-model-source-changed"),
-    'model_sources.js must dispatch the uor-model-source-changed event');
+// 6b. Foundry runtime wires uor-v13-worker.mjs for Qwen3-0.6B Foundry and removes M1 / local weight uploads.
+assert(r4RuntimeSrc.includes('./uor-v13-worker.mjs'), 'uor-r4-runtime.mjs must wire ./uor-v13-worker.mjs');
+assert(r4RuntimeSrc.includes('./models.json'), 'uor-r4-runtime.mjs must read same-origin models.json');
+assert(!r4RuntimeSrc.includes('loadLocalArtifact') && !r4RuntimeSrc.includes('predictDiscrete'),
+    'uor-r4-runtime.mjs must not expose loadLocalArtifact or predictDiscrete');
+assert(r4PolicySrc.includes('inprism'), 'r4.mjs must enforce the inprism policy rule for uor-r4');
+assert(
+    modelPickerSrc.includes('uor-r4-add-api-endpoint-button')
+        && modelPickerSrc.includes('modelSelectionScope(')
+        && !modelPickerSrc.includes('uor-r4:load-local-file')
+        && !modelPickerSrc.includes('type="file"'),
+    'hologram.ModelPicker.tsx must link Custom AI API endpoints and omit local weight uploads',
+);
 assert(remoteRequests.length === 0, `expected 0 remote requests, got ${JSON.stringify(remoteRequests)}`);
 
 console.log(JSON.stringify({
     verdict: 'ALL STUDIO WORKER CHECKS PASSED',
     engine: runtimeMsg.engine,
     statusChip: 'pre-alpha / M1 complete / 1 of 8 milestones',
-    modelSourceOptions: ['bundled demo', 'local file', 'user-initiated URL', 'OpenAI-compatible API'],
-    studioReadyMarker: 'data-studio-ready + uor-studio-ready',
+    modelSourceOptions: ['UOR-R4 Qwen3-0.6B Foundry (WASM)', 'Custom AI API Endpoint'],
+    studioReadyMarker: 'Foundry uor-r4-runtime + uor-v13-worker',
     statusLabel: loadedMsg.capabilities.status_label,
     tokenizerLabel: loadedMsg.capabilities.tokenizer_label,
     weightsPerToken: loadedMsg.capabilities.weights_per_token,

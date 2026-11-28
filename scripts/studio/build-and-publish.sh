@@ -2,19 +2,12 @@
 # Build the Studio web client and publish (or dry-run publish) its runtime files to the docs
 # site's /studio/, without changing any tracked file in the current checkout.
 #
-# WHY A SCRIPT AND NOT A WORKFLOW CHANGE YET
-#   .github/workflows/docs-site.yml rebuilds the mdBook and replaces everything at the target
-#   branch root EXCEPT a directory named studio/
-#       find site -mindepth 1 -maxdepth 1 ! -name .git ! -name studio -exec rm -rf {} +
-#   so a built Studio published once to gh-pages / gh-pages-preview stays live across every later
-#   book deploy. Making the build automatic needs .github/workflows/docs-site.yml changed, and
-#   .github/** is an OWNER-ONLY path (docs/harness/owner-paths.json): a lab PR touching it fails the
-#   owner-paths gate. The Lead's report carries the proposed workflow diff for the owner; until it
-#   lands, this script is the manual publisher.
+# The manual docs publisher replaces the book on gh-pages while preserving studio/.
+# This helper stages and inspects a Studio update locally unless explicitly published.
 #
 # SAFETY
 #   * default is a DRY RUN: builds, stages, makes a local commit in a throwaway worktree of the
-#     target branch, prints the tree and the rollback line, and pushes NOTHING.
+#     target branch, prints the tree, and pushes NOTHING.
 #   * --push is the only way anything reaches the remote, and it also requires --yes. It is meant
 #     to be run by the owner/Lead from a clean, attached checkout of main after review.
 #   * the current checkout's tracked files are untouched: build outputs live in the gitignored
@@ -22,8 +15,9 @@
 #
 # USAGE
 #   scripts/studio/build-and-publish.sh [options]
-#     --typed                build and stage the neutral Vite app from web/studio/dist (default: legacy)
-#     --target <branch>       gh-pages-preview (default) or gh-pages (live; requires HEAD=main)
+#     --typed                build and stage the Vite Studio app with UOR-R4 Foundry defaults
+#                            (--trained-manifest adds optional signed release entries)
+#     --target <branch>       gh-pages only; required explicitly for a live push
 #     --push                  push the publish commit (otherwise dry run)
 #     --no-build              reuse web/studio/pkg/ as built
 #     --skip-verify           skip the Studio verification harnesses
@@ -46,8 +40,8 @@ set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 cd "$root"
 
-target=gh-pages-preview
-typed=0
+target=''
+typed=1
 push=0
 yes=0
 build=1
@@ -60,6 +54,32 @@ keep_worktree=0
 
 say() { printf '%s\n' "$*"; }
 die() { printf 'build-and-publish: %s\n' "$*" >&2; exit 2; }
+
+# Emit a rollback only after a successful push. Its explicit lease fails closed
+# if another publication has advanced gh-pages, even after an intervening fetch.
+publish_studio() {
+    local checkout=$1 previous=$2 published rollback
+    published=$(git -C "$checkout" rev-parse HEAD)
+    if [ "$(git -C "$checkout" show -s --format=%P "$published")" != "$previous" ]; then
+        echo "refusing to publish: the candidate must have the staged Pages head as its only parent" >&2
+        return 1
+    fi
+    git -C "$checkout" push --force-with-lease="refs/heads/gh-pages:$previous" \
+        origin "$published:refs/heads/gh-pages" || return 1
+    rollback="git push --force-with-lease=refs/heads/gh-pages:$published origin $previous:refs/heads/gh-pages"
+    say "PUSHED gh-pages -> $published"
+    say "rollback if needed: $rollback"
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+        {
+            echo "### Studio published to gh-pages"
+            echo ""
+            echo "- previous head: \`$previous\`"
+            echo "- new head: \`$published\`"
+            echo "- rollback: \`$rollback\`"
+            echo "- the next docs-site book deploy keeps studio/"
+        } >> "$GITHUB_STEP_SUMMARY"
+    fi
+}
 
 while [ "$#" -gt 0 ]; do
     case "$1" in
@@ -78,13 +98,20 @@ while [ "$#" -gt 0 ]; do
         *) die "unknown argument $1 (try --help)" ;;
     esac
 done
-case "$target" in gh-pages|gh-pages-preview) ;; *) die "--target must be gh-pages or gh-pages-preview" ;; esac
+if [ "$push" = 1 ] && [ -z "$target" ]; then
+    die "--push needs an explicit --target gh-pages"
+fi
+target=${target:-gh-pages}
+[ "$target" = gh-pages ] || die "--target must be gh-pages"
 if [ "$push" = 1 ] && [ "$yes" != 1 ]; then
     die "--push also needs --yes: publishing is a deliberate action (dry run is the default)"
 fi
 branch=$(git symbolic-ref -q --short HEAD || true)
-if [ "$target" = gh-pages ] && [ "$push" = 1 ]; then
+if [ "$push" = 1 ]; then
     [ "$branch" = main ] || die "refusing to push live: the checkout must be on branch main (it is '${branch:-detached}')"
+    [ -z "$(git status --porcelain)" ] || die "refusing to push live from a dirty checkout"
+    git fetch -q --no-prune --no-tags origin refs/heads/main:refs/remotes/origin/main ||
+        die "cannot verify current origin/main"
     head_sha=$(git rev-parse HEAD)
     main_sha=$(git rev-parse origin/main 2>/dev/null || true)
     [ -n "$main_sha" ] || die "origin/main is not fetched; run git fetch origin main"
@@ -108,47 +135,39 @@ say "Studio build and publish"
 say "  repo:    $root"
 say "  target:  $target ($([ "$push" = 1 ] && echo 'PUSH (confirmed)' || echo 'dry run, nothing pushed'))"
 say "  branch:  ${branch:-detached}"
-if [ "$typed" = 1 ]; then
-    say "  mode:    typed Vite dist"
-else
-    say "  mode:    legacy Studio source"
-fi
+say "  mode:    Foundry Studio + UOR-R4 WASM + RV64IMAC MVM (dist)"
 say "  cargo:   $cargo_bin ($("$cargo_bin" --version))"
 say "  wasm:    $wasm_pack ($("$wasm_pack" --version))"
 say "  node:    $node_bin ($("$node_bin" --version))"
 
 
 # ---------------------------------------------------------------------------
-# 1. Build the wasm engine, the synthetic demo stack and its tokenizer.
+# 1. Build Foundry Studio, UOR-R4 integer WASM, synthetic stack, tokenizer, and MVM WASM.
 pkg=web/studio/pkg
+pkg_mvm=web/studio/pkg-mvm
 if [ "$build" = 1 ]; then
     say ""
-    say "== build: wasm (crates/uor-r4-integer --features serving-wasm, wasm-pack 0.13.1 recipe)"
-    rm -rf "$pkg"
-    ( export PATH="$HOME/.cargo/bin:$PATH"
-      RUSTFLAGS='-C target-feature=-simd128' "$wasm_pack" build crates/uor-r4-integer \
-        --target web --no-opt --out-dir ../../web/studio/pkg -- --locked --features serving-wasm )
-    say "== build: synthetic demo stack (seed 5) and stack-bound tokenizer"
-    "$cargo_bin" run -q --locked -p uor-r4-integer --features serving-wasm \
-        --bin mk-synthetic-stack -- 5 "$pkg/synthetic-stack.lut"
-    "$node_bin" web/studio/tools/make_tokenizer.mjs "$pkg/synthetic-stack.lut" --out "$pkg/tokenizer.json"
-    "$node_bin" web/studio/tools/make_tokenizer.mjs "$pkg/synthetic-stack.lut" --check "$pkg/tokenizer.json"
+    say "== build: Foundry Studio + uor-r4-integer WASM + uor-r4-mvm WASM =="
+    bash web/studio/build_foundry_studio.sh
 else
     [ -f "$pkg/uor_r4_integer_bg.wasm" ] || die "--no-build but $pkg/uor_r4_integer_bg.wasm is missing"
+    [ -f "$pkg_mvm/uor_r4_mvm_bg.wasm" ] || die "--no-build but $pkg_mvm/uor_r4_mvm_bg.wasm is missing"
+    [ -f "web/studio/dist/index.html" ] || die "--no-build but web/studio/dist/index.html is missing"
 fi
 for f in uor_r4_integer.js uor_r4_integer_bg.wasm synthetic-stack.lut tokenizer.json; do
     [ -f "$pkg/$f" ] || die "missing build output $pkg/$f"
 done
-ls -lh "$pkg"
+for f in uor_r4_mvm.js uor_r4_mvm_bg.wasm; do
+    [ -f "$pkg_mvm/$f" ] || die "missing build output $pkg_mvm/$f"
+done
+ls -lh "$pkg" "$pkg_mvm"
 
 # ---------------------------------------------------------------------------
-# 2. Verify the page against the built bundle (the same bars the publish workflow should run).
+# 2. Verify the Foundry Studio & WASM workers against the built bundle.
 if [ "$verify" = 1 ]; then
     say ""
-    say "== verify: worker engine traps"
+    say "== verify: worker engine traps =="
     "$node_bin" web/studio/verify_studio_worker.mjs
-    say "== verify: static page-load references (zero external)"
-    "$node_bin" web/studio/verify_studio_page.mjs --strict-router
     chrome=${CHROME:-}
     if [ -z "$chrome" ]; then
         for c in \
@@ -159,23 +178,16 @@ if [ "$verify" = 1 ]; then
         done
     fi
     if [ -n "$chrome" ]; then
-        say "== verify: runtime page-load trap in $chrome (zero external)"
-        "$node_bin" web/studio/verify_studio_page_load.mjs --strict-router
+        say "== verify: Foundry Studio Chrome CDP E2E in $chrome =="
+        CHROME="$chrome" "$node_bin" web/studio/verify_foundry_studio.mjs web/studio/dist
     else
-        say "== verify: runtime page-load trap SKIPPED (no Chrome/Chromium found; set CHROME=...);"
-        say "   the static scan above still ran. This is the one bar a headless browser is needed for."
+        say "== verify: Foundry Studio Chrome CDP E2E SKIPPED (no Chrome/Chromium found; set CHROME=...)"
     fi
-    say "== verify: wasm instruction audit (D11 serving classes)"
+    say "== verify: wasm instruction audit (D11 serving classes) =="
     python3 scripts/audit_zero_matmul_wasm.py "$pkg/uor_r4_integer_bg.wasm" \
         --serving --call-graph --tap --build-commit "$(git rev-parse HEAD)"
 else
     say "== verify skipped (--skip-verify)"
-fi
-
-if [ "$typed" = 1 ]; then
-    say ""
-    say "== build: typed Vite application"
-    ( cd web/studio && npm ci && npm run build )
 fi
 
 # ---------------------------------------------------------------------------
@@ -218,7 +230,7 @@ fi
 # 4. Make the publish commit in a throwaway worktree of the target branch, then (optionally) push.
 say ""
 say "== fetch origin $target"
-git fetch -q origin "$target" || die "git fetch origin $target failed; is the branch present?"
+git fetch -q --no-prune --no-tags origin "refs/heads/$target:refs/remotes/origin/$target" || die "git fetch origin $target failed; is the branch present?"
 if ! git rev-parse --verify --quiet "refs/remotes/origin/$target" >/dev/null; then
     die "origin/$target does not exist"
 fi
@@ -226,15 +238,19 @@ site_wt="$staging/site"
 git worktree add -q --detach "$site_wt" "refs/remotes/origin/$target"
 prev=$(git -C "$site_wt" rev-parse HEAD)
 say "previous origin/$target head: $prev"
-say "rollback: git push --force-with-lease origin $prev:$target"
 # Replace the whole Studio directory: no file from the retired 13 Oct app may survive a publish.
 rm -rf "$site_wt/studio"
 mkdir -p "$site_wt/studio"
 cp -R "$staging/studio/." "$site_wt/studio/"
 
 # The staged page is what ships: prove the browser's files are there and stale ones are gone.
-for f in index.html models.json pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm \
-         pkg/synthetic-stack.lut pkg/tokenizer.json; do
+for f in index.html 404.html holo.html manifest.json sw.js models.json host.bundle.js core.wasm \
+         assets/index.js assets/index.css kernel/kernel.holo \
+         scaffold/files.json scaffold/src/vite-env.d.ts \
+         q/pkg/holospaces_web.js q/pkg/holospaces_web_bg.wasm \
+         pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm pkg/synthetic-stack.lut pkg/tokenizer.json \
+         pkg-mvm/uor_r4_mvm.js pkg-mvm/uor_r4_mvm_bg.wasm \
+         uor/js/uor_model_worker.js uor/js/uor_tokenizer_artifact.js; do
     [ -f "$site_wt/studio/$f" ] || die "staged $site_wt/studio/$f is missing"
 done
 if [ -e "$site_wt/studio/pkg/uor_r4_wasm_router_bg.wasm" ]; then
@@ -278,26 +294,11 @@ else
     say "staged Studio tree ($(find "$site_wt/studio" -type f | wc -l | tr -d ' ') files):"
     ( cd "$site_wt" && find studio -maxdepth 3 -type f | sort | sed -n '1,40p' )
     if [ "$push" = 1 ]; then
-        git -C "$site_wt" push origin HEAD:"$target"
-        published=$(git -C "$site_wt" rev-parse HEAD)
-        say ""
-        say "PUSHED $target -> $published"
-        say "rollback if needed: git push --force-with-lease origin $prev:$target"
-        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-            {
-                echo "### Studio published to $target"
-                echo ""
-                echo "- previous head: \`$prev\`"
-                echo "- new head: \`$published\`"
-                echo "- rollback: \`git push --force-with-lease origin $prev:$target\`"
-                echo "- the next docs-site book deploy keeps studio/ (docs-site.yml preserves it)"
-            } >> "$GITHUB_STEP_SUMMARY"
-        fi
+        publish_studio "$site_wt" "$prev"
     else
         say ""
         say "DRY RUN: nothing pushed. To publish:"
-        say "  git -C '$site_wt' push origin HEAD:$target"
-        say "or re-run this script with --push from a clean main checkout."
+        say "  Re-run this script with --target gh-pages --push --yes from a clean main checkout."
         say "The next docs-site book deploy keeps studio/: docs-site.yml deletes only non-studio root entries."
     fi
 fi

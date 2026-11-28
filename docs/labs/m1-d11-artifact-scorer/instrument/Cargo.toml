@@ -1,5 +1,6 @@
 [package]
 name = "m1-d11-artifact-scorer-instrument"
+default-run = "d11-scorer"
 version = "0.1.0"
 edition = "2021"
 publish = false
@@ -24,7 +25,45 @@ publish = false
 name = "d11-scorer"
 path = "src/main.rs"
 
+[[bin]]
+name = "occurrence-selector"
+path = "src/bin/occurrence-selector.rs"
+required-features = ["occurrence-selector"]
+
+[[bin]]
+name = "content-selector"
+path = "src/bin/content-selector.rs"
+required-features = ["content-selector"]
+
+[[bin]]
+name = "span-selector"
+path = "src/bin/span-selector.rs"
+required-features = ["span-selector"]
+
+[[bin]]
+name = "value-selector"
+path = "src/bin/value-selector.rs"
+required-features = ["value-selector"]
+
+[[bin]]
+name = "continuation-selector"
+path = "src/bin/continuation-selector.rs"
+required-features = ["continuation-selector"]
+
+[[bin]]
+name = "entity-pair-chain"
+path = "src/bin/entity-pair-chain.rs"
+required-features = ["entity-pair-chain"]
+
+
 [features]
+entity-pair-chain = ["content-selector", "span-selector", "value-selector", "continuation-selector"]
+continuation-selector = ["cuda"]
+copy-completion = ["cuda"]
+value-selector = ["cuda"]
+span-selector = ["cuda"]
+content-selector = ["cuda"]
+occurrence-selector = ["cuda"]
 default = []
 # The GPU scorer: nvcc builds src/scorer.cu ahead of time (UOR_NVCC_ARCH).
 cuda = ["dep:cudarc"]
@@ -32,8 +71,10 @@ cuda = ["dep:cudarc"]
 [dependencies]
 cudarc = { version = "=0.19.10", default-features = false, features = ["std", "driver", "cuda-12080", "dynamic-linking"], optional = true }
 serde_json = "1"
+serde = { version = "1", features = ["derive"] }
 uor-r4-discrete = { path = "../../../../crates/uor-r4-discrete" }
 uor-r4-integer = { path = "../../../../crates/uor-r4-integer" }
+uor-r4-tokenizer = { path = "../../../../crates/uor-r4-tokenizer" }
 
 [build-dependencies]
 cc = "1"

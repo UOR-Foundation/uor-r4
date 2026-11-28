@@ -10,11 +10,19 @@ depends_on: []
 scope: [docs/harness/prep/native-geometric-reregister-hinge*, docs/labs/native-geometric-reregister-hinge/**, docs/loop/tasks/native-geometric-reregister-hinge/**]
 ---
 
+**November 17, 2026 · retired from the schedule under D68.** The old whole-engine hinge would require replacements for quarantined kernels and a shared writer before a fresh-row measurement. P3 under #4063 uses a hinge specifically for S4 pointer choice. Revive the whole-engine sheet only for an identified lawful engine and writer with a fresh-row comparison to run. [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [antigravity-64](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/native-geometric-reregister-hinge/antigravity-64/REPORT.md)
+
+### Historical registration and evidence
+
+The original rationale, acceptance criteria and work instructions follow.
+
 ## Why it matters
 
 It reopens a PARKED whole-model engine under the current loss.
 
 ## What is missing
+
+**November 17, 2026.** The original engine's gate requires lawful replacements for its quarantined kernels and a shared writer. The current P3 proposal uses the old pooled-rank hinge for pointer selection. That reuse does not establish a result for the historical whole-engine configuration. [antigravity-64 report](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/native-geometric-reregister-hinge/antigravity-64/REPORT.md) · [PR #4046](https://github.com/UOR-Foundation/uor-r4/pull/4046)
 
 The native geometric engine answered authored questions only and wrote no prose, and 437/512 fell to 0/128 on fresh rows, a result the synthesis attributes to panel fitting. It has not been re-registered with the rank-margin hinge, and it waits for the M2 hold to lift.
 

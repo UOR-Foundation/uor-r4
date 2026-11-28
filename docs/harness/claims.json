@@ -1,8 +1,148 @@
 {
+  "codex/active-s2-onset-contrast": {
+    "branch": "codex/active-s2-onset-contrast",
+    "claimed_at": "2026-11-19T17:17:22-05:00",
+    "head": "4795bdeb8",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/c1-count-identity": {
+    "branch": "codex/c1-count-identity",
+    "claimed_at": "2026-11-19T23:46:09-05:00",
+    "head": "a988be2a2",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/clause-coordinate-discrimination": {
+    "branch": "codex/clause-coordinate-discrimination",
+    "claimed_at": "2026-11-19T17:03:08-05:00",
+    "head": "c86f6cbf6",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/clause-entity-earlier-veto": {
+    "branch": "codex/clause-entity-earlier-veto",
+    "claimed_at": "2026-11-19T16:16:57-05:00",
+    "head": "0da98400a",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/clause-role-fit": {
+    "branch": "codex/clause-role-fit",
+    "claimed_at": "2026-11-19T17:41:31-05:00",
+    "head": "a799ed5c9",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/complete-c1-read": {
+    "branch": "codex/complete-c1-read",
+    "claimed_at": "2026-11-19T22:09:29-05:00",
+    "head": "1eb988b30",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/context-swap-read": {
+    "branch": "codex/context-swap-read",
+    "claimed_at": "2026-11-19T21:22:43-05:00",
+    "head": "cfe019895",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/contextual-source-read": {
+    "branch": "codex/contextual-source-read",
+    "claimed_at": "2026-11-19T18:05:00-05:00",
+    "head": "c8eb47ef4",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/detached-role-boundary": {
+    "branch": "codex/detached-role-boundary",
+    "claimed_at": "2026-11-20T00:10:08-05:00",
+    "head": "7ff7a7c55",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/fresh-boundary-validity": {
+    "branch": "codex/fresh-boundary-validity",
+    "claimed_at": "2026-11-19T00:00:33-05:00",
+    "head": "e26f824c4",
+    "lab": "codex",
+    "note": "Fresh validity and source-start retest; prospective input seals; no training"
+  },
+  "codex/full-user-role-endpoints": {
+    "branch": "codex/full-user-role-endpoints",
+    "claimed_at": "2026-11-19T23:23:41-05:00",
+    "head": "ac9fc3a2d",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/geometric-value-ranking": {
+    "branch": "codex/geometric-value-ranking",
+    "claimed_at": "2026-11-19T00:31:01-05:00",
+    "head": "c667cdbda",
+    "lab": "codex",
+    "note": "Fresh geometric value ranking; retain all original eligible word starts and compare independent address decisions"
+  },
   "codex/native-space-cycle": {
     "branch": "codex/native-space-cycle",
     "claimed_at": "2026-11-13T22:17:35-05:00",
     "head": "6e7fc4d41",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/paired-value-rank": {
+    "branch": "codex/paired-value-rank",
+    "claimed_at": "2026-11-20T00:31:17-05:00",
+    "head": "3ef4cc14e",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/pre-gate-source-comparison": {
+    "branch": "codex/pre-gate-source-comparison",
+    "claimed_at": "2026-11-19T18:33:43-05:00",
+    "head": "c75dbe8dd",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/query-assertion-retrieval": {
+    "branch": "codex/query-assertion-retrieval",
+    "claimed_at": "2026-11-19T19:03:22-05:00",
+    "head": "418526081",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/requested-occurrence-ranking": {
+    "branch": "codex/requested-occurrence-ranking",
+    "claimed_at": "2026-11-19T14:05:18-05:00",
+    "head": "50c9125ba",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/trained-rival-admission": {
+    "branch": "codex/trained-rival-admission",
+    "claimed_at": "2026-11-19T20:32:03-05:00",
+    "head": "67d54aa0a",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/user-text-role-swaps": {
+    "branch": "codex/user-text-role-swaps",
+    "claimed_at": "2026-11-19T15:28:30-05:00",
+    "head": "dcea93de7",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/value-onset-coverage": {
+    "branch": "codex/value-onset-coverage",
+    "claimed_at": "2026-11-19T19:53:42-05:00",
+    "head": "5ad0887db",
+    "lab": "codex",
+    "note": ""
+  },
+  "codex/value-start-factorial": {
+    "branch": "codex/value-start-factorial",
+    "claimed_at": "2026-11-19T11:14:29-05:00",
+    "head": "2b0901008",
     "lab": "codex",
     "note": ""
   },

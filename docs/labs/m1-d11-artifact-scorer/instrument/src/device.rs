@@ -13,8 +13,11 @@ use crate::kernel::{decode_rows, PackedRows, RowScore, PLAN_WORDS, ROW_OUT_WORDS
 use cudarc::driver::{result, sys, CudaContext, CudaSlice, CudaStream, DevicePtr, DevicePtrMut};
 use std::ffi::{c_void, CString};
 use std::sync::Arc;
+use uor_r4_integer::discrete_d11::{ExactCopyState, ExactCopyStep};
 
 const CUBIN: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/d11_scorer.cubin"));
+#[cfg(feature = "copy-completion")]
+pub const COMPLETION_CUBIN: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/completion.cubin"));
 /// The admitted PTX the cubin was assembled from.
 pub const PTX: &str = include_str!(concat!(env!("OUT_DIR"), "/d11_scorer.ptx"));
 /// The `sm_` target the cubin was assembled for; there is no PTX fallback.
@@ -24,6 +27,9 @@ pub const RESOURCES: &str = include_str!(concat!(env!("OUT_DIR"), "/d11_scorer-r
 /// Rows per launch; bounds the scratch to CHUNK x 22,528 bytes.
 const CHUNK: usize = 4096;
 const THREADS: u32 = 64;
+const POINTER_TRACE_WORDS: usize = 13;
+/// Exact ABI of D11RowProbe in kernel_core.h, including three token probes.
+pub const ROW_PROBE_WORDS: usize = 1082;
 
 fn cuda(error: impl std::fmt::Display) -> String {
     format!("CUDA: {error}")
@@ -56,6 +62,65 @@ impl Drop for Module {
     }
 }
 
+#[cfg(feature = "copy-completion")]
+struct CompletionKernel {
+    _module: Module,
+    function: sys::CUfunction,
+}
+
+#[cfg(feature = "copy-completion")]
+impl CompletionKernel {
+    fn new(context: &Arc<CudaContext>) -> Result<Self, String> {
+        // SAFETY: build.rs admits and assembles this complete immutable ELF.
+        let raw =
+            unsafe { result::module::load_data(COMPLETION_CUBIN.as_ptr().cast()) }.map_err(cuda)?;
+        let module = Module {
+            raw,
+            context: Arc::clone(context),
+        };
+        let name = CString::new("copy_completion").map_err(|e| e.to_string())?;
+        // SAFETY: the name is in the admitted module's exact inventory.
+        let function = unsafe { result::module::get_function(raw, name) }.map_err(cuda)?;
+        Ok(Self {
+            _module: module,
+            function,
+        })
+    }
+
+    fn apply(
+        &self,
+        stream: &Arc<CudaStream>,
+        steps: &mut CudaSlice<u32>,
+        policies: &[u32],
+        eos: u32,
+    ) -> Result<(), String> {
+        let count = u32::try_from(policies.len()).map_err(cuda)?;
+        let flags = stream.clone_htod(policies).map_err(cuda)?;
+        let (flags_ptr, _flags_guard) = flags.device_ptr(stream);
+        let (steps_ptr, _steps_guard) = steps.device_ptr_mut(stream);
+        let mut args = [
+            std::ptr::from_ref(&steps_ptr).cast_mut().cast(),
+            std::ptr::from_ref(&flags_ptr).cast_mut().cast(),
+            std::ptr::from_ref(&eos).cast_mut().cast(),
+            std::ptr::from_ref(&count).cast_mut().cast(),
+        ];
+        // SAFETY: the caller's exact-copy kernel just wrote eight u32 words
+        // per row. The flags have one word per row; both are on this stream.
+        unsafe {
+            result::launch_kernel(
+                self.function,
+                (count.div_ceil(THREADS), 1, 1),
+                (THREADS, 1, 1),
+                0,
+                stream.cu_stream(),
+                &mut args,
+            )
+        }
+        .map_err(cuda)?;
+        stream.synchronize().map_err(cuda)
+    }
+}
+
 /// One artifact resident on one device.
 pub struct DeviceScorer {
     table: CudaSlice<i32>,
@@ -65,8 +130,11 @@ pub struct DeviceScorer {
     shape: CudaSlice<i32>,
     plans: CudaSlice<i32>,
     trunk: CudaSlice<u32>,
+    has_pointer_trunk: bool,
     function: sys::CUfunction,
     module: Module,
+    #[cfg(feature = "copy-completion")]
+    completion: CompletionKernel,
     stream: Arc<CudaStream>,
     blocks: usize,
     /// The device's compute capability, `(major, minor)`.
@@ -101,6 +169,8 @@ impl DeviceScorer {
         let function = unsafe { result::module::get_function(module.raw, name) }.map_err(cuda)?;
         let stream = context.default_stream();
         Ok(Self {
+            #[cfg(feature = "copy-completion")]
+            completion: CompletionKernel::new(&context)?,
             table: stream.clone_htod(&tables.table).map_err(cuda)?,
             cells: stream.clone_htod(&tables.cells).map_err(cuda)?,
             routes: stream.clone_htod(&tables.routes).map_err(cuda)?,
@@ -108,6 +178,7 @@ impl DeviceScorer {
             shape: stream.clone_htod(&tables.shape).map_err(cuda)?,
             plans: stream.clone_htod(&tables.plans).map_err(cuda)?,
             trunk: stream.clone_htod(&tables.trunk).map_err(cuda)?,
+            has_pointer_trunk: tables.trunk.first() == Some(&1) && tables.shape[1] == 4,
             function,
             module,
             stream,
@@ -118,11 +189,122 @@ impl DeviceScorer {
 
     /// Scores every packed row on the device.
     pub fn score(&self, rows: &PackedRows) -> Result<Vec<RowScore>, String> {
+        self.score_inner(rows, None, None, None)
+            .map(|(scores, _, _)| scores)
+    }
+
+    /// Trace the native pointer (mode 0), replace it with an identity-Pick
+    /// successor (1), or intervene at the pointer (2) or writer input (3).
+    pub fn score_pointers(
+        &self,
+        rows: &PackedRows,
+        interventions: &[[i32; 2]],
+    ) -> Result<(Vec<RowScore>, Vec<[i32; POINTER_TRACE_WORDS]>), String> {
+        if !self.has_pointer_trunk {
+            return Err("pointer diagnostics require the four-block 19-table trunk".into());
+        }
+        if interventions.len() != rows.lengths.len()
+            || interventions
+                .iter()
+                .zip(&rows.lengths)
+                .any(|(&[mode, position], &length)| {
+                    !(0..=4).contains(&mode)
+                        || ((mode == 2 || mode == 3) && !(0..length).contains(&position))
+                })
+        {
+            return Err("invalid pointer interventions".into());
+        }
+        self.score_inner(rows, Some(interventions), None, None)
+            .map(|(scores, traces, _)| (scores, traces))
+    }
+
+    /// Observe the unmodified native decision and three original token IDs.
+    /// All masses and ranks are computed on the device.
+    pub fn score_token_probes(
+        &self,
+        rows: &PackedRows,
+        ids: &[[u32; 3]],
+    ) -> Result<(Vec<RowScore>, Vec<[u32; ROW_PROBE_WORDS]>), String> {
+        if !self.has_pointer_trunk || ids.len() != rows.lengths.len() {
+            return Err("token probes require three IDs per row and a four-block D11 trunk".into());
+        }
+        let mut probes = Vec::with_capacity(ids.len());
+        let (scores, _, _) = self.score_inner(rows, None, None, Some((ids, &mut probes)))?;
+        Ok((scores, probes))
+    }
+
+    /// Commit the optional exact copy action on device, after the normal native
+    /// writer. Each step's emitted ID is the feedback for the next causal step;
+    /// the accompanying RowScore exposes the unmodified generator prediction.
+    pub fn score_copy(
+        &self,
+        rows: &PackedRows,
+        states: &[ExactCopyState],
+        stops: [u32; 4],
+    ) -> Result<(Vec<RowScore>, Vec<ExactCopyStep>), String> {
+        self.score_copy_inner(rows, states, stops, None)
+    }
+
+    /// Apply an optional final emission on device to the unchanged exact-copy output.
+    #[cfg(feature = "copy-completion")]
+    pub fn score_copy_with_completion(
+        &self,
+        rows: &PackedRows,
+        states: &[ExactCopyState],
+        stops: [u32; 4],
+        flags: &[u32],
+        eos: u32,
+    ) -> Result<(Vec<RowScore>, Vec<ExactCopyStep>), String> {
+        if flags.len() != states.len() || flags.iter().any(|&x| x > 1) {
+            return Err("invalid per-row copy-completion flags".into());
+        }
+        self.score_copy_inner(rows, states, stops, Some((flags, eos)))
+    }
+
+    fn score_copy_inner(
+        &self,
+        rows: &PackedRows,
+        states: &[ExactCopyState],
+        stops: [u32; 4],
+        policy: Option<(&[u32], u32)>,
+    ) -> Result<(Vec<RowScore>, Vec<ExactCopyStep>), String> {
+        if states.len() != rows.lengths.len()
+            || !states
+                .iter()
+                .zip(&rows.lengths)
+                .all(|(state, &len)| usize::try_from(len).is_ok_and(|n| state.valid_for(n)))
+        {
+            return Err("invalid exact-copy state or original prompt fence".into());
+        }
+        let (scores, _, steps) =
+            self.score_inner(rows, None, Some((states, stops, policy)), None)?;
+        if scores.iter().any(|row| row.status != 0) {
+            return Err("native scorer refused an exact-copy row".into());
+        }
+        Ok((scores, steps))
+    }
+
+    fn score_inner(
+        &self,
+        rows: &PackedRows,
+        interventions: Option<&[[i32; 2]]>,
+        copy: Option<(&[ExactCopyState], [u32; 4], Option<(&[u32], u32)>)>,
+        mut probes: Option<(&[[u32; 3]], &mut Vec<[u32; ROW_PROBE_WORDS]>)>,
+    ) -> Result<
+        (
+            Vec<RowScore>,
+            Vec<[i32; POINTER_TRACE_WORDS]>,
+            Vec<ExactCopyStep>,
+        ),
+        String,
+    > {
         rows.check()?;
         let count = rows.lengths.len();
         let stride = rows.stride as usize;
         self.module.context.bind_to_thread().map_err(cuda)?;
         let mut scores = Vec::with_capacity(count);
+        let mut traces = Vec::new();
+        let mut steps = Vec::new();
         let mut start = 0;
         while start < count {
             let n = CHUNK.min(count - start);
@@ -146,6 +328,42 @@ impl DeviceScorer {
                 .stream
                 .alloc_zeros::<u32>(n * ROW_OUT_WORDS)
                 .map_err(cuda)?;
+            let intervention_buf = interventions
+                .map(|v| {
+                    self.stream
+                        .clone_htod(v[start..start + n].as_flattened())
+                        .map_err(cuda)
+                })
+                .transpose()?;
+            let mut trace_buf = interventions
+                .map(|_| {
+                    self.stream
+                        .alloc_zeros::<i32>(POINTER_TRACE_WORDS * n)
+                        .map_err(cuda)
+                })
+                .transpose()?;
+            let mut copy_buf = copy
+                .map(|(states, stops, _)| {
+                    let mut words = Vec::with_capacity(8 * n);
+                    for state in &states[start..start + n] {
+                        words.extend(state.words());
+                        words.extend(stops);
+                    }
+                    self.stream.clone_htod(&words).map_err(cuda)
+                })
+                .transpose()?;
+            let probe_ids = probes
+                .as_ref()
+                .map(|(ids, _)| {
+                    self.stream
+                        .clone_htod(ids[start..start + n].as_flattened())
+                        .map_err(cuda)
+                })
+                .transpose()?;
+            let mut probe_buf = probes
+                .as_ref()
+                .map(|_| self.stream.alloc_zeros::<u32>(n * ROW_PROBE_WORDS).map_err(cuda))
+                .transpose()?;
             {
                 let (table, _g0) = self.table.device_ptr(&self.stream);
                 let (cells, _g1) = self.cells.device_ptr(&self.stream);
@@ -159,11 +377,23 @@ impl DeviceScorer {
                 let (target_ptr, _g8) = targets.device_ptr(&self.stream);
                 let (scratch_ptr, _g9) = scratch.device_ptr_mut(&self.stream);
                 let (out_ptr, _g10) = out.device_ptr_mut(&self.stream);
+                let intervention_arg = intervention_buf
+                    .as_ref()
+                    .map(|b| b.device_ptr(&self.stream));
+                let trace_arg = trace_buf.as_mut().map(|b| b.device_ptr_mut(&self.stream));
+                let intervention_ptr = intervention_arg.as_ref().map_or(0, |(p, _)| *p);
+                let trace_ptr = trace_arg.as_ref().map_or(0, |(p, _)| *p);
+                let copy_arg = copy_buf.as_mut().map(|b| b.device_ptr_mut(&self.stream));
+                let copy_ptr = copy_arg.as_ref().map_or(0, |(p, _)| *p);
+                let probe_ids_arg = probe_ids.as_ref().map(|b| b.device_ptr(&self.stream));
+                let probe_ids_ptr = probe_ids_arg.as_ref().map_or(0, |(p, _)| *p);
+                let probe_arg = probe_buf.as_mut().map(|b| b.device_ptr_mut(&self.stream));
+                let probe_ptr = probe_arg.as_ref().map_or(0, |(p, _)| *p);
                 let mut n_rows = n as i32;
                 let mut row_stride = rows.stride;
                 let arg =
                     |value: &sys::CUdeviceptr| value as *const sys::CUdeviceptr as *mut c_void;
-                let mut params: [*mut c_void; 14] = [
+                let mut params: [*mut c_void; 19] = [
                     arg(&table),
                     arg(&cells),
                     arg(&routes),
@@ -178,10 +408,15 @@ impl DeviceScorer {
                     (&mut row_stride as *mut i32).cast(),
                     arg(&scratch_ptr),
                     arg(&out_ptr),
+                    arg(&intervention_ptr),
+                    arg(&trace_ptr),
+                    arg(&copy_ptr),
+                    arg(&probe_ids_ptr),
+                    arg(&probe_ptr),
                 ];
                 let threads = THREADS.min(n as u32).max(1);
                 let grid = ((n as u32).div_ceil(threads), 1, 1);
-                // SAFETY: the thirteen parameters point at values of the types
+                // SAFETY: the parameters point at values of the types
                 // d11_score_rows takes, in its order, and outlive the launch;
                 // the model sections and plans come from a reader-checked
                 // artifact, and plans covers every length up to the context
@@ -189,7 +424,11 @@ impl DeviceScorer {
                 // lengths and targets n words, each length within 0..=stride
                 // (rows.check above); scratch holds n D11Scratch and out n
                 // D11RowOut records; each thread with row < n touches only its
-                // own.
+                // own. When present, interventions/traces have two/thirteen
+                // 32-bit words per row; copy_io has eight u32s per row.
+                // Probes, when requested, have three original IDs and one
+                // zero-initialized D11RowProbe per row.
+                // All buffers live through synchronization.
                 unsafe {
                     result::launch_kernel(
                         self.function,
@@ -202,11 +441,43 @@ impl DeviceScorer {
                 }
                 .map_err(cuda)?;
             }
+            #[cfg(feature = "copy-completion")]
+            if let (Some(buf), Some((_, _, Some((flags, eos))))) = (copy_buf.as_mut(), copy) {
+                self.completion
+                    .apply(&self.stream, buf, &flags[start..start + n], eos)?;
+            }
             self.stream.synchronize().map_err(cuda)?;
             let words = self.stream.clone_dtoh(&out).map_err(cuda)?;
             scores.extend(decode_rows(&words, n, self.blocks)?);
+            if let Some(buf) = trace_buf {
+                for record in self
+                    .stream
+                    .clone_dtoh(&buf)
+                    .map_err(cuda)?
+                    .chunks_exact(POINTER_TRACE_WORDS)
+                {
+                    traces.push(record.try_into().map_err(|_| "bad trace record")?);
+                }
+            }
+            if let Some(buf) = copy_buf {
+                for row in self.stream.clone_dtoh(&buf).map_err(cuda)?.chunks_exact(8) {
+                    steps.push(ExactCopyStep::from_words(
+                        row.try_into().map_err(|_| "bad exact-copy record")?,
+                    ));
+                }
+            }
+            if let (Some(buf), Some((_, results))) = (probe_buf, probes.as_mut()) {
+                for row in self
+                    .stream
+                    .clone_dtoh(&buf)
+                    .map_err(cuda)?
+                    .chunks_exact(ROW_PROBE_WORDS)
+                {
+                    results.push(row.try_into().map_err(|_| "bad token probe record")?);
+                }
+            }
             start += n;
         }
-        Ok(scores)
+        Ok((scores, traces, steps))
     }
 }

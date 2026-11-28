@@ -1,14 +1,14 @@
 ---
 id: end-to-end-integration
-title: Connect the mechanisms behind one stage interface, from training to integer serving
+title: Connect training and integer serving behind shared stage interfaces
 milestone: research
-area: integration
+area: architecture
 status: ready
 open_to: lab
 needs_gpu: false
 depends_on: [integer-hamming-read, fbs-serving-kernels, native-space-state-contract]
 notebook: docs/research/notebook/m4-serving.md
-scope: [docs/reference/adr/0007-stage-interfaces-for-end-to-end-integration.md, docs/roadmap/items/end-to-end-integration.md, docs/loop/tasks/end-to-end-integration/**, crates/uor-r4-integer/src/stack/**, crates/uor-r4-integer/tests/**, crates/uor-r4-float-train/src/**, crates/uor-r4-training/src/**, crates/uor-r4-discrete/src/**, crates/uor-r4-native-vector/src/**, crates/uor-r4-core/src/native_geometric/**]
+scope: [docs/reference/adr/0007-stage-interfaces-for-end-to-end-integration.md, docs/roadmap/items/end-to-end-integration.md, docs/loop/tasks/end-to-end-integration/**, crates/uor-r4-integer/src/stack/**, crates/uor-r4-integer/tests/**, crates/uor-r4-integer/Cargo.toml, crates/uor-r4-integer/src/native_geometry.rs, crates/uor-r4-integer/src/bin/uor-chat-entry.rs, crates/uor-r4-integer/src/bin/uor-chat-butterfly-v3.rs, crates/uor-r4-float-train/src/**, crates/uor-r4-training/src/**, crates/uor-r4-discrete/src/**, crates/uor-r4-native-vector/src/**, crates/uor-r4-core/src/native_geometric/**]
 ---
 
 ## Why it matters
@@ -24,6 +24,20 @@ composed.
 both before any mechanism is promoted.
 
 ## What is missing
+
+**November 17, 2026.** The November 16 decision changes the model route that the original D86 sequence below supported. The interfaces and finite fixtures remain available. Use the written-state S0–S6 contract to identify which are actually consumed by P1–P4. Record a new decision before treating a different model run as fulfillment of I6. [Written-state decision](../../loop/tasks/written-state-count-model/claude-409/DECISION.md)
+
+**November 27, 2026 (`antigravity-1`, Gate 0).** Clean `DialogueProtocol::literal_roles_v2` answer-only D87 splits (`TRAIN` `737.5M` tok, `train-100m` `100.5M` tok, `DEV-tune`, sealed `DEV-test`) and the unwrapped `E1–E4` baseline evaluator (`gate0-kit`, `$0.00` GPU) landed with frozen `p4.d11` failing unwrapped E2 (`955‰` `" We"`), E3 (`0/128`), and E4 (`0/100`), preparing the Gate 1 native-integer Butterfly-Rotor pilot. [Gate 0 Report](../../loop/tasks/end-to-end-integration/antigravity-1/REPORT.md)
+
+**November 27, 2026 (`antigravity-2`, Gate 1 PR 1).** Pure-integer Reversible Lifting-Givens Butterfly + Non-Abelian `S³` Holographic Quaternion Rotor + Sparse PKM + Factored `64×64` Hierarchical Readout + Exact Integer Adjoint & Lion core (`UORBFY01`) landed in `uor-r4-native-vector` (`49/49` tests incl. `16/16` unwrapped opposite-role binding on both loss arms, WASM32-ready, `$0.00` GPU). [Gate 1 PR 1 Report](../../loop/tasks/end-to-end-integration/antigravity-2/REPORT.md)
+
+**November 28, 2026 (`antigravity-3`, Gate 1 PR 2).** Pure-integer AOT CUDA (`sm_120`, `0` PTX/SASS float/div/MMA, `0` GPU=CPU=M1 diffs) 3-arm Butterfly-Rotor pilot on `train-100m` (`r4`, Vast.ai RTX 5090, `$5.74` total across `r2`/`r3`/`r4`, `0` pods active, `DEV-test` sealed) achieved **`4,291 tok/s`** (`L=4`, `10.65 MB`, `23.6 MB` M1 RSS, `112 ms` open) and **`2,294 tok/s`** (`L=8`, `19.16 MB`, `40.7 MB` M1 RSS, `97 ms` open) with `0` CUDA=M1 replay diffs, while honestly classifying **`GATE1_DIAGNOSTIC_NEEDED`** (`hb_l4 = 2.687`, `hb_l8 = 2.782`, `sp_l8 = 3.466` BPB; `L=8` `shuf_delta = +9,698` vs `L=4` `+4,505`; step-`2,000` turnaround traced to sparse-row sign-Lion idle coasting, uncapped Q12 norm drift, and identity `vocab_perm`), unlocking the pre-registered `CHARTER §3.7` diagnostic + optimizer repair unit (`antigravity-4`). [Gate 1 PR 2 Report](../../loop/tasks/end-to-end-integration/antigravity-3/REPORT.md)
+
+**November 28, 2026 (`antigravity-4`, Gate 1 `2×2` Diagnostic & Pure-Integer AdamW Repair).** Pure-Integer Lazy-Sparse AdamW (`UORBFY01 v2` unchanged, `0` PTX/SASS float/div/MMA, `0` GPU=CPU=M1 diffs) + exact `tangent_pullback` clamp-boundary derivative eliminated the step-`2,000` turnaround completely, dropped `L=4, D=256` `chat-v0-p2` by `-0.1531 BPB` (`2.6873 -> 2.5342 BPB`, `E1_all = 3.0009`), served at **`4,146–4,605 tok/s`** single-core Apple M1 (`23.7 MB` RSS, `56–80 ms` open), and matched its `CHARTER §3.7` Diagnostic F32 twin (`2.5316 BPB`, `E1_all = 3.0025`, `0` transcendentals/MMA, `1000‰` FD adjoint cosine) to **`+0.0026 BPB` (`+0.10%`)** (`vast-62953159`, `$2.54`, deleted, `DEV-test` sealed). Because both F32 arms remained `>= 2.00 BPB` (`2.5316` at `k=8`, `2.8377` at `k=1` Brier + balanced perm, though learned PKM doubled `shuf_delta` to `+5,083`), `antigravity-4` classifies **`DIAG_CAPACITY_OR_LOSS_BOTTLENECK`** (`SHEET.md` §4 Rule (d)), proving Q15 precision is solved at `k >= 8` and unlocking `4×` `O(D log D)` butterfly FFN + `D=512, L=8` + `4`-tap causal shift-mix + `±8` `S³` tangent + `64`-dim learned PKM + `k=64` balanced Hui-Belkin in `antigravity-5`. [Gate 1 Diagnostic Report](../../loop/tasks/end-to-end-integration/antigravity-4/REPORT.md)
+
+**November 28, 2026 (`antigravity-5`, Gate 1 `UORBFY03` Capacity, Stereographic Selectivity & Loss Breakthrough).** Pure-integer `UORBFY03 v1` (`0` float, `0` hardware `/`, `0` normalized exponential/squashing, `0` dense matmul; scalar-reciprocal exact integer RMSNorm, 4-tap depthwise shift-mix, pure-`S¹` rational stereographic selective `S³` gate `g(z) = z^2/(1+z^2)`, `±8.0` `S³` rotors, `4×` parallel `O(D log D)` Butterfly FFN, `64`-dim learned PKM, dedicated `head_proj`, `TRAIN` freq-sorted `vocab_perm`) passed Gate 1 (`sm_120` `cubin = 5859897e`, `0` PTX/SASS float/div/MMA), Gate 2 (`0` diffs across `4/4` configs), and `0`-diff CUDA=M1 replay (`vast-62969289`, `$2.88`, deleted, `DEV-test` sealed). Arm 2 (`D=512, L=6, ffn4, k=64`, `30.27 MB`) dropped `chat-v0-p2` by **`-0.2362 BPB`** (`2.5342 -> 2.2980 BPB`, `199‰` top-1) and `E1_all` by **`-0.3843 BPB`** (`3.0009 -> 2.6166 BPB`, `316‰` top-1, `E1_nov = 2.5510 BPB`) while raising prompt-conditioning `shuf_delta` `3.38×` (`+8,693`, CI `[+6,757, +10,716]`) and E2 `div@3` `500‰ -> 718‰`; Arm 1 (`D=256, L=8, k=32`, `19.45 MB`) regressed to `2.7534 BPB`. Because both arms stayed `>= 2.00 BPB` (`auto-SFT` untriggered) and single-core Apple M1 decode measured `872` / `696 tok/s` (`< 1,000 tok/s`, traced to training-cache allocations and runtime `givens_beta_q15` divisions inside `step()`), `antigravity-5` classifies **`V3_PLATEAU_AT_RESCALED_SQUARE`** (`SHEET.md` §4 Rule (e)), unlocking zero-alloc/precomputed-`beta` M1 serving speedup and `Arm 2` X-ray + lawful non-square loss surgery in `antigravity-6`. [Gate 1 `UORBFY03` Report](../../loop/tasks/end-to-end-integration/antigravity-5/REPORT.md)
+
+**November 28, 2026 (`antigravity-6`, Gate 1 `UORBFY03` Zero-Alloc Serving, `Entmax15` vs `HB k=64` & `L=8` Breakthrough).** Added literal zero-allocation `ButterflyV3Prepared` + `fwht_inplace_q15_with_scratch` (lifting `antigravity-5` Arm 2 from `696 -> 1,892 tok/s` on single-core Apple M1 with `0` diffs vs `step()` and RTX 5090 `sm_120`) and ran a FIT-gated (`20c43115`) `1`-variable loss head-to-head (`Entmax15` vs `HB k=64`) at `13.73 MB` (`6,863,360` params, `D=512, L=8, ffn4, sk=32, kd=32`, `2` pretrain + `1` answer-only SFT epochs on `train-100m`, `vast-62989215`, `$8.46`, deleted, `0` antigravity pods active, `DEV-test` sealed). Gate 1 (`sm_120` `cubin = fe848704`, `0` PTX/SASS float/div/MMA), Gate 2 (`0` diffs across `4/4` configs), and CUDA=M1 replay (`0` diffs across all 3 artifacts) all passed. **`Entmax15` failed decisively** (`2.8435 -> 3.0139 BPB`, support-collapse drift across Ep 2), whereas **`HB k=64` (`13.73 MB`, `2.20×` smaller than `a5`) cleared `>= 1,000 tok/s` at `1,436 tok/s` single-core M1 (`43.77 MB` RSS, `131 ms` open)**, hit **`2.2225 BPB`** (`chat-v0-p2` Ep 2 pretrain) / **`2.2539 BPB`** (Ep 3 SFT `best_model`, strictly below `a5` CI_lo `2.2779`), dropped **`DEV-tune E1_all` to `2.5086 BPB` (`-0.1080` vs `a5`)** and **`E1_nov` to `2.4529 BPB` (`-0.0981`)**, raised **`shuf_delta` to `+11,162` (`[+8,752, +13,490]`)**, and tripled natural E2 EOS (`9/200` vs `3/200`, `10` distinct nonspace openings) while remaining below Gate 1 BPB / unwrapped E2–E4 bars (`965‰` loops, `E3 = 0/128`). Strictly classifies **`LOSS_OR_HORIZON_PROGRESS_BELOW_BAR`** (`SHEET.md` §4 Rule (d)), locking in `HB k=64` and unlocking `antigravity-7` (`ReGLU` bilinear butterfly FFN / `8`-tap shift-mix / `737.5M` `TRAIN`). [Gate 1 `UORBFY03` v3b Report](../../loop/tasks/end-to-end-integration/antigravity-6/REPORT.md)
 
 - One common `Read` result and interface, whose reference implementation is the native Q31
   first-pick read that D86 step 6 trains and serves (ADR-0007 Amendment 1). The Hamming copy and
@@ -60,3 +74,16 @@ Follow-ups after it closes, as their own items: I3 (e-means at one site) and any
 
 Changing D85, new GPU qualification runs, promoting a PARKED mechanism without its own reopen
 condition, and any claim of useful conversation.
+
+
+## How to start
+
+Read ADR-0007 and its amendments alongside the registered phase plan. Compare the interface required by the next phase with the merged finite replay records before changing a backend.
+
+## Rules that apply
+
+D85 requires shared typed operators, lossless state and raw-word train/serve replay. Promotion and GPU evaluation follow the charter’s evidence and pre-registration rules.
+
+## Sources
+
+[ADR-0007](../../reference/adr/0007-stage-interfaces-for-end-to-end-integration.md) · [Native-state contract](native-space-state-contract.md) · [Written-state experiment](written-state-count-model.md)

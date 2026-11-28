@@ -15,6 +15,15 @@ crate-type = ["rlib", "cdylib"]
 [features]
 # Compatibility name only: selecting historical executors fails at compile time.
 historical-runtime = []
+p1-count-serving = ["serving-wasm", "dep:uor-r4-count-runtime"]
+chat-client = []
+# Opt-in cold research replay. The reference step allocates and has no M4 runtime qualification.
+butterfly-v3-client = ["chat-client", "dep:uor-r4-tokenizer", "uor-r4-native-vector/butterfly-research"]
+p4-only-client = ["chat-client", "dep:uor-r4-tokenizer", "dep:uor-r4-count-runtime"]
+# Read-only replay for the frozen post-period experiment.
+postperiod-diagnostic = []
+# Cold replay of the two frozen source-choice releases.
+release-factorial-diagnostic = []
 # Serve the preserved D11 integer/stack runtime to WebAssembly (#1172). The
 # native qualification graph never selects this feature; with it, the facade's
 # compile_error! stands down and the preserved serving root compiles (see the
@@ -22,6 +31,7 @@ historical-runtime = []
 # the worker pool is a native-only path, cfg'd out there (steps are
 # single-threaded; the integers do not depend on threading).
 serving-wasm = [
+    "chat-client",
     "dep:wasm-bindgen",
     "dep:uor-r4-tokenizer",
     "dep:rayon",
@@ -33,8 +43,9 @@ serving-wasm = [
 fbs-synthetic = []
 
 [dependencies]
+uor-r4-count-runtime = { path = "../uor-r4-discrete/count-runtime", optional = true }
 serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde_json = { version = "1.0", features = ["raw_value"] }
 sha2 = "0.10.8"
 hex = "0.4.3"
 blake3 = "=1.5.0"
@@ -56,9 +67,13 @@ wasm-bindgen = { version = "0.2.92", optional = true }
 
 
 [[bin]]
+name = "activate-s2-expert"
+path = "src/bin/activate-s2-expert.rs"
+
+[[bin]]
 name = "uor-chat"
-path = "src/bin/uor-chat.rs"
-required-features = ["serving-wasm"]
+path = "src/bin/uor-chat-entry.rs"
+required-features = ["chat-client"]
 
 [[bin]]
 name = "uor-r4-integer"
@@ -86,11 +101,6 @@ path = "src/bin/fbs-export.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
-name = "fbs-pick"
-path = "src/bin/fbs-pick.rs"
-required-features = ["serving-wasm"]
-
-[[bin]]
 name = "fbs-compare"
 path = "src/bin/fbs-compare.rs"
 required-features = ["serving-wasm"]
@@ -106,26 +116,75 @@ path = "src/bin/place-asks.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
-name = "read-panel"
-path = "src/bin/read-panel.rs"
+name = "pack-all-starts"
+path = "src/bin/pack-all-starts.rs"
+
+[[bin]]
+name = "pack-contextual-source"
+path = "src/bin/pack-contextual-source.rs"
+
+[[bin]]
+name = "pack-native-opening"
+path = "src/bin/pack-native-opening.rs"
+
+[[bin]]
+name = "verify-native-opening"
+path = "src/bin/verify-native-opening.rs"
+
+[[bin]]
+name = "pack-native-occurrence"
+path = "src/bin/pack-native-occurrence.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
-name = "fbs-read-dump"
-path = "src/bin/fbs-read-dump.rs"
+name = "verify-native-occurrence"
+path = "src/bin/verify-native-occurrence.rs"
+
+[[bin]]
+name = "pack-whole-turn-occurrence"
+path = "src/bin/pack-whole-turn-occurrence.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
-name = "read-ledger"
-path = "src/bin/read-ledger.rs"
+name = "pack-native-interval"
+path = "src/bin/pack-native-interval.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
-name = "memory-chat"
-path = "src/bin/memory-chat.rs"
+name = "verify-whole-turn-occurrence"
+path = "src/bin/verify-whole-turn-occurrence.rs"
 required-features = ["serving-wasm"]
 
 [[bin]]
-name = "encode-dialogue"
-path = "src/bin/encode-dialogue.rs"
-required-features = ["serving-wasm"]
+name = "verify-native-copy"
+path = "src/bin/verify-native-copy.rs"
+
+[[bin]]
+name = "pack-native-word-ending"
+path = "src/bin/pack-native-word-ending.rs"
+
+[[bin]]
+name = "verify-native-word-ending"
+path = "src/bin/verify-native-word-ending.rs"
+
+[[bin]]
+name = "verify-native-postperiod"
+path = "src/bin/verify-native-postperiod.rs"
+required-features = ["postperiod-diagnostic"]
+
+[[bin]]
+name = "pack-native-source-choice"
+path = "src/bin/pack-native-source-choice.rs"
+
+[[bin]]
+name = "verify-native-source-choice"
+path = "src/bin/verify-native-source-choice.rs"
+
+[[bin]]
+name = "serve-native-source-choice"
+path = "src/bin/serve-native-source-choice.rs"
+
+[[bin]]
+name = "verify-native-release-factorial"
+path = "src/bin/verify-native-release-factorial.rs"
+required-features = ["release-factorial-diagnostic"]

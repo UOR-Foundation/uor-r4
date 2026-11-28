@@ -14,6 +14,72 @@ flowchart LR
 
 An entry gives the date, what changed, which charter clauses it touches, and who decided. The owner's own words are recorded verbatim when they are the reason. Old text is never edited or deleted: it moves unchanged to the `archive/` folder, and the live decision index keeps one line saying where each decision went (see the [decision map](decision-map.md)).
 
+## 24 November 2026 — D91 Studio-only Qwen3-17B Phase 5 extension and return to M2
+
+Owner Casey Allard approved [D91](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) (`antigravity-21`) at `2026-11-24T04:32:05Z` following D90's Phase 4D `Qwen3-0.6B` closeout (`$2.7427 / $3.00` spent across 11 pod runs, PR #4222):
+
+- Verbatim owner direction choosing Option #1 (`Qwen/Qwen3-1.7B` Phase 5 extension with a fresh `+$3.00` Vast.ai cap and opt-in Studio selector) followed by Option #3 (return to core native UOR-R4 M2+ milestones): `"Ok I want you to do #1 and then I want you to do #3, which is returning to the core native UOR-R4 M2+ milestones"`.
+
+Extends the temporary Studio-only (`web/studio/` only) Charter §3.2, §3.3, §3.4, §3.7, §3.10, and §5.1 exemption of D90 to pure-integer `UORR4V13` `Qwen/Qwen3-1.7B` (`70d244cc86ccca08cf5af4e1e306ecf908b1ad5e`, published to `Casey-allard/lexlean-r4@weights-v13-qwen3-1.7b-foundry`) under a separate fresh `+$3.00` Vast.ai GPU budget cap while keeping fast `Qwen3-0.6B` (`PR #4213`) as the default Studio model and adding `Qwen3-1.7B (UORR4V13)` as an opt-in selector. Once Phase 5 ships cleanly (or halts under its pre-registered stop rule), Studio weight-tuning closes and focus returns to core native UOR-R4 M2+ milestones. Charter §3 remains strictly enforced with zero relaxation on `crates/**` and all native M1–M8 research, training, serving, and milestone paths (`ratchet d23/d25/d32` baselines unchanged).
+
+## 22 November 2026 — D90 Studio-only external Qwen3 Foundry port and real Linux GitHub Stitch wiring
+
+Owner Casey Allard approved [D90](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) (`antigravity-4`) at `2026-11-22T21:39:18Z` (referenced in prompt prose as "D88" prior to checking `D88`/`D89` from `2026-11-16`, logged sequentially as `D90` under [decisions](../integration/DECISIONS.md#decisions-after-the-charter-from-d43)):
+
+- Verbatim Q1 answer: `"Approve D88 Studio-only exemption AND run a fresh GPU LoRA fine-tune of Qwen3-0.6B on Vast.ai specifically for Foundry's full toolset (workspace, GitHub, PrismPM, LexLean, standards, Linux VM) and publish new UORR4V13 shards"`
+- Verbatim Q2 answer: `"Boot real Linux 6.18.7 (afflom/stitch v86 + 9p synced to Studio /workspace + Stitch Ed25519 WebRTC & host-fetch networking), keeping uor-r4-mvm RV64IMAC available as a lightweight secondary mode"`
+- Verbatim Q3 answer: `"Real browser-native GitHub via GitHub REST + Git Data API using Fine-Grained PAT sealed in core.wasm's ChaCha20-Poly1305 vault (plus optional user-configurable OAuth Worker relay URL)"`
+
+Touches Charter §3.2, §3.3, §3.4, §3.7, §3.10, and §5.1 for the hosted web AI Studio (`web/studio/` only): allows SHA-locked external `UORR4V13` pure-integer quantized `Qwen/Qwen3-0.6B` runtime assets (from `Casey-allard/lexlean-r4`, `holo_geometric_runtime.rs`) plus a fresh Vast.ai GPU LoRA fine-tune (`weights-v13-qwen3-0.6b-foundry`) to power interactive Studio workflows until native UOR-R4 M4+ takes its place, alongside `afflom/stitch` Linux 6.18.7 (`v86` + 9p + Stitch networking) and browser-native GitHub integration. Charter §3 remains strictly enforced with zero relaxation on `crates/**` and all native UOR-R4 research, training, serving, and M1–M8 milestone paths (`ratchet d23/d25/d32` baselines unchanged).
+
+## 17 November 2026 — permanent branches and documentation publishing (§5.5)
+
+Casey chose "main, gh-pages, and a new archive branch; retire the preview and update its publishing workflow". The source of truth stays on `main`. The live documentation and Studio stay on `gh-pages`. The permanent `archive` branch preserves retired branch history. Documentation changes on main build and check the book. A manual dispatch from main publishes the book to the live branch and preserves Studio.
+
+## 16 November 2026: the rest of D87's corpus is streamed from the DeepSeek API (D89)
+
+**Decided by:** the owner (Casey), 16 November 2026, in claude's chat (claude-402). The lab had leased a 4×B200
+and an 8×B200 for the fan-out. It then reported that DeepSeek's own API lists V4.1 Flash at $0.60 per 1M output
+tokens off-peak, so about $800–900 for 1B kept, against about $1,480 for the rented run (pod 3 plus the
+8×B200 plus the 4×B200 at $172.73/h, setup included). Casey's words,
+verbatim:
+
+- Asked about one 8×B200 at about $85/h in place of two 4×B200 pods:
+  "ok i mean yeah go for it just get it done please as quickly and cheaply as possible"
+- "i can just stream deepseek from api..."
+- To the lab's recommendation (down the two new pods, keep pod 3 generating while an API path is built and
+  checked, then finish over the API off-peak): "go with your recommendation"
+- "btw 1 million tokens from openai costs .25c so ive done like 10b before for like 200bucks"
+
+**What changed:**
+
+- **D87's means of generation (the owner's terms):**
+  - Stream the rest of the donor corpus from DeepSeek's API, as the lab recommended, instead of a rented
+    fan-out. In the owner's words: "i can just stream deepseek from api".
+  - The recommendation the owner accepted: down the two new pods, keep pod 3 (vast-60886842) generating while
+    the API path is built and checked, then down it and finish over the API off-peak.
+  - D87's donor (DeepSeek V4.1 Flash), reasoning rule, hard-text-target rule and 1B size stand.
+  - The earlier yes to one 8×B200 is superseded by this answer: no 8×B200 may be leased under it.
+- **Amends D87's lab conditions:**
+  - In place of a pinned checkpoint and the engine and GPUs, the API receipt names the endpoint, the
+    model-version string, the request dates and the off-peak window.
+  - Shards from pod 3 and from the API are tagged apart.
+  - The charter's §3.10 is unchanged.
+- **The lab's reading, not owner terms:**
+  - The two new pods (vast-60895844, vast-60895824) were deleted about 10 minutes after their lease, before
+    any file reached them (about $21.55).
+  - D88's caps still cover pod 3 until it is downed.
+  - The OpenAI note was not taken as a donor switch, since a switch needs the owner's word (D87). The lab also
+    notes that OpenAI's Services Agreement §3.3(e) bars using Output to develop competing models, while
+    DeepSeek's Open Platform Terms §4.2 allow "training other models (such as model distillation)". The $0.25
+    per 1M figure is the owner's, unverified by the lab and for a different model.
+- **The lab's conditions and means, not owner terms:**
+  - `deepseek-flash` at the published off-peak rates.
+  - The seed is recorded as absent (not replayable).
+  - The instrument takes the key from a file or environment variable; the lab never reads, prints or logs it
+    (§3.13).
+  - The production sheet's amendment and its non-author FIT come before the first API request.
+
 ## 16 November 2026: D87's corpus run may use 4 pods at $43.41/h (D88)
 
 **Decided by:** the owner (Casey), 16 November 2026, in claude's chat (claude-401). Under D87's $35/h no
@@ -362,7 +428,7 @@ The owner answered eight questions. One line each, with the clause it changed:
 | Item | State | Source |
 |---|---|---|
 | Charter in force | Yes, since 19 October 2026. | `CHARTER.md` |
-| Entries in this log | 9 | this page |
+| Entries in this log | 22 | this page |
 | Open owner questions on the charter | None recorded at adoption: all 16 rows marked "owner decision needed" in the working rule map were resolved by the eight answers. | `charter-diff-notes.md` |
 
 ## Go deeper

@@ -18,8 +18,6 @@
 use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
-
-use super::relation_read::RelationRead;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 
@@ -88,18 +86,6 @@ pub const STACK_FBS_Q31_SCHEMA: &str = "uor-r4.lut-stack/12";
 /// is left to the per-lane gate state (codex-13). A research schema: no stack contract names it
 /// yet.
 pub const STACK_FBS_Q31_READ_SCHEMA: &str = "uor-r4.lut-stack/14";
-/// A bound `/10` stack that also carries the native Q31 read: the product artifact form for the
-/// `Read` stage (ADR-0007). Both the contract binding and the read record are required, so an
-/// engine that cannot serve the read refuses the stack by its schema.
-pub const STACK_FBS_BOUND_READ_SCHEMA: &str = "uor-r4.lut-stack/17";
-/// The config-only relation read (`DiscreteReadBindingHingeV1`'s read side): the fact encoding,
-/// the query shift, the two distance buckets, the header length and the hard copy's scale. It
-/// carries no table; a reader that does not know `/16` refuses the stack by its schema.
-pub const STACK_FBS_RELATION_SCHEMA: &str = "uor-r4.lut-stack/16";
-/// A SpiralCore/FBS stack that carries the exact-address memory's word table: the tagger is
-/// learned state, so it rides the artifact and a reader that does not know it refuses the stack by
-/// its schema instead of serving an untagged memory. `/18`: `/17` is the bound native read.
-pub const STACK_FBS_SLOT_SCHEMA: &str = "uor-r4.lut-stack/18";
 /// The table holding the native Q31 state: twelve little-endian `u32` words, the exact 48 bytes.
 pub const Q31_STATE_TABLE: &str = "q31.state";
 /// The exact native Q31 model state length.
@@ -109,6 +95,11 @@ pub const Q31_STATE_BYTES: usize = 48;
 pub const STACK_FBS_Q31_LANES_SCHEMA: &str = "uor-r4.lut-stack/13";
 /// The table holding the per-lane state: `8K + 4` little-endian `u32` words (K gates + cursor).
 pub const Q31_LANES_TABLE: &str = "q31.gates";
+/// A SpiralCore/FBS stack that serves pair rows (claude-384): an unbound stack of schema `/6` to
+/// `/9` with the `pair_rows` record and the `pair_rows.addresses` (u32) and `pair_rows.values`
+/// (i16) tables. Not served together with an address table or a native Q31 record. A research
+/// schema: no stack contract names it yet.
+pub const STACK_FBS_PAIR_ROWS_SCHEMA: &str = "uor-r4.lut-stack/15";
 /// The memory's move weights at `2^MEMORY_WEIGHT_EXP`.
 pub const MEMORY_WEIGHT_EXP: i32 = -24;
 /// The point key's points at `2^POINT_KEY_EXP`: the writer query's Q12.
@@ -190,7 +181,8 @@ impl StackMemoryChain {
 }
 
 /// The header record of a stack's served point key (claude-222): its rows, their width, the
-/// exponent the points are stored at and an optional exact-neighbour vote width, in sections
+/// exponent the points are stored at, an optional exact-neighbour vote width, and an optional
+/// canonical reply anchor row width (`memory.point.anchors` u32), in sections
 /// `memory.point.points` (i16) and `memory.point.targets` (u32).
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -202,12 +194,17 @@ pub struct StackPointKey {
     /// original one-nearest-row behavior so existing `/8` artifacts stay byte-identical.
     #[serde(default = "one_point_vote", skip_serializing_if = "is_one_point_vote")]
     pub vote_k: usize,
+    /// Optional width (in `u32` token ids per row) of `memory.point.anchors` for `/8 -> /7`
+    /// paraphrase continuation. Omitted when no anchor table is present so existing `/8` artifacts
+    /// keep byte-identical headers.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub anchor_len: Option<usize>,
 }
 
 impl StackPointKey {
     /// Refuse a record the stack cannot carry: no turn memory beside it (the key serves where the
-    /// memory misses), no rows, a width other than the stack's, or an exponent other than this
-    /// engine's.
+    /// memory misses), no rows, a width other than the stack's, an exponent other than this
+    /// engine's, or a zero anchor width.
     pub fn check(&self, shape: &StackShape, memory: Option<&StackTurnMemory>) -> Result<(), StackError> {
         if memory.is_none() {
             return Err(StackError::Shape("a point key needs the turn memory"));
@@ -217,9 +214,10 @@ impl StackPointKey {
             || self.exp != POINT_KEY_EXP
             || self.vote_k == 0
             || self.vote_k > self.rows
+            || matches!(self.anchor_len, Some(0))
         {
             return Err(StackError::Shape(
-                "the point key's rows, width, exponent or vote width is not this stack's",
+                "the point key's rows, width, exponent, vote width or anchor width is not this stack's",
             ));
         }
         Ok(())
@@ -464,75 +462,6 @@ pub const MAX_LAYERS: usize = 256;
 /// Lorentz lifts. The dimension limits alone would allow 8 GiB per read layer.
 pub const MAX_READ_CACHE_BYTES: u64 = 1 << 32;
 
-/// The exact-address memory's tagger: the `slot-table-build` output (`{"word": "attribute"}`),
-/// bound by the artifact, with the tokenizer whose words it was fitted on. Integer-only: serving
-/// splits, lowercases and looks words up; no arithmetic and no learned weights.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct StackSlotTagger {
-    /// The word -> attribute map, exactly the fitted table.
-    pub table: std::collections::BTreeMap<String, String>,
-    /// SHA-256 of the canonical table bytes (`serde_json::to_vec` of `table`), so a file loaded
-    /// beside the artifact can be checked against the table the artifact carries.
-    pub table_sha256: String,
-    /// SHA-256 of the tokenizer whose words the table is written in. The chat path refuses a
-    /// tokenizer that does not hash to it.
-    pub tokenizer_sha256: String,
-}
-
-impl StackSlotTagger {
-    /// Refuse a record the served tagger cannot use.
-    pub fn check(&self) -> Result<(), StackError> {
-        if self.table.is_empty() {
-            return Err(StackError::Shape("a slot tagger table is empty"));
-        }
-        if self
-            .table
-            .keys()
-            .any(|w| w.trim().is_empty() || w != &w.to_lowercase())
-        {
-            return Err(StackError::Shape(
-                "a slot tagger's words are nonblank and lower case",
-            ));
-        }
-        for attribute in self.table.values() {
-            if !crate::slot_memory::ATTRIBUTES.contains(&attribute.as_str()) {
-                return Err(StackError::Shape("a slot tagger names an unknown attribute"));
-            }
-        }
-        for value in [&self.table_sha256, &self.tokenizer_sha256] {
-            if value.len() != 64 || !value.bytes().all(|b| b.is_ascii_hexdigit()) {
-                return Err(StackError::Shape(
-                    "a slot tagger's hashes are SHA-256 hex values",
-                ));
-            }
-        }
-        Ok(())
-    }
-
-    /// The canonical bytes whose SHA-256 `table_sha256` names.
-    pub fn table_bytes(&self) -> Result<Vec<u8>, StackError> {
-        serde_json::to_vec(&self.table).map_err(StackError::Header)
-    }
-
-    /// Build the record from a parsed table and a tokenizer hash, hashing the table here.
-    pub fn new(
-        table: std::collections::BTreeMap<String, String>,
-        tokenizer_sha256: String,
-    ) -> Result<Self, StackError> {
-        let bytes = serde_json::to_vec(&table).map_err(StackError::Header)?;
-        let digest = Sha256::digest(&bytes);
-        let mut table_sha256 = String::with_capacity(64);
-        for byte in digest {
-            table_sha256.push_str(&format!("{byte:02x}"));
-        }
-        Ok(Self {
-            table,
-            table_sha256,
-            tokenizer_sha256,
-        })
-    }
-}
-
 /// Dimensions of a geometric stack.
 #[derive(Clone, Debug, PartialEq, Eq, Deserialize, Serialize)]
 pub struct StackShape {
@@ -550,12 +479,6 @@ pub struct StackShape {
     pub rotation: bool,
     /// Positions a session serves: the length of each read's age table.
     pub context: usize,
-    /// The writer's cell address: absent is the two-port key every historical artifact uses;
-    /// `"centroids"` ranks the 256 cells by the distance from the query to each cell's mean row over
-    /// the full width. The centroids are derived from `writer.table` at load, so nothing extra is
-    /// stored. Without this the served writer ranks cells the way training did not (22 Nov).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub writer_address: Option<String>,
     /// The pointer-copy head after the final norm; absent on a model without
     /// one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1077,61 +1000,7 @@ pub struct StackQ31Lanes {
     pub version: u8,
 }
 
-/// The relation read's config record (`/15`): the two-class fact encoding and the hard copy.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct StackRelation {
-    /// `[low, high)` fact relation tokens.
-    pub relations: [u32; 2],
-    /// `[low, high)` fact value tokens.
-    pub values: [u32; 2],
-    /// A query token is `relation + query_shift`.
-    pub query_shift: u32,
-    /// The two distance buckets, `[low, high]` each.
-    pub buckets: [(usize, usize); 2],
-    /// Tokens from the query to the scored row.
-    pub header: usize,
-    /// The header's last token: the read applies at that row.
-    pub header_last: u32,
-    /// The hard copy's multiplier on the value's row.
-    pub scale: i64,
-}
-
-impl StackRelation {
-    /// Refuse a record the served read cannot use.
-    pub fn check(&self, shape: &StackShape) -> Result<(), StackError> {
-        if self.relations[0] >= self.relations[1] {
-            return Err(StackError::Shape("a relation range is empty or reversed"));
-        }
-        if self.values[0] >= self.values[1] {
-            return Err(StackError::Shape("a value range is empty or reversed"));
-        }
-        if u64::from(self.values[1]) > shape.vocab as u64 {
-            return Err(StackError::Shape("a relation value is past the vocabulary"));
-        }
-        if self.header == 0 || self.header >= shape.context {
-            return Err(StackError::Shape("a relation header is outside the context"));
-        }
-        if self.buckets.iter().any(|b| b.0 > b.1) {
-            return Err(StackError::Shape("a relation bucket is reversed"));
-        }
-        if self.scale == 0 {
-            return Err(StackError::Shape("a relation scale is zero"));
-        }
-        Ok(())
-    }
-
-    /// The read this record configures.
-    pub fn read(&self) -> RelationRead {
-        RelationRead {
-            relations: self.relations[0]..self.relations[1],
-            values: self.values[0]..self.values[1],
-            query_shift: self.query_shift,
-            buckets: self.buckets,
-        }
-    }
-}
-
-#[derive(Deserialize)]
+#[derive(Clone, Debug, Deserialize)]
 struct Header {
     schema: String,
     shape: StackShape,
@@ -1171,12 +1040,9 @@ struct Header {
     /// without one.
     #[serde(default)]
     q31_read: Option<super::StackQ31Read>,
-    /// The config-only relation read, under [`STACK_FBS_RELATION_SCHEMA`]; absent otherwise.
+    /// The pair rows, under [`STACK_FBS_PAIR_ROWS_SCHEMA`]; absent on a stack without them.
     #[serde(default)]
-    relation: Option<StackRelation>,
-    /// The exact-address memory's tagger, under [`STACK_FBS_SLOT_SCHEMA`]; absent otherwise.
-    #[serde(default)]
-    slot_tagger: Option<StackSlotTagger>,
+    pair_rows: Option<super::StackPairRows>,
 }
 
 /// One 4-bit matrix of a parsed container, borrowed from its bytes.
@@ -1214,10 +1080,8 @@ pub(crate) struct Container<'a> {
     pub q31_lanes: Option<StackQ31Lanes>,
     /// The validated native Q31 read record, if the header carries one.
     pub q31_read: Option<super::StackQ31Read>,
-    /// The validated relation read record, if the header carries one.
-    pub relation: Option<StackRelation>,
-    /// The validated exact-address tagger, if the header carries one.
-    pub slot_tagger: Option<StackSlotTagger>,
+    /// The validated pair rows record, if the header carries one.
+    pub pair_rows: Option<super::StackPairRows>,
     data: &'a [u8],
     /// Sections by name (unique within each kind).
     matrices: HashMap<String, MatrixEntry>,
@@ -1255,9 +1119,6 @@ pub struct StackArtifactMetadata {
     /// stack without one inspects as it did before the table existed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub address: Option<super::StackAddress>,
-    /// Validated exact-address tagger. Left out when the stack has none.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub slot_tagger: Option<StackSlotTagger>,
     /// Validated native Q31 state record. Left out when the stack has none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub q31: Option<StackQ31State>,
@@ -1267,6 +1128,9 @@ pub struct StackArtifactMetadata {
     /// Validated native Q31 read record. Left out when the stack has none.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub q31_read: Option<super::StackQ31Read>,
+    /// Validated pair rows. Left out of the written metadata when the stack has none.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pair_rows: Option<super::StackPairRows>,
 }
 
 /// Parse and validate an artifact, then return the metadata an external audit
@@ -1281,7 +1145,6 @@ pub fn inspect_uorlut01(bytes: &[u8]) -> Result<StackArtifactMetadata, StackErro
         shape: artifact.shape,
         source: artifact.source,
         sections: artifact.sections,
-        slot_tagger: artifact.slot_tagger,
         transport_snap: artifact.transport_snap,
         hamming: artifact.hamming,
         memory: artifact.memory,
@@ -1291,6 +1154,7 @@ pub fn inspect_uorlut01(bytes: &[u8]) -> Result<StackArtifactMetadata, StackErro
         q31: artifact.q31,
         q31_lanes: artifact.q31_lanes,
         q31_read: artifact.q31_read,
+        pair_rows: artifact.pair_rows,
     })
 }
 
@@ -1365,33 +1229,25 @@ impl<'a> Container<'a> {
         // binding became an admission rule.
         // An address table has its own schema, so a reader from before the table refuses the
         // stack by its schema; it would otherwise pass over the record and serve without the rows.
-        let bound = header
-            .source
-            .get("stack_contract")
-            .and_then(serde_json::Value::as_object)
-            .is_some();
-        if header.slot_tagger.is_some() && bound {
-            return Err(StackError::Shape(
-                "a slot tagger is not carried on a bound stack",
-            ));
-        }
-        let expected = if header.slot_tagger.is_some() {
-            STACK_FBS_SLOT_SCHEMA
-        } else if header.q31_read.is_some() {
-            if bound {
-                check_artifact_binding(&header.source)?;
-                STACK_FBS_BOUND_READ_SCHEMA
-            } else {
-                STACK_FBS_Q31_READ_SCHEMA
+        // Pair rows likewise; they are served with no address table and no native Q31 record.
+        if header.pair_rows.is_some() {
+            if header.address.is_some() {
+                return Err(StackError::Shape("an address table and pair rows are not served together"));
             }
+            if header.q31.is_some() || header.q31_lanes.is_some() || header.q31_read.is_some() {
+                return Err(StackError::Shape("a native Q31 record and pair rows are not served together"));
+            }
+        }
+        let expected = if header.pair_rows.is_some() {
+            STACK_FBS_PAIR_ROWS_SCHEMA
+        } else if header.q31_read.is_some() {
+            STACK_FBS_Q31_READ_SCHEMA
         } else if header.q31_lanes.is_some() {
             STACK_FBS_Q31_LANES_SCHEMA
         } else if header.q31.is_some() {
             STACK_FBS_Q31_SCHEMA
         } else if header.address.is_some() {
             STACK_FBS_ADDRESS_SCHEMA
-        } else if header.relation.is_some() {
-            STACK_FBS_RELATION_SCHEMA
         } else if header.schema == STACK_FBS_BOUND_SCHEMA {
             check_artifact_binding(&header.source)?;
             STACK_FBS_BOUND_SCHEMA
@@ -1444,8 +1300,8 @@ impl<'a> Container<'a> {
         if let Some(address) = &header.address {
             address.check(&header.shape)?;
         }
-        if let Some(tagger) = &header.slot_tagger {
-            tagger.check()?;
+        if let Some(pair_rows) = &header.pair_rows {
+            pair_rows.check(&header.shape)?;
         }
         if let Some(snap) = &header.transport_snap {
             let known = snap.name == "icosian"
@@ -1635,9 +1491,6 @@ impl<'a> Container<'a> {
             }
             record.check(&header.shape)?;
         }
-        if let Some(relation) = &header.relation {
-            relation.check(&header.shape)?;
-        }
         sections.sort();
         let container = Self {
             schema: header.schema,
@@ -1655,8 +1508,7 @@ impl<'a> Container<'a> {
             q31: header.q31,
             q31_lanes: header.q31_lanes,
             q31_read: header.q31_read,
-            relation: header.relation,
-            slot_tagger: header.slot_tagger,
+            pair_rows: header.pair_rows,
             data,
             matrices,
             tables,
@@ -2066,9 +1918,6 @@ pub fn export_float_trunk_uorlut01(snap: &FloatTrunkSnapshot) -> Result<Vec<u8>,
         read: snap.read.clone(),
         rotation: true,
         context: snap.context,
-        writer_address: EXPORT_WRITER_CENTROIDS
-            .with(|cell| cell.get())
-            .then(|| "centroids".to_owned()),
         pointer: None,
         read_select: Some(snap.read_select),
         read_weights: Some("rank".to_owned()),
@@ -2270,62 +2119,34 @@ fn pack_fbs_routes(
             routes.in_blocks, routes.out_blocks
         )));
     }
-    let terms = routes.terms.max(1);
-    if !(1..=4).contains(&terms) {
-        return Err(StackError::Numerics(format!(
-            "{name}: {terms} terms a block is outside 1..=4"
-        )));
-    }
-    let expected = out_blocks * terms;
     for (part, len) in [("atoms", routes.atoms.len()), ("states", routes.states.len())] {
-        if len != expected {
+        if len != out_blocks {
             return Err(StackError::TableLength {
                 name: format!("{name}.{part}"),
                 len,
-                expected,
+                expected: out_blocks,
             });
         }
     }
-    if !routes.counts.is_empty() && routes.counts.len() != out_blocks {
-        return Err(StackError::TableLength {
-            name: format!("{name}.counts"),
-            len: routes.counts.len(),
-            expected: out_blocks,
-        });
-    }
-    let mut words = Vec::with_capacity(expected);
-    for (o, (&atom, &state)) in routes.atoms.iter().zip(&routes.states).enumerate() {
-        if usize::from(atom) >= in_blocks {
-            return Err(StackError::Numerics(format!(
-                "{name}[{o}]: atom {atom} is not below {in_blocks} input blocks"
-            )));
-        }
-        if state >= 64 {
-            return Err(StackError::Numerics(format!(
-                "{name}[{o}]: state {state} is not below 64"
-            )));
-        }
-        let mut word = u32::from(atom) | (u32::from(state) << 16);
-        // The block's own term count rides in the first word's high bits as `count - 1`, so a
-        // block that needs one gather is not perturbed by the map's extra terms. A historical
-        // route leaves the bits zero, which is one term, so the bytes are unchanged.
-        if o % terms == 0 {
-            let count = routes
-                .counts
-                .get(o / terms)
-                .copied()
-                .unwrap_or(1);
-            if !(1..=terms as u8).contains(&count) {
+    routes
+        .atoms
+        .iter()
+        .zip(&routes.states)
+        .enumerate()
+        .map(|(o, (&atom, &state))| {
+            if usize::from(atom) >= in_blocks {
                 return Err(StackError::Numerics(format!(
-                    "{name}: block {} uses {count} terms of {terms}",
-                    o / terms
+                    "{name}[{o}]: atom {atom} is not below {in_blocks} input blocks"
                 )));
             }
-            word |= u32::from(count - 1) << 22;
-        }
-        words.push(word);
-    }
-    Ok(words)
+            if state >= 64 {
+                return Err(StackError::Numerics(format!(
+                    "{name}[{o}]: state {state} is not below 64"
+                )));
+            }
+            Ok(u32::from(atom) | (u32::from(state) << 16))
+        })
+        .collect()
 }
 
 /// Export a SpiralCore/FBS [`FbsTrunkSnapshot`] into a deterministic `UORLUT01`
@@ -2366,19 +2187,6 @@ pub struct StackContractProvenance {
 /// Mandatory provenance written beside the serving source object for `/10`.
 /// The interaction runtime enforces the tokenizer identity before generation;
 /// serving arithmetic does not read either field.
-thread_local! {
-    /// Whether this export should record the centroid writer address. The trainer chooses the
-    /// address; the artifact must record it or the served writer ranks cells the way training did
-    /// not (22 Nov). `ports` is the default and writes nothing.
-    static EXPORT_WRITER_CENTROIDS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
-}
-
-/// Record the centroid writer address on the next export in this thread.
-pub fn set_export_writer_centroids(on: bool) {
-    EXPORT_WRITER_CENTROIDS.with(|cell| cell.set(on));
-}
-
-
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct FbsExportProvenance {
     /// The exact stack contract that produced the export.
@@ -2541,9 +2349,6 @@ fn export_fbs_trunk(
         read: "dot".to_owned(),
         rotation: true,
         context: carry.unwrap_or(snap.context),
-        writer_address: EXPORT_WRITER_CENTROIDS
-            .with(|cell| cell.get())
-            .then(|| "centroids".to_owned()),
         pointer: None,
         read_select: None,
         read_weights: None,
@@ -2877,6 +2682,16 @@ fn export_fbs_trunk(
 /// integer trunk's own points, never from a float snapshot, so it is added to an exported stack
 /// rather than exported with it. The result is read back before it is returned.
 pub fn add_point_key_uorlut01(artifact: &[u8], image: &super::PointKeyImage) -> Result<Vec<u8>, StackError> {
+    add_point_key_with_anchors_uorlut01(artifact, image, None)
+}
+
+/// Like [`add_point_key_uorlut01`], plus optional `memory.point.anchors` (`PointKeyAnchors`) for
+/// `/8 -> /7` paraphrase reply continuation.
+pub fn add_point_key_with_anchors_uorlut01(
+    artifact: &[u8],
+    image: &super::PointKeyImage,
+    anchors: Option<&super::PointKeyAnchors>,
+) -> Result<Vec<u8>, StackError> {
     let container = Container::parse(artifact)?;
     if container.memory.is_none() || container.point.is_some() {
         return Err(StackError::Shape("a point key is added to a turn-memory stack without one"));
@@ -2885,6 +2700,9 @@ pub fn add_point_key_uorlut01(artifact: &[u8], image: &super::PointKeyImage) -> 
         return Err(StackError::Shape("the point key's width is not this stack's"));
     }
     image.check(container.shape.vocab)?;
+    if let Some(a) = anchors {
+        a.check(image.rows(), container.shape.vocab)?;
+    }
     // Where `Container::parse` found the header and the data.
     let declared = u64::from_le_bytes(artifact[8..16].try_into().map_err(|_| StackError::MissingData)?);
     let header_end = 16 + usize::try_from(declared).map_err(|_| StackError::MissingData)?;
@@ -2900,6 +2718,9 @@ pub fn add_point_key_uorlut01(artifact: &[u8], image: &super::PointKeyImage) -> 
     b.data = artifact[data_start..].to_vec();
     b.push_i16("memory.point.points", &image.points);
     b.push_u32("memory.point.targets", &image.targets);
+    if let Some(a) = anchors {
+        b.push_u32("memory.point.anchors", &a.anchors);
+    }
     header["tables"]
         .as_array_mut()
         .ok_or(StackError::MissingData)?
@@ -2910,7 +2731,9 @@ pub fn add_point_key_uorlut01(artifact: &[u8], image: &super::PointKeyImage) -> 
     } else if header.get("memory_chain").is_none_or(serde_json::Value::is_null) {
         header["schema"] = json!(STACK_FBS_POINT_SCHEMA);
     }
-    header["point"] = json!(image.record());
+    let mut record = image.record();
+    record.anchor_len = anchors.map(|a| a.anchor_len);
+    header["point"] = json!(record);
     let header_bytes = serde_json::to_vec(&header).map_err(StackError::Header)?;
     let mut out = Vec::with_capacity(16 + header_bytes.len() + ALIGN + b.data.len());
     out.extend_from_slice(MAGIC);
@@ -2918,7 +2741,9 @@ pub fn add_point_key_uorlut01(artifact: &[u8], image: &super::PointKeyImage) -> 
     out.extend_from_slice(&header_bytes);
     out.resize(out.len().div_ceil(ALIGN) * ALIGN, 0);
     out.extend_from_slice(&b.data);
-    super::point_key::point_image(&Container::parse(&out)?)?;
+    let parsed = Container::parse(&out)?;
+    super::point_key::point_image(&parsed)?;
+    super::point_key::point_anchors(&parsed)?;
     Ok(out)
 }
 
@@ -3077,9 +2902,9 @@ pub fn add_q31_read_uorlut01(artifact: &[u8], image: &super::Q31SessionRead) -> 
     if container.q31_read.is_some() {
         return Err(StackError::Shape("a native Q31 read is added to a stack without one"));
     }
-    // A bound stack gains the read as `/17`: the binding stays, and the schema says the artifact
-    // now needs an engine that serves the read too (ADR-0007 §1 rule 4).
-    let bound = container.schema == STACK_FBS_BOUND_SCHEMA;
+    if container.schema == STACK_FBS_BOUND_SCHEMA {
+        return Err(StackError::Shape("a native Q31 read is not added to a bound stack"));
+    }
     if container.address.is_some()
         || container.point.is_some()
         || container.memory.is_some()
@@ -3087,6 +2912,7 @@ pub fn add_q31_read_uorlut01(artifact: &[u8], image: &super::Q31SessionRead) -> 
         || container.memory_chain.is_some()
         || container.q31.is_some()
         || container.q31_lanes.is_some()
+        || container.pair_rows.is_some()
     {
         return Err(StackError::Shape(
             "a native Q31 read is added to an FBS stack with no other optional record",
@@ -3107,11 +2933,7 @@ pub fn add_q31_read_uorlut01(artifact: &[u8], image: &super::Q31SessionRead) -> 
         .ok_or(StackError::MissingData)?
         .extend(b.tables);
     header["q31_read"] = json!(record);
-    header["schema"] = json!(if bound {
-        STACK_FBS_BOUND_READ_SCHEMA
-    } else {
-        STACK_FBS_Q31_READ_SCHEMA
-    });
+    header["schema"] = json!(STACK_FBS_Q31_READ_SCHEMA);
     let header_bytes = serde_json::to_vec(&header).map_err(StackError::Header)?;
     let mut out = Vec::with_capacity(16 + header_bytes.len() + ALIGN + b.data.len());
     out.extend_from_slice(MAGIC);
@@ -3125,140 +2947,53 @@ pub fn add_q31_read_uorlut01(artifact: &[u8], image: &super::Q31SessionRead) -> 
     Ok(out)
 }
 
-/// Add the config-only relation read (`/15`) to an FBS stack that carries no other optional
-/// record; the tables are unchanged and the header names the record.
-pub fn add_relation_uorlut01(
-    artifact: &[u8],
-    relation: &StackRelation,
-) -> Result<Vec<u8>, StackError> {
+/// A SpiralCore/FBS stack with pair rows added (claude-384): every section of `artifact` byte for
+/// byte, then `pair_rows.addresses` (u32, one a pair) and `pair_rows.values` (i16, pair-major
+/// rows of `width` values at 2^-12); the header gains the `pair_rows` record and takes
+/// [`STACK_FBS_PAIR_ROWS_SCHEMA`]. A bound stack is refused, because its contract names no pair
+/// rows; so is a stack with an address table or a native Q31 record, and one that has pair rows
+/// already. The result is read back before it is returned.
+pub fn add_pair_rows_uorlut01(artifact: &[u8], image: &super::PairRowsImage) -> Result<Vec<u8>, StackError> {
     let container = Container::parse(artifact)?;
-    if container.relation.is_some() {
-        return Err(StackError::Shape(
-            "a relation read is added to a stack without one",
-        ));
+    if container.pair_rows.is_some() {
+        return Err(StackError::Shape("pair rows are added to a stack without them"));
+    }
+    if container.address.is_some() {
+        return Err(StackError::Shape("an address table and pair rows are not served together"));
+    }
+    if container.q31.is_some() || container.q31_lanes.is_some() || container.q31_read.is_some() {
+        return Err(StackError::Shape("a native Q31 record and pair rows are not served together"));
     }
     if container.schema == STACK_FBS_BOUND_SCHEMA {
-        return Err(StackError::Shape(
-            "a relation read is not added to a bound stack",
-        ));
+        return Err(StackError::Shape("pair rows are not added to a bound stack"));
     }
-    if container.schema == STACK_FBS_BOUND_READ_SCHEMA {
-        return Err(StackError::Shape(
-            "a relation read is not added to a stack that carries the native read",
-        ));
-    }
-    if container.address.is_some()
-        || container.point.is_some()
-        || container.memory.is_some()
-        || container.hamming.is_some()
-        || container.memory_chain.is_some()
-        || container.q31.is_some()
-        || container.q31_lanes.is_some()
-        || container.q31_read.is_some()
-    {
-        return Err(StackError::Shape(
-            "a relation read is added to an FBS stack with no other optional record",
-        ));
-    }
-    relation.check(&container.shape)?;
-    let declared = u64::from_le_bytes(
-        artifact[8..16]
-            .try_into()
-            .map_err(|_| StackError::MissingData)?,
-    );
+    let record = super::StackPairRows::of(image);
+    record.check(&container.shape)?;
+    let declared = u64::from_le_bytes(artifact[8..16].try_into().map_err(|_| StackError::MissingData)?);
     let header_end = 16 + usize::try_from(declared).map_err(|_| StackError::MissingData)?;
     let data_start = header_end.div_ceil(ALIGN) * ALIGN;
     let mut header: serde_json::Value =
         serde_json::from_slice(&artifact[16..header_end]).map_err(StackError::Header)?;
-    header["relation"] = serde_json::json!(relation);
-    header["schema"] = serde_json::json!(STACK_FBS_RELATION_SCHEMA);
+    let mut b = ExportBuilder::new();
+    b.data = artifact[data_start..].to_vec();
+    b.push_u32(super::pair_rows::PAIR_ROWS_ADDRESSES, image.dict().addresses());
+    let values: Vec<i16> = (0..image.dict().len()).flat_map(|r| image.row(r).iter().copied()).collect();
+    b.push_i16(super::pair_rows::PAIR_ROWS_VALUES, &values);
+    header["tables"]
+        .as_array_mut()
+        .ok_or(StackError::MissingData)?
+        .extend(b.tables);
+    header["pair_rows"] = json!(record);
+    header["schema"] = json!(STACK_FBS_PAIR_ROWS_SCHEMA);
     let header_bytes = serde_json::to_vec(&header).map_err(StackError::Header)?;
-    let mut out = Vec::with_capacity(16 + header_bytes.len() + ALIGN + artifact.len() - data_start);
+    let mut out = Vec::with_capacity(16 + header_bytes.len() + ALIGN + b.data.len());
     out.extend_from_slice(MAGIC);
     out.extend_from_slice(&(header_bytes.len() as u64).to_le_bytes());
     out.extend_from_slice(&header_bytes);
     out.resize(out.len().div_ceil(ALIGN) * ALIGN, 0);
-    out.extend_from_slice(&artifact[data_start..]);
-    if Container::parse(&out)?.relation.as_ref() != Some(relation) {
-        return Err(StackError::Numerics(
-            "relation does not read back as written".to_owned(),
-        ));
-    }
+    out.extend_from_slice(&b.data);
+    super::pair_rows::pair_rows_image(&Container::parse(&out)?)?;
     Ok(out)
-}
-
-/// The relation read of the `UORLUT01` artifact `bytes`, or none when it serves none.
-pub fn read_relation_uorlut01(bytes: &[u8]) -> Result<Option<StackRelation>, StackError> {
-    Ok(Container::parse(bytes)?.relation)
-}
-
-/// The same artifact with the exact-address memory's tagger added (codex, 21 Nov 2026): the
-/// header gains the `slot_tagger` record and takes [`STACK_FBS_SLOT_SCHEMA`]; every matrix and
-/// table keeps its bytes and offset. The tagger is the `slot-table-build` output as text and the
-/// SHA-256 of the tokenizer it was fitted on. Only a stack with no other optional record but
-/// Hamming reads is accepted, so a tagger cannot be hidden inside a `/10` binding or a native
-/// read that would not know it. The result is read back before it is returned.
-pub fn add_slot_tagger_uorlut01(
-    artifact: &[u8],
-    table: &str,
-    tokenizer_sha256: &str,
-) -> Result<Vec<u8>, StackError> {
-    let container = Container::parse(artifact)?;
-    if container.slot_tagger.is_some() {
-        return Err(StackError::Shape(
-            "a slot tagger is added to a stack without one",
-        ));
-    }
-    if container.source.get("stack_contract").is_some() {
-        return Err(StackError::Shape(
-            "a slot tagger is not added to a bound stack",
-        ));
-    }
-    if container.q31.is_some()
-        || container.q31_lanes.is_some()
-        || container.q31_read.is_some()
-        || container.address.is_some()
-        || container.relation.is_some()
-        || container.point.is_some()
-        || container.memory.is_some()
-        || container.memory_chain.is_some()
-    {
-        return Err(StackError::Shape(
-            "a slot tagger is added to a stack whose only optional record is Hamming reads",
-        ));
-    }
-    let table: std::collections::BTreeMap<String, String> =
-        serde_json::from_str(table).map_err(StackError::Header)?;
-    let record = StackSlotTagger::new(table, tokenizer_sha256.to_owned())?;
-    record.check()?;
-    let declared = u64::from_le_bytes(
-        artifact[8..16]
-            .try_into()
-            .map_err(|_| StackError::MissingData)?,
-    );
-    let header_end = 16 + usize::try_from(declared).map_err(|_| StackError::MissingData)?;
-    let data_start = header_end.div_ceil(ALIGN) * ALIGN;
-    let mut header: serde_json::Value =
-        serde_json::from_slice(&artifact[16..header_end]).map_err(StackError::Header)?;
-    header["slot_tagger"] = json!(record);
-    header["schema"] = json!(STACK_FBS_SLOT_SCHEMA);
-    let header_bytes = serde_json::to_vec(&header).map_err(StackError::Header)?;
-    let mut out = Vec::with_capacity(16 + header_bytes.len() + ALIGN + artifact.len() - data_start);
-    out.extend_from_slice(MAGIC);
-    out.extend_from_slice(&(header_bytes.len() as u64).to_le_bytes());
-    out.extend_from_slice(&header_bytes);
-    out.resize(out.len().div_ceil(ALIGN) * ALIGN, 0);
-    out.extend_from_slice(&artifact[data_start..]);
-    let read = read_slot_tagger_uorlut01(&out)?;
-    if read.as_ref() != Some(&record) {
-        return Err(StackError::Shape("the slot tagger did not round-trip"));
-    }
-    Ok(out)
-}
-
-/// The exact-address memory's tagger carried by an artifact, if it has one.
-pub fn read_slot_tagger_uorlut01(bytes: &[u8]) -> Result<Option<StackSlotTagger>, StackError> {
-    Ok(Container::parse(bytes)?.slot_tagger)
 }
 
 /// The same artifact with its Hamming record's copy rule set to the latest exact match
@@ -4028,19 +3763,13 @@ pub struct FbsWriterOutput {
 /// `o`, channel `j` is `v[atoms[o]*8 + (code & 7)]`, negated when `code & 8`,
 /// with `code` the `j`-th Cl(0,6) signed-axis code of `states[o]`.
 pub(crate) fn fbs_reference_gather(routes: &FbsRoutes, v: &[f64]) -> Vec<f64> {
-    let terms = routes.terms.max(1);
     let mut y = vec![0.0f64; routes.out_blocks * 8];
     for (o, (&atom, &state)) in routes.atoms.iter().zip(&routes.states).enumerate() {
-        let block = o / terms;
-        let count = routes.counts.get(block).copied().unwrap_or(1) as usize;
-        if o % terms >= count {
-            continue;
-        }
         let base = usize::from(atom) * 8;
         let axes = crate::discrete_d11::cl06_axes(usize::from(state));
         for (j, &code) in axes.iter().enumerate() {
             let x = v[base + usize::from(code & 7)];
-            y[block * 8 + j] += if code & 8 != 0 { -x } else { x };
+            y[o * 8 + j] = if code & 8 != 0 { -x } else { x };
         }
     }
     y
@@ -4090,43 +3819,6 @@ fn fbs_native_writer(
         token,
         kept_cells,
         candidates,
-        query: q.to_vec(),
-    })
-}
-
-/// The whole table's L1-nearest token to the final query, ties to the smaller id: the decode of a
-/// run trained with the `cell` or `nearest` objective (integer-nearest-readout, claude-231). The
-/// trainer's `nearest_scores` takes a mean over the width; a sum over the full width ranks the same
-/// tokens, so the argument does not depend on the constant.
-fn fbs_nearest_writer(
-    q: &[f64],
-    table: &[f64],
-    vocab: usize,
-) -> Result<FbsWriterOutput, StackError> {
-    let d = q.len();
-    let mut best = f64::INFINITY;
-    let mut token = u32::MAX;
-    for candidate in 0..vocab {
-        let mut sum = 0.0f64;
-        for (&x, &y) in q.iter().zip(&table[candidate * d..(candidate + 1) * d]) {
-            sum += (x - y).abs();
-        }
-        // Rows go in id order and only a nearer one replaces the best, so a tie keeps the smaller
-        // token, as `stack_whole_table_nearest` does on the integer side.
-        if sum < best {
-            best = sum;
-            token = candidate as u32;
-        }
-    }
-    let token = (token != u32::MAX)
-        .then_some(token)
-        .ok_or_else(|| StackError::Numerics("the vocabulary holds no row to read".to_owned()))?;
-    Ok(FbsWriterOutput {
-        token,
-        // A nearest decode keeps no cells: `IntegerStackSession` fills its kept cells with zeros
-        // on this path, and the reference must not claim cells the decode never read.
-        kept_cells: Vec::new(),
-        candidates: vec![(token, best)],
         query: q.to_vec(),
     })
 }
@@ -4314,15 +4006,7 @@ impl FbsTrunkSnapshot {
                 if quantized {
                     q.iter_mut().for_each(|v| *v = q12(*v));
                 }
-                // Decode what the run trained (integer-nearest-readout, claude-231): a `cell` or
-                // `nearest` objective names the whole table's nearest token, and every other
-                // objective the writer's pick. Reading the cell writer on a nearest run made
-                // `fbs-pick` compare two decoders, not two arithmetics (22 Nov).
-                out.push(if self.readout_nearest {
-                    fbs_nearest_writer(&q, &table, self.vocab)?
-                } else {
-                    fbs_native_writer(&q, &table, self.vocab, self.kept_cells)?
-                });
+                out.push(fbs_native_writer(&q, &table, self.vocab, self.kept_cells)?);
                 if trace {
                     margins.push(TIE_MARGINS.with(|cell| cell.get()).unwrap_or(FbsTieMargins::NONE));
                 }
@@ -4347,45 +4031,5 @@ impl TieRecorder {
 impl Drop for TieRecorder {
     fn drop(&mut self) {
         TIE_MARGINS.with(|cell| cell.set(None));
-    }
-}
-
-#[cfg(test)]
-mod route_term_tests {
-    use super::*;
-
-    fn route(terms: usize, counts: Vec<u8>, atoms: Vec<u16>, states: Vec<u8>) -> FbsRoutes {
-        FbsRoutes {
-            in_blocks: 4,
-            out_blocks: 2,
-            terms,
-            counts,
-            atoms,
-            states,
-        }
-    }
-
-    #[test]
-    fn a_block_count_rides_in_the_first_word_and_a_one_term_map_is_unchanged() {
-        // The historical map: one atom and one state a block, no count bits.
-        let historical = route(1, Vec::new(), vec![1, 3], vec![2, 4]);
-        let words = pack_fbs_routes("test", &historical, 32, 16).expect("pack");
-        assert_eq!(words, vec![0x0002_0001, 0x0004_0003]);
-
-        // A two-term map whose first block serves two and second serves one.
-        let mixed = route(2, vec![2, 1], vec![1, 0, 3, 0], vec![2, 0, 4, 0]);
-        let words = pack_fbs_routes("test", &mixed, 32, 16).expect("pack");
-        assert_eq!(words.len(), 4);
-        assert_eq!(words[0] >> 22, 1, "block 0 serves two terms");
-        assert_eq!(words[2] >> 22, 0, "block 1 serves one term");
-        // The atom and state fields are untouched by the count.
-        assert_eq!(words[0] & 0x003f_ffff, 0x0002_0001);
-        assert_eq!(words[2] & 0x003f_ffff, 0x0004_0003);
-    }
-
-    #[test]
-    fn a_block_cannot_serve_more_terms_than_the_map_carries() {
-        let bad = route(2, vec![3, 1], vec![1, 0, 3, 0], vec![2, 0, 4, 0]);
-        assert!(pack_fbs_routes("test", &bad, 32, 16).is_err());
     }
 }

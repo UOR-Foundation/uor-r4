@@ -198,16 +198,6 @@ impl ServedQ31Read {
         ))
     }
 
-    /// The `Read` stage adapter: exactly [`Self::read_out`], the call the session made before the
-    /// seam existed, so the interface lands bit-identically (ADR-0007 §1 rule 2).
-    fn select_stage(
-        &self,
-        query: &super::read_stage::Query,
-        view: &mut super::read_stage::ContextView<'_>,
-    ) -> Result<ReadOut, StackError> {
-        self.read_out(view.scan, query.token, view.x)
-    }
-
     /// Read into `x` at this row: `x` widened, stepped, and written back. Refuses an out word that
     /// does not fit i32 (`+2^31`); the history then holds this row, so the session is reset before
     /// it serves again.
@@ -236,20 +226,6 @@ impl ServedQ31Read {
             });
         }
         Ok(())
-    }
-}
-
-impl super::read_stage::Read for ServedQ31Read {
-    fn mechanism(&self) -> super::read_stage::ReadMechanism {
-        super::read_stage::ReadMechanism::Q31FirstPick
-    }
-
-    fn select(
-        &self,
-        query: &super::read_stage::Query,
-        view: &mut super::read_stage::ContextView<'_>,
-    ) -> Result<ReadOut, StackError> {
-        self.select_stage(query, view)
     }
 }
 
@@ -808,85 +784,48 @@ mod tests {
         }
     }
 
+    /// claude-384: pair rows are not served beside a native Q31 read, whichever is added first,
+    /// and a header that names both is refused by that rule.
     #[test]
-    fn the_stage_adapter_matches_the_served_read() {
-        // ADR-0007 rule 2: the interface lands with a bit-identical adapter. The session serves
-        // PROMPT with its own read; the adapter replays the same rows and must return the same
-        // pick and the same written row at every position.
-        let read = drawn_read(31, 32, 3);
-        let bytes = with_read(&plain_trunk(), 1, read.clone());
-        let model = IntegerStackModel::parse(&bytes).expect("parse");
-        let mut session = model.session();
-        session.set_q31_read_trace(true).expect("trace");
-        for &token in &PROMPT {
-            session.step_native(token).expect("step");
-        }
-        let trace = session.q31_read_trace().expect("on").to_vec();
-        let container = Container::parse(&bytes).expect("parse");
-        let image = super::q31_read_image(&container)
-            .expect("image")
-            .expect("read");
-        let width = image.read().width();
-        let table = model.fbs_writer_table().expect("table").to_vec();
-        let served = ServedQ31Read::new(image, &table);
-        let mut scan = Q31ReadHistory::new();
-        for (row, (&token, step)) in PROMPT.iter().zip(&trace).enumerate() {
-            let x: Vec<i32> = step.x_in.iter().map(|&word| word as i32).collect();
-            let mut view = super::super::ContextView {
-                tokens: &PROMPT[..=row],
-                x: &x,
-                table: &table,
-                width,
-                earlier_asked: &[],
-                scan: &mut scan,
-            };
-            let out = super::super::Read::select(
-                &served,
-                &super::super::Query {
-                    token,
-                    row: row as u16,
-                },
-                &mut view,
-            )
-            .expect("select");
-            assert_eq!(out.pick(), step.pick, "row {row}");
-            let payload: Vec<i128> = step.out.iter().map(|&word| i128::from(word)).collect();
-            assert_eq!(out.payload.as_deref(), Some(&payload[..]), "row {row}");
-            assert_eq!(out.check(), Ok(()));
-        }
-    }
-
-    #[test]
-    fn read_rows_are_the_steps_x_in() {
-        // The rows a `/14` read is trained on are the ones the session scores, window for
-        // window: the dump builder must not invent an input.
-        let read = drawn_read(31, 32, 3);
-        let model =
-            IntegerStackModel::parse(&with_read(&plain_trunk(), 1, read.clone())).expect("parse");
-        let (_, trace) = serve(&with_read(&plain_trunk(), 1, read));
-        let rows = model
-            .q31_read_rows(&PROMPT, PROMPT.len())
-            .expect("one window of rows");
-        let expected: Vec<i64> = trace.iter().flat_map(|step| step.x_in.clone()).collect();
-        assert_eq!(rows, expected);
-        assert_eq!(rows.len(), PROMPT.len() * 32);
-        // A window is a session: a split at a non-boundary serves from fresh history, so the
-        // rows of the second "window" are that window's own, not the continuation's.
-        let split = model
-            .q31_read_rows(&PROMPT, PROMPT.len() / 2)
-            .expect("two windows");
-        assert_eq!(split.len(), expected.len());
-        assert_eq!(&split[..PROMPT.len() * 16], &expected[..PROMPT.len() * 16]);
-    }
-
-    #[test]
-    fn read_rows_refuse_an_artifact_without_a_read() {
-        let model = IntegerStackModel::parse(&plain_trunk()).expect("parse");
-        let message = refusal(model.q31_read_rows(&PROMPT, PROMPT.len()));
-        assert!(message.contains("no Q31 read"), "{message}");
-        let read = drawn_read(31, 32, 3);
-        let model = IntegerStackModel::parse(&with_read(&plain_trunk(), 1, read)).expect("parse");
-        let message = refusal(model.q31_read_rows(&PROMPT, 0));
-        assert!(message.contains("whole windows"), "{message}");
+    fn pair_rows_are_not_served_with_a_q31_read() {
+        let plain = plain_trunk();
+        let shape = Container::parse(&plain).expect("parse").shape;
+        let primes = crate::fbs_pair_rows::token_primes(shape.vocab).expect("the vocabulary");
+        let marks = super::super::PairMarks {
+            user: vec![1, 2],
+            assistant: vec![3, 4],
+        };
+        let image = super::super::PairRowsImage::checked(
+            shape.vocab,
+            shape.width,
+            marks,
+            vec![primes[1] * primes[2]],
+            vec![7; shape.width],
+        )
+        .expect("pair rows of the stack's size");
+        let read = with_read(&plain, 2, drawn_read(51, 32, 4));
+        let rows = super::super::add_pair_rows_uorlut01(&plain, &image).expect("the rows are added");
+        let rule = "a native Q31 record and pair rows are not served together";
+        let first_read = refusal(super::super::add_pair_rows_uorlut01(&read, &image));
+        assert!(first_read.contains(rule), "{first_read}");
+        let first_rows = refusal(super::super::add_q31_read_uorlut01(
+            &rows,
+            &Q31SessionRead::new(2, drawn_read(51, 32, 4)),
+        ));
+        assert!(first_rows.contains("no other optional record"), "{first_rows}");
+        let read_len = u64::from_le_bytes(read[8..16].try_into().expect("eight")) as usize;
+        let read_header: serde_json::Value =
+            serde_json::from_slice(&read[16..16 + read_len]).expect("header");
+        let len = u64::from_le_bytes(rows[8..16].try_into().expect("eight")) as usize;
+        let mut header: serde_json::Value = serde_json::from_slice(&rows[16..16 + len]).expect("header");
+        header["q31_read"] = read_header["q31_read"].clone();
+        let hb = serde_json::to_vec(&header).expect("json");
+        let mut both = rows[..8].to_vec();
+        both.extend_from_slice(&(hb.len() as u64).to_le_bytes());
+        both.extend_from_slice(&hb);
+        both.resize(both.len().div_ceil(64) * 64, 0);
+        both.extend_from_slice(&rows[(16 + len).div_ceil(64) * 64..]);
+        let named = refusal(IntegerStackModel::parse(&both).map(|_| ()));
+        assert!(named.contains(rule), "{named}");
     }
 }

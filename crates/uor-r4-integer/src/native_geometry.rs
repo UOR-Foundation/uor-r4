@@ -11,6 +11,9 @@ compile_error!(
     "historical integer model/stack/sampling execution is excluded from native qualification"
 );
 
+#[cfg(all(feature = "p4-only-client", feature = "serving-wasm"))]
+compile_error!("the P4-only client excludes the historical serving-wasm executor graph");
+
 // #1172: the preserved D11 integer/stack serving runtime compiles as this
 // crate's modules only when the `serving-wasm` feature is explicitly selected
 // (the #1172 WASM target). The native qualification graph never selects that
@@ -18,12 +21,34 @@ compile_error!(
 #[cfg(feature = "serving-wasm")]
 include!("serving_root.rs");
 
+pub mod assertion_value;
+pub mod all_starts;
+#[cfg(any(feature = "serving-wasm", feature = "p4-only-client", feature = "butterfly-v3-client"))]
+pub mod ordinary_p4;
+
+#[cfg(not(feature = "serving-wasm"))]
+pub mod count_mixer;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod discrete_d11;
 pub mod clifford_address;
 pub mod slot_memory;
 #[cfg(not(feature = "serving-wasm"))]
+pub mod content_selector;
+#[cfg(not(feature = "serving-wasm"))]
+pub mod span_selector;
+#[cfg(not(feature = "serving-wasm"))]
+pub mod value_selector;
+#[cfg(not(feature = "serving-wasm"))]
+pub mod continuation_selector;
+#[cfg(not(feature = "serving-wasm"))]
+pub mod occurrence_selector;
+pub mod paired_role;
+pub mod ordered_role;
+pub mod relation_retrieval;
+#[cfg(not(feature = "serving-wasm"))]
 pub mod fbs_address;
+#[cfg(not(feature = "serving-wasm"))]
+pub mod fbs_pair_rows;
 #[cfg(not(feature = "serving-wasm"))]
 pub mod fbs_snapshot;
 #[cfg(not(feature = "serving-wasm"))]

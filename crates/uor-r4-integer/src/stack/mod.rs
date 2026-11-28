@@ -52,6 +52,7 @@
 //! instructions.
 
 mod address;
+mod pair_rows;
 mod chat;
 mod content_readout;
 mod dialogue_memory;
@@ -63,11 +64,7 @@ mod memory;
 mod point_key;
 mod prompt_reply;
 mod q31_read;
-mod context_ring;
-mod read_ledger;
 mod read_out;
-mod read_stage;
-mod relation_read;
 pub mod q31_serving;
 mod session;
 #[cfg(feature = "serving-wasm")]
@@ -98,22 +95,15 @@ pub use flock::{
     FlockScan, FlockScratch, FlockSelect, FlockSlot, FLOCK_INTEGER_SELECTOR_VERSION,
     MAX_FLOCK_CONTEXT, RAW_RANK_WEIGHTS_Q16, RECIPROCAL_Q32,
 };
-pub use format::{
-    add_address_uorlut01, add_slot_tagger_uorlut01, read_slot_tagger_uorlut01,
-    set_export_writer_centroids, StackSlotTagger, STACK_FBS_ADDRESS_SCHEMA, STACK_FBS_SLOT_SCHEMA,
-};
-pub use format::{
-    add_q31_read_uorlut01, add_relation_uorlut01, read_relation_uorlut01, StackRelation,
-    STACK_FBS_BOUND_READ_SCHEMA, STACK_FBS_Q31_READ_SCHEMA, STACK_FBS_RELATION_SCHEMA,
-};
+pub use format::{add_address_uorlut01, STACK_FBS_ADDRESS_SCHEMA};
+pub use format::{add_pair_rows_uorlut01, STACK_FBS_PAIR_ROWS_SCHEMA};
+pub use pair_rows::{read_pair_rows_uorlut01, PairMarks, PairRowsImage, StackPairRows, PAIR_ROW_EXP};
+pub use format::{add_q31_read_uorlut01, STACK_FBS_Q31_READ_SCHEMA};
 pub use q31_read::{read_q31_read_uorlut01, Q31ReadStep, Q31SessionRead, StackQ31Read, Q31_READ_TABLE};
-pub use context_ring::{ContextRing, ContextSpan, TopK};
-pub use read_ledger::ReadLedger;
 pub use read_out::ReadOut;
-pub use read_stage::{ContextView, Query, Read, ReadMechanism};
-pub use relation_read::RelationRead;
 pub use format::{
-    add_hamming_ask_uorlut01, add_hamming_place_uorlut01, add_point_key_uorlut01, drop_hamming_carry_uorlut01,
+    add_hamming_ask_uorlut01, add_hamming_place_uorlut01, add_point_key_uorlut01,
+    add_point_key_with_anchors_uorlut01, drop_hamming_carry_uorlut01,
     set_hamming_copy_latest_uorlut01, set_hamming_copy_longest_uorlut01,
     StackMemoryChain, StackPointKey, POINT_KEY_EXP, STACK_FBS_CHAIN_SCHEMA, STACK_FBS_POINT_SCHEMA,
     StackQ31State, STACK_FBS_Q31_SCHEMA, Q31_STATE_TABLE,
@@ -147,7 +137,8 @@ pub use kernels::{stack_argmax, stack_memory_select, stack_snap_select, MAX_SELE
 pub use memory::{read_memory_uorlut01, MemoryImage, MemoryTableImage};
 pub use point_key::{
     build_point_key, check_point_key_read_back, panel_reply, point_key_windows, reply_stop,
-    PanelReply, PointKeyImage, PointKeyWindow, ReplyEnd, POINT_KEY_BOS, POINT_KEY_WINDOW,
+    PanelReply, PointKeyAnchors, PointKeyImage, PointKeyWindow, ReplyEnd, POINT_KEY_BOS,
+    POINT_KEY_WINDOW,
 };
 pub use prompt_reply::{
     PromptReplyExample, PromptReplyReadout, PromptReplySelection, PromptReplySignatureConfig,

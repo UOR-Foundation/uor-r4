@@ -11,6 +11,12 @@ notebook: docs/research/notebook/float-training.md
 scope: [crates/uor-r4-float-train/src/native_vector_writer.rs, crates/uor-r4-float-train/src/in_space_long.rs, crates/uor-r4-float-train/src/bin/train-in-space.rs, crates/uor-r4-float-train/src/hamilton_sheet.rs, docs/harness/prep/writer-admission*, docs/loop/tasks/writer-admission/**, docs/research/notebook/float-training.md, docs/roadmap/items/writer-admission.md]
 ---
 
+**November 17, 2026 · open on owner direction.** On November 2 Casey selected writer admission for the next training round on the chosen base arm. The diagnosis and finite anchor controls landed. The outstanding owner-directed run trains through the writer as served at **three seeds** and requires admission at every seed. Its registration must also account for the original two-seed matched writer-versus-whole-table-nearest comparison on the same checkpoints, including cost per token. Bind the selected base and shared native operator under the current charter before execution. The separate Pick expert in #4063 does not supply these results. [Owner direction](https://github.com/UOR-Foundation/uor-r4/issues/3394#issuecomment-6585646629) · [Anchor controls and outstanding comparison](../../loop/tasks/writer-admission/claude-290/REPORT.md) · [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md)
+
+### Original registration and evidence
+
+The original rationale and comparisons follow. The November 2 owner direction adds the three-seed arm above.
+
 ## Why it matters
 
 The owner, 28 Oct 2026, in claude's chat: "I don't care what we serve at long as it is cheap". This is the [pipeline map](../../model/pipeline-map.md)'s R2 and its gap 2.
@@ -18,6 +24,8 @@ The owner, 28 Oct 2026, in claude's chat: "I don't care what we serve at long as
 The decision is to serve whole-table nearest, because the writer failed at one seed of two ([claude-150](../../loop/tasks/one-decoder/claude-150/REPORT.md)). On the M1 that costs 486 µs a token, 21 times the writer's 23 µs ([claude-158](../../loop/tasks/fbs-cost-profile/claude-158/REPORT.md)), and it grows with the vocabulary. A writer that holds at every seed makes the cheap readout the correct one.
 
 ## What is missing
+
+**November 17, 2026.** The writer anchor now has finite controls. A two-seed matched run with the original writer and whole-table nearest comparator is still required to establish admission at every seed. This remains a reference experiment for that specific readout. The active written-state track has a separate Pick expert and control. [PR #3722](https://github.com/UOR-Foundation/uor-r4/pull/3722) · [PR #3727](https://github.com/UOR-Foundation/uor-r4/pull/3727) · [PR #4046](https://github.com/UOR-Foundation/uor-r4/pull/4046)
 
 - **claude-150's evidence** (its REPORT and the float-training notebook's row): with the `voronoi` objective, the writer held at seed 1 (`8,430` top-1 at step 32,768, against nearest's `6,762`). At seed 2 it never learned (`493` against `6,909`). There, the target's cell was admitted on only `208`–`714` of 14,287 rows from step 4,096, against `8,558`–`9,563` at seed 1.
 - **The diagnosis (done-when 1, [claude-289](../../loop/tasks/writer-admission/claude-289/REPORT.md)): seed 2's ports went flat.**

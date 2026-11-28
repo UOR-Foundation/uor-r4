@@ -1,32 +1,74 @@
-# UOR-R4 Geometric Language Model
+<p align="center">
+  <img src="assets/readme-banner-PLACEHOLDER.png" alt="Shared provisional UOR Foundation banner, not approved UOR-R4 artwork" width="100%">
+</p>
 
-*An open research project: can geometry replace a transformer's run-time machinery in a language
-model that runs on a laptop?*
+*Illustrative Foundation placeholder, not final UOR-R4 branding.*
 
-[![License: MIT](https://img.shields.io/github/license/UOR-Foundation/uor-r4)](LICENSE)
-[![Rust 1.97.1](https://img.shields.io/badge/rust-1.97.1-orange?logo=rust)](rust-toolchain.toml)
-[![Status: pre-alpha](https://img.shields.io/badge/status-pre--alpha-yellow)](PLAN.md)
-[![Milestones: 1 of 8 complete](https://img.shields.io/badge/milestones-1%2F8%20complete-blue)](#where-we-are)
-[![Last commit](https://img.shields.io/github/last-commit/UOR-Foundation/uor-r4/main)](https://github.com/UOR-Foundation/uor-r4/commits/main)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-ffcc4d)](https://huggingface.co/caseyallard/uor-r4-m1-model)
+# UOR-R4 · A geometric language model
 
-![Four panels read left to right: a sentence split into numbered pieces; each piece placed as a point on a geometric object; the newest piece looking at only a few nearby earlier points; a few drawers opening near what was read, with the nearest word inside them picked. A band underneath reads "Served as whole numbers: add, subtract, integer multiply/divide, compare, table look-up. No floats.".](docs/figures/start/hero-how-it-thinks.svg)
+**Can a laptop predict language by rotating points, following a few addresses and reading exact memory?** UOR-R4 is an open research project testing that question. We build the model in Rust, measure each proposed mechanism against a simple baseline, and publish the failures alongside the results.
 
-*How UOR-R4 is designed to predict the next word. The picture shows the design, not a claim of useful conversation.*
+[Try the predictor](#try-the-m1-predictor) · [Current evidence](#where-we-are) · [Research direction](#current-research-direction) · [Model design](#how-it-works) · [Roadmap](#where-were-going) · [Contribute](#contribute)
 
-## What this is
+[![CI](https://github.com/R4-Laboratories/uor-r4/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/R4-Laboratories/uor-r4/actions/workflows/ci.yml) [![Research stage: pre-alpha](https://img.shields.io/badge/research-pre--alpha-718096)](#where-we-are) [![License: MIT](https://img.shields.io/badge/license-MIT-718096)](LICENSE)
 
-Chat assistants run on **transformers**: programs that spend much of their effort multiplying very
-large grids of decimal numbers. UOR-R4 bets that a different toolkit can do the same job more
-cheaply: geometric rotations, whole-number addresses built from primes, small lookup tables and an
-exact memory. The goal is a fast language model that trains quickly and runs on your own laptop or
-in your browser, computing locally by default. The web Studio alone has an optional mode that sends
-prompts to an OpenAI-compatible endpoint the user configures; the desktop shell has none.
 
-The project is open research and **pre-alpha**. One of eight milestones is complete, but **no model
-built under its rules holds a useful conversation yet.** [What UOR-R4 is](docs/start/what-is-uor-r4.md)
-explains the bet in five minutes, and the [glossary](docs/start/glossary.md) defines every term used
-below.
+[Research book](https://r4-laboratories.github.io/uor-r4/) · [Studio](https://r4-laboratories.github.io/uor-r4/studio/) · [M1 model files](https://huggingface.co/caseyallard/uor-r4-m1-model) · [Roadmap and open work](https://github.com/R4-Laboratories/uor-r4/blob/main/ROADMAP.md)
+
+[![The public Studio’s Models view. Models is selected in the left rail, and the Load M1 next-token predictor (seed 1) button appears under Published models.](docs/figures/start/m1-studio-models.png)](https://r4-laboratories.github.io/uor-r4/studio/)
+
+*Open Studio and select **Models** in the sidebar. Under **Published models**, the seed-1 button loads the same integer model you can run from the command line. The other controls on this screen let you supply your own file or configure a provider.*
+
+**Pre-alpha · 1 of 8 milestones complete.** We have published a trained integer model that ranks the next token. Producing complete replies grounded in earlier turns is an open problem. The target is one model that can carry a conversation, remember across sessions and eventually reason and write code on ordinary hardware.
+
+| If you want to… | Start here |
+|---|---|
+| Understand a prediction from input to output | [Illustrated introduction](docs/start/what-is-uor-r4.md) and [model pipeline](docs/model/pipeline-map.md) |
+| Inspect a result or reproduce a measurement | [Two-seed M1 record](docs/labs/m1-close-saved-model/README.md), [released weights and tokenizer](https://huggingface.co/caseyallard/uor-r4-m1-model), [research notebooks](docs/research/notebook/README.md) |
+| Work on the next experiment | [Current research direction](#current-research-direction), [open roadmap items](docs/roadmap/README.md) and [contribution guide](CONTRIBUTING.md) |
+| Follow the formalization | [Casey-allard/lexlean-r4](https://github.com/Casey-allard/lexlean-r4) and its [documentation](https://casey-allard.github.io/lexlean-r4/) |
+
+Here we can test competing designs, retain a negative and change direction within the [research charter](CHARTER.md). LexLean-R4 takes the same goal toward a product through a separate formal implementation in LexLean and PrismPM. Each repository records the evidence for its own implementation.
+
+## Try the M1 predictor
+
+### Load and identify the model
+
+In Studio, choose **Load M1 next-token predictor (seed 1)**. The first load downloads the 86,536,132-byte model and its 265,393-byte tokenizer. Studio checks both hashes. Once loading finishes, the Models panel identifies the resident file and the operation it supports. [Public Studio](https://r4-laboratories.github.io/uor-r4/studio/) · [Release files](https://huggingface.co/caseyallard/uor-r4-m1-model/tree/1fec0d4c42d4d5929a0cf08b1a0f17291d1dbc55)
+
+![Studio’s resident artifact record shows the seed-1 .d11 file, its verified SHA-256, the integer engine and the capability “Next-token prediction only”.](docs/figures/start/m1-studio-artifact.png)
+
+*Use the **File** and **Hash** fields to identify the exact model that will answer. The **Capability** field tells you which experiment you can run with it.*
+
+### Read a prediction
+
+Enter `The capital of France is` in **Prediction prefix** and choose **Predict next tokens**. In this November 17 capture the network was disabled after loading. Each row pairs a vocabulary ID with the text it decodes to.
+
+![Studio ranks eight candidates for the submitted prefix. ID 223 comes first and decodes to a space.](docs/figures/start/m1-studio-result.png)
+
+*The model picks a space as the immediate next token. The other seven rows are alternatives at that same position. A complete answer to the geography question would require additional predictions.* [Browser result and model hashes](docs/products/web-client.md#run-the-seed-1-example)
+
+<details>
+<summary>Reproduce the first-ranked token in Rust</summary>
+
+From the repository root, run the released seed-1 model on the token IDs for `The capital of France is`:
+
+```sh
+curl -fL -o seed1.d11 https://huggingface.co/caseyallard/uor-r4-m1-model/resolve/1fec0d4c42d4d5929a0cf08b1a0f17291d1dbc55/t16-frozen-zero-seed1-trunk.d11
+printf '%s  %s\n' 04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c147d seed1.d11 | shasum -a 256 -c - && \
+  cargo run --locked -p uor-r4-integer --features serving-wasm --bin uor-chat -- \
+    --discrete seed1.d11 --prompt-ids 413,2743,3695,372,3704,1651,435 --max-tokens 1 --temperature 0
+```
+
+The JSON result contains `"generated_ids": [223]`, the same first token as the browser.
+
+</details>
+
+## Current research direction
+
+On 16 November the lab adopted an experiment in **writing observations directly into addressed integer cells**. Counts establish what follows each token sequence. Phase P2 asks whether geometry improves which observations the model retrieves. With equal table bytes, it must use at least 1% fewer DEV-test bits than the best of token context, re-seeded transport and SplitMix, with the paired 95% interval excluding zero. Training and serving must replay the same persistent integer state. [Research decision](docs/research/reviews/pi-review-2026-11-16/DECISION.md) · [Native state and replay contract](docs/loop/tasks/written-state-count-model/claude-409/NATIVE-SPACE.md)
+
+The whole-model quality gate is measured against R\*, an unpruned modified Kneser–Ney count model. Order 10 won the tuning sweep. On the sealed D87 test, R\* measured **1.418136 bits per byte** overall and **1.743746** on novel targets. Lower is better. To pass the sealed comparison, the geometric model must reach at most **1.134508** overall and **1.394996** on novel targets, 80% of the respective reference scores. That comparison remains open. [Sealed reference and quality thresholds](docs/loop/tasks/written-state-count-model/claude-422/REPORT.md) · [Experiment sequence](PLAN.md)
 
 ## Where we are
 
@@ -36,6 +78,10 @@ from its own training text:
 
 - the **unigram** table, which always guesses by overall word frequency;
 - the **T2** table, which looks at the previous word and guesses the word most often seen after it.
+
+![M1 development-panel predictions: seed 1 got 7,002 correct and seed 2 got 7,001, compared with 6,300 for the previous-token table and 1,226 for unigram.](docs/figures/start/status-vs-baselines.svg)
+
+*Each bar counts correct next-token predictions on the same 14,287 positions. The table below shows whether the gain persisted on two additional panels. [Two-seed measurement](docs/labs/m1-close-saved-model/README.md)*
 
 | Test panel | Saved model, seed 1 / seed 2 | Unigram | T2 | Outcome |
 |---|---:|---:|---:|---|
@@ -52,7 +98,7 @@ new prompts into known kinds of reply. It does not show a model inventing new re
 conversation. The evidence: [M1 issue](https://github.com/UOR-Foundation/uor-r4/issues/2029) and
 [M1 close](docs/labs/m1-close-saved-model/README.md).
 
-### The open research questions (14 Nov 2026)
+### Earlier experiments on human text and conversation (6–14 November)
 
 **Does the model learn human-written text?** M1's panels are templated. On real human text, a
 held-out panel of 1,460,697 rows from public conversation and encyclopedia text, counted as correct
@@ -93,8 +139,7 @@ None ships today. A trained integer artifact exists; an integrated, qualified pr
   with integer multiply and divide allowed by D80/D81. The saved discrete M1 pair is real; so is a
   separate `lut-stack/5` FBS export with exact rotations and its DEV export gap inside the bar.
   New FBS exports are `lut-stack/10`, which binds the stack contract and the tokenizer. Neither is a released conversational product.
-- **[Web client](docs/products/web-client.md):** the live Studio can load the publicly released M1
-  model after an explicit click and serves top-8 next-token prediction—not chat. The synthetic
+- **[Web client](docs/products/web-client.md):** the Studio and public model files are available separately. The M1 inference task is top-8 next-token prediction. The synthetic
   parity harness passes; M7's accepted-model parity and a qualified product bundle remain open.
 - **[Desktop client](docs/products/desktop-client.md):** the Tauri shell exists and verifies
   durable session behavior on a synthetic artifact. It has no qualified trained product bundle.
@@ -103,11 +148,15 @@ None ships today. A trained integer artifact exists; an integrated, qualified pr
 
 M2 asks for complete correct replies grounded in exact memory; M3 then qualifies durable memory.
 After that come one served model (M4), laptop cost (M5), reasoning and coding (M6), browser/API
-distribution (M7) and an alpha release (M8). The immediate work is the second open question above:
-replies that answer from the conversation and from what the model knows, in a form the integer
-artifact serves ([#3407](https://github.com/UOR-Foundation/uor-r4/issues/3407)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
+distribution (M7) and an alpha release (M8). The current written-state experiment tests whether geometric reads add predictive value beyond counts. Grounded replies still have to pass controls for memory and speaker roles ([#3407](https://github.com/UOR-Foundation/uor-r4/issues/3407)). This is a plan, not a promise: [where we're going](docs/start/where-were-going.md) and [PLAN.md](PLAN.md).
 
 ## How it works
+
+For the Studio prefix above, the tokenizer supplies seven IDs. After processing the prefix, the native evaluator records a 32-coordinate integer query and the eight address cells admitted to the final ranking. The horizontal axis below indexes the coordinates. The numbered tiles are cell IDs in the recorded order.
+
+![Serving trace for The capital of France is. The plot shows all 32 Q12 coordinates and the eight cell IDs 55, 56, 57, 71, 215, 7, 23 and 39.](docs/figures/start/m1-serving-trace.png)
+
+*The independent CPU replay and native evaluator recorded the same query and cells. The browser worker returned those eight cells and the same ranked tokens on this example.* [Machine-readable serving record](scripts/studio/public-m1-served-forward.json) · [Browser verification](web/studio/verify_public_m1.mjs)
 
 Each transformer part gets a geometric or exact replacement that avoids softmax and dense matrix
 multiplication. Statuses come from the [mechanism board](docs/mechanisms/README.md): **ACTIVE** is
@@ -187,7 +236,7 @@ research labs read [CHARTER.md](CHARTER.md) and [AGENTS.md](AGENTS.md).
 - **Andrew Kadziolka**: development integration, assessment, analysis and conceptual design.
 - **Yazan Barakat** ([@Cyborg-Hawk-AI](https://github.com/Cyborg-Hawk-AI)): research and development work on the WebAssembly D11 integer serving runtime (#1172, PR #2654).
 - **sharmis-tp** ([@sharmis-tp](https://github.com/sharmis-tp)): the bounded `rustc --test` verifier for the frozen M6 CodeTasks panel (PR #3754, adopted and completed by the DeepSeek lab).
-- **R Ajay Kumar** ([@Rajaykumar12](https://github.com/Rajaykumar12)): outside contributions to the harness, build and lint gates — the exclusive-directory fix for the M6 verifier temp dirs (#4038, adopted through #4065), four scorer refusals for the past-window scorer (#4039, adopted through #4062), and the discrete-crate clippy drift (#4059, landed in #4068 with his commits retained); the K16 timing-instrument retirement (#4108) and the remaining strict-clippy cleanup with the driver pin bump (#4109) are open.
+- **R Ajay Kumar** ([@Rajaykumar12](https://github.com/Rajaykumar12)): outside contributions to the harness, build and lint gates — the exclusive-directory fix for the M6 verifier temp dirs (#4038, adopted through #4065), four scorer refusals for the past-window scorer (#4039, adopted through #4062), the discrete-crate clippy drift (#4059, landed in #4068 with his commits retained), and the K16 timing-instrument retirement with the last strict-clippy lints and the driver source pin bump (#4108, #4109, adopted in #4112).
 - **The AI research labs** (Kimi, Claude, Antigravity, DeepSeek and Codex; Codex left the registry on 27 Oct 2026 and rejoined on 12 Nov, PR #3942), which do most implementation under the owner's direction; owner and principal investigator Casey Allard.
 
 ## Citation and license

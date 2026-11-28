@@ -56,8 +56,8 @@ set -euo pipefail
 UOR_POD_CONFIG=${UOR_POD_CONFIG:-$HOME/.config/uor-pod/config}
 # shellcheck disable=SC1090  # the user's own config file
 if [ -f "$UOR_POD_CONFIG" ]; then . "$UOR_POD_CONFIG"; echo "uor-pod: config $UOR_POD_CONFIG loaded" >&2; fi
-REPO_SLUG=${UOR_POD_REPO_SLUG:-UOR-Foundation/uor-r4}
-DEFAULT_REPO_URL=https://github.com/UOR-Foundation/uor-r4.git
+REPO_SLUG=${UOR_POD_REPO_SLUG:-R4-Laboratories/uor-r4}
+DEFAULT_REPO_URL=https://github.com/R4-Laboratories/uor-r4.git
 REPO_URL=${UOR_POD_REPO_URL:-https://github.com/$REPO_SLUG.git}
 STATE=${UOR_POD_STATE:-$HOME/.local/share/uor-r4/compute}
 DRY=${UOR_POD_DRY_RUN:-0}
@@ -1511,7 +1511,11 @@ cmd_release() {
 # (count) and the same SHA-256 manifest digest. This is the laptop-path counterpart of the store
 # read-back in vast_archive_store; a failed check returns 1 so down/reap retain the pod.
 verify_laptop_archive() {  # POD DEST DIRS -> 0 when count and digest match
-  local pod=$1 dest=$2 have=$3 pod_line pod_files pod_sum local_files local_sum
+  local pod=$1 dest=$2 have pod_line pod_files pod_sum local_files local_sum
+  # one line: $3 holds one directory per line, and a newline in the remote
+  # command would run the second directory as a command
+  # shellcheck disable=SC2086
+  have=$(echo $3)
   if is_dry; then
     echo "DRY-RUN: verify $pod archive count + SHA-256 manifest before any delete" >&2
     return 0

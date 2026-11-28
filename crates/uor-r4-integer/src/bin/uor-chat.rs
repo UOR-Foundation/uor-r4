@@ -9,8 +9,20 @@ use sha2::{Digest, Sha256};
 use std::io::{self, BufRead, Read as IoRead, Write};
 use std::path::{Path, PathBuf};
 use std::process;
+#[cfg(feature = "p1-count-serving")]
+use uor_r4_count_runtime::p4_serving::{
+    P4Session, S4SourceGate, S4SourceMode, P4_MAX_CONTEXT, S4_SOURCE_GATE_BYTES,
+};
 use uor_r4_integer::bundle::{create_test_bundle_with_byte_vocab, Bundle};
 use uor_r4_integer::config::ReadMode;
+#[cfg(feature = "p1-count-serving")]
+use uor_r4_integer::discrete_d11::count_deployment::{
+    self, DiscreteCountModel, SCHEMA as COUNT_SCHEMA, SCHEMA_P4 as COUNT_SCHEMA_P4,
+};
+use uor_r4_integer::discrete_d11::{
+    native_copy, native_interval, native_source_choice, native_span_release, native_termination,
+    native_whole_turn, native_word_ending, pair_rank,
+};
 use uor_r4_integer::generation::conversation::{
     ConversationError, ConversationRequest, DialogueConversation, DialogueConversationStream,
     TurnClosure,
@@ -20,6 +32,7 @@ use uor_r4_integer::loopback::{serve_loopback, LoopbackConfig};
 use uor_r4_integer::model::{IntegerModel, IntegerSession, IntegerStep};
 use uor_r4_integer::openai::OpenAiServing;
 use uor_r4_integer::pair_experts::{Check, PairExperts, Ratio, Setting, Verdict};
+use uor_r4_integer::paired_role::{DetachedWordSites, RequestedReplayArm, RoleSpan};
 use uor_r4_integer::sampling::SamplePolicy;
 use uor_r4_integer::stack::{
     is_dialogue_query, recall_from_dialogue, ContentReadout, CopyRule, IntegerStackModel,
@@ -29,6 +42,7 @@ use uor_r4_integer::stack::{
 /// How the stack path picks each token: `IntegerStackSession::serve_step`.
 const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
+use uor_r4_integer::ordinary_p4::{encode_discrete_messages, load_discrete_tokenizer};
 use uor_r4_integer::{IntegerError, Result};
 use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
@@ -44,6 +58,17 @@ const ANSI_RED_BOLD: &str = "\x1b[1;31m";
 const ANSI_MAGENTA_BOLD: &str = "\x1b[1;35m";
 const ANSI_RESET: &str = "\x1b[0m";
 
+#[derive(Clone, Copy)]
+enum RoleReplay {
+    Frozen(RequestedReplayArm),
+    Detached,
+}
+
+struct IntervalCapture {
+    path: PathBuf,
+    relations: bool,
+}
+
 struct CliArgs {
     bundle_path: Option<PathBuf>,
     /// A `UORLUT01` geometric-stack artifact (`--stack`): served directly by
@@ -51,6 +76,33 @@ struct CliArgs {
     stack_path: Option<PathBuf>,
     /// A `UORLUT01` discrete SpiralCore/FBS artifact (`--discrete`).
     discrete_path: Option<PathBuf>,
+    authenticated_copy: bool,
+    native_period_release: bool,
+    verified_span_release_path: Option<PathBuf>,
+    native_occurrence_trace: bool,
+    no_native_occurrence: bool,
+    interval_features: Option<IntervalCapture>,
+    interval_supplied_source: Option<PathBuf>,
+    interval_supplied_stop: bool,
+    ordinary_termination: native_termination::Mode,
+    ordinary_termination_trace: bool,
+    ordinary_termination_capture: Option<PathBuf>,
+    word_ending: bool,
+    word_ending_source: Option<u16>,
+    #[cfg(feature = "p1-count-serving")]
+    p1_path: Option<PathBuf>,
+    #[cfg(feature = "p1-count-serving")]
+    p1_trace: bool,
+    #[cfg(feature = "p1-count-serving")]
+    p4_source_gate: Option<PathBuf>,
+    #[cfg(feature = "p1-count-serving")]
+    p4_source_mode: Option<S4SourceMode>,
+    #[cfg(feature = "p1-count-serving")]
+    p4_lexical: Option<PathBuf>,
+    ordered_role_trace: bool,
+    role_replay: Option<RoleReplay>,
+    pair_replay: pair_rank::Replay,
+    contextual_source_trace: bool,
     tokenizer_path: Option<PathBuf>,
     /// Optional artifact-bound content readout for the `--stack` path.
     content_readout_path: Option<PathBuf>,
@@ -89,11 +141,10 @@ struct CliArgs {
     no_turn_memory: bool,
     /// One-shot turn: answer this message, print the record and exit.
     say: Option<String>,
+    /// Role-alternating ordinary P4 history ending in a user message.
+    messages_path: Option<PathBuf>,
     /// One-shot raw token-ID prompt (`--prompt-ids 0,7,19,31`) for `--stack` parity verification.
     prompt_ids: Option<Vec<u32>>,
-    /// Drop the oldest token instead of refusing when the context is full (`--context-slide`),
-    /// for a `--stack` model whose reads see the window.
-    context_slide: bool,
     /// JSON script of dialogue turns for one artifact, written as one JSON record.
     script_path: Option<PathBuf>,
     /// Path to write a `UR4SESS1` binary session snapshot (`UR4SESS2` with a content readout) after a `--stack` step batch.
@@ -300,6 +351,33 @@ impl Default for CliArgs {
             bundle_path: None,
             stack_path: None,
             discrete_path: None,
+            authenticated_copy: false,
+            native_period_release: false,
+            verified_span_release_path: None,
+            native_occurrence_trace: false,
+            no_native_occurrence: false,
+            interval_features: None,
+            interval_supplied_source: None,
+            interval_supplied_stop: false,
+            ordinary_termination: native_termination::Mode::Off,
+            ordinary_termination_trace: false,
+            ordinary_termination_capture: None,
+            word_ending: false,
+            word_ending_source: None,
+            #[cfg(feature = "p1-count-serving")]
+            p1_path: None,
+            #[cfg(feature = "p1-count-serving")]
+            p1_trace: false,
+            #[cfg(feature = "p1-count-serving")]
+            p4_source_gate: None,
+            #[cfg(feature = "p1-count-serving")]
+            p4_source_mode: None,
+            #[cfg(feature = "p1-count-serving")]
+            p4_lexical: None,
+            ordered_role_trace: false,
+            role_replay: None,
+            pair_replay: pair_rank::Replay::default(),
+            contextual_source_trace: false,
             tokenizer_path: None,
             content_readout_path: None,
             prompt_reply_path: None,
@@ -317,8 +395,8 @@ impl Default for CliArgs {
             pair_hold_out: None,
             no_turn_memory: false,
             say: None,
+            messages_path: None,
             prompt_ids: None,
-            context_slide: false,
             script_path: None,
             save_session: None,
             restore_session: None,
@@ -343,7 +421,7 @@ impl Default for CliArgs {
 fn print_usage() {
     eprintln!("Usage: uor-chat --bundle <PATH> [OPTIONS]");
     eprintln!("       uor-chat --stack <ARTIFACT.lut> --tokenizer <TOKENIZER.json> [OPTIONS]");
-    eprintln!("       uor-chat --discrete <ARTIFACT.lut> --prompt-ids <CSV> [OPTIONS]");
+    eprintln!("       uor-chat --discrete <ARTIFACT.lut> (--prompt-ids <CSV> | --tokenizer <JSON> --say <TEXT> | --tokenizer <JSON> --messages <FILE>) [OPTIONS]");
     eprintln!();
     eprintln!("Options:");
     eprintln!(
@@ -353,10 +431,66 @@ fn print_usage() {
         "      --stack <ARTIFACT>      UORLUT01 geometric-stack artifact (model.lut); served"
     );
     eprintln!("                              directly by the D11 integer stack engine");
-    eprintln!("      --discrete <ARTIFACT>   UORLUT01 discrete SpiralCore/FBS artifact; one-shot");
-    eprintln!("                              raw-token serving through IntegerDiscreteModel");
+    #[cfg(feature = "p1-count-serving")]
     eprintln!(
-        "      --tokenizer <PATH>      tokenizer.json for --stack (required; /10 artifacts bind its SHA-256)"
+        "      --p1-state <PACKAGE>    Complete count and fitted A1 state bound to --discrete"
+    );
+    #[cfg(feature = "p1-count-serving")]
+    eprintln!("      --p1-trace              Record per-token Pick and count decisions and full mass hashes");
+    #[cfg(feature = "p1-count-serving")]
+    eprintln!(
+        "      --p4-source-gate <FILE> Apply a fitted source gate bound to the embedded P4 state"
+    );
+    #[cfg(feature = "p1-count-serving")]
+    eprintln!("      --p4-lexical <FILE>      Apply a bound geometric or ordered lexical rank at P4 commit");
+    #[cfg(feature = "p1-count-serving")]
+    eprintln!(
+        "      --messages <FILE>       P4 JSON array of user/assistant messages ending in user"
+    );
+    #[cfg(feature = "p1-count-serving")]
+    eprintln!("      --p4-source-mode <MODE> active (default), disabled, wrong-address, role-blind, shuffled-role");
+    eprintln!("      --discrete <ARTIFACT>   UORLUT01 discrete artifact; one-shot");
+    #[cfg(feature = "p1-count-serving")]
+    eprintln!("                              Counts may be embedded in the artifact");
+    eprintln!("      --ordered-role-trace   include full-prefix ordered-role candidate details");
+    eprintln!("      --role-replay ARM      trace historical/full with inherited/repeated candidates, or full-detached");
+    eprintln!(
+        "      --pair-rank-reversed   reverse signed pair comparisons on the same fitted carrier"
+    );
+    eprintln!("      --pair-rank-oracle QUERY_START:QUERY_END:FACT_START:FACT_END");
+    eprintln!("                             replay only a supplied original query and assertion, using half-open token spans");
+    eprintln!("      --pair-rank-project    project fact-prefix TRAIN candidate coordinates on the D26 parent without decoding");
+    eprintln!("      --pair-rank-project-candidate");
+    eprintln!(
+        "                             project candidate-prefix TRAIN coordinates without decoding"
+    );
+    eprintln!(
+        "                              greedy raw-ID or text serving through IntegerDiscreteModel"
+    );
+    eprintln!(
+        "      --authenticated-copy   resolve one native occurrence-backed opening tie by exact ID"
+    );
+    eprintln!("      --native-period-release    consult the fitted release after a copied word and generated period");
+    eprintln!("      --verified-span-release FILE  intervene with separately supplied protocol-2 source proof, claim and actions");
+    eprintln!("      --native-occurrence-trace  record the fitted occurrence read and writer at each step");
+    eprintln!("      --no-native-occurrence  diagnose the frozen marker and trunk with occurrence disabled");
+    eprintln!(
+        "      --interval-features FILE  capture interval feature keys from protocol-2 user JSONL"
+    );
+    eprintln!("      --interval-relation-features FILE  capture legacy and directed interval arms with relation witnesses");
+    eprintln!("      --interval-supplied-stop  diagnose the extractive ceiling with EOS at a selected interval end");
+    eprintln!("      --interval-supplied-source FILE  diagnose a span with independently supplied original IDs");
+    eprintln!("      --ordinary-termination MODE  use off, generic, or verified-end on a packed native artifact");
+    eprintln!(
+        "      --ordinary-termination-trace  show exact ordinary decision keys and writer words"
+    );
+    eprintln!("      --ordinary-termination-capture FILE  capture unlabeled keys from original-ID prefix JSONL");
+    eprintln!("      --word-ending          enable the packed stop-or-period choice after one verified word");
+    eprintln!(
+        "      --word-ending-source N supply a zero-based factual source on the opening step"
+    );
+    eprintln!(
+        "      --tokenizer <PATH>      tokenizer.json for --stack or a token-bound discrete text turn"
     );
     eprintln!("      --content-readout <P>   artifact-bound content-readout sidecar for --stack");
     eprintln!("      --prompt-reply <P>      complete prompt/reply readout for --serve");
@@ -366,13 +500,12 @@ fn print_usage() {
     eprintln!("      --threads <INT>         worker threads for --stack steps (default: 1)");
     eprintln!("      --say <TEXT>            answer one turn, print a JSON record and exit");
     eprintln!(
-        "      --context-slide         drop the oldest token at the context bound instead of"
-    );
-    eprintln!("                              refusing (--stack; the reads must see the window)");
-    eprintln!(
         "      --prompt-ids <CSV>      step comma-separated token IDs on --stack or --discrete,"
     );
     eprintln!("                              print a JSON record and exit");
+    eprintln!(
+        "      --contextual-source-trace  include native candidate geometry and source decisions"
+    );
     eprintln!(
         "      --script <PATH>         run a JSON dialogue script on --stack and print a record"
     );
@@ -404,8 +537,12 @@ fn print_usage() {
     eprintln!(
         "      --pair-experts <FILE>   pair experts table that checks each --stack text reply;\n                              needs --place-asks, --pair-cap, --pair-keep and --pair-floor"
     );
-    eprintln!("      --pair-cap <INT>        an expert seen more than this many times does not vote");
-    eprintln!("      --pair-keep <NUM/DEN>   share of the top vote the model's reply keeps to stand");
+    eprintln!(
+        "      --pair-cap <INT>        an expert seen more than this many times does not vote"
+    );
+    eprintln!(
+        "      --pair-keep <NUM/DEN>   share of the top vote the model's reply keeps to stand"
+    );
     eprintln!(
         "      --pair-floor <INT>      top vote the experts need to answer, in thousandths of one vote"
     );
@@ -520,6 +657,187 @@ fn parse_cli_args() -> CliArgs {
                     process::exit(1);
                 }
             }
+            #[cfg(feature = "p1-count-serving")]
+            "--p1-state" => {
+                idx += 1;
+                args.p1_path = Some(PathBuf::from(raw.get(idx).unwrap_or_else(|| {
+                    eprintln!("--p1-state requires a packed count and A1 state file");
+                    process::exit(1);
+                })));
+            }
+            #[cfg(feature = "p1-count-serving")]
+            "--p1-trace" => args.p1_trace = true,
+            #[cfg(feature = "p1-count-serving")]
+            "--p4-lexical" => {
+                idx += 1;
+                args.p4_lexical = Some(PathBuf::from(raw.get(idx).unwrap_or_else(|| {
+                    eprintln!("--p4-lexical requires a bound lexical weight file");
+                    process::exit(1);
+                })));
+            }
+            #[cfg(feature = "p1-count-serving")]
+            "--p4-source-gate" => {
+                idx += 1;
+                args.p4_source_gate = Some(PathBuf::from(raw.get(idx).unwrap_or_else(|| {
+                    eprintln!("--p4-source-gate requires a fitted gate file");
+                    process::exit(1);
+                })));
+            }
+            #[cfg(feature = "p1-count-serving")]
+            "--p4-source-mode" => {
+                idx += 1;
+                args.p4_source_mode = Some(match raw.get(idx).map(String::as_str) {
+                    Some("active") => S4SourceMode::Active,
+                    Some("disabled") => S4SourceMode::Disabled,
+                    Some("wrong-address") => S4SourceMode::WrongAddress,
+                    Some("role-blind") => S4SourceMode::RoleBlind,
+                    Some("shuffled-role") => S4SourceMode::ShuffledRole,
+                    _ => {
+                        eprintln!("--p4-source-mode expects active, disabled, wrong-address, role-blind, or shuffled-role");
+                        process::exit(1);
+                    }
+                });
+            }
+            "--ordered-role-trace" => args.ordered_role_trace = true,
+            "--pair-rank-reversed" => {
+                args.pair_replay.orientation = pair_rank::Orientation::Reversed
+            }
+            "--pair-rank-project" => {
+                args.pair_replay.project = Some(pair_rank::Geometry::FactPrefix)
+            }
+            "--pair-rank-project-candidate" => {
+                args.pair_replay.project = Some(pair_rank::Geometry::CandidatePrefix);
+            }
+            "--pair-rank-oracle" => {
+                idx += 1;
+                let spans = raw
+                    .get(idx)
+                    .and_then(|value| {
+                        value
+                            .split(':')
+                            .map(str::parse::<usize>)
+                            .collect::<std::result::Result<Vec<_>, _>>()
+                            .ok()
+                    })
+                    .and_then(|words| {
+                        let [query_start, query_end, fact_start, fact_end] = words.as_slice()
+                        else {
+                            return None;
+                        };
+                        Some(pair_rank::AssertionOracle {
+                            query: RoleSpan {
+                                start: *query_start,
+                                end: *query_end,
+                            },
+                            fact: RoleSpan {
+                                start: *fact_start,
+                                end: *fact_end,
+                            },
+                        })
+                    });
+                if spans.is_none() {
+                    eprintln!(
+                        "--pair-rank-oracle requires QUERY_START:QUERY_END:FACT_START:FACT_END"
+                    );
+                    process::exit(1);
+                }
+                args.pair_replay.oracle = spans;
+            }
+            "--role-replay" => {
+                idx += 1;
+                args.role_replay = match raw.get(idx).map(String::as_str) {
+                    Some("historical-inherited") => {
+                        Some(RoleReplay::Frozen(RequestedReplayArm::HistoricalInherited))
+                    }
+                    Some("historical-repeated") => {
+                        Some(RoleReplay::Frozen(RequestedReplayArm::HistoricalRepeated))
+                    }
+                    Some("full-inherited") => {
+                        Some(RoleReplay::Frozen(RequestedReplayArm::FullInherited))
+                    }
+                    Some("full-repeated") => {
+                        Some(RoleReplay::Frozen(RequestedReplayArm::FullRepeated))
+                    }
+                    Some("full-detached") => Some(RoleReplay::Detached),
+                    _ => {
+                        eprintln!("--role-replay requires historical-inherited, historical-repeated, full-inherited, full-repeated, or full-detached");
+                        process::exit(2);
+                    }
+                };
+            }
+            "--contextual-source-trace" => args.contextual_source_trace = true,
+            "--authenticated-copy" => args.authenticated_copy = true,
+            "--native-period-release" => args.native_period_release = true,
+            "--verified-span-release" => {
+                idx += 1;
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("--verified-span-release requires a JSON control file");
+                    process::exit(1);
+                };
+                args.verified_span_release_path = Some(PathBuf::from(path));
+            }
+            "--native-occurrence-trace" => args.native_occurrence_trace = true,
+            "--no-native-occurrence" => args.no_native_occurrence = true,
+            flag @ ("--interval-features" | "--interval-relation-features") => {
+                let relations = flag == "--interval-relation-features";
+                idx += 1;
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("{flag} requires a JSONL input file");
+                    process::exit(1);
+                };
+                if args
+                    .interval_features
+                    .as_ref()
+                    .is_some_and(|capture| capture.relations != relations)
+                {
+                    eprintln!("--interval-features and --interval-relation-features are mutually exclusive");
+                    process::exit(1);
+                }
+                args.interval_features = Some(IntervalCapture {
+                    path: PathBuf::from(path),
+                    relations,
+                });
+            }
+            "--interval-supplied-stop" => args.interval_supplied_stop = true,
+            "--ordinary-termination" => {
+                idx += 1;
+                args.ordinary_termination = match raw.get(idx).map(String::as_str) {
+                    Some("off") => native_termination::Mode::Off,
+                    Some("generic") => native_termination::Mode::Generic,
+                    Some("verified-end") => native_termination::Mode::VerifiedEnd,
+                    _ => {
+                        eprintln!("--ordinary-termination requires off, generic, or verified-end");
+                        process::exit(1);
+                    }
+                };
+            }
+            "--ordinary-termination-trace" => args.ordinary_termination_trace = true,
+            "--ordinary-termination-capture" => {
+                idx += 1;
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("--ordinary-termination-capture requires a JSONL input file");
+                    process::exit(1);
+                };
+                args.ordinary_termination_capture = Some(PathBuf::from(path));
+            }
+            "--interval-supplied-source" => {
+                idx += 1;
+                let Some(path) = raw.get(idx) else {
+                    eprintln!("--interval-supplied-source requires an original interval JSON file");
+                    process::exit(1);
+                };
+                args.interval_supplied_source = Some(PathBuf::from(path));
+            }
+            "--word-ending" => args.word_ending = true,
+            "--word-ending-source" => {
+                idx += 1;
+                let source = raw.get(idx).and_then(|value| value.parse::<u16>().ok());
+                if source.is_none() {
+                    eprintln!("--word-ending-source requires an unsigned 16-bit position");
+                    process::exit(1);
+                }
+                args.word_ending_source = source;
+            }
             "--discrete" => {
                 idx += 1;
                 if idx < raw.len() {
@@ -625,7 +943,9 @@ fn parse_cli_args() -> CliArgs {
                     Some("0") => args.place_serve_again = Some(false),
                     Some("1") => args.place_serve_again = Some(true),
                     _ => {
-                        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--place-serve-again' takes 0 or 1");
+                        eprintln!(
+                            "{ANSI_RED_BOLD}error:{ANSI_RESET} '--place-serve-again' takes 0 or 1"
+                        );
                         process::exit(1);
                     }
                 }
@@ -640,9 +960,12 @@ fn parse_cli_args() -> CliArgs {
                     }
                 }
             }
-            flag @ ("--pair-experts" | "--pair-cap" | "--pair-keep" | "--pair-floor" | "--pair-hold-out") => {
+            flag @ ("--pair-experts" | "--pair-cap" | "--pair-keep" | "--pair-floor"
+            | "--pair-hold-out") => {
                 idx += 1;
-                if let Err(message) = parse_pair_flag(&mut args, flag, raw.get(idx).map(String::as_str)) {
+                if let Err(message) =
+                    parse_pair_flag(&mut args, flag, raw.get(idx).map(String::as_str))
+                {
                     eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} {message}");
                     process::exit(1);
                 }
@@ -668,7 +991,13 @@ fn parse_cli_args() -> CliArgs {
                     process::exit(1);
                 }
             }
-            "--context-slide" => args.context_slide = true,
+            "--messages" => {
+                idx += 1;
+                args.messages_path = Some(PathBuf::from(raw.get(idx).unwrap_or_else(|| {
+                    eprintln!("--messages requires a JSON message file");
+                    process::exit(1);
+                })));
+            }
             "--prompt-ids" => {
                 idx += 1;
                 if idx < raw.len() {
@@ -848,8 +1177,14 @@ fn parse_cli_args() -> CliArgs {
         );
         process::exit(1);
     }
-    if args.tokenizer_path.is_some() && args.stack_path.is_none() {
-        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--tokenizer' is only used with '--stack'");
+    if args.tokenizer_path.is_some()
+        && args.stack_path.is_none()
+        && !(args.discrete_path.is_some()
+            && (args.say.is_some()
+                || args.messages_path.is_some()
+                || args.interval_features.is_some()))
+    {
+        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--tokenizer' requires '--stack' or discrete text input");
         process::exit(1);
     }
     if args.content_readout_path.is_some() && args.stack_path.is_none() {
@@ -899,12 +1234,6 @@ fn parse_cli_args() -> CliArgs {
         eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--token-stdin' requires '--serve'");
         process::exit(1);
     }
-    if args.context_slide && args.stack_path.is_none() {
-        eprintln!(
-            "{ANSI_RED_BOLD}error:{ANSI_RESET} '--context-slide' requires '--stack'"
-        );
-        process::exit(1);
-    }
     if args.prompt_ids.is_some() && args.stack_path.is_none() && args.discrete_path.is_none() {
         eprintln!(
             "{ANSI_RED_BOLD}error:{ANSI_RESET} '--prompt-ids' requires '--stack' or '--discrete'"
@@ -934,13 +1263,17 @@ fn parse_cli_args() -> CliArgs {
         );
         process::exit(1);
     }
-    if args.print_place && (args.stack_path.is_none() || args.prompt_ids.is_some() || args.serve.is_some()) {
+    if args.print_place
+        && (args.stack_path.is_none() || args.prompt_ids.is_some() || args.serve.is_some())
+    {
         eprintln!(
             "{ANSI_RED_BOLD}error:{ANSI_RESET} '--print-place' requires text replies on '--stack' (the REPL, '--say' or '--script')"
         );
         process::exit(1);
     }
-    if args.place_serve_again.is_some() && (args.place_asks.is_none() || args.prompt_ids.is_some() || args.serve.is_some()) {
+    if args.place_serve_again.is_some()
+        && (args.place_asks.is_none() || args.prompt_ids.is_some() || args.serve.is_some())
+    {
         eprintln!(
             "{ANSI_RED_BOLD}error:{ANSI_RESET} '--place-serve-again' requires '--place-asks' and text replies on '--stack' (the REPL, '--say' or '--script')"
         );
@@ -966,21 +1299,176 @@ fn parse_cli_args() -> CliArgs {
         );
         process::exit(1);
     }
+    if args.messages_path.is_some()
+        && (!cfg!(feature = "p1-count-serving")
+            || args.discrete_path.is_none()
+            || args.tokenizer_path.is_none()
+            || args.protocol != 2
+            || args.say.is_some()
+            || args.prompt_ids.is_some()
+            || args.script_path.is_some()
+            || args.interval_features.is_some()
+            || args.ordinary_termination_capture.is_some())
+    {
+        eprintln!("--messages requires a protocol-2 P4 --discrete deployment with its --tokenizer and supplies the sole prompt");
+        process::exit(1);
+    }
     if args.script_path.is_some() && (args.say.is_some() || args.prompt_ids.is_some()) {
         eprintln!(
             "{ANSI_RED_BOLD}error:{ANSI_RESET} '--script' is mutually exclusive with '--say' and '--prompt-ids'"
         );
         process::exit(2);
     }
-    if args.discrete_path.is_some() && args.say.is_some() {
+    if args.discrete_path.is_some()
+        && args.prompt_ids.is_none()
+        && args.messages_path.is_none()
+        && args.interval_features.is_none()
+        && args.ordinary_termination_capture.is_none()
+        && (args.say.is_none() || args.tokenizer_path.is_none())
+    {
+        eprintln!("{ANSI_RED_BOLD}error:{ANSI_RESET} '--discrete' requires '--prompt-ids', or '--say' or '--messages' with its bound '--tokenizer'");
+        process::exit(1);
+    }
+    if args.ordinary_termination_capture.is_some()
+        && (args.discrete_path.is_none()
+            || args.say.is_some()
+            || args.prompt_ids.is_some()
+            || args.interval_features.is_some()
+            || args.authenticated_copy
+            || args.no_native_occurrence
+            || args.interval_supplied_source.is_some()
+            || args.interval_supplied_stop
+            || args.word_ending
+            || args.protocol != 2
+            || args.ordinary_termination_trace
+            || args.ordinary_termination != native_termination::Mode::Off)
+    {
+        eprintln!("--ordinary-termination-capture requires standalone frozen --discrete capture");
+        process::exit(1);
+    }
+    if (args.ordinary_termination_trace
+        || args.ordinary_termination != native_termination::Mode::Off)
+        && (args.discrete_path.is_none() || args.word_ending || args.interval_features.is_some())
+    {
+        eprintln!("ordinary termination requires native discrete writer serving");
+        process::exit(1);
+    }
+    if let Some(capture) = &args.interval_features {
+        if args.discrete_path.is_none()
+            || args.tokenizer_path.is_none()
+            || args.protocol != 2
+            || args.say.is_some()
+            || args.prompt_ids.is_some()
+            || args.interval_supplied_source.is_some()
+            || args.interval_supplied_stop
+        {
+            let flag = if capture.relations {
+                "--interval-relation-features"
+            } else {
+                "--interval-features"
+            };
+            eprintln!("{flag} requires --discrete, --tokenizer and standalone protocol-2 capture");
+            process::exit(1);
+        }
+    }
+    if (args.interval_supplied_source.is_some() || args.interval_supplied_stop)
+        && (args.discrete_path.is_none() || args.say.is_none() || args.tokenizer_path.is_none())
+    {
+        eprintln!("supplied interval controls require a bound discrete --say turn");
+        process::exit(1);
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if args.p1_trace && args.discrete_path.is_none() {
+        eprintln!("--p1-trace requires --discrete with count state");
+        process::exit(1);
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if args.p1_path.is_some() && args.discrete_path.is_none() {
+        eprintln!("--p1-state requires its fitted --discrete trunk");
+        process::exit(1);
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if args.p4_lexical.is_some() && (args.discrete_path.is_none() || args.p1_path.is_some()) {
+        eprintln!("--p4-lexical requires an embedded P4 --discrete deployment");
+        process::exit(1);
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if args.p4_source_gate.is_some() && (args.discrete_path.is_none() || args.p1_path.is_some()) {
+        eprintln!("--p4-source-gate requires an embedded P4 --discrete deployment");
+        process::exit(1);
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if args.p4_source_mode.is_some() && args.p4_source_gate.is_none() {
+        eprintln!("--p4-source-mode requires --p4-source-gate");
+        process::exit(1);
+    }
+    if args.ordered_role_trace && args.discrete_path.is_none() {
+        eprintln!("--ordered-role-trace requires --discrete");
+        process::exit(1);
+    }
+    if args.role_replay.is_some()
+        && (args.discrete_path.is_none() || args.read_mode != ReadMode::Enabled)
+    {
+        eprintln!("--role-replay requires --discrete with reads enabled");
+        process::exit(1);
+    }
+    if matches!(args.role_replay, Some(RoleReplay::Detached))
+        && (args.tokenizer_path.is_none() || args.say.is_none())
+    {
+        eprintln!("--role-replay full-detached requires --say with the artifact-bound --tokenizer");
+        process::exit(1);
+    }
+    if (args.pair_replay.oracle.is_some()
+        || args.pair_replay.project.is_some()
+        || matches!(
+            args.pair_replay.orientation,
+            pair_rank::Orientation::Reversed
+        ))
+        && !matches!(args.role_replay, Some(RoleReplay::Detached))
+    {
+        eprintln!("pair rank controls require --role-replay full-detached");
+        process::exit(1);
+    }
+    if args.contextual_source_trace && args.discrete_path.is_none() {
+        eprintln!("--contextual-source-trace requires --discrete");
+        process::exit(1);
+    }
+    if args.authenticated_copy && args.discrete_path.is_none() {
+        eprintln!("--authenticated-copy requires a native occurrence --discrete artifact");
+        process::exit(1);
+    }
+    if args.native_occurrence_trace && (args.discrete_path.is_none() || args.word_ending) {
+        eprintln!("--native-occurrence-trace requires native occurrence --discrete serving");
+        process::exit(1);
+    }
+    if args.native_period_release && !args.authenticated_copy {
+        eprintln!("--native-period-release requires --authenticated-copy");
+        process::exit(1);
+    }
+    if args.verified_span_release_path.is_some()
+        && (!args.native_period_release
+            || args.protocol != 2
+            || args.say.is_none()
+            || args.tokenizer_path.is_none())
+    {
+        eprintln!("--verified-span-release requires --authenticated-copy --native-period-release and protocol-2 --say with --tokenizer");
+        process::exit(1);
+    }
+    if args.no_native_occurrence
+        && (args.discrete_path.is_none() || args.word_ending || args.authenticated_copy)
+    {
         eprintln!(
-            "{ANSI_RED_BOLD}error:{ANSI_RESET} discrete text chat is not available; use one-shot '--prompt-ids'"
+            "--no-native-occurrence requires native occurrence --discrete generate-only serving"
         );
         process::exit(1);
     }
-    if args.discrete_path.is_some() && args.prompt_ids.is_none() {
+    if args.word_ending_source.is_some() && !args.word_ending {
+        eprintln!("--word-ending-source requires --word-ending");
+        process::exit(1);
+    }
+    if args.word_ending && (args.discrete_path.is_none() || args.authenticated_copy) {
         eprintln!(
-            "{ANSI_RED_BOLD}error:{ANSI_RESET} '--discrete' currently requires one-shot '--prompt-ids'; text chat and REPL are not available"
+            "--word-ending requires a packed --discrete artifact and selects its own copy action"
         );
         process::exit(1);
     }
@@ -992,7 +1480,7 @@ fn parse_cli_args() -> CliArgs {
     }
     if args.discrete_path.is_some() && args.system_prompt.is_some() {
         eprintln!(
-            "{ANSI_RED_BOLD}error:{ANSI_RESET} '--system' requires text chat; use only raw '--prompt-ids' with '--discrete'"
+            "{ANSI_RED_BOLD}error:{ANSI_RESET} '--system' is unsupported for a discrete one-shot turn"
         );
         process::exit(1);
     }
@@ -1019,14 +1507,23 @@ fn parse_unended(value: Option<&str>) -> std::result::Result<Unended, String> {
 
 /// Refuse `--unended` where no stack chat keeps a conversation (claude-369).
 fn check_unended_args(args: &CliArgs) -> std::result::Result<(), String> {
-    if args.unended.is_some() && (args.stack_path.is_none() || args.prompt_ids.is_some() || args.serve.is_some()) {
-        return Err("'--unended' requires text replies on '--stack' (the REPL, '--say' or '--script')".into());
+    if args.unended.is_some()
+        && (args.stack_path.is_none() || args.prompt_ids.is_some() || args.serve.is_some())
+    {
+        return Err(
+            "'--unended' requires text replies on '--stack' (the REPL, '--say' or '--script')"
+                .into(),
+        );
     }
     Ok(())
 }
 
 /// Read one pair experts flag's value into `args` (claude-367).
-fn parse_pair_flag(args: &mut CliArgs, flag: &str, value: Option<&str>) -> std::result::Result<(), String> {
+fn parse_pair_flag(
+    args: &mut CliArgs,
+    flag: &str,
+    value: Option<&str>,
+) -> std::result::Result<(), String> {
     let whole = |value: Option<&str>| value.and_then(|text| text.parse::<u32>().ok());
     match flag {
         "--pair-experts" => {
@@ -1037,7 +1534,8 @@ fn parse_pair_flag(args: &mut CliArgs, flag: &str, value: Option<&str>) -> std::
             args.pair_cap = Some(whole(value).ok_or("'--pair-cap' takes a whole number")?);
         }
         "--pair-floor" => {
-            args.pair_floor = Some(whole(value).ok_or("'--pair-floor' takes a whole number of thousandths")?);
+            args.pair_floor =
+                Some(whole(value).ok_or("'--pair-floor' takes a whole number of thousandths")?);
         }
         "--pair-keep" => {
             let keep = value
@@ -1084,7 +1582,8 @@ fn check_pair_args(args: &CliArgs) -> std::result::Result<(), String> {
     }
     if args.prompt_ids.is_some() || args.serve.is_some() {
         return Err(
-            "'--pair-experts' requires text replies on '--stack' (the REPL, '--say' or '--script')".into(),
+            "'--pair-experts' requires text replies on '--stack' (the REPL, '--say' or '--script')"
+                .into(),
         );
     }
     for (set, flag) in [
@@ -1538,7 +2037,11 @@ mod tests {
     }
 
     /// The pair experts flags read as the parser reads them, then checked as it checks them.
-    fn pair_args(stack: bool, asks: bool, flags: &[(&str, &str)]) -> std::result::Result<CliArgs, String> {
+    fn pair_args(
+        stack: bool,
+        asks: bool,
+        flags: &[(&str, &str)],
+    ) -> std::result::Result<CliArgs, String> {
         let mut args = CliArgs::default();
         if stack {
             args.stack_path = Some(PathBuf::from("model.lut"));
@@ -1577,15 +2080,32 @@ mod tests {
             check_unended_args(&args)?;
             Ok(args)
         };
-        assert_eq!(read(true, false, "drop").expect("drop is accepted").unended, Some(Unended::Drop));
-        assert_eq!(read(true, false, "close").expect("close is accepted").unended, Some(Unended::Close));
-        assert_eq!(read(true, false, "keep").expect("keep is accepted").unended, Some(Unended::Keep));
-        let wrong = read(true, false, "trim").err().expect("a wrong value is refused");
+        assert_eq!(
+            read(true, false, "drop").expect("drop is accepted").unended,
+            Some(Unended::Drop)
+        );
+        assert_eq!(
+            read(true, false, "close")
+                .expect("close is accepted")
+                .unended,
+            Some(Unended::Close)
+        );
+        assert_eq!(
+            read(true, false, "keep").expect("keep is accepted").unended,
+            Some(Unended::Keep)
+        );
+        let wrong = read(true, false, "trim")
+            .err()
+            .expect("a wrong value is refused");
         assert_eq!(wrong, "'--unended' takes keep, drop or close");
         assert!(parse_unended(None).is_err(), "a missing value is refused");
-        let no_stack = read(false, false, "drop").err().expect("refused without --stack");
+        let no_stack = read(false, false, "drop")
+            .err()
+            .expect("refused without --stack");
         assert!(no_stack.contains("on '--stack'"), "{no_stack}");
-        let ids = read(true, true, "close").err().expect("refused with --prompt-ids");
+        let ids = read(true, true, "close")
+            .err()
+            .expect("refused with --prompt-ids");
         assert!(ids.contains("text replies"), "{ids}");
         let left_out = CliArgs::default();
         assert_eq!(left_out.unended, None);
@@ -1601,10 +2121,21 @@ mod tests {
         assert_eq!(args.pair_floor, Some(250));
         assert_eq!(args.pair_hold_out, Some(true));
 
-        let default_hold_out = pair_args(true, true, &PAIR_FLAGS[..4]).expect("hold-out is optional");
+        let default_hold_out =
+            pair_args(true, true, &PAIR_FLAGS[..4]).expect("hold-out is optional");
         assert_eq!(default_hold_out.pair_hold_out, None);
-        let off = pair_args(true, true, &[PAIR_FLAGS[0], PAIR_FLAGS[1], PAIR_FLAGS[2], PAIR_FLAGS[3], ("--pair-hold-out", "0")])
-            .expect("hold-out 0 is accepted");
+        let off = pair_args(
+            true,
+            true,
+            &[
+                PAIR_FLAGS[0],
+                PAIR_FLAGS[1],
+                PAIR_FLAGS[2],
+                PAIR_FLAGS[3],
+                ("--pair-hold-out", "0"),
+            ],
+        )
+        .expect("hold-out 0 is accepted");
         assert_eq!(off.pair_hold_out, Some(false));
 
         let none = pair_args(false, false, &[]).expect("no pair flags is today's run");
@@ -1613,31 +2144,64 @@ mod tests {
 
     #[test]
     fn pair_experts_flags_are_refused_without_what_they_need() {
-        let no_stack = pair_args(false, true, &PAIR_FLAGS).err().expect("refused without --stack");
+        let no_stack = pair_args(false, true, &PAIR_FLAGS)
+            .err()
+            .expect("refused without --stack");
         assert_eq!(no_stack, "'--pair-experts' requires '--stack'");
 
-        let no_asks = pair_args(true, false, &PAIR_FLAGS).err().expect("refused without --place-asks");
+        let no_asks = pair_args(true, false, &PAIR_FLAGS)
+            .err()
+            .expect("refused without --place-asks");
         assert!(no_asks.contains("requires '--place-asks'"), "{no_asks}");
 
         for (missing, flag) in [(1, "--pair-cap"), (2, "--pair-keep"), (3, "--pair-floor")] {
-            let flags: Vec<(&str, &str)> = PAIR_FLAGS.iter().enumerate().filter(|&(at, _)| at != missing).map(|(_, &pair)| pair).collect();
-            let error = pair_args(true, true, &flags).err().expect("refused without one of cap, keep, floor");
-            assert!(error.starts_with("'--pair-experts' requires") && error.contains(flag), "{error}");
+            let flags: Vec<(&str, &str)> = PAIR_FLAGS
+                .iter()
+                .enumerate()
+                .filter(|&(at, _)| at != missing)
+                .map(|(_, &pair)| pair)
+                .collect();
+            let error = pair_args(true, true, &flags)
+                .err()
+                .expect("refused without one of cap, keep, floor");
+            assert!(
+                error.starts_with("'--pair-experts' requires") && error.contains(flag),
+                "{error}"
+            );
         }
 
-        let cap_alone = pair_args(true, true, &[("--pair-cap", "8")]).err().expect("--pair-cap needs the table");
+        let cap_alone = pair_args(true, true, &[("--pair-cap", "8")])
+            .err()
+            .expect("--pair-cap needs the table");
         assert_eq!(cap_alone, "'--pair-cap' requires '--pair-experts'");
-        let hold_out_alone = pair_args(true, true, &[("--pair-hold-out", "0")]).err().expect("--pair-hold-out needs the table");
-        assert_eq!(hold_out_alone, "'--pair-hold-out' requires '--pair-experts'");
+        let hold_out_alone = pair_args(true, true, &[("--pair-hold-out", "0")])
+            .err()
+            .expect("--pair-hold-out needs the table");
+        assert_eq!(
+            hold_out_alone,
+            "'--pair-hold-out' requires '--pair-experts'"
+        );
 
-        let zero_den = pair_args(true, true, &[("--pair-keep", "1/0")]).err().expect("DEN 0 is refused");
-        assert!(zero_den.starts_with("'--pair-keep' takes NUM/DEN"), "{zero_den}");
+        let zero_den = pair_args(true, true, &[("--pair-keep", "1/0")])
+            .err()
+            .expect("DEN 0 is refused");
+        assert!(
+            zero_den.starts_with("'--pair-keep' takes NUM/DEN"),
+            "{zero_den}"
+        );
         for bad in ["1", "1/x", "-1/2", "1/2/3", "3/2"] {
-            let error = pair_args(true, true, &[("--pair-keep", bad)]).err().expect("a malformed share is refused");
-            assert!(error.starts_with("'--pair-keep' takes NUM/DEN"), "{bad}: {error}");
+            let error = pair_args(true, true, &[("--pair-keep", bad)])
+                .err()
+                .expect("a malformed share is refused");
+            assert!(
+                error.starts_with("'--pair-keep' takes NUM/DEN"),
+                "{bad}: {error}"
+            );
         }
 
-        let hold_out_two = pair_args(true, true, &[("--pair-hold-out", "2")]).err().expect("hold-out 2 is refused");
+        let hold_out_two = pair_args(true, true, &[("--pair-hold-out", "2")])
+            .err()
+            .expect("hold-out 2 is refused");
         assert_eq!(hold_out_two, "'--pair-hold-out' takes 0 or 1");
 
         let mut on_ids = pair_args(true, true, &PAIR_FLAGS).expect("accepted");
@@ -1652,9 +2216,22 @@ mod tests {
             (Verdict::NoTurn, "noturn"),
             (Verdict::LeftAlone, "alone"),
             (Verdict::Checked(Check::NoExpert), "noexpert"),
-            (Verdict::Checked(Check::Stands { vote: 9, top: 9 }), "stands"),
-            (Verdict::Checked(Check::Unsure { vote: 1, top: 3 }), "unsure"),
-            (Verdict::Checked(Check::Replaced { reply: 2, vote: 0, top: 5 }), "replaced"),
+            (
+                Verdict::Checked(Check::Stands { vote: 9, top: 9 }),
+                "stands",
+            ),
+            (
+                Verdict::Checked(Check::Unsure { vote: 1, top: 3 }),
+                "unsure",
+            ),
+            (
+                Verdict::Checked(Check::Replaced {
+                    reply: 2,
+                    vote: 0,
+                    top: 5,
+                }),
+                "replaced",
+            ),
             (Verdict::NoRoom, "noroom"),
         ];
         for (verdict, name) in names {
@@ -1965,6 +2542,293 @@ mod tests {
     }
 }
 
+fn capture_interval_features(
+    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
+    tokenizer: &ByteBpeTokenizer,
+    capture: &IntervalCapture,
+) -> Result<()> {
+    use native_interval::Arm;
+
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct OpeningRow {
+        case_id: String,
+        text: String,
+    }
+    #[derive(serde::Serialize)]
+    struct FeatureRow {
+        case_id: String,
+        #[serde(flatten)]
+        features: native_interval::Features,
+        #[serde(flatten)]
+        relation: Option<native_interval::RelationCapture>,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        scores: Option<native_interval::Scores>,
+    }
+    let protocol = DialogueProtocol::literal_roles_v2(tokenizer)
+        .map_err(|error| IntegerError::Invalid(error.to_string()))?;
+    let encoder = protocol
+        .bind(tokenizer)
+        .map_err(|error| IntegerError::Invalid(error.to_string()))?;
+    let arms: &[_] = if capture.relations {
+        &[
+            Arm::Geometry,
+            Arm::Count,
+            Arm::DirectedGeometry,
+            Arm::DirectedCount,
+            Arm::SwappedGeometry,
+        ]
+    } else {
+        &[Arm::Geometry, Arm::Count]
+    };
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    for line in io::BufReader::new(std::fs::File::open(&capture.path)?).lines() {
+        let row: OpeningRow = serde_json::from_str(&line?)?;
+        let opening = encoder
+            .encode_single_user_opening(&row.text)
+            .ok_or_else(|| {
+                IntegerError::Invalid(format!("invalid protocol-2 opening for {}", row.case_id))
+            })?;
+        for &arm in arms {
+            let (features, relation) = if arm.is_directed() {
+                let (features, relation) =
+                    native_interval::relation_features(model, &opening, tokenizer, arm)?;
+                (features, Some(relation))
+            } else {
+                (
+                    native_interval::features(model, &opening, tokenizer, arm)?,
+                    None,
+                )
+            };
+            let scores = native_interval::scores(model, &features);
+            serde_json::to_writer(
+                &mut output,
+                &FeatureRow {
+                    case_id: row.case_id.clone(),
+                    features,
+                    relation,
+                    scores,
+                },
+            )?;
+            output.write_all(b"\n")?;
+        }
+    }
+    output.flush()?;
+    Ok(())
+}
+
+fn read_supplied_interval(
+    path: &std::path::Path,
+    original: &[u32],
+) -> Result<native_interval::Span> {
+    #[derive(Deserialize)]
+    #[serde(deny_unknown_fields)]
+    struct SuppliedInterval {
+        prompt_ids: Vec<u32>,
+        start: u16,
+        end: u16,
+        ids: Vec<u32>,
+    }
+    let supplied: SuppliedInterval =
+        serde_json::from_reader(io::BufReader::new(std::fs::File::open(path)?))?;
+    if supplied.prompt_ids != original
+        || original.get(usize::from(supplied.start)..usize::from(supplied.end))
+            != Some(supplied.ids.as_slice())
+    {
+        return Err(IntegerError::Invalid(
+            "supplied interval differs from original prompt IDs".into(),
+        ));
+    }
+    Ok(native_interval::Span {
+        start: supplied.start,
+        end: supplied.end,
+    })
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct OrdinaryTerminationPrefix {
+    prefix: Vec<u32>,
+}
+
+fn capture_ordinary_termination(
+    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
+    path: &Path,
+) -> Result<()> {
+    if model.artifact_sha256() != native_whole_turn::BASE_SHA256 {
+        return Err(IntegerError::Invalid(
+            "ordinary termination key capture requires the frozen balanced artifact".into(),
+        ));
+    }
+    let input = io::BufReader::new(std::fs::File::open(path)?);
+    let mut output = io::BufWriter::new(io::stdout().lock());
+    for (ordinal, line) in input.lines().enumerate() {
+        let row: OrdinaryTerminationPrefix = serde_json::from_str(&line?)?;
+        let writer = native_copy::observe_generate(model, &row.prefix)?;
+        let features = native_termination::features(&row.prefix, &writer)?;
+        let mut digest = Sha256::new();
+        for id in &row.prefix {
+            digest.update(id.to_le_bytes());
+        }
+        serde_json::to_writer(
+            &mut output,
+            &serde_json::json!({
+                "ordinal": ordinal,
+                "prefix_len": row.prefix.len(),
+                "prefix_sha256": hex::encode(digest.finalize()),
+                "ordinary_id": writer.committed_id,
+                "geometry_keys": features.geometry_keys,
+                "ordered_keys": features.ordered_keys,
+                "read_vector": writer.read_vector,
+                "read_code": writer.read_code,
+                "recurrence_code": writer.recurrence_code,
+            }),
+        )?;
+        output.write_all(b"\n")?;
+    }
+    output.flush()?;
+    Ok(())
+}
+
+fn termination_site(
+    authorized: bool,
+    span: Option<&native_span_release::Step>,
+) -> native_termination::Site {
+    use native_span_release::{Action, Commit, Event};
+    use native_termination::Site;
+
+    if authorized
+        || span.is_some_and(|step| {
+            step.commit != Commit::Ordinary
+                || step.event == Event::NativeSpace
+                || matches!(step.action, Some(Action::Stop | Action::Continue))
+        })
+    {
+        Site::Authorized
+    } else if span.is_some_and(|step| step.event == Event::VerifiedEnd) {
+        Site::VerifiedEnd
+    } else {
+        Site::Ordinary
+    }
+}
+
+#[derive(serde::Serialize)]
+struct SpanReleaseTrace {
+    #[serde(flatten)]
+    step: native_span_release::Step,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    commit_phase: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    final_committed_id: Option<u32>,
+}
+
+impl SpanReleaseTrace {
+    fn new(step: native_span_release::Step, committed_id: u32) -> Self {
+        let superseded = step.committed_id != committed_id;
+        Self {
+            step,
+            commit_phase: superseded.then_some("before_ordinary_termination"),
+            final_committed_id: superseded.then_some(committed_id),
+        }
+    }
+}
+
+fn discrete_eos_ends_generation(
+    prediction: u32,
+    native_eos_enabled: bool,
+    text_eos_id: Option<u32>,
+) -> bool {
+    (native_eos_enabled && prediction == native_copy::EOS) || text_eos_id == Some(prediction)
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_keeps_raw_parity_running_through_native_eos() {
+    let eos = native_copy::EOS;
+    assert!(!discrete_eos_ends_generation(eos, false, None));
+    assert!(discrete_eos_ends_generation(eos, true, None));
+    assert!(discrete_eos_ends_generation(eos, false, Some(eos)));
+    assert!(!discrete_eos_ends_generation(7, true, Some(eos)));
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_keeps_explicit_control_and_copy_sites() {
+    use native_span_release::{Action, Commit, Event, Step};
+    use native_termination::Site;
+
+    let mut span = Step {
+        phase: None,
+        event: Event::VerifiedEnd,
+        second_event: None,
+        source_pos: None,
+        source_id: None,
+        ordinary_id: 7,
+        committed_id: 7,
+        commit: Commit::Ordinary,
+        action: Some(Action::Native),
+        start: None,
+        cursor: None,
+        end: None,
+        prompt_end: 15,
+    };
+    assert_eq!(termination_site(false, None), Site::Ordinary);
+    assert_eq!(termination_site(true, None), Site::Authorized);
+    assert_eq!(termination_site(false, Some(&span)), Site::VerifiedEnd);
+    span.action = Some(Action::Continue);
+    assert_eq!(termination_site(false, Some(&span)), Site::Authorized);
+    span.action = None;
+    span.event = Event::NativeSpace;
+    assert_eq!(termination_site(false, Some(&span)), Site::Authorized);
+    span.event = Event::Copy;
+    span.commit = Commit::Copy;
+    assert_eq!(termination_site(false, Some(&span)), Site::Authorized);
+    assert!(
+        serde_json::from_str::<OrdinaryTerminationPrefix>(r#"{"prefix":[0,1],"target":1}"#)
+            .is_err()
+    );
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_trace_preserves_the_span_stage_and_reports_final_eos() -> Result<()> {
+    use native_span_release::{Action, Commit, Event, Phase, Step};
+
+    let span = Step {
+        phase: Some(Phase::First),
+        event: Event::VerifiedEnd,
+        second_event: None,
+        source_pos: None,
+        source_id: None,
+        ordinary_id: 7,
+        committed_id: 7,
+        commit: Commit::Ordinary,
+        action: Some(Action::Native),
+        start: Some(4),
+        cursor: Some(6),
+        end: Some(6),
+        prompt_end: 15,
+    };
+    let original = serde_json::to_value(&span)?;
+    let mut expected = original.clone();
+    expected["commit_phase"] = "before_ordinary_termination".into();
+    expected["final_committed_id"] = native_copy::EOS.into();
+    let unchanged = Step {
+        committed_id: native_copy::EOS,
+        ..span
+    };
+    let unchanged_json = serde_json::to_value(&unchanged)?;
+    assert_eq!(
+        serde_json::to_value(SpanReleaseTrace::new(span, native_copy::EOS))?,
+        expected
+    );
+    assert_eq!(
+        serde_json::to_value(SpanReleaseTrace::new(unchanged, native_copy::EOS))?,
+        unchanged_json
+    );
+    Ok(())
+}
+
 fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     let artifact = cli
         .discrete_path
@@ -1976,10 +2840,198 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
                 .to_owned(),
         ));
     }
-    let prompt = cli.prompt_ids.as_deref().ok_or_else(|| {
-        IntegerError::Invalid("--discrete requires one-shot --prompt-ids".to_owned())
-    })?;
+    #[cfg(feature = "p1-count-serving")]
+    let profile_start = std::env::var_os("UOR_P1_TIMING")
+        .is_some()
+        .then(std::time::Instant::now);
+    #[cfg(not(feature = "p1-count-serving"))]
     let model = uor_r4_integer::discrete_d11::IntegerDiscreteModel::load(artifact)?;
+    #[cfg(feature = "p1-count-serving")]
+    let state_bytes;
+    #[cfg(feature = "p1-count-serving")]
+    let p1_bytes;
+    #[cfg(feature = "p1-count-serving")]
+    let deployment = {
+        let has_sidecar = cli.p1_path.is_some();
+        match count_deployment::load_client_artifact(artifact, has_sidecar)? {
+            count_deployment::ClientArtifactFile::Embedded {
+                model,
+                state_bytes: loaded_state,
+                expected_state_sha256,
+                identity,
+            } => {
+                state_bytes = loaded_state;
+                DiscreteCountModel::bind_embedded(
+                    model,
+                    &state_bytes,
+                    &expected_state_sha256,
+                    identity,
+                )?
+            }
+            count_deployment::ClientArtifactFile::Legacy(model) => {
+                p1_bytes = cli.p1_path.as_deref().map(std::fs::read).transpose()?;
+                DiscreteCountModel::bind_legacy(model, p1_bytes.as_deref())?
+            }
+        }
+    };
+    #[cfg(feature = "p1-count-serving")]
+    let (model, p1, p4) = (deployment.model, deployment.state, deployment.p4);
+    #[cfg(feature = "p1-count-serving")]
+    if cli.messages_path.is_some() && p4.is_none() {
+        return Err(IntegerError::Invalid(
+            "--messages requires an embedded P4 deployment".into(),
+        ));
+    }
+    if let Some(path) = &cli.ordinary_termination_capture {
+        #[cfg(feature = "p1-count-serving")]
+        if p1.is_some() || p4.is_some() {
+            return Err(IntegerError::Invalid(
+                "ordinary termination capture requires the frozen geometric writer".into(),
+            ));
+        }
+        return capture_ordinary_termination(&model, path);
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if cli.authenticated_copy && (p1.is_some() || p4.is_some()) {
+        return Err(IntegerError::Invalid(
+            "--authenticated-copy requires the native occurrence writer".into(),
+        ));
+    }
+    #[cfg(feature = "p1-count-serving")]
+    let lexical = if let Some(path) = &cli.p4_lexical {
+        let engine = p4.as_ref().ok_or_else(|| {
+            IntegerError::Invalid("--p4-lexical requires an embedded P4 deployment".into())
+        })?;
+        Some(uor_r4_integer::ordinary_p4::load_lexical(path, &engine.inner)?)
+    } else {
+        None
+    };
+    #[cfg(feature = "p1-count-serving")]
+    let p4_source = if let Some(path) = &cli.p4_source_gate {
+        let p4_state_sha256 = p4
+            .as_ref()
+            .and_then(|engine| engine.inner.state_sha256())
+            .ok_or_else(|| {
+                IntegerError::Invalid("--p4-source-gate requires an embedded P4 deployment".into())
+            })?;
+        let mut bytes = Vec::with_capacity(S4_SOURCE_GATE_BYTES + 1);
+        std::fs::File::open(path)?
+            .take((S4_SOURCE_GATE_BYTES + 1) as u64)
+            .read_to_end(&mut bytes)?;
+        let gate = S4SourceGate::from_bytes(&bytes, p4_state_sha256)
+            .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        let mode = cli.p4_source_mode.unwrap_or(S4SourceMode::Active);
+        Some((gate, mode, hex::encode(Sha256::digest(&bytes))))
+    } else {
+        None
+    };
+    #[cfg(feature = "p1-count-serving")]
+    if cli.p1_trace && p1.is_none() && p4.is_none() {
+        return Err(IntegerError::Invalid(
+            "--p1-trace requires count or P4 state".into(),
+        ));
+    }
+    #[cfg(feature = "p1-count-serving")]
+    let profile_start = profile_start.filter(|_| p1.is_some() || p4.is_some());
+    if let Some(rows) = &cli.interval_features {
+        let path = cli.tokenizer_path.as_deref().ok_or_else(|| {
+            IntegerError::Invalid("interval feature capture requires a tokenizer".into())
+        })?;
+        let (tokenizer, _) = load_discrete_tokenizer(&model, path)?;
+        return capture_interval_features(&model, &tokenizer, rows);
+    }
+    let interval = native_interval::identity(&model);
+    let termination_identity = native_termination::identity(&model);
+    let use_interval = interval.is_some() || cli.interval_supplied_source.is_some();
+    if use_interval {
+        if cli.protocol != 2
+            || cli.say.is_none()
+            || cli.tokenizer_path.is_none()
+            || cli.authenticated_copy
+            || cli.verified_span_release_path.is_some()
+            || cli.word_ending
+            || (cli.interval_supplied_source.is_some()
+                && (cli.read_mode != ReadMode::Enabled || cli.no_native_occurrence))
+        {
+            return Err(IntegerError::Invalid(
+                "interval artifacts require their protocol-2 user opening and ordinary writer"
+                    .into(),
+            ));
+        }
+        if interval.is_none()
+            && model.artifact_sha256() != native_whole_turn::BASE_SHA256
+            && !termination_identity
+                .as_ref()
+                .is_some_and(|bound| bound.base_sha256 == native_whole_turn::BASE_SHA256)
+        {
+            return Err(IntegerError::Invalid(
+                "supplied interval control requires the pinned balanced base".into(),
+            ));
+        }
+    } else if cli.interval_supplied_stop {
+        return Err(IntegerError::Invalid(
+            "--interval-supplied-stop requires an interval artifact".into(),
+        ));
+    }
+    let whole_turn_copy = cli.authenticated_copy && native_whole_turn::identity(&model).is_some();
+    let mut user_opening = None;
+    let mut text_mode = None;
+    let encoded;
+    let prompt = if let (Some(messages), Some(path)) = (&cli.messages_path, &cli.tokenizer_path) {
+        let (tokenizer, digest) = load_discrete_tokenizer(&model, path)?;
+        let protocol = DialogueProtocol::literal_roles_v2(&tokenizer)
+            .map_err(|error| IntegerError::Invalid(error.to_string()))?;
+        let encoder = protocol
+            .bind(&tokenizer)
+            .map_err(|error| IntegerError::Invalid(error.to_string()))?;
+        let mut bytes = Vec::new();
+        std::fs::File::open(messages)?
+            .take((MAX_CHAT_SCRIPT_BYTES + 1) as u64)
+            .read_to_end(&mut bytes)?;
+        encoded = encode_discrete_messages(&bytes, &encoder, &protocol)?;
+        text_mode = Some((tokenizer, protocol, digest));
+        encoded.as_slice()
+    } else if let (Some(text), Some(path)) = (&cli.say, &cli.tokenizer_path) {
+        let (tokenizer, digest) = load_discrete_tokenizer(&model, path)?;
+        let protocol = DialogueProtocol::literal_roles_version(&tokenizer, cli.protocol)
+            .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        let encoder = protocol
+            .bind(&tokenizer)
+            .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        let prompt = if use_interval || whole_turn_copy || cli.verified_span_release_path.is_some()
+        {
+            user_opening = encoder.encode_single_user_opening(text);
+            user_opening
+                .as_ref()
+                .ok_or_else(|| {
+                    IntegerError::Invalid(
+                        "source reading requires a plain protocol-2 user message".into(),
+                    )
+                })?
+                .tokens()
+        } else {
+            encoded = encoder
+                .encode_assistant_prefix(&[Message {
+                    role: "user",
+                    content: text,
+                }])
+                .tokens;
+            encoded.as_slice()
+        };
+        text_mode = Some((tokenizer, protocol, digest));
+        prompt
+    } else {
+        cli.prompt_ids
+            .as_deref()
+            .ok_or_else(|| IntegerError::Invalid("missing discrete prompt".into()))?
+    };
+    #[cfg(feature = "p1-count-serving")]
+    let context_limit = if p4.is_some() {
+        P4_MAX_CONTEXT
+    } else {
+        model.shape().context as usize
+    };
+    #[cfg(not(feature = "p1-count-serving"))]
     let context_limit = model.shape().context as usize;
     if prompt.len() > context_limit {
         return Err(IntegerError::Invalid(format!(
@@ -1994,26 +3046,627 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         )));
     }
 
+    use uor_r4_integer::discrete_d11::{ExactCopyState, ROLE_COPY_STOPS};
+    let role_carrier = model.is_role_copy_carrier();
+    let has_native_occurrence = model.native_occurrence_identity().is_some();
+    #[cfg(feature = "p1-count-serving")]
+    let alternate_count_writer = p1.is_some() || p4.is_some();
+    #[cfg(not(feature = "p1-count-serving"))]
+    let alternate_count_writer = false;
+    let native_occurrence_writer = has_native_occurrence
+        && !alternate_count_writer
+        && !role_carrier
+        && cli.role_replay.is_none()
+        && model.active_s2().is_none()
+        && model.count_mixer().is_none()
+        && !cli.word_ending;
+    let use_termination = cli.ordinary_termination != native_termination::Mode::Off;
+    if use_termination && (termination_identity.is_none() || cli.protocol != 2) {
+        return Err(IntegerError::Invalid(
+            "ordinary termination requires a packed state and protocol 2".into(),
+        ));
+    }
+    if termination_identity.is_some()
+        && text_mode
+            .as_ref()
+            .is_some_and(|(_, protocol, _)| protocol.eos_id != native_copy::EOS)
+    {
+        return Err(IntegerError::Invalid(
+            "ordinary termination text protocol has a different EOS identity".into(),
+        ));
+    }
+    let observe_termination = use_termination || cli.ordinary_termination_trace;
+    if observe_termination
+        && (!native_occurrence_writer || !native_termination::allows_capture(&model))
+    {
+        return Err(IntegerError::Invalid(
+            "ordinary termination requires its frozen native occurrence writer".into(),
+        ));
+    }
+    if (cli.native_occurrence_trace || cli.no_native_occurrence || cli.native_period_release)
+        && !native_occurrence_writer
+    {
+        return Err(IntegerError::Invalid(
+            "native occurrence diagnostics require the native occurrence writer".into(),
+        ));
+    }
+    let native_no_read = cli.no_native_occurrence || use_interval;
+    let native_eos_enabled = native_no_read
+        || cli.authenticated_copy
+        || cli.word_ending
+        || use_termination
+        || alternate_count_writer;
+    let text_eos_id = text_mode.as_ref().map(|(_, protocol, _)| protocol.eos_id);
+    let mut occurrence_writer = if native_no_read {
+        Some(native_copy::Session::without_occurrence(&model)?)
+    } else if let Some(opening) = user_opening.as_ref().filter(|_| whole_turn_copy) {
+        Some(native_copy::Session::for_user_opening(&model, opening)?)
+    } else if cli.authenticated_copy {
+        Some(native_copy::Session::new(&model)?)
+    } else if observe_termination {
+        Some(native_copy::Session::generate_only(&model)?)
+    } else {
+        None
+    };
+    let period_release = cli
+        .native_period_release
+        .then(|| native_source_choice::OrdinaryPeriodRelease::new(&model))
+        .transpose()?;
+    let mut interval_selection = None;
+    let mut supplied_interval = None;
+    let mut interval_leading_space = false;
+    let mut span_release = if use_interval {
+        let (tokenizer, _, _) = text_mode.as_ref().ok_or_else(|| {
+            IntegerError::Invalid("interval serving requires a bound tokenizer".into())
+        })?;
+        let opening = user_opening.as_ref().ok_or_else(|| {
+            IntegerError::Invalid("interval serving requires a serialized user opening".into())
+        })?;
+        let chosen = if let Some(path) = &cli.interval_supplied_source {
+            supplied_interval = Some(read_supplied_interval(path, opening.tokens())?);
+            supplied_interval
+        } else if cli.read_mode == ReadMode::Enabled && !cli.no_native_occurrence {
+            let selected = native_interval::select(&model, opening, tokenizer)?;
+            interval_selection = Some(selected);
+            selected.span
+        } else {
+            None
+        };
+        chosen
+            .map(|span| {
+                interval_leading_space = native_interval::leading_space(opening, tokenizer, span);
+                native_span_release::Session::for_interval(
+                    opening,
+                    span,
+                    interval_leading_space,
+                    cli.interval_supplied_stop,
+                )
+            })
+            .transpose()?
+    } else if let Some(path) = &cli.verified_span_release_path {
+        let opening = user_opening.as_ref().ok_or_else(|| {
+            IntegerError::Invalid(
+                "--verified-span-release requires a serialized user opening".into(),
+            )
+        })?;
+        let request = serde_json::from_reader(io::BufReader::new(std::fs::File::open(path)?))?;
+        Some(native_span_release::Session::new(opening, &request)?)
+    } else {
+        None
+    };
+    let mut span_release_steps = if use_interval {
+        Vec::with_capacity(cli.max_tokens)
+    } else {
+        Vec::new()
+    };
+    let mut release_read = None;
+    let mut authenticated_steps = Vec::new();
+    let mut occurrence_steps = Vec::new();
+    let mut termination_steps = Vec::new();
+    let mut word_ending = cli
+        .word_ending
+        .then(|| native_word_ending::Session::new(&model, prompt, cli.word_ending_source))
+        .transpose()?;
+    let mut ending_steps = Vec::new();
+    if role_carrier && text_mode.is_some() && cli.protocol != 2 {
+        return Err(IntegerError::Invalid(
+            "role-copy text uses literal dialogue protocol 2".into(),
+        ));
+    }
+    let role_framing = model
+        .ordered_role_framing()
+        .or_else(|| model.requested_role_framing());
+    if let (Some(framing), Some((tokenizer, _, _))) = (role_framing, &text_mode) {
+        if *framing != uor_r4_integer::ordered_role::RoleFraming::from_tokenizer(tokenizer)? {
+            return Err(IntegerError::Invalid(
+                "role artifact does not bind the tokenizer protocol 2 framing".into(),
+            ));
+        }
+    }
+    let read_enabled = cli.read_mode == ReadMode::Enabled;
+    if read_enabled
+        && model.pair_rank_bindings().is_some()
+        && !matches!(cli.role_replay, Some(RoleReplay::Detached))
+    {
+        return Err(IntegerError::Invalid(
+            "pair-rank carrier requires --role-replay full-detached".into(),
+        ));
+    }
+    let (paired, role_trace) = match cli.role_replay {
+        Some(RoleReplay::Frozen(arm)) => {
+            let (decision, trace) = model.requested_role_replay(prompt, arm)?;
+            (Some(decision), Some(trace))
+        }
+        Some(RoleReplay::Detached) => {
+            let (tokenizer, _, _) = text_mode.as_ref().ok_or_else(|| {
+                IntegerError::Invalid("detached role replay requires a bound tokenizer".into())
+            })?;
+            let sites = DetachedWordSites::from_tokenizer(tokenizer)?;
+            let (decision, trace) =
+                model.requested_detached_pair_replay(prompt, &sites, cli.pair_replay)?;
+            (Some(decision), Some(trace))
+        }
+        None => (model.paired_copy_decision(prompt, read_enabled)?, None),
+    };
+    let choice = match &paired {
+        Some(decision) => Some(decision.choice),
+        None => model.role_choice(prompt, read_enabled)?,
+    };
+    let mut cursor = ExactCopyState::new(choice.and_then(|c| c.source), prompt.len() as u32);
+    let mut copy_steps = Vec::new();
     let mut context = prompt.to_vec();
-    let mut generated_ids = Vec::with_capacity(cli.max_tokens);
-    for _ in 0..cli.max_tokens {
-        let prediction = model.evaluate_prefix(&context)?.prediction;
+    let decode_tokens = cli.pair_replay.project.map_or(cli.max_tokens, |_| 0);
+    let mut generated_ids = Vec::with_capacity(decode_tokens);
+    let mut stopped_on_eos = false;
+    let mut count_masses = Vec::new();
+    #[cfg(feature = "p1-count-serving")]
+    let mut p1_steps = Vec::new();
+    #[cfg(feature = "p1-count-serving")]
+    let mut p4_steps = Vec::new();
+    #[cfg(feature = "p1-count-serving")]
+    let mut p4_session = if let Some(_engine) = &p4 {
+        let mut s = P4Session::new();
+        let prompt_u16: Vec<u16> = prompt
+            .iter()
+            .map(|&id| {
+                u16::try_from(id)
+                    .map_err(|e| IntegerError::Invalid(format!("invalid P4 token id: {e}")))
+            })
+            .collect::<Result<Vec<u16>>>()?;
+        s.sync_prompt(&prompt_u16)
+            .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        Some(s)
+    } else {
+        None
+    };
+    let mut s2_steps = Vec::new();
+    #[cfg(feature = "p1-count-serving")]
+    let decode_start = profile_start.map(|_| std::time::Instant::now());
+    for _ in 0..decode_tokens {
+        #[cfg(feature = "p1-count-serving")]
+        let p4_winner = if let (Some(engine), Some(session)) = (&p4, &mut p4_session) {
+            let (committed, observation) = uor_r4_integer::ordinary_p4::step(
+                session,
+                &model,
+                &engine.inner,
+                read_enabled,
+                cli.p1_trace,
+                p4_source.as_ref().map(|(gate, mode, _)| (gate, *mode)),
+                lexical.as_ref().map(|(head, _)| head),
+            )?;
+            if let Some(step_record) = observation {
+                p4_steps.push(step_record);
+            }
+            Some(u32::from(committed))
+        } else {
+            None
+        };
+        #[cfg(not(feature = "p1-count-serving"))]
+        let p4_winner: Option<u32> = None;
+        #[cfg(feature = "p1-count-serving")]
+        let p1_winner = if p4_winner.is_some() {
+            p4_winner
+        } else if let Some(engine) = &p1 {
+            let (id, observation) = engine.next(&context, read_enabled, cli.p1_trace)?;
+            if let Some(step) = observation {
+                p1_steps.push(step);
+            }
+            Some(id)
+        } else {
+            None
+        };
+        #[cfg(not(feature = "p1-count-serving"))]
+        let p1_winner: Option<u32> = p4_winner;
+        let mut occurrence_event = None;
+        let ordinary = if let Some(session) = &mut word_ending {
+            let event = session.step(&context)?;
+            let committed_id = event.writer.committed_id;
+            ending_steps.push(event);
+            committed_id
+        } else if let Some(session) = &mut occurrence_writer {
+            let (event, span_step) = session.step_with_commit(&context, |event| {
+                let before_release = event.committed_id;
+                if let Some(release) = &period_release {
+                    if let Some(read) = release.apply(prompt, &authenticated_steps, event) {
+                        release_read = Some(read);
+                    }
+                }
+                let authorized = event.copied || event.committed_id != before_release;
+                let span_step = span_release
+                    .as_mut()
+                    .map(|span| span.step(event.committed_id))
+                    .transpose()?;
+                if let Some(step) = &span_step {
+                    event.committed_id = step.committed_id;
+                    if step.commit != native_span_release::Commit::Ordinary {
+                        // The occurrence read is still observed. Only the
+                        // actual native authenticated commit can prime period release.
+                        event.copied = false;
+                    }
+                }
+                if observe_termination {
+                    let site = termination_site(authorized, span_step.as_ref());
+                    let decision = native_termination::observe(
+                        &model,
+                        &context,
+                        event,
+                        cli.ordinary_termination,
+                        site,
+                    )?;
+                    if cli.ordinary_termination_trace {
+                        let mut trace = serde_json::to_value(decision)?;
+                        trace["assistant_offset"] = generated_ids.len().into();
+                        trace["prefix_start"] =
+                            (prompt.len() + generated_ids.len() - context.len()).into();
+                        trace["prefix_len"] = context.len().into();
+                        trace["writer"] = serde_json::to_value(&*event)?;
+                        termination_steps.push(trace);
+                    }
+                }
+                Ok(span_step)
+            })?;
+            if let Some(step) =
+                span_step.filter(|_| cli.native_occurrence_trace || use_interval || use_termination)
+            {
+                span_release_steps.push(SpanReleaseTrace::new(step, event.committed_id));
+            }
+            let committed_id = event.committed_id;
+            occurrence_event = Some(event);
+            committed_id
+        } else if let Some(id) = p1_winner {
+            id
+        } else if let Some(table) = model.active_s2() {
+            let read = table.predict_expert(&context)?;
+            let best = read.top8[0];
+            count_masses.push(best.mass);
+            s2_steps.push(serde_json::json!({
+                "order":read.order,
+                "key_hex":read.matched_key.map(|key| format!("{key:032x}")),
+                "reads":read.reads().iter().map(|r| [u32::from(r.token),r.count]).collect::<Vec<_>>(),
+                "top8":read.top8.iter().map(|r| [u64::from(r.token),r.mass]).collect::<Vec<_>>(),
+            }));
+            u32::from(best.token)
+        } else {
+            model.evaluate_prefix(&context)?.prediction
+        };
+        if let Some(mixer) = model.count_mixer() {
+            // evaluate_prefix validates the full context before selecting the count winner.
+            count_masses.push(mixer.mass_q32_for_prefix(&context, ordinary as u16));
+        }
+        let prediction = if role_carrier {
+            // Cursor addresses stay relative to the captured prompt even when the decode window slides.
+            let step = cursor
+                .write(prompt, ordinary, ROLE_COPY_STOPS)?
+                .finish_with_eos(true, 1);
+            cursor = step.state;
+            copy_steps.push(step.words());
+            step.emitted
+        } else {
+            ordinary
+        };
+        if cli.native_occurrence_trace {
+            let observation;
+            let event = if let Some(event) = &occurrence_event {
+                event
+            } else {
+                observation = native_copy::observe_generate(&model, &context)?;
+                &observation
+            };
+            if event.committed_id != prediction {
+                return Err(IntegerError::Invalid(
+                    "native occurrence trace differs from the committed token".into(),
+                ));
+            }
+            let probe = if whole_turn_copy {
+                native_whole_turn::probe(
+                    &model,
+                    user_opening.as_ref().filter(|_| generated_ids.is_empty()),
+                )?
+            } else {
+                native_copy::observe_opening(&model, &context, !native_no_read)?
+            };
+            let mut step = serde_json::to_value(event)?;
+            step["framing"] = if probe.parsed_start.is_none() {
+                "rejected"
+            } else {
+                "parsed"
+            }
+            .into();
+            step["parsed_start"] = serde_json::to_value(probe.parsed_start)?;
+            step["parsed_end"] = serde_json::to_value(probe.parsed_end)?;
+            step["decision"] = serde_json::to_value(probe.decision)?;
+            step["best_score"] = serde_json::to_value(probe.best_score)?;
+            step["best_ties"] = probe.best_ties.into();
+            step["no_read_score"] = probe.no_read_score.into();
+            step["prefix_start"] = (prompt.len() + generated_ids.len() - context.len()).into();
+            step["prefix_len"] = context.len().into();
+            step["previous_id"] = serde_json::to_value(context.last())?;
+            step["source_pos"] = serde_json::to_value(event.read_pos)?;
+            step["claimed_id"] = step["source_id"].take();
+            step["source_id"] =
+                serde_json::to_value(event.read_pos.and_then(|p| context.get(usize::from(p))))?;
+            occurrence_steps.push(step);
+        }
+        if cli.authenticated_copy {
+            authenticated_steps.extend(occurrence_event);
+        }
         generated_ids.push(prediction);
+        if discrete_eos_ends_generation(prediction, native_eos_enabled, text_eos_id) {
+            stopped_on_eos = true;
+            break;
+        }
+        if prediction == native_copy::EOS && occurrence_writer.is_some() {
+            // A generate-only observer can trace the legacy raw-ID emitter,
+            // whose causal window includes EOS like any other ID.
+            occurrence_writer = Some(native_copy::Session::generate_only(&model)?);
+        }
         if context.len() == context_limit {
             context.remove(0);
         }
         context.push(prediction);
+        #[cfg(feature = "p1-count-serving")]
+        if let Some(session) = &mut p4_session {
+            let tok_u16 = u16::try_from(prediction).map_err(|e| {
+                IntegerError::Invalid(format!("invalid P4 generated token id: {e}"))
+            })?;
+            session
+                .observe_generated(tok_u16)
+                .map_err(|e| IntegerError::Invalid(e.to_string()))?;
+        }
     }
-    let record = serde_json::json!({
+    #[cfg(feature = "p1-count-serving")]
+    if let (Some(open), Some(decode)) = (profile_start, decode_start) {
+        let decode_ns = decode.elapsed().as_nanos();
+        eprintln!(
+            "{}",
+            serde_json::json!({
+                "schema":"uor-r4.p1-client-timing/1",
+                "open_and_prefill_ns":decode.duration_since(open).as_nanos(),
+                "decode_ns":decode_ns,"tokens":generated_ids.len(),"traced":cli.p1_trace
+            })
+        );
+    }
+    let mut record = serde_json::json!({
         "schema": "uor-r4.uor-chat-discrete-parity/1",
         "artifact": artifact,
         "artifact_sha256": model.artifact_sha256(),
-        "model_schema": uor_r4_integer::discrete_d11::DISCRETE_SCHEMA,
+        "model_schema": model.artifact_schema(),
         "context": context_limit,
         "decoding": "greedy IntegerDiscreteModel::evaluate_prefix",
         "prompt_ids": prompt,
         "generated_ids": generated_ids,
     });
+    if cli.authenticated_copy {
+        record["decoding"] = native_copy::SCHEMA.into();
+        record["authenticated_copy_steps"] = serde_json::to_value(authenticated_steps)?;
+    }
+    if cli.native_period_release {
+        record["decoding"] = "authenticated opening with native period release".into();
+        record["native_period_release"] = serde_json::to_value(release_read)?;
+    }
+    if cli.verified_span_release_path.is_some() {
+        record["decoding"] = native_span_release::SCHEMA.into();
+        record["verified_span_release"] = serde_json::json!({
+            "schema": native_span_release::SCHEMA,
+            "trace": cli.native_occurrence_trace || use_termination,
+            "steps": span_release_steps,
+        });
+    }
+    if native_no_read {
+        record["decoding"] = "greedy native occurrence disabled; frozen marker and trunk".into();
+    }
+    if use_interval {
+        record["decoding"] = if interval
+            .as_ref()
+            .is_some_and(|identity| identity.arm.is_directed())
+        {
+            native_interval::DIRECTED_SCHEMA
+        } else {
+            native_interval::SCHEMA
+        }
+        .into();
+        let leading_space_reached = interval_leading_space
+            .then(|| span_release_steps.first())
+            .flatten()
+            .map(|trace| trace.step.event == native_span_release::Event::NativeSpace);
+        record["native_interval"] = serde_json::json!({
+            "identity": interval,
+            "selection": interval_selection,
+            "supplied_source": supplied_interval,
+            "leading_space": interval_leading_space,
+            "leading_space_reached": leading_space_reached,
+            "supplied_stop": cli.interval_supplied_stop,
+            "steps": span_release_steps,
+        });
+    }
+    if cli.native_occurrence_trace {
+        record["native_occurrence_steps"] = serde_json::to_value(occurrence_steps)?;
+    }
+    if termination_identity.is_some() || cli.ordinary_termination_trace {
+        record["ordinary_termination"] = serde_json::json!({
+            "identity": termination_identity,
+            "mode": cli.ordinary_termination,
+            "steps": termination_steps,
+        });
+        if use_termination {
+            record["decoding"] = native_termination::SCHEMA.into();
+        }
+        record["stop"] = if stopped_on_eos { "eos" } else { "max_tokens" }.into();
+    }
+    if let Some(session) = word_ending {
+        record["decoding"] = native_word_ending::DECODING.into();
+        record["word_ending"] = serde_json::json!({
+            "identity": native_word_ending::identity(&model),
+            "score": session.score(),
+            "terminal": session.terminal(),
+            "steps": ending_steps,
+        });
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if let Some(engine) = &p4 {
+        record["decoding"] =
+            "greedy P4 S0-S6 integer runtime (UORKNC03 + S3 + S2-skip + CausalSessionCache + S4 + S6)"
+                .into();
+        record["p4_sha256"] = engine.artifact_sha256.as_str().into();
+        if let Some(identity) = &deployment.identity {
+            record["artifact_sha256"] = identity.artifact_sha256.as_str().into();
+            record["model_schema"] = COUNT_SCHEMA_P4.into();
+            record["p4_state_sha256"] = engine.artifact_sha256.as_str().into();
+            record["p4_trunk_sha256"] = model.artifact_sha256().into();
+        }
+        if cli.p1_trace {
+            record["p4_steps"] = p4_steps.into();
+            record["p4_components"] = engine.component_digests.clone();
+        }
+        if let Some((head, digest)) = &lexical {
+            record["decoding"] = "greedy P4 with signed native lexical ranking".into();
+            record["p4_lexical_sha256"] = digest.as_str().into();
+            record["p4_lexical_addressing"] = head.ordinary_addressing_name().into();
+        }
+        if let Some((gate, mode, digest)) = &p4_source {
+            record["p4_source_gate"] = serde_json::json!({
+                "sha256": digest,
+                "p4_state_sha256": hex::encode(gate.p4_state_sha256()),
+                "train_sha256": hex::encode(gate.train_sha256()),
+                "mode": mode.as_str(),
+            });
+        }
+        record["read_enabled"] = read_enabled.into();
+    }
+    #[cfg(feature = "p1-count-serving")]
+    if let Some(engine) = &p1 {
+        record["decoding"] = "greedy complete count and fitted native A1 mixture".into();
+        record["p1_sha256"] = engine.artifact_sha256.as_str().into();
+        if let Some(identity) = &deployment.identity {
+            record["artifact_sha256"] = identity.artifact_sha256.as_str().into();
+            record["model_schema"] = COUNT_SCHEMA.into();
+            record["p1_state_sha256"] = engine.artifact_sha256.as_str().into();
+            record["p1_trunk_sha256"] = model.artifact_sha256().into();
+        }
+        if cli.p1_trace {
+            record["p1_steps"] = p1_steps.into();
+            record["p1_components"] = engine.component_digests();
+        }
+        record["read_enabled"] = read_enabled.into();
+    }
+    if let Some(choice) = choice {
+        record["decoding"] =
+            "role-only selector, WordStart, continuation and exact-copy EOS".into();
+        record["read_enabled"] = (cli.read_mode == ReadMode::Enabled).into();
+        record["selected"] = serde_json::to_value(choice)?;
+        record["copy_step_words"] = serde_json::to_value(copy_steps)?;
+    }
+    if let Some(decision) = paired {
+        record["decoding"] =
+            "paired role, assertion-local value agreement and exact-copy EOS".into();
+        record["paired"] = serde_json::to_value(decision)?;
+    }
+    if let Some(trace) = role_trace {
+        record["role_replay"] = serde_json::to_value(trace)?;
+    }
+    if let Some(arm) = model.contextual_source_arm() {
+        record["decoding"] =
+            "frozen D21 role binding, contextual source agreement and exact-copy EOS".into();
+        record["contextual_source_arm"] = serde_json::to_value(arm)?;
+    } else if cli.contextual_source_trace {
+        return Err(IntegerError::Invalid(
+            "--contextual-source-trace requires a contextual source artifact".into(),
+        ));
+    }
+    if let Some(bindings) = model.pair_rank_bindings() {
+        record["decoding"] =
+            "full-detached roles, signed pair rank, assertion agreement and exact-copy EOS".into();
+        record["pair_rank_bindings"] = serde_json::to_value(bindings)?;
+        record["pair_rank_orientation"] = serde_json::to_value(cli.pair_replay.orientation)?;
+    }
+    if let Some(geometry) = cli.pair_replay.project {
+        record["pair_rank_project"] = serde_json::to_value(geometry)?;
+    }
+    if cli.contextual_source_trace {
+        let mut traces = Vec::new();
+        if read_enabled {
+            use uor_r4_integer::paired_role::RoleSpan;
+            let roles = model.paired_roles_diagnostic(prompt, 0..prompt.len(), false)?;
+            if let Some(query) = roles.requested {
+                let (_, witnesses) = model.paired_copy_witness(prompt, roles, None)?;
+                for witness in witnesses {
+                    let [start, end] = witness.fact_span;
+                    let (selection, candidates) =
+                        model.contextual_source_trace(prompt, RoleSpan { start, end }, query)?;
+                    traces.push(serde_json::json!({
+                        "witness": witness,
+                        "query": query,
+                        "selection": selection,
+                        "candidates": candidates,
+                    }));
+                }
+            }
+        }
+        record["contextual_source_trace"] = serde_json::Value::Array(traces);
+    }
+    if cli.ordered_role_trace {
+        let region = 0..prompt.len();
+        let candidates = model.ordered_role_trace(prompt, region.clone())?;
+        let assertions = if read_enabled {
+            let roles = model.paired_roles_diagnostic(prompt, region, false)?;
+            model.paired_copy_witness(prompt, roles, None)?.1
+        } else {
+            Vec::new()
+        };
+        record["ordered_role_trace"] = serde_json::json!({
+            "eligibility": "full_prefix",
+            "candidates": candidates,
+            "assertions": assertions,
+        });
+    }
+    if model.active_s2().is_some() {
+        record["decoding"] = "greedy retained S2 suffix expert".into();
+        record["s2_steps"] = serde_json::to_value(s2_steps)?;
+        record["generated_mass_q32"] = serde_json::to_value(&count_masses)?;
+    }
+    if let Some(mixer) = model.count_mixer() {
+        record["decoding"] = "greedy full-support count mixer".into();
+        if mixer.context_order() > 1 {
+            record["context_order"] = mixer.context_order().into();
+            record["context_weights"] = serde_json::to_value(mixer.context_weights())?;
+        } else {
+            record["conditional_weight_of_256"] = mixer.conditional_weight().into();
+        }
+        record["generated_mass_q32"] = serde_json::to_value(count_masses)?;
+    }
+    if let Some((tokenizer, protocol, digest)) = text_mode {
+        let visible = generated_ids.strip_suffix(&[protocol.eos_id]);
+        record["schema"] = "uor-r4.uor-chat-discrete-text/1".into();
+        record["stop"] = if visible.is_some() {
+            "eos"
+        } else {
+            "max_tokens"
+        }
+        .into();
+        record["text"] = tokenizer.decode(visible.unwrap_or(&generated_ids)).into();
+        record["tokenizer_sha256"] = digest.into();
+        record["protocol"] = protocol.schema.into();
+    }
     println!("{}", serde_json::to_string_pretty(&record)?);
     Ok(())
 }
@@ -2250,7 +3903,10 @@ fn place_line(chat: &StackChat<'_>, reply: &StackReply) -> String {
         },
         None => "-".to_owned(),
     };
-    let open = places.iter().filter(|(_, offered)| offered.is_some()).count();
+    let open = places
+        .iter()
+        .filter(|(_, offered)| offered.is_some())
+        .count();
     format!(
         "{ANSI_MAGENTA_BOLD}[place]{ANSI_RESET} first: held={} offered={} token={token:?}; open: {open} of {}",
         name(held),
@@ -2312,7 +3968,10 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
     #[cfg_attr(target_arch = "wasm32", allow(unused_mut))]
     let mut model = IntegerStackModel::load(artifact)?;
     let tokenizer_bytes = std::fs::read(tokenizer_path)?;
-    model.require_tokenizer_sha256(&hex::encode(Sha256::digest(&tokenizer_bytes)))?;
+    // The measured digest of the tokenizer file this process read, reported in
+    // the parity record so a harness can match it across hosts (#2867).
+    let tokenizer_file_sha256 = hex::encode(Sha256::digest(&tokenizer_bytes));
+    model.require_tokenizer_sha256(&tokenizer_file_sha256)?;
     #[cfg(not(target_arch = "wasm32"))]
     model.set_threads(cli.threads)?;
     #[cfg(target_arch = "wasm32")]
@@ -2352,7 +4011,9 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
             let asks: uor_r4_integer::place_asks::PlaceAsks = std::fs::read_to_string(path)
                 .map_err(|e| e.to_string())
                 .and_then(|text| serde_json::from_str(&text).map_err(|e| e.to_string()))
-                .map_err(|e| StackCliError::Usage(format!("--place-asks {}: {e}", path.display())))?;
+                .map_err(|e| {
+                    StackCliError::Usage(format!("--place-asks {}: {e}", path.display()))
+                })?;
             asks_counted_on = Some((asks.vocab, asks.tokens_sha256.clone()));
             let speak = speak.unwrap_or(true);
             model
@@ -2364,7 +4025,9 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
             );
         }
         (None, Some(_)) => {
-            return Err(StackCliError::Usage("--place-speak needs --place-asks".into()));
+            return Err(StackCliError::Usage(
+                "--place-speak needs --place-asks".into(),
+            ));
         }
         (None, None) => {}
     }
@@ -2434,10 +4097,6 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
         return serve_loopback(config).map_err(|error| StackCliError::Usage(error.to_string()));
     }
     let mut chat = StackChat::from_tokenizer_path(&model, tokenizer_path, cli.protocol)?;
-    if cli.context_slide {
-        chat.set_context_slide(true)
-            .map_err(|error| StackCliError::Usage(format!("--context-slide: {error}")))?;
-    }
     // Serve again (claude-363): a reply whose found place no row was offered starts over from it.
     let serve_again = cli.place_serve_again == Some(true);
     chat.set_serve_again(serve_again);
@@ -2447,7 +4106,8 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
     // The pair experts (claude-367): set on the chat, which checks every text reply with them.
     let pair_identity = match cli.pair_experts.as_deref() {
         Some(path) => {
-            let refused = |e: String| StackCliError::Usage(format!("--pair-experts {}: {e}", path.display()));
+            let refused =
+                |e: String| StackCliError::Usage(format!("--pair-experts {}: {e}", path.display()));
             let table = std::fs::read(path)
                 .map_err(|e| e.to_string())
                 .and_then(|bytes| PairExperts::from_bytes(&bytes))
@@ -2466,10 +4126,18 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
             let tag = hex::decode(asks_tokens)
                 .ok()
                 .and_then(|bytes| <[u8; 32]>::try_from(bytes).ok())
-                .ok_or_else(|| refused(format!("the asks name their tokens as {asks_tokens}, not a SHA-256")))?;
+                .ok_or_else(|| {
+                    refused(format!(
+                        "the asks name their tokens as {asks_tokens}, not a SHA-256"
+                    ))
+                })?;
             table.expect(*asks_vocab, &tag).map_err(refused)?;
-            let (Some(cap), Some(keep), Some(floor)) = (cli.pair_cap, cli.pair_keep, cli.pair_floor) else {
-                return Err(refused("needs --pair-cap, --pair-keep and --pair-floor".into()));
+            let (Some(cap), Some(keep), Some(floor)) =
+                (cli.pair_cap, cli.pair_keep, cli.pair_floor)
+            else {
+                return Err(refused(
+                    "needs --pair-cap, --pair-keep and --pair-floor".into(),
+                ));
             };
             let setting = Setting {
                 cap,
@@ -2478,7 +4146,8 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
                 floor,
             };
             let sha256 = table.sha256();
-            chat.set_pair_experts(Some((table, setting))).map_err(refused)?;
+            chat.set_pair_experts(Some((table, setting)))
+                .map_err(refused)?;
             Some((sha256, setting))
         }
         None => None,
@@ -2504,11 +4173,6 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
             }
         }
         let mut session = model.session();
-        if cli.context_slide {
-            session
-                .set_context_slide(true)
-                .map_err(|error| StackCliError::Usage(format!("--context-slide: {error}")))?;
-        }
         if let Some(restore_path) = cli.restore_session.as_deref() {
             let raw = std::fs::read(restore_path)?;
             let parsed =
@@ -2542,6 +4206,7 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
             "artifact": artifact,
             "artifact_sha256": model.artifact_sha256(),
             "tokenizer": tokenizer_path,
+            "tokenizer_sha256": tokenizer_file_sha256,
             "content_readout": content_readout_identity.as_ref().map(|(path, _)| path),
             "content_readout_sha256": content_readout_identity.as_ref().map(|(_, sha256)| sha256),
             "tokenizer_cid": chat.protocol().tokenizer_cid,
@@ -2811,7 +4476,7 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
     Ok(())
 }
 
-fn main() {
+pub(super) fn main() {
     retain_kernel_symbols();
 
     let cli = parse_cli_args();

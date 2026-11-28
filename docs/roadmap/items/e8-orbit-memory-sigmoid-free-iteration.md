@@ -11,11 +11,19 @@ notebook: docs/research/notebook/float-training.md
 scope: [crates/uor-r4-float-train/**, crates/uor-r4-integer/**, docs/mechanisms/e8-orbit-memory.md, docs/harness/prep/e8-orbit-memory-sigmoid-free-iteration*, docs/labs/e8-orbit-memory-sigmoid-free-iteration/**, docs/loop/tasks/e8-orbit-memory-sigmoid-free-iteration/**]
 ---
 
+**November 17, 2026 · retired from the schedule under D68.** The earlier CPU orbit gate used a sigmoid and learned keys led E8 by 0.023 BPB. The current experiment uses an E8 product key in P2 under #4063. Revisit the orbit gate only if a selected consumer requires a sigmoid-free trained gate and a GPU comparison with the learned-key control. [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [antigravity-73](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/e8-orbit-memory-sigmoid-free-iteration/antigravity-73/REPORT.md)
+
+### Historical registration and evidence
+
+The original rationale, acceptance criteria and work instructions follow.
+
 ## Why it matters
 
 It reopens a PARKED feed-forward replacement under the project's rules.
 
 ## What is missing
+
+**November 17, 2026.** The original work needs a lawful trained gate and a controlled GPU comparison. The historical exporter is now available at its documented scope. P2's E8 product-key addressing shares geometry with this proposal but measures a different use. [antigravity-73 report](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/e8-orbit-memory-sigmoid-free-iteration/antigravity-73/REPORT.md) · [PR #4046](https://github.com/UOR-Foundation/uor-r4/pull/4046)
 
 E8 orbit memory replacing half the MLPs cost +0.033 BPB at about 10× fewer operations, but learned keys beat E8 by 0.023, the gate was a sigmoid, and training used 2,000 CPU steps. No sigmoid-free gate form or GPU run exists, and the architect finds no E8-memory site on the discrete path.
 

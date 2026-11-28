@@ -8,20 +8,327 @@
 //! matrix product exist on this path.
 #![forbid(unsafe_code)]
 
-use std::collections::BTreeMap;
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-use crate::{invalid, Result};
+use crate::{
+    invalid,
+    ordered_role::{
+        orbit_action_digest, RoleBank, RoleBindings, RoleFraming, RoleSites, ROLE_RECORD_BYTES,
+    },
+    paired_role::{
+        DetachedWordSites, PairedRoleDecision, RequestedContext, RequestedReplayArm, RoleSpan,
+        ROLE_VOCAB,
+    },
+    Result,
+};
+
+mod s2_expert;
+pub use s2_expert::{s2_route_key, S2ExpertPrediction, S2ExpertRead, S2RankedToken, S2_MASS_TOTAL};
+mod assertion_retrieval;
+#[path = "contextual_source.rs"]
+pub mod contextual_source;
+pub mod native_copy;
+pub mod native_interval;
+pub mod native_occurrence;
+pub mod native_opening;
+#[cfg(feature = "postperiod-diagnostic")]
+pub mod native_postperiod;
+pub mod native_source_choice;
+pub mod native_span_release;
+#[path = "discrete_d11/native_occurrence/termination.rs"]
+pub mod native_termination;
+pub mod native_whole_turn;
+pub mod native_word_ending;
+pub mod pair_rank;
+mod rival_admission;
+pub use assertion_retrieval::pack_assertion_retrieval;
+pub use rival_admission::pack_rival_admission;
 
 /// Container magic (`UORLUT01`).
 pub const MAGIC: &[u8; 8] = b"UORLUT01";
+#[cfg(any(feature = "p1-count-serving", feature = "p4-only-client"))]
+#[path = "discrete_count.rs"]
+pub mod count_deployment;
 /// Header schema of a discrete SpiralCore/FBS `UORLUT01` artifact.
 pub const DISCRETE_SCHEMA: &str = "uor-r4.lut-discrete/1";
 /// Header schema of a 19-table discrete SpiralCore/FBS + post-rotation trunk `UORLUT01` artifact.
 pub const DISCRETE_TRUNK_SCHEMA: &str = "uor-r4.lut-discrete-trunk/1";
+/// Trunk with a frozen positional-prime successor-count section for P1 read-back.
+pub const DISCRETE_S2_SCHEMA: &str = "uor-r4.lut-discrete-trunk-s2/1";
+/// Opt-in longest-suffix retained-count prediction on the identical D11 section layout.
+pub const DISCRETE_S2_EXPERT_SCHEMA: &str = "uor-r4.lut-discrete-trunk-s2/2";
+/// The S2 format binds the base artifact, TRAIN and selected token stream (three SHA-256s).
+pub const S2_SECTION: &str = "discrete.trunk.s2.top4.log2.v1";
+const S2_HEADER_BYTES: usize = 96;
+const S2_ROW_BYTES: usize = 20;
+/// Learned read-only role selection, followed by the frozen span, WordStart and continuation operators.
+pub const DISCRETE_ROLE_SCHEMA: &str = "uor-r4.lut-discrete-role-copy/1";
+/// Frozen paired carrier with an explicit learned all-starts onset bank.
+pub const DISCRETE_ALL_STARTS_SCHEMA: &str = "uor-r4.lut-discrete-all-starts/1";
+const DISCRETE_REQUESTED_OCCURRENCE_SCHEMA: &str = "uor-r4.lut-discrete-requested-occurrence/1";
+const DISCRETE_USER_TEXT_ONLY_SCHEMA: &str = "uor-r4.lut-discrete-requested-occurrence/2";
+const DISCRETE_CLAUSE_TO_ENTITY_SCHEMA: &str = "uor-r4.lut-discrete-requested-occurrence/3";
+/// A learned requested/excluded role bank, assertion-local value read and exact-copy agreement.
+pub const DISCRETE_PAIRED_SCHEMA: &str = "uor-r4.lut-discrete-paired-copy/1";
+/// Positional or identity Cl(0,6) role state with the frozen paired writer.
+pub const DISCRETE_ORDERED_ROLE_SCHEMA: &str = "uor-r4.lut-discrete-paired-copy/2";
+#[path = "paired_copy.rs"]
+mod paired_copy;
+pub use paired_copy::{PairedAssertionWitness, PairedCopyDecision};
+
+/// Borrowed native inputs for a frozen-role backend replay.
+pub struct FrozenRoleReplay<'a> {
+    pub roles: &'a crate::paired_role::PairedRoleState,
+    pub delimiters: &'a [u32],
+    pub assertion_classes: &'a [u32],
+    pub requested_framing: Option<&'a RoleFraming>,
+    pub requested_context: Option<RequestedContext>,
+}
+
+#[derive(Serialize)]
+pub struct RequestedRoleReplayTrace {
+    #[serde(flatten)]
+    pub roles: crate::paired_role::RequestedOccurrenceTrace,
+    pub assertions: Vec<PairedAssertionWitness>,
+    pub contextual_sources: Vec<ReplayContextualSource>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pair_rank_sources: Vec<pair_rank::AssertionRank>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub pair_rank_candidates: Vec<pair_rank::AssertionCandidates>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pair_rank_oracle: Option<pair_rank::AssertionOracle>,
+}
+
+#[derive(Serialize)]
+pub struct ReplayContextualSource {
+    pub fact_span: [usize; 2],
+    pub selection: contextual_source::SourceSelection,
+    pub candidates: Vec<(
+        contextual_source::SourceCandidate,
+        contextual_source::SourceScore,
+    )>,
+}
+
+/// Version 1 stops at a period, EOS, BOS or newline. A witnessed delimiter after a nonempty copy emits EOS.
+pub const ROLE_COPY_STOPS: [u32; 4] = [16, 1, 0, 201];
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct RolePolicy {
+    #[serde(skip)]
+    paired: Option<paired_copy::Policy>,
+    #[serde(skip)]
+    onset: Option<OnsetPolicy>,
+    occurrence: [Vec<[u32; 6]>; 3],
+    span: crate::span_selector::Bank,
+    exact: crate::value_selector::ExactBank,
+    legacy_root: u32,
+}
+
+#[derive(Clone)]
+struct OnsetPolicy {
+    bank: crate::all_starts::Bank,
+    packed_roots: Vec<u32>,
+    requested_policy: Option<RequestedPolicy>,
+}
+
+impl RolePolicy {
+    fn requested_policy(&self) -> Option<&RequestedPolicy> {
+        self.onset.as_ref()?.requested_policy.as_ref()
+    }
+
+    fn requested_framing(&self) -> Option<&RoleFraming> {
+        Some(self.requested_policy()?.framing())
+    }
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum RequestedPolicy {
+    AssertionAgreement(RoleFraming),
+    UserTextOnly(RoleFraming),
+    ClauseToEntity {
+        framing: RoleFraming,
+        separators: [u32; 2],
+    },
+}
+
+impl RequestedPolicy {
+    fn framing(&self) -> &RoleFraming {
+        match self {
+            Self::AssertionAgreement(framing) | Self::UserTextOnly(framing) => framing,
+            Self::ClauseToEntity { framing, .. } => framing,
+        }
+    }
+
+    fn context(&self) -> RequestedContext {
+        match self {
+            Self::AssertionAgreement(_) => RequestedContext::FullPrefix,
+            Self::UserTextOnly(_) => RequestedContext::UserTextOnly,
+            Self::ClauseToEntity { separators, .. } => {
+                RequestedContext::ClauseToEntity(*separators)
+            }
+        }
+    }
+}
+
+fn onset_schema(requested: Option<&RequestedPolicy>) -> &'static str {
+    match requested {
+        Some(RequestedPolicy::AssertionAgreement(_)) => DISCRETE_REQUESTED_OCCURRENCE_SCHEMA,
+        Some(RequestedPolicy::UserTextOnly(_)) => DISCRETE_USER_TEXT_ONLY_SCHEMA,
+        Some(RequestedPolicy::ClauseToEntity { .. }) => DISCRETE_CLAUSE_TO_ENTITY_SCHEMA,
+        None => DISCRETE_ALL_STARTS_SCHEMA,
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct OnsetEnvelope {
+    schema: String,
+    parent_sha256: String,
+    span_sha256: String,
+    bank_sha256: String,
+    span_bytes: usize,
+    profile: crate::all_starts::OnsetProfile,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    requested_policy: Option<RequestedPolicy>,
+}
+
+#[derive(Deserialize)]
+struct OnsetSpanState {
+    artifact_sha256: String,
+    tokenizer_sha256: String,
+    bank: crate::span_selector::Bank,
+}
+
+const MAX_ONSET_SPAN_BYTES: usize = 1 << 20;
+
+impl std::fmt::Debug for RolePolicy {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("RolePolicy")
+            .field(
+                "occurrence_sizes",
+                &self.occurrence.each_ref().map(Vec::len),
+            )
+            .finish_non_exhaustive()
+    }
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct RoleEnvelope {
+    schema: String,
+    base_sha256: String,
+    tokenizer_sha256: String,
+    policy: RolePolicy,
+    #[serde(default)]
+    paired: Option<paired_copy::Header>,
+}
+
+impl RolePolicy {
+    fn validate(&self) -> Result<()> {
+        self.span.validate()?;
+        self.exact.validate()?;
+        if self.legacy_root > 65535
+            || self.occurrence.iter().any(|g| {
+                g.is_empty()
+                    || g.len() > 4096
+                    || g.iter().flatten().any(|&v| v > 65535 && v != u32::MAX)
+            })
+        {
+            return Err(invalid("invalid role-copy occurrence bank or legacy root"));
+        }
+        Ok(())
+    }
+
+    fn choose(&self, ids: &[u32], roots: &[u32]) -> Result<crate::content_selector::Choice> {
+        use crate::content_selector::{Choice, WIDTH};
+        use crate::span_selector::{bounds, matched};
+        if ids.is_empty()
+            || ids.len() > WIDTH
+            || roots.len() != 4096
+            || ids.iter().any(|&v| v >= 4096)
+        {
+            return Err(invalid("role selector needs a bounded V4096 prompt"));
+        }
+        let orbit = spiralcore_orbit_roots();
+        let lut: [[u32; 16]; 16] = std::array::from_fn(|i| {
+            std::array::from_fn(|j| {
+                orbit[i]
+                    .iter()
+                    .zip(&orbit[j])
+                    .map(|(&x, &y)| u32::from(x.abs_diff(y)))
+                    .sum()
+            })
+        });
+        let distance = |a: u32, b: u32| -> u32 {
+            if a == b {
+                return 0;
+            }
+            if a == u32::MAX || b == u32::MAX {
+                return 64;
+            }
+            (0..4)
+                .map(|k| lut[((a >> (4 * k)) & 15) as usize][((b >> (4 * k)) & 15) as usize])
+                .sum()
+        };
+        let mut prior = Vec::with_capacity(ids.len());
+        let mut winner = None;
+        for q in 0..ids.len() {
+            let span = bounds(ids, &self.span.classes, q);
+            let site: [u32; 6] = std::array::from_fn(|j| {
+                let pos = if j < 3 {
+                    span.0.checked_sub(3 - j)
+                } else {
+                    Some(span.1 + 1 + j - 3)
+                };
+                pos.and_then(|i| ids.get(i))
+                    .map(|&id| roots[id as usize])
+                    .unwrap_or(u32::MAX)
+            });
+            let near = |bank: &[[u32; 6]]| {
+                bank.iter()
+                    .map(|p| {
+                        site.iter()
+                            .zip(p)
+                            .map(|(&x, &y)| distance(x, y))
+                            .sum::<u32>()
+                    })
+                    .min()
+                    .unwrap_or(0)
+            };
+            let role = near(&self.occurrence[0]) + 48u32.saturating_sub(near(&self.occurrence[1]));
+            let fact = near(&self.occurrence[2]);
+            for (f, &(other, cost)) in prior.iter().take(q.saturating_sub(1)).enumerate() {
+                if matched(ids, q, f, span, other) {
+                    let candidate = (role + cost, q, f);
+                    if winner.is_none_or(|old| candidate < old) {
+                        winner = Some(candidate);
+                    }
+                }
+            }
+            prior.push((span, fact));
+        }
+        let Some((_, q, f)) = winner else {
+            return Ok(Choice::default());
+        };
+        let mut choice = Choice {
+            query: Some(q as u32),
+            fact: Some(f as u32),
+            source: None,
+        };
+        let span =
+            crate::span_selector::resolve(ids, roots, &self.span, self.legacy_root, choice)?.span;
+        let value = crate::value_selector::decide(ids, roots, &self.span, &self.exact, span)?;
+        choice.source =
+            crate::continuation_selector::decide(ids, roots, &self.span, span, value)?.source;
+        Ok(choice)
+    }
+}
+
 /// Source snapshot schema recorded by `uor-r4-discrete`.
 pub const SNAPSHOT_SCHEMA: &str = "uor-r4.discrete-spiralcore-fbs/2";
 
@@ -285,8 +592,17 @@ const COMPOSITION_KAPPA: &str =
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DiscreteReadMode {
     Route,
-    Flock { kept: u32 },
-    Relation { kept: u32, sweeps: u32 },
+    Flock {
+        kept: u32,
+    },
+    Relation {
+        kept: u32,
+        sweeps: u32,
+    },
+    /// Hard copy read (device spec word `s[8] = 3`): picks the latest earlier
+    /// position whose `(p - 1, p)` block codes are nearest the query pair by
+    /// XOR + popcount and adds the gated successor blocks.
+    Pick,
 }
 
 /// Route trace ABI shared with `discrete.cu`.
@@ -314,6 +630,10 @@ pub struct DiscreteLutShape {
     pub read_mode: String,
     pub read_kept: u32,
     pub read_sweeps: u32,
+    /// Position transport word (device `s[14]`): 0 legacy BFS, 1 causal prefix
+    /// holonomy, 2 matched endpoint, 3 identity. Absent in the header means 0.
+    #[serde(default, skip_serializing_if = "is_zero_word")]
+    pub read_position: u32,
     pub objective_policy: String,
     pub read_initialization: String,
     pub seed: u32,
@@ -365,6 +685,8 @@ struct SectionSpec {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct DiscreteLutHeader {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    tokenizer_sha256: Option<String>,
     schema: String,
     shape: DiscreteLutShape,
     matrices: Vec<serde_json::Value>,
@@ -375,11 +697,11 @@ struct DiscreteLutHeader {
 /// Output of evaluating a causal prefix on an [`IntegerDiscreteModel`].
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DiscretePrefixEvaluation {
-    /// Read vector `q` of length `blocks * 8` (`[i32; 8]` per block).
+    /// Geometric trunk read vector (empty for the count mixer).
     pub read_vector: Vec<i32>,
-    /// Occupied writer cells admitted in `(address_distance, cell_id)` order (`1..=kept_cells`).
+    /// Occupied geometric writer cells in distance order (empty for the count mixer).
     pub admitted_cells: Vec<u32>,
-    /// Up to 8 globally top-ranked admitted tokens in `(token_distance, token_id)` order.
+    /// Up to eight original IDs, ordered by trunk distance or decreasing count mass, then ID.
     pub top8: Vec<u32>,
     /// Top-1 predicted token (`top8[0]`).
     pub prediction: u32,
@@ -387,12 +709,237 @@ pub struct DiscretePrefixEvaluation {
     pub relation_scores: Option<Vec<i32>>,
 }
 
+struct GeometricWriter {
+    admitted_cells: Vec<u32>,
+    ranked: [u32; 8],
+    found: usize,
+    minimum_distance: u32,
+    committed_id: u32,
+    copied: bool,
+}
+
+/// Persistent u32 words of the opt-in occurrence-addressed writer. The source
+/// is fixed when a rollout starts; cursor and source index the immutable
+/// original prompt, even after generated tokens are appended to the prefix.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExactCopyState {
+    pub active: u32,
+    pub source: u32,
+    pub cursor: u32,
+    pub prompt_end: u32,
+}
+
+impl ExactCopyState {
+    pub fn new(source: Option<u32>, prompt_end: u32) -> Self {
+        let position = source.unwrap_or(u32::MAX);
+        Self {
+            active: u32::from(source.is_some()),
+            source: position,
+            cursor: position,
+            prompt_end,
+        }
+    }
+
+    /// Raw serving and CUDA ABI, suitable for lossless replay.
+    pub fn words(self) -> [u32; 4] {
+        [self.active, self.source, self.cursor, self.prompt_end]
+    }
+
+    pub fn from_words([active, source, cursor, prompt_end]: [u32; 4]) -> Self {
+        Self {
+            active,
+            source,
+            cursor,
+            prompt_end,
+        }
+    }
+
+    pub fn valid_for(self, prefix_length: usize) -> bool {
+        self.valid_for_limit(prefix_length, 8)
+    }
+
+    fn valid_for_limit(self, prefix_length: usize, limit: u32) -> bool {
+        self.prompt_end as usize <= prefix_length
+            && self.active <= 1
+            && ((self.source == u32::MAX && self.cursor == u32::MAX && self.active == 0)
+                || (self.source < self.prompt_end
+                    && self.source <= self.cursor
+                    && self.cursor <= self.prompt_end
+                    && self.cursor - self.source <= limit))
+    }
+
+    /// Apply the final writer to a scored causal prefix. A terminator releases
+    /// the cursor on its own step, which emits the ordinary native prediction.
+    pub fn write(self, prefix: &[u32], prediction: u32, stops: [u32; 4]) -> Result<ExactCopyStep> {
+        self.write_with_limit(prefix, prediction, stops, 8)
+    }
+
+    fn write_with_limit(
+        self,
+        prefix: &[u32],
+        prediction: u32,
+        stops: [u32; 4],
+        limit: u32,
+    ) -> Result<ExactCopyStep> {
+        if !self.valid_for_limit(prefix.len(), limit) {
+            return Err(invalid("invalid exact-copy state or original prompt fence"));
+        }
+        let mut step = ExactCopyStep {
+            state: self,
+            emitted: prediction,
+            exact_id: u32::MAX,
+            copied: 0,
+            release: 0,
+        };
+        if self.active == 0 {
+            return Ok(step);
+        }
+        step.release = if self.cursor - self.source == limit {
+            3
+        } else if self.cursor == self.prompt_end {
+            2
+        } else if stops.contains(&prefix[self.cursor as usize]) {
+            1
+        } else {
+            let id = prefix[self.cursor as usize];
+            step.state.cursor += 1;
+            step.emitted = id;
+            step.exact_id = id;
+            step.copied = 1;
+            0
+        };
+        if step.release != 0 {
+            step.state.active = 0;
+        }
+        Ok(step)
+    }
+}
+
+/// Finite source replay from separately supplied authority over a full protocol-2
+/// opening. Its exclusive endpoint does not change ordinary writer eligibility.
+pub struct VerifiedEndpointCopy<'a> {
+    prompt: &'a [u32],
+    state: ExactCopyState,
+    end: u32,
+}
+
+impl<'a> VerifiedEndpointCopy<'a> {
+    pub fn new(
+        opening: &'a uor_r4_tokenizer::dialogue::EncodedUserOpening,
+        authority_prompt: &[u32],
+        authorized: &native_span_release::Span,
+        claimed: &native_span_release::Span,
+    ) -> Result<Self> {
+        let prompt = opening.tokens();
+        let user = opening.user_range();
+        if opening.tokenizer_cid() != native_whole_turn::TOKENIZER_CID
+            || prompt.len() > native_interval::SOURCE_CENSUS_CONTEXT
+            || prompt != authority_prompt
+            || authorized != claimed
+        {
+            return Err(invalid("unverified original source authority"));
+        }
+        let (Some(start), Some(end), Some(ids)) =
+            (claimed.start, claimed.end, claimed.ids.as_deref())
+        else {
+            return Err(invalid("incomplete authorized source range"));
+        };
+        if (start as usize) < user.start
+            || start >= end
+            || end as usize > user.end
+            || prompt.get(start as usize..end as usize) != Some(ids)
+        {
+            return Err(invalid(
+                "authorized source range differs from the original opening",
+            ));
+        }
+        Ok(Self {
+            prompt,
+            state: ExactCopyState::new(Some(start), prompt.len() as u32),
+            end,
+        })
+    }
+
+    pub fn state(&self) -> ExactCopyState {
+        self.state
+    }
+
+    /// Observe a verified end before any next source read. The returned writer
+    /// step preserves the ordinary token on that step and after release.
+    pub fn write(&mut self, prediction: u32) -> Result<(ExactCopyStep, bool)> {
+        let limit = self.end - self.state.source;
+        let verified_end = self.state.active != 0 && self.state.cursor == self.end;
+        if verified_end {
+            self.state.active = 0;
+        }
+        let step = self
+            .state
+            .write_with_limit(self.prompt, prediction, ROLE_COPY_STOPS, limit)?;
+        self.state = step.state;
+        Ok((step, verified_end))
+    }
+}
+
+/// One committed writer action. On Generate, exact_id is u32::MAX. Release is
+/// 0 (none), 1 (delimiter), 2 (original prompt fence), or 3 (eight-token cap).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ExactCopyStep {
+    pub state: ExactCopyState,
+    pub emitted: u32,
+    pub exact_id: u32,
+    pub copied: u32,
+    pub release: u32,
+}
+
+impl ExactCopyStep {
+    /// A delimiter was observed after at least one exact source token. A fence,
+    /// eight-token cap, inactive cursor or delimiter at the start is insufficient.
+    pub fn completed_span(self) -> bool {
+        self.release == 1 && self.state.cursor > self.state.source
+    }
+
+    /// Opt-in final emission for bounded short answers after a completed copy.
+    pub fn finish_with_eos(mut self, enabled: bool, eos: u32) -> Self {
+        if enabled && self.completed_span() {
+            self.emitted = eos;
+        }
+        self
+    }
+
+    pub fn words(self) -> [u32; 8] {
+        [
+            self.state.active,
+            self.state.source,
+            self.state.cursor,
+            self.state.prompt_end,
+            self.emitted,
+            self.exact_id,
+            self.copied,
+            self.release,
+        ]
+    }
+
+    pub fn from_words(
+        [active, source, cursor, prompt_end, emitted, exact_id, copied, release]: [u32; 8],
+    ) -> Self {
+        Self {
+            state: ExactCopyState::from_words([active, source, cursor, prompt_end]),
+            emitted,
+            exact_id,
+            copied,
+            release,
+        }
+    }
+}
+
 /// A production-prefix evaluation plus the exact read-decision words.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DiscreteTracedPrefixEvaluation {
     pub evaluation: DiscretePrefixEvaluation,
-    /// Raw base trace words in `(block, stage)` order. Relation scores remain
-    /// separate in [`Self::relation_trace_words`].
+    /// Inputs and choice of the native 19-section trunk gate, when active.
+    pub trunk_pointer: Option<TrunkPointerObservation>,
+    /// Raw base trace words in `(block, stage)` order. For a count mixer, the trace
+    /// is the previous original ID, conditional weight, winning ID and Q32 mass (low, high).
     pub trace_words: Vec<u32>,
     /// Relation scores padded to the artifact context's maximum binder-node
     /// count, exactly as CUDA stores its batch tail. `u32::MAX` marks padding.
@@ -414,60 +961,181 @@ pub struct DiscreteTargetObservation {
 }
 
 /// Sparse integer count table keyed by `u32` (16-bit or 28-bit state keys) -> `u16` token -> `u32` count.
+/// Stored as contiguous strictly-ascending `(key, token)` parallel arrays (10 bytes per entry).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 struct DiscreteSparseCountTable {
-    entries: BTreeMap<u32, BTreeMap<u16, u32>>,
+    keys: Box<[u32]>,
+    tokens: Box<[u16]>,
+    counts: Box<[u32]>,
 }
 
 impl DiscreteSparseCountTable {
-    fn from_triples(words: &[u32], vocabulary: usize) -> Result<Self> {
-        if words.len() % 3 != 0 {
+    /// Validate and load little-endian `[key, token, count, ...]` triple bytes directly
+    /// into contiguous strictly-ascending `(key, token)` arrays without intermediate `Vec<u32>`
+    /// or per-key `BTreeMap` heap allocations.
+    fn from_triple_bytes(slice: &[u8], vocabulary: usize) -> Result<Self> {
+        let mut cursor = slice;
+        Self::from_triple_reader(&mut cursor, slice.len(), vocabulary, false)
+    }
+
+    /// Stream and validate `byte_len` little-endian `[key, token, count]` triple bytes
+    /// directly into contiguous `(key, token)` arrays without staging the whole section.
+    fn from_triple_reader<R: std::io::Read>(
+        reader: &mut R,
+        byte_len: usize,
+        vocabulary: usize,
+        grow_from_payload: bool,
+    ) -> Result<Self> {
+        if !byte_len.is_multiple_of(12) {
             return Err(invalid(
                 "sparse trunk count table word length must be a multiple of 3",
             ));
         }
-        let mut entries: BTreeMap<u32, BTreeMap<u16, u32>> = BTreeMap::new();
-        for chunk in words.chunks_exact(3) {
-            let key = chunk[0];
-            let tok_u32 = chunk[1];
-            let cnt = chunk[2];
-            if (tok_u32 as usize) >= vocabulary || cnt == 0 {
-                return Err(invalid(
-                    "sparse trunk count table contains invalid token or zero count",
-                ));
+        let n = byte_len / 12;
+        let mut keys = Vec::new();
+        let mut tokens = Vec::new();
+        let mut counts = Vec::new();
+        if !grow_from_payload {
+            keys.try_reserve_exact(n)
+                .map_err(|_| invalid("sparse trunk count table keys exceed available memory"))?;
+            tokens
+                .try_reserve_exact(n)
+                .map_err(|_| invalid("sparse trunk count table tokens exceed available memory"))?;
+            counts
+                .try_reserve_exact(n)
+                .map_err(|_| invalid("sparse trunk count table counts exceed available memory"))?;
+        }
+        let mut prev: Option<(u32, u16)> = None;
+        let mut strictly_sorted = true;
+        // 5,120 triples (61,440 B) keeps the streaming chunk on the stack with zero heap buffer.
+        let mut buf = [0u8; 61_440];
+        let mut remaining = byte_len;
+        while remaining > 0 {
+            let step = remaining.min(buf.len());
+            reader
+                .read_exact(&mut buf[..step])
+                .map_err(|e| match e.kind() {
+                    std::io::ErrorKind::UnexpectedEof => {
+                        invalid("sparse trunk count table span out of bounds")
+                    }
+                    _ => crate::IntegerError::from(e),
+                })?;
+            remaining -= step;
+            if grow_from_payload {
+                let records = step / 12;
+                keys.try_reserve(records).map_err(|_| {
+                    invalid("sparse trunk count table keys exceed available memory")
+                })?;
+                tokens.try_reserve(records).map_err(|_| {
+                    invalid("sparse trunk count table tokens exceed available memory")
+                })?;
+                counts.try_reserve(records).map_err(|_| {
+                    invalid("sparse trunk count table counts exceed available memory")
+                })?;
             }
-            let tok = u16::try_from(tok_u32)
-                .map_err(|_| invalid("sparse trunk count table token overflows u16"))?;
-            let map = entries.entry(key).or_default();
-            if map.insert(tok, cnt).is_some() {
-                return Err(invalid(
-                    "duplicate (key, token) entry in sparse trunk count table",
-                ));
+            for chunk in buf[..step].chunks_exact(12) {
+                let key = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+                let tok_u32 = u32::from_le_bytes([chunk[4], chunk[5], chunk[6], chunk[7]]);
+                let cnt = u32::from_le_bytes([chunk[8], chunk[9], chunk[10], chunk[11]]);
+                if (tok_u32 as usize) >= vocabulary || cnt == 0 {
+                    return Err(invalid(
+                        "sparse trunk count table contains invalid token or zero count",
+                    ));
+                }
+                let tok = u16::try_from(tok_u32)
+                    .map_err(|_| invalid("sparse trunk count table token overflows u16"))?;
+                if let Some(p) = prev {
+                    match (key, tok).cmp(&p) {
+                        std::cmp::Ordering::Equal => {
+                            return Err(invalid(
+                                "duplicate (key, token) entry in sparse trunk count table",
+                            ));
+                        }
+                        std::cmp::Ordering::Less => strictly_sorted = false,
+                        std::cmp::Ordering::Greater => {}
+                    }
+                }
+                prev = Some((key, tok));
+                keys.push(key);
+                tokens.push(tok);
+                counts.push(cnt);
             }
         }
-        Ok(Self { entries })
+        if !strictly_sorted {
+            let mut order: Vec<usize> = (0..n).collect();
+            order.sort_unstable_by_key(|&i| (keys[i], tokens[i]));
+            let mut sorted_keys = Vec::with_capacity(n);
+            let mut sorted_tokens = Vec::with_capacity(n);
+            let mut sorted_counts = Vec::with_capacity(n);
+            let mut last: Option<(u32, u16)> = None;
+            for &idx in &order {
+                let pair = (keys[idx], tokens[idx]);
+                if last == Some(pair) {
+                    return Err(invalid(
+                        "duplicate (key, token) entry in sparse trunk count table",
+                    ));
+                }
+                last = Some(pair);
+                sorted_keys.push(keys[idx]);
+                sorted_tokens.push(tokens[idx]);
+                sorted_counts.push(counts[idx]);
+            }
+            keys = sorted_keys;
+            tokens = sorted_tokens;
+            counts = sorted_counts;
+        }
+        Ok(Self {
+            keys: keys.into_boxed_slice(),
+            tokens: tokens.into_boxed_slice(),
+            counts: counts.into_boxed_slice(),
+        })
     }
 
     fn get(&self, key: u32, tok: u16) -> u32 {
-        self.entries
-            .get(&key)
-            .and_then(|m| m.get(&tok).copied())
-            .unwrap_or(0)
+        let mut low = 0usize;
+        let mut high = self.keys.len();
+        while low < high {
+            let mid = low + (high - low) / 2;
+            match (self.keys[mid], self.tokens[mid]).cmp(&(key, tok)) {
+                std::cmp::Ordering::Less => low = mid + 1,
+                std::cmp::Ordering::Greater => high = mid,
+                std::cmp::Ordering::Equal => return self.counts[mid],
+            }
+        }
+        0
     }
 
-    fn entries(&self, key: u32) -> Option<&BTreeMap<u16, u32>> {
-        self.entries.get(&key)
+    fn tokens_for_key(&self, key: u32) -> &[u16] {
+        let start = self.keys.partition_point(|&k| k < key);
+        if start == self.keys.len() || self.keys[start] != key {
+            return &[];
+        }
+        let end = start + self.keys[start..].partition_point(|&k| k == key);
+        &self.tokens[start..end]
     }
 }
 
-fn pack_4block_roots(roots: [u8; 4]) -> u16 {
+pub(crate) fn pack_4block_roots(roots: [u8; 4]) -> u16 {
     u16::from(roots[0] & 0xF)
         | (u16::from(roots[1] & 0xF) << 4)
         | (u16::from(roots[2] & 0xF) << 8)
         | (u16::from(roots[3] & 0xF) << 12)
 }
 
-fn orbit_root_causal_successor(prefix: &[u32], codebook_roots: &[[u8; 4]]) -> Result<Option<u16>> {
+/// State selected before the geometric vocabulary writer resolves its ties.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct TrunkPointerObservation {
+    pub read_code: u16,
+    pub recurrence_code: u16,
+    /// Successor address in the current causal window and the original token at that address.
+    pub successor: Option<(usize, u16)>,
+    pub selected_token: u16,
+}
+
+fn orbit_root_causal_successor(
+    prefix: &[u32],
+    codebook_roots: &[[u8; 4]],
+) -> Result<Option<(usize, u16)>> {
     if prefix.len() < 2 {
         return Ok(None);
     }
@@ -489,15 +1157,109 @@ fn orbit_root_causal_successor(prefix: &[u32], codebook_roots: &[[u8; 4]]) -> Re
             if usize::from(succ_tok) >= codebook_roots.len() {
                 return Err(invalid("successor token out of codebook_roots bounds"));
             }
-            matched_succ = Some(succ_tok);
+            matched_succ = Some((p + 1, succ_tok));
         }
     }
     Ok(matched_succ)
 }
 
+/// Validated on load, then searched directly in its serialized representation.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct FrozenS2Table {
+    bytes: Box<[u8]>,
+}
+
+impl FrozenS2Table {
+    fn load(bytes: &[u8], vocabulary: usize) -> Result<Self> {
+        Self::from_boxed_bytes(bytes.into(), vocabulary)
+    }
+
+    fn from_boxed_bytes(bytes: Box<[u8]>, vocabulary: usize) -> Result<Self> {
+        let rows = bytes
+            .get(S2_HEADER_BYTES..)
+            .ok_or_else(|| invalid("short S2 header"))?;
+        if !rows.len().is_multiple_of(S2_ROW_BYTES) {
+            return Err(invalid("partial S2 record"));
+        }
+        let mut previous = None;
+        let mut successors = 0;
+        for row in rows.chunks_exact(S2_ROW_BYTES) {
+            let (key, token, rank) = Self::fields(row);
+            let order = (key >> 120) as u32;
+            if order > 10 || key & (((1u128 << 120) - 1) >> (12 * order)) != 0 {
+                return Err(invalid("invalid S2 prime-route key"));
+            }
+            if token == 0
+                || usize::from(token) >= vocabulary
+                || !(1..=31).contains(&rank)
+                || row[19] != 0
+            {
+                return Err(invalid("invalid S2 token, rank or padding"));
+            }
+            if previous.is_some_and(|prior| prior >= (key, token)) {
+                return Err(invalid("unordered or duplicate S2 record"));
+            }
+            successors = if previous.is_some_and(|(prior, _)| prior == key) {
+                successors + 1
+            } else {
+                1
+            };
+            if successors > 4 {
+                return Err(invalid("S2 context exceeds four retained successors"));
+            }
+            previous = Some((key, token));
+        }
+        Ok(Self { bytes })
+    }
+
+    fn fields(row: &[u8]) -> (u128, u16, u8) {
+        let mut key = [0; 16];
+        key.copy_from_slice(&row[..16]);
+        (
+            u128::from_le_bytes(key),
+            u16::from_le_bytes([row[16], row[17]]),
+            row[18],
+        )
+    }
+
+    /// Three concatenated SHA-256 digests: original trunk, full TRAIN file, sampled token IDs.
+    pub fn source_digests(&self) -> &[u8] {
+        &self.bytes[..S2_HEADER_BYTES]
+    }
+
+    /// Canonical (ordered key, token, declared count) stream.
+    pub fn triples(&self) -> impl ExactSizeIterator<Item = (u128, u16, u32)> + '_ {
+        self.bytes[S2_HEADER_BYTES..]
+            .chunks_exact(S2_ROW_BYTES)
+            .map(|row| {
+                let (key, token, rank) = Self::fields(row);
+                (key, token, 1u32 << rank)
+            })
+    }
+
+    /// Read a declared count using the exact packed PrimeRouteKey and original token ID.
+    pub fn count(&self, key: u128, token: u16) -> u32 {
+        let rows = &self.bytes[S2_HEADER_BYTES..];
+        let mut low = 0;
+        let mut high = rows.len() / S2_ROW_BYTES;
+        while low < high {
+            let mid = low + (high - low) / 2;
+            let (found_key, found_token, rank) = Self::fields(&rows[mid * S2_ROW_BYTES..]);
+            match (found_key, found_token).cmp(&(key, token)) {
+                std::cmp::Ordering::Less => low = mid + 1,
+                std::cmp::Ordering::Greater => high = mid,
+                std::cmp::Ordering::Equal => return 1u32 << rank,
+            }
+        }
+        0
+    }
+}
+
 /// Optional 15-table post-rotation joint-pointer trunk (`uor-r4.lut-discrete-trunk/1`).
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct DiscreteTrunkTables {
+    s2: Option<FrozenS2Table>,
+    active_s2: bool,
     step_candidates: [u8; 64],
     norm_candidates: [u8; 4],
     unigram_best_global: u16,
@@ -514,6 +1276,14 @@ struct DiscreteTrunkTables {
     query_rec_table: DiscreteSparseCountTable,
     query_rec_shuf_table: DiscreteSparseCountTable,
     query_rec_unit_table: DiscreteSparseCountTable,
+}
+
+/// Select the native carry used by the P4 lexical address read.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum P4LexicalCarry {
+    Snapped,
+    TransportedMidpoint,
+    RawMidpoint,
 }
 
 impl DiscreteTrunkTables {
@@ -580,15 +1350,12 @@ impl DiscreteTrunkTables {
             }
         };
 
-        for map_opt in [
-            self.query_table.entries(q_key),
-            self.read_table.entries(r_key),
-            self.rec_table.entries(c_key),
-        ]
-        .into_iter()
-        .flatten()
-        {
-            for &tok in map_opt.keys() {
+        for toks in [
+            self.query_table.tokens_for_key(q_key),
+            self.read_table.tokens_for_key(r_key),
+            self.rec_table.tokens_for_key(c_key),
+        ] {
+            for &tok in toks {
                 consider(tok);
             }
         }
@@ -598,33 +1365,62 @@ impl DiscreteTrunkTables {
         best_tok
     }
 
-    fn compute_rec_code(&self, prefix: &[u32], codebook_roots: &[[u8; 4]]) -> Result<u16> {
+    fn compute_rec_code<T: Copy + Into<u32>>(
+        &self,
+        prefix: &[T],
+        codebook_roots: &[[u8; 4]],
+    ) -> Result<u16> {
+        self.compute_carry_code(prefix, codebook_roots, P4LexicalCarry::Snapped)
+    }
+
+    fn compute_carry_code<T: Copy + Into<u32>>(
+        &self,
+        prefix: &[T],
+        codebook_roots: &[[u8; 4]],
+        operator: P4LexicalCarry,
+    ) -> Result<u16> {
         let len = prefix.len();
         let last_pos = len - 1;
         let prev_pos = last_pos.saturating_sub(1);
         let mid_pos = last_pos / 2;
         let mut out_roots = [0u8; 4];
-        let mut prefix_acc = [0usize; MAX_CONTEXT];
         for b in 0..4 {
+            let r_mid = usize::from(codebook_roots[prefix[mid_pos].into() as usize][b]);
+            let align_frame = usize::from(self.norm_candidates[b]);
+            let mid_coords = orbit_root_coords(r_mid);
+            if operator == P4LexicalCarry::RawMidpoint {
+                out_roots[b] = Self::normalize_carry(align_frame, &mid_coords)?;
+                continue;
+            }
             let mut acc = usize::from(IDENTITY);
+            let mut prev_acc = acc;
+            let mut mid_acc = acc;
             for (pos, &tok) in prefix.iter().enumerate() {
-                let r = usize::from(codebook_roots[tok as usize][b]);
+                let r = usize::from(codebook_roots[tok.into() as usize][b]);
                 let step = usize::from(self.step_candidates[(b << 4) + r]);
                 acc = compose(step, acc);
-                prefix_acc[pos] = acc;
+                if pos == prev_pos {
+                    prev_acc = acc;
+                }
+                if pos == mid_pos {
+                    mid_acc = acc;
+                }
             }
-            let f_last = prefix_acc[last_pos];
-            let h_prev = compose(f_last, cl06_inverse(prefix_acc[prev_pos]));
-            let h_mid = compose(f_last, cl06_inverse(prefix_acc[mid_pos]));
+            let f_last = acc;
+            let h_mid = compose(f_last, cl06_inverse(mid_acc));
+            let mid_rot = action(h_mid, &mid_coords);
+            if operator == P4LexicalCarry::TransportedMidpoint {
+                out_roots[b] = Self::normalize_carry(align_frame, &mid_rot)?;
+                continue;
+            }
 
-            let r_start = usize::from(codebook_roots[prefix[0] as usize][b]);
-            let r_last = usize::from(codebook_roots[prefix[last_pos] as usize][b]);
-            let r_prev = usize::from(codebook_roots[prefix[prev_pos] as usize][b]);
-            let r_mid = usize::from(codebook_roots[prefix[mid_pos] as usize][b]);
+            let h_prev = compose(f_last, cl06_inverse(prev_acc));
+            let r_start = usize::from(codebook_roots[prefix[0].into() as usize][b]);
+            let r_last = usize::from(codebook_roots[prefix[last_pos].into() as usize][b]);
+            let r_prev = usize::from(codebook_roots[prefix[prev_pos].into() as usize][b]);
 
             let q_coords = orbit_root_coords(r_last);
             let prev_rot = action(h_prev, &orbit_root_coords(r_prev));
-            let mid_rot = action(h_mid, &orbit_root_coords(r_mid));
             let full_rot = action(f_last, &orbit_root_coords(r_start));
 
             let mut sum_block = [0i32; 8];
@@ -633,14 +1429,15 @@ impl DiscreteTrunkTables {
             }
             let snapped_root = snap(&sum_block, 4);
             let snapped_coords = orbit_root_coords(snapped_root);
-            let align_frame = usize::from(self.norm_candidates[b]);
-            let normalized_block = action(align_frame, &snapped_coords);
-            let norm_root = root_id(&normalized_block)
-                .ok_or_else(|| invalid("normalized recurrence block outside 16-root orbit"))?
-                as u8;
-            out_roots[b] = norm_root;
+            out_roots[b] = Self::normalize_carry(align_frame, &snapped_coords)?;
         }
         Ok(pack_4block_roots(out_roots))
+    }
+
+    fn normalize_carry(frame: usize, coords: &[i32; 8]) -> Result<u8> {
+        root_id(&action(frame, coords))
+            .map(|root| root as u8)
+            .ok_or_else(|| invalid("normalized recurrence block outside 16-root orbit"))
     }
 
     fn apply_joint_pointer_gate(
@@ -648,7 +1445,8 @@ impl DiscreteTrunkTables {
         prefix: &[u32],
         q_blocks: &mut [[i32; 8]],
         codebook_roots: &[[u8; 4]],
-    ) -> Result<()> {
+        opening_choice: Option<u16>,
+    ) -> Result<TrunkPointerObservation> {
         if q_blocks.len() != 4 {
             return Err(invalid("joint-pointer trunk gate requires 4 blocks"));
         }
@@ -663,8 +1461,14 @@ impl DiscreteTrunkTables {
         let pointer_succ = orbit_root_causal_successor(prefix, codebook_roots)?;
         let query_token = u16::try_from(prefix[prefix.len() - 1])
             .map_err(|_| invalid("query token overflows u16"))?;
-        let chosen_tok =
-            self.select_level3_joint_pointer_global(query_token, read_code, rec_code, pointer_succ);
+        let chosen_tok = opening_choice.unwrap_or_else(|| {
+            self.select_level3_joint_pointer_global(
+                query_token,
+                read_code,
+                rec_code,
+                pointer_succ.map(|(_, token)| token),
+            )
+        });
         let target_roots = codebook_roots
             .get(usize::from(chosen_tok))
             .copied()
@@ -677,7 +1481,12 @@ impl DiscreteTrunkTables {
             let snapped_root = snap(&rotated, 1);
             q_blocks[b] = orbit_root_coords(snapped_root);
         }
-        Ok(())
+        Ok(TrunkPointerObservation {
+            read_code,
+            recurrence_code: rec_code,
+            successor: pointer_succ,
+            selected_token: chosen_tok,
+        })
     }
 }
 
@@ -685,6 +1494,19 @@ impl DiscreteTrunkTables {
 /// or 19-table `uor-r4.lut-discrete-trunk/1`) integer container.
 #[derive(Clone, Debug)]
 pub struct IntegerDiscreteModel {
+    count_mixer: Option<crate::count_mixer::CountMixer>,
+    opening: Option<native_opening::State>,
+    occurrence: Option<native_occurrence::State>,
+    whole_turn: Option<native_whole_turn::State>,
+    interval: Option<native_interval::State>,
+    source_choice: Option<native_source_choice::State>,
+    word_ending: Option<native_word_ending::State>,
+    termination: Option<native_termination::State>,
+    role_policy: Option<RolePolicy>,
+    contextual_source: Option<contextual_source::SourcePolicy>,
+    pair_rank: Option<pair_rank::Policy>,
+    assertion_arm: Option<crate::relation_retrieval::Arm>,
+    tokenizer_sha256: Option<String>,
     shape: DiscreteLutShape,
     source: DiscreteLutSource,
     read_mode: DiscreteReadMode,
@@ -707,6 +1529,8 @@ pub struct IntegerDiscreteModel {
     /// When `true`, projects intermediate tree/frame state transport to the identity frame
     /// (`A_0 = I_8`) on the local query token block and zeroes all level and relation gates.
     state_transport_knockout: bool,
+    /// Position transport of the Pick read (`None` unless `Pick`).
+    pick_transport: Option<PickTransport>,
 }
 
 fn expected_stages(context: u32) -> Option<u32> {
@@ -775,6 +1599,152 @@ fn snap(x: &[i32; 8], n: usize) -> usize {
         }
     }
     best
+}
+
+fn is_zero_word(word: &u32) -> bool {
+    *word == 0
+}
+
+/// Position transport admitted by the Pick read.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) enum PickTransport {
+    /// `s[14] = 1`: `F_{p,b} = COMPOSE[step(b, root(p, b)), F_{p-1,b}]`,
+    /// transport `H_{t <- p, b} = COMPOSE[F_{t,b}, INVERSE[F_{p,b}]]`.
+    /// `frames[b * 16 + root]` is the step frame index `0..64`.
+    PrefixHolonomy { frames: Vec<u8> },
+    /// `s[14] = 3`: identity at every position.
+    Identity,
+}
+
+/// One row of the Pick read: the output blocks, the picked position and its distance.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub(crate) struct PickRead {
+    pub(crate) blocks: Vec<[i32; 8]>,
+    pub(crate) pick: Option<usize>,
+    pub(crate) distance: Option<u32>,
+    pub(crate) ties: u32,
+}
+
+/// Exact read observations from the explicit identity-transport diagnostic.
+#[doc(hidden)]
+pub struct IdentityPickDiagnostic {
+    pub vector: Vec<i32>,
+    pub block_words: Vec<[u32; 5]>,
+    pub successor: Option<u32>,
+}
+
+/// 16-bit code of an anchor-orbit block: bit `2d` is `x[d] > 0`, bit `2d + 1` is `x[d] < 0`.
+/// For two orbit roots, `L1(a - b) == 2 * popcount(code(a) ^ code(b))`.
+pub(crate) fn root_code(x: &[i32; 8]) -> u16 {
+    let mut code = 0u16;
+    for (d, &v) in x.iter().enumerate() {
+        if v > 0 {
+            code |= 1 << (2 * d);
+        } else if v < 0 {
+            code |= 1 << (2 * d + 1);
+        }
+    }
+    code
+}
+
+/// The Pick read for one causal prefix (`t = prefix.len() - 1`). Every block of
+/// `tok(p)` is transported from `p` to `t`; the pick is the latest `p` in
+/// `1..t` minimizing `sum_b popcount(code(p-1,b) ^ code(t-1,b)) +
+/// popcount(code(p,b) ^ code(t,b))`; block `b` reads
+/// `snap_{1+|g_b|}(query_b + g_b * successor_b)` with the level-0 gate `g_b`.
+pub(crate) fn pick_read(
+    token_blocks: &[Vec<[i32; 8]>],
+    gates0: &[i32],
+    transport: &PickTransport,
+    prefix: &[u32],
+) -> Result<PickRead> {
+    if prefix.is_empty() {
+        return Err(invalid("Pick read needs a non-empty prefix"));
+    }
+    let t = prefix.len() - 1;
+    let query = &token_blocks[prefix[t] as usize];
+    let blocks = query.len();
+    if gates0.len() != blocks {
+        return Err(invalid("Pick read gate count differs from block count"));
+    }
+    if t < 2 {
+        return Ok(PickRead {
+            blocks: query.clone(),
+            pick: None,
+            distance: None,
+            ties: 0,
+        });
+    }
+    // transported[p][b]: block b of tok(p) carried from p to t.
+    let mut transported = vec![vec![[0i32; 8]; blocks]; t + 1];
+    for b in 0..blocks {
+        match transport {
+            PickTransport::Identity => {
+                for (p, slot) in transported.iter_mut().enumerate() {
+                    slot[b] = token_blocks[prefix[p] as usize][b];
+                }
+            }
+            PickTransport::PrefixHolonomy { frames } => {
+                let mut prefix_frames = Vec::with_capacity(t + 1);
+                let mut acc = usize::from(IDENTITY);
+                for &tok in prefix {
+                    let root = root_id(&token_blocks[tok as usize][b])
+                        .ok_or_else(|| invalid("Pick block outside SpiralCore orbit"))?;
+                    acc = compose(usize::from(frames[b * 16 + root]), acc);
+                    prefix_frames.push(acc);
+                }
+                for (p, slot) in transported.iter_mut().enumerate() {
+                    let h = compose(prefix_frames[t], cl06_inverse(prefix_frames[p]));
+                    slot[b] = action(h, &token_blocks[prefix[p] as usize][b]);
+                }
+            }
+        }
+    }
+    let codes: Vec<Vec<u16>> = transported
+        .iter()
+        .map(|row| row.iter().map(root_code).collect())
+        .collect();
+    let mut pick = 1usize;
+    let mut best = u32::MAX;
+    let mut ties = 0;
+    for p in 1..t {
+        let mut d = 0u32;
+        for b in 0..blocks {
+            d += (codes[p - 1][b] ^ codes[t - 1][b]).count_ones();
+            d += (codes[p][b] ^ codes[t][b]).count_ones();
+        }
+        if d < best {
+            ties = 0;
+        }
+        if d <= best {
+            pick = p;
+            best = d;
+            ties += 1;
+        }
+    }
+    let mut out = Vec::with_capacity(blocks);
+    for b in 0..blocks {
+        let gate = gates0[b];
+        let mut u = query[b];
+        let payload = &transported[pick + 1][b];
+        for d in 0..8 {
+            u[d] += if gate > 0 {
+                payload[d]
+            } else if gate < 0 {
+                -payload[d]
+            } else {
+                0
+            };
+        }
+        let n = 1 + gate.unsigned_abs() as usize;
+        out.push(ROOTS[snap(&u, n)].map(i32::from));
+    }
+    Ok(PickRead {
+        blocks: out,
+        pick: Some(pick),
+        distance: Some(best),
+        ties,
+    })
 }
 
 fn checked_scaled_add(mut value: u64, mut times: u32) -> Option<u64> {
@@ -910,6 +1880,11 @@ pub(crate) fn cl06_bfs(src: usize, dst: usize) -> usize {
     usize::from(BFS[(src << 4) + dst])
 }
 
+/// Exact shared table used by both ordinary and device lexical addressing.
+pub fn p4_lexical_bfs() -> &'static [u8; 256] {
+    &BFS
+}
+
 pub(crate) fn cl06_inverse(a: usize) -> usize {
     compose(a, compose(a, a))
 }
@@ -921,14 +1896,1112 @@ pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
     Ok((plan.nodes.len(), plan.frontier.len(), stages))
 }
 
+fn read_role_digest(text: &str) -> Result<[u8; 32]> {
+    let mut digest = [0; 32];
+    hex::decode_to_slice(text, &mut digest).map_err(|_| invalid("invalid ordered-role SHA-256"))?;
+    if text != hex::encode(digest) {
+        return Err(invalid("noncanonical ordered-role SHA-256"));
+    }
+    Ok(digest)
+}
+
+fn role_bindings(
+    base: &str,
+    tokenizer: &str,
+    classes: [u8; 32],
+    framing: &RoleFraming,
+    train: [u8; 32],
+) -> Result<RoleBindings> {
+    Ok([
+        read_role_digest(base)?,
+        read_role_digest(tokenizer)?,
+        classes,
+        orbit_action_digest(),
+        train,
+        framing.operator_digest(),
+    ])
+}
+
+/// Pack an explicitly bound onset bank around an exact frozen paired-copy/1 carrier.
+/// All source bytes needed to verify the frozen site profile survive cold reload.
+pub fn pack_all_starts_artifact(
+    frozen_paired: &[u8],
+    span_state: &[u8],
+    bank: &[u8],
+    profile: &crate::all_starts::OnsetProfile,
+) -> Result<Vec<u8>> {
+    let parent = read_onset_parent(frozen_paired)?;
+    pack_all_starts(&parent, frozen_paired, span_state, bank, profile, None)
+}
+
+/// Package assertion-agreement role selection over the original ordered value bank.
+#[cfg(feature = "serving-wasm")]
+pub fn pack_assertion_agreement_artifact(
+    frozen_paired: &[u8],
+    span_state: &[u8],
+    bank: &[u8],
+    profile: &crate::all_starts::OnsetProfile,
+    tokenizer: &[u8],
+) -> Result<Vec<u8>> {
+    pack_requested_occurrence_artifact(
+        frozen_paired,
+        span_state,
+        bank,
+        profile,
+        tokenizer,
+        RequestedContext::FullPrefix,
+    )
+}
+
+/// Package an explicitly scoped assertion-agreement ranker with the frozen ordered value bank.
+#[cfg(feature = "serving-wasm")]
+pub fn pack_requested_occurrence_artifact(
+    frozen_paired: &[u8],
+    span_state: &[u8],
+    bank: &[u8],
+    profile: &crate::all_starts::OnsetProfile,
+    tokenizer: &[u8],
+    context: RequestedContext,
+) -> Result<Vec<u8>> {
+    let parent = read_onset_parent(frozen_paired)?;
+    if parent.tokenizer_sha256() != Some(hex::encode(Sha256::digest(tokenizer)).as_str()) {
+        return Err(invalid(
+            "requested occurrence pack requires the original tokenizer",
+        ));
+    }
+    let tokenizer = uor_r4_tokenizer::ByteBpeTokenizer::from_tokenizer_json_bytes(tokenizer)
+        .ok_or_else(|| invalid("invalid requested occurrence tokenizer"))?;
+    if tokenizer.vocab_size() != ROLE_VOCAB {
+        return Err(invalid(
+            "requested occurrence tokenizer vocabulary mismatch",
+        ));
+    }
+    let framing = RoleFraming::from_tokenizer(&tokenizer)?;
+    let requested_policy = match context {
+        RequestedContext::FullPrefix => RequestedPolicy::AssertionAgreement(framing),
+        RequestedContext::UserTextOnly => RequestedPolicy::UserTextOnly(framing),
+        RequestedContext::ClauseToEntity(separators) => {
+            if separators.map(|id| tokenizer.decode_bytes(&[id])) != [b",".to_vec(), b";".to_vec()]
+            {
+                return Err(invalid(
+                    "clause-to-entity separators must be comma and semicolon",
+                ));
+            }
+            RequestedPolicy::ClauseToEntity {
+                framing,
+                separators,
+            }
+        }
+    };
+    pack_all_starts(
+        &parent,
+        frozen_paired,
+        span_state,
+        bank,
+        profile,
+        Some(requested_policy),
+    )
+}
+
+fn pack_all_starts(
+    parent: &IntegerDiscreteModel,
+    frozen_paired: &[u8],
+    span_state: &[u8],
+    bank: &[u8],
+    profile: &crate::all_starts::OnsetProfile,
+    requested_policy: Option<RequestedPolicy>,
+) -> Result<Vec<u8>> {
+    validate_onset_bank(parent, span_state, bank, profile, requested_policy.clone())?;
+    let header = serde_json::to_vec(&OnsetEnvelope {
+        schema: onset_schema(requested_policy.as_ref()).to_owned(),
+        parent_sha256: parent.artifact_sha256.clone(),
+        span_sha256: hex::encode(Sha256::digest(span_state)),
+        bank_sha256: hex::encode(Sha256::digest(bank)),
+        span_bytes: span_state.len(),
+        profile: profile.clone(),
+        requested_policy,
+    })?;
+    let mut bytes = MAGIC.to_vec();
+    bytes.extend_from_slice(&(header.len() as u64).to_le_bytes());
+    bytes.extend(header);
+    bytes.resize(bytes.len().next_multiple_of(ALIGN), 0);
+    bytes.extend_from_slice(bank);
+    bytes.extend_from_slice(span_state);
+    bytes.extend_from_slice(frozen_paired);
+    Ok(bytes)
+}
+
+fn read_onset_parent(bytes: &[u8]) -> Result<IntegerDiscreteModel> {
+    let prefix = bytes
+        .get(..16)
+        .ok_or_else(|| invalid("missing frozen onset carrier"))?;
+    if &prefix[..8] != MAGIC {
+        return Err(invalid("missing frozen onset carrier magic"));
+    }
+    let length = u64::from_le_bytes(
+        <[u8; 8]>::try_from(&prefix[8..])
+            .map_err(|_| invalid("invalid frozen onset carrier header"))?,
+    );
+    if length > MAX_HEADER {
+        return Err(invalid("frozen onset carrier header too large"));
+    }
+    #[derive(Deserialize)]
+    struct Schema {
+        schema: String,
+    }
+    let header = bytes
+        .get(16..16 + length as usize)
+        .ok_or_else(|| invalid("truncated frozen onset carrier header"))?;
+    if serde_json::from_slice::<Schema>(header)?.schema != DISCRETE_PAIRED_SCHEMA {
+        return Err(invalid(
+            "onset carrier requires its frozen paired-copy/1 parent",
+        ));
+    }
+    IntegerDiscreteModel::read_container(bytes, true)
+}
+
+fn validate_onset_bank(
+    parent: &IntegerDiscreteModel,
+    span_state: &[u8],
+    raw: &[u8],
+    profile: &crate::all_starts::OnsetProfile,
+    requested_policy: Option<RequestedPolicy>,
+) -> Result<OnsetPolicy> {
+    if let Some(policy) = &requested_policy {
+        if !matches!(
+            profile.mode,
+            crate::all_starts::OnsetMode::Ordered | crate::all_starts::OnsetMode::OrderedWholeWord
+        ) {
+            return Err(invalid(
+                "assertion agreement requires the original ordered value policy",
+            ));
+        }
+        policy.framing().validate()?;
+    }
+    if span_state.len() > MAX_ONSET_SPAN_BYTES {
+        return Err(invalid("frozen onset span state too large"));
+    }
+    let span: OnsetSpanState = serde_json::from_slice(span_state)?;
+    let policy = parent
+        .role_policy
+        .as_ref()
+        .ok_or_else(|| invalid("missing onset parent policy"))?;
+    let Some(paired) = &policy.paired else {
+        return Err(invalid("missing onset parent paired policy"));
+    };
+    if let Some(RequestedPolicy::ClauseToEntity { separators, .. }) = &requested_policy {
+        if separators[0] == separators[1]
+            || separators
+                .iter()
+                .any(|id| !(2..ROLE_VOCAB as u32).contains(id) || paired.delimiters.contains(id))
+        {
+            return Err(invalid("invalid clause-to-entity separators"));
+        }
+    }
+    let paired_copy::Roles::Frozen(roles) = &paired.roles else {
+        return Err(invalid("onset parent must use frozen roles"));
+    };
+    let bindings = roles.bindings();
+    if read_role_digest(&span.artifact_sha256)? != bindings[0]
+        || read_role_digest(&span.tokenizer_sha256)? != bindings[1]
+        || span.bank.classes != policy.span.classes
+        || span.bank.relations != policy.span.relations
+    {
+        return Err(invalid("onset span state differs from frozen parent"));
+    }
+    let packed_roots = parent.packed_codebook_roots();
+    let mut roots = Sha256::new();
+    for &word in &packed_roots {
+        roots.update((word as u16).to_le_bytes());
+    }
+    let mut classes = Sha256::new();
+    for &class in &policy.span.classes {
+        classes.update([class as u8]);
+    }
+    let mut sites = Sha256::new();
+    sites.update(b"uor-r4/all-starts-sites/1");
+    sites.update(read_role_digest(&parent.artifact_sha256)?);
+    sites.update(roots.finalize());
+    sites.update(classes.finalize());
+    sites.update(Sha256::digest(span_state));
+    for root in spiralcore_orbit_roots() {
+        sites.update(root.map(|coordinate| coordinate as u8));
+    }
+    let bank = crate::all_starts::Bank::from_profile(
+        raw,
+        bindings[0],
+        bindings[1],
+        sites.finalize().into(),
+        profile,
+    )?;
+    Ok(OnsetPolicy {
+        bank,
+        packed_roots,
+        requested_policy,
+    })
+}
+
+/// Pack a checked bank into a versioned D11 paired-copy container. Frozen
+/// writer policy, fact delimiters, classes and the embedded trunk are reused.
+#[cfg(feature = "serving-wasm")]
+pub fn pack_ordered_role_artifact(
+    legacy_paired: &[u8],
+    tokenizer: &[u8],
+    bank: &RoleBank,
+    train_digest: [u8; 32],
+) -> Result<Vec<u8>> {
+    let parent = IntegerDiscreteModel::from_bytes(legacy_paired)?;
+    if parent.artifact_schema() != DISCRETE_PAIRED_SCHEMA
+        || parent.tokenizer_sha256() != Some(hex::encode(Sha256::digest(tokenizer)).as_str())
+    {
+        return Err(invalid(
+            "ordered-role pack requires its frozen paired carrier and original tokenizer",
+        ));
+    }
+    let tokenizer = uor_r4_tokenizer::ByteBpeTokenizer::from_tokenizer_json_bytes(tokenizer)
+        .ok_or_else(|| invalid("invalid ordered-role tokenizer JSON"))?;
+    if tokenizer.vocab_size() != ROLE_VOCAB {
+        return Err(invalid("ordered-role tokenizer vocabulary mismatch"));
+    }
+    let framing = RoleFraming::from_tokenizer(&tokenizer)?;
+    bank.verify_bindings(&parent.ordered_role_bindings(&framing, train_digest)?)?;
+    let classes: Vec<_> = parent.ordered_role_sites()?.word_classes().collect();
+    let header_len = u64::from_le_bytes(
+        legacy_paired[8..16]
+            .try_into()
+            .map_err(|_| invalid("legacy paired header length mismatch"))?,
+    ) as usize;
+    let end = 16 + header_len;
+    let mut envelope: RoleEnvelope = serde_json::from_slice(&legacy_paired[16..end])?;
+    let header = envelope
+        .paired
+        .as_mut()
+        .ok_or_else(|| invalid("missing frozen paired header"))?;
+    let base = &legacy_paired[end.next_multiple_of(ALIGN) + header.bank_bytes..];
+    let raw = bank.to_bytes();
+    envelope.schema = DISCRETE_ORDERED_ROLE_SCHEMA.to_owned();
+    header.bank_bytes = ROLE_RECORD_BYTES;
+    header.bank_sha256 = hex::encode(Sha256::digest(raw));
+    header.ordered = Some(paired_copy::OrderedHeader {
+        framing,
+        train_sha256: hex::encode(train_digest),
+    });
+    let encoded = serde_json::to_vec(&envelope)?;
+    let mut file = MAGIC.to_vec();
+    file.extend_from_slice(&(encoded.len() as u64).to_le_bytes());
+    file.extend_from_slice(&encoded);
+    file.resize(file.len().next_multiple_of(ALIGN), 0);
+    file.extend_from_slice(&raw);
+    file.extend_from_slice(&classes);
+    file.extend_from_slice(base);
+    let reload = IntegerDiscreteModel::from_bytes(&file)?;
+    if reload.ordered_role_bank().map(RoleBank::to_bytes) != Some(raw) {
+        return Err(invalid("ordered-role artifact reload mismatch"));
+    }
+    Ok(file)
+}
+
+const SPARSE_TRUNK_TABLE_NAMES: [&str; 12] = [
+    "discrete.trunk.read_table",
+    "discrete.trunk.rec_table",
+    "discrete.trunk.read_rec_table",
+    "discrete.trunk.rec_shuf_table",
+    "discrete.trunk.read_rec_shuf_table",
+    "discrete.trunk.rec_unit_table",
+    "discrete.trunk.read_rec_unit_table",
+    "discrete.trunk.query_table",
+    "discrete.trunk.query_read_table",
+    "discrete.trunk.query_rec_table",
+    "discrete.trunk.query_rec_shuf_table",
+    "discrete.trunk.query_rec_unit_table",
+];
+
+struct HashingReader<R> {
+    inner: R,
+    hasher: Sha256,
+}
+
+impl<R: std::io::Read> HashingReader<R> {
+    fn new(inner: R) -> Self {
+        Self {
+            inner,
+            hasher: Sha256::new(),
+        }
+    }
+
+    fn finalize(self) -> String {
+        hex::encode(self.hasher.finalize())
+    }
+}
+
+impl<R: std::io::Read> std::io::Read for HashingReader<R> {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let n = self.inner.read(buf)?;
+        if n > 0 {
+            self.hasher.update(&buf[..n]);
+        }
+        Ok(n)
+    }
+}
+
+fn read_exact_zeros<R: std::io::Read>(reader: &mut R, len: usize, msg: &str) -> Result<()> {
+    let mut buf = [0u8; ALIGN];
+    let mut rem = len;
+    while rem > 0 {
+        let step = rem.min(buf.len());
+        reader
+            .read_exact(&mut buf[..step])
+            .map_err(|_| invalid(msg))?;
+        if buf[..step].iter().any(|&b| b != 0) {
+            return Err(invalid(msg));
+        }
+        rem -= step;
+    }
+    Ok(())
+}
+
+fn read_exact_vec<R: std::io::Read>(reader: &mut R, len: usize, msg: &str) -> Result<Vec<u8>> {
+    let mut out = Vec::new();
+    out.try_reserve_exact(len).map_err(|_| invalid(msg))?;
+    out.resize(len, 0);
+    reader.read_exact(&mut out).map_err(|_| invalid(msg))?;
+    Ok(out)
+}
+
+struct ValidatedLutHeader {
+    header: DiscreteLutHeader,
+    is_trunk: bool,
+    active_s2: bool,
+    has_s2: bool,
+    read_mode: DiscreteReadMode,
+    objective_policy: DiscreteObjectivePolicy,
+    vocab: usize,
+    blocks: usize,
+    stages: usize,
+    base_gates: usize,
+    total_gates: usize,
+    pick_position_frames: bool,
+}
+
+fn parse_and_validate_lut_header(
+    encoded_header: &[u8],
+    allow_role: bool,
+) -> Result<ValidatedLutHeader> {
+    let header: DiscreteLutHeader = serde_json::from_slice(encoded_header)?;
+    let is_trunk = match header.schema.as_str() {
+        DISCRETE_SCHEMA => false,
+        DISCRETE_TRUNK_SCHEMA | DISCRETE_S2_SCHEMA | DISCRETE_S2_EXPERT_SCHEMA => true,
+        _ => {
+            return Err(invalid(
+                "discrete UORLUT01 artifact requires schema uor-r4.lut-discrete/1 or uor-r4.lut-discrete-trunk/1",
+            ));
+        }
+    };
+    if !header.matrices.is_empty() {
+        return Err(invalid(
+            "discrete UORLUT01 artifact requires empty matrices",
+        ));
+    }
+    if header.source.snapshot_schema != SNAPSHOT_SCHEMA
+        || header.source.operator_kappa != OPERATOR_KAPPA
+        || header.source.composition_kappa != COMPOSITION_KAPPA
+    {
+        return Err(invalid(
+            "discrete UORLUT01 snapshot_schema or geometry kappa mismatch",
+        ));
+    }
+    let s = &header.shape;
+    if !(2..=8192).contains(&s.vocabulary)
+        || !(2..=16).contains(&s.blocks)
+        || !(1..=MAX_CONTEXT as u32).contains(&s.context)
+        || !(1..=16).contains(&s.kept_cells)
+        || s.kept_cells > s.vocabulary
+        || expected_stages(s.context) != Some(s.stages)
+    {
+        return Err(invalid("inconsistent or unsupported discrete shape"));
+    }
+    let read_mode = match (s.read_mode.as_str(), s.read_kept, s.read_sweeps) {
+        ("route", 0, 0) => DiscreteReadMode::Route,
+        ("flock", kept, 0) if (1..=MAX_KEPT as u32).contains(&kept) => {
+            DiscreteReadMode::Flock { kept }
+        }
+        ("relation", kept, sweeps)
+            if (1..=MAX_KEPT as u32).contains(&kept) && (1..=MAX_SWEEPS).contains(&sweeps) =>
+        {
+            DiscreteReadMode::Relation { kept, sweeps }
+        }
+        ("pick", 0, 0) => DiscreteReadMode::Pick,
+        _ => return Err(invalid("unsupported discrete read mode or parameters")),
+    };
+    match (read_mode, s.read_position) {
+        (DiscreteReadMode::Pick, 1 | 3) | (DiscreteReadMode::Route, 0) => {}
+        (DiscreteReadMode::Flock { .. } | DiscreteReadMode::Relation { .. }, 0) => {}
+        (DiscreteReadMode::Pick, _) => {
+            return Err(invalid(
+                "Pick read admits only position transport 1 (prefix holonomy) or 3 (identity)",
+            ))
+        }
+        _ => {
+            return Err(invalid(
+                "position transport is served only for the Pick read",
+            ))
+        }
+    }
+    let objective_policy = match s.objective_policy.as_str() {
+        "nearest_address_margin_v1" => DiscreteObjectivePolicy::NearestAddressMarginV1,
+        "occupied_cell_rank_hinge_v1" => DiscreteObjectivePolicy::OccupiedCellRankHingeV1,
+        _ => return Err(invalid("unsupported discrete objective policy")),
+    };
+    let init_ok = match s.read_initialization.as_str() {
+        "zero_gates_v1" => true,
+        "active_leaf_v1" => !matches!(read_mode, DiscreteReadMode::Route),
+        _ => false,
+    };
+    if !init_ok {
+        return Err(invalid("unsupported discrete read initialization"));
+    }
+
+    // A Pick read with prefix holonomy carries one more table, its step
+    // frames (`discrete.position_frames`); every other artifact is unchanged.
+    let pick_position_frames = matches!(read_mode, DiscreteReadMode::Pick) && s.read_position != 3;
+    let plain_tables = if matches!(read_mode, DiscreteReadMode::Pick) && s.read_position == 1 {
+        5
+    } else {
+        4
+    };
+    let active_s2 = header.schema == DISCRETE_S2_EXPERT_SCHEMA;
+    let has_s2 = active_s2 || header.schema == DISCRETE_S2_SCHEMA;
+    if active_s2 && (!allow_role || s.vocabulary != 4096) {
+        return Err(invalid(
+            "active S2 expert requires a standalone 4096-token trunk",
+        ));
+    }
+    let trunk_tables = if has_s2 { 20 } else { 19 };
+    if (!is_trunk && header.tables.len() != plain_tables)
+        || (is_trunk && (header.tables.len() != trunk_tables || s.blocks != 4))
+    {
+        return Err(invalid(
+            "discrete UORLUT01 requires 4 tables (uor-r4.lut-discrete/1) or 19 tables with 4 blocks (uor-r4.lut-discrete-trunk/1)",
+        ));
+    }
+    let vocab = s.vocabulary as usize;
+    let blocks = s.blocks as usize;
+    let stages = s.stages as usize;
+    let base_gates = blocks * stages;
+    let total_gates = if matches!(read_mode, DiscreteReadMode::Relation { .. }) {
+        base_gates + EDGE_TYPES * stages
+    } else {
+        base_gates
+    };
+    Ok(ValidatedLutHeader {
+        header,
+        is_trunk,
+        active_s2,
+        has_s2,
+        read_mode,
+        objective_policy,
+        vocab,
+        blocks,
+        stages,
+        base_gates,
+        total_gates,
+        pick_position_frames,
+    })
+}
+
+fn validate_section_spec(
+    entry: &SectionSpec,
+    expected_kind: SectionKind,
+    expected_len: usize,
+) -> Result<(usize, usize)> {
+    if entry.kind != expected_kind || entry.len != expected_len {
+        return Err(invalid(format!(
+            "table {} kind or length mismatch",
+            entry.name
+        )));
+    }
+    let expected_bytes = expected_len
+        .checked_mul(expected_kind.width())
+        .ok_or_else(|| invalid("table byte size overflow"))?;
+    if !(entry.span.offset as usize).is_multiple_of(ALIGN)
+        || entry.span.bytes != expected_bytes as u64
+    {
+        return Err(invalid(format!(
+            "table {} alignment or byte span mismatch",
+            entry.name
+        )));
+    }
+    let start = usize::try_from(entry.span.offset).map_err(|_| invalid("table offset overflow"))?;
+    let _end = start
+        .checked_add(expected_bytes)
+        .ok_or_else(|| invalid("table end overflow"))?;
+    Ok((start, expected_bytes))
+}
+
+struct BaseLutSections {
+    token_blocks: Vec<Vec<[i32; 8]>>,
+    codebook_roots: Vec<[u8; 4]>,
+    cells: Vec<u32>,
+    routes: Vec<Vec<u32>>,
+    level_gates: Vec<Vec<i32>>,
+    relation_gates: Vec<[i32; EDGE_TYPES]>,
+    pick_transport: Option<PickTransport>,
+}
+
+fn decode_u32_vec(bytes: &[u8]) -> Vec<u32> {
+    bytes
+        .chunks_exact(4)
+        .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+        .collect()
+}
+
+fn decode_i32_vec(bytes: &[u8]) -> Vec<i32> {
+    bytes
+        .chunks_exact(4)
+        .map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]))
+        .collect()
+}
+
+fn decode_base_lut_sections(
+    parsed: &ValidatedLutHeader,
+    raw_table_bytes: &[u8],
+    raw_cells_bytes: &[u8],
+    raw_routes_bytes: &[u8],
+    raw_gates_bytes: &[u8],
+    raw_position_frames_bytes: Option<&[u8]>,
+) -> Result<BaseLutSections> {
+    let vocab = parsed.vocab;
+    let blocks = parsed.blocks;
+    let stages = parsed.stages;
+    let base_gates = parsed.base_gates;
+
+    let raw_table = decode_i32_vec(raw_table_bytes);
+    let cells = decode_u32_vec(raw_cells_bytes);
+    let raw_routes = decode_u32_vec(raw_routes_bytes);
+    let raw_gates = decode_i32_vec(raw_gates_bytes);
+
+    if raw_routes.iter().any(|&r| r >= 64) {
+        return Err(invalid("discrete.routes contains action index >= 64"));
+    }
+    if raw_gates.iter().any(|&g| !(-1..=1).contains(&g)) {
+        return Err(invalid("discrete.gates contains trit outside -1..=1"));
+    }
+
+    let mut token_blocks = Vec::with_capacity(vocab);
+    let mut codebook_roots = if blocks == 4 {
+        Vec::with_capacity(vocab)
+    } else {
+        Vec::new()
+    };
+    for token in 0..vocab {
+        let mut tb = Vec::with_capacity(blocks);
+        let mut first_root = 0u32;
+        let mut last_root = 0u32;
+        let mut roots4 = [0u8; 4];
+        for block in 0..blocks {
+            let start = (token * blocks + block) * 8;
+            let mut coords = [0i32; 8];
+            coords.copy_from_slice(&raw_table[start..start + 8]);
+            let root = root_id(&coords).ok_or_else(|| {
+                invalid("discrete.table block is outside the 16-root SpiralCore orbit")
+            })? as u32;
+            if block == 0 {
+                first_root = root;
+            }
+            if block + 1 == blocks {
+                last_root = root;
+            }
+            if block < 4 {
+                roots4[block] = root as u8;
+            }
+            tb.push(coords);
+        }
+        let expected_cell = (first_root << 4) + last_root;
+        if cells[token] != expected_cell {
+            return Err(invalid(
+                "discrete.cells entry disagrees with discrete.table endpoint roots",
+            ));
+        }
+        if blocks == 4 {
+            codebook_roots.push(roots4);
+        }
+        token_blocks.push(tb);
+    }
+
+    let routes: Vec<Vec<u32>> = (0..blocks)
+        .map(|b| raw_routes[b * stages..(b + 1) * stages].to_vec())
+        .collect();
+    let level_gates: Vec<Vec<i32>> = (0..blocks)
+        .map(|b| raw_gates[b * stages..(b + 1) * stages].to_vec())
+        .collect();
+    let mut relation_gates = Vec::new();
+    if matches!(parsed.read_mode, DiscreteReadMode::Relation { .. }) {
+        for stage in 0..stages {
+            let mut rg = [0i32; EDGE_TYPES];
+            let base = base_gates + stage * EDGE_TYPES;
+            rg.copy_from_slice(&raw_gates[base..base + EDGE_TYPES]);
+            relation_gates.push(rg);
+        }
+    }
+    let pick_transport = match (parsed.read_mode, parsed.pick_position_frames) {
+        (DiscreteReadMode::Pick, false) => Some(PickTransport::Identity),
+        (DiscreteReadMode::Pick, true) => {
+            let raw_frames = raw_position_frames_bytes
+                .ok_or_else(|| invalid("missing table discrete.position_frames"))?;
+            let frames: Vec<u8> = decode_u32_vec(raw_frames)
+                .into_iter()
+                .map(|f| u8::try_from(f).ok().filter(|&f| f < 64))
+                .collect::<Option<_>>()
+                .ok_or_else(|| invalid("discrete.position_frames contains frame index >= 64"))?;
+            Some(PickTransport::PrefixHolonomy { frames })
+        }
+        _ => None,
+    };
+
+    Ok(BaseLutSections {
+        token_blocks,
+        codebook_roots,
+        cells,
+        routes,
+        level_gates,
+        relation_gates,
+        pick_transport,
+    })
+}
+
+fn decode_step_candidates(bytes: &[u8]) -> Result<[u8; 64]> {
+    let step_words = decode_u32_vec(bytes);
+    if step_words.len() != 64 || step_words.iter().any(|&w| w >= 16) {
+        return Err(invalid(
+            "discrete.trunk.step_candidates requires 64 candidates in 0..16",
+        ));
+    }
+    let mut step_candidates = [0u8; 64];
+    for (dst, &w) in step_candidates.iter_mut().zip(&step_words) {
+        *dst = w as u8;
+    }
+    Ok(step_candidates)
+}
+
+fn decode_norm_candidates(bytes: &[u8]) -> Result<[u8; 4]> {
+    let norm_words = decode_u32_vec(bytes);
+    if norm_words.len() != 4 || norm_words.iter().any(|&w| w >= 16) {
+        return Err(invalid(
+            "discrete.trunk.norm_candidates requires 4 candidates in 0..16",
+        ));
+    }
+    let mut norm_candidates = [0u8; 4];
+    for (dst, &w) in norm_candidates.iter_mut().zip(&norm_words) {
+        *dst = w as u8;
+    }
+    Ok(norm_candidates)
+}
+
+fn decode_unigram(bytes: &[u8], vocab: usize) -> Result<(u16, Vec<u32>)> {
+    let unigram_words = decode_u32_vec(bytes);
+    if unigram_words.len() != 1 + vocab
+        || (unigram_words[0] as usize) >= vocab
+        || unigram_words[1..].iter().all(|&c| c == 0)
+    {
+        return Err(invalid(
+            "discrete.trunk.unigram length, best_global, or counts invalid",
+        ));
+    }
+    let unigram_best_global = u16::try_from(unigram_words[0])
+        .map_err(|_| invalid("unigram_best_global overflows u16"))?;
+    Ok((unigram_best_global, unigram_words[1..].to_vec()))
+}
+
 impl IntegerDiscreteModel {
     /// Load and validate a `UORLUT01` (`uor-r4.lut-discrete/1` or `uor-r4.lut-discrete-trunk/1`) file from disk.
     pub fn load(path: &Path) -> Result<Self> {
-        Self::from_bytes(&std::fs::read(path)?)
+        let file = std::fs::File::open(path)?;
+        let expected_len = file
+            .metadata()
+            .ok()
+            .filter(|meta| meta.is_file())
+            .map(|meta| meta.len());
+        Self::from_reader_with_len(
+            std::io::BufReader::with_capacity(64 * 1024, file),
+            expected_len,
+        )
+    }
+
+    /// Stream-load and validate a `UORLUT01` container from a sequential byte reader
+    /// without materializing the full file byte buffer for trunk containers.
+    pub fn from_reader<R: std::io::Read>(reader: R) -> Result<Self> {
+        Self::from_reader_with_len(reader, None)
+    }
+
+    pub(crate) fn from_reader_with_len<R: std::io::Read>(
+        reader: R,
+        expected_len: Option<u64>,
+    ) -> Result<Self> {
+        Self::read_reader(reader, expected_len, false)
+    }
+
+    fn read_reader<R: std::io::Read>(
+        reader: R,
+        expected_len: Option<u64>,
+        opening_base: bool,
+    ) -> Result<Self> {
+        use std::io::Read;
+
+        if opening_base && expected_len.is_some_and(|len| len > native_opening::MAX_BASE_BYTES) {
+            return Err(invalid(
+                "native opening nested trunk byte length exceeds fit layout",
+            ));
+        }
+        let mut reader = HashingReader::new(reader);
+        let mut preamble = [0u8; 16];
+        reader
+            .read_exact(&mut preamble)
+            .map_err(|_| invalid("missing UORLUT01 magic"))?;
+        if &preamble[..8] != MAGIC {
+            return Err(invalid("missing UORLUT01 magic"));
+        }
+        let header_len = u64::from_le_bytes([
+            preamble[8],
+            preamble[9],
+            preamble[10],
+            preamble[11],
+            preamble[12],
+            preamble[13],
+            preamble[14],
+            preamble[15],
+        ]);
+        let max_header = if opening_base {
+            native_opening::MAX_BASE_HEADER
+        } else {
+            MAX_HEADER
+        };
+        if header_len > max_header || expected_len.is_some_and(|len| len < 16 + header_len) {
+            return Err(invalid("UORLUT01 header length out of bounds"));
+        }
+        let mut encoded_header = Vec::new();
+        (&mut reader)
+            .take(header_len)
+            .read_to_end(&mut encoded_header)?;
+        if encoded_header.len() != header_len as usize {
+            return Err(invalid("UORLUT01 header length out of bounds"));
+        }
+        #[derive(Deserialize)]
+        struct Schema {
+            schema: String,
+        }
+        let schema = serde_json::from_slice::<Schema>(&encoded_header)?.schema;
+        if opening_base && schema != DISCRETE_TRUNK_SCHEMA {
+            return Err(invalid("native opening requires a plain nested D11 trunk"));
+        }
+        if matches!(
+            schema.as_str(),
+            native_opening::SCHEMA
+                | native_occurrence::SCHEMA
+                | native_whole_turn::SCHEMA
+                | native_interval::SCHEMA
+                | native_interval::DIRECTED_SCHEMA
+                | native_word_ending::SCHEMA
+                | native_source_choice::SCHEMA
+                | native_termination::SCHEMA
+        ) {
+            let expected_body = expected_len
+                .map(|len| {
+                    len.checked_sub(16 + header_len)
+                        .ok_or_else(|| invalid("native opening header exceeds file size"))
+                })
+                .transpose()?;
+            let mut model = match schema.as_str() {
+                native_termination::SCHEMA => {
+                    native_termination::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                native_interval::SCHEMA | native_interval::DIRECTED_SCHEMA => {
+                    native_interval::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                native_whole_turn::SCHEMA => {
+                    native_whole_turn::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                native_source_choice::SCHEMA => {
+                    native_source_choice::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                native_word_ending::SCHEMA => {
+                    native_word_ending::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                native_occurrence::SCHEMA => {
+                    native_occurrence::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                _ => native_opening::read_from(&mut reader, &encoded_header, expected_body)?,
+            };
+            model.artifact_sha256 = reader.finalize();
+            return Ok(model);
+        }
+        if !matches!(
+            schema.as_str(),
+            DISCRETE_TRUNK_SCHEMA | DISCRETE_S2_SCHEMA | DISCRETE_S2_EXPERT_SCHEMA
+        ) {
+            let mut full = Vec::with_capacity(16 + encoded_header.len());
+            full.extend_from_slice(&preamble);
+            full.extend_from_slice(&encoded_header);
+            reader.inner.read_to_end(&mut full)?;
+            return Self::read_container(&full, true);
+        }
+
+        let parsed = parse_and_validate_lut_header(&encoded_header, true)?;
+        if opening_base {
+            native_opening::validate_base(
+                &parsed.header.shape,
+                parsed.header.tokenizer_sha256.as_deref(),
+            )?;
+        }
+        let unaligned = 16 + (header_len as usize);
+        let data_start = unaligned + (ALIGN - unaligned % ALIGN) % ALIGN;
+        // Validate monotonic alignment layout and section metadata up front.
+        let mut prev_end = 0usize;
+        for entry in &parsed.header.tables {
+            let start =
+                usize::try_from(entry.span.offset).map_err(|_| invalid("table offset overflow"))?;
+            let span_bytes =
+                usize::try_from(entry.span.bytes).map_err(|_| invalid("table bytes overflow"))?;
+            let end = start
+                .checked_add(span_bytes)
+                .ok_or_else(|| invalid("table end overflow"))?;
+            if start % ALIGN != 0 || start < prev_end || start - prev_end >= ALIGN {
+                return Err(invalid(
+                    "discrete UORLUT01 section ordering, alignment gap, or zero-padding invalid",
+                ));
+            }
+            prev_end = end;
+        }
+        let expected_end = (data_start as u64)
+            .checked_add(prev_end as u64)
+            .ok_or_else(|| invalid("table end overflow"))?;
+        if opening_base && expected_end > native_opening::MAX_BASE_BYTES {
+            return Err(invalid(
+                "native opening nested trunk byte length exceeds fit layout",
+            ));
+        }
+        if expected_len.is_some_and(|len| len != expected_end) {
+            return Err(invalid(
+                "discrete UORLUT01 file length disagrees with section table layout",
+            ));
+        }
+        for (idx, name, words) in [
+            (4usize, "discrete.trunk.step_candidates", 64),
+            (5, "discrete.trunk.norm_candidates", 4),
+            (6, "discrete.trunk.unigram", 1 + parsed.vocab),
+        ] {
+            let entry = &parsed.header.tables[idx];
+            if entry.name != name || entry.kind != SectionKind::U32 {
+                return Err(invalid(format!("trunk table {name} name or kind mismatch")));
+            }
+            validate_section_spec(entry, SectionKind::U32, words)?;
+        }
+        for (offset, name) in SPARSE_TRUNK_TABLE_NAMES.iter().enumerate() {
+            let entry = &parsed.header.tables[7 + offset];
+            if entry.name != *name || entry.kind != SectionKind::U32 {
+                return Err(invalid(format!("trunk table {name} name or kind mismatch")));
+            }
+            if opening_base
+                && (!entry.len.is_multiple_of(3)
+                    || entry.len / 3 > native_opening::MAX_BASE_TABLE_TRIPLES)
+            {
+                return Err(invalid(format!(
+                    "nested sparse trunk table {name} exceeds fit layout"
+                )));
+            }
+            validate_section_spec(entry, SectionKind::U32, entry.len)?;
+        }
+        if parsed.has_s2 {
+            let entry = &parsed.header.tables[19];
+            if entry.name != S2_SECTION {
+                return Err(invalid("missing final S2 section"));
+            }
+            validate_section_spec(entry, SectionKind::U32, entry.len)?;
+        }
+        for (name, kind, len) in [
+            (
+                "discrete.table",
+                SectionKind::I32,
+                parsed.vocab * parsed.blocks * 8,
+            ),
+            ("discrete.cells", SectionKind::U32, parsed.vocab),
+            ("discrete.routes", SectionKind::U32, parsed.base_gates),
+            ("discrete.gates", SectionKind::I32, parsed.total_gates),
+        ] {
+            let entry = parsed
+                .header
+                .tables
+                .iter()
+                .find(|t| t.name == name)
+                .ok_or_else(|| invalid(format!("missing table {name}")))?;
+            validate_section_spec(entry, kind, len)?;
+        }
+        if parsed.pick_position_frames {
+            let entry = parsed
+                .header
+                .tables
+                .iter()
+                .find(|t| t.name == "discrete.position_frames")
+                .ok_or_else(|| invalid("missing table discrete.position_frames"))?;
+            validate_section_spec(entry, SectionKind::U32, parsed.blocks * 16)?;
+        }
+        read_exact_zeros(
+            &mut reader,
+            data_start - unaligned,
+            "UORLUT01 header padding is missing or non-zero",
+        )?;
+
+        let mut raw_table_bytes = None;
+        let mut raw_cells_bytes = None;
+        let mut raw_routes_bytes = None;
+        let mut raw_gates_bytes = None;
+        let mut raw_position_frames_bytes = None;
+        let mut step_candidates = None;
+        let mut norm_candidates = None;
+        let mut unigram = None;
+        let mut sparse_tables: [Option<DiscreteSparseCountTable>; 12] = Default::default();
+        let mut s2 = None;
+
+        let mut cursor = 0usize;
+        for (idx, entry) in parsed.header.tables.iter().enumerate() {
+            let start = entry.span.offset as usize;
+            let span_bytes = entry.span.bytes as usize;
+            read_exact_zeros(
+                &mut reader,
+                start - cursor,
+                "discrete UORLUT01 section ordering, alignment gap, or zero-padding invalid",
+            )?;
+            let sec_msg = format!("table {} span out of bounds", entry.name);
+            if (7..19).contains(&idx) {
+                sparse_tables[idx - 7] = Some(DiscreteSparseCountTable::from_triple_reader(
+                    &mut reader,
+                    span_bytes,
+                    parsed.vocab,
+                    opening_base,
+                )?);
+            } else if parsed.has_s2 && idx == 19 {
+                let bytes = read_exact_vec(&mut reader, span_bytes, &sec_msg)?;
+                s2 = Some(FrozenS2Table::from_boxed_bytes(
+                    bytes.into_boxed_slice(),
+                    parsed.vocab,
+                )?);
+            } else {
+                let bytes = read_exact_vec(&mut reader, span_bytes, &sec_msg)?;
+                match entry.name.as_str() {
+                    "discrete.table" => raw_table_bytes = Some(bytes),
+                    "discrete.cells" => raw_cells_bytes = Some(bytes),
+                    "discrete.routes" => raw_routes_bytes = Some(bytes),
+                    "discrete.gates" => raw_gates_bytes = Some(bytes),
+                    "discrete.position_frames" if parsed.pick_position_frames => {
+                        raw_position_frames_bytes = Some(bytes);
+                    }
+                    _ if idx == 4 => step_candidates = Some(decode_step_candidates(&bytes)?),
+                    _ if idx == 5 => norm_candidates = Some(decode_norm_candidates(&bytes)?),
+                    _ if idx == 6 => unigram = Some(decode_unigram(&bytes, parsed.vocab)?),
+                    other => return Err(invalid(format!("unexpected trunk table {other}"))),
+                }
+            }
+            cursor = start + span_bytes;
+        }
+        let mut eof_probe = [0u8; 1];
+        if reader.read(&mut eof_probe)? != 0 {
+            return Err(invalid("discrete UORLUT01 has unexpected trailing bytes"));
+        }
+
+        let base = decode_base_lut_sections(
+            &parsed,
+            &raw_table_bytes.ok_or_else(|| invalid("missing table discrete.table"))?,
+            &raw_cells_bytes.ok_or_else(|| invalid("missing table discrete.cells"))?,
+            &raw_routes_bytes.ok_or_else(|| invalid("missing table discrete.routes"))?,
+            &raw_gates_bytes.ok_or_else(|| invalid("missing table discrete.gates"))?,
+            raw_position_frames_bytes.as_deref(),
+        )?;
+        let (unigram_best_global, unigram_counts) =
+            unigram.ok_or_else(|| invalid("missing table discrete.trunk.unigram"))?;
+        let trunk = Some(DiscreteTrunkTables {
+            s2,
+            active_s2: parsed.active_s2,
+            step_candidates: step_candidates
+                .ok_or_else(|| invalid("missing table discrete.trunk.step_candidates"))?,
+            norm_candidates: norm_candidates
+                .ok_or_else(|| invalid("missing table discrete.trunk.norm_candidates"))?,
+            unigram_best_global,
+            unigram_counts,
+            read_table: sparse_tables[0]
+                .take()
+                .ok_or_else(|| invalid("missing read_table"))?,
+            rec_table: sparse_tables[1]
+                .take()
+                .ok_or_else(|| invalid("missing rec_table"))?,
+            read_rec_table: sparse_tables[2]
+                .take()
+                .ok_or_else(|| invalid("missing read_rec_table"))?,
+            rec_shuf_table: sparse_tables[3]
+                .take()
+                .ok_or_else(|| invalid("missing rec_shuf_table"))?,
+            read_rec_shuf_table: sparse_tables[4]
+                .take()
+                .ok_or_else(|| invalid("missing read_rec_shuf_table"))?,
+            rec_unit_table: sparse_tables[5]
+                .take()
+                .ok_or_else(|| invalid("missing rec_unit_table"))?,
+            read_rec_unit_table: sparse_tables[6]
+                .take()
+                .ok_or_else(|| invalid("missing read_rec_unit_table"))?,
+            query_table: sparse_tables[7]
+                .take()
+                .ok_or_else(|| invalid("missing query_table"))?,
+            query_read_table: sparse_tables[8]
+                .take()
+                .ok_or_else(|| invalid("missing query_read_table"))?,
+            query_rec_table: sparse_tables[9]
+                .take()
+                .ok_or_else(|| invalid("missing query_rec_table"))?,
+            query_rec_shuf_table: sparse_tables[10]
+                .take()
+                .ok_or_else(|| invalid("missing query_rec_shuf_table"))?,
+            query_rec_unit_table: sparse_tables[11]
+                .take()
+                .ok_or_else(|| invalid("missing query_rec_unit_table"))?,
+        });
+
+        let artifact_sha256 = reader.finalize();
+        Ok(Self {
+            count_mixer: None,
+            opening: None,
+            occurrence: None,
+            whole_turn: None,
+            interval: None,
+            source_choice: None,
+            word_ending: None,
+            termination: None,
+            role_policy: None,
+            contextual_source: None,
+            pair_rank: None,
+            assertion_arm: None,
+            tokenizer_sha256: parsed.header.tokenizer_sha256,
+            shape: parsed.header.shape,
+            source: parsed.header.source,
+            read_mode: parsed.read_mode,
+            objective_policy: parsed.objective_policy,
+            artifact_sha256,
+            token_blocks: base.token_blocks,
+            codebook_roots: base.codebook_roots,
+            cells: base.cells,
+            routes: base.routes,
+            level_gates: base.level_gates,
+            relation_gates: base.relation_gates,
+            trunk,
+            state_transport_knockout: false,
+            pick_transport: base.pick_transport,
+        })
     }
 
     /// Parse and validate a `UORLUT01` (`uor-r4.lut-discrete/1` or `uor-r4.lut-discrete-trunk/1`) byte buffer.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
+        Self::read_container(bytes, true)
+    }
+
+    fn read_container(bytes: &[u8], allow_role: bool) -> Result<Self> {
         if bytes.len() < 16 || &bytes[..8] != MAGIC {
             return Err(invalid("missing UORLUT01 magic"));
         }
@@ -938,82 +3011,273 @@ impl IntegerDiscreteModel {
         if header_len > MAX_HEADER || 16 + (header_len as usize) > bytes.len() {
             return Err(invalid("UORLUT01 header length out of bounds"));
         }
-        let header: DiscreteLutHeader =
-            serde_json::from_slice(&bytes[16..16 + (header_len as usize)])?;
-        let is_trunk = match header.schema.as_str() {
-            DISCRETE_SCHEMA => false,
-            DISCRETE_TRUNK_SCHEMA => true,
-            _ => {
+        let end_header = 16 + header_len as usize;
+        let encoded_header = &bytes[16..end_header];
+        #[derive(Deserialize)]
+        struct Schema {
+            schema: String,
+        }
+        let schema = serde_json::from_slice::<Schema>(encoded_header)?.schema;
+        if matches!(
+            schema.as_str(),
+            native_opening::SCHEMA
+                | native_occurrence::SCHEMA
+                | native_whole_turn::SCHEMA
+                | native_interval::SCHEMA
+                | native_interval::DIRECTED_SCHEMA
+                | native_word_ending::SCHEMA
+                | native_source_choice::SCHEMA
+                | native_termination::SCHEMA
+        ) {
+            if !allow_role {
+                return Err(invalid("nested native opening artifacts are invalid"));
+            }
+            let mut reader = &bytes[end_header..];
+            let expected_body = Some(reader.len() as u64);
+            let mut model = match schema.as_str() {
+                native_termination::SCHEMA => {
+                    native_termination::read_from(&mut reader, encoded_header, expected_body)?
+                }
+                native_interval::SCHEMA | native_interval::DIRECTED_SCHEMA => {
+                    native_interval::read_from(&mut reader, encoded_header, expected_body)?
+                }
+                native_whole_turn::SCHEMA => {
+                    native_whole_turn::read_from(&mut reader, encoded_header, expected_body)?
+                }
+                native_source_choice::SCHEMA => {
+                    native_source_choice::read_from(&mut reader, &encoded_header, expected_body)?
+                }
+                native_word_ending::SCHEMA => {
+                    native_word_ending::read_from(&mut reader, encoded_header, expected_body)?
+                }
+                native_occurrence::SCHEMA => {
+                    native_occurrence::read_from(&mut reader, encoded_header, expected_body)?
+                }
+                _ => native_opening::read_from(&mut reader, encoded_header, expected_body)?,
+            };
+            model.artifact_sha256 = hex::encode(Sha256::digest(bytes));
+            return Ok(model);
+        }
+        if matches!(
+            schema.as_str(),
+            pair_rank::SCHEMA | pair_rank::CANDIDATE_SCHEMA
+        ) {
+            return pair_rank::read(bytes, encoded_header, end_header, allow_role);
+        }
+        if schema == rival_admission::SCHEMA {
+            return rival_admission::read(bytes, encoded_header, end_header, allow_role);
+        }
+        if schema == assertion_retrieval::SCHEMA {
+            return assertion_retrieval::read(bytes, encoded_header, end_header, allow_role);
+        }
+        if matches!(
+            schema.as_str(),
+            contextual_source::SCHEMA | contextual_source::RECURRENCE_SCHEMA
+        ) {
+            return contextual_source::read_carrier(bytes, encoded_header, end_header, allow_role);
+        }
+        if matches!(
+            schema.as_str(),
+            DISCRETE_ALL_STARTS_SCHEMA
+                | DISCRETE_REQUESTED_OCCURRENCE_SCHEMA
+                | DISCRETE_USER_TEXT_ONLY_SCHEMA
+                | DISCRETE_CLAUSE_TO_ENTITY_SCHEMA
+        ) {
+            if !allow_role {
+                return Err(invalid("nested onset artifact"));
+            }
+            let envelope: OnsetEnvelope = serde_json::from_slice(encoded_header)?;
+            if schema != onset_schema(envelope.requested_policy.as_ref()) {
                 return Err(invalid(
-                    "discrete UORLUT01 artifact requires schema uor-r4.lut-discrete/1 or uor-r4.lut-discrete-trunk/1",
+                    "requested policy and onset artifact schema disagree",
                 ));
             }
-        };
-        if !header.matrices.is_empty() {
-            return Err(invalid(
-                "discrete UORLUT01 artifact requires empty matrices",
-            ));
+            let start = end_header.next_multiple_of(ALIGN);
+            let payload = bytes
+                .get(start..)
+                .ok_or_else(|| invalid("missing onset artifact payload"))?;
+            if envelope.span_bytes > MAX_ONSET_SPAN_BYTES
+                || bytes[end_header..start].iter().any(|&byte| byte != 0)
+            {
+                return Err(invalid("invalid onset span length or padding"));
+            }
+            let (raw, attachment) = payload
+                .split_at_checked(crate::all_starts::BANK_BYTES)
+                .ok_or_else(|| invalid("truncated onset bank"))?;
+            let (span, paired) = attachment
+                .split_at_checked(envelope.span_bytes)
+                .ok_or_else(|| invalid("truncated onset span state"))?;
+            if Sha256::digest(raw).as_slice() != read_role_digest(&envelope.bank_sha256)?
+                || Sha256::digest(span).as_slice() != read_role_digest(&envelope.span_sha256)?
+                || Sha256::digest(paired).as_slice() != read_role_digest(&envelope.parent_sha256)?
+            {
+                return Err(invalid("onset artifact attachment checksum mismatch"));
+            }
+            let mut parent = read_onset_parent(paired)?;
+            let onset = validate_onset_bank(
+                &parent,
+                span,
+                raw,
+                &envelope.profile,
+                envelope.requested_policy,
+            )?;
+            parent
+                .role_policy
+                .as_mut()
+                .ok_or_else(|| invalid("missing onset role policy"))?
+                .onset = Some(onset);
+            parent.artifact_sha256 = hex::encode(Sha256::digest(bytes));
+            return Ok(parent);
         }
-        if header.source.snapshot_schema != SNAPSHOT_SCHEMA
-            || header.source.operator_kappa != OPERATOR_KAPPA
-            || header.source.composition_kappa != COMPOSITION_KAPPA
-        {
-            return Err(invalid(
-                "discrete UORLUT01 snapshot_schema or geometry kappa mismatch",
-            ));
+        if schema == crate::count_mixer::SCHEMA || schema == crate::count_mixer::CONTEXT_SCHEMA {
+            if !allow_role {
+                return Err(invalid("nested count mixer"));
+            }
+            let env: crate::count_mixer::Envelope = serde_json::from_slice(encoded_header)?;
+            let start = end_header.next_multiple_of(ALIGN);
+            let data = bytes
+                .get(start..)
+                .ok_or_else(|| invalid("missing count mixer payload"))?;
+            if bytes[end_header..start].iter().any(|&v| v != 0) || env.state_bytes > data.len() {
+                return Err(invalid("invalid count mixer bounds or padding"));
+            }
+            let (state, base) = data.split_at(env.state_bytes);
+            if hex::encode(Sha256::digest(state)) != env.state_sha256 {
+                return Err(invalid("count mixer digest mismatch"));
+            }
+            let mut model = Self::read_container(base, false)?;
+            if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
+                || model.artifact_sha256() != env.base_sha256
+                || model.tokenizer_sha256() != Some(env.tokenizer_sha256.as_str())
+                || model.shape.vocabulary != 4096
+            {
+                return Err(invalid("count mixer carrier identity mismatch"));
+            }
+            model.count_mixer = Some(if schema == crate::count_mixer::CONTEXT_SCHEMA {
+                crate::count_mixer::CountMixer::from_context_words(state)?
+            } else {
+                crate::count_mixer::CountMixer::from_words(state)?
+            });
+            model.tokenizer_sha256 = Some(env.tokenizer_sha256);
+            model.artifact_sha256 = hex::encode(Sha256::digest(bytes));
+            return Ok(model);
         }
+        if matches!(
+            schema.as_str(),
+            DISCRETE_ROLE_SCHEMA | DISCRETE_PAIRED_SCHEMA | DISCRETE_ORDERED_ROLE_SCHEMA
+        ) {
+            if !allow_role {
+                return Err(invalid("nested role-copy artifact"));
+            }
+            let mut envelope: RoleEnvelope = serde_json::from_slice(encoded_header)?;
+            let start = end_header.next_multiple_of(ALIGN);
+            let payload = bytes
+                .get(start..)
+                .ok_or_else(|| invalid("missing embedded role-copy trunk"))?;
+            if (envelope.schema != DISCRETE_ROLE_SCHEMA) != envelope.paired.is_some()
+                || bytes[end_header..start].iter().any(|&v| v != 0)
+            {
+                return Err(invalid("invalid role-copy envelope"));
+            }
+            envelope.policy.validate()?;
+            let mut packed_ordered = None;
+            let base = if let Some(header) = envelope.paired {
+                if header.bank_bytes > payload.len()
+                    || (schema == DISCRETE_ORDERED_ROLE_SCHEMA
+                        && header.bank_bytes != ROLE_RECORD_BYTES)
+                    || header.delimiters.is_empty()
+                    || header.delimiters.len() > ROLE_VOCAB
+                    || header
+                        .delimiters
+                        .iter()
+                        .any(|&id| id as usize >= ROLE_VOCAB)
+                    || header.delimiters.windows(2).any(|ids| ids[0] >= ids[1])
+                {
+                    return Err(invalid("invalid paired bank bounds or delimiter IDs"));
+                }
+                let (raw, attachment) = payload.split_at(header.bank_bytes);
+                if hex::encode(Sha256::digest(raw)) != header.bank_sha256 {
+                    return Err(invalid("paired role bank SHA-256 mismatch"));
+                }
+                match (envelope.schema.as_str(), header.ordered) {
+                    (DISCRETE_PAIRED_SCHEMA, None) => {
+                        let roles = crate::paired_role::PairedRoleState::from_bytes(raw)?;
+                        let binding = roles.bindings();
+                        if binding[0] != read_role_digest(&envelope.base_sha256)?
+                            || binding[1] != read_role_digest(&envelope.tokenizer_sha256)?
+                        {
+                            return Err(invalid(
+                                "paired role fit belongs to a different model or tokenizer",
+                            ));
+                        }
+                        envelope.policy.paired = Some(paired_copy::Policy {
+                            roles: paired_copy::Roles::Frozen(roles),
+                            delimiters: header.delimiters,
+                        });
+                        attachment
+                    }
+                    (DISCRETE_ORDERED_ROLE_SCHEMA, Some(ordered)) => {
+                        let bank = RoleBank::from_bytes(raw)?;
+                        ordered.framing.validate()?;
+                        let (classes, base) = attachment
+                            .split_at_checked(ROLE_VOCAB)
+                            .ok_or_else(|| invalid("missing ordered-role word classes"))?;
+                        if classes
+                            .iter()
+                            .any(|&class| u32::from(class) > crate::span_selector::CONT)
+                        {
+                            return Err(invalid("invalid ordered-role word class"));
+                        }
+                        bank.verify_bindings(&role_bindings(
+                            &envelope.base_sha256,
+                            &envelope.tokenizer_sha256,
+                            Sha256::digest(classes).into(),
+                            &ordered.framing,
+                            read_role_digest(&ordered.train_sha256)?,
+                        )?)?;
+                        packed_ordered =
+                            Some((bank, ordered.framing, classes.to_vec(), header.delimiters));
+                        base
+                    }
+                    _ => return Err(invalid("mismatched paired role schema and header")),
+                }
+            } else {
+                payload
+            };
+            let mut model = Self::read_container(base, false)?;
+            if model.artifact_schema() != DISCRETE_TRUNK_SCHEMA
+                || model.artifact_sha256() != envelope.base_sha256
+                || model.tokenizer_sha256() != Some(&envelope.tokenizer_sha256)
+                || model.shape.vocabulary != 4096
+            {
+                return Err(invalid("role-copy carrier or tokenizer identity mismatch"));
+            }
+            if let Some((bank, framing, classes, delimiters)) = packed_ordered {
+                envelope.policy.paired = Some(paired_copy::Policy {
+                    roles: paired_copy::Roles::Ordered {
+                        bank,
+                        framing,
+                        classes,
+                        packed_roots: model.packed_codebook_roots(),
+                    },
+                    delimiters,
+                });
+            }
+            model.tokenizer_sha256 = Some(envelope.tokenizer_sha256);
+            model.artifact_sha256 = hex::encode(Sha256::digest(bytes));
+            model.role_policy = Some(envelope.policy);
+            return Ok(model);
+        }
+        let parsed = parse_and_validate_lut_header(encoded_header, allow_role)?;
         let unaligned = 16 + (header_len as usize);
         let data_start = unaligned + (ALIGN - unaligned % ALIGN) % ALIGN;
         if data_start > bytes.len() || bytes[unaligned..data_start].iter().any(|&b| b != 0) {
             return Err(invalid("UORLUT01 header padding is missing or non-zero"));
         }
         let data = &bytes[data_start..];
-        let s = &header.shape;
-        if !(2..=8192).contains(&s.vocabulary)
-            || !(2..=16).contains(&s.blocks)
-            || !(1..=MAX_CONTEXT as u32).contains(&s.context)
-            || !(1..=16).contains(&s.kept_cells)
-            || s.kept_cells > s.vocabulary
-            || expected_stages(s.context) != Some(s.stages)
-        {
-            return Err(invalid("inconsistent or unsupported discrete shape"));
-        }
-        let read_mode = match (s.read_mode.as_str(), s.read_kept, s.read_sweeps) {
-            ("route", 0, 0) => DiscreteReadMode::Route,
-            ("flock", kept, 0) if (1..=MAX_KEPT as u32).contains(&kept) => {
-                DiscreteReadMode::Flock { kept }
-            }
-            ("relation", kept, sweeps)
-                if (1..=MAX_KEPT as u32).contains(&kept) && (1..=MAX_SWEEPS).contains(&sweeps) =>
-            {
-                DiscreteReadMode::Relation { kept, sweeps }
-            }
-            _ => return Err(invalid("unsupported discrete read mode or parameters")),
-        };
-        let objective_policy = match s.objective_policy.as_str() {
-            "nearest_address_margin_v1" => DiscreteObjectivePolicy::NearestAddressMarginV1,
-            "occupied_cell_rank_hinge_v1" => DiscreteObjectivePolicy::OccupiedCellRankHingeV1,
-            _ => return Err(invalid("unsupported discrete objective policy")),
-        };
-        let init_ok = match s.read_initialization.as_str() {
-            "zero_gates_v1" => true,
-            "active_leaf_v1" => !matches!(read_mode, DiscreteReadMode::Route),
-            _ => false,
-        };
-        if !init_ok {
-            return Err(invalid("unsupported discrete read initialization"));
-        }
-
-        if (!is_trunk && header.tables.len() != 4)
-            || (is_trunk && (header.tables.len() != 19 || s.blocks != 4))
-        {
-            return Err(invalid(
-                "discrete UORLUT01 requires 4 tables (uor-r4.lut-discrete/1) or 19 tables with 4 blocks (uor-r4.lut-discrete-trunk/1)",
-            ));
-        }
-        if is_trunk {
+        if parsed.is_trunk {
             let mut prev_end = 0usize;
-            for entry in &header.tables {
+            for entry in &parsed.header.tables {
                 let start = usize::try_from(entry.span.offset)
                     .map_err(|_| invalid("table offset overflow"))?;
                 let span_bytes = usize::try_from(entry.span.bytes)
@@ -1040,128 +3304,45 @@ impl IntegerDiscreteModel {
 
         let read_section =
             |name: &str, expected_kind: SectionKind, expected_len: usize| -> Result<&[u8]> {
-                let entry = header
+                let entry = parsed
+                    .header
                     .tables
                     .iter()
                     .find(|t| t.name == name)
                     .ok_or_else(|| invalid(format!("missing table {name}")))?;
-                if entry.kind != expected_kind || entry.len != expected_len {
-                    return Err(invalid(format!("table {name} kind or length mismatch")));
-                }
-                let expected_bytes = expected_len
-                    .checked_mul(expected_kind.width())
-                    .ok_or_else(|| invalid("table byte size overflow"))?;
-                if (entry.span.offset as usize) % ALIGN != 0
-                    || entry.span.bytes != expected_bytes as u64
-                {
-                    return Err(invalid(format!(
-                        "table {name} alignment or byte span mismatch"
-                    )));
-                }
-                let start = usize::try_from(entry.span.offset)
-                    .map_err(|_| invalid("table offset overflow"))?;
-                let end = start
-                    .checked_add(expected_bytes)
-                    .ok_or_else(|| invalid("table end overflow"))?;
+                let (start, expected_bytes) =
+                    validate_section_spec(entry, expected_kind, expected_len)?;
+                let end = start + expected_bytes;
                 data.get(start..end)
                     .ok_or_else(|| invalid(format!("table {name} span out of bounds")))
             };
 
-        let vocab = s.vocabulary as usize;
-        let blocks = s.blocks as usize;
-        let stages = s.stages as usize;
-        let base_gates = blocks * stages;
-        let total_gates = if matches!(read_mode, DiscreteReadMode::Relation { .. }) {
-            base_gates + EDGE_TYPES * stages
+        let raw_position_frames = if parsed.pick_position_frames {
+            Some(read_section(
+                "discrete.position_frames",
+                SectionKind::U32,
+                parsed.blocks * 16,
+            )?)
         } else {
-            base_gates
+            None
         };
+        let base = decode_base_lut_sections(
+            &parsed,
+            read_section(
+                "discrete.table",
+                SectionKind::I32,
+                parsed.vocab * parsed.blocks * 8,
+            )?,
+            read_section("discrete.cells", SectionKind::U32, parsed.vocab)?,
+            read_section("discrete.routes", SectionKind::U32, parsed.base_gates)?,
+            read_section("discrete.gates", SectionKind::I32, parsed.total_gates)?,
+            raw_position_frames,
+        )?;
 
-        let raw_table: Vec<i32> =
-            read_section("discrete.table", SectionKind::I32, vocab * blocks * 8)?
-                .chunks_exact(4)
-                .map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]))
-                .collect();
-        let cells: Vec<u32> = read_section("discrete.cells", SectionKind::U32, vocab)?
-            .chunks_exact(4)
-            .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
-            .collect();
-        let raw_routes: Vec<u32> = read_section("discrete.routes", SectionKind::U32, base_gates)?
-            .chunks_exact(4)
-            .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
-            .collect();
-        let raw_gates: Vec<i32> = read_section("discrete.gates", SectionKind::I32, total_gates)?
-            .chunks_exact(4)
-            .map(|b| i32::from_le_bytes([b[0], b[1], b[2], b[3]]))
-            .collect();
-
-        if raw_routes.iter().any(|&r| r >= 64) {
-            return Err(invalid("discrete.routes contains action index >= 64"));
-        }
-        if raw_gates.iter().any(|&g| !(-1..=1).contains(&g)) {
-            return Err(invalid("discrete.gates contains trit outside -1..=1"));
-        }
-
-        let mut token_blocks = Vec::with_capacity(vocab);
-        let mut codebook_roots = if blocks == 4 {
-            Vec::with_capacity(vocab)
-        } else {
-            Vec::new()
-        };
-        for token in 0..vocab {
-            let mut tb = Vec::with_capacity(blocks);
-            let mut first_root = 0u32;
-            let mut last_root = 0u32;
-            let mut roots4 = [0u8; 4];
-            for block in 0..blocks {
-                let start = (token * blocks + block) * 8;
-                let mut coords = [0i32; 8];
-                coords.copy_from_slice(&raw_table[start..start + 8]);
-                let root = root_id(&coords).ok_or_else(|| {
-                    invalid("discrete.table block is outside the 16-root SpiralCore orbit")
-                })? as u32;
-                if block == 0 {
-                    first_root = root;
-                }
-                if block + 1 == blocks {
-                    last_root = root;
-                }
-                if block < 4 {
-                    roots4[block] = root as u8;
-                }
-                tb.push(coords);
-            }
-            let expected_cell = (first_root << 4) + last_root;
-            if cells[token] != expected_cell {
-                return Err(invalid(
-                    "discrete.cells entry disagrees with discrete.table endpoint roots",
-                ));
-            }
-            if blocks == 4 {
-                codebook_roots.push(roots4);
-            }
-            token_blocks.push(tb);
-        }
-
-        let routes: Vec<Vec<u32>> = (0..blocks)
-            .map(|b| raw_routes[b * stages..(b + 1) * stages].to_vec())
-            .collect();
-        let level_gates: Vec<Vec<i32>> = (0..blocks)
-            .map(|b| raw_gates[b * stages..(b + 1) * stages].to_vec())
-            .collect();
-        let mut relation_gates = Vec::new();
-        if matches!(read_mode, DiscreteReadMode::Relation { .. }) {
-            for stage in 0..stages {
-                let mut rg = [0i32; EDGE_TYPES];
-                let base = base_gates + stage * EDGE_TYPES;
-                rg.copy_from_slice(&raw_gates[base..base + EDGE_TYPES]);
-                relation_gates.push(rg);
-            }
-        }
-
-        let trunk = if is_trunk {
-            let read_u32_any = |idx: usize, expected_name: &str| -> Result<Vec<u32>> {
-                let entry = header
+        let trunk = if parsed.is_trunk {
+            let read_u32_bytes = |idx: usize, expected_name: &str| -> Result<&[u8]> {
+                let entry = parsed
+                    .header
                     .tables
                     .get(idx)
                     .ok_or_else(|| invalid(format!("missing trunk table index {idx}")))?;
@@ -1170,72 +3351,40 @@ impl IntegerDiscreteModel {
                         "trunk table {expected_name} name or kind mismatch"
                     )));
                 }
-                let expected_bytes = entry
-                    .len
-                    .checked_mul(4)
-                    .ok_or_else(|| invalid("trunk table byte size overflow"))?;
-                if (entry.span.offset as usize) % ALIGN != 0
-                    || entry.span.bytes != expected_bytes as u64
-                {
-                    return Err(invalid(format!(
-                        "trunk table {expected_name} alignment or byte span mismatch"
-                    )));
-                }
-                let start = usize::try_from(entry.span.offset)
-                    .map_err(|_| invalid("trunk table offset overflow"))?;
-                let end = start
-                    .checked_add(expected_bytes)
-                    .ok_or_else(|| invalid("trunk table end overflow"))?;
-                let slice = data
-                    .get(start..end)
-                    .ok_or_else(|| invalid(format!("trunk table {expected_name} out of bounds")))?;
-                Ok(slice
-                    .chunks_exact(4)
-                    .map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
-                    .collect())
+                let (start, expected_bytes) =
+                    validate_section_spec(entry, SectionKind::U32, entry.len)?;
+                let end = start + expected_bytes;
+                data.get(start..end)
+                    .ok_or_else(|| invalid(format!("trunk table {expected_name} out of bounds")))
             };
 
-            let step_words = read_u32_any(4, "discrete.trunk.step_candidates")?;
-            if step_words.len() != 64 || step_words.iter().any(|&w| w >= 16) {
-                return Err(invalid(
-                    "discrete.trunk.step_candidates requires 64 candidates in 0..16",
-                ));
-            }
-            let mut step_candidates = [0u8; 64];
-            for (dst, &w) in step_candidates.iter_mut().zip(&step_words) {
-                *dst = w as u8;
-            }
-
-            let norm_words = read_u32_any(5, "discrete.trunk.norm_candidates")?;
-            if norm_words.len() != 4 || norm_words.iter().any(|&w| w >= 16) {
-                return Err(invalid(
-                    "discrete.trunk.norm_candidates requires 4 candidates in 0..16",
-                ));
-            }
-            let mut norm_candidates = [0u8; 4];
-            for (dst, &w) in norm_candidates.iter_mut().zip(&norm_words) {
-                *dst = w as u8;
-            }
-
-            let unigram_words = read_u32_any(6, "discrete.trunk.unigram")?;
-            if unigram_words.len() != 1 + vocab
-                || (unigram_words[0] as usize) >= vocab
-                || unigram_words[1..].iter().all(|&c| c == 0)
-            {
-                return Err(invalid(
-                    "discrete.trunk.unigram length, best_global, or counts invalid",
-                ));
-            }
-            let unigram_best_global = u16::try_from(unigram_words[0])
-                .map_err(|_| invalid("unigram_best_global overflows u16"))?;
-            let unigram_counts = unigram_words[1..].to_vec();
+            let step_candidates =
+                decode_step_candidates(read_u32_bytes(4, "discrete.trunk.step_candidates")?)?;
+            let norm_candidates =
+                decode_norm_candidates(read_u32_bytes(5, "discrete.trunk.norm_candidates")?)?;
+            let (unigram_best_global, unigram_counts) =
+                decode_unigram(read_u32_bytes(6, "discrete.trunk.unigram")?, parsed.vocab)?;
 
             let read_sparse = |idx: usize, name: &str| -> Result<DiscreteSparseCountTable> {
-                let words = read_u32_any(idx, name)?;
-                DiscreteSparseCountTable::from_triples(&words, vocab)
+                let slice = read_u32_bytes(idx, name)?;
+                DiscreteSparseCountTable::from_triple_bytes(slice, parsed.vocab)
             };
 
+            let s2 = if parsed.has_s2 {
+                let entry = &parsed.header.tables[19];
+                if entry.name != S2_SECTION {
+                    return Err(invalid("missing final S2 section"));
+                }
+                Some(FrozenS2Table::load(
+                    read_section(S2_SECTION, SectionKind::U32, entry.len)?,
+                    parsed.vocab,
+                )?)
+            } else {
+                None
+            };
             Some(DiscreteTrunkTables {
+                s2,
+                active_s2: parsed.active_s2,
                 step_candidates,
                 norm_candidates,
                 unigram_best_global,
@@ -1259,20 +3408,48 @@ impl IntegerDiscreteModel {
 
         let artifact_sha256 = hex::encode(Sha256::digest(bytes));
         Ok(Self {
-            shape: header.shape,
-            source: header.source,
-            read_mode,
-            objective_policy,
+            count_mixer: None,
+            opening: None,
+            occurrence: None,
+            whole_turn: None,
+            interval: None,
+            source_choice: None,
+            word_ending: None,
+            termination: None,
+            role_policy: None,
+            contextual_source: None,
+            pair_rank: None,
+            assertion_arm: None,
+            tokenizer_sha256: parsed.header.tokenizer_sha256,
+            shape: parsed.header.shape,
+            source: parsed.header.source,
+            read_mode: parsed.read_mode,
+            objective_policy: parsed.objective_policy,
             artifact_sha256,
-            token_blocks,
-            codebook_roots,
-            cells,
-            routes,
-            level_gates,
-            relation_gates,
+            token_blocks: base.token_blocks,
+            codebook_roots: base.codebook_roots,
+            cells: base.cells,
+            routes: base.routes,
+            level_gates: base.level_gates,
+            relation_gates: base.relation_gates,
             trunk,
             state_transport_knockout: false,
+            pick_transport: base.pick_transport,
         })
+    }
+
+    /// Count-state read-back for a model carrying the optional frozen S2 family.
+    pub fn frozen_s2(&self) -> Option<&FrozenS2Table> {
+        self.trunk.as_ref()?.s2.as_ref()
+    }
+
+    /// Returns the retained counts only when their artifact selects active prediction.
+    pub fn active_s2(&self) -> Option<&FrozenS2Table> {
+        self.trunk
+            .as_ref()
+            .filter(|trunk| trunk.active_s2)?
+            .s2
+            .as_ref()
     }
 
     /// Returns `true` when this model was loaded from a 19-table `uor-r4.lut-discrete-trunk/1` container.
@@ -1311,6 +3488,738 @@ impl IntegerDiscreteModel {
         &self.shape
     }
 
+    pub fn count_mixer(&self) -> Option<&crate::count_mixer::CountMixer> {
+        self.count_mixer.as_ref()
+    }
+
+    /// Schema of the artifact loaded by this instance.
+    pub fn artifact_schema(&self) -> &'static str {
+        if self.termination.is_some() {
+            return native_termination::SCHEMA;
+        }
+        if let Some(interval) = &self.interval {
+            return interval.schema();
+        }
+        if self.whole_turn.is_some() {
+            return native_whole_turn::SCHEMA;
+        }
+        if self.source_choice.is_some() {
+            return native_source_choice::SCHEMA;
+        }
+        if self.word_ending.is_some() {
+            return native_word_ending::SCHEMA;
+        }
+        if self.occurrence.is_some() {
+            return native_occurrence::SCHEMA;
+        }
+        if self.opening.is_some() {
+            return native_opening::SCHEMA;
+        }
+        if let Some(bindings) = self.pair_rank_bindings() {
+            return bindings.geometry.schema();
+        }
+        if self.assertion_arm.is_some() {
+            return assertion_retrieval::SCHEMA;
+        }
+        if let Some(arm) = self.contextual_source_arm() {
+            arm.schema()
+        } else if let Some(mixer) = &self.count_mixer {
+            mixer.schema()
+        } else if let Some(policy) = &self.role_policy {
+            if let Some(onset) = &policy.onset {
+                if onset.bank.has_negative_calibration() {
+                    return rival_admission::SCHEMA;
+                }
+                return onset_schema(onset.requested_policy.as_ref());
+            }
+            match policy.paired.as_ref().map(|paired| &paired.roles) {
+                Some(paired_copy::Roles::Frozen(_)) => DISCRETE_PAIRED_SCHEMA,
+                Some(paired_copy::Roles::Ordered { .. }) => DISCRETE_ORDERED_ROLE_SCHEMA,
+                None => DISCRETE_ROLE_SCHEMA,
+            }
+        } else if self.active_s2().is_some() {
+            DISCRETE_S2_EXPERT_SCHEMA
+        } else if self.frozen_s2().is_some() {
+            DISCRETE_S2_SCHEMA
+        } else if self.is_trunk_d11() {
+            DISCRETE_TRUNK_SCHEMA
+        } else {
+            DISCRETE_SCHEMA
+        }
+    }
+
+    pub fn onset_mode(&self) -> Option<crate::all_starts::OnsetMode> {
+        Some(self.role_policy.as_ref()?.onset.as_ref()?.bank.mode())
+    }
+
+    /// A loaded role-copy schema uses the exact-copy cursor.
+    pub fn is_role_copy_carrier(&self) -> bool {
+        self.role_policy.is_some()
+    }
+
+    /// Select an occurrence from the immutable prompt. A role carrier returns an empty
+    /// choice on a disabled read or on abstention; legacy models have no such policy.
+    pub fn role_choice(
+        &self,
+        prompt: &[u32],
+        read: bool,
+    ) -> Result<Option<crate::content_selector::Choice>> {
+        if let Some(result) = self.paired_copy_decision(prompt, read)? {
+            return Ok(Some(result.choice));
+        }
+        self.role_policy
+            .as_ref()
+            .map(|policy| {
+                if read {
+                    policy.choose(prompt, &self.packed_codebook_roots())
+                } else {
+                    Ok(crate::content_selector::Choice::default())
+                }
+            })
+            .transpose()
+    }
+
+    /// Trace the learned role, count of complete supporting values and exact accepted source.
+    pub fn paired_copy_decision(
+        &self,
+        prompt: &[u32],
+        read: bool,
+    ) -> Result<Option<PairedCopyDecision>> {
+        let Some((policy, paired)) = self.paired_policy() else {
+            return Ok(None);
+        };
+        if !read {
+            return Ok(Some(PairedCopyDecision::default()));
+        }
+        self.require_parent_copy_reader()?;
+        paired_copy::Policy::validate_ids(prompt)?;
+        let roles = match &paired.roles {
+            paired_copy::Roles::Frozen(_) => {
+                self.paired_roles_diagnostic(prompt, 0..prompt.len(), false)?
+            }
+            paired_copy::Roles::Ordered { bank, framing, .. } => self
+                .ordered_role_sites()?
+                .prompt(prompt, framing.content(prompt)?)?
+                .predict(bank.mode, &bank.prototypes, 0..prompt.len())?,
+        };
+        self.resolve_paired_roles(policy, paired, prompt, roles, |_| {})
+            .map(Some)
+    }
+
+    fn paired_policy(&self) -> Option<(&RolePolicy, &paired_copy::Policy)> {
+        let policy = self.role_policy.as_ref()?;
+        Some((policy, policy.paired.as_ref()?))
+    }
+
+    pub fn ordered_role_sites(&self) -> Result<RoleSites<'_>> {
+        let (_, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("ordered-role sites require a paired artifact"))?;
+        Ok(match &paired.roles {
+            paired_copy::Roles::Frozen(roles) => {
+                RoleSites::from_frozen(&self.codebook_roots, roles.sites())
+            }
+            paired_copy::Roles::Ordered { classes, .. } => {
+                RoleSites::from_d11(&self.codebook_roots, classes)
+            }
+        })
+    }
+
+    pub fn ordered_role_tables(&self) -> Result<(Vec<u32>, Vec<u32>)> {
+        let sites = self.ordered_role_sites()?;
+        Ok((
+            sites.packed_roots().collect(),
+            sites.word_classes().map(u32::from).collect(),
+        ))
+    }
+
+    pub fn ordered_role_bank(&self) -> Option<&RoleBank> {
+        match &self.paired_policy()?.1.roles {
+            paired_copy::Roles::Ordered { bank, .. } => Some(bank),
+            paired_copy::Roles::Frozen(_) => None,
+        }
+    }
+
+    pub fn ordered_role_framing(&self) -> Option<&RoleFraming> {
+        match &self.paired_policy()?.1.roles {
+            paired_copy::Roles::Ordered { framing, .. } => Some(framing),
+            paired_copy::Roles::Frozen(_) => None,
+        }
+    }
+
+    pub fn ordered_role_bindings(
+        &self,
+        framing: &RoleFraming,
+        train_digest: [u8; 32],
+    ) -> Result<RoleBindings> {
+        framing.validate()?;
+        let tokenizer = self
+            .tokenizer_sha256()
+            .ok_or_else(|| invalid("paired artifact lacks a bound tokenizer"))?;
+        let sites = self.ordered_role_sites()?;
+        let classes: Vec<_> = sites.word_classes().collect();
+        let (_, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("missing paired role policy"))?;
+        let mut bindings = match &paired.roles {
+            paired_copy::Roles::Frozen(legacy) => role_bindings(
+                &hex::encode(legacy.bindings()[0]),
+                tokenizer,
+                Sha256::digest(&classes).into(),
+                framing,
+                train_digest,
+            )?,
+            paired_copy::Roles::Ordered { bank, .. } => *bank.bindings(),
+        };
+        bindings[4] = train_digest;
+        bindings[5] = framing.operator_digest();
+        Ok(bindings)
+    }
+
+    /// Diagnostic legacy ranking keeps full-prefix features even when candidate
+    /// membership is bounded. Ordered roles clip features in the supplied region.
+    pub fn paired_roles_diagnostic(
+        &self,
+        prompt: &[u32],
+        region: core::ops::Range<usize>,
+        lexical_only: bool,
+    ) -> Result<PairedRoleDecision> {
+        let (policy, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("paired role diagnostic requires a paired artifact"))?;
+        paired_copy::Policy::validate_ids(prompt)?;
+        match &paired.roles {
+            paired_copy::Roles::Frozen(roles) => {
+                if !lexical_only {
+                    if let Some(requested) = policy.requested_policy() {
+                        return roles.predict_requested_occurrence(
+                            prompt,
+                            requested.framing().content(prompt)?,
+                            region,
+                            &paired.delimiters,
+                            &policy.span.classes,
+                            requested.context(),
+                        );
+                    }
+                }
+                roles.predict_where(prompt, region, |span| {
+                    !lexical_only
+                        || paired
+                            .assertion_sites(policy, prompt, span)
+                            .next()
+                            .is_some()
+                })
+            }
+            paired_copy::Roles::Ordered { bank, framing, .. } => {
+                if lexical_only {
+                    return Err(invalid("lexical eligibility is a frozen-role diagnostic"));
+                }
+                self.ordered_role_sites()?
+                    .prompt(prompt, framing.content(prompt)?)?
+                    .predict(bank.mode, &bank.prototypes, region)
+            }
+        }
+    }
+
+    pub fn requested_role_framing(&self) -> Option<&RoleFraming> {
+        self.role_policy.as_ref()?.requested_framing()
+    }
+
+    pub fn frozen_role_replay(&self) -> Result<FrozenRoleReplay<'_>> {
+        let (policy, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("frozen role replay requires a paired artifact"))?;
+        let paired_copy::Roles::Frozen(roles) = &paired.roles else {
+            return Err(invalid("frozen role replay requires frozen roles"));
+        };
+        Ok(FrozenRoleReplay {
+            roles,
+            delimiters: &paired.delimiters,
+            assertion_classes: &policy.span.classes,
+            requested_framing: policy.requested_framing(),
+            requested_context: policy.requested_policy().map(RequestedPolicy::context),
+        })
+    }
+
+    /// Compare role scope and candidate enumeration using the sealed bank, then
+    /// hand the result to the ordinary assertion and source reader.
+    pub fn requested_role_replay(
+        &self,
+        prompt: &[u32],
+        arm: RequestedReplayArm,
+    ) -> Result<(PairedCopyDecision, RequestedRoleReplayTrace)> {
+        self.require_parent_copy_reader()?;
+        self.requested_role_replay_inner(prompt, arm, None, pair_rank::Replay::default())
+    }
+
+    /// Widen only the endpoint grammar using facts from the artifact-bound tokenizer.
+    pub fn requested_detached_role_replay(
+        &self,
+        prompt: &[u32],
+        sites: &DetachedWordSites,
+    ) -> Result<(PairedCopyDecision, RequestedRoleReplayTrace)> {
+        self.requested_detached_pair_replay(prompt, sites, pair_rank::Replay::default())
+    }
+
+    fn require_parent_copy_reader(&self) -> Result<()> {
+        if self.pair_rank.is_some() {
+            return Err(invalid(
+                "pair-rank reader requires tokenizer-bound full-detached role selection",
+            ));
+        }
+        Ok(())
+    }
+
+    pub fn pair_rank_bindings(&self) -> Option<&pair_rank::Bindings> {
+        Some(&self.pair_rank.as_ref()?.bindings)
+    }
+
+    /// The caller must verify the original tokenizer bytes against this artifact's
+    /// tokenizer digest before deriving `sites`. The full-detached text client
+    /// checks that binding before it constructs the site table.
+    pub fn requested_detached_pair_replay(
+        &self,
+        prompt: &[u32],
+        sites: &DetachedWordSites,
+        options: pair_rank::Replay,
+    ) -> Result<(PairedCopyDecision, RequestedRoleReplayTrace)> {
+        self.requested_role_replay_inner(
+            prompt,
+            RequestedReplayArm::FullRepeated,
+            Some(sites),
+            options,
+        )
+    }
+
+    fn requested_role_replay_inner(
+        &self,
+        prompt: &[u32],
+        arm: RequestedReplayArm,
+        detached: Option<&DetachedWordSites>,
+        options: pair_rank::Replay,
+    ) -> Result<(PairedCopyDecision, RequestedRoleReplayTrace)> {
+        let replay = self.frozen_role_replay()?;
+        let framing = replay
+            .requested_framing
+            .ok_or_else(|| invalid("role replay requires literal-role framing"))?;
+        let context = replay
+            .requested_context
+            .ok_or_else(|| invalid("role replay requires an occurrence policy"))?;
+        let content = framing.content(prompt)?;
+        let (decision, roles) = if let Some(sites) = detached {
+            replay.roles.requested_detached_occurrence_replay(
+                prompt,
+                content,
+                0..prompt.len(),
+                replay.delimiters,
+                replay.assertion_classes,
+                context,
+                sites,
+            )?
+        } else {
+            replay.roles.requested_occurrence_replay(
+                prompt,
+                content,
+                0..prompt.len(),
+                replay.delimiters,
+                replay.assertion_classes,
+                context,
+                arm,
+            )?
+        };
+        let rank = self.pair_rank.as_ref().filter(|_| detached.is_some());
+        if rank.is_none()
+            && options.project.is_none()
+            && options.oracle.is_none()
+            && matches!(options.orientation, pair_rank::Orientation::Forward)
+        {
+            return self.finish_frozen_role_replay(prompt, decision, roles);
+        }
+        let mut decision = decision;
+        let mut contextual_sources = Vec::new();
+        let mut pair_rank_sources = Vec::new();
+        let mut pair_rank_candidates = Vec::new();
+        let mut assertions = Vec::new();
+        let detached_trace = roles.detached.as_ref();
+        let geometry = rank
+            .map(|policy| policy.bindings.geometry)
+            .or(options.project);
+        if (geometry.is_some() || options.oracle.is_some())
+            && self.contextual_source_arm() != Some(contextual_source::SourceArm::WideRecurrence)
+        {
+            return Err(invalid("pair replay requires a D26 recurrence reader"));
+        }
+        if options.project.is_some() && rank.is_some() {
+            return Err(invalid("pair projection requires the frozen D26 parent"));
+        }
+        if matches!(options.orientation, pair_rank::Orientation::Reversed) && rank.is_none() {
+            return Err(invalid(
+                "reversed pair rank requires a fitted pair-rank carrier",
+            ));
+        }
+        let oracle_heads;
+        let heads = if let Some(oracle) = options.oracle {
+            let trace =
+                detached_trace.ok_or_else(|| invalid("pair oracle requires detached replay"))?;
+            let [start, end] = roles.content;
+            let (fact, query) = (oracle.fact, oracle.query);
+            if !(start <= fact.start
+                && fact.start < fact.end
+                && fact.end <= query.start
+                && query.start < query.end
+                && query.end <= end
+                && trace.raw_assertion_heads.contains(&[fact.start, fact.end])
+                && prompt[fact.start..fact.end] == prompt[query.start..query.end])
+            {
+                return Err(invalid("pair oracle requires a complete original assertion head and its exact query occurrence"));
+            }
+            decision = PairedRoleDecision {
+                requested: Some(query),
+                excluded: None,
+                requested_score: 0,
+                excluded_score: 0,
+                requested_runner_up: 0,
+                excluded_runner_up: 0,
+            };
+            oracle_heads = [[fact.start, fact.end]];
+            Some(oracle_heads.as_slice())
+        } else {
+            detached_trace
+                .filter(|trace| trace.requested_is_detached)
+                .map(|trace| trace.matching_assertion_heads.as_slice())
+        };
+        let (policy, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("missing paired reader"))?;
+        let copy = self.resolve_assertion_subset_with_reader(
+            policy,
+            paired,
+            prompt,
+            decision,
+            None,
+            heads,
+            |w| assertions.push(w),
+            |fact, query| {
+                let Some((fence, baseline, candidates)) =
+                    self.contextual_source_observed(prompt, fact, query)?
+                else {
+                    return Ok(None);
+                };
+                let mut selection = baseline;
+                if let Some(geometry) = geometry {
+                    let mut rank_candidates: Vec<_> = candidates
+                        .iter()
+                        .map(|(candidate, _)| candidate.clone())
+                        .collect();
+                    if geometry == pair_rank::Geometry::CandidatePrefix {
+                        for candidate in &mut rank_candidates {
+                            candidate.contextual = self.contextual_source_coordinates(
+                                prompt,
+                                candidate.span.start,
+                                Some(baseline.arm),
+                            )?;
+                        }
+                    }
+                    if let Some(rank) = rank {
+                        let trace =
+                            rank.bank
+                                .rank(fact, baseline, &rank_candidates, options.orientation);
+                        selection = trace.selection;
+                        pair_rank_sources.push(trace);
+                    }
+                    pair_rank_candidates.push(pair_rank::AssertionCandidates {
+                        fact_span: [fact.start, fact.end],
+                        geometry,
+                        candidates: rank_candidates,
+                    });
+                }
+                contextual_sources.push(ReplayContextualSource {
+                    fact_span: [fact.start, fact.end],
+                    selection: baseline,
+                    candidates,
+                });
+                Ok(Some((fence, selection)))
+            },
+        )?;
+        Ok((
+            copy,
+            RequestedRoleReplayTrace {
+                roles,
+                assertions,
+                contextual_sources,
+                pair_rank_sources,
+                pair_rank_candidates,
+                pair_rank_oracle: options.oracle,
+            },
+        ))
+    }
+
+    fn finish_frozen_role_replay(
+        &self,
+        prompt: &[u32],
+        decision: PairedRoleDecision,
+        roles: crate::paired_role::RequestedOccurrenceTrace,
+    ) -> Result<(PairedCopyDecision, RequestedRoleReplayTrace)> {
+        let (copy, assertions) =
+            if let Some(trace) = roles.detached.as_ref().filter(|t| t.requested_is_detached) {
+                let (policy, paired) = self
+                    .paired_policy()
+                    .ok_or_else(|| invalid("missing paired reader"))?;
+                let mut witnesses = Vec::new();
+                let copy = self.resolve_assertion_subset(
+                    policy,
+                    paired,
+                    prompt,
+                    decision,
+                    None,
+                    Some(&trace.matching_assertion_heads),
+                    |w| witnesses.push(w),
+                )?;
+                (copy, witnesses)
+            } else {
+                self.paired_copy_witness(prompt, decision, None)?
+            };
+        let mut contextual_sources = Vec::new();
+        if let Some(query) = decision.requested {
+            for witness in &assertions {
+                if let Some(expected) = witness.contextual_source {
+                    let [start, end] = witness.fact_span;
+                    let (selection, candidates) =
+                        self.trace_bound_contextual_source(prompt, RoleSpan { start, end }, query)?;
+                    if selection != expected {
+                        return Err(invalid(
+                            "role replay source trace differs from ordinary reader",
+                        ));
+                    }
+                    contextual_sources.push(ReplayContextualSource {
+                        fact_span: witness.fact_span,
+                        selection,
+                        candidates,
+                    });
+                }
+            }
+        }
+        Ok((
+            copy,
+            RequestedRoleReplayTrace {
+                roles,
+                assertions,
+                contextual_sources,
+                pair_rank_sources: Vec::new(),
+                pair_rank_candidates: Vec::new(),
+                pair_rank_oracle: None,
+            },
+        ))
+    }
+
+    pub fn frozen_role_trace(
+        &self,
+        prompt: &[u32],
+        region: core::ops::Range<usize>,
+        lexical_only: bool,
+    ) -> Result<Vec<crate::paired_role::FrozenRoleCandidateTrace>> {
+        let (policy, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("frozen role trace requires its paired artifact"))?;
+        let paired_copy::Roles::Frozen(roles) = &paired.roles else {
+            return Err(invalid("frozen role trace requires its paired artifact"));
+        };
+        roles.trace_where(prompt, region, |span| {
+            !lexical_only
+                || paired
+                    .assertion_sites(policy, prompt, span)
+                    .next()
+                    .is_some()
+        })
+    }
+
+    pub fn ordered_role_trace(
+        &self,
+        prompt: &[u32],
+        region: core::ops::Range<usize>,
+    ) -> Result<Vec<crate::ordered_role::RoleCandidateTrace>> {
+        let bank = self
+            .ordered_role_bank()
+            .ok_or_else(|| invalid("missing ordered-role bank"))?;
+        let framing = self
+            .ordered_role_framing()
+            .ok_or_else(|| invalid("missing ordered-role framing"))?;
+        self.ordered_role_sites()?
+            .prompt(prompt, framing.content(prompt)?)?
+            .trace(bank.mode, &bank.prototypes, region)
+    }
+
+    /// Run the actual assertion fence, consensus and read admission from
+    /// separately computed diagnostic roles. An override changes only requested
+    /// endpoints and must denote a complete original candidate word.
+    pub fn paired_copy_diagnostic(
+        &self,
+        prompt: &[u32],
+        roles: PairedRoleDecision,
+        requested_override: Option<RoleSpan>,
+    ) -> Result<PairedCopyDecision> {
+        self.paired_copy_diagnostic_inner(prompt, roles, requested_override, |_| {})
+    }
+
+    pub fn paired_copy_witness(
+        &self,
+        prompt: &[u32],
+        roles: PairedRoleDecision,
+        requested_override: Option<RoleSpan>,
+    ) -> Result<(PairedCopyDecision, Vec<PairedAssertionWitness>)> {
+        let mut witnesses = Vec::new();
+        let decision =
+            self.paired_copy_diagnostic_inner(prompt, roles, requested_override, |item| {
+                witnesses.push(item);
+            })?;
+        Ok((decision, witnesses))
+    }
+
+    fn paired_copy_diagnostic_inner(
+        &self,
+        prompt: &[u32],
+        mut roles: PairedRoleDecision,
+        requested_override: Option<RoleSpan>,
+        visit: impl FnMut(PairedAssertionWitness),
+    ) -> Result<PairedCopyDecision> {
+        let (policy, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("paired copy diagnostic requires a paired artifact"))?;
+        if let Some(span) = requested_override {
+            let content = self
+                .ordered_role_framing()
+                .map_or_else(|| Ok(1..prompt.len()), |framing| framing.content(prompt))?;
+            if !self
+                .ordered_role_sites()?
+                .prompt(prompt, content)?
+                .candidates()
+                .any(|candidate| candidate == span)
+            {
+                return Err(invalid(
+                    "requested override must be a complete original candidate",
+                ));
+            }
+            roles.requested = Some(span);
+        }
+        self.resolve_paired_roles(policy, paired, prompt, roles, visit)
+    }
+
+    fn resolve_paired_roles(
+        &self,
+        policy: &RolePolicy,
+        paired: &paired_copy::Policy,
+        prompt: &[u32],
+        roles: PairedRoleDecision,
+        visit: impl FnMut(PairedAssertionWitness),
+    ) -> Result<PairedCopyDecision> {
+        let selected = match (self.assertion_arm, roles.requested) {
+            (Some(arm), Some(person)) => Some(
+                self.assertion_retrieval_plan(prompt, person, roles.excluded)?
+                    .select(arm)
+                    .selected_facts,
+            ),
+            _ => None,
+        };
+        self.resolve_assertion_subset(
+            policy,
+            paired,
+            prompt,
+            roles,
+            selected.as_deref(),
+            None,
+            visit,
+        )
+    }
+
+    fn resolve_assertion_subset(
+        &self,
+        policy: &RolePolicy,
+        paired: &paired_copy::Policy,
+        prompt: &[u32],
+        roles: PairedRoleDecision,
+        selected: Option<&[RoleSpan]>,
+        detached_heads: Option<&[[usize; 2]]>,
+        visit: impl FnMut(PairedAssertionWitness),
+    ) -> Result<PairedCopyDecision> {
+        self.require_parent_copy_reader()?;
+        self.resolve_assertion_subset_with_reader(
+            policy,
+            paired,
+            prompt,
+            roles,
+            selected,
+            detached_heads,
+            visit,
+            |fact, query| self.contextual_selection(prompt, fact, query),
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn resolve_assertion_subset_with_reader(
+        &self,
+        policy: &RolePolicy,
+        paired: &paired_copy::Policy,
+        prompt: &[u32],
+        roles: PairedRoleDecision,
+        selected: Option<&[RoleSpan]>,
+        detached_heads: Option<&[[usize; 2]]>,
+        visit: impl FnMut(PairedAssertionWitness),
+        contextual_read: impl FnMut(
+            RoleSpan,
+            RoleSpan,
+        )
+            -> Result<Option<(Option<u32>, contextual_source::SourceSelection)>>,
+    ) -> Result<PairedCopyDecision> {
+        let roots;
+        let packed = if let Some(onset) = &policy.onset {
+            onset.packed_roots.as_slice()
+        } else if let paired_copy::Roles::Ordered { packed_roots, .. } = &paired.roles {
+            packed_roots.as_slice()
+        } else {
+            roots = self.packed_codebook_roots();
+            &roots
+        };
+        paired.choose_with_roles(
+            policy,
+            prompt,
+            packed,
+            roles,
+            selected,
+            detached_heads,
+            visit,
+            contextual_read,
+        )
+    }
+
+    /// Replay only the named original assertion heads. The same native binder
+    /// still requires complete, agreeing values and owns the copy address.
+    pub fn paired_copy_selected_witness(
+        &self,
+        prompt: &[u32],
+        roles: PairedRoleDecision,
+        selected: &[RoleSpan],
+    ) -> Result<(PairedCopyDecision, Vec<PairedAssertionWitness>)> {
+        let (policy, paired) = self
+            .paired_policy()
+            .ok_or_else(|| invalid("missing paired reader"))?;
+        let mut witnesses = Vec::new();
+        let result = self.resolve_assertion_subset(
+            policy,
+            paired,
+            prompt,
+            roles,
+            Some(selected),
+            None,
+            |w| witnesses.push(w),
+        )?;
+        if witnesses.len() != selected.len() {
+            return Err(invalid(
+                "assertion selection includes an inadmissible or repeated head",
+            ));
+        }
+        Ok((result, witnesses))
+    }
+
     pub fn source(&self) -> &DiscreteLutSource {
         &self.source
     }
@@ -1323,6 +4232,23 @@ impl IntegerDiscreteModel {
         &self.artifact_sha256
     }
 
+    /// Tokenizer-byte identity for serving this model from text. The two released
+    /// M1 files predate the header field and are bound by their full-file digests.
+    pub fn tokenizer_sha256(&self) -> Option<&str> {
+        if let Some(digest) = &self.tokenizer_sha256 {
+            return Some(digest);
+        }
+        match self.artifact_sha256.as_str() {
+            "04652a3de8e966a23539b04fbd77c7d9872d9f13a541fcb224d48e766e2c147d" => {
+                Some("a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377")
+            }
+            "1b49e8bd823a1021e31de55c767111f9cf43807d3e6d007644e49281935877de" => {
+                Some("f804ecbee34e3c4e0001a737d003e3d620ba2c40722d416e7f3dd64843e2b30e")
+            }
+            _ => None,
+        }
+    }
+
     pub fn cells(&self) -> &[u32] {
         &self.cells
     }
@@ -1332,6 +4258,138 @@ impl IntegerDiscreteModel {
             .iter()
             .map(|&r| u32::from(pack_4block_roots(r)))
             .collect()
+    }
+
+    /// Replay the lexical carry on the active original-ID record starting at
+    /// the last BOS (or at the first ID of an already-slid window).
+    pub fn p4_lexical_carry(&self, prefix: &[u16], operator: P4LexicalCarry) -> Result<u16> {
+        let start = prefix.iter().rposition(|&id| id == 0).unwrap_or(0);
+        let prefix = &prefix[start..];
+        if prefix.is_empty()
+            || prefix.len() > 2048
+            || self.codebook_roots.len() != 4096
+            || prefix.iter().any(|&id| id >= 4096)
+        {
+            return Err(invalid(
+                "lexical election requires an aligned P4 vocabulary and causal prefix",
+            ));
+        }
+        let trunk = self
+            .trunk
+            .as_ref()
+            .ok_or_else(|| invalid("lexical election requires a recurrence trunk"))?;
+        trunk.compute_carry_code(prefix, &self.codebook_roots, operator)
+    }
+
+    /// Minimal input for the shared AOT D11 recurrence. The ignored unigram
+    /// words between the transforms and original-ID roots are zero-filled.
+    pub fn p4_lexical_trunk_words(&self) -> Result<Vec<u32>> {
+        const VOCAB: usize = 4096;
+        const ROOTS_START: usize = 70 + VOCAB;
+        let trunk = self
+            .trunk
+            .as_ref()
+            .filter(|_| self.codebook_roots.len() == VOCAB)
+            .ok_or_else(|| invalid("P4 lexical recurrence requires the full native trunk"))?;
+        let mut words = vec![0; ROOTS_START + VOCAB];
+        words[0] = 1;
+        for (out, &value) in words[1..65].iter_mut().zip(&trunk.step_candidates) {
+            *out = u32::from(value);
+        }
+        for (out, &value) in words[65..69].iter_mut().zip(&trunk.norm_candidates) {
+            *out = u32::from(value);
+        }
+        for (out, &roots) in words[ROOTS_START..].iter_mut().zip(&self.codebook_roots) {
+            *out = u32::from(pack_4block_roots(roots));
+        }
+        Ok(words)
+    }
+
+    /// Compile the trained four-block Identity Pick codes once for A1 serving.
+    #[cfg(any(feature = "p1-count-serving", feature = "p4-only-client"))]
+    pub fn identity_pick_codes(&self) -> Result<Vec<[u16; 4]>> {
+        if !self.is_trunk_d11()
+            || !matches!(self.read_mode, DiscreteReadMode::Relation { .. })
+            || self.shape.read_position != 0
+            || self.shape.blocks != 4
+        {
+            return Err(invalid(
+                "A1 requires a four-block Relation trunk with its original token codes",
+            ));
+        }
+        self.token_blocks
+            .iter()
+            .map(|blocks| {
+                let row: &[[i32; 8]; 4] = blocks
+                    .as_slice()
+                    .try_into()
+                    .map_err(|_| invalid("wrong A1 token width"))?;
+                Ok(row.map(|root| root_code(&root)))
+            })
+            .collect()
+    }
+
+    /// Reuse only the underlying Relation trunk's common orbit table, routes
+    /// and level gates. Extra relation gates and relation transport are excluded.
+    #[doc(hidden)]
+    pub fn identity_pick_inventory(&self) -> Result<(Vec<i32>, Vec<u32>, Vec<i32>)> {
+        if !self.is_trunk_d11()
+            || !matches!(self.read_mode, DiscreteReadMode::Relation { .. })
+            || self.shape.read_position != 0
+        {
+            return Err(invalid(
+                "identity Pick diagnostic requires a Relation trunk",
+            ));
+        }
+        Ok((
+            self.token_blocks
+                .iter()
+                .flatten()
+                .flatten()
+                .copied()
+                .collect(),
+            self.routes.iter().flatten().copied().collect(),
+            self.level_gates.iter().flatten().copied().collect(),
+        ))
+    }
+
+    /// This raw availability diagnostic supplies identity transport explicitly.
+    /// The successor is the stored original ID and is independent of gate trits.
+    #[doc(hidden)]
+    pub fn observe_identity_pick(&self, prefix: &[u32]) -> Result<IdentityPickDiagnostic> {
+        if !self.is_trunk_d11()
+            || !matches!(self.read_mode, DiscreteReadMode::Relation { .. })
+            || self.shape.read_position != 0
+            || prefix.is_empty()
+            || prefix.len() > self.shape.context as usize
+            || prefix
+                .iter()
+                .enumerate()
+                .any(|(at, &id)| id >= self.shape.vocabulary || id == 1 || (id == 0 && at != 0))
+        {
+            return Err(invalid("invalid causal prefix or Relation Pick source"));
+        }
+        let gates: Vec<_> = self.level_gates.iter().map(|g| g[0]).collect();
+        let read = pick_read(&self.token_blocks, &gates, &PickTransport::Identity, prefix)?;
+        let block_words = read
+            .blocks
+            .iter()
+            .zip(gates)
+            .map(|(block, gate)| {
+                Ok([
+                    read.pick.map_or(u32::MAX, |p| p as u32),
+                    read.distance.unwrap_or(u32::MAX),
+                    read.ties,
+                    (gate + 1) as u32,
+                    root_id(block).ok_or_else(|| invalid("Pick output outside orbit"))? as u32,
+                ])
+            })
+            .collect::<Result<Vec<_>>>()?;
+        Ok(IdentityPickDiagnostic {
+            vector: read.blocks.into_iter().flatten().collect(),
+            block_words,
+            successor: read.pick.map(|p| prefix[p + 1]),
+        })
     }
 
     fn route_read(
@@ -1740,6 +4798,17 @@ impl IntegerDiscreteModel {
         Ok((out, all_rel_scores, all_rel_trace))
     }
 
+    /// Run the Pick read on one causal prefix with this model's blocks, level-0
+    /// gates and position transport, returning the pick beside the read blocks.
+    pub(crate) fn pick_row(&self, prefix: &[u32]) -> Result<PickRead> {
+        let transport = self
+            .pick_transport
+            .as_ref()
+            .ok_or_else(|| invalid("Pick read requested on a model without Pick transport"))?;
+        let gates0: Vec<i32> = self.level_gates.iter().map(|g| g[0]).collect();
+        pick_read(&self.token_blocks, &gates0, transport, prefix)
+    }
+
     fn address_distance(&self, q: &[[i32; 8]], cell: u32) -> u32 {
         let a = root_cost(&q[0], (cell >> 4) as usize).0;
         let b = root_cost(&q[q.len() - 1], (cell & 15) as usize).0;
@@ -1759,60 +4828,236 @@ impl IntegerDiscreteModel {
     /// Evaluate a causal token prefix (`1..=context`) and return the read vector,
     /// admitted cells, top-8 ranked tokens, and top-1 prediction.
     pub fn evaluate_prefix(&self, prefix: &[u32]) -> Result<DiscretePrefixEvaluation> {
-        self.evaluate_prefix_internal(prefix, false)
+        self.evaluate_prefix_internal(prefix, false, native_occurrence::OpeningChoice::Learned)
             .map(|traced| traced.evaluation)
+    }
+
+    /// Score through the native geometric generator, then commit either its
+    /// prediction or the addressed occurrence's exact vocabulary ID. Callers
+    /// feed the returned step's emitted ID and state into the next step.
+    pub fn evaluate_prefix_with_exact_copy(
+        &self,
+        prefix: &[u32],
+        state: ExactCopyState,
+        stops: [u32; 4],
+    ) -> Result<(DiscretePrefixEvaluation, ExactCopyStep)> {
+        let evaluation = self.evaluate_prefix(prefix)?;
+        let step = state.write(prefix, evaluation.prediction, stops)?;
+        Ok((evaluation, step))
     }
 
     /// Evaluate a causal token prefix and retain the exact read decisions made
     /// by the same production path. This is a qualification observation only.
     pub fn evaluate_prefix_traced(&self, prefix: &[u32]) -> Result<DiscreteTracedPrefixEvaluation> {
-        self.evaluate_prefix_internal(prefix, true)
+        self.evaluate_prefix_internal(prefix, true, native_occurrence::OpeningChoice::Learned)
+    }
+
+    /// Identity of the native state and frozen D11 trunk in the loaded artifact.
+    pub fn native_opening_identity(&self) -> Option<native_opening::Identity<'_>> {
+        self.opening.as_ref().map(native_opening::identity)
+    }
+
+    pub fn native_occurrence_identity(&self) -> Option<native_occurrence::Identity<'_>> {
+        self.occurrence
+            .as_ref()
+            .map(native_occurrence::State::identity)
+    }
+
+    /// Observe the ordinary learned path alongside explicit source-position interventions.
+    pub fn observe_native_occurrence(
+        &self,
+        prefix: &[u32],
+        raw_target: Option<u32>,
+        target: u32,
+        gold_pos: Option<u16>,
+        rival_pos: Option<u16>,
+    ) -> Result<native_occurrence::Replay> {
+        native_occurrence::replay(self, prefix, raw_target, target, gold_pos, rival_pos)
+    }
+
+    /// Score two original IDs and canonical space at a fitted opening, and
+    /// verify which original ID the ordinary geometric writer emits.
+    pub fn observe_native_opening(
+        &self,
+        prefix: &[u32],
+        target: u32,
+        rival: u32,
+    ) -> Result<Option<native_opening::Observation>> {
+        native_opening::observe(self, prefix, target, rival)
+    }
+
+    /// The causal geometric read shared by prediction and the contextual
+    /// source projector. A fitted occurrence can supply the trunk pointer.
+    fn causal_geometric_read(
+        &self,
+        prefix: &[u32],
+        trace: Option<&mut Vec<u32>>,
+        source: native_occurrence::OpeningChoice,
+    ) -> Result<(FlockReadParts, Option<TrunkPointerObservation>)> {
+        let occurrence = if self.trunk.is_some() && !self.state_transport_knockout {
+            self.occurrence
+                .as_ref()
+                .and_then(|reader| reader.choose(prefix, &self.codebook_roots, source))
+        } else {
+            None
+        };
+        self.causal_geometric_read_with_occurrence(prefix, trace, occurrence)
+    }
+
+    fn causal_geometric_read_with_occurrence(
+        &self,
+        prefix: &[u32],
+        trace: Option<&mut Vec<u32>>,
+        occurrence: Option<native_occurrence::Candidate>,
+    ) -> Result<(FlockReadParts, Option<TrunkPointerObservation>)> {
+        let plan = build_row_plan(prefix.len())?;
+        let (mut blocks, relation_scores, relation_trace) = match self.read_mode {
+            DiscreteReadMode::Route => (self.route_read(prefix, &plan, trace)?, None, None),
+            DiscreteReadMode::Flock { kept } => {
+                self.flock_or_relation_read(prefix, &plan, kept as usize, 0, false, trace)?
+            }
+            DiscreteReadMode::Relation { kept, sweeps } => {
+                self.flock_or_relation_read(prefix, &plan, kept as usize, sweeps, true, trace)?
+            }
+            DiscreteReadMode::Pick => (self.pick_row(prefix)?.blocks, None, None),
+        };
+        let pointer = match (&self.trunk, self.state_transport_knockout) {
+            (Some(trunk), false) => {
+                let choice = match (occurrence, &self.opening) {
+                    (Some(candidate), _) => Some(candidate.token),
+                    (None, Some(head)) => {
+                        head.decide(self, prefix)?.map(|decision| decision.selected)
+                    }
+                    (None, None) => None,
+                };
+                Some(trunk.apply_joint_pointer_gate(
+                    prefix,
+                    &mut blocks,
+                    &self.codebook_roots,
+                    choice,
+                )?)
+            }
+            _ => None,
+        };
+        Ok(((blocks, relation_scores, relation_trace), pointer))
+    }
+
+    fn validate_prefix(&self, prefix: &[u32]) -> Result<()> {
+        let context = self.shape.context as usize;
+        if prefix.is_empty() || prefix.len() > context {
+            return Err(invalid("prefix length must be in 1..=context"));
+        }
+        if prefix.iter().any(|&tok| tok >= self.shape.vocabulary) {
+            return Err(invalid("prefix token ID outside vocabulary"));
+        }
+        Ok(())
     }
 
     fn evaluate_prefix_internal(
         &self,
         prefix: &[u32],
         retain_trace: bool,
+        source: native_occurrence::OpeningChoice,
     ) -> Result<DiscreteTracedPrefixEvaluation> {
-        let vocab = self.shape.vocabulary;
-        let context = self.shape.context as usize;
-        if prefix.is_empty() || prefix.len() > context {
-            return Err(invalid("prefix length must be in 1..=context"));
-        }
-        if prefix.iter().any(|&tok| tok >= vocab) {
-            return Err(invalid("prefix token ID outside vocabulary"));
-        }
-        let plan = build_row_plan(prefix.len())?;
-        let mut trace_words = Vec::new();
-        let (mut q_blocks, relation_scores, relation_trace_words) = match self.read_mode {
-            DiscreteReadMode::Route => (
-                self.route_read(prefix, &plan, retain_trace.then_some(&mut trace_words))?,
-                None,
-                None,
-            ),
-            DiscreteReadMode::Flock { kept } => self.flock_or_relation_read(
-                prefix,
-                &plan,
-                kept as usize,
-                0,
-                false,
-                retain_trace.then_some(&mut trace_words),
-            )?,
-            DiscreteReadMode::Relation { kept, sweeps } => self.flock_or_relation_read(
-                prefix,
-                &plan,
-                kept as usize,
-                sweeps,
-                true,
-                retain_trace.then_some(&mut trace_words),
-            )?,
-        };
-        if !self.state_transport_knockout {
-            if let Some(ref trunk) = self.trunk {
-                trunk.apply_joint_pointer_gate(prefix, &mut q_blocks, &self.codebook_roots)?;
+        self.validate_prefix(prefix)?;
+        if let Some(table) = self.active_s2() {
+            let read = table.predict_expert(prefix)?;
+            let best = read.top8[0];
+            let mut trace_words = Vec::new();
+            if retain_trace {
+                let key = read.matched_key.unwrap_or(0);
+                trace_words.extend([u32::from(read.matched_key.is_some()), u32::from(read.order)]);
+                trace_words.extend((0..4).map(|i| (key >> (i * 32)) as u32));
+                trace_words.push(read.reads().len() as u32);
+                for entry in read.reads() {
+                    trace_words.extend([u32::from(entry.token), entry.count]);
+                }
+                trace_words.extend([
+                    u32::from(best.token),
+                    best.mass as u32,
+                    (best.mass >> 32) as u32,
+                ]);
             }
+            return Ok(DiscreteTracedPrefixEvaluation {
+                evaluation: DiscretePrefixEvaluation {
+                    prediction: u32::from(best.token),
+                    top8: read
+                        .top8
+                        .iter()
+                        .map(|entry| u32::from(entry.token))
+                        .collect(),
+                    read_vector: Vec::new(),
+                    admitted_cells: Vec::new(),
+                    relation_scores: None,
+                },
+                trace_words,
+                trunk_pointer: None,
+                relation_trace_words: None,
+            });
         }
+        if let Some(mixer) = self.count_mixer() {
+            let previous = prefix[prefix.len() - 1] as u16;
+            let ranked = mixer.top8_for_prefix(prefix);
+            let winner = ranked[0];
+            let trace_words = if retain_trace {
+                let mass = mixer.mass_q32_for_prefix(prefix, winner);
+                let mut trace = vec![
+                    u32::from(previous),
+                    mixer.conditional_weight(),
+                    u32::from(winner),
+                    mass as u32,
+                    (mass >> 32) as u32,
+                ];
+                if let Some(weights) = mixer.context_weights() {
+                    trace.extend(weights);
+                    for route in mixer.context_routes(prefix) {
+                        trace.extend([route as u32, (route >> 32) as u32]);
+                    }
+                }
+                trace
+            } else {
+                Vec::new()
+            };
+            return Ok(DiscreteTracedPrefixEvaluation {
+                evaluation: DiscretePrefixEvaluation {
+                    prediction: u32::from(winner),
+                    top8: ranked.into_iter().map(u32::from).collect(),
+                    read_vector: Vec::new(),
+                    admitted_cells: Vec::new(),
+                    relation_scores: None,
+                },
+                trace_words,
+                trunk_pointer: None,
+                relation_trace_words: None,
+            });
+        }
+        let mut trace_words = Vec::new();
+        let ((q_blocks, relation_scores, relation_trace_words), trunk_pointer) =
+            self.causal_geometric_read(prefix, retain_trace.then_some(&mut trace_words), source)?;
+        let writer = self.rank_geometric_writer(&q_blocks, None)?;
+        let top8 = writer.ranked[..writer.found].to_vec();
+        let read_vector = q_blocks.iter().flatten().copied().collect();
+        Ok(DiscreteTracedPrefixEvaluation {
+            evaluation: DiscretePrefixEvaluation {
+                read_vector,
+                admitted_cells: writer.admitted_cells,
+                top8,
+                prediction: writer.committed_id,
+                relation_scores,
+            },
+            trace_words,
+            relation_trace_words,
+            trunk_pointer,
+        })
+    }
 
+    /// An authenticated ID competes at its exact distance even when the ordinary
+    /// ranking would discard it. The native order is retained for observation.
+    fn rank_geometric_writer(
+        &self,
+        q_blocks: &[[i32; 8]],
+        authenticated_id: Option<u32>,
+    ) -> Result<GeometricWriter> {
         let mut occupied = [false; 256];
         for &cell in &self.cells {
             occupied[cell as usize] = true;
@@ -1824,7 +5069,7 @@ impl IntegerDiscreteModel {
             let mut best_cost = u32::MAX;
             for c in 0..256u32 {
                 if occupied[c as usize] && !used[c as usize] {
-                    let d = self.address_distance(&q_blocks, c);
+                    let d = self.address_distance(q_blocks, c);
                     if d < best_cost || (d == best_cost && best_cell.is_none_or(|bc| c < bc)) {
                         best_cell = Some(c);
                         best_cost = d;
@@ -1838,15 +5083,22 @@ impl IntegerDiscreteModel {
             admitted_cells.push(cell);
         }
 
+        let authenticated_distance = authenticated_id.and_then(|token| {
+            let index = token as usize;
+            self.cells
+                .get(index)
+                .filter(|cell| admitted_cells.contains(cell))
+                .map(|_| self.token_distance(q_blocks, index))
+        });
         let mut ranked = [u32::MAX; 8];
         let mut distance = [u32::MAX; 8];
         let mut found = 0usize;
-        for token in 0..vocab as usize {
+        for token in 0..self.shape.vocabulary as usize {
             let cell = self.cells[token];
             if !admitted_cells.contains(&cell) {
                 continue;
             }
-            let d = self.token_distance(&q_blocks, token);
+            let d = self.token_distance(q_blocks, token);
             let tok = token as u32;
             let mut at = found;
             while at > 0 {
@@ -1871,25 +5123,26 @@ impl IntegerDiscreteModel {
         if found == 0 {
             return Err(invalid("writer admitted zero tokens"));
         }
-        let top8 = ranked[..found].to_vec();
-        let prediction = top8[0];
-        let read_vector = q_blocks.iter().flatten().copied().collect();
-        Ok(DiscreteTracedPrefixEvaluation {
-            evaluation: DiscretePrefixEvaluation {
-                read_vector,
-                admitted_cells,
-                top8,
-                prediction,
-                relation_scores,
-            },
-            trace_words,
-            relation_trace_words,
+        let minimum_distance = distance[0];
+        let copied = authenticated_distance == Some(minimum_distance);
+        Ok(GeometricWriter {
+            admitted_cells,
+            ranked,
+            found,
+            minimum_distance,
+            committed_id: authenticated_id.filter(|_| copied).unwrap_or(ranked[0]),
+            copied,
         })
     }
 
     /// Evaluate a causal token prefix and compute the exact writer loss numerators
     /// and rival counts against `target` (`0..vocabulary`).
     pub fn observe_target(&self, prefix: &[u32], target: u32) -> Result<DiscreteTargetObservation> {
+        if self.count_mixer().is_some() || self.active_s2().is_some() {
+            return Err(invalid(
+                "count experts use target mass instead of trunk hinge loss",
+            ));
+        }
         if target >= self.shape.vocabulary {
             return Err(invalid("target token ID outside vocabulary"));
         }
@@ -1996,6 +5249,76 @@ impl IntegerDiscreteModel {
 mod tests {
     use super::*;
 
+    const COPY_STOPS: [u32; 4] = [16, 1, 0, 201];
+
+    #[test]
+    fn exact_copy_preserves_id_and_replays_the_address_until_release() {
+        let mut prefix = vec![0, 677, 1999, 16, 677, 878, 16];
+        let state = ExactCopyState::new(Some(1), prefix.len() as u32);
+        let first = state.write(&prefix, 1155, COPY_STOPS).unwrap();
+        assert_eq!(first.words(), [1, 1, 2, 7, 677, 677, 1, 0]);
+        prefix.push(first.emitted);
+        let restored = ExactCopyState::from_words(first.state.words());
+        let second = restored.write(&prefix, 878, COPY_STOPS).unwrap();
+        assert_eq!(second.words(), [1, 1, 3, 7, 1999, 1999, 1, 0]);
+        assert_eq!(ExactCopyStep::from_words(second.words()), second);
+        prefix.push(second.emitted);
+        let release = second.state.write(&prefix, 41, COPY_STOPS).unwrap();
+        assert_eq!(release.words(), [0, 1, 3, 7, 41, u32::MAX, 0, 1]);
+        assert_eq!(
+            release.state.write(&prefix, 1, COPY_STOPS).unwrap().words(),
+            [0, 1, 3, 7, 1, u32::MAX, 0, 0]
+        );
+    }
+
+    #[test]
+    fn exact_copy_stops_at_each_delimiter_cap_and_original_fence() {
+        for delimiter in COPY_STOPS {
+            let step = ExactCopyState::new(Some(0), 1)
+                .write(&[delimiter], 42, COPY_STOPS)
+                .unwrap();
+            assert_eq!(step.words(), [0, 0, 0, 1, 42, u32::MAX, 0, 1]);
+        }
+        let prefix = [7; 12];
+        let mut state = ExactCopyState::new(Some(1), 12);
+        for _ in 0..8 {
+            state = state.write(&prefix, 42, COPY_STOPS).unwrap().state;
+        }
+        assert_eq!(
+            state.write(&prefix, 42, COPY_STOPS).unwrap().words(),
+            [0, 1, 9, 12, 42, u32::MAX, 0, 3]
+        );
+        let first = ExactCopyState::new(Some(0), 1)
+            .write(&[7], 42, COPY_STOPS)
+            .unwrap();
+        assert_eq!(
+            first.state.write(&[7, 7], 42, COPY_STOPS).unwrap().words(),
+            [0, 0, 1, 1, 42, u32::MAX, 0, 2]
+        );
+        let off = ExactCopyState::new(None, 1)
+            .write(&[7], 42, COPY_STOPS)
+            .unwrap();
+        assert_eq!(off.words(), [0, u32::MAX, u32::MAX, 1, 42, u32::MAX, 0, 0]);
+    }
+
+    #[test]
+    fn exact_copy_rejects_corrupt_restored_words() {
+        for corrupted in [
+            [1, 2, 2, 32],
+            [1, 1, 0, 12],
+            [2, 0, 2, 12],
+            [1, 0, 9, 12],
+            [1, 11, 13, 12],
+            [1, 12, 12, 12],
+            [1, u32::MAX, u32::MAX, 12],
+            [0, u32::MAX, 1, 12],
+        ] {
+            assert!(ExactCopyState::from_words(corrupted)
+                .write(&[7; 12], 42, COPY_STOPS)
+                .is_err());
+        }
+    }
+
     const A: [i32; 8] = [2, 2, 0, 0, 0, 0, 0, 0];
     const NEG_A: [i32; 8] = [-2, -2, 0, 0, 0, 0, 0, 0];
     const C_ROOT: [i32; 8] = [-2, 2, 0, 0, 0, 0, 0, 0];
@@ -2014,9 +5337,9 @@ mod tests {
         }
     }
 
-    fn build_discrete_uorlut01(
+    fn build_discrete_uorlut01<const BLOCKS: usize>(
         shape: DiscreteLutShape,
-        tokens: &[[[i32; 8]; 2]],
+        tokens: &[[[i32; 8]; BLOCKS]],
         routes: &[u32],
         gates: &[i32],
     ) -> Vec<u8> {
@@ -2025,7 +5348,7 @@ mod tests {
             .iter()
             .map(|blocks| {
                 let r0 = root_id(&blocks[0]).unwrap() as u32;
-                let r1 = root_id(&blocks[1]).unwrap() as u32;
+                let r1 = root_id(&blocks[BLOCKS - 1]).unwrap() as u32;
                 (r0 << 4) + r1
             })
             .collect();
@@ -2060,6 +5383,7 @@ mod tests {
             span: push_section(&mut blob, &gates_bytes),
         });
         let header = DiscreteLutHeader {
+            tokenizer_sha256: None,
             schema: DISCRETE_SCHEMA.to_owned(),
             shape,
             matrices: Vec::new(),
@@ -2074,15 +5398,362 @@ mod tests {
                 geometry_sha256: "33".repeat(32),
             },
         };
-        let json = serde_json::to_vec(&header).unwrap();
+        encode_discrete_fixture(&header, &blob)
+    }
+
+    fn encode_discrete_fixture(header: &DiscreteLutHeader, blob: &[u8]) -> Vec<u8> {
+        let json = serde_json::to_vec(header).unwrap();
         let mut out = Vec::with_capacity(16 + json.len() + ALIGN + blob.len());
         out.extend_from_slice(MAGIC);
         out.extend_from_slice(&(json.len() as u64).to_le_bytes());
         out.extend_from_slice(&json);
         let pad = (ALIGN - out.len() % ALIGN) % ALIGN;
         out.resize(out.len() + pad, 0);
-        out.extend_from_slice(&blob);
+        out.extend_from_slice(blob);
         out
+    }
+
+    #[test]
+    fn authenticated_writer_keeps_an_exact_id_outside_top_eight() {
+        let shape = DiscreteLutShape {
+            vocabulary: 12,
+            blocks: 4,
+            context: 1,
+            kept_cells: 1,
+            stages: 1,
+            read_mode: "route".into(),
+            read_kept: 0,
+            read_sweeps: 0,
+            read_position: 0,
+            objective_policy: "nearest_address_margin_v1".into(),
+            read_initialization: "zero_gates_v1".into(),
+            seed: 7,
+            epoch: 1,
+        };
+        let mut tokens = [[A; 4]; 12];
+        tokens[10] = [A, B, A, A];
+        tokens[11] = [B; 4];
+        let bytes = build_discrete_uorlut01(shape, &tokens, &[0; 4], &[0; 4]);
+        let model = IntegerDiscreteModel::from_bytes(&bytes).unwrap();
+
+        let tied = model.rank_geometric_writer(&[A; 4], Some(9)).unwrap();
+        assert_eq!(tied.ranked, [0, 1, 2, 3, 4, 5, 6, 7]);
+        assert_eq!(tied.minimum_distance, 0);
+        assert_eq!(tied.committed_id, 9);
+        assert!(tied.copied);
+
+        for source in [None, Some(10), Some(11)] {
+            let fallback = model.rank_geometric_writer(&[A; 4], source).unwrap();
+            assert_eq!(fallback.ranked, tied.ranked);
+            assert_eq!(fallback.committed_id, 0);
+            assert!(!fallback.copied);
+        }
+    }
+
+    #[test]
+    fn native_opening_packs_and_replays_the_gate_and_ordinary_writer() {
+        use std::io::Cursor;
+
+        use super::native_opening::{self, Mode};
+
+        let shape = DiscreteLutShape {
+            vocabulary: 4096,
+            blocks: 4,
+            context: 192,
+            kept_cells: 4,
+            stages: expected_stages(192).unwrap(),
+            read_mode: "route".to_owned(),
+            read_kept: 0,
+            read_sweeps: 0,
+            read_position: 0,
+            objective_policy: "nearest_address_margin_v1".to_owned(),
+            read_initialization: "zero_gates_v1".to_owned(),
+            seed: 7,
+            epoch: 1,
+        };
+        let steps = 4 * shape.stages as usize;
+        let mut tokens = vec![[A; 4]; shape.vocabulary as usize];
+        tokens[5] = [NEG_A; 4];
+        tokens[6] = [B; 4];
+        tokens[9] = [B; 4];
+        tokens[native_opening::SPACE as usize] = [D_ROOT; 4];
+        let bare = build_discrete_uorlut01(shape, &tokens, &vec![0; steps], &vec![0; steps]);
+        let header_end = 16 + u64::from_le_bytes(bare[8..16].try_into().unwrap()) as usize;
+        let mut header: DiscreteLutHeader = serde_json::from_slice(&bare[16..header_end]).unwrap();
+        let mut blob = bare[header_end.next_multiple_of(ALIGN)..].to_vec();
+        header.schema = DISCRETE_TRUNK_SCHEMA.to_owned();
+        header.tokenizer_sha256 = Some(native_opening::CANONICAL_TOKENIZER_SHA256.to_owned());
+        let mut priors = vec![0u32; 4097];
+        priors[1] = 20;
+        priors[6] = 10;
+        priors[7] = 10;
+        priors[native_opening::SPACE as usize + 1] = 15;
+        for (name, values) in [
+            ("discrete.trunk.step_candidates", [0u32; 64].as_slice()),
+            ("discrete.trunk.norm_candidates", [0u32; 4].as_slice()),
+            ("discrete.trunk.unigram", priors.as_slice()),
+        ]
+        .into_iter()
+        .chain(SPARSE_TRUNK_TABLE_NAMES.iter().map(|&name| (name, &[][..])))
+        {
+            let data: Vec<u8> = values.iter().flat_map(|x| x.to_le_bytes()).collect();
+            header.tables.push(SectionSpec {
+                name: name.to_owned(),
+                kind: SectionKind::U32,
+                len: values.len(),
+                span: push_section(&mut blob, &data),
+            });
+        }
+        let base = encode_discrete_fixture(&header, &blob);
+        let frozen = IntegerDiscreteModel::from_bytes(&base).unwrap();
+        // With identity frames and one question token the four roots are
+        // unchanged. NEG_A is root 1 and B is root 14 in each block.
+        let a_code = 0x1111u16;
+        let b_code = 0xeeeeu16;
+        let a_key =
+            (4 << native_opening::LEVEL_SHIFT) | native_opening::MARKER_BUCKET | u32::from(a_code);
+        let b_key =
+            (4 << native_opening::LEVEL_SHIFT) | native_opening::MARKER_BUCKET | u32::from(b_code);
+        let mut rows = vec![
+            (0, 1, 0, -1),
+            (0, 1, 5, 0),
+            (0, 1, 6, 0),
+            (native_opening::MARKER_BUCKET, 6, 5, -1),
+            (native_opening::MARKER_BUCKET, 6, 6, 2),
+            (native_opening::MARKER_BUCKET, 6, 9, 3),
+            (a_key, 4, 5, 2),
+            (a_key, 4, 6, -1),
+            (a_key, 4, native_opening::SPACE, 0),
+            (b_key, 3, 5, 6),
+        ];
+        rows.sort_unstable();
+        let tsv: String = rows
+            .into_iter()
+            .map(|(key, support, token, score)| format!("{key}\t{support}\t{token}\t{score}\n"))
+            .collect();
+        let pack = |mode, tsv: &str| {
+            let mut bytes = Vec::new();
+            native_opening::write_artifact(
+                Cursor::new(&base),
+                tsv.as_bytes(),
+                mode,
+                [7; 32],
+                &mut bytes,
+            )
+            .unwrap();
+            bytes
+        };
+        let bytes = pack(Mode::Marker, &tsv);
+        let served = IntegerDiscreteModel::from_reader(Cursor::new(&bytes)).unwrap();
+        assert_eq!(
+            served.artifact_sha256(),
+            IntegerDiscreteModel::from_bytes(&bytes)
+                .unwrap()
+                .artifact_sha256(),
+        );
+        let identity = served.native_opening_identity().unwrap();
+        assert_eq!(identity.base_sha256, frozen.artifact_sha256());
+        assert_eq!(identity.fit_sha256, "07".repeat(32));
+
+        let with_marker = |first| {
+            let mut prefix = vec![first];
+            prefix.extend(native_opening::ASSISTANT_MARKER);
+            prefix
+        };
+        let a = with_marker(5);
+        let b = with_marker(6);
+        let opened = served.observe_native_opening(&a, 5, 6).unwrap().unwrap();
+        assert_eq!(opened.question_state, Some(a_code));
+        assert_eq!(opened.key, Some(a_key));
+        assert_eq!(opened.support, 4);
+        assert_eq!(opened.scores, [2, -1, 0]);
+        assert_eq!(opened.ranks, [1, 4096, 3]);
+        assert_eq!((opened.selected, opened.emitted), (5, 5));
+        assert_eq!(served.evaluate_prefix(&a).unwrap().prediction, 5);
+
+        let swapped = served.observe_native_opening(&b, 5, 6).unwrap().unwrap();
+        assert_eq!(swapped.question_state, Some(b_code));
+        assert_eq!(swapped.key, Some(native_opening::MARKER_BUCKET));
+        assert_eq!((swapped.selected, swapped.emitted), (9, 6));
+        let marker_only = served
+            .observe_native_opening(&native_opening::ASSISTANT_MARKER, 5, 6)
+            .unwrap()
+            .unwrap();
+        assert_eq!(marker_only.question_state, Some(0));
+
+        let mut near_miss = a.clone();
+        near_miss[1] += 1;
+        let miss = served
+            .observe_native_opening(&near_miss, 5, 6)
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            (miss.question_state, miss.key, miss.support),
+            (None, Some(0), 1)
+        );
+        assert_eq!(miss.scores, [0, 0, 0]);
+        assert_eq!(miss.ranks, [2, 3, 1]);
+        assert_eq!(miss.emitted, native_opening::SPACE);
+
+        let colon_bytes = pack(Mode::Colon, "0\t1\t0\t-1\n");
+        let colon = IntegerDiscreteModel::from_bytes(&colon_bytes).unwrap();
+        for prefix in [&a, &b, &near_miss] {
+            let observation = colon.observe_native_opening(prefix, 0, 5).unwrap().unwrap();
+            assert_eq!(observation.question_state, None);
+            assert_eq!(observation.keys, [0, 1 << 20, 2 << 20, 3 << 20, 4 << 20]);
+            assert_eq!(observation.scores, [-1, 0, 0]);
+            assert_eq!(observation.ranks, [4096, 2, 1]);
+            assert_eq!(observation.emitted, native_opening::SPACE);
+        }
+
+        let none = IntegerDiscreteModel::from_bytes(&pack(Mode::Marker, "")).unwrap();
+        let missing = none.observe_native_opening(&a, 5, 6).unwrap().unwrap();
+        assert_eq!(
+            (missing.key, missing.support, missing.scores),
+            (None, 0, [0; 3])
+        );
+        assert_eq!((missing.selected, missing.emitted), (0, 0));
+        let non_colon = &[6, native_opening::SPACE];
+        assert!(served
+            .observe_native_opening(non_colon, 5, 6)
+            .unwrap()
+            .is_none());
+        assert_eq!(
+            served.evaluate_prefix_traced(non_colon).unwrap(),
+            frozen.evaluate_prefix_traced(non_colon).unwrap()
+        );
+
+        let outer_end = 16 + u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
+        let envelope: serde_json::Value = serde_json::from_slice(&bytes[16..outer_end]).unwrap();
+        let state_offset = outer_end + base.len();
+        let rewrap = |envelope: &serde_json::Value, nested: &[u8]| {
+            let json = serde_json::to_vec(envelope).unwrap();
+            [
+                MAGIC.as_slice(),
+                &(json.len() as u64).to_le_bytes(),
+                &json,
+                nested,
+                &bytes[state_offset..],
+            ]
+            .concat()
+        };
+        let bounded_header = |header: &mut DiscreteLutHeader, payload: &[u8]| {
+            let mut end = 0u64;
+            for table in &mut header.tables {
+                table.span.offset = end.next_multiple_of(ALIGN as u64);
+                end = table.span.offset + table.span.bytes;
+            }
+            let mut nested = encode_discrete_fixture(header, payload);
+            let header_end = 16 + u64::from_le_bytes(nested[8..16].try_into().unwrap()) as usize;
+            let declared_len = header_end.next_multiple_of(ALIGN) as u64 + end;
+            if payload.is_empty() {
+                nested.truncate(header_end);
+            }
+            (nested, declared_len, header_end as u64)
+        };
+        for (index, words, expected) in [
+            (4, 65, "kind or length mismatch"),
+            (5, 5, "kind or length mismatch"),
+            (6, 4098, "kind or length mismatch"),
+            (
+                18,
+                3 * (native_opening::MAX_BASE_TABLE_TRIPLES + 1),
+                "exceeds fit layout",
+            ),
+        ] {
+            let mut malformed = header.clone();
+            malformed.tables[index].len = words;
+            malformed.tables[index].span.bytes = 4 * words as u64;
+            let (nested, declared_len, nested_header_end) = bounded_header(&mut malformed, &[]);
+            let mut invalid_envelope = envelope.clone();
+            invalid_envelope["base_bytes"] = declared_len.into();
+            let input = rewrap(&invalid_envelope, &nested);
+            let outer_header_end = 16 + u64::from_le_bytes(input[8..16].try_into().unwrap());
+            let declared_outer_len =
+                outer_header_end + declared_len + (bytes.len() - state_offset) as u64;
+            for outer_size in [None, Some(declared_outer_len)] {
+                let mut cursor = Cursor::new(&input);
+                let error = IntegerDiscreteModel::from_reader_with_len(&mut cursor, outer_size)
+                    .unwrap_err();
+                assert!(error.to_string().contains(expected), "{error}");
+                assert_eq!(cursor.position(), outer_header_end + nested_header_end);
+            }
+            let mut cursor = Cursor::new(&input);
+            let error =
+                IntegerDiscreteModel::from_reader_with_len(&mut cursor, Some(input.len() as u64))
+                    .unwrap_err();
+            assert!(error.to_string().contains("artifact length"));
+            assert_eq!(cursor.position(), outer_header_end);
+        }
+        let mut truncated = header.clone();
+        truncated.tables[18].len = 3 * native_opening::MAX_BASE_TABLE_TRIPLES;
+        truncated.tables[18].span.bytes = 4 * truncated.tables[18].len as u64;
+        let (nested, declared_len, _) = bounded_header(&mut truncated, &blob);
+        let mut cursor = Cursor::new(&nested);
+        let error =
+            IntegerDiscreteModel::read_reader(&mut cursor, Some(declared_len), true).unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("sparse trunk count table span out of bounds"));
+        assert_eq!(cursor.position(), nested.len() as u64);
+
+        let mut oversized_base = envelope.clone();
+        oversized_base["base_bytes"] = (native_opening::MAX_BASE_BYTES + 1).into();
+        let wrapped = rewrap(&oversized_base, &base);
+        let oversized_header_end = 16 + u64::from_le_bytes(wrapped[8..16].try_into().unwrap());
+        let mut cursor = Cursor::new(&wrapped);
+        assert!(IntegerDiscreteModel::from_reader(&mut cursor).is_err());
+        assert_eq!(cursor.position(), oversized_header_end);
+
+        for tokenizer in [None, Some("55".repeat(32))] {
+            header.tokenizer_sha256 = tokenizer;
+            let wrong_base = encode_discrete_fixture(&header, &blob);
+            let error = native_opening::write_artifact(
+                Cursor::new(&wrong_base),
+                tsv.as_bytes(),
+                Mode::Marker,
+                [7; 32],
+                Vec::new(),
+            )
+            .unwrap_err();
+            assert!(error.to_string().contains("canonical tokenizer"));
+
+            let mut wrong_envelope = envelope.clone();
+            wrong_envelope["base_bytes"] = wrong_base.len().into();
+            wrong_envelope["base_sha256"] = hex::encode(Sha256::digest(&wrong_base)).into();
+            let incompatible = rewrap(&wrong_envelope, &wrong_base);
+            let error = IntegerDiscreteModel::from_reader(Cursor::new(&incompatible)).unwrap_err();
+            assert!(error.to_string().contains("canonical tokenizer"));
+            assert!(IntegerDiscreteModel::from_bytes(&incompatible).is_err());
+        }
+        let mut nested = Cursor::new(&bare);
+        let error = IntegerDiscreteModel::read_reader(&mut nested, Some(bare.len() as u64), true)
+            .unwrap_err();
+        assert!(error.to_string().contains("plain nested D11"));
+        assert_eq!(nested.position(), header_end as u64);
+
+        let mut oversized = envelope.clone();
+        oversized["state_bytes"] = u32::MAX.into();
+        let wrapped = rewrap(&oversized, &base);
+        let outer_oversized_end = 16 + u64::from_le_bytes(wrapped[8..16].try_into().unwrap());
+        let mut cursor = Cursor::new(&wrapped);
+        assert!(IntegerDiscreteModel::from_reader(&mut cursor).is_err());
+        assert_eq!(cursor.position(), outer_oversized_end);
+
+        let mut bad_dimensions = bytes.clone();
+        bad_dimensions[state_offset + 8..state_offset + 12]
+            .copy_from_slice(&u32::MAX.to_le_bytes());
+        let mut cursor = Cursor::new(&bad_dimensions);
+        let error = IntegerDiscreteModel::from_reader(&mut cursor).unwrap_err();
+        assert!(error.to_string().contains("state dimensions disagree"));
+        assert_eq!(cursor.position(), (state_offset + 16) as u64);
+
+        let mut tampered = bytes.clone();
+        *tampered.last_mut().unwrap() ^= 1;
+        assert!(IntegerDiscreteModel::from_reader(Cursor::new(tampered)).is_err());
+        let mut trailing = bytes;
+        trailing.push(0);
+        assert!(IntegerDiscreteModel::from_reader(Cursor::new(trailing)).is_err());
     }
 
     #[test]
@@ -2097,6 +5768,7 @@ mod tests {
             read_mode: "route".to_owned(),
             read_kept: 0,
             read_sweeps: 0,
+            read_position: 0,
             objective_policy: "nearest_address_margin_v1".to_owned(),
             read_initialization: "zero_gates_v1".to_owned(),
             seed: 7,
@@ -2149,6 +5821,7 @@ mod tests {
             read_mode: "route".to_owned(),
             read_kept: 0,
             read_sweeps: 0,
+            read_position: 0,
             objective_policy: "nearest_address_margin_v1".to_owned(),
             read_initialization: "zero_gates_v1".to_owned(),
             seed: 7,
@@ -2192,6 +5865,7 @@ mod tests {
             read_mode: "flock".to_owned(),
             read_kept: 1,
             read_sweeps: 0,
+            read_position: 0,
             objective_policy: "nearest_address_margin_v1".to_owned(),
             read_initialization: "active_leaf_v1".to_owned(),
             seed: 7,
@@ -2214,6 +5888,7 @@ mod tests {
             read_mode: "relation".to_owned(),
             read_kept: 1,
             read_sweeps: 1,
+            read_position: 0,
             objective_policy: "nearest_address_margin_v1".to_owned(),
             read_initialization: "active_leaf_v1".to_owned(),
             seed: 7,
@@ -2260,6 +5935,7 @@ mod tests {
             read_mode: "route".to_owned(),
             read_kept: 0,
             read_sweeps: 0,
+            read_position: 0,
             objective_policy: "occupied_cell_rank_hinge_v1".to_owned(),
             read_initialization: "zero_gates_v1".to_owned(),
             seed: 7,
@@ -2303,6 +5979,43 @@ mod tests {
     }
 
     #[test]
+    fn count_prediction_uses_the_last_committed_id_and_preserves_native_mass() {
+        use crate::count_mixer::{CountMixer, VOCAB};
+        let shape = DiscreteLutShape {
+            vocabulary: VOCAB as u32,
+            read_mode: "route".to_owned(),
+            ..pick_shape(0)
+        };
+        let base = build_discrete_uorlut01(shape, &vec![[A, A]; VOCAB], &[0; 4], &[0; 4]);
+        let mut model = IntegerDiscreteModel::from_bytes(&base).unwrap();
+        let mut words = vec![0; 4 * (1 + VOCAB)];
+        words[..4].copy_from_slice(&250u32.to_le_bytes());
+        words[8..12].copy_from_slice(&10u32.to_le_bytes()); // Most frequent unigram is ID 1.
+        for (previous, target) in [(1u16, 18u16), (18, 7)] {
+            words.extend(previous.to_le_bytes());
+            words.extend(target.to_le_bytes());
+            words.extend(3u32.to_le_bytes());
+        }
+        let counts = CountMixer::from_words(&words).unwrap();
+        let mass = counts.mass_q32(1, 18);
+        model.count_mixer = Some(counts);
+        let first = model.evaluate_prefix_traced(&[0, 1]).unwrap();
+        assert_eq!(first.evaluation.prediction, 18);
+        assert_eq!(first.evaluation.top8[0], 18);
+        assert_eq!(first.evaluation.top8.len(), 8);
+        assert!(first.evaluation.admitted_cells.is_empty());
+        assert_eq!(
+            first.trace_words,
+            vec![1, 250, 18, mass as u32, (mass >> 32) as u32]
+        );
+        assert_eq!(model.evaluate_prefix(&[99, 1]).unwrap(), first.evaluation);
+        assert_eq!(model.evaluate_prefix(&[0, 1, 18]).unwrap().prediction, 7);
+        assert_eq!(model.evaluate_prefix(&[999]).unwrap().prediction, 1);
+        assert!(model.observe_target(&[0, 1], 18).is_err());
+        assert!(model.evaluate_prefix(&[VOCAB as u32, 1]).is_err());
+    }
+
+    #[test]
     fn trunk_d11_19_table_loader_evaluates_joint_pointer_and_rejects_planted_faults() {
         let shape = DiscreteLutShape {
             vocabulary: 3,
@@ -2313,6 +6026,7 @@ mod tests {
             read_mode: "route".to_owned(),
             read_kept: 0,
             read_sweeps: 0,
+            read_position: 0,
             objective_policy: "nearest_address_margin_v1".to_owned(),
             read_initialization: "zero_gates_v1".to_owned(),
             seed: 7,
@@ -2405,6 +6119,7 @@ mod tests {
         }
 
         let header = DiscreteLutHeader {
+            tokenizer_sha256: None,
             schema: DISCRETE_TRUNK_SCHEMA.to_owned(),
             shape,
             matrices: Vec::new(),
@@ -2428,12 +6143,38 @@ mod tests {
         container.resize(container.len() + pad, 0);
         container.extend_from_slice(&blob);
 
-        let model = IntegerDiscreteModel::from_bytes(&container).unwrap();
+        let mut model = IntegerDiscreteModel::from_bytes(&container).unwrap();
         assert!(model.is_trunk_d11());
         let eval = model.evaluate_prefix(&[0]).unwrap();
         let expected_b4: Vec<i32> = tok2.iter().flatten().copied().collect();
         assert_eq!(eval.read_vector, expected_b4);
         assert_eq!(eval.prediction, 2);
+
+        // The recurrence source sees only the same causal tape passed to the
+        // trunk, even when the later assertion and query tokens are changed.
+        let recurrence = contextual_source::SourceArm::WideRecurrence;
+        let trunk = model.trunk.as_ref().unwrap();
+        let code = trunk
+            .compute_rec_code(&[0u32], &model.codebook_roots)
+            .unwrap();
+        let expected: Vec<i32> = (0..4)
+            .flat_map(|block| orbit_root_coords(usize::from((code >> (4 * block)) & 15)))
+            .collect();
+        let a = model
+            .contextual_source_coordinates(&[0, 1, 2, 1], 1, Some(recurrence))
+            .unwrap();
+        let b = model
+            .contextual_source_coordinates(&[0, 2, 0, 2], 1, Some(recurrence))
+            .unwrap();
+        assert_eq!(a.as_slice(), expected);
+        assert_eq!(a, b);
+        assert_eq!(
+            model
+                .contextual_source_coordinates(&[0, 1, 2, 1], 1, None)
+                .unwrap()
+                .as_slice(),
+            expected_b4,
+        );
 
         // Causal pointer successor `[0, 1, 2, 0]` points to successor token `1` (`ptr_boost = 256 > 5`),
         // rotating `q_blocks` to `tok1` (`[NEG_A, NEG_A, NEG_A, NEG_A]`) and predicting `1`.
@@ -2455,5 +6196,309 @@ mod tests {
         let mut bad_tail = container;
         bad_tail[q_offset..q_offset + 4].copy_from_slice(&99u32.to_le_bytes());
         assert!(IntegerDiscreteModel::from_bytes(&bad_tail).is_err());
+
+        let trunk = model.trunk.as_mut().unwrap();
+        trunk.step_candidates = std::array::from_fn(|slot| (slot % 64) as u8);
+        trunk.norm_candidates = [6, 13, 20, 29];
+        let roots = &model.codebook_roots;
+        let replay = [0u16, 2, 1, 2, 1, 2];
+        let oracle = |operator| {
+            let mid = (replay.len() - 1) / 2;
+            pack_4block_roots(std::array::from_fn(|bank| {
+                let raw = orbit_root_coords(usize::from(roots[usize::from(replay[mid])][bank]));
+                let vector = if operator == P4LexicalCarry::TransportedMidpoint {
+                    replay[mid + 1..].iter().fold(raw, |carried, &id| {
+                        let root = usize::from(roots[usize::from(id)][bank]);
+                        action(
+                            usize::from(trunk.step_candidates[bank * 16 + root]),
+                            &carried,
+                        )
+                    })
+                } else {
+                    raw
+                };
+                root_id(&action(usize::from(trunk.norm_candidates[bank]), &vector)).unwrap() as u8
+            }))
+        };
+        let transported = P4LexicalCarry::TransportedMidpoint;
+        let raw = P4LexicalCarry::RawMidpoint;
+        assert_ne!(oracle(transported), oracle(raw));
+        for operator in [transported, raw] {
+            let actual = trunk.compute_carry_code(&replay, roots, operator).unwrap();
+            assert_eq!(actual, oracle(operator));
+            let mut changed_earlier = replay;
+            changed_earlier[1] = 1;
+            assert_eq!(
+                actual,
+                trunk
+                    .compute_carry_code(&changed_earlier, roots, operator)
+                    .unwrap()
+            );
+        }
+    }
+
+    fn pick_shape(read_position: u32) -> DiscreteLutShape {
+        DiscreteLutShape {
+            vocabulary: 5,
+            blocks: 2,
+            context: 6,
+            kept_cells: 2,
+            stages: 2,
+            read_mode: "pick".to_owned(),
+            read_kept: 0,
+            read_sweeps: 0,
+            read_position,
+            objective_policy: "nearest_address_margin_v1".to_owned(),
+            read_initialization: "zero_gates_v1".to_owned(),
+            seed: 7,
+            epoch: 0,
+        }
+    }
+
+    /// Five tokens whose block-0 roots and block-1 roots are pairwise distinct.
+    const PICK_TOKENS: [[[i32; 8]; 2]; 5] = [
+        [A, B],
+        [C_ROOT, NEG_B],
+        [D_ROOT, A],
+        [NEG_A, D_ROOT],
+        [B, C_ROOT],
+    ];
+
+    /// Identity-transport Pick model with level-0 gates `[gate_b0, gate_b1]`.
+    fn pick_model(gate_b0: i32, gate_b1: i32) -> IntegerDiscreteModel {
+        let bytes = build_discrete_uorlut01(
+            pick_shape(3),
+            &PICK_TOKENS,
+            &[0, 0, 0, 0],
+            &[gate_b0, 0, gate_b1, 0],
+        );
+        IntegerDiscreteModel::from_bytes(&bytes).unwrap()
+    }
+
+    #[test]
+    fn pick_code_xor_popcount_is_half_the_l1_root_distance() {
+        for a in 0..16 {
+            for b in 0..16 {
+                let ra = ROOTS[a].map(i32::from);
+                let rb = ROOTS[b].map(i32::from);
+                let l1: u32 = (0..8).map(|d| (ra[d] - rb[d]).unsigned_abs()).sum();
+                let xor = root_code(&ra) ^ root_code(&rb);
+                assert_eq!(l1, 2 * xor.count_ones(), "roots {a} and {b}");
+            }
+        }
+    }
+
+    #[test]
+    fn pick_copies_the_successor_of_the_one_earlier_query_pair() {
+        // The query pair (tok 0, tok 1) at (4, 5) occurs earlier only at (0, 1).
+        let prefix = [0u32, 1, 2, 3, 0, 1];
+        let query = PICK_TOKENS[1];
+        let successor = PICK_TOKENS[2];
+        let expected: Vec<[i32; 8]> = (0..2)
+            .map(|b| {
+                let mut sum = query[b];
+                for d in 0..8 {
+                    sum[d] += successor[b][d];
+                }
+                ROOTS[snap(&sum, 2)].map(i32::from)
+            })
+            .collect();
+        assert_ne!(expected, query.to_vec(), "fixture must move the read");
+
+        let gated = pick_model(1, 1);
+        let read = gated.pick_row(&prefix).unwrap();
+        assert_eq!(read.pick, Some(1));
+        assert_eq!(read.distance, Some(0));
+        assert_eq!(read.blocks, expected);
+        let served = gated.evaluate_prefix(&prefix).unwrap();
+        let flat: Vec<i32> = expected.iter().flatten().copied().collect();
+        assert_eq!(served.read_vector, flat);
+
+        let open = pick_model(0, 0);
+        let read = open.pick_row(&prefix).unwrap();
+        assert_eq!(read.pick, Some(1));
+        assert_eq!(read.blocks, query.to_vec());
+
+        let short = gated.pick_row(&[0, 1]).unwrap();
+        assert_eq!((short.pick, short.distance), (None, None));
+        assert_eq!(short.blocks, query.to_vec());
+    }
+
+    #[test]
+    fn pick_breaks_a_distance_tie_toward_the_latest_position() {
+        // (tok 0, tok 1) at (0, 1) and (2, 3) both match the query pair at (4, 5).
+        let read = pick_model(1, 1).pick_row(&[0, 1, 0, 1, 0, 1]).unwrap();
+        assert_eq!(read.distance, Some(0));
+        assert_eq!(read.pick, Some(3));
+    }
+
+    #[test]
+    fn pick_refuses_legacy_and_matched_endpoint_transport() {
+        for word in [0u32, 2] {
+            let bytes =
+                build_discrete_uorlut01(pick_shape(word), &PICK_TOKENS, &[0; 4], &[1, 0, 1, 0]);
+            let error = IntegerDiscreteModel::from_bytes(&bytes)
+                .unwrap_err()
+                .to_string();
+            assert!(error.contains("Pick read admits only"), "{word}: {error}");
+        }
+        let mut flock = pick_shape(3);
+        flock.read_mode = "flock".to_owned();
+        flock.read_kept = 1;
+        let bytes = build_discrete_uorlut01(flock, &PICK_TOKENS, &[0; 4], &[0; 4]);
+        let error = IntegerDiscreteModel::from_bytes(&bytes)
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("served only for the Pick read"), "{error}");
+    }
+
+    #[test]
+    fn pick_prefix_holonomy_with_identity_steps_equals_identity_transport() {
+        for a in 0..64 {
+            assert_eq!(
+                compose(a, cl06_inverse(a)),
+                usize::from(IDENTITY),
+                "frame {a}"
+            );
+        }
+        let token_blocks: Vec<Vec<[i32; 8]>> = PICK_TOKENS.iter().map(|t| t.to_vec()).collect();
+        let prefix = [0u32, 1, 2, 3, 0, 1];
+        let holonomy = PickTransport::PrefixHolonomy {
+            frames: vec![IDENTITY; 32],
+        };
+        let by_holonomy = pick_read(&token_blocks, &[1, -1], &holonomy, &prefix).unwrap();
+        let by_identity =
+            pick_read(&token_blocks, &[1, -1], &PickTransport::Identity, &prefix).unwrap();
+        assert_eq!(by_holonomy, by_identity);
+        assert_eq!(by_identity.pick, Some(1));
+    }
+
+    fn encode_sparse_triple_bytes(triples: &[(u32, u32, u32)]) -> Vec<u8> {
+        let mut bytes = Vec::with_capacity(triples.len() * 12);
+        for &(k, t, c) in triples {
+            bytes.extend_from_slice(&k.to_le_bytes());
+            bytes.extend_from_slice(&t.to_le_bytes());
+            bytes.extend_from_slice(&c.to_le_bytes());
+        }
+        bytes
+    }
+
+    #[test]
+    fn sparse_table_flat_soa_matches_btreemap_oracle_on_sorted_and_unsorted_inputs() {
+        let empty = DiscreteSparseCountTable::from_triple_bytes(&[], 16).unwrap();
+        assert_eq!(empty.get(0, 0), 0);
+        assert!(empty.tokens_for_key(0).is_empty());
+
+        let vocab = 300usize;
+        let mut sorted_triples = Vec::new();
+        sorted_triples.push((0u32, 0u32, 1u32));
+        for tok in 0..256u32 {
+            if tok % 3 == 0 {
+                sorted_triples.push((42, tok, tok + 1));
+            }
+        }
+        sorted_triples.push((100, 1, 7));
+        sorted_triples.push((100, 299, 13));
+        sorted_triples.push((u32::MAX, 2, 99));
+
+        // Deterministic unsorted permutation of the exact same triples.
+        let mut unsorted_triples = sorted_triples.clone();
+        unsorted_triples.reverse();
+        if unsorted_triples.len() > 5 {
+            unsorted_triples.swap(1, 4);
+        }
+
+        let sorted_tbl = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&sorted_triples),
+            vocab,
+        )
+        .unwrap();
+        let unsorted_tbl = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&unsorted_triples),
+            vocab,
+        )
+        .unwrap();
+        assert_eq!(sorted_tbl, unsorted_tbl);
+
+        let mut oracle: std::collections::BTreeMap<u32, std::collections::BTreeMap<u16, u32>> =
+            std::collections::BTreeMap::new();
+        for &(k, t, c) in &sorted_triples {
+            oracle.entry(k).or_default().insert(t as u16, c);
+        }
+
+        for k in [0u32, 1, 41, 42, 43, 100, 101, u32::MAX - 1, u32::MAX] {
+            let expected_toks: Vec<u16> = oracle
+                .get(&k)
+                .map(|m| m.keys().copied().collect())
+                .unwrap_or_default();
+            assert_eq!(sorted_tbl.tokens_for_key(k), expected_toks.as_slice());
+            for tok in [0u16, 1, 2, 3, 6, 255, 299] {
+                let expected = oracle
+                    .get(&k)
+                    .and_then(|m| m.get(&tok).copied())
+                    .unwrap_or(0);
+                assert_eq!(sorted_tbl.get(k, tok), expected);
+            }
+        }
+    }
+
+    #[test]
+    fn sparse_table_flat_soa_rejects_all_planted_faults() {
+        let len_err = DiscreteSparseCountTable::from_triple_bytes(&[1, 2, 3, 4], 16)
+            .unwrap_err()
+            .to_string();
+        assert!(len_err.contains("multiple of 3"), "{len_err}");
+
+        let vocab_err = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&[(0, 8, 1)]),
+            8,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(
+            vocab_err.contains("invalid token or zero count"),
+            "{vocab_err}"
+        );
+
+        let u16_err = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&[(0, 70_000, 1)]),
+            80_000,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(u16_err.contains("overflows u16"), "{u16_err}");
+
+        let zero_err = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&[(0, 1, 0)]),
+            8,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(
+            zero_err.contains("invalid token or zero count"),
+            "{zero_err}"
+        );
+
+        let adj_dup_err = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&[(5, 2, 1), (5, 2, 9)]),
+            8,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(
+            adj_dup_err.contains("duplicate (key, token)"),
+            "{adj_dup_err}"
+        );
+
+        let nonadj_dup_err = DiscreteSparseCountTable::from_triple_bytes(
+            &encode_sparse_triple_bytes(&[(10, 3, 1), (2, 1, 1), (10, 3, 4)]),
+            8,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(
+            nonadj_dup_err.contains("duplicate (key, token)"),
+            "{nonadj_dup_err}"
+        );
     }
 }

@@ -22,6 +22,11 @@ pub mod attention_reference;
 pub mod briefing;
 pub mod briefingrules;
 pub mod budget;
+/// The project's GitHub home (`owner/name`). It moved from `UOR-Foundation/uor-r4` to here on
+/// 28 Nov 2026, after GitHub hid the UOR-Foundation organization; every `gh` call that names the
+/// repository takes it from this one constant.
+pub const GITHUB_REPO: &str = "R4-Laboratories/uor-r4";
+
 pub mod budgetrules;
 pub mod checkdispatch;
 pub mod contract;

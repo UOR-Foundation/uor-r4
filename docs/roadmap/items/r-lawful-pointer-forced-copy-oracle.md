@@ -10,11 +10,19 @@ depends_on: []
 scope: [crates/uor-r4-training/**, docs/harness/prep/r-lawful-pointer-forced-copy-oracle*, docs/labs/r-lawful-pointer-forced-copy-oracle/**]
 ---
 
+**November 17, 2026 · retired from the schedule under D68.** The finite pointer preparation left the forced-copy intervention without a bound checkpoint or measured oracle-off result. P3 under #4063 has a separately specified S4 pointer. Reopen the original oracle if a particular checkpoint needs that intervention, with legal pointer construction and registered oracle-off and intervention controls. The driver still derives per-condition row and pair counts from `cpu_batch`. To qualify on GPU, repair the driver to aggregate GPU decisions and use host counts only to check parity. [Post-merge grading audit](https://github.com/UOR-Foundation/uor-r4/issues/2880#issuecomment-6403211750) [November queue decision](../../loop/tasks/infra-loop-harness/codex-10/DECISION.md) · [Written-state experiment](https://github.com/UOR-Foundation/uor-r4/issues/4063) · [antigravity-69](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/r-lawful-pointer-forced-copy-oracle/antigravity-69/REPORT.md)
+
+### Historical registration and evidence
+
+The original rationale, acceptance criteria and work instructions follow.
+
 ## Why it matters
 
 The pointer is the planned copy head: it copies a stored answer by the slot's exact name, not by the surrounding wording. Every pointer built so far is a softmax pointer inside a dense float model, and each one missed its bar or cannot be served. The forced-copy oracle supplies the true slot and bounds how much a perfect address could help, so it decides whether pointer-style copying is worth learning lawfully. See [the pointer-key page](../../mechanisms/pointer-key.md).
 
 ## What is missing
+
+**November 17, 2026.** The finite preparation exists. The original forced-copy intervention still requires a bound checkpoint, and closing the historical trunk item did not supply its oracle result. The current P3 plan proposes S4 pointers. Record a checkpoint identity and the intervention controls before a new run. [antigravity-69 report](https://github.com/UOR-Foundation/uor-r4/blob/main/docs/loop/tasks/r-lawful-pointer-forced-copy-oracle/antigravity-69/REPORT.md) · [PR #4046](https://github.com/UOR-Foundation/uor-r4/pull/4046)
 
 - **A lawful pointer.** Today both the copy mixture and the pointer attention use softmax, the score is a dot product in a dense float model, and export refuses a pointer with an identity term. No pointer exists on the discrete path.
 - **The oracle run.** The forced-copy oracle is "named the cheapest decisive test, never run". The instrument was built on 12 October (`StackModel::set_copy_span_oracle` and `chat-grade reply copy_oracle=span`, 919 library tests passed at the time), but it exists today only as preserved historical source that the build excludes. `crates/uor-r4-training/src/lib.rs:110-111` compiles `geometric_stack_native.rs`, which has no span oracle, instead of `geometric_stack.rs`; `copy_identity.rs` and `stack_prime_route.rs` are `#[cfg(any())]` (lib.rs:36-37 and 213-214). `chat-grade reply` is retired under D24/D29 and only returns an error (`crates/uor-r4-training/src/bin/chat-grade.rs:2113-2121`), and `copy_oracle=span` survives only in its doc comment (line 13). So the oracle has to be rebuilt on the active native path. The run on the bound model was not done. Running it on the old softmax-pointer artifact would execute a banned model (D23, D30).

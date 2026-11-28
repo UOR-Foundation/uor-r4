@@ -34,9 +34,9 @@ blake3 = "1.5.0"
 # The git uor-addr is used only by the historical engine (src/lib.rs); it pulls
 # uor-prism-tensor/-numerics (D29-excluded), so it is linked only under
 # legacy-engine (legacy-crate repair, 19 Oct 2026).
-uor-addr = { version = "0.2.0", git = "https://github.com/UOR-Foundation/uor-addr.git", rev = "165b51e3e2113ee5d032730cde709335d4fe9b60", default-features = false, features = ["alloc"], optional = true }
-uor-foundation = { version = "0.5.2", git = "https://github.com/UOR-Foundation/UOR-Framework.git", rev = "51c01382200b0179d6640b07e9c8119364ab69a1", default-features = false, features = ["std", "serde"] }
-uor-foundation-sdk = { version = "0.5.2", git = "https://github.com/UOR-Foundation/UOR-Framework.git", rev = "51c01382200b0179d6640b07e9c8119364ab69a1" }
+uor-addr = { version = "0.2.0", git = "https://github.com/R4-Laboratories/uor-addr.git", rev = "165b51e3e2113ee5d032730cde709335d4fe9b60", default-features = false, features = ["alloc"], optional = true }
+uor-foundation = { version = "0.5.2", git = "https://github.com/R4-Laboratories/UOR-Framework.git", rev = "51c01382200b0179d6640b07e9c8119364ab69a1", default-features = false, features = ["std", "serde"] }
+uor-foundation-sdk = { version = "0.5.2", git = "https://github.com/R4-Laboratories/UOR-Framework.git", rev = "51c01382200b0179d6640b07e9c8119364ab69a1" }
 tracing = { version = "0.1", default-features = false, features = ["std"] }
 
 [dev-dependencies]

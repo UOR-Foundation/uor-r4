@@ -47,6 +47,35 @@ const NATIVE_VECTOR_ENTRIES: [&str; 8] = [
     "native_q31_read_gate_credit_partial",
     "native_q31_read_gate_apply",
 ];
+// The exact n-gram counter (claude-412): its own source, PTX and cubin.
+const NGRAM_COUNT_ENTRIES: [&str; 22] = [
+    "ngram_token_hist",
+    "ngram_token_hist_reduce",
+    "ngram_select_flags",
+    "ngram_select_scatter",
+    "ngram_bucket_hist",
+    "ngram_bucket_scatter",
+    "ngram_slice_flags",
+    "ngram_slice_scatter",
+    "ngram_radix_gather",
+    "ngram_radix_hist",
+    "ngram_radix_scatter",
+    "ngram_scan32_reduce",
+    "ngram_scan32_sums",
+    "ngram_scan32_apply",
+    "ngram_scan64_reduce",
+    "ngram_scan64_sums",
+    "ngram_scan64_apply",
+    "ngram_boundaries",
+    "ngram_run_starts",
+    "ngram_emit_grams",
+    "ngram_emit_contexts",
+    "ngram_s2_freeze",
+];
+// The modified Kneser-Ney scorer (claude-421): its own source, PTX and cubin.
+const KN_SCORE_ENTRIES: [&str; 1] = ["kn_score_targets"];
+// The raw count lookups (claude-433): its own source, PTX and cubin.
+const KN_LOOKUP_ENTRIES: [&str; 1] = ["kn_lookup_targets"];
 
 /// Inspect the emitted module, rather than treating CUDA source spelling as
 /// evidence of its instructions. Integer index products are not prohibited.
@@ -372,6 +401,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=../uor-r4-core/src/spiralcore_operator.rs");
     println!("cargo:rerun-if-changed=src/discrete.cu");
+    println!("cargo:rerun-if-changed=src/discrete_index_arithmetic.cuh");
     println!("cargo:rerun-if-changed=src/decomposition_source.rs");
     println!("cargo:rerun-if-changed=src/baseline_reuse_source.rs");
     println!("cargo:rerun-if-changed=src/rows_source.rs");
@@ -381,6 +411,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("cargo:rerun-if-changed=src/wider_carrier_source.rs");
     println!("cargo:rerun-if-changed=src/within_cell_writer_source.rs");
     println!("cargo:rerun-if-changed=src/native_vector.cu");
+    println!("cargo:rerun-if-changed=src/ngram_count.cu");
+    println!("cargo:rerun-if-changed=src/kn_score.cu");
+    println!("cargo:rerun-if-changed=src/kn_score_division.cuh");
+    println!("cargo:rerun-if-changed=src/kn_lookup.cu");
+    println!("cargo:rerun-if-changed=src/equal_count.cu");
     println!("cargo:rerun-if-env-changed=NVCC");
     println!("cargo:rerun-if-env-changed=UOR_NVCC_ARCH");
     let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("Cargo did not supply OUT_DIR")?);
@@ -421,6 +456,69 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     admit_ptx_inventory(
         &fs::read_to_string(out.join("native-vector.ptx"))?,
         &NATIVE_VECTOR_ENTRIES,
+    )?;
+    // The exact n-gram counter (claude-412): an independent source and module.
+    let status = Command::new(env::var("NVCC").unwrap_or_else(|_| "nvcc".into()))
+        .args(["-ptx", "-std=c++17"])
+        .arg(format!("-arch={arch}"))
+        .args(["-o"])
+        .arg(out.join("ngram-count.ptx"))
+        .arg("src/ngram_count.cu")
+        .status()?;
+    if !status.success() {
+        return Err(format!("ngram-count PTX build failed: {status}").into());
+    }
+    admit_ptx_inventory(
+        &fs::read_to_string(out.join("ngram-count.ptx"))?,
+        &NGRAM_COUNT_ENTRIES,
+    )?;
+    // The modified Kneser-Ney scorer (claude-421): an independent source and module.
+    let status = Command::new(env::var("NVCC").unwrap_or_else(|_| "nvcc".into()))
+        .args(["-ptx", "-std=c++17"])
+        .arg(format!("-arch={arch}"))
+        .args(["-o"])
+        .arg(out.join("kn-score.ptx"))
+        .arg("src/kn_score.cu")
+        .status()?;
+    if !status.success() {
+        return Err(format!("kn-score PTX build failed: {status}").into());
+    }
+    admit_ptx_inventory(
+        &fs::read_to_string(out.join("kn-score.ptx"))?,
+        &KN_SCORE_ENTRIES,
+    )?;
+    // The raw count lookups (claude-433): an independent source and module.
+    let status = Command::new(env::var("NVCC").unwrap_or_else(|_| "nvcc".into()))
+        .args(["-ptx", "-std=c++17"])
+        .arg(format!("-arch={arch}"))
+        .args(["-o"])
+        .arg(out.join("kn-lookup.ptx"))
+        .arg("src/kn_lookup.cu")
+        .status()?;
+    if !status.success() {
+        return Err(format!("kn-lookup PTX build failed: {status}").into());
+    }
+    admit_ptx_inventory(
+        &fs::read_to_string(out.join("kn-lookup.ptx"))?,
+        &KN_LOOKUP_ENTRIES,
+    )?;
+    let status = Command::new(env::var("NVCC").unwrap_or_else(|_| "nvcc".into()))
+        .args(["-ptx", "-std=c++17"])
+        .arg(format!("-arch={arch}"))
+        .arg("-o")
+        .arg(out.join("equal-count.ptx"))
+        .arg("src/equal_count.cu")
+        .status()?;
+    if !status.success() {
+        return Err(format!("equal-count PTX build failed: {status}").into());
+    }
+    admit_ptx_inventory(
+        &fs::read_to_string(out.join("equal-count.ptx"))?,
+        &[
+            "equal_count_train",
+            "equal_count_freeze",
+            "equal_count_score",
+        ],
     )?;
     // An independent module: the ordinary source, nvcc invocation and PTX stay
     // untouched. Only this diagnostic entry carries internal clocks/counters.
@@ -589,6 +687,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("wider-carrier", out.join("wider-carrier.ptx")),
         ("within-cell-writer", out.join("within-cell-writer.ptx")),
         ("native-vector", out.join("native-vector.ptx")),
+        ("ngram-count", out.join("ngram-count.ptx")),
+        ("kn-score", out.join("kn-score.ptx")),
+        ("kn-lookup", out.join("kn-lookup.ptx")),
+        ("equal-count", out.join("equal-count.ptx")),
     ] {
         let mut resource_command = Command::new(&nvcc);
         // PTX input needs assembly, not C++ preprocessing or a new resource cap.
