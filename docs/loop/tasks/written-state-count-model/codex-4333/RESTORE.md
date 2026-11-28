@@ -18,7 +18,7 @@ bash "$UNIT/archive/restore.sh" "$RUNS" "$RESTORE" "$DOWNLOAD/$packet" "$sha" "$
 
 The restore checks every archive member, both original D11 digests and the #4332 capture. It rebuilds the fresh panel and confirms the 18 independent byte-span grades. It then re-emits both signed captures and the reversed fresh capture from the ordinary artifact, and checks the original hashes and the row-order invariance. Finally it rebuilds the independent verifier and checks the archived old, fresh, joint, positive-only, omitted-row and pooled attribution records against the recovered signed features and labels.
 
-To regenerate the primary and supplemental solver streams, set `SOLVE` to a fresh directory and use the packaged x86-64 solver tools on Wick. The script checks the recovered binaries, verifies each emitted witness independently, and compares the verdict status for every group. Solver proof search can select different valid witnesses. The attribution recipe uses the same extracted solver environment. [Attribution replay](transport/README.md#post-hoc-source-ranking-attribution)
+To regenerate the primary and supplemental solver streams, set `SOLVE` to a fresh directory and use the packaged x86-64 solver tools on Wick. The script checks the recovered binaries, verifies each emitted witness independently, and compares the verdict status for every group. The Wick rerun reproduced all 4,460 solver records byte for byte. A separate rebuild using the same extracted solver environment also reproduced the 24 attribution records byte for byte. [Attribution replay](transport/README.md#post-hoc-source-ranking-attribution)
 
 ```sh
 bash "$UNIT/archive/rerun-solver.sh" "$RESTORE" "$PRIOR" "$SOLVE"

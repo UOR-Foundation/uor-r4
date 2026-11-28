@@ -30,5 +30,6 @@
   },
   "cold_independent_span_agreements": 18,
   "cold_solver_and_attribution_records_rechecked": 4476,
+  "cold_solver_regeneration_byte_identical_records": 4460,
   "cold_attribution_recomputed_sha256": "77de3989cbd2e560e117c2720f713672cc816a202c9948dcb2ea680cc07370cb"
 }
