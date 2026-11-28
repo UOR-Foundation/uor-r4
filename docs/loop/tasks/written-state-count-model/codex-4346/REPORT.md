@@ -46,6 +46,16 @@ The two reversal questions each offer 340 source spans and one NoRead choice at 
 
 ## Checks run at the head
 
-[codex] The Rust census reproduced all **73/73** archived ordinary lengths and admission decisions. Its original role ranges and ordered source candidates matched **140/140** archived rows covering **100** distinct case/arm pairs. The registered finite pair used 400 full protocol IDs in each opening. Its final 192 IDs matched exactly and the original source at token interval `[4,5)` differed as ID 439 versus 376. Two separately verified restores of the same private #4342 revision reproduced the full audit and published aggregate byte for byte. The targeted native interval finite checks exercised directed and ordered features and the original lexical boundaries. [Replay](REPLAY.md) · [SHA-256 receipts](evidence/OUTPUTS.sha256)
+[codex] The Rust census reproduced all **73/73** archived ordinary lengths and admission decisions. Its original role ranges and ordered source candidates matched **140/140** archived rows covering **100** distinct case/arm pairs. The registered finite pair used 400 full protocol IDs in each opening. Its final 192 IDs matched exactly and the original source at token interval `[4,5)` differed as ID 439 versus 376. Two separately verified restores of the same private #4342 revision reproduced the full audit and published aggregate byte for byte. All four targeted native interval finite checks passed with Rust 1.97.1, exercising directed and ordered features and the original lexical boundaries. [Replay](REPLAY.md) · [SHA-256 receipts](evidence/OUTPUTS.sha256)
+
+## Skills used
+
+[codex] The native-space cycle guided reuse of the original token addresses and native interval operator. Raw token IDs and complete ordered spans are the replay units.
+
+## Still open
 
 [codex] First wrong token, ordinary client output at 512, source selection, natural EOS, and equal-total-deployed-byte geometry versus ordered count are **NOT_RUN**. The registered work used TRAIN data only and no model, fit or GPU. [Next experiment](PICKUP.md)
+
+## Plain summary
+
+The longer opening brings 53 complete questions into the span reader and makes 34 of their exact answers available. In the only true reversal, one answer still needs 12 tokens and the candidate limit is eight.
