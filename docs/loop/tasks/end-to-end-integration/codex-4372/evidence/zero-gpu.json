@@ -1,0 +1,47 @@
+{
+  "schema": "uor-v3-release-oracle-grade/1",
+  "release_elections": {
+    "total": 177,
+    "eos": 98,
+    "cap": 79,
+    "invalid_bos": 0
+  },
+  "genuine_continuation_elections": {
+    "total": 164,
+    "eos": 86,
+    "cap": 78,
+    "invalid_bos": 0
+  },
+  "sham_elections_excluded_from_continuation": {
+    "total": 13,
+    "eos": 2,
+    "cap": 11,
+    "invalid_bos": 0
+  },
+  "true_stop_exact": {
+    "num": 98,
+    "den": 177
+  },
+  "true_stop_exact_with_genuine_mate": {
+    "num": 96,
+    "den": 164
+  },
+  "genuine_continuation_first_match": {
+    "num": 4,
+    "den": 164
+  },
+  "genuine_pair_both": {
+    "num": 0,
+    "den": 164
+  },
+  "distinct_continuation_first_match": {
+    "num": 4,
+    "den": 78
+  },
+  "extra_continuation_history_uses": 86,
+  "no_bos": true,
+  "shape": {
+    "dim": 512,
+    "layers": 6
+  }
+}

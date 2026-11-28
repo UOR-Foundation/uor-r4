@@ -8,11 +8,21 @@
 
 use std::ops::Range;
 
+#[cfg(feature = "serving-wasm")]
 use crate::geometric_occurrence_read::SelectedRecordFrame;
 use serde::Serialize;
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
+#[cfg(feature = "serving-wasm")]
 use crate::geometric_source_realizer::{invalid, sha256_bytes, SourceRuntimeResult as Result};
+#[cfg(not(feature = "serving-wasm"))]
+use crate::{invalid, Result};
+
+#[cfg(not(feature = "serving-wasm"))]
+fn sha256_bytes(bytes: &[u8]) -> String {
+    use sha2::{Digest, Sha256};
+    hex::encode(Sha256::digest(bytes))
+}
 
 pub const POLICY: &str = "literal-role-dialogue2-source-emission-view/1;one-literal-space+exact-UTF8-source-bytes;bound-byte-BPE;no-trim-normalization-labels-or-appended-punctuation/EOS;half-open-byte-provenance;derived-token-positions-not-original-occurrences";
 
@@ -93,6 +103,7 @@ impl SourceEmissionView {
     ///
     /// The compiler receives token IDs, not a record identity. It verifies those
     /// original IDs here and preserves (rather than invents) the caller's record.
+    #[cfg(feature = "serving-wasm")]
     pub fn derived_frame<'a>(
         &'a self,
         original: SelectedRecordFrame<'a>,
@@ -251,7 +262,7 @@ fn map_provenance(original: &[Vec<u8>], emitted: &[Vec<u8>]) -> Result<Vec<Emiss
     Ok(result)
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "serving-wasm"))]
 mod tests {
     use super::*;
     use crate::geometric_occurrence_read::{FrameMetadata, FrameStatus, SourceIdentity};

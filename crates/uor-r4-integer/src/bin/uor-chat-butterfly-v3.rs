@@ -11,6 +11,9 @@ use uor_r4_integer::ordinary_p4::{encode_discrete_messages, MAX_MESSAGE_BYTES};
 use uor_r4_native_vector::butterfly_rotor_v3::ButterflyV3Model;
 use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
 
+#[path = "uor-chat-butterfly-v3-source.rs"]
+mod source;
+
 const BOS: u16 = 0;
 const EOS: u16 = 1;
 const MAX_ARTIFACT_BYTES: usize = 128 * 1024 * 1024;
@@ -134,7 +137,7 @@ fn decode_greedy(
 }
 
 fn run(args: &[OsString]) -> Result<Stop> {
-    let [manifest_path, manifest_sha256, checkpoint_path, tokenizer_path, messages_path, cap, trace @ ..] =
+    let [manifest_path, manifest_sha256, checkpoint_path, tokenizer_path, messages_path, cap, options @ ..] =
         args
     else {
         return Err(
@@ -142,11 +145,28 @@ fn run(args: &[OsString]) -> Result<Stop> {
                 .into(),
         );
     };
-    let trace_path = match trace {
-        [] => None,
-        [flag, path] if flag == "--trace" => Some(path),
-        _ => return Err("expected optional --trace PATH".into()),
-    };
+    let mut options = options;
+    let mut trace_path = None;
+    let mut source_request = None;
+    while !options.is_empty() {
+        match options {
+            [flag, path, rest @ ..] if flag == "--trace" && trace_path.is_none() => {
+                trace_path = Some(path);
+                options = rest;
+            }
+            [flag, path, pin, rest @ ..]
+                if flag == "--source-action" && source_request.is_none() =>
+            {
+                source_request = Some((path, pin));
+                options = rest;
+            }
+            _ => {
+                return Err(
+                    "expected optional --trace PATH and --source-action PATH TRUSTED_SHA256".into(),
+                )
+            }
+        }
+    }
     let cap: usize = cap.to_str().ok_or("invalid token cap")?.parse()?;
     if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
         return Err("MAX_TOKENS must be in 1..=1024".into());
@@ -161,6 +181,18 @@ fn run(args: &[OsString]) -> Result<Stop> {
     let tokenizer = bound_tokenizer(&tokenizer_bytes, &manifest)?;
     let messages = read_bounded(Path::new(messages_path), MAX_MESSAGE_BYTES, "messages")?;
     let ids = prompt_ids(&messages, &tokenizer)?;
+    let mut action = source_request
+        .map(|(path, pin)| {
+            source::plan(
+                &read_bounded(Path::new(path), 4096, "source action")?,
+                pin.to_str().ok_or("invalid source authority hash")?,
+                &messages,
+                &ids,
+                &tokenizer,
+                &tokenizer_bytes,
+            )
+        })
+        .transpose()?;
     let checkpoint = read_bounded(Path::new(checkpoint_path), MAX_ARTIFACT_BYTES, "checkpoint")?;
     verify_hash(&checkpoint, &manifest.checkpoint_sha256, "checkpoint")?;
     let model = ButterflyV3Model::from_bytes(&checkpoint)?;
@@ -172,10 +204,40 @@ fn run(args: &[OsString]) -> Result<Stop> {
     for &id in &ids {
         next = Some(model.step(id, &mut session)?.greedy_token);
     }
-    let first = next.ok_or("empty encoded prompt")?;
-    let (response_ids, stop) = decode_greedy(first, cap, |id| {
-        Ok(model.step(id, &mut session)?.greedy_token)
-    })?;
+    let mut next = next.ok_or("empty encoded prompt")?;
+    let mut response_ids = Vec::new();
+    if let Some(action) = action.as_mut() {
+        action.state_before_sha256 = Some(source::state_hash(&session));
+        for &id in action.planned_emitted_ids.iter().take(cap) {
+            action.native_proposal_ids.push(next);
+            action.committed_ids.push(id);
+            response_ids.push(u32::from(id));
+            // Preserve the normal cap semantics. The last capped ID has no
+            // subsequent decision and therefore has no feedback transition.
+            if response_ids.len() < cap {
+                if response_ids.len() == action.planned_emitted_ids.len() {
+                    action.state_before_release_feedback_sha256 =
+                        Some(source::state_hash(&session));
+                }
+                next = model.step(id, &mut session)?.greedy_token;
+                action.feedback_count += 1;
+            }
+        }
+        action.state_after_sha256 = Some(source::state_hash(&session));
+        if !response_ids.is_empty() && response_ids.len() < cap {
+            action.release_position = Some(ids.len() + response_ids.len());
+            action.native_release_id = Some(next);
+        }
+    }
+    let stop = if response_ids.len() == cap {
+        Stop::Cap
+    } else {
+        let (native, stop) = decode_greedy(next, cap - response_ids.len(), |id| {
+            Ok(model.step(id, &mut session)?.greedy_token)
+        })?;
+        response_ids.extend(native);
+        stop
+    };
     if let Some(path) = trace_path {
         let mut emitted = response_ids.clone();
         match stop {
@@ -183,16 +245,15 @@ fn run(args: &[OsString]) -> Result<Stop> {
             Stop::InvalidBos => emitted.push(u32::from(BOS)),
             Stop::Cap => {}
         }
-        let mut prefix_digest = Sha256::new();
-        for id in &ids {
-            prefix_digest.update(id.to_le_bytes());
-        }
-        let trace = serde_json::json!({
+        let mut trace = serde_json::json!({
             "prefix": ids,
-            "prefix_u16le_sha256": hex::encode(prefix_digest.finalize()),
+            "prefix_u16le_sha256": source::prefix_hash(&ids),
             "emitted": emitted,
             "stop": stop.name()
         });
+        if let Some(action) = action {
+            trace["source_action"] = serde_json::to_value(action)?;
+        }
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
         serde_json::to_writer(&mut file, &trace)?;
         writeln!(file)?;
@@ -204,7 +265,7 @@ fn run(args: &[OsString]) -> Result<Stop> {
 }
 
 pub(super) fn usage() {
-    eprintln!("Usage: uor-chat --butterfly-v3 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH]");
+    eprintln!("Usage: uor-chat --butterfly-v3 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--source-action PATH TRUSTED_SHA256]");
 }
 
 pub(super) fn try_main() -> bool {
@@ -394,7 +455,7 @@ mod tests {
             paths.push("--trace".into());
             paths.push(trace_path.clone().into_os_string());
             let stop = run(&paths)?;
-            let trace: serde_json::Value = serde_json::from_slice(&std::fs::read(trace_path)?)?;
+            let trace: serde_json::Value = serde_json::from_slice(&std::fs::read(&trace_path)?)?;
             assert_eq!(trace["prefix"][0], BOS);
             assert_eq!(trace["emitted"], json!([EOS]));
             assert_eq!(trace["stop"], "eos");
@@ -402,6 +463,108 @@ mod tests {
                 trace["prefix_u16le_sha256"].as_str().map(str::len),
                 Some(64)
             );
+            assert!(trace.get("source_action").is_none());
+            let prefix = trace["prefix_u16le_sha256"]
+                .as_str()
+                .ok_or("prefix digest")?;
+            let first_user = hex::encode(Sha256::digest(b"Hi"));
+            let pin = hex::encode(Sha256::digest(
+                format!("uor-r4.v3-source-authority/1\n{prefix}\n{first_user}\n0\n2\n").as_bytes(),
+            ));
+            let authority = json!({
+                "prefix_sha256": prefix, "first_user_sha256": first_user, "raw_bytes": [0, 2]
+            });
+            let action_path = base.join("source.json");
+            let request = json!({"authority": authority, "claim": authority});
+            let mut copy_args = paths[..6].to_vec();
+            for (name, cap, request, trusted_pin) in [
+                ("copy", "4", request.clone(), pin.as_str()),
+                ("cap_at_release", "3", request.clone(), pin.as_str()),
+                ("cap_before_release", "2", request.clone(), pin.as_str()),
+                (
+                    "missing",
+                    "4",
+                    json!({"authority":null,"claim":null}),
+                    pin.as_str(),
+                ),
+                ("wrong_pin", "4", request.clone(), "invalid"),
+                (
+                    "wrong_claim",
+                    "4",
+                    json!({"authority": authority, "claim": {
+                        "prefix_sha256": prefix, "first_user_sha256": first_user, "raw_bytes":[0,1]
+                    }}),
+                    pin.as_str(),
+                ),
+            ] {
+                let trace_path = base.join(format!("{name}.json"));
+                std::fs::write(&action_path, serde_json::to_vec(&request)?)?;
+                copy_args[5] = cap.into();
+                let options: Vec<OsString> = vec![
+                    "--source-action".into(),
+                    action_path.clone().into_os_string(),
+                    trusted_pin.into(),
+                    "--trace".into(),
+                    trace_path.clone().into_os_string(),
+                ];
+                run(&[copy_args.as_slice(), options.as_slice()].concat())?;
+                let trial: serde_json::Value = serde_json::from_slice(&std::fs::read(trace_path)?)?;
+                let action = &trial["source_action"];
+                assert_eq!(trace["prefix"], trial["prefix"]);
+                match name {
+                    "copy" => {
+                        assert_eq!(action["route"], "direct");
+                        assert_eq!(action["feedback_count"], 3);
+                        assert_eq!(action["native_release_id"], EOS);
+                        assert_eq!(
+                            action["release_position"],
+                            trace["prefix"].as_array().ok_or("prefix")?.len() + 3
+                        );
+                        assert_eq!(trial["emitted"], json!([35, 75, 108, EOS]));
+                        assert_eq!(trial["stop"], "eos");
+                        let mut session = model.new_session();
+                        let prefix: Vec<u16> = serde_json::from_value(trace["prefix"].clone())?;
+                        let mut proposal = None;
+                        for token in prefix {
+                            proposal = Some(model.step(token, &mut session)?.greedy_token);
+                        }
+                        assert_eq!(action["state_before_sha256"], source::state_hash(&session));
+                        let first_proposal = proposal.ok_or("prefix produced no proposal")?;
+                        let mut proposals = vec![first_proposal];
+                        for token in [35, 75] {
+                            proposals.push(model.step(token, &mut session)?.greedy_token);
+                        }
+                        assert_eq!(proposals[0], EOS);
+                        assert_eq!(action["native_proposal_ids"], json!(proposals));
+                        assert_eq!(
+                            action["state_before_release_feedback_sha256"],
+                            source::state_hash(&session)
+                        );
+                        model.step(108, &mut session)?;
+                        assert_eq!(action["state_after_sha256"], source::state_hash(&session));
+                    }
+                    "cap_at_release" | "cap_before_release" => {
+                        let cap = cap.parse::<usize>()?;
+                        assert_eq!(action["route"], "direct");
+                        assert_eq!(action["feedback_count"], cap - 1);
+                        assert_eq!(action["committed_ids"], json!(&[35, 75, 108][..cap]));
+                        assert_eq!(action["native_proposal_ids"], json!(vec![EOS; cap]));
+                        assert!(action["native_release_id"].is_null());
+                        assert!(action["release_position"].is_null());
+                        assert!(action["state_before_release_feedback_sha256"].is_null());
+                        assert_eq!(trial["stop"], "cap");
+                    }
+                    "missing" | "wrong_pin" | "wrong_claim" => {
+                        assert_eq!(action["route"], "abstain");
+                        assert_eq!(action["feedback_count"], 0);
+                        assert_eq!(action["native_proposal_ids"], json!([]));
+                        assert_eq!(action["state_before_sha256"], action["state_after_sha256"]);
+                        assert_eq!(trial["emitted"], trace["emitted"]);
+                        assert_eq!(trial["stop"], trace["stop"]);
+                    }
+                    _ => return Err("unnamed source action scenario".into()),
+                }
+            }
             Ok(stop)
         };
         let result = check();
