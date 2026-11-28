@@ -407,6 +407,68 @@ pub fn finite_election() -> Result<()> {
             )));
         }
 
+        // For token 12 only bank 0 differs. The predecessor and exact deficits
+        // separate strict raw-Q48 arithmetic from a rounded tie.
+        let gain_per_step = if policy == ElectionPolicy::Full { 2 } else { 1 };
+        for deficit in [2 * unit - 1, 2 * unit] {
+            let capture = gpu.capture(
+                &prefixes,
+                &fixture_priors(&[(9, base), (12, base + deficit)]),
+            )?;
+            let fit = gpu.fit_all(&capture, &[9], &[vec![0]], geometry, &support, policy)?;
+            let visit = fit.epochs[0].visits[0];
+            let radius = 2 / gain_per_step + u32::from(deficit == 2 * unit);
+            let margin =
+                i64::from(radius * gain_per_step) * SCORE_UNIT_Q48 - i64::try_from(deficit)?;
+            if visit.before.rival != 12
+                || visit.before.margin_q48 != -i64::try_from(deficit)?
+                || visit.outcome != UPDATED
+                || visit.radius != radius
+                || visit.after.rival != 12
+                || visit.after.margin_q48 != margin
+            {
+                return Err(fail(format!(
+                    "finite raw-Q48 boundary disagreed under {policy:?}: {visit:?}"
+                )));
+            }
+        }
+
+        // All rival words start at their lower limit, so even Full must
+        // raise the differing gold word through the entire signed-word span.
+        let max_deficit = u64::from(WORD_SPAN) * unit - 1;
+        let capture = gpu.capture(&prefixes, &fixture_priors(&[(9, 3), (12, 3 + max_deficit)]))?;
+        let minimum = [i16::MIN; WEIGHT_WORDS];
+        let fit = gpu.fit_all_from(
+            &capture,
+            &[9],
+            &[vec![0]],
+            geometry,
+            &support,
+            policy,
+            &minimum,
+        )?;
+        let visit = fit.epochs[0].visits[0];
+        let expected_saturated = if policy == ElectionPolicy::Full { 6 } else { 4 };
+        let mut expected = minimum;
+        for index in gold_addresses {
+            expected[index] = i16::MAX;
+        }
+        if visit.before.rival != 12
+            || visit.before.margin_q48 != -i64::try_from(max_deficit)?
+            || visit.outcome != UPDATED
+            || visit.radius != WORD_SPAN
+            || visit.changed_words != 4
+            || visit.l1 != 4 * WORD_SPAN
+            || visit.saturated_words != expected_saturated
+            || visit.after.rival != 12
+            || visit.after.margin_q48 != 1
+            || fit.weights != expected
+        {
+            return Err(fail(format!(
+                "finite maximum radius disagreed under {policy:?}: {visit:?}"
+            )));
+        }
+
         let fit = gpu.fit_all(&opposed, &[9, 8], &[vec![0, 1]], geometry, &support, policy)?;
         let epoch = &fit.epochs[0];
         if epoch.visits.iter().any(|visit| visit.outcome != UPDATED)
