@@ -17,7 +17,7 @@ Line:  · count /3 · headline  →
 
 ## What and why
 
-<!-- One paragraph: the change, the question it answers, the milestone (#2029–#2036). -->
+<!-- One paragraph: the change, the question it answers, the milestone (#25–#32). -->
 
 ## Result
 
@@ -31,7 +31,7 @@ Line:  · count /3 · headline  →
 - [ ] Result recorded: one row in `docs/research/notebook/<line>.md` (a dated `docs/labs/<topic>-<YYYY-MM-DD>/` folder only when a run seals artifacts)
 - [ ] `docs/integration/NOW.md` updated if the next action changed
 - [ ] Every document this change makes stale is updated (`git grep -n -i '<what changed>' -- '*.md'`)
-- [ ] STATUS.md / ROADMAP.md / #2028 table updated, or state unchanged
+- [ ] STATUS.md / ROADMAP.md / #24 table updated, or state unchanged
 - [ ] README updated in its existing sections, or nothing a reader relies on changed
 - [ ] `cargo run -q --locked -p uor-r4-claim-wording -- .` passes
 - [ ] After merge: verify on fresh `origin/main`, delete the branch and worktree, `scripts/storage/uor-hygiene --apply`, then comment the result on the milestone issue

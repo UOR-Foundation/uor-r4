@@ -2,12 +2,12 @@
   "schema": 1,
   "note": "Current-status cache reconciled through 2026-10-31 from M1's 30 Oct close in #2029, claude-211's six-bar evidence and current roadmap state. M1 is complete; M2 and M3 are in progress; M4–M8 are not complete. M7 runtime/harness work is in progress on a synthetic stand-in. Current headlines/statuses live in their normal fields, while prior headlines, artifacts and holds are preserved in explicit `historical` fields rather than deleted. No acceptance bar changes.",
   "tracker": {
-    "issue": 2028,
+    "issue": 24,
     "title": "[Roadmap] UOR-R4 - path to a native conversation and memory alpha"
   },
   "milestones": {
     "m1": {
-      "issue": 2029,
+      "issue": 25,
       "id": "M1",
       "title": "Language base: a geometric stack language model good enough to carry chat",
       "lab": "antigravity",
@@ -106,7 +106,7 @@
       "training_hold": false
     },
     "m2": {
-      "issue": 2030,
+      "issue": 26,
       "id": "M2",
       "title": "Grounded reply from exact memory: the native learner completes correct replies",
       "lab": "",
@@ -168,7 +168,7 @@
       "rental_hold": false
     },
     "m3": {
-      "issue": 2031,
+      "issue": 27,
       "id": "M3",
       "title": "Durable conversation memory: provenance, conflict, abstention, reset and restart",
       "lab": "",
@@ -202,7 +202,7 @@
       "next": "Wire and qualify the object-store consumer on the selected model: provenance, contradiction/correction, abstention, reset and process restart with token-identical continuation."
     },
     "m4": {
-      "issue": 2032,
+      "issue": 28,
       "id": "M4",
       "title": "One served model: the chosen model through D11 integer serving and a CLI",
       "lab": "claude",
@@ -271,7 +271,7 @@
       "training_hold": false
     },
     "m5": {
-      "issue": 2033,
+      "issue": 29,
       "id": "M5",
       "title": "Laptop cost (D5): full-path M1 cost and selected parameter access",
       "lab": "",
@@ -293,7 +293,7 @@
       "carried_from": "#963"
     },
     "m6": {
-      "issue": 2034,
+      "issue": 30,
       "id": "M6",
       "title": "Reasoning and coding on the same native model",
       "lab": "",
@@ -315,7 +315,7 @@
       "carried_from": "#955, #1088"
     },
     "m7": {
-      "issue": 2035,
+      "issue": 31,
       "id": "M7",
       "title": "Distribution: capability API, WASM runtime and the Pages Studio",
       "lab": "",
@@ -342,7 +342,7 @@
       "carried_from": "#1172, #1173"
     },
     "m8": {
-      "issue": 2036,
+      "issue": 32,
       "id": "M8",
       "title": "Alpha release: the same model for conversation, memory and coding",
       "lab": "",

@@ -3,7 +3,7 @@
 //! **Why this exists.** The loop page's step 1 decides go or stop and which kind of session, in a
 //! fixed order of preference: owner direction, repairs to the lab's own PRs, reviews, GPU
 //! collections, premise probes, the top of the lab's lane, then `any`. It stops only on the kill
-//! switch (`local/loop/STOP` in the main checkout, or the label `loop:pause` on issue #2028); on
+//! switch (`local/loop/STOP` in the main checkout, or the label `loop:pause` on issue #24); on
 //! held work, a full open-PR limit or an empty queue it waits (`WAIT … — check again in 600s`).
 //! Each source prints one line; the first that yields work decides GO.
 //!
@@ -33,8 +33,8 @@ const PR_LIST_FIELDS: &str =
 /// [{author, body}]}, "files": {"<n>:<path>": text}, "labels": {"<n>": [name]}}`.
 const NEXT_GH_FAKE_ENV: &str = "UOR_LOOP_NEXT_GH_FAKE";
 
-/// The issue whose `loop:pause` label pauses every lab's loop.
-const PAUSE_ISSUE: u64 = 2028;
+/// The issue whose `loop:pause` label pauses every lab's loop: the tracker.
+const PAUSE_ISSUE: u64 = crate::TRACKER_ISSUE;
 const PAUSE_LABEL: &str = "loop:pause";
 
 /// Seconds before a lab told WAIT looks again.

@@ -95,7 +95,7 @@ median of about **10,900 / 10,600 tokens per second on an Apple M1 laptop**.
 **What this does not show.** These panels come from a templated conversation corpus, and 62.5% of
 the held-out panel's reference replies also appear verbatim in training. M1 shows a model reading
 new prompts into known kinds of reply. It does not show a model inventing new replies or carrying a
-conversation. The evidence: [M1 issue](https://github.com/UOR-Foundation/uor-r4/issues/2029) and
+conversation. The evidence: [M1 issue](https://github.com/R4-Laboratories/uor-r4/issues/25) and
 [M1 close](docs/labs/m1-close-saved-model/README.md).
 
 ### Earlier experiments on human text and conversation (6–14 November)

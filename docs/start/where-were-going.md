@@ -23,14 +23,14 @@ The 16 November research decision starts with a count model on D87, a corpus for
 
 | | Milestone | In plain words | Status | Issue |
 |---|---|---|---|---|
-| M1 | Language base | A saved model predicts the next token better than count tables through its integer export | **Complete, 30 Oct 2026** | [#2029](https://github.com/UOR-Foundation/uor-r4/issues/2029) |
-| M2 | Grounded reply from exact memory | Complete correct replies using facts stored earlier, on development and fresh prompts | In progress | [#2030](https://github.com/UOR-Foundation/uor-r4/issues/2030) |
-| M3 | Durable conversation memory | Provenance, correction, abstention, reset and restart on the selected model | In progress | [#2031](https://github.com/UOR-Foundation/uor-r4/issues/2031) |
-| M4 | One served model | The accepted model through D11 and the command line, with held-out quality at or below **0.90 BPB**, export-gap and session bars | Not complete; accepted model path not started | [#2032](https://github.com/UOR-Foundation/uor-r4/issues/2032) |
-| M5 | Laptop cost | Energy, memory, latency and selected parameter access on an M1-class laptop | Not started | [#2033](https://github.com/UOR-Foundation/uor-r4/issues/2033) |
-| M6 | Reasoning and coding | Unseen multi-step and executable coding tasks on the same model, with causal ablation | Not started | [#2034](https://github.com/UOR-Foundation/uor-r4/issues/2034) |
-| M7 | API, browser and Studio | Bit-identical tokens and sessions across library, CLI and browser, with truthful local-by-default Studio, with optional user-configured web API | Runtime/harness on synthetic stand-in; accepted model open | [#2035](https://github.com/UOR-Foundation/uor-r4/issues/2035) |
-| M8 | Alpha release | One versioned, checksum-pinned model meeting M1–M7, independently verified | Not started | [#2036](https://github.com/UOR-Foundation/uor-r4/issues/2036) |
+| M1 | Language base | A saved model predicts the next token better than count tables through its integer export | **Complete, 30 Oct 2026** | [#25](https://github.com/R4-Laboratories/uor-r4/issues/25) |
+| M2 | Grounded reply from exact memory | Complete correct replies using facts stored earlier, on development and fresh prompts | In progress | [#26](https://github.com/R4-Laboratories/uor-r4/issues/26) |
+| M3 | Durable conversation memory | Provenance, correction, abstention, reset and restart on the selected model | In progress | [#27](https://github.com/R4-Laboratories/uor-r4/issues/27) |
+| M4 | One served model | The accepted model through D11 and the command line, with held-out quality at or below **0.90 BPB**, export-gap and session bars | Not complete; accepted model path not started | [#28](https://github.com/R4-Laboratories/uor-r4/issues/28) |
+| M5 | Laptop cost | Energy, memory, latency and selected parameter access on an M1-class laptop | Not started | [#29](https://github.com/R4-Laboratories/uor-r4/issues/29) |
+| M6 | Reasoning and coding | Unseen multi-step and executable coding tasks on the same model, with causal ablation | Not started | [#30](https://github.com/R4-Laboratories/uor-r4/issues/30) |
+| M7 | API, browser and Studio | Bit-identical tokens and sessions across library, CLI and browser, with truthful local-by-default Studio, with optional user-configured web API | Runtime/harness on synthetic stand-in; accepted model open | [#31](https://github.com/R4-Laboratories/uor-r4/issues/31) |
+| M8 | Alpha release | One versioned, checksum-pinned model meeting M1–M7, independently verified | Not started | [#32](https://github.com/R4-Laboratories/uor-r4/issues/32) |
 
 A milestone closes only when its full bar is met on a saved model. M1's close does not imply M2 or
 useful conversation.
@@ -112,7 +112,7 @@ come almost entirely from the turn memory's table. Useful conversation has not b
 
 | Item | State | Source |
 |---|---|---|
-| Milestones complete | **1 of 8 (M1)** | [#2029](https://github.com/UOR-Foundation/uor-r4/issues/2029) |
+| Milestones complete | **1 of 8 (M1)** | [#25](https://github.com/R4-Laboratories/uor-r4/issues/25) |
 | Next milestone | M2: grounded complete replies | [PLAN](../../PLAN.md) |
 | Immediate problem | Facts come from the exact turn memory's table, not the learned state: 171–211 exact replies of 2,218 without it, 377–441 with it | [V0, claude-376](../loop/tasks/one-model-end-to-end/claude-376/REPORT.md) |
 | Work in progress | The selected order-10 reference measured 1.418136 bits per byte overall and 1.743746 on novel targets on the sealed DEV-test. The geometric model comparison remains open | [Phase order](../../PLAN.md#approved-sequences), [P0 calibration](../loop/tasks/written-state-count-model/claude-421/REPORT.md), [sealed reference](../loop/tasks/written-state-count-model/claude-422/REPORT.md) |

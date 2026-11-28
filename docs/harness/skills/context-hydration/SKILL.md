@@ -25,7 +25,7 @@ every source you are working from was refreshed in this session.
    `git fetch origin && git log --oneline -1 origin/main`
    Read the milestone issue only after the fetch, so the newest direction cannot
    be missed:
-   `gh issue view 2029 --repo UOR-Foundation/uor-r4 --comments`
+   `gh issue view 25 --repo R4-Laboratories/uor-r4 --comments`
    (`OWNER DIRECTION` comments are appended over time; treat the newest one as
    authoritative over older cards and over this file.)
 2. **Name the milestone and the line.** From the issue, copy the headline

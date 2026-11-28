@@ -91,7 +91,7 @@ to wait.
 ### How to send a change
 
 1. **Ask first.** Comment on the milestone issue or tracker
-   [#2028](https://github.com/UOR-Foundation/uor-r4/issues/2028), saying what you will do.
+   [#24](https://github.com/R4-Laboratories/uor-r4/issues/24), saying what you will do.
 2. **Branch.** One short-lived branch per change; `main` is the single source of truth.
 3. **Check.** Build, run focused tests and claim-wording, and paste the results into the PR.
 4. **Open a pull request.** Stage only the paths you changed. Use `References #N` for partial work

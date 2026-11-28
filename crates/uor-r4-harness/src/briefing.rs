@@ -866,7 +866,7 @@ mod tests {
         let m1 = r.milestone("m1").expect("m1");
         assert_eq!(
             title_for(Some(m1), ""),
-            format!("UOR-R4 task brief - M1 #2029 ({} lab)", m1.lab)
+            format!("UOR-R4 task brief - M1 #25 ({} lab)", m1.lab)
         );
         assert!(title_for(None, "rank margin bars").contains("rank margin bars"));
         assert_eq!(title_for(None, ""), "UOR-R4 task brief");
@@ -939,7 +939,7 @@ mod tests {
     fn assemble_produces_a_renderable_pack() {
         let r = regs();
         let pack = assemble(&r, Some("m1"), "");
-        assert!(pack.title.contains("M1 #2029"), "{}", pack.title);
+        assert!(pack.title.contains("M1 #25"), "{}", pack.title);
         let headings: Vec<&str> = pack.blocks.iter().map(|b| b.heading.as_str()).collect();
         assert!(
             headings.iter().any(|h| h.starts_with("M1 state")),

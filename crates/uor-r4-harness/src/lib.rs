@@ -26,6 +26,12 @@ pub mod budget;
 /// 28 Nov 2026, after GitHub hid the UOR-Foundation organization; every `gh` call that names the
 /// repository takes it from this one constant.
 pub const GITHUB_REPO: &str = "R4-Laboratories/uor-r4";
+/// The loop's tracker issue on [`GITHUB_REPO`]: the PM channel where `loop drive` posts its cards and
+/// whose `loop:pause` label pauses every lab. It was UOR-Foundation/uor-r4#2028 until 28 Nov 2026,
+/// when the loop issues were copied here: the tracker as #24 and the M1-M8 milestones as #25-#32.
+/// `docs/harness/milestones.json` names the same number as `tracker.issue`, and a test holds the two
+/// together.
+pub const TRACKER_ISSUE: u64 = 24;
 
 pub mod budgetrules;
 pub mod checkdispatch;

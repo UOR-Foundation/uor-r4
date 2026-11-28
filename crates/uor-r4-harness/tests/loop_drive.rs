@@ -947,8 +947,8 @@ fn the_model_pin_matches_whole_arguments_only() {
 fn a_check_in_note_targets_the_named_pr_else_the_tracker() {
     assert_eq!(note_issue(Some("#1234")), 1234);
     assert_eq!(note_issue(Some("#0")), 0);
-    assert_eq!(note_issue(Some("item infra-loop-pr10")), 2028);
-    assert_eq!(note_issue(None), 2028);
+    assert_eq!(note_issue(Some("item infra-loop-pr10")), 24);
+    assert_eq!(note_issue(None), 24);
 }
 
 #[test]

@@ -11,7 +11,7 @@ are rendered from them, never edited. A route or premise change needs a decision
 One native Rust autoregressive geometric language model with exact addressed memory, useful for
 conversation, memory, coding and reasoning, served integer-only (D11) on a consumer laptop.
 Pre-alpha: 1 of 8 milestones complete (M1, 30 Oct 2026: a saved D11 model passes bars (a)–(f); #2029's owner log, reversible); no model holds a useful conversation yet. Milestones
-M1–M8 are issues #2029–#2036; #2028 is the shared board.
+M1–M8 are issues #25–#32; #24 is the shared board. They are the 28 Nov 2026 copies of UOR-Foundation/uor-r4 #2029–#2036 and #2028, which records from before then cite.
 
 ## Premises
 

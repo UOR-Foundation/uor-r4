@@ -118,7 +118,7 @@ Verdicts: GREEN, RED, REFUSED (could not run, or its reads match no file), UNKNO
 ### `loop drive` (loop PR 10)
 
 The supervisor. It asks `loop next` first and starts a session **only on `Go`**: the kill switch
-(`local/loop/STOP`, or the `loop:pause` label on #2028), held work, an empty queue and the other
+(`local/loop/STOP`, or the `loop:pause` label on #24), held work, an empty queue and the other
 stops are the loop page's, and `drive` calls them rather than re-implementing them. The headless
 client command follows a `--` separator and carries exactly one `{prompt}` element, which the
 supervisor replaces with the session prompt (the caller's `--prompt`, or a default built from the
@@ -141,10 +141,10 @@ UOR_LAB=claude uor-harness loop drive --watch --lease --interval 300
 
 **The 2-hour check-in is soft (D53).** A session under two hours continues. Past it, real progress -
 new commits, new gate runs or a changed working tree - continues **with a note** posted on the work
-issue (the PR the decision names, or #2028 for an item or command target) through `gh`, with a copy
+issue (the PR the decision names, or #24 for an item or command target) through `gh`, with a copy
 kept under `local/loop/drive/<lab>/note-<time>.md`; a stalled or
 spiraled session is closed with a REPORT stub and a PICKUP written from git state and a card to the
-PM (in `local/loop/drive/<lab>/close-<time>/`, and posted on #2028 when `gh` succeeds). `--watch` is
+PM (in `local/loop/drive/<lab>/close-<time>/`, and posted on #24 when `gh` succeeds). `--watch` is
 the session-bound watcher: while its recorded pid is alive it runs the renew command given after
 `--`, notes it, and ends when the run ends; it never cancels a healthy run. `--watch --lease` is the
 watcher for a leased GPU run and **outlives the lab session** when started detached: it renews while
@@ -270,7 +270,7 @@ UOR_LAB=claude uor-harness --json loop next   # {"lab","sources":[{"source","sta
 
 Needs a lab (`UOR_LAB` or `--lab`). Exit codes: 0 GO, 1 STOP, 2 cannot run (usage, no lab, a git or `gh` error). It reads GitHub only; the `any` source runs `loop claim`'s checks, which fetch `origin main`. The sources, in order; the first that yields work decides:
 
-- `kill-switch`: STOP when `local/loop/STOP` exists in the main checkout or issue #2028 carries the label `loop:pause`.
+- `kill-switch`: STOP when `local/loop/STOP` exists in the main checkout or issue #24 carries the label `loop:pause`.
 - `owner-direction`: reads PLAN.md's `## Owner directions` table and offers the first row **whose Status column header is found by name** and reads `open` (a note cell saying "open" is not a status); with no PLAN.md or no table it names what is missing instead of guessing.
 - `repairs`: the lab's own open PRs (head `<lab>/...`) that conflict, have a check at the head with conclusion FAILURE or TIMED_OUT, or on which a counted `uor-review v1` CHANGES stands at the head (the review gate's rule: no later APPROVE from the same lab); GO `repair #<n>`, lowest number first.
 - `reviews`: open non-draft PRs on which the review gate would count a `uor-review v1` record from this lab (taken to carry `context: fresh`: on a setup PR under D59 `claude` only; else the ORDER lab itself (D66) or a lab of another vendor than the ORDER lab) and that have no counted record at the head from any lab (one counted APPROVE passes the gate, and one counted CHANGES waits on the author's new head); GO `review #<n>`, lowest number first. The gate's context (build-plan rows, vendors, D59) comes from `origin/main`, as in `loop review`. A PR without an ORDER is skipped.
