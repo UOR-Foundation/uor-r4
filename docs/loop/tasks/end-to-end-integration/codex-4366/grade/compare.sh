@@ -161,8 +161,13 @@ fi
 # Grade each run against its own exact original IDs and traces before checking repeatability.
 "$grader" "$old" > "$out/restored-grade.json"
 "$grader" "$new" > "$out/replay-grade.json"
-for path in "${raw_paths[@]}"; do same_bytes "$old" "$new" "$path"; done
-for path in "${json_paths[@]}"; do whole_json "$old" "$new" "$path"; done
+mismatches=0
+for path in "${raw_paths[@]}"; do
+    if ! same_bytes "$old" "$new" "$path"; then mismatches=$((mismatches+1)); fi
+done 2> "$out/mismatches.log"
+for path in "${json_paths[@]}"; do
+    if ! whole_json "$old" "$new" "$path"; then mismatches=$((mismatches+1)); fi
+done 2>> "$out/mismatches.log"
 for side in restored replay; do
     if [[ $side == restored ]]; then view=$old; else view=$new; fi
     (
@@ -172,6 +177,12 @@ for side in restored replay; do
         shasum -a 256 "${raw_paths[@]}" "${json_paths[@]}" "${identity[@]}"
     ) > "$out/$side.members.sha256"
 done
+if ((mismatches)); then
+    cat "$out/mismatches.log" >&2
+    printf '%s members differ across the fresh execution and restoration
+' "$mismatches" >&2
+    exit 1
+fi
 if "$grader" "$new" --plant-bad-emission >/dev/null 2> "$out/planted-emission.log"; then
     echo 'independent grade accepted in-memory changed emitted ID' >&2
     exit 1

@@ -9,23 +9,17 @@ ops=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -m700 "$out"
 cd "$out"
 base=/mnt/plexpool/uor-r4-corpus/runs
-past=$base/20261128-codex-grounded-opposed-pilot
 replay=$base/20261128-codex-grounded-opposed-replication
 files=(base.uorbfy03 train.jsonl role-and-source.jsonl tokenizer.json historical.json serving.sm89.cubin original-train.sm89.cubin)
 if [[ $side == restored ]]; then
-    seal=custody/seal-4364
-    source=$seal/restored
-    old=$seal/reconstructed-after-pack/attempt02
+    source=forced-original/packet
+    old=forced-original/replay/attempt02
     finite=$source/received/attempt01
     readout=$source/received/attempt04/readout
     input_files=()
-    for file in "${files[@]}"; do
-        case "$file" in
-        train.jsonl|role-and-source.jsonl|original-train.sm89.cubin) input_files+=("$source/inputs/$file") ;;
-        *) input_files+=("intake/inputs/$file") ;;
-        esac
-    done
-    ssh wick "set -eu; cd '$past'; (cd '$source'; sha256sum --strict --status -c PACKET.sha256); (cd '$old'; sha256sum --strict --status -c members.sha256); tar -chf - '$seal/restore.json' '$seal/forced-restore-endpoints.log' '$source/PACKET.sha256' '$source/audit/training-sources.sha256' '$source/evaluators.sha256' '$source/bin/checker' '$source/bin/readout-v2' '$source/cold' '$old/checkpoints' '$old/device.csv' '$finite/finite.json' '$finite/serving-finite.json' '$finite/device.csv' '$readout' ${input_files[*]}" | tar -xf -
+    for file in "${files[@]}"; do input_files+=("forced-original/replay/inputs/$file"); done
+    archive_sha=9e5f42b6759ae3709d32060cfe74553bd700ab3af037ad915d68ba9fb58a8e20
+    ssh wick "set -eu; cd '$replay'; printf '%s  %s\n' '$archive_sha' forced-original/original.tar.zst | sha256sum --strict --status -c -; (cd '$source'; sha256sum --strict --status -c PACKET.sha256); (cd '$old'; sha256sum --strict --status -c members.sha256); tar -chf - forced-original/verified.log '$source/PACKET.sha256' '$source/audit/training-sources.sha256' '$source/evaluators.sha256' '$source/bin/checker' '$source/bin/readout-v2' '$source/cold' '$old/checkpoints' '$old/device.csv' '$finite/finite.json' '$finite/serving-finite.json' '$finite/device.csv' '$readout' ${input_files[*]}" | tar -xf -
     for path in "${input_files[@]}"; do ln -s "$path" "${path##*/}"; done
     ln -s "$source/bin/checker" checker
     ln -s "$source/bin/readout-v2" readout-v2
