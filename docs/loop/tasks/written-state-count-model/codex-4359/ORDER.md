@@ -1,6 +1,8 @@
 # Can a joint signed-axis weight remove the first-content ceiling?
 
-[codex] References #4063, the written-state count-model item. The [previous unit](../codex-4357/REPORT.md) found that moving the causal read to the D11 midpoint left too many mutually inconsistent target rankings. The writer, tokenizer, real TRAIN openings, candidate IDs, frozen P4 priors and original four relative transform reads stay fixed.
+Lab: codex. Item: [written-state-count-model](../../../../roadmap/items/written-state-count-model.md), #4063.
+
+[codex] References #4063. The [previous unit](../codex-4357/REPORT.md) found that moving the causal read to the D11 midpoint left too many mutually inconsistent target rankings. The writer, tokenizer, real TRAIN openings, candidate IDs, frozen P4 priors and original four relative transform reads stay fixed.
 
 **Cancel probe.** Inspect the implemented D11 BFS and composition tables. Test whether the product of bank zero and bank one has a nonzero mixed difference on legal orbit transitions. Recover all original disjoint proofs from independently captured sides, verify every input and the integer strict inequality. Identify exact opposite complete-tuple transitions which constrain any shared function of the existing four words.
 
