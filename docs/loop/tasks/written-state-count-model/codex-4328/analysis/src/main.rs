@@ -75,7 +75,7 @@ struct Client {
     native_occurrence_steps: Option<Vec<Step>>,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, PartialEq, Eq)]
 struct Step {
     prefix_start: usize,
     prefix_len: usize,
@@ -93,6 +93,19 @@ struct Step {
     committed_id: u32,
     copied: bool,
     source_admitted: bool,
+    #[serde(flatten)]
+    other_words: BTreeMap<String, serde_json::Value>,
+}
+
+impl Client {
+    fn same_transcript(&self, other: &Self) -> bool {
+        self.prompt_ids == other.prompt_ids
+            && self.generated_ids == other.generated_ids
+            && self.stop == other.stop
+            && self.text == other.text
+            && self.context == other.context
+            && self.tokenizer_sha256 == other.tokenizer_sha256
+    }
 }
 
 #[derive(Serialize)]
@@ -274,6 +287,38 @@ fn first_wrong(expected: &[u32], actual: &[u32]) -> Option<Wrong> {
             emitted_id,
         })
     })
+}
+
+fn count_cross_artifact_agreement(records: &[Record]) -> BTreeMap<&str, usize> {
+    let by_case: BTreeMap<_, _> = records
+        .iter()
+        .map(|row| {
+            (
+                (
+                    row.case_id.as_str(),
+                    row.decode_arm.as_str(),
+                    row.artifact_arm.as_str(),
+                ),
+                &row.client,
+            )
+        })
+        .collect();
+    let mut exact = BTreeMap::from(DECODE_ARMS.map(|decode| (decode, 0)));
+    for base in records
+        .iter()
+        .filter(|row| row.artifact_arm == ARTIFACTS[0].0)
+    {
+        let same = ARTIFACTS[1..].iter().all(|&(name, _)| {
+            by_case
+                .get(&(base.case_id.as_str(), base.decode_arm.as_str(), name))
+                .is_some_and(|client| {
+                    client.same_transcript(&base.client)
+                        && client.native_occurrence_steps == base.client.native_occurrence_steps
+                })
+        });
+        *exact.entry(&base.decode_arm).or_default() += n(same);
+    }
+    exact
 }
 
 fn validate_step(step: &Step, causal: &[u32], context: usize, id: u32, scope: &str) -> Result<()> {
@@ -517,13 +562,8 @@ fn main() -> Result<()> {
             let traced = &row.client;
             need(
                 plain.native_occurrence_steps.is_none()
-                    && plain.prompt_ids == traced.prompt_ids
-                    && plain.generated_ids == traced.generated_ids
-                    && plain.stop == traced.stop
-                    && plain.text == traced.text
-                    && plain.context == traced.context
-                    && plain.artifact_sha256 == traced.artifact_sha256
-                    && plain.tokenizer_sha256 == traced.tokenizer_sha256,
+                    && plain.same_transcript(traced)
+                    && plain.artifact_sha256 == traced.artifact_sha256,
                 &row.case_id,
                 "trace changed ordinary transcript",
             )?;
@@ -576,6 +616,7 @@ fn main() -> Result<()> {
         "cohorts": cohorts,
         "families": families,
         "uninstrumented_parity_rows": parity_per_arm,
+        "all_three_artifacts_same_transcript_and_trace": count_cross_artifact_agreement(&records),
         "release_boundary_rows": release,
     });
     let mut output = BufWriter::new(File::create(directory.join("summary.json"))?);
@@ -583,4 +624,111 @@ fn main() -> Result<()> {
     writeln!(output)?;
     output.flush()?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn identical_answer_ids_from_wrong_occurrence_never_reach_release_gate() -> Result<()> {
+        let test = Truth {
+            case_id: "duplicate".to_owned(),
+            group: "duplicate_fenced".to_owned(),
+            family: "test".to_owned(),
+            fact_order: 0,
+            question_target: "0".to_owned(),
+            fenced: true,
+            supported: true,
+            reply: " green.".to_owned(),
+            prompt_ids: vec![0, 55, 2728, 28, 1074, 1074, 201, 201, 55, 28],
+            sources: vec![Source {
+                pos: 4,
+                id: 1074,
+                byte_start: 1,
+                byte_end: 7,
+            }],
+            same_id_rival: Some(Source {
+                pos: 5,
+                id: 1074,
+                byte_start: 8,
+                byte_end: 14,
+            }),
+            expected_ids: vec![1074, 16, 1],
+            period_step: 1,
+            eos_id: 1,
+        };
+        let events = [(28, 1074), (1074, 16), (16, 1)]
+            .into_iter()
+            .enumerate()
+            .map(|(i, (previous_id, committed_id))| {
+                let opening = i == 0;
+                Step {
+                    prefix_start: 0,
+                    prefix_len: test.prompt_ids.len() + i,
+                    previous_id: Some(previous_id),
+                    framing: if opening { "parsed" } else { "rejected" }.to_owned(),
+                    parsed_start: opening.then_some(4),
+                    parsed_end: opening.then_some(6),
+                    decision: if opening {
+                        "selected"
+                    } else {
+                        "framing_rejected"
+                    }
+                    .to_owned(),
+                    source_pos: opening.then_some(5),
+                    source_id: opening.then_some(1074),
+                    claim_pos: opening.then_some(5),
+                    claimed_id: opening.then_some(1074),
+                    gate_id: 1074,
+                    native_proposal: committed_id,
+                    committed_id,
+                    copied: opening,
+                    source_admitted: opening,
+                    other_words: BTreeMap::new(),
+                }
+            })
+            .collect();
+        let mut record = Record {
+            case_id: test.case_id.clone(),
+            artifact_arm: ARTIFACTS[0].0.to_owned(),
+            decode_arm: "authenticated_copy".to_owned(),
+            execution: "traced".to_owned(),
+            client: Client {
+                context: 192,
+                artifact_sha256: ARTIFACTS[0].1.to_owned(),
+                tokenizer_sha256: TOKENIZER.to_owned(),
+                prompt_ids: test.prompt_ids.clone(),
+                generated_ids: test.expected_ids.clone(),
+                text: test.reply.clone(),
+                stop: "eos".to_owned(),
+                native_occurrence_steps: Some(events),
+            },
+        };
+
+        let wrong = grade(&record, &test)?;
+        assert!(wrong.exact && wrong.copied && wrong.same_id_wrong_address);
+        assert!(wrong.period_without_forcing);
+        assert!(!wrong.source_correct && !wrong.release_boundary);
+
+        let events = record
+            .client
+            .native_occurrence_steps
+            .as_mut()
+            .ok_or("missing test events")?;
+        events[0].source_pos = Some(4);
+        events[0].claim_pos = Some(4);
+        let correct = grade(&record, &test)?;
+        assert!(correct.release_boundary);
+        assert_eq!(correct.next_after_period, Some(1));
+
+        let events = record
+            .client
+            .native_occurrence_steps
+            .as_mut()
+            .ok_or("missing test events")?;
+        events[1].previous_id = Some(0);
+        assert!(grade(&record, &test).is_err());
+        Ok(())
+    }
 }

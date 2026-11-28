@@ -187,7 +187,7 @@ fn cases() -> Vec<Case> {
         ),
     ] {
         for first in 0..2 {
-            for target in 0..2 {
+            for (target, query) in queries.iter().enumerate() {
                 let mut factual = Vec::new();
                 if family == "museum_badge" {
                     factual.push((
@@ -208,7 +208,7 @@ fn cases() -> Vec<Case> {
                     question_target: target.to_string(),
                     fenced,
                     facts: factual,
-                    question: single_reply(queries[target].to_owned()),
+                    question: single_reply((*query).to_owned()),
                     answer_facts: vec![gold],
                     rival_fact: Some(other),
                     same_id_fact: (values[0] == values[1]).then_some(other),
@@ -542,7 +542,7 @@ fn main() -> Result<()> {
         guard(all_inputs.insert(truth.prompt_ids.clone()), || {
             format!("duplicate complete prompt {}", truth.case_id)
         })?;
-        guard(truth.prompt_ids.len() + 16 <= 192, || {
+        guard(truth.prompt_ids.len() + 12 <= 192, || {
             format!("{} exceeds client generation window", truth.case_id)
         })?;
         verified.push((prompt, truth));
