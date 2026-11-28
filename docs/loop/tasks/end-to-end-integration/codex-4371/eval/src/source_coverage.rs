@@ -22,6 +22,8 @@ fn annotated_source_token_coverage() -> Result<()> {
     )?;
     let supports: Vec<Value> = json_lines(&pinned(roles, TRAIN_ROLES)?)?;
     let mut rows = Vec::new();
+    let mut alternate_next = 0;
+    let mut alternate_later = 0;
     let mut missing = std::collections::BTreeMap::<&str, usize>::new();
 
     for (example, support) in examples.examples.iter().zip(supports) {
@@ -107,6 +109,18 @@ fn annotated_source_token_coverage() -> Result<()> {
             };
             *missing.entry(why).or_default() += 1;
         }
+        if found == gold.len() {
+            let mut wrong_next = false;
+            let mut wrong_later = false;
+            for rival in ids.windows(gold.len()).filter(|r| r[0] == gold[0]) {
+                if let Some(at) = rival.iter().zip(&gold).position(|(x, y)| x != y) {
+                    wrong_next |= at == 1;
+                    wrong_later |= at > 1;
+                }
+            }
+            alternate_next += usize::from(wrong_next);
+            alternate_later += usize::from(wrong_later);
+        }
         let any = ids.windows(gold.len()).any(|window| window == gold);
         rows.push((found > 0, found == gold.len(), any));
     }
@@ -114,6 +128,8 @@ fn annotated_source_token_coverage() -> Result<()> {
     println!(
         "{}",
         json!({"schema":"uor-matched-human-static-source-coverage/1","rows":rows.len(),
+        "copyable_rows_with_same_first_wrong_second_source":alternate_next,
+        "copyable_rows_with_same_first_two_later_wrong_source":alternate_later,
         "unavailable_full_content_by_reason":missing,"pairs":rows.len()/2,"first_id_at_annotated_start":rows.iter().filter(|r|r.0).count(),
         "all_reply_content_ids_at_annotated_start":rows.iter().filter(|r|r.1).count(),
         "both_sides_first_at_annotated_start":rows.chunks_exact(2).filter(|p|p.iter().all(|r|r.0)).count(),
