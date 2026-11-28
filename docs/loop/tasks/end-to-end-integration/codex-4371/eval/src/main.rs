@@ -107,3 +107,6 @@ fn main() -> Result<()> {
         _ => Err("commands: gpu|cold|held-gpu|held-cold|compare (see README.md)".into()),
     }
 }
+
+#[cfg(test)]
+mod source_coverage;
