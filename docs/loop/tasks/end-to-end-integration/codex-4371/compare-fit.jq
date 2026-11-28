@@ -11,7 +11,7 @@ def check_step($input; $i; $previous):
   require_that(.labels == .writer_checked_labels and .labels > 0 and .transitions==(.row_lengths|add)-2 and
     .row_lengths == [$input[].sequence_ids] and .labels==([$input[].target_ids_including_eos]|add) and
     .pair==$input[0].pair and .pair==$input[1].pair and .source_components==[$input[].component_sha256] and
-    .family==$input[0].normalized_family_sha256 and .family==$input[1].normalized_family_sha256;
+    .family==$input[0].question_sha256 and .family==$input[1].question_sha256;
     "source identity or exposure mismatch") |
   require_that(.delta_q15==(gaps|add) and .pair_margin_q15==256 and
     .hinge_below_margin==(.delta_q15<256) and .paired_active==(.pair_gain_q15>0 and .delta_q15<256) and
