@@ -18,7 +18,6 @@ unit=$tasks/codex-4341
 repair=$unit/repair
 old=$tasks/codex-4340/validation
 src=$packet/repair
-sha256 --version >/dev/null
 (cd "$packet" && sha256 --strict --quiet -c MEMBERS.sha256)
 pin 265fe39846ff9cc7654d5a3284f1e6d2029bdd823abe72867464c6da287725c5 "$prior/MEMBERS.sha256"
 (cd "$prior" && sha256 --strict --quiet -c MEMBERS.sha256)

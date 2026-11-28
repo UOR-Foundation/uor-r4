@@ -9,6 +9,7 @@ The original #4340 packet describes the earlier insufficient instrument. #4341 i
 Use a fresh private Wick directory, GNU coreutils, GNU tar with zstd, jq, and the authenticated `hf` command. Set `UNIT` to the directory containing this document and `WORK` to an unused absolute path. The published result receipt is `evidence/archive.json`. The archive helper can also restore a local repair checkpoint whose `packet.json` has `kind: repair`. The upload helper accepts a completed result packet.
 
 ```bash
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
 umask 077
 mkdir "$WORK"
 
