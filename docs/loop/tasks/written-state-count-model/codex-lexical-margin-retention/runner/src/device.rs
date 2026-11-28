@@ -912,13 +912,21 @@ pub fn finite() -> Result<()> {
     if fit.epochs[0].stats.failed_margin != 1
         || at_limit.clipped_words != 1
         || at_limit.old_rival_margin_q48 != 1 - unit_i
-        || at_limit.after != cap.ceiling
+        // Token 7 still ties the gold after the one-bank update. Moving the
+        // second bank to its row-local extremum breaks that tie. Token 12
+        // sets the same worst margin in both elections.
+        || at_limit.after.margin_q48 != cap.ceiling.margin_q48
+        || cap.ceiling.margin_q48 != 1 - unit_i
+        || at_limit.after.rival != 12
+        || cap.ceiling.rival != 12
+        || at_limit.after.rank != 9
+        || cap.ceiling.rank != 8
         || fit.weights[gold_addresses[0]] != i16::MAX
         || fit.weights[low_addresses[0]] != i16::MIN
     {
-        return Err(fail(
-            "finite saturation did not reach the exact row-local ceiling",
-        ));
+        return Err(fail(format!(
+            "finite saturation disagreed with the row oracle: visit={at_limit:?}, ceiling={cap:?}"
+        )));
     }
 
     if gpu.evaluate(&capture, &targets, geometry, &support, &zero)?
