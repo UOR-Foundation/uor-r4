@@ -20,7 +20,6 @@ use serde_json::Value;
 
 use crate::docs_links::{normalize, tracked_files, Universe};
 
-const PR_URL: &str = "https://github.com/UOR-Foundation/uor-r4/pull/";
 const DEFAULT_INPUT: &str = "archive/catalog.jsonl";
 
 /// One catalog record, reduced to the fields the pages use.
@@ -199,10 +198,17 @@ fn line_page(line: &str, recs: &[&Record], exists: &dyn Fn(&str) -> bool) -> Str
             escape_cell(&r.one_line)
         ));
         if has_prs {
+            // The catalog's PR numbers are the legacy repository's: its records predate
+            // the move, and the new repository's PRs reuse the same numbers.
             let prs: Vec<String> = r
                 .prs
                 .iter()
-                .map(|n| format!("[#{n}]({PR_URL}{n})"))
+                .map(|n| {
+                    format!(
+                        "[#{n}](https://github.com/{}/pull/{n})",
+                        crate::github::LEGACY_REPO
+                    )
+                })
                 .collect();
             s.push_str(&format!(" {} |", prs.join(", ")));
         }

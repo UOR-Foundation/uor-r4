@@ -391,7 +391,7 @@ pub fn banner(a: &Assessment) -> String {
             .unwrap_or_default();
         format!(
             "Checked against its sources at <a href=\"{}/commit/{c}\"><code>{}</code></a>{date}",
-            crate::book_stage::REPO_URL,
+            crate::github::repo_url(),
             &c[..9]
         )
     };
@@ -731,7 +731,7 @@ mod tests {
         let g = fake();
         let b = |rec: &str| banner(&assess("p.md", &page(rec), &g).unwrap());
         let fresh = b(&format!("<!-- freshness: sources=a/** checked={SHA} -->"));
-        assert!(fresh.starts_with("<p class=\"page-freshness\"><small>Checked against its sources at <a href=\"https://github.com/UOR-Foundation/uor-r4/commit/0123456789abcdef"), "{fresh}");
+        assert!(fresh.starts_with("<p class=\"page-freshness\"><small>Checked against its sources at <a href=\"https://github.com/R4-Laboratories/uor-r4/commit/0123456789abcdef"), "{fresh}");
         assert!(
             fresh
                 .contains("<code>012345678</code></a> (2026-11-14); no later commit changes them."),

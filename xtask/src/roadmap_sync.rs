@@ -36,7 +36,7 @@ use serde_json::Value;
 
 use crate::roadmap::{self, Item, AREAS};
 
-const DEFAULT_REPO: &str = "UOR-Foundation/uor-r4";
+const DEFAULT_REPO: &str = crate::github::GITHUB_REPO;
 const ITEMS_DIR: &str = "docs/roadmap/items";
 const ITEM_LABEL: &str = "roadmap:item";
 const CHILDREN_START: &str = "<!-- roadmap:children:start -->";
@@ -1039,6 +1039,21 @@ fn retain_only(items: &[Item], p: &mut Plan, only: Option<&str>) -> Result<(), S
     Ok(())
 }
 
+/// Refuses a sync against any repository but [`roadmap::ISSUES_REPO`], before a
+/// single `gh` call: `issues.json` and [`MILESTONE_ISSUES`] are that repository's
+/// numbers, and the same numbers elsewhere are unrelated issues this tool would edit.
+fn tracker_home(repo: &str) -> Result<(), String> {
+    if repo.eq_ignore_ascii_case(roadmap::ISSUES_REPO) {
+        return Ok(());
+    }
+    Err(format!(
+        "roadmap sync: docs/roadmap/issues.json and the M1..M8 issues (#2029..#2036) are numbered in {}, \
+         and the same numbers in {repo} are other issues; migrate the tracker to {repo} and point \
+         roadmap::ISSUES_REPO at it before syncing there",
+        roadmap::ISSUES_REPO
+    ))
+}
+
 pub fn run(root: &Path, args: &[String]) -> Result<(), String> {
     let mut repo = DEFAULT_REPO.to_string();
     let mut do_apply = false;
@@ -1063,6 +1078,7 @@ pub fn run(root: &Path, args: &[String]) -> Result<(), String> {
             }
         }
     }
+    tracker_home(&repo)?;
     let base = root.join("docs/roadmap");
     let items_dir = base.join("items");
     let issues_path = base.join("issues.json");
@@ -1652,5 +1668,26 @@ mod tests {
             .push("bob".into());
         let remote = gather(&gh, &numbers).unwrap();
         assert!(plan(&items, &remote, &numbers, R).is_empty());
+    }
+
+    #[test]
+    fn roadmap_sync_refuses_a_repository_whose_numbers_are_not_the_trackers() {
+        // The default target, the repository's new home, holds none of the tracker's numbers.
+        let err = tracker_home(DEFAULT_REPO).unwrap_err();
+        assert!(
+            err.contains(roadmap::ISSUES_REPO) && err.contains("migrate"),
+            "{err}"
+        );
+        assert!(tracker_home("someone/else").is_err());
+        // The tracker's own repository passes, in any case GitHub accepts.
+        assert!(tracker_home(roadmap::ISSUES_REPO).is_ok());
+        assert!(tracker_home(&roadmap::ISSUES_REPO.to_ascii_lowercase()).is_ok());
+    }
+
+    #[test]
+    fn roadmap_sync_run_refuses_before_reading_anything() {
+        // The refusal comes before the item files or GitHub are touched: no root is needed.
+        let err = run(Path::new("/nonexistent"), &[]).unwrap_err();
+        assert!(err.contains("migrate the tracker"), "{err}");
     }
 }

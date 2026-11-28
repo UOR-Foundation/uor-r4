@@ -1240,8 +1240,17 @@ const r4PolicySrc = readFileSync(resolve(__dirname, 'foundry/studio/shell/r4.mjs
 
 assert(/Pre-alpha[^']*M1 complete[^']*1 of 8/.test(modelPickerSrc) && /Pre-alpha[^']*M1 complete[^']*1 of 8/.test(r4RuntimeSrc),
     'Foundry UI and runtime must carry the honest Pre-alpha / M1 complete (1 of 8 milestones) label');
-assert(!projectShellSrc.includes('uor-foundation.github.io/template/frame/backdrops'),
+assert(!['uor-foundation.github.io/template/frame/backdrops', 'r4-laboratories.github.io/template/frame/backdrops'].some((u) => projectShellSrc.includes(u)),
     'project_shell.rs must not default to an external backdrop URL');
+// The frame host: the publisher rebases the frame by finding this exact string, so every
+// file that names it must name the same one, the R4-Laboratories template Pages site.
+const FRAME_HOST_URL = 'https://r4-laboratories.github.io/template/frame/';
+for (const [file, name] of [['foundry/frame/frame.mjs', 'FRAME_HOST'], ['foundry/frame/panels.mjs', 'FRAME_HOST'],
+    ['foundry/studio/shell/appearance.js', 'FRAME_HOST'], ['foundry/frame/publish.mjs', 'PUBLISHED_HOST'],
+    ['foundry/identity/dev.mjs', 'PUBLISHED_HOST']]) {
+    const named = readFileSync(resolve(__dirname, file), 'utf8').match(new RegExp(`^const ${name} = "([^"]*)";$`, 'm'));
+    assert(named && named[1] === FRAME_HOST_URL, `${file} ${name} must be ${FRAME_HOST_URL}, found ${named ? named[1] : 'none'}`);
+}
 assert(!projectShellSrc.includes('en.wikipedia.org/w/api.php') && !projectShellSrc.includes('api.duckduckgo.com'),
     'live Wikipedia/DuckDuckGo fetches must stay absent');
 

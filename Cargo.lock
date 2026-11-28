@@ -2990,6 +2990,7 @@ dependencies = [
  "serde_json",
  "sha2",
  "toml",
+ "uor-r4-harness",
 ]
 
 [[package]]

@@ -423,8 +423,8 @@ fn percent_decode(s: &str) -> String {
     String::from_utf8_lossy(&out).into_owned()
 }
 
-/// The repo-absolute remainder of a `github.com/UOR-Foundation/uor-r4`
-/// `blob|tree|raw/main/` URL.
+/// The repo-absolute remainder of a `blob|tree|raw/main/` URL of this
+/// repository, at its home or its legacy home ([`crate::github::REPO_HEADS`]).
 fn strip_github(t: &str) -> Option<&str> {
     let lower = t.to_ascii_lowercase();
     let scheme = ["https://", "http://"]
@@ -435,10 +435,9 @@ fn strip_github(t: &str) -> Option<&str> {
     if lower[at..].starts_with("www.") {
         at += 4;
     }
-    let repo = "github.com/uor-foundation/uor-r4/";
-    if !lower[at..].starts_with(repo) {
-        return None;
-    }
+    let repo = crate::github::REPO_HEADS
+        .iter()
+        .find(|h| lower[at..].starts_with(h.as_str()))?;
     at += repo.len();
     for kind in ["blob/main/", "tree/main/", "raw/main/"] {
         if lower[at..].starts_with(kind) {
@@ -1254,9 +1253,32 @@ mod tests {
         assert_eq!(
             resolve(
                 "docs/x.md",
+                "https://github.com/R4-Laboratories/uor-r4/blob/main/crates/a.rs#L3"
+            ),
+            Resolved::Repo("crates/a.rs".into())
+        );
+        assert_eq!(
+            resolve(
+                "docs/x.md",
+                "https://www.github.com/r4-laboratories/UOR-R4/raw/main/docs/f.png"
+            ),
+            Resolved::Repo("docs/f.png".into())
+        );
+        // Records keep links to the legacy home; they still name this repository's files.
+        assert_eq!(
+            resolve(
+                "docs/x.md",
                 "https://github.com/UOR-Foundation/uor-r4/blob/main/crates/a.rs#L3"
             ),
             Resolved::Repo("crates/a.rs".into())
+        );
+        // Another repository of the same organization is external.
+        assert_eq!(
+            resolve(
+                "docs/x.md",
+                "https://github.com/R4-Laboratories/template/blob/main/README.md"
+            ),
+            Resolved::External
         );
         assert_eq!(
             resolve(
