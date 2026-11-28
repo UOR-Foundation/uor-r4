@@ -24,7 +24,7 @@ mkdir "$out"
 )
 export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-"$out/target"}
 cargo run --quiet --locked --manifest-path "$unit/census/Cargo.toml" -- "$root" "$tokenizer" > "$out/audit.json"
-jq 'del(.cases,.groups)' "$out/audit.json" > "$out/aggregate.json"
+jq 'del(.cases,.groups,.same_fact_inverse[].case_id)' "$out/audit.json" > "$out/aggregate.json"
 (
     cd "$out"
     sha256sum audit.json aggregate.json > OUTPUTS.sha256

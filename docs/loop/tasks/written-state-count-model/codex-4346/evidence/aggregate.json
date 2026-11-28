@@ -160,7 +160,6 @@
     {
       "admitted_192": false,
       "admitted_512": true,
-      "case_id": "56bebba63aeaaa14008c930b",
       "named_opponent": {
         "span": {
           "end": 53,
@@ -190,7 +189,6 @@
     {
       "admitted_192": false,
       "admitted_512": true,
-      "case_id": "56bfbda3a10cfb1400551297",
       "named_opponent": {
         "span": {
           "end": 17,
