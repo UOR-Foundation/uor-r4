@@ -41,3 +41,5 @@
 ## Plain summary
 
 [codex] Two geometric reads together can resolve conflicts that separate weights cannot. The full vocabulary exposes enough other conflicts that training the proposed weights longer cannot reach the target on these same openings. The reusable capture supports the next test without retransferring the 3.99 GB model.
+
+The original preregistration uses “integer function” with the score scale defined earlier in its paragraph. All reported word-lattice bounds use integer coefficients multiplied by 2^32 Q48. The sheet is preserved as registered.
