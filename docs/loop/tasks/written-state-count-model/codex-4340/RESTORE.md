@@ -5,8 +5,9 @@ rows, two 67-pair semantic judgment ledgers, pre-fit pins, ordinary-client
 qualification files, the staged TRAIN capsule and the committed source used
 to rebuild both outputs. The authenticated #4338 packet supplies the official
 source files, original partitions, native client and tools, tokenizer and
-matched TRAIN fixture. The balanced artifact is restored separately. [Packet
-receipt](evidence/archive.json) · [#4338 source custody](../codex-4338/RESTORE.md) ·
+matched TRAIN fixture. The balanced artifact is restored separately.
+[Revision-pinned private packet](https://huggingface.co/datasets/caseyallard/uor-r4-store/resolve/9bd98bef04d00fd88d01d1a14305bbc449f4046b/results/codex/natural-reciprocal-transfer-20261127/transfer.tar.zst) ·
+[Packet receipt](evidence/archive.json) · [#4338 source custody](../codex-4338/RESTORE.md) ·
 [Balanced artifact restore](../codex-4322/RESTORE.md)
 
 On Wick, set `UNIT` to the absolute directory containing this file and
