@@ -59,6 +59,14 @@ pub fn counts(args: &[String]) -> Result<()> {
         *host.entry((p as usize, t)).or_default() += 1;
         *host.entry((4096, t)).or_default() += 1;
     }
+    let hist = stream.clone_dtoh(&table)?;
+    if hist.iter().filter(|&&count| count != 0).count() != host.len()
+        || host
+            .iter()
+            .any(|(&(row, token), &count)| hist[row * 4096 + usize::from(token)] != count)
+    {
+        return Err("GPU histogram differs from the independent TRAIN recount".into());
+    }
     let mut gold = vec![(0u32, 0u16); 4097];
     for ((row, token), count) in host {
         if count > gold[row].0 {
@@ -121,7 +129,8 @@ pub fn counts(args: &[String]) -> Result<()> {
     println!(
         "{}",
         json!({"gpu":ctx.name()?,"training_targets":n,"rows":panel.len(),"unigram":global,
-        "election_bytes":elected.len()*2,"training_table_bytes":4097*4096*4,"counts_checked":4097})
+        "election_bytes":elected.len()*2,"training_table_bytes":4097*4096*4,
+        "histogram_words_checked":hist.len(),"elected_rows_checked":4097})
     );
     Ok(())
 }

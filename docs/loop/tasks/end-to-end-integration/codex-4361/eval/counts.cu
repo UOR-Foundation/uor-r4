@@ -46,7 +46,9 @@ extern "C" __global__ void predict(const uint16_t *winners, const uint16_t *last
     const unsigned idx = blockIdx.x * blockDim.x + threadIdx.x;
     if (idx >= n * 2) return;
     const bool successor = idx >= n;
-    unsigned current = last[idx % n];
+    // The two arms occupy adjacent n-wide ranges. Subtraction also keeps
+    // nvcc from lowering a variable unsigned remainder to a float reciprocal.
+    unsigned current = last[successor ? idx - n : idx];
     for (unsigned t = 0; t != 32; ++t) {
         unsigned next = successor ? winners[current] : 0;
         if (!next) next = winners[4096];
