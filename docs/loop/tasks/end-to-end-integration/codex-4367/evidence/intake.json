@@ -1,0 +1,91 @@
+{
+  "crosses": 4,
+  "first_question_controls_refused": 4,
+  "originals": 4,
+  "prompts_sha256": "f8c3a39301fb7d6ebfbe28e53e387d87cbac9a804f7ce32bd49ccb0f72b936c3",
+  "rows": [
+    {
+      "article_sha256": "19841da48eb55b0cb44bc4008a28837406da01411b432297b14c8cd6e08334f5",
+      "final_question_sha256": "6784959631e5529dae214ceab69682872e69437a2110738a84558ba2cc9c83ad",
+      "first_question_sha256": "fa8ed67e45545507a5d9e5d70580aa1070177d1e92e11f9b40fc960a20a20edd",
+      "history": "A",
+      "length": 953,
+      "pair": 33,
+      "passage": "A",
+      "prefix_u16le_sha256": "5ccb0636180caa37ed6f22ebff4ba8ea6bedeb6b8003b3b7c5b85ab764889c06"
+    },
+    {
+      "article_sha256": "19841da48eb55b0cb44bc4008a28837406da01411b432297b14c8cd6e08334f5",
+      "final_question_sha256": "6784959631e5529dae214ceab69682872e69437a2110738a84558ba2cc9c83ad",
+      "first_question_sha256": "fed6e6d103a8e6e50d537d767a1afeab85739f3c1e3cbb36e0c1cdfb3e522bec",
+      "history": "B",
+      "length": 960,
+      "pair": 33,
+      "passage": "A",
+      "prefix_u16le_sha256": "2d43083d6084e462ba9c47c6f981785ccc12c94412f2fa357929f978d4bc5c05"
+    },
+    {
+      "article_sha256": "663786ea073dce34787140077944de52b51b98942d8d8077973d25893da44b64",
+      "final_question_sha256": "6784959631e5529dae214ceab69682872e69437a2110738a84558ba2cc9c83ad",
+      "first_question_sha256": "fa8ed67e45545507a5d9e5d70580aa1070177d1e92e11f9b40fc960a20a20edd",
+      "history": "A",
+      "length": 950,
+      "pair": 33,
+      "passage": "B",
+      "prefix_u16le_sha256": "0ea1ee4fa9a4bb6658e3a27757382dba5eb4655d2a674da574365424f2cfb92a"
+    },
+    {
+      "article_sha256": "663786ea073dce34787140077944de52b51b98942d8d8077973d25893da44b64",
+      "final_question_sha256": "6784959631e5529dae214ceab69682872e69437a2110738a84558ba2cc9c83ad",
+      "first_question_sha256": "fed6e6d103a8e6e50d537d767a1afeab85739f3c1e3cbb36e0c1cdfb3e522bec",
+      "history": "B",
+      "length": 957,
+      "pair": 33,
+      "passage": "B",
+      "prefix_u16le_sha256": "767429c74486c0718a5e0eb10fccfc8871e7f95846db286763bf2b7e62a2f540"
+    },
+    {
+      "article_sha256": "c04259ab608055cf2c05f837b19930c3800a82576e42060d81684c0d1d4c173b",
+      "final_question_sha256": "16535355434572e8c199eec507fd1189f5854a237621b09da596ee7d6a69f075",
+      "first_question_sha256": "f0fc5b2fc2e9357f92758ff7da86bd73c53074bb9bea0ab687b75c9907bbe4b7",
+      "history": "A",
+      "length": 887,
+      "pair": 120,
+      "passage": "A",
+      "prefix_u16le_sha256": "381bbe24412f9bddefcd572a8081406dcfc8b3d8860038a88647bcfa150da755"
+    },
+    {
+      "article_sha256": "c04259ab608055cf2c05f837b19930c3800a82576e42060d81684c0d1d4c173b",
+      "final_question_sha256": "16535355434572e8c199eec507fd1189f5854a237621b09da596ee7d6a69f075",
+      "first_question_sha256": "fb5dea2224c53301dbd58e5eb7ca2a1f9653f60467ad4aee42f18d2aedde0cd6",
+      "history": "B",
+      "length": 920,
+      "pair": 120,
+      "passage": "A",
+      "prefix_u16le_sha256": "41dbf1fc7e297c0172a78d17bbfa24d5a2d62912bf0442cc1b131977770aef24"
+    },
+    {
+      "article_sha256": "163b82015acab37cc2a2fc37f068156c38e9b568d647776ff237fc575eced9a0",
+      "final_question_sha256": "16535355434572e8c199eec507fd1189f5854a237621b09da596ee7d6a69f075",
+      "first_question_sha256": "f0fc5b2fc2e9357f92758ff7da86bd73c53074bb9bea0ab687b75c9907bbe4b7",
+      "history": "A",
+      "length": 945,
+      "pair": 120,
+      "passage": "B",
+      "prefix_u16le_sha256": "5ace652fe0fbc4eae113090d7117a9800b4c4eea96f1f33dd9f3ee61f1ecea46"
+    },
+    {
+      "article_sha256": "163b82015acab37cc2a2fc37f068156c38e9b568d647776ff237fc575eced9a0",
+      "final_question_sha256": "16535355434572e8c199eec507fd1189f5854a237621b09da596ee7d6a69f075",
+      "first_question_sha256": "fb5dea2224c53301dbd58e5eb7ca2a1f9653f60467ad4aee42f18d2aedde0cd6",
+      "history": "B",
+      "length": 978,
+      "pair": 120,
+      "passage": "B",
+      "prefix_u16le_sha256": "38e9ec9ed00df874400059c48b639e0500246e69f9bf82a109bd34423315ac7d"
+    }
+  ],
+  "source_sha256": "f8fe9561f79dc41ffb6d9c52423ce215f533e7482aa48a833f391611b3656630",
+  "tape_sha256": "700c0bd3e78bd2dd8c0644d0abaea3e265538205eec20f69b9da0ccddca1ba92",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
