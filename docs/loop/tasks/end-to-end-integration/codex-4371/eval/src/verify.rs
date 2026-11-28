@@ -386,3 +386,52 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod original_answer_controls {
+    use super::*;
+
+    #[test]
+    #[ignore = "requires the registered private TRAIN tape and source role files"]
+    fn real_reference_and_swapped_replies() -> Result<()> {
+        let root = std::path::PathBuf::from(std::env::var("UOR_4371_TRAIN_INTAKE")?);
+        let tape = root.join("train.jsonl");
+        let roles = root.join("role-and-source.jsonl");
+        let input = crate::intake::train(
+            tape.to_str().ok_or("non-UTF8 TRAIN path")?,
+            roles.to_str().ok_or("non-UTF8 roles path")?,
+        )?;
+        assert_eq!(input.examples.len(), 178);
+        let mut lengths = Vec::new();
+        for pair in input.examples.chunks_exact(2) {
+            let answers = [&pair[0].tape.expected, &pair[1].tape.expected];
+            assert_ne!(answers[0][0], answers[1][0]);
+            for (side, own) in answers.iter().enumerate() {
+                assert!((2..=CAP).contains(&own.len()));
+                assert_eq!(own.last(), Some(&EOS));
+                assert!(!own[..own.len() - 1].contains(&EOS));
+                let positive = classify(own, own, "eos");
+                assert_eq!(positive["exact_through_eos"], true);
+                assert!(positive["first_wrong_index"].is_null());
+                let swapped = classify(answers[1 - side], own, "eos");
+                assert_eq!(swapped["exact_through_eos"], false);
+                assert_eq!(swapped["first_wrong_index"], 0);
+                assert_eq!(
+                    classify(&[EOS], own, "eos")["first_wrong_kind"],
+                    "early_eos"
+                );
+                lengths.push(own.len());
+            }
+        }
+        lengths.sort_unstable();
+        println!(
+            "{}",
+            json!({"real_reference_exact":lengths.len(),
+            "swapped_reference_first_wrong_at_zero":lengths.len(),
+            "immediate_eos_refused":lengths.len(),"cap":CAP,
+            "shortest":lengths.first(), "upper_median":lengths[lengths.len()/2],
+            "longest":lengths.last()})
+        );
+        Ok(())
+    }
+}
