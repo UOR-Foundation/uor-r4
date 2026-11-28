@@ -11836,3 +11836,105 @@ Next, by outcome (the sheet's stop rule):
 - **Cost:** a trace of `v315-s2`'s new losses.
 
 No milestone number changes.
+
+### Result (2026-11-28)
+
+Negatives first:
+- **Guess 5 failed.** `var-s2` gave 494, 494 and 494 on the bar panels,
+  not 488, 492 and 492. At seed 2 the variety TRAIN loses only the 18 home
+  rows on each. It does not lose the job rows `var` lost at seed 1 (6, 2,
+  2): `varon1` has `var-s2` right on all of them, with no new loss. That
+  part of `var`'s cost came from the seed-1 draw.
+- **Guess 7 failed on `m2-reply512`:** 3 new losses (rows 224, 320 and
+  380), not at most 2. None is a home row. The reply leaves the reference
+  at place 5 or 6, and the id there is not 315.
+- **Two new losses on each third panel** (third same rows 47 and 283, third
+  stated rows 39 and 275). All four are home rows. The reply leaves the
+  reference at place 3, the value's first id, and the id there is not 315.
+- **The new losses moved with the draw.** `v315` at seed 1 is right on all
+  seven, and seed 1's two losses (rows 107 and 99) are right at seed 2. So
+  `v315-s2` is 3, 2 and 2 short of 512, where `v315` was 0, 1 and 1. The
+  cause is not read.
+- `var-s2` falls to 32 on blind q, against 60 for the seed-2 base reader
+  and 48 for `var`. `v315-s2` gives 48 there. q is reported only.
+  `v315-s2` is 2 under `var-s2` on third s (383 against 385), inside the
+  margin of 16.
+- Seeds 1 and 2 are two points, not a spread. The rate is still tuned to
+  the bar panels' share of 315. All fifteen panels are development panels;
+  no sealed panel was read. The six slot traces were written but are not
+  read here.
+
+The verdict by the sheet's bar: **PASS.**
+
+| panel | seed-2 base | `var-s2` | `v315-s2` | `v315` (seed 1) |
+|---|---|---|---|---|
+| `m2-reply512` | 512 | 494 | 509 | 512 |
+| blind same | 512 | 512 | 512 | 512 |
+| blind s | 199 | 199 | 199 | 199 |
+| blind swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| blind q, qs | 60, 9 | 32, 5 | 48, 7 | 48, 7 |
+| blind stated | 512 | 512 | 512 | 512 |
+| third same | 512 | 494 | 510 | 511 |
+| third s | 382 | 385 | 383 | 390 |
+| third swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| third q, qs | 16, 1 | 8, 1 | 8, 1 | 8, 1 |
+| third stated | 512 | 494 | 510 | 511 |
+
+| bar panel | L (`won2`) | won back | new losses | other wins | `won1` won back | `varon1` won back, other wins |
+|---|---|---|---|---|---|---|
+| `m2-reply512` | 18 | 18 | 3 | 0 | 18 | 0, 6 |
+| third same | 18 | 18 | 2 | 0 | 18 | 0, 2 |
+| third stated | 18 | 18 | 2 | 0 | 18 | 0, 2 |
+
+- Rule 3 (No test): not met. All three bar panels count (L is 18, at
+  least 6).
+- Rule 4 (Cost): not met. The largest fall against `var-s2` on the seven
+  cost panels is 2 (third s). The four swapped and untold panels stay at 0.
+- Rule 5 (PASS): met. ⌈2L/3⌉ is 12. Won back 18, 18 and 18; counts 509,
+  510 and 510, against at least 506, 506 and 506.
+- **The same rows at both seeds.** On each bar panel, `var-s2`'s 18 lost
+  home rows are the 18 that `var` lost at seed 1: `won2` and `won1` give
+  one `lost_rows` list. Guess 4 held. The home loss belongs to the grammar
+  and the panels, not to the draw.
+
+Instrument (guesses 1, 2, 3, 8, 9 and 10 held):
+- `PINS OK inputs`; `RECIPE OK` for base1, base2, var1 and v3151;
+  `FIXTURES OK`; `STREAMS OK`. Both streams match the temp draw. 315
+  stands in 22,155 and 25,443 places; 387,852 places differ, 3,288 of
+  them now 315.
+- Control first: `v315` read again gives row 180's reply ids on all
+  fifteen panels.
+- `var-s2`: host save exit 0. Reader 5596140cdb60; 34,463 forms;
+  1,900,663 held rows. GPU train exit 0, with `equal`, host is file, GPU is
+  file, same on a second run and control differs all true. Kernel
+  527,879 ms; host train 14,620 ms.
+- `v315-s2`: host save exit 0. Reader 840780fa0092; 34,427 forms;
+  1,925,254 held rows. GPU train exit 0, with the same five flags true.
+  Kernel 549,598 ms; host train 14,258 ms.
+- All 45 reads `equal`. `ok` true on all nine `won` lines. The six slot
+  traces exit 0. The run went from 04:36:46Z to 05:59:52Z.
+- Guess 10: off the bar panels, `var-s2` is within 5 of `var` on blind and
+  third same, s and stated. The largest gap is third s (385 against 390).
+
+The new-loss read came after the result and is host only (`newlost.jq`,
+into `runs/c447/v315s2post`). It gives row numbers, whether the row is a
+home row, the first place the reply leaves the reference, and whether 315
+stands there in the reference or the reply. On both third panels the new
+losses come in pairs 8 rows apart (47 and 39, 283 and 275), as 107 and 99
+did at seed 1. Whether they are the same cases is not checked.
+
+What this says, scoped: at a second draw (seed 2), the variety TRAIN lost
+the same 18 home rows on each bar panel. 21 pool entries of 315 won all 54
+back, at no cost. So the result holds at two seeds, at one rate, on
+development panels. Each draw left a few new losses, on different rows:
+2 at seed 1 and 7 at seed 2. It does not say the same holds at another
+rate or on panels not read here.
+
+Next (the sheet's PASS unlock):
+- a sheet for the other step (home openings that do not all end in 315),
+  as its own arm;
+- a host trace read of the nine new losses on both draws: rows 107 and 99
+  at seed 1, and the seven above at seed 2. The slot traces are already
+  written (`runs/c447/v315` and `runs/c447/v315s2`).
+
+No milestone number changes.
