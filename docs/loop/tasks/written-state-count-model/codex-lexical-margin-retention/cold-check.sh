@@ -76,12 +76,19 @@ for arm in "${arms[@]}"; do
     exit 1
   fi
   head_sha=$(sha "$head")
+  family=geometry
+  magic=UORLEX01
+  if [[ $arm == ordered-matched-* ]]; then
+    family=ordered
+    magic=UORLEX03
+  fi
+  [[ $(dd if="$head" bs=1 skip=32 count=8 status=none) == "$magic" ]]
   UOR_P1_TIMING=1 /usr/bin/time -f 'wall_seconds=%e maximum_rss_kib=%M' -o "$out/$arm-time.txt" \
     "$client" --discrete "$p4" --prompt-ids "$ids" --max-tokens 1 --p1-trace \
     --p4-lexical "$head" > "$out/$arm-client.json" 2> "$out/$arm-stderr.txt"
 
   jq -ces --arg arm "$arm" --arg artifact "$artifact" --arg state "$state" --arg head "$head_sha" \
-    --slurpfile prefix "$prefix" --slurpfile witnesses "$out/device.json" '
+    --arg family "$family" --slurpfile prefix "$prefix" --slurpfile witnesses "$out/device.json" '
     ($witnesses[0] | map(select(.name == $arm)) | first) as $gpu
     | def compare($client):
         $client.p4_steps[0] as $step | $step.lexical as $word
@@ -89,7 +96,7 @@ for arm in "${arms[@]}"; do
           and $client.artifact_sha256 == $artifact
           and $client.p4_sha256 == $state and $client.p4_state_sha256 == $state
           and $client.prompt_ids == $prefix[0] and $client.generated_ids == [$gpu.device.winner]
-          and $client.p4_lexical_sha256 == $head and $client.p4_lexical_addressing == $gpu.addressing
+          and $client.p4_lexical_sha256 == $head and $client.p4_lexical_addressing == $family
           and ($client.p4_steps | length) == 1
           and $step.context_tokens == ($prefix[0] | length)
           and ($step.prefix_sha256 | type == "string" and test("^[0-9a-f]{64}$"))

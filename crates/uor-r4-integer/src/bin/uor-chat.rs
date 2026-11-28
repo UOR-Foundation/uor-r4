@@ -3541,7 +3541,12 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         if let Some((head, digest)) = &lexical {
             record["decoding"] = "greedy P4 with signed native lexical ranking".into();
             record["p4_lexical_sha256"] = digest.as_str().into();
-            record["p4_lexical_addressing"] = head.addressing_name().into();
+            record["p4_lexical_addressing"] = if head.is_ordered() {
+                "ordered"
+            } else {
+                "geometry"
+            }
+            .into();
         }
         if let Some((gate, mode, digest)) = &p4_source {
             record["p4_source_gate"] = serde_json::json!({

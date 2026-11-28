@@ -948,9 +948,13 @@ fn check_lexical_client(
     }
     let bound = LexicalHead::encode_matched_bound(state, &words);
     assert_eq!(bound.len(), 584);
+    assert_eq!(
+        LexicalHead::bind(&bound, &state).unwrap().addressing_name(),
+        "ordered-matched"
+    );
     fs::write(&path, bound).unwrap();
     let matched = read(&ids, "2");
-    assert_eq!(matched["p4_lexical_addressing"], "ordered-matched");
+    assert_eq!(matched["p4_lexical_addressing"], "ordered");
     assert_eq!(matched["generated_ids"][0], target);
     assert_eq!(
         matched["p4_steps"][0]["lexical"]["addresses"],
