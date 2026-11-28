@@ -10195,3 +10195,116 @@ $v[0] as $g
       both: [.[] | select(($own[tostring] // false) and ($other[tostring] // false))] | length,
       neither: [.[] | select(($own[tostring] | not) and ($other[tostring] | not))] | length}]
 ```
+
+### Result (2026-11-27)
+
+Plan `69c1dfb9c3b5`; sheet FIT at `2ffdf3ea37b4` (read 1, fresh
+context, FIT WITH NOTES, no blocker, pre-run review passed; the notes
+written in). wick 4090, `runs/c447/var1`, script `var1-run.sh`
+(4f228da9ef94), `conjunction-probe-v106`, no build.
+
+Negatives first:
+
+- **By the sheet's bar the outcome is Cost (Not PASS): TRAIN variety
+  costs replies in TRAIN's own wording.**
+  - `var` answers `m2-reply512` 488 of 512, third same 492 and third
+    stated 492, where `ctl` gives 512 on each. All three are under 504.
+  - Every lost prompt still begins right: `first_right` is 512 on each.
+  - 5 replies of `m2-reply512` and 2 of third same do not end within the
+    limit.
+  - On `m2-reply512` `var` writes 6,723 reply ids, against 6,664 in the
+    references.
+  - Blind same and blind stated stay 512.
+- **Blind s does not move.** It is 199 of 512, the control's count, with
+  the same 3,395 right leading ids. The replies hold 6,369 ids against
+  the control's 5,969, so some replies change without becoming exact.
+  Third s rises by 8 (390 against 382), under the 32 a gain needs. Without
+  the cost the outcome would have been None.
+- **The q panels lose.** Blind q is 48 against 76, blind qs 7 against 11,
+  third q 8 against 16; third qs is 1 for both. These panels' questions
+  are not in TRAIN.
+- **The cost is not traced.** The reports hold counts, so which prompts
+  were lost, and why, is not known.
+  - Both of row 56's causes stand in the grammar: one last token is
+    shared across roles, and 12 of `m2-reply512`'s 78 value ids and 11 of
+    third's 80 stand in an added opening.
+  - No lost prompt has been tied to either cause.
+- **The run took about an hour** (23:55 to 00:57 UTC), over the sheet's
+  40 minutes.
+  - `var`'s GPU train took 533 s of kernel time against `ctl`'s 244 s,
+    and its host train 17.7 s against 8.7 s.
+  - The shared GPU caused one wait of 60 s.
+- **Scope.** One draw of the variety stream; `n2rf1` only; development
+  panels; no milestone number.
+
+Instrument:
+- `PINS OK inputs` (31 files) and `RECIPE OK`: the base grammar with no
+  cases makes `data/m2fmt` again, byte for byte.
+- `PINS OK grammar`, and the check gives `equal` 0.
+- **The variety stream** (`data/m2fmt-var`): 20,000 cases, 1,685,334
+  tokens (base 1,637,594), and 229,507 reply targets as before. Tokens
+  `9d75fe250be3`, mask `381ff6a73bdb`.
+- Both GPU trains equal the host file, give the same bytes on a second
+  run, and the control written last differs.
+- All 30 reads equal the host replay, with 0 prompts differing.
+
+Readers:
+- **`var` `f63e56e0836f`**: 34,500 forms, 1,903,700 held rows, 59,645
+  slots anchored on the reply.
+- **`ctl` `813187f374b3`**: 23,419 forms, 503,597 held rows, 13,702
+  anchored. `ctl` is, byte for byte, the seed-1 `n2rf1` of
+  `runs/c447/gput1` (binary v105), and it gives that reader's counts on
+  all fifteen panels.
+
+Exact of 512, read on the GPU:
+
+| panel | `ctl` | `var` |
+|---|---|---|
+| m2-reply512 | 512 | 488 |
+| blind same | 512 | 512 |
+| blind s | 199 | 199 |
+| blind swapped and untold | 0, 0 | 0, 0 |
+| blind q | 76 | 48 |
+| blind qs | 11 | 7 |
+| blind stated swapped | 512 | 512 |
+| third same | 512 | 492 |
+| third s | 382 | 390 |
+| third swapped and untold | 0, 0 | 0, 0 |
+| third q | 16 | 8 |
+| third qs | 1 | 1 |
+| third stated swapped | 512 | 492 |
+
+Overlap of the read openings' distinct ids with the variety openings
+(own role only, other only, both, neither):
+
+| | own | other | both | neither | ids |
+|---|---|---|---|---|---|
+| blind job | 14 | 6 | 13 | 47 | 80 |
+| blind home | 18 | 7 | 17 | 34 | 76 |
+| third job | 10 | 3 | 16 | 27 | 56 |
+| third home | 12 | 4 | 8 | 9 | 33 |
+
+Guesses:
+- Held: 1 (`RECIPE OK`), 2 (bytes and reads equal), 3 (`ctl` repeats
+  seed 1 on all fifteen), 5 (swapped and untold 0), 7 (third s at least
+  382: 390), 9 (own above other for each role, on both sets) and 10 (more
+  held rows: 1,903,700).
+- Failed: 4 (488 on `m2-reply512`, 492 on third same and third stated),
+  6 (blind s 199, not above it) and 8 (blind q 48 against 76).
+
+Reading:
+- **Variety buys rows, not replies.** Nineteen openings a role give the
+  named reader almost four times the held rows and four times the slots
+  anchored on the reply, and no blind s reply. Blind s's openings share
+  ids with TRAIN's job and home openings; 14 and 18 of their distinct ids
+  stand in the own role only. That is not enough for the reader to copy
+  the asked value.
+- **The loss is in TRAIN's own wording, of row 56's kind:** replies that
+  begin right and end wrong, or do not end. Blind same keeps 512. Third
+  same, whose values are the third hand's, loses 20, as `m2-reply512`
+  loses 24.
+- By the sheet's rule (Cost), the next is a trace of the lost prompts
+  against row 56's two causes, before any other plan. It asks which of
+  the 24 and 20 lost replies hold a value id that stands in an added
+  opening, and which have a told turn ending in the shared last token. It
+  is a host read with per-prompt replies, and no train.
