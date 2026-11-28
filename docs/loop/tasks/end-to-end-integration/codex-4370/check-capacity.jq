@@ -10,9 +10,13 @@ def valid: type == "string" and test("^[a-f0-9]{64}$");
 ([.opening[].target_id] == [376,1155]) and ([.opening[].target_group] == [3,4]) and
 ([.opening[].label_index] == .opening_indices) and
 all(.opening[]; .emitted_id == .physical_writer_id) and
-(. as $r | all(range(2); . as $i | $r.pair_trace[$i][0:2] == [1,1] and
- $r.pair_trace[$i][2:4] == [$r.opening[$i].own_score_q15,$r.opening[$i].partner_score_q15] and
- $r.pair_trace[$i][5:8] == [0,0,$r.opening_indices[$i]])) and
+((.pair_rows | length) == 2 and (.pair_trace | length) == 2) and
+(. as $r | ([.opening[] | .own_score_q15 - .partner_score_q15] | add) as $gap |
+ all(range(2); . as $i | $r.opening[$i] as $o |
+   $o.row == $i and $o.partner_group == $r.opening[1-$i].target_group and
+   $r.pair_rows[$i] == [$i,4370,$r.opening_indices[$i],$o.target_id,$o.target_group,
+                        $o.partner_group,$o.own_score_q15,$o.partner_score_q15] and
+   $r.pair_trace[$i] == [1,1,$o.own_score_q15,$o.partner_score_q15,$gap,0,0,$r.opening_indices[$i]])) and
 (.gradient_i64le_sha256 | valid) and (.activation_i32le_sha256 | valid) and
 (.memory | all(.[]; .free_bytes > 0 and .free_bytes <= .total_bytes)) and
 (.milliseconds | .baseline_wall > 0 and .paired_wall > 0 and .total_wall >= .baseline_wall + .paired_wall)
