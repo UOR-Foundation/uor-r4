@@ -1,0 +1,23 @@
+{
+  "unit": 4384,
+  "lab": "codex",
+  "decision": "frozen-fit-rank-only",
+  "gpu_uuid": "GPU-7f5ea8ee-82fc-db80-cec8-9bd4e8cc4c08",
+  "script_sha256": "47fb7c272b53c042de7bf3e0e796f6bfd2e8b97ad08767748c891cc169847ee3",
+  "members_sha256": "c591e246a076120d6cff2798867e1c8c8adaf6f138f8001638b0cee94812fc47",
+  "review_sha256": "aab831e70eb4a7cdf1775205fed75ef6e875ffadf9e55ec55560c353c1ceff4a",
+  "sheet_sha256": "045e296e3a62cba0fd0054b6c5aa3937becaa3ff5471eea71e34981abe271d29",
+  "reviewed_head": "0713b7d11344bdd00e8904b24ed1df41f8efcb90",
+  "reader_sha256": "676289f3ff9781958d8168ca3f349ab136bfe0f468654355332624f4b655410d",
+  "rank_cubin_sha256": "066b072b39806948ee05d00b29d94af300f97554092b3d29430e5b3efb013f72",
+  "decision_at": "2026-11-28T23:00:26Z",
+  "lease": "codex/rank4384",
+  "arms": [
+    "frozen",
+    "aligned",
+    "exchanged"
+  ],
+  "questions": 287,
+  "pairs": 371,
+  "scope": "Finite device probe and three cold TRAIN source-rank sweeps, no training or reserve."
+}
