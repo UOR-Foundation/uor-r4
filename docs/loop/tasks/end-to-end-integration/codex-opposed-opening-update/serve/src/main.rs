@@ -217,6 +217,8 @@ mod calibrated {
     const TOKENIZER: &str = "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
     const CLI: &str = "15d5856ebf19200021700f77166a4caa641896c5f54ef0dbec279e0cc70a77e2";
     const PARENT: &str = "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589";
+    const HISTORICAL_CONTROL_CUBIN: &str =
+        "d7594dab97fd490bee2cad35d595a12054f64b2cdebe1eb628ac96ac8f56328a";
     const EOS: u16 = 1;
     const CAP: usize = 96;
 
@@ -283,19 +285,39 @@ mod calibrated {
             || doc["step_after"] != 3334
             || doc["updates_per_arm"] != 1
             || doc["labels_per_arm"] != 167
-            || doc["control_whole_weight_and_moment_parity"] != true
+            || doc["control"] != "physical original ABI #4361"
+            || field(&doc, "historical_control_cubin_sha256")? != HISTORICAL_CONTROL_CUBIN
+            || doc["baseline_forward_parity_transitions"] != 3938
+            || doc["batch_lengths"] != json!([980, 1018, 933, 1011])
+            || doc["opening_labels"] != json!([953, 957, 887, 978])
+            || doc["margin_words"] != 256
             || doc["sham_gain_q15"] != 0
-            || doc["active_gain_q15"].as_u64().unwrap_or_default() == 0
+            || doc["active_gain_q15"] != 32768
         {
             return Err("receipt is outside the registered matched update".into());
         }
         let sham = field(&doc, "sham_checkpoint_sha256")?;
         let active = field(&doc, "active_checkpoint_sha256")?;
+        let sham_words = &doc["sham_words"];
+        let active_words = &doc["active_words"];
+        let different_gradients = doc["different_gradient_words"]
+            .as_u64()
+            .ok_or("missing gradient contrast count")?;
+        for digest in ["adam_m_le_sha256", "adam_v_le_sha256"] {
+            field(sham_words, digest)?;
+            field(active_words, digest)?;
+        }
+        let gradient_contrast =
+            field(sham_words, "gradient_le_sha256")? != field(active_words, "gradient_le_sha256")?;
+        let weight_contrast =
+            field(sham_words, "weights_le_sha256")? != field(active_words, "weights_le_sha256")?;
         if sham == PARENT
             || active == PARENT
-            || (sham == active && doc["result"] == "MEASURED_UPDATE")
+            || gradient_contrast != (different_gradients > 0)
+            || weight_contrast != (sham != active)
+            || (doc["result"] == "MEASURED_UPDATE") != (gradient_contrast && weight_contrast)
         {
-            return Err("receipt has inconsistent checkpoint identities".into());
+            return Err("receipt has inconsistent checkpoint or gradient identities".into());
         }
         Ok(doc)
     }

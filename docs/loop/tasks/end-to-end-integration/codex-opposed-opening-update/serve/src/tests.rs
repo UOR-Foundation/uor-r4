@@ -12,7 +12,14 @@ fn rejects_unbound_training_receipts() -> Result<()> {
         "parent_sha256": PARENT, "roster_sha256": ROSTER, "cubin_sha256": training_pin,
         "finite_receipt_sha256": finite_pin, "step_before":3333, "step_after":3334,
         "updates_per_arm": 1, "labels_per_arm": 167,
-        "control_whole_weight_and_moment_parity": true, "sham_gain_q15": 0, "active_gain_q15": 1,
+        "control": "physical original ABI #4361", "historical_control_cubin_sha256": HISTORICAL_CONTROL_CUBIN,
+        "baseline_forward_parity_transitions": 3938, "batch_lengths": [980, 1018, 933, 1011],
+        "opening_labels": [953, 957, 887, 978], "margin_words": 256,
+        "different_gradient_words": 1, "sham_gain_q15": 0, "active_gain_q15": 32768,
+        "sham_words": {"gradient_le_sha256":"1".repeat(64), "weights_le_sha256":"2".repeat(64),
+            "adam_m_le_sha256":"3".repeat(64), "adam_v_le_sha256":"4".repeat(64)},
+        "active_words": {"gradient_le_sha256":"5".repeat(64), "weights_le_sha256":"6".repeat(64),
+            "adam_m_le_sha256":"7".repeat(64), "adam_v_le_sha256":"8".repeat(64)},
         "sham_checkpoint_sha256": "d".repeat(64), "active_checkpoint_sha256":"e".repeat(64),
     });
     let bytes = serde_json::to_vec(&fixture)?;
