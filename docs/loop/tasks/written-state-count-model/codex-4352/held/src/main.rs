@@ -5,6 +5,7 @@ use std::{
     collections::{BTreeMap, HashSet},
     fs::{self, File},
     io::{BufRead, BufReader, BufWriter, Write},
+    os::unix::fs::{DirBuilderExt, OpenOptionsExt},
     path::Path,
 };
 
@@ -121,7 +122,13 @@ fn read_jsonl<T: DeserializeOwned>(path: &Path) -> Result<Vec<T>> {
 }
 
 fn write_jsonl<T: Serialize>(path: &Path, rows: &[T]) -> Result<()> {
-    let mut file = BufWriter::new(File::create_new(path)?);
+    let mut file = BufWriter::new(
+        fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(path)?,
+    );
     for row in rows {
         serde_json::to_writer(&mut file, row)?;
         writeln!(file)?;
@@ -330,7 +337,7 @@ fn run(runs: &Path, previews: &Path, output: &Path, pool: Pool<'_>) -> Result<()
             == census.source_conversations,
         "census lost a source",
     )?;
-    fs::create_dir(output)?;
+    fs::DirBuilder::new().mode(0o700).create(output)?;
     write_jsonl(&output.join("blind.jsonl"), &blind)?;
     write_jsonl(&output.join("truth.jsonl"), &truth)?;
     verify_readback(
@@ -361,7 +368,13 @@ fn run(runs: &Path, previews: &Path, output: &Path, pool: Pool<'_>) -> Result<()
         },
         "output_sha256": output_pins,
     });
-    let mut file = BufWriter::new(File::create_new(output.join("aggregate.json"))?);
+    let mut file = BufWriter::new(
+        fs::OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .open(output.join("aggregate.json"))?,
+    );
     serde_json::to_writer_pretty(&mut file, &receipt)?;
     writeln!(file)?;
     file.flush()?;

@@ -63,6 +63,12 @@ fn write_rows<T: Serialize>(out: &Path, rows: &[T]) -> Result<()> {
 }
 
 fn verify_source(verifier: &Path, tokenizer: &Path, prior: &Path, donor: &Path) -> Result<Value> {
+    let verifier_pin = file_binding(verifier)?;
+    require(
+        verifier_pin["sha256"]
+            == "d25a69c86e7f23791c52c88a3b9bf93cc7ce7b09b0cf0a1be2b1b205fee2b13d",
+        "wrong independent source verifier",
+    )?;
     let tokenizer_pin = file_binding(tokenizer)?;
     require(tokenizer_pin["sha256"] == TOKENIZER_SHA, "wrong tokenizer")?;
     require(
@@ -91,7 +97,7 @@ fn verify_source(verifier: &Path, tokenizer: &Path, prior: &Path, donor: &Path) 
     let receipt: Value = serde_json::from_slice(SOURCE_RECEIPT)?;
     Ok(json!({
         "canonical_readback_sha256": digest(&output.stdout),
-        "independent_verifier": file_binding(verifier)?,
+        "independent_verifier": verifier_pin,
         "tokenizer": tokenizer_pin,
         "prior_receipt_sha256": receipt["source"]["historical_receipt_sha256"],
         "prior_structured_records_sha256": receipt["source"]["historical_records_sha256"],
