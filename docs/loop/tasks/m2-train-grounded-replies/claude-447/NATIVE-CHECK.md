@@ -11056,3 +11056,319 @@ Next:
   result: a variety TRAIN where 315 also stands between the asked opening
   and the reply, so the narrow pointer can meet a wrong read. It would need
   its own plan and FIT.
+
+## The answering rows' slots: plan and expectations (2026-11-27)
+
+After the owner's "Yes, build it", the answer to "Build the current
+source's slot-trace to list var's answering-row slots?". Following row
+178. Written and committed before any trace on wick.
+
+A correction first:
+- **No build is needed, and row 178 was wrong to say one was.** Its rule 4
+  and its Next said the slot listing "is a build, so the owner's word comes
+  first". `conjunction-probe-v117` on wick (824358bc602b) already lists the
+  slots.
+  - It was built from `4ad4943f5c68`, the last commit that touches
+    `conjunction.rs` or `conjunction-probe.rs`. It is this document's v117,
+    first used in `runs/c447/nt1`.
+  - The lists came in `460f70e5c`, before it.
+  - The discrete crate's later commits (`8ade2e19a`, #4312, and the merge
+    `4c9c53397`) touch only `corpus.rs`, `driver_source_pin.rs`,
+    `rowsk_device.rs`, `rowsk_source.rs` and `training.rs`. None of them is
+    on the trace's path.
+  - So the owner's word is used for the run, and nothing is built.
+- **Staging.** The macOS tar pipe left 29 `._` metadata files in
+  `runs/c447/slot3`. They were mine and unpinned, and were removed before
+  this commit. The pins were checked again after.
+
+The question. After its rule, row 178 found the narrow reply-anchored
+pointer first in `var`'s answering row on all 54 lost home rows, with no
+wrong read. `Copy` names the wanted id at rank 1 on 39 of them. v106 lists
+only the pointers and the best slot naming the wanted id. It could not say
+whether `var`'s row holds `Next`, or with what counts. `ctl` answers the
+same prompts with `Next`.
+
+What the code says (`conjunction.rs` at `4ad4943f5c68`):
+- `row_slots` (2398–2460) lists the slots of the row that answered. It
+  lists every slot with at least one right read in TRAIN, in the order
+  `ranked` gives (1160–1180).
+- With `precise` on, as in `n2rf1`, a slot ranks above another when its
+  right/(right+wrong+1) is larger. Ties go first to a slot that is not a
+  token, then to more rights. With no wrongs, more rights rank first.
+- Each listed slot carries:
+  - its kind (`token`, `pointer`, `next`, `copy`);
+  - its rank over all listed slots, 0 first;
+  - its right and wrong counts;
+  - whether it is read (right at least `ROW_RIGHT`, 2);
+  - what it names here ("nothing", "the wanted id", "the id the reply
+    named", "another id");
+  - a pointer's `[back, ahead, wide, before]`, or a token slot's id.
+- A row holds at most 8 slots (`MAX_SLOTS`).
+- Where the reply departs, the list is `answering_row_slots`. At the
+  control place, where the reply is right, it is `control_row_slots`, and
+  the right id shows as "the wanted id". Each reads the same row as
+  `pointers_held` or `control_pointers_held` (2572–2588, 2672–2687).
+- Those older fields, and `in_the_answering_row`, rank read slots only.
+  `rows.jq` adds `rank_read`, a read slot's place among read slots, to
+  compare them.
+
+**No build, no GPU, no train.** The trace runs the existing binary on the
+host, so it needs no sheet.
+- The command is `conjunction-probe-v117 slot-trace READER
+  data/seed1-trunk-key.json PANEL OUT 48 3`, row 178's with v117.
+- Readers and panels are row 178's: `var` (f63e56e0836f) and `ctl`
+  (813187f374b3), on `m2-reply512`, third same and third stated. No other
+  panel is read.
+
+The instrument (`same.jq`): each v117 trace must equal row 178's v106
+trace, prompt by prompt, on every field but the two lists. It must also
+equal it on the reader's exact count. The new lists then stand on the
+trace row 178 checked.
+
+What `rows.jq` reads on each row, at place 3 (ids and counts only):
+- **The list** read: the answering row's where the reply departs at place
+  3, the control list where it is right there, and none otherwise. `p2` is
+  read as in row 178.
+- **The row's shape:** the number of slots and of read slots, and the first
+  read slot's kind, what it names and, for a pointer, its `back`, `ahead`
+  and `wide`.
+- **Four slots:** the narrow pointer (`back` 128, `ahead` 1, not wide), the
+  wide one of the same `back` and `ahead`, `Next` and `Copy`. For each it
+  reads the rank, `rank_read`, the counts, whether it is read and what it
+  names. It also counts the narrow pointers the list holds.
+- **Other slots:** token slots naming the wanted id, and whether any read
+  slot with no wrong names it.
+- **`class`:**
+  - "missing" where no `Next` is read;
+  - "no narrow" where `Next` is read and the list holds no narrow pointer;
+  - "outcounted" where `Next` is read with fewer rights than the narrow
+    pointer;
+  - "order" where it has at least as many.
+  - A read `Next` counts whatever it names; the summaries carry what it
+    names.
+- **`next_over_narrow`:** a read `Next` with more rights than the narrow
+  pointer.
+- **Cross-checks**, each to hold on every row:
+  - c0: a list wherever a row named place 3, rather than a ladder step;
+  - c1: at a departure, the best pointer naming the reply's id in
+    `pointers_held` equals the first read pointer naming it in the list
+    (rank, `back`, `ahead`, `wide`, counts);
+  - c2: at a departure, `in_the_answering_row` equals the list's first read
+    slot naming the wanted id (kind, rank, counts);
+  - c3: at the control place, c1's check for the wanted id against
+    `control_pointers_held`.
+- **Groups:** `var`'s lost home rows that depart at place 3 (`home_lost3`),
+  home lost, home right, job lost and job right. `ctl` is grouped by
+  `var`'s lost rows.
+
+The check against row 178's trace (`same.jq`):
+
+```
+# claude-447: the row-slot trace's instrument. One v117 slot-trace report against v106's on the same reader and panel ($o): every field but the two new slot lists, prompt by prompt, and the reader's exact count. Counts only.
+. as $N | $o[0] as $O
+| {prompts: ($N.trace | length), exact_new: $N.replies_exact_by_the_reader,
+   exact_old: $O.replies_exact_by_the_reader,
+   differ: [range(0; $N.trace | length) as $i
+            | select(($N.trace[$i] | del(.answering_row_slots, .control_row_slots)) != $O.trace[$i]) | $i]}
+| . + {ok: (.prompts == ($O.trace | length) and .exact_new == .exact_old and .differ == [])}
+```
+
+The tally of one trace (`rows.jq`):
+
+```
+# claude-447: one reader's v117 slot-trace report (control place 3) on one panel: the slots of the row that answers place 3, the value's first id. answering_row_slots where the reply departs there, control_row_slots where it is right there. Each slot's rank among read slots is checked against the v106 fields (pointers_held, in_the_answering_row, control_pointers_held). Input: the report; $g the base grammar, $p the panel, $c cost.jq's output for the panel (var's lost rows); $r the reader (var or ctl), $t the panel's tag. Ids and counts only.
+def tally(f): map(f | tostring) | group_by(.) | map({key: .[0], value: length}) | from_entries;
+def tallyj(f): map(f | tojson) | group_by(.) | map({key: .[0], value: length}) | from_entries;
+def count(f): map(select(f)) | length;
+def narrow: .kind == "pointer" and .pointer[0] == 128 and .pointer[1] == 1 and .pointer[2] == 0;
+def wide1: .kind == "pointer" and .pointer[0] == 128 and .pointer[1] == 1 and .pointer[2] == 1;
+def listed: . as $L | [range(0; $L | length) as $k | $L[$k]
+                       + {rank_read: (if $L[$k].read then ([$L[0:$k][] | select(.read)] | length) else null end)}];
+def pick(f): [.[] | select(f)][0] | if . == null then null else {rank, rank_read, right, wrong, read, names} end;
+def ph($l; $n): [$l[] | select(.answering_row and .names == $n)] | sort_by(.rank) | .[0]
+  | if . == null then null else {rank, back, ahead, wide, right, wrong} end;
+def lp($n): [.[] | select(.read and .kind == "pointer" and .names == $n)][0]
+  | if . == null then null
+    else {rank: .rank_read, back: .pointer[0], ahead: .pointer[1], wide: (.pointer[2] == 1), right, wrong} end;
+def lin: [.[] | select(.read and .names == "the wanted id")][0]
+  | if . == null then null else {kind, rank: .rank_read, right, wrong} end;
+. as $R | $g[0] as $G | $p[0] as $P | $c[0] as $C | $R.trace as $T
+| ([$C.lost_rows[] | {key: (.i | tostring), value: .}] | from_entries) as $LO
+| [range(0; $P | length) as $i | $T[$i] as $s | $P[$i].reference as $f
+   | ($s.outcome == "departs" and $s.place == 3) as $d3
+   | ($s.control_by_slot != "") as $c3
+   | ($s.answering_row_slots | listed) as $A
+   | ($s.control_row_slots | listed) as $K
+   | (if $d3 then $A elif $c3 then $K else [] end) as $L
+   | ($L | pick(.kind == "next")) as $nx
+   | ($L | pick(narrow)) as $na
+   | {i: $i, role: ([range(0; $G.replies | length) | select($G.replies[.] == $f[0:3])][0]),
+      lost: ($LO[$i | tostring] != null),
+      src: (if $d3 then "answering" elif $c3 then "control" else "none" end),
+      p2: (if $d3 then $s.copied[2] elif $c3 then $s.control_copied[2] else null end),
+      n: ($L | length), nread: ($L | count(.read)),
+      first: ([$L[] | select(.read)][0] | if . == null then null else {kind, names, p: ((.pointer // []) | .[0:3])} end),
+      nar: $na, nar_n: ($L | count(narrow)),
+      wid: ($L | pick(wide1)), nxt: $nx, cpy: ($L | pick(.kind == "copy")),
+      tok: ($L | count(.kind == "token" and .names == "the wanted id")),
+      held_right: ($L | any(.[]; .read and .wrong == 0 and .names == "the wanted id")),
+      class: (if $nx == null or ($nx.read | not) then "missing"
+              elif $na == null then "no narrow"
+              elif $nx.right < $na.right then "outcounted" else "order" end),
+      next_over_narrow: ($nx != null and $nx.read and $na != null and $nx.right > $na.right),
+      c0: (if $d3 then ($s.by_slot == "ladder" or ($A | length) > 0)
+           elif $c3 then ($s.control_by_slot == "ladder" or ($K | length) > 0) else true end),
+      c1: (if $s.outcome == "departs" then ph($s.pointers_held; "the id the reply named") == ($A | lp("the id the reply named")) else true end),
+      c2: (if $s.outcome == "departs"
+           then ($s.in_the_answering_row | if . == null then null else {kind, rank, right, wrong} end) == ($A | lin)
+           else true end),
+      c3: (if $c3 then ph($s.control_pointers_held; "the wanted id") == ($K | lp("the wanted id")) else true end)}]
+| . as $rows
+| def group(f): [$rows[] | select(f)]
+    | {rows: length, src: tally(.src), p2: tally(.p2), class: tally(.class), first: tallyj(.first),
+       nar_rank: tally(.nar.rank_read), nar_n: tally(.nar_n), nar_wrong0: count(.nar != null and .nar.wrong == 0),
+       nxt: tallyj(.nxt | if . == null then null else {read, rank_read, names} end),
+       next_over_narrow: count(.next_over_narrow),
+       wid: tallyj(.wid | if . == null then null else {read, rank_read, names} end),
+       cpy: tallyj(.cpy | if . == null then null else {read, rank_read, names} end),
+       tok: count(.tok > 0), held_right: count(.held_right), full: count(.n == 8), slots: tally(.n),
+       counts: tallyj([.nar.right, .nar.wrong, .nxt.right, .nxt.wrong, .cpy.right, .cpy.wrong, .wid.right, .wid.wrong])};
+  {reader: $r, panel: $t, prompts: ($T | length),
+   checks: {c0: ($rows | count(.c0 | not)), c1: ($rows | count(.c1 | not)),
+            c2: ($rows | count(.c2 | not)), c3: ($rows | count(.c3 | not))}}
+  | . + {ok: (.prompts == ($P | length) and .checks == {c0: 0, c1: 0, c2: 0, c3: 0})}
+  | . + {groups: {home_lost3: group(.role == 1 and .lost and .src == "answering"),
+                  home_lost: group(.role == 1 and .lost), home_right: group(.role == 1 and (.lost | not)),
+                  job_lost: group(.role == 0 and .lost), job_right: group(.role == 0 and (.lost | not))}}
+```
+
+The decision (`rows-pool.jq`):
+
+```
+# claude-447: the row-slot trace's decision, the six rows.jq summaries and the six same.jq outputs pooled (an array: jq -s). var's lost home rows that depart at place 3 decide: whether the row that answers there holds a read Next slot, and how its rights stand against the narrow reply-anchored pointer's (back 128, one ahead, not wide). Shares are compared by cross products. Counts only.
+def tot(f): map(f) | add // 0;
+def n($t; $k): ($t[$k] // 0);
+map(select(has("groups"))) as $S | map(select(has("differ"))) as $D
+| ($S | map(select(.reader == "var"))) as $V | ($S | map(select(.reader == "ctl"))) as $W
+| ({kind: "next", names: "the wanted id", p: []} | tojson) as $NEXT
+| ({kind: "pointer", names: "the wanted id", p: [128, 1, 0]} | tojson) as $NARROW
+| {summaries: ($S | length), sames: ($D | length),
+   ok: (($S | length) == 6 and ($D | length) == 6 and all($S[]; .ok) and all($D[]; .ok)),
+   lost3: ($V | tot(.groups.home_lost3.rows)),
+   missing: ($V | tot(n(.groups.home_lost3.class; "missing"))),
+   outcounted: ($V | tot(n(.groups.home_lost3.class; "outcounted"))),
+   order: ($V | tot(n(.groups.home_lost3.class; "order"))),
+   no_narrow: ($V | tot(n(.groups.home_lost3.class; "no narrow"))),
+   lost3_p2_read: ($V | tot(n(.groups.home_lost3.p2; "1"))),
+   held_right: ($V | tot(.groups.home_lost3.held_right)),
+   tok: ($V | tot(.groups.home_lost3.tok)),
+   full: ($V | tot(.groups.home_lost3.full)),
+   var_right: ($V | tot(.groups.home_right.rows)),
+   var_right_narrow_first: ($V | tot(n(.groups.home_right.first; $NARROW))),
+   var_right_missing: ($V | tot(n(.groups.home_right.class; "missing"))),
+   ctl_lost: ($W | tot(.groups.home_lost.rows)),
+   ctl_lost_next_first: ($W | tot(n(.groups.home_lost.first; $NEXT))),
+   ctl_lost_next_over: ($W | tot(.groups.home_lost.next_over_narrow)),
+   ctl_home_next_first: ($W | tot(n(.groups.home_lost.first; $NEXT) + n(.groups.home_right.first; $NEXT)))}
+| (.outcounted + .order) as $rn
+| . + {read_next: $rn,
+       missing9: (.missing * 10 >= 9 * .lost3),
+       read9: ($rn * 10 >= 9 * .lost3),
+       outcounted9: (.outcounted * 10 >= 9 * $rn),
+       order9: (.order * 10 >= 9 * $rn)}
+| . + {rule: (if (.ok | not) or .lost3 == 0 then "instrument"
+              elif .missing9 then "Next missing"
+              elif .read9 and .outcounted9 then "Next outcounted"
+              elif .read9 and .order9 then "order"
+              else "partial" end)}
+```
+
+Checks done before this commit:
+- All three programs ran with the laptop's jq on seven hand-built rows,
+  read by `var` and by `ctl`. They gave what I worked out by hand:
+  - Row 0 departs at place 3. A pointer naming another id ranks first. The
+    row holds two narrow pointers, a read `Next` naming nothing with fewer
+    rights, and unread `Copy`, wide and token slots naming the wanted id,
+    eight slots in all. The first narrow pointer is taken, and the class
+    is "outcounted".
+  - Row 1 is right at place 3, with the narrow pointer first.
+  - Row 2 is a job row right at place 3 by `Next` that departs at place 5.
+    The control list is read.
+  - Row 3 is a job row right at place 3 by `Copy`.
+  - Row 4 departs by a ladder step at place 1, with no list.
+  - Row 5 departs at place 3 with no `Next`, and `Copy` is held at rank 1
+    ("missing").
+  - Row 6 departs at place 3 after a place 2 read from a place. `Next` has
+    90 right and 5 wrong against the narrow pointer's 70 and 0 ("order").
+  - `ctl`'s rows are all exact, with control lists.
+  - Every cross-check holds on them.
+- `same.jq` passes both traces against copies without the lists. It names
+  prompt 2 when that prompt's `control_by_slot` is changed.
+- The decision gives "partial" on those six summaries with six `same.jq`
+  outputs: 9 rows, 3 missing, 3 outcounted and 3 order. On five built sets
+  it gives:
+  - "Next missing" (27 of 30);
+  - "Next outcounted" (30 of 30 read, 27 of those);
+  - "order" (30 of 30 read, 27 of those);
+  - "instrument" (one `same.jq` output not ok);
+  - "partial" (24 of 30 missing).
+  The first three sit at exactly nine in ten.
+
+The run (`slot3-run.sh`, 48f906fd7f2e, staged in `runs/c447/slot3` with
+`pins.sha256` d127a9be3848, 45 files):
+1. Stops if it has run. Checks every pinned input: the binary
+   (824358bc602b), the key, the base grammar, the three panels, both
+   readers, row 178's six v106 traces, row 177's three cost outputs, the
+   programs, the hand-built rows with their expected outputs, and itself.
+2. Runs the three programs on the hand-built rows with wick's jq. Stops
+   unless every output equals the laptop's byte for byte.
+3. Traces each panel with `var` and `ctl`, one at a time, with time and
+   peak memory.
+4. For each trace, runs `same.jq` against row 178's trace and stops unless
+   it holds. Then runs `rows.jq` and stops unless every cross-check holds.
+5. Pools the six summaries and the six `same.jq` outputs into
+   `decision.json`.
+
+Guesses, before the trace:
+1. The instrument holds (8/10).
+2. `var`'s answering row holds no read `Next` on at least nine in ten of
+   the 54 (5/10).
+3. It holds a read `Next` naming the wanted id on at least 10 of the 54
+   (4/10).
+4. On the same 54 prompts, `ctl`'s row puts `Next` first, with more rights
+   than its narrow pointer, on at least nine in ten (6/10).
+5. On `var`'s 714 right home rows, the first read slot is the narrow
+   pointer naming the wanted id on at least nine in ten (8/10).
+6. `var`'s row holds a read wide pointer (128, 1) naming the wanted id on
+   at least half of the 54 (4/10).
+7. No token slot in `var`'s answering row names the wanted id on any of
+   the 54 (7/10).
+8. At least one of the 54 rows is full, at 8 slots (5/10).
+9. Each trace takes under 1 s and 1 GB peak (9/10).
+
+Decision rules, from `decision.json` (`var`'s lost home rows that depart at
+place 3, pooled over the three panels), in this order:
+1. **Instrument.** A pin, the hand-built rows, `same.jq` or a cross-check
+   fails, or no lost row departs at place 3. Nothing is quoted. Next is the
+   instrument.
+2. **Next missing:** no read `Next` on at least nine in ten. `Next` then
+   has fewer than two right reads in those rows.
+   - Next: a sheet for a variety TRAIN whose home openings all end in 315,
+     so 315 is read from a place and `Next` can earn rights there. That is
+     one change against `var`, a GPU train with a FIT; its bar is written
+     there.
+3. **Next outcounted:** a read `Next` on at least nine in ten, with fewer
+   rights than the narrow pointer on at least nine in ten of those.
+   - Next: a sheet for a variety TRAIN where 315 also stands between the
+     asked opening and the reply. The narrow pointer then meets wrong reads
+     and falls below a `Next` that has none.
+4. **Order:** a read `Next` on at least nine in ten, with at least the
+   narrow pointer's rights on at least nine in ten of those. Ranked below
+   it, `Next` has wrong reads.
+   - Next: a host read of where `var`'s `Next` was wrong in TRAIN, with its
+     own plan.
+5. **Partial (otherwise).** The parts that hold are named. Next as the
+   nearest rule.
+- Whatever the rule, this is one draw of one reader, `n2rf1`. A rule here
+  closes a configuration, never a mechanism. Any sheet needs its own plan
+  and FIT.
