@@ -1,0 +1,196 @@
+--- grade.rs
++++ grade.rs
+@@ -52,9 +52,21 @@
+     h.update(s.tokens_seen.to_le_bytes());
+     hex::encode(h.finalize())
+ }
++fn feature_hash(state: &ButterflyV3Session) -> String {
++    let mut h = Sha256::new();
++    for word in &state.carry[5] {
++        h.update(word.to_le_bytes());
++    }
++    hex::encode(h.finalize())
++}
++
+ fn main() {
+     let a: Vec<_> = env::args().skip(1).collect();
+-    assert_eq!(a.len(),11,"MODEL TOKENIZER CASES CUDA OUTPUT_PANEL PANEL BASE ALIGNED_SCORE EXCHANGED_SCORE ALIGNED_PIN EXCHANGED_PIN");
++    assert_eq!(
++        a.len(),
++        8,
++        "MODEL TOKENIZER CASES EARLY_CUDA LATE_CUDA SERVED SCORES HEADS"
++    );
+     let bytes = fs::read(&a[0]).unwrap();
+     assert_eq!(
+         hex::encode(Sha256::digest(&bytes)),
+@@ -63,30 +75,43 @@
+     let model = ButterflyV3Model::from_bytes(&bytes).unwrap();
+     let tok = ByteBpeTokenizer::from_tokenizer_json_bytes(&fs::read(&a[1]).unwrap()).unwrap();
+     let cases = rows(&Path::new(&a[2]).join("cases.jsonl"));
+-    let cuda = rows(Path::new(&a[3]));
+-    let out = Path::new(&a[4]);
+-    let panel = &a[5];
+-    let base: usize = a[6].parse().unwrap();
+-    let aligned = score_file(&a[7]);
+-    let exchanged = score_file(&a[8]);
++    let early_cuda = rows(Path::new(&a[3]));
++    let cuda = rows(Path::new(&a[4]));
++    let out = Path::new(&a[5]);
++    let modes = [
++        "native",
++        "early-aligned",
++        "early-exchanged",
++        "late-aligned",
++        "late-exchanged",
++    ];
++    let mut scores = BTreeMap::new();
++    let mut head_pins = BTreeMap::new();
+     assert_eq!(cases.len(), 2 * cuda.len());
+-    assert_eq!(aligned.len(), cases.len());
+-    assert_eq!(exchanged.len(), cases.len());
++    assert_eq!(early_cuda.len(), cuda.len());
++    for &mode in &modes[1..] {
++        let score = score_file(&format!("{}/{mode}.tsv", a[6]));
++        assert_eq!(score.len(), cases.len());
++        scores.insert(mode, score);
++        let head = fs::read(Path::new(&a[7]).join(format!("{mode}.bin"))).unwrap();
++        assert_eq!(head.len(), 4188);
++        head_pins.insert(mode, hex::encode(Sha256::digest(&head)));
++    }
+     let mut grades = Vec::new();
+     for (i, r) in cases.iter().enumerate() {
+-        let id = i + 1;
+-        let pair = i / 2 + 1;
++        let id = i + 65;
++        let pair = id.div_ceil(2);
+         let stop = i % 2 == 0;
+         assert_eq!(r["id"], id);
+         assert_eq!(r["pair"], pair);
+-        let split = if panel == "natural" {
+-            r["split"].as_str().unwrap()
+-        } else {
+-            panel
+-        };
+-        let d = &cuda[pair - 1];
++        assert_eq!(r["split"], "reserve");
++        let d = &cuda[i / 2];
++        let e = &early_cuda[i / 2];
+         assert_eq!(d["pair_id"], pair);
+-        let side = &d[if stop { "a" } else { "b" }];
++        assert_eq!(e["pair_id"], pair);
++        let side_name = if stop { "a" } else { "b" };
++        let side = &d[side_name];
++        let early = &e[side_name];
+         let native = &side["native"];
+         let prompt = ids(&r["prompt_ids"]);
+         let copied = ids(&r["emitted_ids"]);
+@@ -106,6 +131,38 @@
+         if !stop {
+             assert_eq!(next_src, exp[n]);
+         }
++        assert_eq!(early["row"]["prefix"], json!(prompt));
++        assert_eq!(early["row"]["expected"], json!(&exp[n..]));
++        let mut cold = model.new_session();
++        for &id in &prompt[..prompt.len() - 1] {
++            model.step(id, &mut cold).unwrap();
++        }
++        assert_eq!(
++            state_hash(&cold),
++            state_hash(&coordinates(&early["native"]["before"]))
++        );
++        let early_step = model.step(*prompt.last().unwrap(), &mut cold).unwrap();
++        assert_eq!(
++            early["native"]["first"]["hidden_q15"],
++            json!(early_step.hidden_q15)
++        );
++        assert_eq!(
++            early["native"]["first"]["pkm_slots"],
++            json!(early_step.pkm_slots)
++        );
++        assert_eq!(
++            early["native"]["first"]["coarse_scores"],
++            json!(early_step.coarse_scores.as_slice())
++        );
++        assert_eq!(
++            early["native"]["first"]["greedy_token"],
++            early_step.greedy_token
++        );
++        assert_eq!(
++            state_hash(&cold),
++            state_hash(&coordinates(&early["native"]["after"]))
++        );
++
+         let mut before = coordinates(&native["before"]);
+         assert_eq!(before.tokens_seen, prefix.len() as u64 - 1);
+         let before_hash = state_hash(&before);
+@@ -123,12 +180,9 @@
+         );
+         assert_eq!(native["first"]["greedy_token"], replay.greedy_token);
+         let proposal = replay.greedy_token;
+-        let mut h = Sha256::new();
+-        for word in &state.carry[5] {
+-            h.update(word.to_le_bytes());
+-        }
+-        let feature_hash = hex::encode(h.finalize());
+-        for mode in ["native", "aligned", "exchanged"] {
++        let late_hash = feature_hash(&state);
++        let early_hash = feature_hash(&cold);
++        for mode in modes {
+             let rowdir = out.join(mode).join(format!("{id:04}"));
+             let trace = object(&rowdir.join("trace.json"));
+             let actual = ids(&trace["emitted"]);
+@@ -150,25 +204,36 @@
+             let mut effective = "native";
+             let mut elected = None;
+             let mut distances = None;
++            let mut score_hash = None;
++            let mut scored_feature = None;
++            let mut scored_position = None;
+             let mut authenticated = false;
+             if mode == "native" {
+                 assert!(trace["release_action"].is_null());
+             } else {
+                 let intervention = &trace["release_action"];
+                 let decision = &intervention["decision"];
+-                let (de, da, act) = (if mode == "exchanged" {
+-                    &exchanged
++                let (de, da, act) = scores[mode][&id];
++                let (time, position, carry_hash) = if mode.starts_with("early-") {
++                    ("prefill", prompt.len(), &early_hash)
+                 } else {
+-                    &aligned
+-                })[&(base + id)];
++                    ("release", prefix.len(), &late_hash)
++                };
++                assert_eq!(intervention["head_sha256"], head_pins[mode]);
++                assert_eq!(intervention["feature_at"], time);
+                 assert_eq!(
+-                    intervention["head_sha256"],
+-                    a[if mode == "exchanged" { 10 } else { 9 }]
++                    intervention["feature"],
++                    json!({"position": position, "carry_i32le_sha256": carry_hash})
+                 );
+                 assert_eq!(decision["eos_distance"], de);
+                 assert_eq!(decision["advance_distance"], da);
+-                assert_eq!(decision["carry_i32le_sha256"], feature_hash);
++                assert_eq!(decision["carry_i32le_sha256"], *carry_hash);
+                 assert_eq!(decision["position"], prefix.len());
++                scored_feature = Some(carry_hash);
++                scored_position = Some(position);
++                score_hash = Some(hex::encode(Sha256::digest(format!(
++                    "{id}\t{de}\t{da}\t{act}\n"
++                ))));
+                 assert_eq!(decision["native_id"], proposal);
+                 distances =
+                     Some(json!({"eos":de,"advance":da,"advance_margin":(de as i64)-(da as i64)}));
+@@ -231,8 +296,8 @@
+                 tok.decode_bytes(&content.iter().copied().map(u32::from).collect::<Vec<_>>());
+             assert_eq!(fs::read(rowdir.join("response.bytes")).unwrap(), stdout);
+             let offset = (0..actual.len().max(exp.len())).find(|&j| actual.get(j) != exp.get(j));
+-            grades.push(json!({"id":id,"pair":pair,"panel":panel,"partition":split,"condition":r["condition"],"arm":mode,
+-              "distances":distances,"elected":elected,"effective":effective,"authenticated":authenticated,"successor":next_src,"source_end":end,
++            grades.push(json!({"id":id,"pair":pair,"panel":"reserve","partition":"reserve","condition":r["condition"],"arm":mode,
++              "distances":distances,"score_sha256":score_hash,"feature_position":scored_position,"feature_sha256":scored_feature,"release_position":prefix.len(),"elected":elected,"effective":effective,"authenticated":authenticated,"successor":next_src,"source_end":end,
+               "native":proposal,"emitted":actual[n],"expected":exp[n],"first_correct":actual[n]==exp[n],"exact":cause=="eos" && actual==exp,
+               "first_wrong":offset.map(|j|json!({"offset":j,"actual":actual.get(j),"expected":exp.get(j)})),"release_offset":n,"stop":cause}));
+         }

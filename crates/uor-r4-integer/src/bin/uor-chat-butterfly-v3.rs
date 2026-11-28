@@ -8,7 +8,7 @@ use std::fs::{File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::Path;
 use uor_r4_integer::ordinary_p4::{encode_discrete_messages, MAX_MESSAGE_BYTES};
-use uor_r4_native_vector::butterfly_rotor_v3::ButterflyV3Model;
+use uor_r4_native_vector::butterfly_rotor_v3::{ButterflyV3Model, ButterflyV3Session};
 use uor_r4_native_vector::release_action::{
     ReleaseAction, ReleaseHead, ReleaseScore, RELEASE_HEAD_BYTES, RELEASE_WIDTH,
 };
@@ -148,6 +148,42 @@ enum EffectiveRelease {
     Native,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum ReleaseFeatureAt {
+    Prefill,
+    Release,
+}
+
+struct ReleaseFeature {
+    position: usize,
+    carry_i32le_sha256: String,
+    score: ReleaseScore,
+}
+
+impl ReleaseFeature {
+    fn capture(head: &ReleaseHead, session: &ButterflyV3Session, position: usize) -> Result<Self> {
+        let carry = session
+            .carry
+            .last()
+            .and_then(|carry| carry.as_slice().try_into().ok())
+            .ok_or("native release carry has invalid width")?;
+        Ok(Self {
+            position,
+            carry_i32le_sha256: carry_hash(carry),
+            score: head.score(carry),
+        })
+    }
+}
+
+fn carry_hash(carry: &[i32; RELEASE_WIDTH]) -> String {
+    let mut hash = Sha256::new();
+    for word in carry {
+        hash.update(word.to_le_bytes());
+    }
+    hex::encode(hash.finalize())
+}
+
 #[derive(Serialize)]
 struct ReleaseDecision {
     position: usize,
@@ -167,17 +203,13 @@ struct ReleaseDecision {
 impl ReleaseDecision {
     fn new(
         position: usize,
-        carry: &[i32; RELEASE_WIDTH],
         native_id: u16,
-        score: ReleaseScore,
+        feature: ReleaseFeature,
         claim: Option<&Successor<'_>>,
         authority: Option<usize>,
         prefix: &[u16],
     ) -> Self {
-        let mut hash = Sha256::new();
-        for word in carry {
-            hash.update(word.to_le_bytes());
-        }
+        let score = feature.score;
         let verified = claim.and_then(|claim| claim.authenticated_id(authority, prefix));
         let (elected_action, effective_action, committed_id) = match (score.action, verified) {
             (ReleaseAction::Eos, _) => ("eos", EffectiveRelease::Eos, Some(EOS)),
@@ -187,7 +219,7 @@ impl ReleaseDecision {
         };
         Self {
             position,
-            carry_i32le_sha256: hex::encode(hash.finalize()),
+            carry_i32le_sha256: feature.carry_i32le_sha256,
             native_id,
             eos_distance: score.eos_distance,
             advance_distance: score.advance_distance,
@@ -258,6 +290,7 @@ fn run(args: &[OsString]) -> Result<Stop> {
     let mut trace_path = None;
     let mut source_request = None;
     let mut release_request = None;
+    let mut release_feature_at = None;
     let mut successor = None;
     while !options.is_empty() {
         match options {
@@ -277,6 +310,16 @@ fn run(args: &[OsString]) -> Result<Stop> {
                 release_request = Some((path, pin));
                 options = rest;
             }
+            [flag, time, rest @ ..]
+                if flag == "--release-head-at" && release_feature_at.is_none() =>
+            {
+                release_feature_at = Some(match time.to_str() {
+                    Some("prefill") => ReleaseFeatureAt::Prefill,
+                    Some("release") => ReleaseFeatureAt::Release,
+                    _ => return Err("--release-head-at expects prefill or release".into()),
+                });
+                options = rest;
+            }
             [flag, index, pin, rest @ ..]
                 if flag == "--release-successor" && successor.is_none() =>
             {
@@ -288,6 +331,9 @@ fn run(args: &[OsString]) -> Result<Stop> {
             }
             _ => return Err("unexpected Butterfly V3 option (see --help)".into()),
         }
+    }
+    if release_feature_at.is_some() && release_request.is_none() {
+        return Err("--release-head-at requires --release-head".into());
     }
     if successor.is_some() && (source_request.is_none() || release_request.is_none()) {
         return Err("--release-successor requires --source-action and --release-head".into());
@@ -345,7 +391,17 @@ fn run(args: &[OsString]) -> Result<Stop> {
     let mut next = next.ok_or("empty encoded prompt")?;
     let mut response_ids = Vec::new();
     let mut release_decision = None;
+    let mut release_feature_position = None;
     if let Some(action) = action.as_mut() {
+        let mut prefill_feature = None;
+        if let Some((head, _)) = &release_head {
+            if release_feature_at == Some(ReleaseFeatureAt::Prefill)
+                && !action.planned_emitted_ids.is_empty()
+                && action.planned_emitted_ids.len() < cap
+            {
+                prefill_feature = Some(ReleaseFeature::capture(head, &session, ids.len())?);
+            }
+        }
         action.state_before_sha256 = Some(source::state_hash(&session));
         for &id in action.planned_emitted_ids.iter().take(cap) {
             action.native_proposal_ids.push(next);
@@ -368,16 +424,17 @@ fn run(args: &[OsString]) -> Result<Stop> {
             action.release_position = Some(position);
             action.native_release_id = Some(next);
             if let Some((head, _)) = &release_head {
-                let carry = session
-                    .carry
-                    .last()
-                    .and_then(|carry| carry.as_slice().try_into().ok())
-                    .ok_or("native release carry has invalid width")?;
+                let feature = match release_feature_at {
+                    Some(ReleaseFeatureAt::Prefill) => {
+                        prefill_feature.ok_or("missing prefill release feature")?
+                    }
+                    _ => ReleaseFeature::capture(head, &session, position)?,
+                };
+                release_feature_position = Some(feature.position);
                 let mut decision = ReleaseDecision::new(
                     position,
-                    carry,
                     next,
-                    head.score(carry),
+                    feature,
                     successor.as_ref(),
                     action.authorized_successor(),
                     &ids,
@@ -419,6 +476,18 @@ fn run(args: &[OsString]) -> Result<Stop> {
                 "head_sha256": pin,
                 "decision": release_decision
             });
+            if let Some(time) = release_feature_at {
+                trace["release_action"]["feature_at"] = serde_json::to_value(time)?;
+                let feature = release_feature_position.zip(release_decision.as_ref()).map(
+                    |(position, decision)| {
+                        serde_json::json!({
+                            "position": position,
+                            "carry_i32le_sha256": decision.carry_i32le_sha256,
+                        })
+                    },
+                );
+                trace["release_action"]["feature"] = serde_json::to_value(feature)?;
+            }
         }
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
         serde_json::to_writer(&mut file, &trace)?;
@@ -431,7 +500,7 @@ fn run(args: &[OsString]) -> Result<Stop> {
 }
 
 pub(super) fn usage() {
-    eprintln!("Usage: uor-chat --butterfly-v3 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--source-action PATH TRUSTED_SHA256] [--release-head PATH SHA256] [--release-successor ABSOLUTE_INDEX SHA256]");
+    eprintln!("Usage: uor-chat --butterfly-v3 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--source-action PATH TRUSTED_SHA256] [--release-head PATH SHA256] [--release-head-at prefill|release] [--release-successor ABSOLUTE_INDEX SHA256]");
 }
 
 pub(super) fn try_main() -> bool {
@@ -600,6 +669,59 @@ mod tests {
     }
 
     #[test]
+    fn release_feature_option_rejects_invalid_combinations_before_reading_files() {
+        let base = [
+            "missing-manifest",
+            "pin",
+            "model",
+            "tokenizer",
+            "messages",
+            "1",
+        ];
+        for (options, expected) in [
+            (
+                &["--release-head-at", "prefill"][..],
+                "--release-head-at requires --release-head",
+            ),
+            (
+                &["--release-head", "head", "pin", "--release-head-at", "late"],
+                "--release-head-at expects prefill or release",
+            ),
+            (
+                &["--release-head", "head", "pin", "--release-head-at"],
+                "unexpected Butterfly V3 option",
+            ),
+            (
+                &[
+                    "--release-head-at",
+                    "prefill",
+                    "--release-head-at",
+                    "release",
+                ],
+                "unexpected Butterfly V3 option",
+            ),
+            (
+                &[
+                    "--release-head",
+                    "one",
+                    "pin",
+                    "--release-head",
+                    "two",
+                    "pin",
+                ],
+                "unexpected Butterfly V3 option",
+            ),
+            (
+                &["--release-head", "head", "pin", "prefill"],
+                "unexpected Butterfly V3 option",
+            ),
+        ] {
+            let args: Vec<OsString> = base.iter().chain(options).map(OsString::from).collect();
+            assert!(run(&args).unwrap_err().to_string().contains(expected));
+        }
+    }
+
+    #[test]
     fn cold_cli_imports_a_synthetic_checkpoint_and_stops_at_observed_eos() -> Result<()> {
         use uor_r4_native_vector::butterfly_rotor::LossKind;
         use uor_r4_native_vector::butterfly_rotor_v3::ButterflyV3Config;
@@ -607,13 +729,14 @@ mod tests {
         let mut model = ButterflyV3Model::new(ButterflyV3Config {
             vocab: 259,
             dim: RELEASE_WIDTH,
-            layers: 1,
+            layers: 2,
             ffn_branches: 1,
             pkm_sub_keys: 2,
             pkm_key_dim: 4,
             loss_kind: LossKind::Sparsemax64,
             seed: 1,
         })?;
+        let timed_checkpoint = model.to_bytes();
         model.embeddings.fill(0);
         model.coarse_centroids.fill(0);
         let checkpoint = model.to_bytes();
@@ -763,12 +886,8 @@ mod tests {
             for id in prefix_ids.iter().copied().chain([35, 75, 108]) {
                 model.step(id, &mut session)?;
             }
-            let carry: [i32; RELEASE_WIDTH] = session.carry[0].as_slice().try_into()?;
-            let mut carry_hash = Sha256::new();
-            for word in carry {
-                carry_hash.update(word.to_le_bytes());
-            }
-            let carry_pin = hex::encode(carry_hash.finalize());
+            let carry: [i32; RELEASE_WIDTH] = session.carry[1].as_slice().try_into()?;
+            let carry_pin = carry_hash(&carry);
             let mut distant = carry;
             distant[0] += 1;
             let valid = first + 3;
@@ -891,6 +1010,8 @@ mod tests {
                 );
                 assert_eq!(trial["emitted"], json!(expected_emitted), "{name}");
                 assert_eq!(trial["release_action"]["head_sha256"], head_pin, "{name}");
+                assert!(trial["release_action"].get("feature_at").is_none());
+                assert!(trial["release_action"].get("feature").is_none());
                 let decision = &trial["release_action"]["decision"];
                 if name == "cap_before_decision" {
                     assert!(decision.is_null());
@@ -938,6 +1059,176 @@ mod tests {
                     },
                     "{name}"
                 );
+            }
+            let timed_model = ButterflyV3Model::from_bytes(&timed_checkpoint)?;
+            let mut state = timed_model.new_session();
+            for &id in &prefix_ids {
+                timed_model.step(id, &mut state)?;
+            }
+            let prefill: [i32; RELEASE_WIDTH] = state.carry[1].as_slice().try_into()?;
+            let mut native = EOS;
+            for id in [35, 75, 108] {
+                native = timed_model.step(id, &mut state)?.greedy_token;
+            }
+            let release: [i32; RELEASE_WIDTH] = state.carry[1].as_slice().try_into()?;
+            assert_ne!(prefill, release);
+
+            let model_path = Path::new(&copy_args[2]);
+            let manifest_path = Path::new(&copy_args[0]);
+            std::fs::write(model_path, &timed_checkpoint)?;
+            let mut timed_manifest = manifest.clone();
+            timed_manifest["checkpoint_sha256"] =
+                json!(hex::encode(Sha256::digest(&timed_checkpoint)));
+            let timed_manifest = serde_json::to_vec(&timed_manifest)?;
+            std::fs::write(manifest_path, &timed_manifest)?;
+            copy_args[1] = hex::encode(Sha256::digest(&timed_manifest)).into();
+
+            let (mut native_tail, native_stop) = decode_greedy(native, 3, |id| {
+                Ok(timed_model.step(id, &mut state)?.greedy_token)
+            })?;
+            match native_stop {
+                Stop::Eos => native_tail.push(u32::from(EOS)),
+                Stop::InvalidBos => native_tail.push(u32::from(BOS)),
+                Stop::Cap => {}
+            }
+            let native_emitted = [vec![35, 75, 108], native_tail].concat();
+            let timing_trials = [
+                (
+                    "early",
+                    "prefill",
+                    6,
+                    [release, prefill],
+                    valid,
+                    true,
+                    "advance",
+                ),
+                ("late", "release", 6, [release, prefill], valid, true, "eos"),
+                (
+                    "wrong-index",
+                    "prefill",
+                    6,
+                    [release, prefill],
+                    same_token_wrong,
+                    true,
+                    "native",
+                ),
+                (
+                    "tied",
+                    "prefill",
+                    6,
+                    [prefill, prefill],
+                    valid,
+                    true,
+                    "native",
+                ),
+                (
+                    "refused",
+                    "prefill",
+                    6,
+                    [release, prefill],
+                    valid,
+                    false,
+                    "",
+                ),
+                ("capped", "prefill", 3, [release, prefill], valid, true, ""),
+            ];
+            let refusal = json!({"authority": null, "claim": null});
+            for (name, time, cap, prototypes, address, authenticated_copy, effective) in
+                timing_trials
+            {
+                let head_bytes = fixture_head(&timed_checkpoint, prototypes);
+                std::fs::write(&head_path, &head_bytes)?;
+                std::fs::write(
+                    &action_path,
+                    serde_json::to_vec(if authenticated_copy {
+                        &request
+                    } else {
+                        &refusal
+                    })?,
+                )?;
+                let trace_path = base.join(format!("timing-{name}.json"));
+                let address_pin = successor_pin(prefix, address);
+                let mut args = copy_args.clone();
+                args[5] = cap.to_string().into();
+                args.extend([
+                    "--release-head-at".into(),
+                    time.into(),
+                    "--source-action".into(),
+                    action_path.clone().into_os_string(),
+                    pin.clone().into(),
+                    "--release-head".into(),
+                    head_path.clone().into_os_string(),
+                    hex::encode(Sha256::digest(&head_bytes)).into(),
+                    "--release-successor".into(),
+                    address.to_string().into(),
+                    address_pin.into(),
+                    "--trace".into(),
+                    trace_path.clone().into_os_string(),
+                ]);
+                let stop = run(&args)?;
+                let trial: serde_json::Value = serde_json::from_slice(&std::fs::read(trace_path)?)?;
+                let action = &trial["source_action"];
+                let release_action = &trial["release_action"];
+                let decision = &release_action["decision"];
+                let feature = &release_action["feature"];
+                assert_eq!(release_action["feature_at"], time, "{name}");
+                if effective.is_empty() {
+                    assert!(decision.is_null(), "{name}");
+                    assert!(feature.is_null(), "{name}");
+                    if cap == 3 {
+                        assert_eq!(trial["emitted"], json!([35, 75, 108]));
+                        assert_eq!(stop, Stop::Cap);
+                    } else {
+                        assert_eq!(action["state_before_sha256"], action["state_after_sha256"]);
+                        assert_eq!(action["feedback_count"], 0);
+                    }
+                    continue;
+                }
+                assert_eq!(action["committed_ids"], json!([35, 75, 108]), "{name}");
+                assert_eq!(action["feedback_count"], 3, "{name}");
+                assert_eq!(decision["position"], prefix_ids.len() + 3, "{name}");
+                assert_eq!(decision["position"], action["release_position"], "{name}");
+                assert_eq!(decision["native_id"], native, "{name}");
+                assert_eq!(decision["native_id"], action["native_release_id"], "{name}");
+                assert_eq!(decision["authorized_source_index"], valid, "{name}");
+                assert_eq!(decision["effective_action"], effective, "{name}");
+                let (pos, carry) = if time == "prefill" {
+                    (prefix_ids.len(), &prefill)
+                } else {
+                    (prefix_ids.len() + 3, &release)
+                };
+                assert_eq!(feature["position"], pos, "{name}");
+                assert_eq!(feature["carry_i32le_sha256"], carry_hash(carry), "{name}");
+                assert_eq!(
+                    decision["carry_i32le_sha256"], feature["carry_i32le_sha256"],
+                    "{name}"
+                );
+                match name {
+                    "early" => {
+                        assert_eq!(decision["elected_action"], "advance");
+                        assert_eq!(decision["advance_distance"], 0);
+                        assert_eq!(decision["source_authenticated"], true);
+                        assert_eq!(decision["advance_feedback"], true);
+                        assert_eq!(trial["emitted"][3], 75);
+                    }
+                    "late" => {
+                        assert_eq!(decision["elected_action"], "eos");
+                        assert_eq!(decision["eos_distance"], 0);
+                        assert_eq!(trial["emitted"], json!([35, 75, 108, EOS]));
+                        assert_eq!(stop, Stop::Eos);
+                    }
+                    "wrong-index" | "tied" => {
+                        assert_eq!(decision["source_authenticated"], name == "tied");
+                        assert_eq!(
+                            decision["elected_action"],
+                            if name == "tied" { "abstain" } else { "advance" }
+                        );
+                        assert_eq!(decision["advance_feedback"], false);
+                        assert_eq!(trial["emitted"], json!(native_emitted));
+                        assert_eq!(stop, native_stop);
+                    }
+                    _ => return Err("unnamed release timing scenario".into()),
+                }
             }
             Ok(stop)
         };
