@@ -1897,7 +1897,8 @@ mod tests {
         let tables = crate::conjunction::trunk_key::tests::toy(64);
         let (plain, prompts) = train()?;
         let (frame, _) = train_beside(Some(tables.clone()))?;
-        let mut files = vec![frame.to_bytes(1).0];
+        let (frame_bytes, _) = frame.to_bytes(1);
+        let mut files = vec![frame_bytes];
         for by in [Keyed::Path, Keyed::Address] {
             let (reader, _) = train_beside(Some(tables.clone().keyed(by)?))?;
             assert_eq!(reader.asked.forms(), plain.asked.forms());
@@ -1913,7 +1914,8 @@ mod tests {
                 assert_eq!(reader.reply(prompt, 8), plain.reply(prompt, 8));
                 assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
             }
-            assert_eq!(loaded.to_bytes(1).0, bytes);
+            let (again, _) = loaded.to_bytes(1);
+            assert_eq!(again, bytes);
             assert!(Reader::from_bytes(&bytes).is_err());
             files.push(bytes);
         }

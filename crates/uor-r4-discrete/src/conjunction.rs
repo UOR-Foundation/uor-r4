@@ -5353,7 +5353,8 @@ mod tests {
         );
         // A turn of no kept form falls to the ladder.
         let other = vec![bos, 7, 7, 7, eos, 8, 8, 8, 8, 8, 8, 8, 8, 8];
-        assert!(!asked.reply(&ladder, &other, 8).1);
+        let (_, under_form) = asked.reply(&ladder, &other, 8);
+        assert!(!under_form);
         Ok(())
     }
 
