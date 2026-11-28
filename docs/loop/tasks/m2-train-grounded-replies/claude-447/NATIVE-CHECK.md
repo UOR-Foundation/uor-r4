@@ -12109,3 +12109,201 @@ many reads with a few wrong) is a candidate for its own plan, from the
 geometry, after that.
 
 No milestone number changes.
+
+## Home openings that end in 315: plan and expectations (2026-11-28)
+
+After the owner's "Plan other step", the answer to "Plan the other-step
+sheet next, as the rule says?" (the other choice was "Plan few-reads
+read"). The sheet is
+[m2-train-variety-home-end-315-2026-11-28.md](../../../../harness/prep/m2-train-variety-home-end-315-2026-11-28.md).
+Written and committed before any run on wick.
+
+Negatives first:
+- **Erratum.** Rows 180, 181 and 182 called the other step "home openings
+  that do not all end in 315". So did their notes above, their PR comments
+  and the seed-2 sheet's stop rule. That names `var`'s problem, not the
+  change. The step, as rows 177 to 179 define it, is a variety TRAIN whose
+  home openings all end in 315. Those rows stand as written; this corrects
+  them.
+- **Row 179's reason for the step is incomplete.** It held that home
+  openings ending in 315 let place 2 be read from a place. A host trace of
+  `ctl` and `var` at control place 2, run before this plan (below), shows
+  `ctl`'s read anchors on the id before 315, not on 315 itself. Appending
+  315 alone gives that id after only 3 of the 18 openings, as in `var`.
+  So this sheet runs the step as named, and a second arm that gives every
+  opening the id before 315 as well.
+
+The question: does a variety TRAIN let `n2rf1` read place 2 (the home
+reply opening's 315) from the asked opening, as `ctl` does? If it does,
+does `Next` then name the value's first id at place 3 and win back
+`var`'s 54 lost home rows?
+
+What the code says (`conjunction.rs`, `Entry::name` and
+`HeldRow::ranked`):
+- A pointer reads the token `ahead` places after the latest earlier stand
+  of its anchor. The anchor is a question token (`back` under 128) or the
+  reply's own id (`back` 128 and up).
+- `Copy` reads the token after the latest earlier stand of the context's
+  last two ids, above the read floor. Under the `stay` read, it reads
+  after the place the token before was read from, where the pair stands
+  there.
+- `Next` reads the token after the place the last pointer, copy or `Next`
+  read. After a token slot names an id, `Next` names nothing.
+- A row ranks its slots by right/(right+wrong+1). On a tie, a read comes
+  before a token, then the slot with more rights, then the lower slot.
+
+The control-place-2 trace (host, `conjunction-probe-v117 slot-trace ... 48
+2`, `m2-reply512`, into `runs/c447/vend-pre2`; ids and counts only):
+- **`ctl`, all 256 home rows.** The first read slot at place 2 is a pointer
+  ahead 1, anchored on the home reply opening's middle id, 2097, which has
+  one earlier stand:
+  - question-anchored, back 7 on 88 rows and back 8 on 88;
+  - the reply-anchored narrow pointer on 80.
+  - Each ties the slot naming 315 as a token: 211, 248 or 224 rights, no
+    wrong. It ranks first because, on a tie, a read comes before a token.
+  - So place 2 is read from the asked opening's 315, and `Next` follows
+    from there.
+- **`var`, all 256 home rows.** The control record names place 2 with the
+  token slot.
+  - Not resolved: on 9 of the 18 lost rows, the place-3 trace's `copied`
+    flags say place 2 was read from a place. The two records disagree; the
+    reader reads a second time where the first pass meets an empty read,
+    and which pass each record keeps is not read. The cause rule below
+    uses the place-3 flags, as row 179 did.
+
+The grammars (counts only):
+- **Base.** Both home openings end in (2097, 315). Four of the 6 home
+  questions hold 2097, 2 or 3 places from their end. No job opening, job
+  question or pool entry holds 2097.
+- **`var`.** Of the 18 home openings, 10 end in 315, 3 end in (2097, 315)
+  and 5 hold 2097. Eleven of the 20 home questions hold 2097. Two hold 315,
+  second from their end. The pool holds neither id.
+- So in `var`, a read of 315 anchored on 2097 is right after 3 openings in
+  18, wrong after 2, and names nothing after 13. The token slot is right
+  after all 18 and outranks it.
+
+The two arms, each one change against `var`'s grammar, each drawn as
+20,000 cases at seed 1:
+- **`vend`, the step as rows 177 to 179 name it.** 315 is appended to the 8
+  home openings that end in another id (`vend-grammar.jq`, 7ed7f05f4f1d).
+  All 18 end in 315; still 3 end in (2097, 315).
+- **`vpair`, every opening as the base openings end.** Every home opening
+  ends in (2097, 315) (`vpair-grammar.jq`, 3edff804666f). Of the 18:
+  - 3 already end so and are kept;
+  - 7 end in 315 after another id, and get 2097 inserted before it;
+  - 8 end in another id, and get both appended.
+- Nothing else changes; the checks (`vend-check.jq`, `vpair-check.jq`)
+  give `ok` true.
+- `m2_format` draws an opening by its place among the 18, and every
+  `below` call takes one splitmix64 word whatever the bound. So each case
+  draws the same opening place, value, order, role and question as in
+  `var`'s stream.
+
+The two streams, drawn once by v106 before this plan (`runs/c447/vend-pre`
+and `vend-pre2`, kept; `align.awk` walks each against `var`'s stream):
+- **`vend`.** 1,694,255 tokens, against `var`'s 1,685,334: 8,921 ids
+  inserted, all 315. About 8,889 was expected (20,000 × 8/18). Tokens
+  d24c64ea030f, mask a5e455f6a972.
+- **`vpair`.** 1,710,995 tokens: 25,661 ids inserted, 16,740 of them 2097
+  and 8,921 of them 315. Tokens 808c4e587154, mask 8b80f88167cd.
+- In both, nothing else changes. The mask holds 229,507 ones, as `var`'s
+  does, and every inserted place is outside the reply.
+- The run draws both again; their sha256 must equal these, or it stops.
+
+What each arm should do, read from the code before the run:
+- **`vend`.** The read at place 2 still finds 2097 before 315 after only 3
+  openings in 18, so the token slot keeps place 2 and `Next` names nothing
+  at place 3. Now every opening ends in 315, so the narrow pointer at place
+  3 (anchored on 315, one ahead) reads on every home case and is never
+  wrong in TRAIN. It should still rank first. On the 54, where 315 stands
+  again later in the prompt, it reads the wrong id: `vend` should lose
+  them as `var` does.
+- **`vpair`.** After every opening, the read anchored on 2097 finds 315. It
+  should tie the token slot at place 2 and rank first, as in `ctl`. `Next`
+  then reads the value's first id at place 3, right on every home case.
+  `Copy`, the wide pointer and the narrow pointer are right there too. In
+  `ctl` that tie fell to `Next` by its place in the row (row 179); whether
+  it falls the same way in `vpair` is not known.
+
+The panels' home rows (`panelhome.jq`, 256 a panel; counts of where the
+told value follows 315):
+- `m2-reply512`, and blind and third same, q and stated: 256 after 315;
+- blind and third s and qs: 199 after 315, 57 after another id;
+- swapped: 256 after another id; untold: not told.
+- The 57 risk a cost for both arms: their TRAIN no longer tells a home
+  value after any id but 315.
+
+Fitness reads (fresh context, same lab, not the author; the sheet has the
+detail):
+- Read 1 ran out of context and gave no verdict. What it checked holds.
+- Read 2 (the script) and read 3 (the code and the draws): FIT WITH NOTES,
+  no blocker.
+- The notes are written in:
+  - the script asserts the middle id is 2097;
+  - `vend` is walked against 315 alone;
+  - the `Copy` line above is corrected.
+- My pre-run review passed (sheet).
+
+Guesses (written before the run):
+1. Instrument: `PINS OK inputs`, `RECIPE OK base` and `var`, `PINS OK
+   grammar` and `STREAMS OK` for both arms, both checks `ok`, `FIXTURES
+   OK`.
+2. `var` read again gives `var1`'s reply ids on all fifteen panels.
+3. Each arm's GPU-written file equals its host file and is the same on a
+   second run; every read is `equal`.
+4. **`vend`: None.** At most 3 won back on each bar panel. On more than
+   half of the 54, place 2 is not read from a place in `vend`'s place-3
+   trace.
+5. **`vpair`: PASS.** 18, 18 and 18 won back.
+6. On all 54, `vpair`'s place-3 trace reads place 2 from a place, and the
+   first read slot at place 3 is `Next`, naming the wanted id.
+7. Neither arm costs: within 16 of `var` on `m2-reply512`, blind same, s
+   and stated, third same, s and stated; 0 on swapped and untold.
+8. At most 2 new losses on each bar panel, for each arm.
+9. Other wins: at most 2 on each bar panel, for each arm. `var`'s lost job
+   rows (6, 2 and 2) stay lost.
+10. q and qs within 16 of `var`, for each arm (reported only).
+
+Rules, for each arm on its own (the sheet's bar):
+1. **Valid run:**
+   - every OK line above;
+   - the arm's host save exiting 0;
+   - its GPU train exiting 0 with its four parity flags true;
+   - its fifteen reads, and `var`'s, `equal`;
+   - `ok` true on its three `won` lines.
+   A parity failure is Not PASS for that arm and a finding for the kernel
+   tests. A tool stop gives no count.
+2. **Control first.** `var` read again should give `var1`'s counts. A
+   difference is reported first, and the counts read again are used.
+3. **Cost** (outranks any gain), either of:
+   - the arm more than 16 under `var` on `m2-reply512`, blind same, s or
+     stated, or third same, s or stated;
+   - the arm above 0 on any swapped or untold panel.
+4. **PASS:** no cost, and on each of `m2-reply512`, third same and third
+   stated:
+   - won back at least 12, ⌈2L/3⌉ with L = 18;
+   - the arm's count at least `var`'s plus 12.
+5. **Partial:** neither cost nor PASS, and won back summed over the three
+   is at least 18, ⌈54/3⌉.
+6. **None:** otherwise. Its cause comes from the arm's saved place-3
+   traces, read on the host. On the 54, take `copied[2]` from a row that
+   departs at place 3 and `control_copied[2]` from a row exact there:
+   - if place 2 is not read from a place on more than half, the change did
+     not move place 2;
+   - otherwise place 2 moved, and a slot naming another id outranks `Next`.
+   Either way it closes this configuration, not the mechanism (L-007).
+7. **Reported only:** `vpair` against `vend`; the q and qs counts, new
+   losses and other wins; the 315 and 2097 counts; the traces.
+
+Next, by outcome:
+- **`vpair` PASS:** a second draw at seed 2 (`vpair-s2` against `var-s2`)
+  before any wider claim. After it, the few-reads plan.
+- **`vpair` Partial:** a host read of its traces: on which of the 54 does
+  `Next` lead at place 3, and what outranks it where it does not.
+- **`vpair` None:** the cause read above.
+- **Either arm, Cost:** a trace of its losses on the panel that costs,
+  before any other plan.
+- **`vend`:** reported with its cause either way. If it passes, the code
+  reading above is wrong, and the place-2 trace of `vend` comes first.
+
+No milestone number changes.
