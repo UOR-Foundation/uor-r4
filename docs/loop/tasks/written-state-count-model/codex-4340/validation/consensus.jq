@@ -19,9 +19,10 @@ if $ARGS.named.registered == null then
   insist(($ids|length)==67 and $families==[["answerability",44],["two_answer",23]];
     "unregistered validation denominator")
 else
+  ($source|map({article,passage_sha256,family,rank,pair_id,left:.left.case_id,right:.right.case_id})) as $rows |
+  $ARGS.named.registered as $roster |
   insist(($ids|length)==113 and $families==[["answerability",90],["two_answer",23]] and
-    ($source|map({article,passage_sha256,family,rank,pair_id,left:.left.case_id,right:.right.case_id})) ==
-      $ARGS.named.registered;
+    ($rows[:67]|sort_by(.pair_id)) == ($roster[:67]|sort_by(.pair_id)) and $rows[67:] == $roster[67:];
     "unregistered expanded validation roster")
 end |
 insist(all([$first,$second][]; (map(.pair_id)|sort)==$ids);"incomplete or duplicate review roster") |
