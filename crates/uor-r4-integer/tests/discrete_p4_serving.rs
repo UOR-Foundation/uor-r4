@@ -5,6 +5,8 @@ use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::fs;
 use std::process::Command;
+#[cfg(feature = "p1-count-serving")]
+use uor_r4_count_runtime::p4_serving::{S4SourceGate, S4SourceMode};
 use uor_r4_count_runtime::{
     code_pick,
     kn_score::KN_BASE_MASS,
@@ -15,8 +17,8 @@ use uor_r4_count_runtime::{
     p4_serving::{
         encode_compact_s2_skip_from_uors2s01, encode_compact_s3_from_uors3t02, golden_shell_pkey,
         skip_keys_for_prefix, starling_7_neighbours, CausalSessionCache, CompactS2SkipView,
-        CompactS3View, P4Session, S4SourceGate, S4SourceMode, H4_ROOTS, H4_SHELL, P4_EXPERTS,
-        P4_MAX_CONTEXT, P4_NORM_BUDGET, P4_Q48_ONE, P4_TOTAL_BUCKETS, P4_UNIFORM_MASS, P4_VOCAB,
+        CompactS3View, P4Session, H4_ROOTS, H4_SHELL, P4_EXPERTS, P4_MAX_CONTEXT, P4_NORM_BUDGET,
+        P4_Q48_ONE, P4_TOTAL_BUCKETS, P4_UNIFORM_MASS, P4_VOCAB,
     },
     PickClassRule,
 };
