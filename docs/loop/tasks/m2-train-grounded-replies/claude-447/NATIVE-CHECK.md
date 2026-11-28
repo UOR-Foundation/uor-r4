@@ -11938,3 +11938,83 @@ Next (the sheet's PASS unlock):
   written (`runs/c447/v315` and `runs/c447/v315s2`).
 
 No milestone number changes.
+
+## The nine new losses: plan and expectations (2026-11-28)
+
+After the owner's "Trace new losses", the answer to "Which comes next: a
+trace read of the nine new losses, or the other-step sheet?" (the other
+choice was "Plan other step"). This is a host read of saved v117 slot
+traces, plus two host re-traces. There is no training, no GPU and no
+sheet. Written and committed before the read.
+
+The question: why does the 315 reader go wrong on nine rows that the
+variety reader at the same seed gets right? The nine:
+- seed 1, `v315` against `var`: third same row 107 and third stated row 99;
+- seed 2, `v315-s2` against `var-s2`: `m2-reply512` rows 224, 320 and 380,
+  third same rows 47 and 283, third stated rows 39 and 275.
+
+The read:
+- **The 315 reader.** On each row, the 315 reader's own trace gives the
+  slots of the row that answers the place where the reply departs
+  (`answering_row_slots`).
+- **The variety reader, home rows.** On the six home rows (place 3), the
+  variety reader's trace at control place 3 gives the slots of its row
+  that answers place 3 (`control_row_slots`). At seed 1 that trace is
+  `runs/c447/slot3/var.*`, from row 179; at seed 2 it is
+  `runs/c447/v315s2/trace.var-s2.*`.
+- **The variety reader, the three non-home rows** (places 5 and 6). These
+  have no saved trace at those places. `var-s2` is traced again on the
+  host with v117 `slot-trace` (limit 48) on `m2-reply512` at control
+  places 5 and 6, into `runs/c447/v315s2post`.
+- For each row, both readers' slots are listed in rank order, each with:
+  - kind;
+  - pointer back, ahead and wide;
+  - what it names;
+  - read or not;
+  - right and wrong reads.
+- One host check asks whether the third-panel pairs (107 and 99, 47 and 39,
+  283 and 275) are the same cases. It compares their reference ids for
+  equality, without printing them.
+- `newtrace.jq` writes row numbers, kinds, counts and the names categories
+  only.
+
+Seen before these guesses: `v315-s2`'s third-same trace departs only with
+`by_slot` "pointer" and `by_row` "own". Guess 3 is scored on the other
+seven rows only.
+
+Classes (fixed before the read):
+- **order:** a read slot in the 315 reader's answering row names the
+  wanted id, but a read slot naming the id the reply named ranks above it;
+- **missing:** no read slot in that row names the wanted id;
+- **instrument:** the trace disagrees with `newlost.jq` (no departure, or
+  another place), or the first read slot names the wanted id. This is a
+  finding about the trace, not about the reader.
+
+Guesses (written before the read):
+1. Instrument: every trace and jq exits 0. The 315 reader's trace departs
+   on all nine at the places `newlost.jq` found (3 and 3; 5, 6, 6, 3, 3,
+   3, 3). The variety reader's trace is exact on all nine.
+2. Order, not missing, on at least 7 of the 9. The wanted id is still in
+   a read slot.
+3. The 315 reader's first read slot is a pointer in its own row on the
+   other seven too (`by_slot` pointer, `by_row` own).
+4. On the six home rows, the first read slot is not the narrow pointer
+   (back 128, ahead 1, not wide). The narrow pointer there holds at least
+   40 wrong reads, as on the 54 won-back rows (row 180).
+5. In the variety reader, the first read slot names the wanted id on all
+   nine. On the six home rows it is the narrow pointer.
+6. The third-panel pairs are the same cases: equal reference ids, and the
+   same first read slot (kind and pointer) in the 315 reader within each
+   pair.
+
+Next, by outcome:
+- If one cause (the same outranking slot shape) covers at least 5 of the
+  9, write a sheet for a change aimed at that slot. It comes from the
+  geometry, with its own FIT, and is not a change of rate.
+- If the nine are mostly missing, the 315 stream changed which slots those
+  rows hold, as for the 15 at seed 1 (row 180). Then the other-step sheet
+  comes first.
+- Otherwise the nine are scattered. They are left as a reported cost, and
+  the other-step sheet comes next.
+
+No milestone number changes.
