@@ -266,6 +266,34 @@ fn forward_equal(engine: &CudaV3ButterflyEngine, base: &[i32], other: &[i32]) ->
     Ok(2 * (record - region))
 }
 
+fn observe(stage: &str, numbers: serde_json::Value) {
+    eprintln!(
+        "{}",
+        json!({
+            "protocol": "uor-guarded-paired-opening-frontier/1",
+            "stage": stage,
+            "numbers": numbers,
+        })
+    );
+}
+
+fn observe_attempt<'engine>(
+    stage: &str,
+    attempt: stage::Attempt<'engine>,
+) -> stage::Attempt<'engine> {
+    let evidence = attempt.evidence();
+    observe(
+        stage,
+        json!({
+            "base_loss_q15": evidence.exposure.0.to_string(),
+            "labels": evidence.exposure.1,
+            "strongest_trace": evidence.strongest,
+            "pair_trace": evidence.pair,
+        }),
+    );
+    attempt
+}
+
 pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Result<()> {
     ensure(
         std::env::var("CUDA_DISABLE_PTX_JIT").as_deref() == Ok("1"),
@@ -292,6 +320,17 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
     let groups = groups(&model)?;
     let tokens = tape(&model, groups)?;
     let eligibility = masks(&model);
+    observe(
+        "fixture",
+        json!({
+            "dimension": model.cfg.dim, "layers": model.cfg.layers, "vocabulary": model.cfg.vocab,
+            "step_before": model.step, "step_after": STEP, "epoch": EPOCH,
+            "prefixes": [PREFIX_A, PREFIX_B], "tokens": tokens.tokens, "mask": tokens.mask,
+            "row_lengths": tokens.lens, "opening_indices": tokens.openings, "groups": groups,
+            "stride": STRIDE, "margin_q15": MARGIN, "rival_gain_q15": RIVAL_GAIN,
+            "active_gain_q15": GAIN, "saturation_gain_q15": LIMIT,
+        }),
+    );
     let engine = |model: &ButterflyV3Model| {
         CudaV3ButterflyEngine::new(model, &model.new_adamw_state(), 2, STRIDE - 1)
     };
@@ -314,6 +353,14 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
     let ws = prior.stream.clone_dtoh(&prior.d_act_ws)?;
     let (rows, scores, before_choices) = prepass(&model, &prior, &tokens, groups, &ws)?;
     let prior_grad = prior.download_grads()?;
+    observe(
+        "physical_prepass",
+        json!({
+            "gpu_uuid": gpu, "pair_rows": rows, "delta": delta(&rows), "choices": before_choices,
+            "base_loss_q15": base.0.to_string(), "labels": base.1,
+            "gradient_words": prior_grad.len(), "strongest_trace": rival,
+        }),
+    );
     let before = checkpoint(&test, &model)?.1;
     let mut refused = Vec::new();
     for (name, word, value, status) in [
@@ -342,6 +389,10 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
             GAIN,
         )?;
         let trace = attempt.evidence().pair;
+        observe(
+            name,
+            json!({ "expected_status": status, "row": changed[0], "pair_trace": trace }),
+        );
         ensure(
             trace.iter().any(|r| r[0] == 1 && r[1] == status),
             "planted invalid device witness was not refused",
@@ -368,18 +419,25 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         saturated.iter().sum::<i64>() > 0,
         "saturation fixture did not plant clipping",
     )?;
-    let saturation = stage::launch(
-        &mut test,
-        &kernel,
-        &tokens,
-        &eligibility,
-        &rows,
-        EPOCH,
-        MARGIN,
-        LIMIT as i32,
-    )?
+    let saturation = observe_attempt(
+        "saturation_launch",
+        stage::launch(
+            &mut test,
+            &kernel,
+            &tokens,
+            &eligibility,
+            &rows,
+            EPOCH,
+            MARGIN,
+            LIMIT as i32,
+        )?,
+    )
     .validate(&rows, base, &rival, MARGIN, LIMIT as i32, saturated)?;
     let saturation_trace = saturation.evidence().pair;
+    observe(
+        "saturation_witness",
+        json!({ "expected_clips": saturated, "pair_trace": saturation_trace }),
+    );
     drop(saturation);
 
     let swapped = [groups[1], groups[0]];
@@ -399,16 +457,19 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         delta(&inactive_rows) >= i64::from(MARGIN),
         "inactive fixture is below hinge",
     )?;
-    let inactive = stage::launch(
-        &mut test,
-        &kernel,
-        &inactive_tape,
-        &eligibility,
-        &inactive_rows,
-        EPOCH,
-        MARGIN,
-        GAIN,
-    )?
+    let inactive = observe_attempt(
+        "inactive_launch",
+        stage::launch(
+            &mut test,
+            &kernel,
+            &inactive_tape,
+            &eligibility,
+            &inactive_rows,
+            EPOCH,
+            MARGIN,
+            GAIN,
+        )?,
+    )
     .validate(
         &inactive_rows,
         inactive_exposure,
@@ -422,18 +483,26 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         "inactive hinge moved gradients",
     )?;
     let inactive_trace = inactive.evidence().pair;
+    observe(
+        "inactive_gradient",
+        json!({ "delta": delta(&inactive_rows), "pair_trace": inactive_trace,
+        "equal_gradient_words": prior_grad.len() }),
+    );
     drop(inactive);
 
-    let zero = stage::launch(
-        &mut test,
-        &kernel,
-        &tokens,
-        &eligibility,
-        &rows,
-        EPOCH,
-        MARGIN,
-        0,
-    )?
+    let zero = observe_attempt(
+        "zero_launch",
+        stage::launch(
+            &mut test,
+            &kernel,
+            &tokens,
+            &eligibility,
+            &rows,
+            EPOCH,
+            MARGIN,
+            0,
+        )?,
+    )
     .validate(&rows, base, &rival, MARGIN, 0, [0; 2])?;
     ensure(
         zero.gradients()? == prior_grad,
@@ -441,10 +510,24 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
     )?;
     let zero_trace = zero.evidence().pair;
     let forward_words = forward_equal(&prior, &ws, &zero.forward_workspace()?)?;
+    observe(
+        "zero_gradient",
+        json!({ "pair_trace": zero_trace,
+        "equal_gradient_words": prior_grad.len(), "forward_words_equal": forward_words }),
+    );
     zero.apply()?;
     prior.apply_adamw_step(STEP, 512, 19, 16, true, true)?;
     let (_, reference, reference_checkpoint) = checkpoint(&prior, &model)?;
     let (zero_model, zero_state, zero_checkpoint) = checkpoint(&test, &model)?;
+    observe(
+        "zero_update",
+        json!({
+            "checkpoint_sha256": sha(&zero_checkpoint), "reference_checkpoint_sha256": sha(&reference_checkpoint),
+            "weight_words": zero_state.weights.len(), "moment_m_words": zero_state.adam_m.len(),
+            "moment_v_words": zero_state.adam_v.len(), "weights_equal": reference.weights == zero_state.weights,
+            "moment_m_equal": reference.adam_m == zero_state.adam_m, "moment_v_equal": reference.adam_v == zero_state.adam_v,
+        }),
+    );
     ensure(
         reference_checkpoint == zero_checkpoint
             && reference.weights == zero_state.weights
@@ -465,16 +548,19 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         .ctx
         .load_module(Ptx::from_binary(active_cubin))?;
     let active_kernel = active_module.load_function("bfy_v3_pair_batch_fwd_bwd_kernel")?;
-    let active = stage::launch(
-        &mut active_engine,
-        &active_kernel,
-        &tokens,
-        &eligibility,
-        &rows,
-        EPOCH,
-        MARGIN,
-        GAIN,
-    )?
+    let active = observe_attempt(
+        "active_launch",
+        stage::launch(
+            &mut active_engine,
+            &active_kernel,
+            &tokens,
+            &eligibility,
+            &rows,
+            EPOCH,
+            MARGIN,
+            GAIN,
+        )?,
+    )
     .validate(&rows, base, &rival, MARGIN, GAIN, [0; 2])?;
     let active_grad = active.gradients()?;
     ensure(
@@ -486,6 +572,11 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
         .zip(&prior_grad)
         .filter(|(a, b)| a != b)
         .count();
+    observe(
+        "active_gradient",
+        json!({ "different_gradient_words": different,
+        "gradient_words": active_grad.len(), "pair_trace": active.evidence().pair }),
+    );
     ensure(
         different > 0,
         "live paired update left all gradients unchanged",
@@ -494,6 +585,11 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
     forward_equal(&prior, &ws, &active.forward_workspace()?)?;
     active.apply()?;
     let (active_model, _, active_checkpoint) = checkpoint(&active_engine, &model)?;
+    observe(
+        "active_update",
+        json!({ "checkpoint_sha256": sha(&active_checkpoint),
+        "zero_checkpoint_sha256": sha(&zero_checkpoint) }),
+    );
     ensure(
         active_checkpoint != zero_checkpoint,
         "active full checkpoint did not change",
@@ -508,6 +604,14 @@ pub(crate) fn run(parent: &Path, paired_cubin: &Path, paired_sha: &str) -> Resul
     };
     let ((zero_d, zero_choices), (active_d, active_choices)) =
         (reload(&zero_model)?, reload(&active_model)?);
+    observe(
+        "reloaded_direction",
+        json!({
+            "delta_before": delta(&rows), "delta_reloaded_zero": zero_d,
+            "delta_reloaded_active": active_d, "choices_before": before_choices,
+            "choices_reloaded_zero": zero_choices, "choices_reloaded_active": active_choices,
+        }),
+    );
     ensure(
         active_d > zero_d,
         "reloaded active physical gap did not move in the planted direction",
