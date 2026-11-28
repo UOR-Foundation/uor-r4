@@ -191,6 +191,21 @@ static void finite() {
     for (bool present : active) joint_active += present;
     require(joint_active == 64, "geometric product reachable width changed");
 
+    // A one-hot coefficient at state zero has a nonzero mixed difference
+    // on legal axes {0,1} squared; separate per-bank coefficients cancel.
+    require(D11_COMPOSE[0] == 0 && D11_COMPOSE[1] == 1 &&
+            D11_COMPOSE[64] == 1 && D11_COMPOSE[65] == 16 &&
+            D11_COMPOSE[66] == 6 && D11_COMPOSE[129] == 27, "composition orientation");
+    unsigned legacy_count = 0;
+    for (bool reachable : used) legacy_count += reachable;
+    std::array<bool, 64> unary_active{};
+    for (unsigned source = 0; source < 16; ++source)
+        for (unsigned target = 0; target < 16; ++target)
+            unary_active[unary_slot(source, target)] = true;
+    unsigned unary_count = 0;
+    for (bool reachable : unary_active) unary_count += reachable;
+    require(legacy_count == 26 && unary_count == 64, "support width mismatch");
+
     const Row l{1, 0, 0, 10, 3, 4, 0, 42, 0};
     const Row r{2, 0, 0, 11, 4, 3, 42, 0, 0};
     Row switched = r;
@@ -281,7 +296,7 @@ static std::vector<Row> load(const char* path) {
         require(pair == rows.size() / 2 && pair < pairs && ordinal <= UINT32_MAX &&
                 gold > 0 && gold < 4096 && rival > 0 && rival < 4096 && gold != rival &&
                 gold_packed < (1u << 24) && rival_packed < (1u << 24) &&
-                gold_prior <= max_prior && rival_prior <= max_prior && carry < (1u << 16),
+                gold_prior > 0 && rival_prior > 0 && gold_prior <= max_prior && rival_prior <= max_prior && carry < (1u << 16),
                 "invalid field at input member " + std::to_string(rows.size()));
         require(rows.size() % 2 == 0 || rows.back().group != group,
                 "opposite pair shares a conversation group");
