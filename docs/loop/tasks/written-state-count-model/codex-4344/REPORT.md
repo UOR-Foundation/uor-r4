@@ -12,7 +12,10 @@ Lab: codex. [Order](ORDER.md)
 
 ## Measurements
 
-## Corrected D87 donor
+[codex] The three TRAIN sources provide separate denominators for conversational and extractive supervision. Reported addresses are original user positions.
+
+
+### Corrected D87 donor
 
 Replayed all **4,345 visible openings and 3,763,868 answer IDs** in the fixed 4,060 TRAIN groups against the corrected UORT tape and masks. The exact full protocol-2 opening fit in **2,262/4,345** cases, including **25** with actual earlier assistant history. Of **4,060** supervised terminal EOS targets, **441** fit through EOS and **134** also met the eight-source-ID limit before matching. Of **285** earlier assistant EOS closures, **30** fit through EOS. Their masks make them visible history. This is a replay of the pinned subset, which was selected every 128th ordered TRAIN record starting at ordinal zero. [D87 counts](results/d87.json) · [Corrected donor](../codex-4314/donor/README.md)
 
@@ -29,7 +32,7 @@ Replayed all **4,345 visible openings and 3,763,868 answer IDs** in the fixed 4,
 
 The same-answer endpoint and whole-user lexical uniqueness were insufficient to establish authority. Two independent reviewers agreed on **7 supported, 7 rejected, and 1 ambiguous** among the 15 terminal candidates. All of the supported rows extract a filename field under two exact instruction wordings. Six of the seven rejects reproduce formatting examples in the request itself. In two of those six, the actual source uses an unpadded numeral and the padded answer agrees only with the example. Original byte slices reproduced all 15 answer surfaces, including the six instructional examples. Agreement of the remaining seven with the source establishes a supervised copy *target*. A model did not emit any tokens in this unit. The donor has no separately annotated interval authority. [Source-review counts](results/source-review.json) · [Checksums and replay](REPLAY.md)
 
-## Human TRAIN
+### Human TRAIN
 
 | Custody | Stop denominator | Strict mechanical stops | Continue supply | Matched pairs |
 |---|---|---:|---|---:|
