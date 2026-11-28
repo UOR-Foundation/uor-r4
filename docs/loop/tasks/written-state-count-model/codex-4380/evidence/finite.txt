@@ -1,0 +1,25 @@
+0	1	50000	4
+1	2	1	4
+stop	eos
+0	1	50001	4
+1	2	1	4
+stop	eos
+0	1	60000	6
+1	2	1	6
+stop	eos
+joined.cells: OK
+reference-400.bin: OK
+reference-100000.bin: OK
+shards-100000.cuda: OK
+PASS synthetic merge raw counts, 4379 budgets, full-u16 suffix, and refusals
+shard: OK
+merge: OK
+emit: OK
+replay: OK
+table: OK
+oracle: OK
+reference: OK
+emit.sass-audit: OK
+merge.sass-audit: OK
+replay.sass-audit: OK
+shard.sass-audit: OK
