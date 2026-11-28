@@ -23,9 +23,77 @@ def copy_events($r):
   | sort_by(.offset);
 def selection($r):
   $r.native_interval.selection.span // $r.native_interval.supplied_source // null;
-def control: ($arm | test("supplied"));
-def stop_control: ($arm | test("(^|[.])(supplied-stop|forced-stop)$|^supplied-control-gold-stop$"));
+def registration:
+  [
+    {name:"balanced-native",kind:"balanced",panels:["held"],stop:false},
+    {name:"balanced",kind:"balanced",panels:["gate"],stop:false},
+    {name:"supplied-native",kind:"legacy",panels:["gate"],stop:false},
+    {name:"supplied-stop",kind:"legacy",panels:["gate"],stop:true},
+    {name:"supplied-control-gold-native",kind:"gold",panels:["held"],stop:false},
+    {name:"supplied-control-gold-stop",kind:"gold",panels:["held"],stop:true},
+    {name:"supplied-control-geometry-swap",kind:"peer",panels:["held"],stop:false,model:"geometry.actual"},
+    {name:"supplied-control-count-swap",kind:"peer",panels:["held"],stop:false,model:"count.actual"},
+    ("geometry","count") as $reader |
+    ("actual","permuted","zero") as $fit |
+    ("native", (if $fit=="actual" then "supplied-stop" else empty end)) as $release |
+    {name:([$reader,$fit,$release]|join(".")),kind:"learned",panels:["held","protected"],
+     stop:($release=="supplied-stop"),model:([$reader,$fit]|join("."))}
+  ] | map(select(.name==$arm)) |
+  if length!=1 then error("unregistered grading arm: "+$arm) else .[0] end;
 def natural($value): ($value|type)=="number" and $value>=0 and $value==($value|floor);
+def score($value): ($value|type)=="number" and $value==($value|floor) and $value>=-524288 and $value<=524272;
+def interval_schema: "uor-r4.lut-discrete-native-interval/1";
+def legacy_schema: "uor-r4.verified-span-release/1";
+def disabled_decoding: "greedy native occurrence disabled; frozen marker and trunk";
+def reference:
+  if ($decisions|length)!=1 or $decisions[0].schema!="uor-r4.ordinary-interval-decision-reference/1"
+  then error("invalid frozen decision reference") else $decisions[0] end;
+def registered_panel($ref;$reg):
+  [$ref.panels|to_entries[]|select(.value.gold_sha256==$gold_sha and .value.truth_sha256==$truth_sha)]
+  | if length!=1 then error("gold and truth do not match a sealed panel")
+    elif (.[0].key as $name | $reg.panels|index($name))==null then error("arm is not registered on this panel")
+    else .[0].key end;
+def expected_roster($reg;$ts):
+  [$gold[]| . as $g | $ts[.case_id] as $t |
+    select(if $reg.kind=="gold" then .start!=null
+      elif $reg.kind=="legacy" then .start!=null and $t.expected_ids==($t.source_ids+[1])
+      elif $reg.kind=="peer" then .swapped_case_id!=null
+      else true end) | $g.case_id];
+def learned_provenance($r;$id;$reg;$model;$frozen):
+  $r.native_interval as $native |
+  if $r.model_schema!=interval_schema or $r.decoding!=interval_schema or $r.verified_span_release!=null or
+       $r.artifact_sha256!=$model.artifact_sha256 or $native.identity!=$model.identity or $frozen==null
+  then error("learned reader artifact, arm or weight identity mismatch: "+$id)
+  elif $native.supplied_source!=null
+  then error("learned arm cannot carry a supplied source: "+$id)
+  elif ($native.selection|type)!="object" or
+       ($native.selection|keys)!=["best_candidate_score","no_read_score","span"]
+  then error("missing or malformed learned selection: "+$id)
+  else
+    $native.selection as $read |
+    if (score($read.no_read_score)|not) or
+       ($read.best_candidate_score!=null and (score($read.best_candidate_score)|not)) or
+       (($read.best_candidate_score!=null and $read.best_candidate_score>$read.no_read_score)!=($read.span!=null))
+    then error("invalid learned score or NoRead tie: "+$id)
+    elif $read!=$frozen.selection
+    then error("learned decision differs from frozen cold reference: "+$id)
+    else . end
+  end;
+def other_provenance($r;$id;$reg;$balanced;$source):
+  if $r.artifact_sha256!=$balanced.artifact_sha256 or $r.model_schema!=$balanced.model_schema
+  then error("balanced writer artifact identity mismatch: "+$id)
+  elif $reg.kind=="legacy" then
+    if $r.native_interval!=null or $r.decoding!=legacy_schema or
+       ($r.verified_span_release.steps[0]|{start,end})!=$source
+    then error("legacy source differs from authenticated gold interval: "+$id) else . end
+  elif ($reg.kind|IN("gold","peer")) and $source!=null then
+    if $r.decoding!=interval_schema or $r.verified_span_release!=null or
+       $r.native_interval.identity!=null or $r.native_interval.selection!=null or
+       $r.native_interval.supplied_source!=$source
+    then error("supplied source differs from sealed intervention: "+$id) else . end
+  elif $r.native_interval!=null or $r.verified_span_release!=null or
+       $r.decoding!=(if $reg.kind=="balanced" then "authenticated opening with native period release" else disabled_decoding end)
+  then error("unexpected interval trace or writer mode: "+$id) else . end;
 def ordinary_bound($r;$ev;$occ;$id):
   if $r.native_period_release!=null or
      any($occ[]; (if $r.native_interval!=null then .decision!="disabled"
@@ -40,13 +108,12 @@ def ordinary_bound($r;$ev;$occ;$id):
   elif any($ev[]; .commit=="ordinary" and .committed_id!=.ordinary_id)
   then error("ordinary commit differs from writer proposal: "+$id)
   else . end;
-def selected_interval($r;$t;$ev;$id):
+def selected_interval($r;$t;$ev;$id;$reg):
   $r.native_interval as $n | selection($r) as $span | ($r.prompt_ids|length) as $end
   | if ($n.selection==null)==($n.supplied_source==null) or
-       ($n.selection!=null and ($n.selection|type!="object" or (has("span")|not))) or
-       ($n.supplied_source!=null and (control|not))
+       ($n.selection!=null and ($n.selection|type!="object" or (has("span")|not)))
     then error("missing or conflicting interval selection: "+$id)
-    elif $n.supplied_stop!=stop_control
+    elif $n.supplied_stop!=$reg.stop
     then error("interval stop flag does not match release control: "+$id)
     elif $span==null then
       if ($ev|length)>0 or $n.leading_space!=false or $n.leading_space_reached!=null
@@ -88,12 +155,14 @@ def selected_interval($r;$t;$ev;$id):
                                       then $ev[0].event=="native_space" else null end)
         then error("leading-space trace differs from opening event: "+$id) else . end
     end;
-def legacy_release($r;$ev;$id):
+def legacy_release($r;$ev;$id;$reg):
   if any($ev|to_entries[]; .key as $i | .value as $s |
       ($s.commit=="supplied_stop" and ($s.event!="verified_end" or $s.action!="stop" or
-                                     $s.committed_id!=1 or (stop_control|not))) or
+                                     $s.committed_id!=1 or ($reg.stop|not))) or
       ($s.event=="verified_end" and
-        ((natural($s.start)|not) or (natural($s.end)|not) or $s.start>=$s.end or
+        ($s.action!=(if $reg.stop then "stop" else "native" end) or
+         ($s.commit=="supplied_stop")!=$reg.stop or
+         (natural($s.start)|not) or (natural($s.end)|not) or $s.start>=$s.end or
          $s.end>($r.prompt_ids|length) or $s.cursor!=$s.end or $i<($s.end-$s.start) or
          ($ev[$i-($s.end-$s.start):$i] | map(select(.commit=="copy" and
            ((.phase==$s.phase and .second_event==null) or
@@ -122,12 +191,15 @@ def counts:
    visible_unsupported_grades:(map(select(.supported|not)|.visible_unsupported_grade)|group_by(.)|map({case:.[0],n:length})),
    first_wrong_offsets:(map(select(.first_wrong!=null)|.first_wrong.offset)|group_by(.)|map({offset:.[0],n:length}))};
 def grades($records):
-  ($gold|INDEX(.case_id)) as $gs | ($truth|INDEX(.case_id)) as $ts
+  registration as $reg | reference as $ref | registered_panel($ref;$reg) as $panel
+  | $ref.models[$reg.model // ""] as $model
+  | ($model.panels[$panel] // [] | INDEX(.case_id)) as $frozen
+  | ($gold|INDEX(.case_id)) as $gs | ($truth|INDEX(.case_id)) as $ts
   | ($visible|INDEX(.case_id)) as $vs
-  | if (($records|map(.case_id)|length)!=($records|map(.case_id)|unique|length)) or
-       (($gold|map(.case_id)|length)!=($gold|map(.case_id)|unique|length)) or
-       (($gold|map(.case_id)|sort)!=($truth|map(.case_id)|sort)) or
-       ((control|not) and (($records|map(.case_id)|sort)!=($gold|map(.case_id)|sort))) then error("case identity drift") else . end
+  | if ($gold|map(.case_id))!=$ref.panels[$panel].roster or ($truth|map(.case_id))!=$ref.panels[$panel].roster or
+       ($records|map(.case_id))!=expected_roster($reg;$ts) or
+       (($visible|map(.case_id))-($records|map(.case_id))|length)>0
+    then error("unexpected case roster or ordering for "+$arm) else . end
   | if any($gold[] | select(.swapped_case_id!=null); . as $g |
        $g.case_id==$g.swapped_case_id or $gs[$g.swapped_case_id].swapped_case_id!=$g.case_id or
        $gs[$g.swapped_case_id].group!=$g.group)
@@ -142,13 +214,25 @@ def grades($records):
        then error("invalid EOS stream: "+$id) else . end
     | if $supported and $r.prompt_ids[$g.start:$g.end]!=$t.source_ids
        then error("independent source ID mismatch: "+$id) else . end
+    | (if ($reg.kind|IN("legacy","gold")) then {start:$g.start,end:$g.end}
+       elif $reg.kind=="peer" then
+          $t.passage_sha256 as $passage | $ts[$g.swapped_case_id] as $peer |
+          $frozen[$g.swapped_case_id] as $expected |
+          if $expected==null or $passage==null or $passage!=$peer.passage_sha256 or
+             $t.canonical_prefix==null or $peer.canonical_prefix==null
+          then error("missing frozen peer or original passage identity: "+$id)
+          else $expected.selection.span as $span |
+            if $span!=null and
+               $r.prompt_ids[$span.start:$span.end]!=$peer.canonical_prefix[$span.start:$span.end]
+            then error("peer span differs in original IDs: "+$id) else $span end end
+       else null end) as $source
     | events($r) as $ev
-    | if ($r.decoding=="uor-r4.lut-discrete-native-interval/1" and $r.native_interval==null) or
-         ($r.decoding=="uor-r4.verified-span-release/1" and $r.verified_span_release==null)
+    | if ($r.decoding==interval_schema and $r.native_interval==null) or
+         ($r.decoding==legacy_schema and $r.verified_span_release==null)
       then error("missing interval trace for declared decoder: "+$id) else . end
     | if ($ev|length)>0 and ($ev|map(.committed_id))!=$r.generated_ids
        then error("span trace differs from committed stream: "+$id) else . end
-    | if (stop_control|not) and any($ev[]; .commit=="supplied_stop")
+    | if ($reg.stop|not) and any($ev[]; .commit=="supplied_stop")
        then error("supplied EOS on primary arm: "+$id) else . end
     | ordinary_events($r) as $occ
     | if ($r.native_interval!=null or ($ev|length)>0) and ($occ|length)!=($r.generated_ids|length)
@@ -165,10 +249,13 @@ def grades($records):
            .id!=($r.prompt_ids+$r.generated_ids)[.pos] or .id!=$r.generated_ids[.offset])
        then error("invalid copy address, token or duplicate commit: "+$id) else . end
     | if $r.native_interval!=null then
-        ordinary_bound($r;$ev;$occ;$id) | selected_interval($r;$t;$ev;$id)
+        ordinary_bound($r;$ev;$occ;$id) | selected_interval($r;$t;$ev;$id;$reg)
       elif $r.verified_span_release!=null then
-        ordinary_bound($r;$ev;$occ;$id) | legacy_release($r;$ev;$id)
+        ordinary_bound($r;$ev;$occ;$id) | legacy_release($r;$ev;$id;$reg)
+      elif $reg.kind=="peer" and $source==null then ordinary_bound($r;[];$occ;$id)
       else . end
+    | if $reg.kind=="learned" then learned_provenance($r;$id;$reg;$model;$frozen[$id])
+      else other_provenance($r;$id;$reg;$ref.balanced;$source) end
     | ($all_copies|map(select(.pos<($r.prompt_ids|length)))) as $copies
     | ($copies|map(.pos)) as $positions
     | (if $supported then [range($g.start;$g.end)] else [] end) as $expected_positions

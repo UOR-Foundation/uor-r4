@@ -73,8 +73,19 @@ compares the actual opening commit and the copy at offset 1 independently.
 
 ## Grade actual ordinary client records
 
+Reconstruct the independent decision reference from the complete sealed cold
+captures, GPU outputs and prepared inputs. The builder reads no ordinary
+client trace. It checks the frozen artifact and signed weight identities,
+candidate scores, original selected addresses and NoRead against the measured
+device-parity manifests. Use the reference in the validation supplement if the
+restored packet contains only the compact cold parity receipts.
+
 ```sh
-bash grade.sh "$gold" "$truth" "$raw_client_jsonl" "$arm" "$new_output" "$visible_grades"
+bash prepare-decisions.sh "$cold" "$gpu" "$prep" "$data/gate-v2" "$data/held-v1" "$new_reference"
+reference="$new_reference/decision-reference.json"
+reference_sha=6c29462db91865a5081f604d91d03fb8759aecd90795912c7ab69856d2095f0f
+bash grade.sh "$gold" "$truth" "$raw_client_jsonl" "$arm" "$new_output" \
+    "${visible_grades:-/dev/null}" "$reference" "$reference_sha"
 ```
 
 Use the capture schema `{case_id, client}`. The grader rejoins canonical
@@ -82,8 +93,38 @@ prompt IDs where present, authenticates gold and actual copy addresses against
 the retained original prompt, and compares traced commits and self-fed previous
 IDs to the actual generated ID stream. It counts full exact answers through
 EOS, first error offset, exact original addresses, equal-value wrong addresses,
-verified release, and supplied versus ordinary EOS. Use an arm name containing
-`supplied` only for the documented intervention subsets. Outputs stay private.
+verified release, and supplied versus ordinary EOS. The native learned names
+are `geometry.actual.native`, `geometry.permuted.native`, `geometry.zero.native`
+and the corresponding `count` names. The two `.actual.supplied-stop` arms use
+the same learned decisions and full-panel roster. Both modes cover the held
+and protected panels. `balanced-native` uses the held panel. `balanced`,
+`supplied-native` and `supplied-stop` use the reduced gate, with the latter two
+restricted to the original immediate-positive controls.
+
+`supplied-control-gold-native` and `supplied-control-gold-stop` take every held
+positive and bind its sealed gold source. `supplied-control-geometry-swap` and
+`supplied-control-count-swap` take every held case with a reciprocal partner and
+bind that partner's frozen learned decision on the same original passage.
+The registered rosters preserve sealed case order. The grader requires the
+published reference digest. Outputs stay private.
+
+Regrade the 24 archived captures after restoring the raw packet and the
+current validation supplement. The replay rebases the original paths,
+authenticates the raw inputs, and compares every grade and summary byte.
+Keep historical v2 and v3 invocations on the grader copies retained in their
+respective packets. The current qualification entry point uses the eight
+arguments above.
+
+```sh
+grading="$VALIDATION_RESTORE/regrade-v4/source"
+reference="$VALIDATION_RESTORE/decision-reference-v4/decision-reference.json"
+bash "$grading/regrade.sh" "$RESTORE" "$reference" "$reference_sha" "$FRESH_REGRADES"
+bash "$grading/check-grade.sh" "$grading" "$RESTORE/data/held-v1/held-gold.jsonl" \
+    "$RESTORE/data/held-v1/held-truth.jsonl" \
+    "$RESTORE/ordinary-fitted-v2/fresh/geometry.actual/native/records.jsonl" \
+    "$RESTORE/ordinary-fitted-v2/fresh/geometry.actual/stop/records.jsonl" \
+    "$reference" "$reference_sha" "$FRESH_REJECTIONS"
+```
 
 Record unsupported route admission, actual original-source commits and visible
 factual claims independently. The visible grade input is an optional JSONL
