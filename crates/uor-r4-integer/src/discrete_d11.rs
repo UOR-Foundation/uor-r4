@@ -2854,6 +2854,8 @@ impl IntegerDiscreteModel {
             role_policy: None,
             contextual_source: None,
             pair_rank: None,
+            #[cfg(feature = "reader-serving")]
+            question_reader: None,
             assertion_arm: None,
             tokenizer_sha256: parsed.header.tokenizer_sha256,
             shape: parsed.header.shape,
