@@ -181,7 +181,7 @@ pub(super) fn entry_of(fields: [u32; 5], vocabulary: u32) -> Result<Entry> {
             back: small(back)?,
             ahead: small(ahead)?,
             wide: wide == 1,
-            before: before as u16,
+            before: u16::try_from(before).map_err(|_| invalid("a saved slot field"))?,
         },
         [3, 0, 0, 0, 0] => Entry::Next,
         [4, 0, 0, 0, 0] => Entry::Copy,
@@ -453,9 +453,10 @@ impl Reader {
         if tokens.iter().any(|&token| token >= vocabulary) {
             return Err(invalid("a TRAIN id is past the vocabulary"));
         }
-        if eligible
-            .windows(2)
-            .any(|pair| pair[0] >= pair[1] || pair[1] >= tokens.len())
+        // Rising targets with the last inside TRAIN all lie inside it; the
+        // last is checked alone so one target past TRAIN is refused too.
+        if eligible.windows(2).any(|pair| pair[0] >= pair[1])
+            || eligible.last().is_some_and(|&last| last >= tokens.len())
         {
             return Err(invalid("eligible targets must rise and lie in TRAIN"));
         }
@@ -2354,5 +2355,30 @@ mod tests {
         assert!(Reader::from_bytes(&bytes[..bytes.len() - 1]).is_err());
         assert!(Reader::from_bytes(&bytes[..40]).is_err());
         Ok(())
+    }
+
+    /// One eligible target past TRAIN is refused, not read past the end, and
+    /// a saved pointer anchor wider than its 16 bits is refused, not cut.
+    #[test]
+    fn a_target_past_train_and_a_wide_anchor_are_refused() {
+        let trained = Reader::train(
+            &[0, 1, 2],
+            &[3],
+            64,
+            192,
+            0,
+            1,
+            2,
+            &[3],
+            8,
+            &[],
+            StandBy::Latest,
+            BindTable::default(),
+            false,
+            Reads::default(),
+        );
+        assert!(trained.is_err());
+        assert!(entry_of([2, 0, 0, 0, 70_000], 100_000).is_err());
+        assert!(entry_of([2, 0, 0, 0, 7], 100_000).is_ok());
     }
 }
