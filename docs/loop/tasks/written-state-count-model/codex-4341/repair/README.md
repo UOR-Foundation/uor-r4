@@ -25,7 +25,7 @@ The original #4340 extractor checks verbatim questions, the client-visible sourc
 
 ## Qualify
 
-Apply `shared-qualification.patch` from the repository root when staging the registration. It adds a registered 113-row invocation to the existing qualifier. The 67-row invocation retains its original checks and outcome schema. The optional mode checks the exact order and metadata and keeps the existing semantic rules, ordinary label-blind input capture, rebind, candidate, and title-floor logic.
+The registered shared qualifier provides a registered 113-row invocation to the existing qualifier. The 67-row invocation retains its original checks and outcome schema. The optional mode checks the exact order and metadata and keeps the existing semantic rules, ordinary label-blind input capture, rebind, candidate, and title-floor logic.
 
 Create private `REPAIR_PINS` with these SHA-256 fields using the recorded custody and reviewer receipts:
 
@@ -36,7 +36,7 @@ Create private `REPAIR_PINS` with these SHA-256 fields using the recorded custod
 | `additional_review_a` | Independently returned first 46-row review |
 | `additional_review_b` | Independently returned second 46-row review |
 
-The original ordinary client, binder, base and tokenizer pins are embedded from #4340. `PRIOR_4340_PACKET` is its restored archive root. `PRIOR_VALIDATION_CODE` must include the small patch.
+The original ordinary client, binder, base and tokenizer pins are embedded from #4340. `PRIOR_4340_PACKET` is its restored archive root. Use the committed #4340 validation code at the #4341 registration revision for `PRIOR_VALIDATION_CODE`.
 
 ```bash
 bash "$REPAIR/qualify.sh" "$EXTRACTION" "$PRIOR_4340_PACKET" "$NEW_REVIEW_A" \

@@ -37,7 +37,8 @@ verify_prior_selection() {
 verify_prior_semantic() {
     local prior=$1 manifest=$1/selected-semantic/SEMANTIC.sha256
     pin "$(member_pin "$prior/EXTRACTION.sha256" selected-semantic/SEMANTIC.sha256)" "$manifest"
-    pin 2a3baa08fe9b692e22c6b153b949e8b40f0c3d0a251f2df547743744ef9ee3d3 "$prior/selected-semantic/source.jsonl"
+    pin "$(member_pin "$manifest" ./source.jsonl)" "$prior/selected-semantic/source.jsonl"
+    pin 2a3baa08fe9b692e22c6b153b949e8b40f0c3d0a251f2df547743744ef9ee3d3 "$prior/selected-semantic/rows.jsonl"
     pin "$(member_pin "$manifest" ./rows.jsonl)" "$prior/selected-semantic/rows.jsonl"
 }
 
