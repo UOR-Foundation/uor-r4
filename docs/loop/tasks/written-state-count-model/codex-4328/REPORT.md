@@ -44,6 +44,8 @@ The remaining four verified boundaries included a command to stop after the Nort
 
 The native writer and model words stayed frozen. The served raw prompts were retokenized independently and graded against the actual commits. The ordinary control compared every traced and uninstrumented output. The supplied-address verifier replayed the full first two ordinary authenticated writer events. The focused occurrence tests passed 3/3 on Wick with a compatibility correction to an existing unrelated test import in the isolated test build. The untouched checkout's test-target build hit that pre-existing import error. Production binaries were built without that correction. [Runtime source and finite-test receipts](runtime/README.md) · [Reproduction and archive verification](RESTORE.md)
 
+The revision-pinned archive was downloaded afresh. All 432 ordinary grades, all 144 conditional grades and all 48 native control rows reproduced. The cold sample reran 72 ordinary and 12 conditional raw-text requests and matched the archived outputs. Wick executed the primary 876 client invocations in 422 seconds; that includes repeated process starts and artifact loading. [Runtime receipt](evidence/runtime-receipt.json) · [Cold replay manifest](evidence/control-readback.sha256)
+
 ## Skills used
 
 The native-space-cycle protocol bound the original token addresses, integer reader and writer events, and serialized weights to the self-fed client trajectory. This was frozen integer serving on Wick. No model fit or GPU rental ran.
