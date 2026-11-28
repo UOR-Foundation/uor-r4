@@ -12,6 +12,8 @@ use std::fmt;
 pub mod butterfly_rotor;
 #[cfg(feature = "butterfly-research")]
 pub mod butterfly_rotor_v3;
+#[cfg(feature = "butterfly-research")]
+pub mod butterfly_rotor_v4;
 pub mod contract;
 pub mod read;
 pub mod read_dump;
