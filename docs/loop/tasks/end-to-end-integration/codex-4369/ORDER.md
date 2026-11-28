@@ -1,5 +1,7 @@
 # Inject a paired opening derivative into the native update
 
+Lab: codex. Item: [end-to-end-integration](../../../../roadmap/items/end-to-end-integration.md).
+
 [codex] M2 #2030 and #4064. At unchanged deployed writer and optimizer, test the reciprocal coarse-score derivative on two documents with opposite source groups. Compare with the existing strongest-rival #4364 training branch with the pair gain zero. Fix the group and fine rival terms in both arms. D is (score of a minus b on A) plus (score of b minus a on B). Below the registered margin, add negative gain to each own group and positive gain to each partner group. Include both global coarse and ordinary token elections separately. No full-answer success follows from a larger D.
 
 [codex] Qualify the instrument on finite fixtures first, separately from authentic training. Exercise the compiled arithmetic and actual training launch, including a same-checkpoint prepass, exactly one verified supervised opening per document, a deliberately wrong score, wrong address, epoch and row, saturated sums, inactive hinge and zero gain. Verify complete gradient, optimizer moments and checkpoint under zero gain, live signed gradients and a directional reloaded score under a planted active condition. A failed witness must refuse before AdamW and discard the attempt. Seal source, tools and inputs; require a non-author FIT and separate launch decision before GPU qualification. No reserved sources or agent-generated labels enter training or grading.
