@@ -33,9 +33,15 @@ The authored fresh sources all ended before a period. We therefore ran a supplem
 
 A checker built against the unmodified #4335 source independently reconstructed every ordinary proposal and its full writer event on the emitted prefix. This covered 115 traced intervention sessions and 1,680 decode steps. On 690 steps the intervention changed the ordinary ID. There were 658 observable successor steps after those changed commits. Replacing just the last emitted ID with its pre-intervention ordinary proposal changed the next read code on 637/658, the recurrent code on 637/658 and the ordinary token proposal on 571/658. Self-feeding changes native state even on this frozen checkpoint. Whether that state selects the user's requested action is a separate measured failure above. [Independent replay](replay/README.md) · [Counts](evidence/self-feed.json)
 
+### One human question requiring two sources
+
+The TRAIN supply audit found one DROP question whose entire passage, two disjoint original spans and space-separated answer in annotation order fit this client exactly. On that question the ordinary checkpoint first missed at offset 0, emitting 395 instead of 799. With a verified first span it copied addresses 32–35, then emitted 315 instead of the second span's opening ID 301 at offset 4. Supplying continuation copied addresses 46–51 and produced the full ten-ID answer followed by EOS. Supplying stop instead emitted EOS at offset 4. This is one TRAIN feasibility control. DROP's multi-span grader accepts unordered answer sets, and this question has no matched natural stop twin in the eligible supply. [Eligibility, source attribution and replay](supply/drop/README.md) · [Four ordinary-client runs](supply/drop/writer.json)
+
 ## Checks run at the head
 
 On Wick, six focused Rust tests and all 17 existing tests in the D11 module's test group passed at the pinned product revision. The panel tool regenerated the same sealed grade from all 238 client records. The historical, current-base and modified authenticated clients agreed on all 27 ordinary prompts for each comparison, and their stock records agreed on the nine stock anchors. Trace-on and trace-off emissions agreed on all nine native anchors and six supplied-choice anchors. The self-feed checker rejected a forged ordinary proposal at offset 1 even with the final emitted sequence intact. The raw fixtures and records, hashes and source-recovery procedure are in private custody. [Restore and replay](RESTORE.md) · [Aggregate comparisons](evidence/panel.json)
+
+A separate API review found that the library constructor also accepted a protocol-2 opening made with a different tokenizer. The pinned CLI already checked its tokenizer against the artifact. The library now checks the same canonical tokenizer identity that defines the integer stop IDs. Seven focused tests passed, including rejection of an alternate tokenizer whose EOS is 3. The four DROP client records matched byte for byte before and after this guard.
 
 ## Skills used
 
