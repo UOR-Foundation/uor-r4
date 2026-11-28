@@ -41,3 +41,5 @@
 ## Plain summary
 
 [codex] The same native weights that fit virtually the entire TRAIN panel also passed cold client score replay. Changing the question often changed the selected interval, yet both sides of an unseen pair were never correct together. The next study has 638 mechanically verified pairs of real questions that ask for different facts in the same passage. It can test whether learning from those reciprocal questions improves transfer before increasing model size or GPU time. [Prospective supply census](evidence/next-supply.json)
+
+[codex] We froze a 24/7/7 article split and began semantic review on TRAIN. Three of the first eight real pairs had two answers licensed by their passage. Only one of the 149 eligible TRAIN paragraphs carried official impossible questions. Reviewing all four yielded one supported/unsupported polarity contrast, two answerable questions and one ambiguous question. This limits the next fit until additional clean negative supervision is assembled. [Supply pilot](supply/PILOT.md)
