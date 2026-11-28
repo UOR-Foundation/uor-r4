@@ -19,6 +19,10 @@ p1-count-serving = ["serving-wasm", "dep:uor-r4-count-runtime"]
 # Carry the discrete crate's saved question reader (conjunction rows) in a D11
 # artifact and answer from it with the reader's own source (claude-443).
 reader-serving = ["serving-wasm", "dep:uor-r4-reader-runtime"]
+chat-client = []
+# Opt-in cold research replay. The reference step allocates and has no M4 runtime qualification.
+butterfly-v3-client = ["chat-client", "dep:uor-r4-tokenizer", "uor-r4-native-vector/butterfly-research"]
+p4-only-client = ["chat-client", "dep:uor-r4-tokenizer", "dep:uor-r4-count-runtime"]
 # Read-only replay for the frozen post-period experiment.
 postperiod-diagnostic = []
 # Cold replay of the two frozen source-choice releases.
@@ -30,6 +34,7 @@ release-factorial-diagnostic = []
 # the worker pool is a native-only path, cfg'd out there (steps are
 # single-threaded; the integers do not depend on threading).
 serving-wasm = [
+    "chat-client",
     "dep:wasm-bindgen",
     "dep:uor-r4-tokenizer",
     "dep:rayon",
@@ -76,8 +81,8 @@ required-features = ["reader-serving"]
 
 [[bin]]
 name = "uor-chat"
-path = "src/bin/uor-chat.rs"
-required-features = ["serving-wasm"]
+path = "src/bin/uor-chat-entry.rs"
+required-features = ["chat-client"]
 
 [[bin]]
 name = "uor-r4-integer"
