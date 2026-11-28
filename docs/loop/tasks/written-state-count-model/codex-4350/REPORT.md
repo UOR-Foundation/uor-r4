@@ -6,7 +6,7 @@ Lab: codex. [Order](ORDER.md) · [Registration](REGISTRATION.md) · [Replay and 
 
 [codex] References #4063. The fixed writer finished **0/23** over-width gold intervals. Twenty-two reached the eight-token cap and one met a source delimiter first. The variable endpoint finished **21/23**. The two failures had 11- and 12-token targets, with copy delimiters after 2 and 11 emitted IDs respectively. Neither triggered supplied STOP. [Aggregate](evidence/aggregate.json)
 
-[codex] A structurally legal endpoint supplied in both authority and claim can still be wrong for the question. In the finite control, an authority changed to include one extra source ID made the cursor emit that thirteenth ID and hand off there. When the original authority stayed fixed, the same overshooting claim was rejected before copy. A learned source selector must determine the requested address and endpoint independently.
+[codex] A structurally legal endpoint supplied in both authority and claim can still be wrong for the question. In the finite control, an authority changed to include one extra source ID made the cursor emit that thirteenth ID and hand off there. When the original authority stayed fixed, the same overshooting claim was rejected before copy. The positive replays supply the registered gold span to both roles. Only the disagreement controls vary the claim against fixed authority. A learned source selector must determine the requested address and endpoint independently.
 
 ## What changed
 

@@ -32,3 +32,17 @@ cargo test --locked -p uor-r4-integer --features serving-wasm --lib exact_copy
 cargo check --locked -p uor-r4-integer --features serving-wasm --lib --target wasm32-unknown-unknown
 uor-harness check --only harness.native_space_contract
 ```
+
+The new raw endpoint trace, aggregate and their manifest are also sealed in the same private dataset as the original inputs. The compressed packet is 10,566 bytes. A forced download at the immutable revision, followed by extraction on Wick, verified both internal hashes and reproduced the original files byte for byte.
+
+```bash
+repo=caseyallard/uor-r4-store
+rev=d3bf989e7cab969ce6b31d286edcba3f7c6c37c7
+member=results/codex/20261128-native-lexical-endpoint/verified-endpoints.tar.zst
+umask 077
+hf download "$repo" "$member" --repo-type dataset --revision "$rev" --force-download --local-dir "$out/download"
+printf '%s  %s\n' 0939f03ce9c208830812f54e80cd2b3eb9a22a41bc315cbcf27303207ca3339e "$out/download/$member" | sha256sum -c -
+mkdir "$out/endpoint-restored"
+tar --zstd -xf "$out/download/$member" -C "$out/endpoint-restored"
+(cd "$out/endpoint-restored" && sha256sum -c OUTPUTS.sha256)
+```
