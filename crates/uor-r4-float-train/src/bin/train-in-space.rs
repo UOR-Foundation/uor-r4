@@ -1211,6 +1211,7 @@ fn main() -> Result<()> {
             "--train-split" => split_dir = Some(PathBuf::from(&value)),
             "--train-sha256" => split_tokens = Some(value.clone()),
             "--train-mask-sha256" => split_mask = Some(value.clone()),
+            "--lr-cosine" => config.lr_cosine = switch(&value)?,
             "--lr" | "--lr-end" | "--decay-mult" => {
                 let v: f64 = value
                     .parse()
