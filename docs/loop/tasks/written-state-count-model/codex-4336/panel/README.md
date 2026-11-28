@@ -95,3 +95,26 @@ diagnostic supplies a different release condition after its own source commits.
 
 See [aggregate evidence](../evidence/panel.json) for the full action and length
 breakdown, wrong-token counts and replay checks.
+
+## Replay the guarded client
+
+The library guard checks the tokenizer's content identifier before using the
+fixed delimiter and EOS IDs. The captured CLI checks the tokenizer file digest
+against the artifact. Use the recorded guarded executable on Wick after the
+cold restore and choose fresh private directories for `GUARD_PANEL` and
+`GUARD_TRANSFER`. The panel and transfer manifests cover deterministic
+outputs. The new panel's `inputs.json` records the guarded executable digest
+separately. [Replay receipt](../evidence/guard-replay.json)
+
+```sh
+GUARDED="$RUNS/20261127-codex-semantic-span/guard-target/release/uor-chat"
+guard_sha=$(jq -er .guarded_client_sha256 "$UNIT/evidence/guard-replay.json")
+printf '%s  %s\n' "$guard_sha" "$GUARDED" | sha256sum --strict -c -
+"$RESTORE/target-panel/release/span-panel" run "$CORE/tools/tokenizer.json" \
+    "$RESTORE/panel" "$CORE/tools/uor-chat" "$RESTORE/target-base/release/uor-chat" \
+    "$GUARDED" "$BALANCED" "$GUARD_PANEL"
+(cd "$GUARD_PANEL" && sha256sum --strict -c "$RESTORE/payload/REPLAY.sha256")
+bash "$UNIT/transfer/run.sh" "$RUNS" "$GUARDED" "$GUARD_TRANSFER"
+cmp "$RESTORE/payload/transfer/SHA256SUMS" "$GUARD_TRANSFER/SHA256SUMS"
+(cd "$GUARD_TRANSFER" && sha256sum --strict -c "$RESTORE/payload/transfer/SHA256SUMS")
+```
