@@ -2682,6 +2682,27 @@ fn termination_site(
     }
 }
 
+#[derive(serde::Serialize)]
+struct SpanReleaseTrace {
+    #[serde(flatten)]
+    step: native_span_release::Step,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    commit_phase: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    final_committed_id: Option<u32>,
+}
+
+impl SpanReleaseTrace {
+    fn new(step: native_span_release::Step, committed_id: u32) -> Self {
+        let superseded = step.committed_id != committed_id;
+        Self {
+            step,
+            commit_phase: superseded.then_some("before_ordinary_termination"),
+            final_committed_id: superseded.then_some(committed_id),
+        }
+    }
+}
+
 #[cfg(test)]
 #[test]
 fn ordinary_termination_keeps_explicit_control_and_copy_sites() {
@@ -2718,6 +2739,46 @@ fn ordinary_termination_keeps_explicit_control_and_copy_sites() {
         serde_json::from_str::<OrdinaryTerminationPrefix>(r#"{"prefix":[0,1],"target":1}"#)
             .is_err()
     );
+}
+
+#[cfg(test)]
+#[test]
+fn ordinary_termination_trace_preserves_the_span_stage_and_reports_final_eos() -> Result<()> {
+    use native_span_release::{Action, Commit, Event, Phase, Step};
+
+    let span = Step {
+        phase: Some(Phase::First),
+        event: Event::VerifiedEnd,
+        second_event: None,
+        source_pos: None,
+        source_id: None,
+        ordinary_id: 7,
+        committed_id: 7,
+        commit: Commit::Ordinary,
+        action: Some(Action::Native),
+        start: Some(4),
+        cursor: Some(6),
+        end: Some(6),
+        prompt_end: 15,
+    };
+    let original = serde_json::to_value(&span)?;
+    let mut expected = original.clone();
+    expected["commit_phase"] = "before_ordinary_termination".into();
+    expected["final_committed_id"] = native_copy::EOS.into();
+    let unchanged = Step {
+        committed_id: native_copy::EOS,
+        ..span
+    };
+    let unchanged_json = serde_json::to_value(&unchanged)?;
+    assert_eq!(
+        serde_json::to_value(SpanReleaseTrace::new(span, native_copy::EOS))?,
+        expected
+    );
+    assert_eq!(
+        serde_json::to_value(SpanReleaseTrace::new(unchanged, native_copy::EOS))?,
+        unchanged_json
+    );
+    Ok(())
 }
 
 fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
@@ -3216,8 +3277,10 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
                 }
                 Ok(span_step)
             })?;
-            if let Some(step) = span_step.filter(|_| cli.native_occurrence_trace || use_interval) {
-                span_release_steps.push(step);
+            if let Some(step) =
+                span_step.filter(|_| cli.native_occurrence_trace || use_interval || use_termination)
+            {
+                span_release_steps.push(SpanReleaseTrace::new(step, event.committed_id));
             }
             let committed_id = event.committed_id;
             occurrence_event = Some(event);
@@ -3363,7 +3426,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         record["decoding"] = native_span_release::SCHEMA.into();
         record["verified_span_release"] = serde_json::json!({
             "schema": native_span_release::SCHEMA,
-            "trace": cli.native_occurrence_trace,
+            "trace": cli.native_occurrence_trace || use_termination,
             "steps": span_release_steps,
         });
     }
@@ -3383,7 +3446,7 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
         let leading_space_reached = interval_leading_space
             .then(|| span_release_steps.first())
             .flatten()
-            .map(|step| step.event == native_span_release::Event::NativeSpace);
+            .map(|trace| trace.step.event == native_span_release::Event::NativeSpace);
         record["native_interval"] = serde_json::json!({
             "identity": interval,
             "selection": interval_selection,
