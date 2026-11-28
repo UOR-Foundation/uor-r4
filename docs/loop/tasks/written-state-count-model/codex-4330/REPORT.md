@@ -1,8 +1,14 @@
 # The question change disappears before the source score
 
-## What failed
+## What did not work
 
 Retain the balanced checkpoint. All three artifacts scored zero strict immediate pairs on TRAIN, article reserve and published DEV. A strict pair requires the correct original address for the supported question and NoRead for the other question on the very same passage. The fitted reader also lost all four previously passing same-ID address cases. The writer, tokenizer and base model were held fixed. This unit rules out the tested feature representation and margin configuration as an upgrade.
+
+## What changed
+
+The expanded arms use every eligible original token in the actual current user turn and its final 32 tokens as the query. One keeps the original geometric weights, and one fits them against positive addresses and NoRead. Packing adds the same small reader envelope to the balanced artifact.
+
+## Measurements
 
 | Immediate question pairs | Original framed | Whole turn, frozen | Whole turn, fitted |
 |---|---:|---:|---:|
@@ -29,3 +35,19 @@ The natural baseline used published SQuAD annotations and mechanically verified 
 ## Training, parity and cost
 
 Each four-epoch fit used the same 468 original prefixes (258 positive, 210 NoRead). It changed 228/513 signed i16 words. The two fresh fits returned the same bytes, with SHA-256 64465acceb876799cf1ebe06c36029c87f6f31863f37ead21fd07cf41aa439d0. AOT CUDA and the restored ordinary Rust reader agreed on all 3,258 arm/case decisions, all 214,776 candidates and all 3,436,416 feature indices. The finite fixture demonstrated actual post-update selection, abstention on ties, and selection of a later original address sharing a token ID. One Vast RTX 4090 cost $0.869/hour at the quoted rate; about seven minutes from provision request to deletion gives an estimated $0.10 compute charge. The provider invoice was not measured. Training and scientific device scoring ran on the rental. Wick ran build, restore and ordinary integer client work alongside its existing GPU job. [FIT](FIT.md) · [Device fit](evidence/fit.json) · [Parity](evidence/parity.json) · [Cold restoration](RESTORE.md)
+
+## Checks run at the head
+
+The GPU fixture, repeated fit, reversed evaluation order, full CUDA–Rust candidate replay and cold D11 reconstruction passed. The product tests compared legacy balanced traces, authenticated initial copy, native fallback, true user-role bounds and two subsequent self-fed steps. The focused occurrence unit tests used the existing stack-test import correction only in a disposable Wick test checkout. The delivered product executable was built from the unmodified production source at its recorded pin.
+
+## Skills used
+
+The native-space-cycle protocol supplied the typed-state, serialization and train/serve replay checks.
+
+## Still open
+
+The test leaves question-to-occurrence interaction, generation after the opening, useful free conversation and browser qualification open. The [next experiment](PICKUP.md) specifies a finite representability test, fresh semantic supervision and a matched fixed-question control.
+
+## Plain summary
+
+The fit changed actual deployed weights but gave the same score to the same passage address under every controlled support reversal. The retained checkpoint is the original balanced one.
