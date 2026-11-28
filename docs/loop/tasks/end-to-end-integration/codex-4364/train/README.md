@@ -5,7 +5,7 @@ This crate extends the #4361 native integer training path using the source-pinne
 Run the preparation from the repository root on the approved build host with nvcc available. The build uses Rust 1.97.1 and sm_89 CUDA machine code. The owner-approved preparation used CUDA 13.1 for the new cubin. Match the registered architecture and audit the exact locally built cubin with the #4361 opcode scanner before any dispatch.
 
 ```sh
-task=docs/loop/tasks/end-to-end-integration/codex-opposed-opening-update/train
+task=docs/loop/tasks/end-to-end-integration/codex-4364/train
 target_dir="$PWD/local/codex/opposed-opening/target"
 CARGO_TARGET_DIR="$target_dir" cargo build --locked --release --features cuda --manifest-path "$task/Cargo.toml"
 checker="$target_dir/release/grounded-opposed-opening-update"

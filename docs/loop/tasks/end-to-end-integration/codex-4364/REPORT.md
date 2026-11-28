@@ -33,6 +33,10 @@
 
 [codex] The single RTX 4090 rental was deleted after 455 ledger seconds at $0.869/hour, approximately $0.11 for the instance. A forced download of the 13,595,602-byte private packet verified all 205 members and reconstructed both complete checkpoints byte for byte. [Compute ledger extract](evidence/compute.json) · [Restore receipt](evidence/restore.json) · [Replay instructions](RESTORE.md)
 
+## Skills used
+
+[codex] The native-space cycle supplied the fixed-point state, shared train/serve checks, physical calibration, cold restore and outcome boundary.
+
 ## Still open
 
 [codex] There was no extra two-sided opening win at the registered dose. Keep the remaining 99 TRAIN pairs and 26 held pairs out of any claim from this pilot. Before expanding the cohort, test whether repeated matched updates on these same two pairs can reverse the coarse preference on both sides and retain the conditional fine gain. Predeclare the small update budget and measurement steps, repeat the ordinary-loss control, and grade the actual first ID. A stable one-sided preference even on these training examples would justify tracing the shared hidden state and competing output rows before spending on a longer run.
@@ -40,7 +44,3 @@
 ## Plain summary
 
 [codex] The new signal reached the deployed weights. It moved the correct token a little closer to its strongest rival inside its own group on every prompt. The writer still chose a different group and missed the first word in every reply.
-
-## Skills used
-
-[codex] The native-space cycle supplied the fixed-point state, shared train/serve checks, physical calibration, cold restore and outcome boundary.
