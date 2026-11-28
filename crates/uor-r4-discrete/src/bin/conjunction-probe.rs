@@ -2746,8 +2746,10 @@ fn reader_gpu_routed(args: &[String]) -> Result<(), String> {
         // No kept form meets the prompt on either side: the routed read
         // leaves the reply unread on both. The steps of the ladder alone
         // are not compared here; `reader-gpu` compares them.
-        let (_, under_form) = reader.asked.reply(&reader.ladder, read, limit);
-        let no_form = seen.status == device::STATUS_NO_FORM && !under_form;
+        let no_form = seen.status == device::STATUS_NO_FORM && {
+            let (_, under_form) = reader.asked.reply(&reader.ladder, read, limit);
+            !under_form
+        };
         formless += u64::from(no_form);
         let differs = [
             *way != gpu.ways[index],
