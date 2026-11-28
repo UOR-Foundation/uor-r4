@@ -52,6 +52,8 @@ All 376 fitted CUDA boundary scores and committed IDs matched actual cold client
 
 The post-fit trace audit found a span-step diagnostic that retained its tentative ID after EOS promotion. The corrected executable reports both the span proposal and the final commit. An invented supplied-source reply copied original token 1044, then the span proposed 316 while the learned gate committed EOS ID 1. The corrected client reproduced every frozen feature row and eight complete ordinary outputs across all four learned states byte for byte. All four D11s also rebuilt byte-identically from a single 7,568-byte compressed weights-and-bindings archive plus the shared base. [Composition evidence](evidence/composition.json) · [Restore and replay](RESTORE.md)
 
+The exact-head review also detected a compatibility defect outside the registered text panel. On an original prefix where the base raw parity interface emitted `[1,73,1010]` through a three-ID cap, the first packaged Off/trace implementation stopped at `[1]`. The corrected interface preserves all three raw IDs with the gate disabled or trace-only. When EOS merely occupies the final slot of a one-ID raw request it correctly reports a length cap. Opted-in generic mode and ordinary text generation still close on EOS. The main study's raw boundary panels each requested one ID and graded that ID and state; its self-fed panels used text. [Cold regression](trial/raw-parity.sh)
+
 ## Skills used
 
 [codex] The native-space cycle guided the device update, signed-state packaging, cold integer replay and ordinary committed-ID checks.

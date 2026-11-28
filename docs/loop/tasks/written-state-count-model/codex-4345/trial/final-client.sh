@@ -7,7 +7,7 @@ out=${2:?fresh output}
 mkdir -m 700 "$out"
 cd "$out"
 old=$r/client/bin-final/uor-chat
-new=$r/client/bin-composition/uor-chat
+new=$(realpath "${3:-$r/client/bin-composition/uor-chat}")
 stage=$r/client/stage-v1
 fit=$r/fit-v1
 base=$(dirname "$r")/20261127-codex-period-margin/cold-v1/balanced/artifact.d11
