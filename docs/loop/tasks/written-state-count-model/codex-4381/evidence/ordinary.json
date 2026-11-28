@@ -1,0 +1,166 @@
+{
+  "scope": "released human TRAIN pairs included in fitted exposure",
+  "cap": 128,
+  "eos": [
+    1,
+    1
+  ],
+  "deployed_bytes": 30535687,
+  "deployed_bytes_delta": 0,
+  "native_baseline": {
+    "all_suffix_order_distribution": {},
+    "both_exact_through_eos": 0,
+    "both_openings_correct": 0,
+    "different_openings": 29,
+    "different_trajectories": 87,
+    "emitted_ids": 20597,
+    "exact_response_bytes": 0,
+    "exact_through_eos": 0,
+    "first_error_position_distribution": {
+      "0": 165,
+      "1": 13
+    },
+    "first_error_type_distribution": {
+      "wrong_id": 178
+    },
+    "first_id_correct": 13,
+    "first_suffix_order_distribution": {},
+    "one_opening_correct": 13,
+    "opening_id_distribution": {
+      "287": 127,
+      "318": 12,
+      "340": 3,
+      "598": 33,
+      "955": 3
+    },
+    "pairs": 89,
+    "prefix_ids": 171995,
+    "replies": 178,
+    "stop_distribution": {
+      "cap": 151,
+      "eos": 27
+    }
+  },
+  "native_reciprocal": {
+    "all_suffix_order_distribution": {},
+    "both_exact_through_eos": 0,
+    "both_openings_correct": 0,
+    "different_openings": 48,
+    "different_trajectories": 85,
+    "emitted_ids": 20645,
+    "exact_response_bytes": 0,
+    "exact_through_eos": 0,
+    "first_error_position_distribution": {
+      "0": 170,
+      "1": 8
+    },
+    "first_error_type_distribution": {
+      "wrong_id": 178
+    },
+    "first_id_correct": 8,
+    "first_suffix_order_distribution": {},
+    "one_opening_correct": 8,
+    "opening_id_distribution": {
+      "287": 90,
+      "318": 7,
+      "340": 1,
+      "598": 76,
+      "955": 4
+    },
+    "pairs": 89,
+    "prefix_ids": 171995,
+    "replies": 178,
+    "stop_distribution": {
+      "cap": 154,
+      "eos": 24
+    }
+  },
+  "count": {
+    "all_suffix_order_distribution": {
+      "16": 2156,
+      "2": 892,
+      "24": 1570,
+      "32": 5136,
+      "4": 2970,
+      "64": 5768,
+      "8": 4292
+    },
+    "both_exact_through_eos": 0,
+    "both_openings_correct": 0,
+    "different_openings": 0,
+    "different_trajectories": 0,
+    "emitted_ids": 22784,
+    "exact_response_bytes": 0,
+    "exact_through_eos": 0,
+    "first_error_position_distribution": {
+      "0": 156,
+      "1": 22
+    },
+    "first_error_type_distribution": {
+      "wrong_id": 178
+    },
+    "first_id_correct": 22,
+    "first_suffix_order_distribution": {
+      "24": 146,
+      "4": 26,
+      "8": 6
+    },
+    "one_opening_correct": 22,
+    "opening_id_distribution": {
+      "1336": 2,
+      "223": 28,
+      "2562": 2,
+      "955": 146
+    },
+    "pairs": 89,
+    "prefix_ids": 171995,
+    "replies": 178,
+    "stop_distribution": {
+      "cap": 178
+    }
+  },
+  "baseline_to_count": {
+    "both_pair_exact_through_eos": {
+      "neither": 89
+    },
+    "both_pair_openings": {
+      "neither": 89
+    },
+    "first_wrong_position": {
+      "earlier": 13,
+      "later": 22,
+      "same": 143
+    },
+    "opening": {
+      "baseline_only": 13,
+      "fitted_only": 22,
+      "neither": 143
+    }
+  },
+  "reciprocal_to_count": {
+    "both_pair_exact_through_eos": {
+      "neither": 89
+    },
+    "both_pair_openings": {
+      "neither": 89
+    },
+    "first_wrong_position": {
+      "earlier": 8,
+      "later": 22,
+      "same": 148
+    },
+    "opening": {
+      "baseline_only": 8,
+      "fitted_only": 22,
+      "neither": 148
+    }
+  },
+  "count_client_timing": {
+    "cold_reader_process_sum": 5733447405,
+    "gpu_reader_process_sum": 68620785786,
+    "numeric_reader_process_sum": 2562852117,
+    "ordinary_binding_sum": 5018980757,
+    "ordinary_decode_sum": 19120854,
+    "ordinary_prefill_sum": 77218543
+  }
+}

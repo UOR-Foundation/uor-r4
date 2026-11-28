@@ -1,0 +1,80 @@
+{
+  "lab": "codex",
+  "unit": 4381,
+  "repository": "caseyallard/uor-r4-store",
+  "repository_type": "dataset",
+  "repository_private": true,
+  "path": "results/codex/20261128-4381-full-count-fit/full-count-fit.tar.zst",
+  "revision": "ef4496143091d58ed10a48fca1d18811038f9c40",
+  "bytes": 10897200,
+  "sha256": "4ca2cf3dfd4155e4331f996c1df225cc43f2957c7ac4703eb73a1c2170da86b9",
+  "manifest_sha256": "313e7b0f042b7e25fce0ca74f96539bf04346044db6e53d5cf03e81d4ba11523",
+  "members": 6889,
+  "fit_manifest_sha256": "50bb4d3e4589371054abe2e28c23498449278fa4155943fd79a2b3d0eca93145",
+  "evaluation_manifest_sha256": "6ed3984661d9b8ddf56e2b75b44c10b8e048dff6fef06a0650cc7b43839f7088",
+  "source_manifest_sha256": "b04bd721af21df5397fd450aa3aa99b40bb0bd12f2e5a2873a820140fd494f96",
+  "timing_manifest_sha256": "304e6ce1fbf8df2b87373f71d9653ee8290b25ec42d8f290e2af9e63d19d0e94",
+  "footprint_sha256": "cedb99a54ea8bca6f2ace9ce3047b2de6c4eaf6b3d569b5588628b60ce608fdf",
+  "footprint": [
+    {
+      "scope": "raw_fit",
+      "regular_file_logical_bytes": 51427027009,
+      "allocated_bytes": 16689987072
+    },
+    {
+      "scope": "raw_shards",
+      "regular_file_logical_bytes": 29310439084,
+      "allocated_bytes": 7855733248
+    },
+    {
+      "scope": "raw_global",
+      "regular_file_logical_bytes": 22073616689,
+      "allocated_bytes": 8821178880
+    },
+    {
+      "scope": "raw_train_input",
+      "regular_file_logical_bytes": 403749466,
+      "allocated_bytes": 124686336
+    },
+    {
+      "scope": "fresh_evaluation",
+      "regular_file_logical_bytes": 8324917,
+      "allocated_bytes": 15219200
+    },
+    {
+      "scope": "retention_attribution",
+      "regular_file_logical_bytes": 696096,
+      "allocated_bytes": 248320
+    },
+    {
+      "scope": "first_divergence",
+      "regular_file_logical_bytes": 695964,
+      "allocated_bytes": 248320
+    },
+    {
+      "scope": "portable_timing",
+      "regular_file_logical_bytes": 31670,
+      "allocated_bytes": 51712
+    },
+    {
+      "scope": "compact_payload_before_footprint_and_seal",
+      "regular_file_logical_bytes": 54212209,
+      "allocated_bytes": 14981632
+    }
+  ],
+  "wick": {
+    "snapshot": "plexpool/uor-r4-corpus@codex-4381-full-count-fit",
+    "guid": "12276148574755937725",
+    "hold": "codex-4381-custody",
+    "path": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/archives/codex-4381-full-count-fit/full-count-fit.tar.zst",
+    "fit": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/runs/20261128-codex-4381.S8wPvQz0/full-fit/fit",
+    "evaluation": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/runs/20261128-codex-4381.S8wPvQz0/eval",
+    "input": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/runs/20261128-codex-4381.S8wPvQz0/input",
+    "attribution": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/runs/20261128-codex-4381.S8wPvQz0/attribution",
+    "divergence": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/runs/20261128-codex-4381.S8wPvQz0/divergence",
+    "timing": "/mnt/plexpool/uor-r4-corpus/.zfs/snapshot/codex-4381-full-count-fit/runs/20261128-codex-4381.S8wPvQz0/timing-run-3",
+    "snapshot_readback": "PASS"
+  },
+  "private_revision_force_download_readback": "PASS",
+  "private_revision_matches_snapshot_bytes": true
+}

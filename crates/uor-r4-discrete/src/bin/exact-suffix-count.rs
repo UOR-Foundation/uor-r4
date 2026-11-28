@@ -11,18 +11,18 @@ use std::env;
 use std::fs::{self, File};
 use std::io::{self, BufRead, BufReader, BufWriter, Write};
 
-const ORDERS: [usize; 9] = [0, 1, 2, 4, 8, 16, 24, 32, 64];
-const MAX_ORDER: usize = 64;
+#[path = "../exact_suffix_table.rs"]
+mod exact_suffix_table;
+
+#[cfg(test)]
+use exact_suffix_table::MAX_ORDER;
+use exact_suffix_table::{
+    ids, invalid, width, winner, History, Table, Winner, HEADER_BYTES, MAGIC, ORDERS,
+};
+
 // The qualified physical emitter uses a bounded finite fixture.
 const MAX_INPUT_ROWS: usize = 65_536;
-const MAGIC: &[u8; 8] = b"UORESC01";
-const HEADER_BYTES: usize = MAGIC.len() + 8 * ORDERS.len();
 type Result<T> = io::Result<T>;
-type Winner = (u16, u64);
-
-fn invalid(message: impl Into<String>) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidData, message.into())
-}
 
 fn decimal<T: std::str::FromStr>(value: &str) -> Result<T> {
     if value.is_empty() || !value.bytes().all(|byte| byte.is_ascii_digit()) {
@@ -46,33 +46,6 @@ fn bit(value: &str) -> Result<bool> {
         "0" => Ok(false),
         "1" => Ok(true),
         _ => Err(invalid("expected 0 or 1")),
-    }
-}
-
-struct History {
-    ids: [u16; MAX_ORDER],
-    len: usize,
-}
-
-impl History {
-    fn new() -> Self {
-        Self {
-            ids: [0; MAX_ORDER],
-            len: 0,
-        }
-    }
-
-    fn push(&mut self, id: u16) {
-        if self.len == MAX_ORDER {
-            self.ids.copy_within(1.., 0);
-            self.len -= 1;
-        }
-        self.ids[self.len] = id;
-        self.len += 1;
-    }
-
-    fn suffix(&self, order: usize) -> &[u16] {
-        &self.ids[self.len - order..self.len]
     }
 }
 
@@ -140,10 +113,6 @@ fn collect(rows: impl BufRead, events: impl BufRead) -> Result<[Candidates; ORDE
     Ok(counts)
 }
 
-const fn width(order: usize) -> usize {
-    2 * order + 10
-}
-
 fn freeze(counts: [Candidates; ORDERS.len()], budget: usize) -> Result<Vec<u8>> {
     let mut remaining = budget
         .checked_sub(HEADER_BYTES)
@@ -205,104 +174,7 @@ fn freeze(counts: [Candidates; ORDERS.len()], budget: usize) -> Result<Vec<u8>> 
     Ok(bytes)
 }
 
-// These decoders only receive header fields or records whose bounds were
-// checked by Table::open. All record arithmetic is local to a validated tier.
-fn word(bytes: &[u8], at: usize) -> u16 {
-    u16::from_le_bytes([bytes[at], bytes[at + 1]])
-}
-
-fn number(bytes: &[u8], at: usize) -> u64 {
-    u64::from_le_bytes([
-        bytes[at],
-        bytes[at + 1],
-        bytes[at + 2],
-        bytes[at + 3],
-        bytes[at + 4],
-        bytes[at + 5],
-        bytes[at + 6],
-        bytes[at + 7],
-    ])
-}
-
-fn ids(key: &[u8]) -> impl Iterator<Item = u16> + '_ {
-    key.chunks_exact(2).map(|bytes| word(bytes, 0))
-}
-
-fn winner(record: &[u8], order: usize) -> Winner {
-    (word(record, 2 * order), number(record, 2 * order + 2))
-}
-
-struct Table<'a> {
-    tiers: [&'a [u8]; ORDERS.len()],
-}
-
-impl<'a> Table<'a> {
-    fn open(bytes: &'a [u8]) -> Result<Self> {
-        if bytes.len() < HEADER_BYTES || !bytes.starts_with(MAGIC) {
-            return Err(invalid("invalid table header"));
-        }
-        let mut tiers = [&[][..]; ORDERS.len()];
-        let mut offset = HEADER_BYTES;
-        let zero_rows = number(bytes, MAGIC.len());
-        if zero_rows > 1 {
-            return Err(invalid("duplicate unconditional record"));
-        }
-        for (index, (&order, tier)) in ORDERS.iter().zip(&mut tiers).enumerate() {
-            let rows = usize::try_from(number(bytes, MAGIC.len() + 8 * index))
-                .map_err(|_| invalid("tier length out of range"))?;
-            if zero_rows == 0 && rows != 0 {
-                return Err(invalid("nonempty table lacks unconditional record"));
-            }
-            let end = rows
-                .checked_mul(width(order))
-                .and_then(|len| offset.checked_add(len))
-                .filter(|&end| end <= bytes.len())
-                .ok_or_else(|| invalid("truncated or oversized table tier"))?;
-            *tier = &bytes[offset..end];
-            let mut previous = None;
-            for record in tier.chunks_exact(width(order)) {
-                let key = &record[..2 * order];
-                if let Some(prior) = previous {
-                    if ids(prior).cmp(ids(key)).is_ge() {
-                        return Err(invalid("unsorted or duplicate table key"));
-                    }
-                }
-                let (_, support) = winner(record, order);
-                if support == 0 {
-                    return Err(invalid("zero winner count"));
-                }
-                previous = Some(key);
-            }
-            offset = end;
-        }
-        if offset != bytes.len() {
-            return Err(invalid("extra bytes after table tiers"));
-        }
-        Ok(Self { tiers })
-    }
-
-    fn lookup(&self, history: &History) -> Option<(usize, Winner)> {
-        for (&order, tier) in ORDERS.iter().zip(self.tiers).rev() {
-            if order > history.len {
-                continue;
-            }
-            let key = history.suffix(order);
-            let width = width(order);
-            let mut start = 0;
-            let mut end = tier.len() / width;
-            while start < end {
-                let middle = start + (end - start) / 2;
-                let record = &tier[middle * width..(middle + 1) * width];
-                match ids(&record[..2 * order]).cmp(key.iter().copied()) {
-                    std::cmp::Ordering::Less => start = middle + 1,
-                    std::cmp::Ordering::Greater => end = middle,
-                    std::cmp::Ordering::Equal => return Some((order, winner(record, order))),
-                }
-            }
-        }
-        None
-    }
-
+impl Table<'_> {
     fn read(&self, mut history: History, cap: usize, eos: u16, mut out: impl Write) -> Result<()> {
         for step in 0..cap {
             let Some((order, (id, count))) = self.lookup(&history) else {
@@ -359,13 +231,13 @@ fn run(args: &[String]) -> Result<()> {
             let history = prompt_history(prompt)?;
             let bytes = fs::read(artifact)?;
             let mut out = BufWriter::new(io::stdout().lock());
-            Table::open(&bytes)?.read(history, decimal(cap)?, decimal(eos)?, &mut out)?;
+            Table::open(&bytes, None)?.read(history, decimal(cap)?, decimal(eos)?, &mut out)?;
             out.flush()
         }
         [command, artifact] if command == "dump" => {
             let bytes = fs::read(artifact)?;
             let mut out = BufWriter::new(io::stdout().lock());
-            Table::open(&bytes)?.dump(&mut out)?;
+            Table::open(&bytes, None)?.dump(&mut out)?;
             out.flush()
         }
         _ => Err(invalid(
@@ -391,7 +263,7 @@ mod tests {
     #[test]
     fn mask_reset_tie_and_self_fed_eos() -> Result<()> {
         let bytes = freeze(collect(ROWS, EVENTS)?, 1024)?;
-        let table = Table::open(&bytes)?;
+        let table = Table::open(&bytes, None)?;
         let mut output = Vec::new();
         table.read(prompt_history("300,400")?, 2, 12, &mut output)?;
         assert_eq!(output, b"0\t2\t511\t1\n1\t2\t12\t1\nstop\teos\n");
@@ -433,7 +305,7 @@ mod tests {
         counts[8].insert(first.clone(), BTreeMap::from([(300, 2)]));
         counts[8].insert(second.clone(), BTreeMap::from([(400, 1)]));
         let bytes = freeze(counts, 366)?;
-        let table = Table::open(&bytes)?;
+        let table = Table::open(&bytes, None)?;
         assert_eq!(bytes.len(), 366);
         for (key, expected) in [(first, (300, 2)), (second, (400, 1))] {
             let mut history = History::new();
@@ -455,7 +327,7 @@ mod tests {
         let bytes = pack(104)?;
         assert_eq!(bytes.len(), 104);
         let mut output = Vec::new();
-        Table::open(&bytes)?.dump(&mut output)?;
+        Table::open(&bytes, None)?.dump(&mut output)?;
         assert_eq!(output, b"\t12\t1\n300,400\t511\t1\n");
         Ok(())
     }
@@ -464,23 +336,23 @@ mod tests {
     fn malformed_artifacts_fail_before_reading_and_empty_table_misses() -> Result<()> {
         let packed = freeze(collect(ROWS, EVENTS)?, 1024)?;
         for length in 0..packed.len() {
-            assert!(Table::open(&packed[..length]).is_err());
+            assert!(Table::open(&packed[..length], None).is_err());
         }
         let mut malformed = packed.clone();
         malformed[0] = 0;
-        assert!(Table::open(&malformed).is_err());
+        assert!(Table::open(&malformed, None).is_err());
         let mut malformed = packed.clone();
         malformed[82..90].fill(0);
-        assert!(Table::open(&malformed).is_err());
+        assert!(Table::open(&malformed, None).is_err());
         let mut malformed = packed.clone();
         malformed[102..104].copy_from_slice(&packed[90..92]);
-        assert!(Table::open(&malformed).is_err());
+        assert!(Table::open(&malformed, None).is_err());
         let mut malformed = packed;
         malformed.push(0);
-        assert!(Table::open(&malformed).is_err());
+        assert!(Table::open(&malformed, None).is_err());
 
         let empty = freeze(collect(&b"1\t1\t1\n"[..], &b""[..])?, 80)?;
-        let table = Table::open(&empty)?;
+        let table = Table::open(&empty, None)?;
         let mut output = Vec::new();
         table.read(prompt_history("")?, 1, 0, &mut output)?;
         assert_eq!(output, b"stop\tmiss\n");
@@ -503,7 +375,7 @@ mod tests {
 
         let budget = HEADER_BYTES + width(0) + 8 * width(MAX_ORDER);
         let bytes = freeze(counts, budget)?;
-        let table = Table::open(&bytes)?;
+        let table = Table::open(&bytes, None)?;
         assert_eq!(table.tiers[1].len() / width(1), 11);
         assert_eq!(table.tiers[8].len() / width(MAX_ORDER), 7);
         assert!(bytes.len() <= budget);
