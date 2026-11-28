@@ -12307,3 +12307,141 @@ Next, by outcome:
   reading above is wrong, and the place-2 trace of `vend` comes first.
 
 No milestone number changes.
+
+### Result (2026-11-28)
+
+Negatives first:
+- **`vend` won back none:** 0, 0 and 0 of 18 on the bar panels. Its count
+  equals `var`'s on all fifteen panels. Appending 315 to the 8 variety
+  home openings that end in another id does not move place 2. On the 54
+  lost rows, place 2 is not read from a place on 39 (9, 15 and 15).
+  `var`, traced the same way after the run, gives the same 9, 3 and 3. On
+  all 54 both readers leave the reference at place 3, led by a pointer
+  naming the id the reply gave. So the step as rows 177 to 179 named it
+  (every home opening ends in 315) is the arm that does nothing.
+- **Replies change off the bar with no count moving.** `vend`'s replies
+  differ from `var`'s on blind s (18 rows), third s (14), blind untold
+  (88) and third untold (84). `vpair`'s differ on blind s (18), third s
+  (37), third swapped (18) and both untold panels (88 each). Of these,
+  only third s moves a count (+1 for `vpair`). Which rows, and why, is not
+  read.
+- `vpair` is still 6, 2 and 2 short of `ctl` on the bar panels. Those are
+  `var`'s lost job rows, and `vpair` does not win them back (other wins
+  0). `v315` (row 180) did win them. Neither arm changes q or qs, where
+  `ctl` gives 76 and 16 on blind and third q against `var`'s 48 and 8.
+- **The arm narrows the variety.** Every `vpair` home opening ends in the
+  same two ids as the panels' home openings. On the s panels, 57 home rows
+  follow another id. No reader gets them: `ctl` too gives 199 on blind s.
+  So the s panels do not show whether `vpair` grounds the value or matches
+  the openings.
+- One draw, at seed 1, on development panels; no sealed panel was read.
+  The place-2 reading uses host traces at control place 3 (`copied[2]`,
+  `control_copied[2]`, rule 6's fields). `var`'s trace was added after the
+  run, host only. The plan's open disagreement is not read: `var`'s
+  control-place-2 trace names place 2 by the token on all 256 home rows,
+  yet `copied[2]` is 1 on 9 lost rows of `m2-reply512`.
+- Another lab's job shared the GPU for the whole run (9.2 GB at one
+  point). Reads waited 60 to 120 s at times, so the kernel times are not a
+  clean speed measure.
+
+The verdict by the sheet's bar: **`vpair` PASS; `vend` None.** `vend`'s
+cause: the change did not move place 2.
+
+| panel | `ctl` (`var1`) | `var` (read again) | `vend` | `vpair` |
+|---|---|---|---|---|
+| `m2-reply512` | 512 | 488 | 488 | 506 |
+| blind same | 512 | 512 | 512 | 512 |
+| blind s | 199 | 199 | 199 | 199 |
+| blind swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| blind q, qs | 76, 11 | 48, 7 | 48, 7 | 48, 7 |
+| blind stated | 512 | 512 | 512 | 512 |
+| third same | 512 | 492 | 492 | 510 |
+| third s | 382 | 390 | 390 | 391 |
+| third swapped, untold | 0, 0 | 0, 0 | 0, 0 | 0, 0 |
+| third q, qs | 16, 1 | 8, 1 | 8, 1 | 8, 1 |
+| third stated | 512 | 492 | 492 | 510 |
+
+| bar panel | L | `vend` won back, new losses, other wins | `vpair` won back, new losses, other wins | `vpair` count against its bar |
+|---|---|---|---|---|
+| `m2-reply512` | 18 | 0, 0, 0 | 18, 0, 0 | 506, at least 500 |
+| third same | 18 | 0, 0, 0 | 18, 0, 0 | 510, at least 504 |
+| third stated | 18 | 0, 0, 0 | 18, 0, 0 | 510, at least 504 |
+
+The 54 lost rows, from host slot traces at control place 3
+(`place23.jq`). Each count is per bar panel, out of 18:
+
+| reader | place 2 read from a place | first read slot at place 3 | rows exact |
+|---|---|---|---|
+| `var` | 9, 3, 3 | a pointer naming the id the reply gave (all 54) | 0 |
+| `vend` | 9, 3, 3 | a pointer naming the id the reply gave (all 54) | 0 |
+| `vpair` | 18, 18, 18 | `Next`, naming the wanted id (all 54) | 54 |
+
+- Rule 1 (valid run): met for both arms.
+- Rule 2 (control first): `var` read again gives `var1`'s reply ids on
+  all fifteen panels.
+- Rule 3 (cost): met by neither arm. No panel falls under `var`, and the
+  four swapped and untold panels stay at 0.
+- Rule 4 (PASS): `vpair` meets it. It won back 18, 18 and 18 (at least 12
+  each). Its counts are 506, 510 and 510, against at least 500, 504 and
+  504. `vend` does not meet it.
+- Rule 5 (Partial): `vend` does not meet it; it won back 0 in all, against
+  18.
+- Rule 6 (None): `vend`. Place 2 is not read from a place on 39 of the 54,
+  more than half, so the change did not move place 2. On `m2-reply512`
+  alone it is exactly half (9 of 18). This closes the configuration
+  `vend`, not the mechanism.
+
+All ten guesses held:
+- guess 4: 0 won back on each bar panel, and place 2 not read from a place
+  on 39 of 54;
+- guess 6: `vpair` reads place 2 from a place, and leads with `Next`, on
+  all 54;
+- guesses 8 and 9: 0 new losses and 0 other wins for both arms.
+
+Instrument (guesses 1 to 3):
+- `PINS OK inputs`; `RECIPE OK base` and `var`; `PINS OK grammar` for
+  both arms; both grammar checks `ok`; `FIXTURES OK`; `STREAMS OK` for
+  both arms.
+- The inserted ids are exactly the plan's, with no other change and none
+  in a reply:
+  - `vend`: 8,921 of 315;
+  - `vpair`: 16,740 of 2097 and 8,921 of 315;
+  - mask ones 229,507 in all three streams.
+- 315 stands in 22,113 places in `var`'s stream and 31,034 in each arm's.
+  2097 stands in 21,116 (`var`, `vend`) and 37,856 (`vpair`).
+- `vend`:
+  - host save exit 0: reader ec8e5748da97, 34,679 forms, 1,568,108 held
+    rows;
+  - GPU train exit 0, with `equal`, host is file, GPU is file, same on a
+    second run and control differs all true;
+  - kernel 460,980 ms; host train 17,324 ms.
+- `vpair`:
+  - host save exit 0: reader d5c33ee249ea, 34,910 forms, 1,547,835 held
+    rows;
+  - GPU train exit 0, with the same five flags true;
+  - kernel 434,278 ms; host train 16,641 ms.
+- Stream tokens over kernel time, on a shared GPU: `vend` 1,694,255 in
+  461.0 s (about 3,675 tokens/s); `vpair` 1,710,995 in 434.3 s (about
+  3,940 tokens/s).
+- All 45 reads `equal`; `ok` true on all six `won` lines; the six slot
+  traces exit 0. The run went from 07:08:56Z to 08:07:42Z.
+- Run folder `runs/c447/vhome`: `inputs.sha256` 70a0d248ffa5…,
+  `outputs.sha256` 42fa399dd26d…. Post-hoc folder `runs/c447/vhome-post`
+  (`place23.jq`, `var`'s three traces, the reply diffs): `outputs.sha256`
+  12f1eb9592a5….
+
+What this says, scoped. In the variety TRAIN at seed 1, giving every home
+opening the base openings' last two ids (2097, then 315) won back all 54
+lost home rows on the three bar panels, at no cost. On all 54, place 2 is
+now read from a place and `Next` leads at place 3, as `ctl` reads. 315
+appended alone changed none of it. So the place-2 pointer needs the pair as
+its anchor; 315 on its own is not enough. This was one draw, on
+development panels, with home openings narrowed to the panels' own ending.
+It does not say the same holds at another seed or on home openings that end
+in another id.
+
+Next (the sheet's PASS unlock): `vpair-s2` against `var-s2`, a second draw
+at seed 2, before any wider claim; after it, the few-reads plan. `vend` is
+reported with its cause above.
+
+No milestone number changes.
