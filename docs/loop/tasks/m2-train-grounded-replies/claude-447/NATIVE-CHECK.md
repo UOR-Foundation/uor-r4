@@ -10560,3 +10560,114 @@ Decision rules, from `decision.json` (the three panels pooled):
    with those rows first.
 - Whatever the rule, the cost is one draw of one reader, `n2rf1`. A rule
   here closes a configuration, never a mechanism.
+
+### Result (2026-11-27)
+
+Plan `a6ca05e08a38`. wick host, `runs/c447/cost1`, script `cost1-run.sh`
+(bfe7d342c424), `conjunction-probe-v106`, no build, no GPU, no train.
+
+Negatives first:
+
+- **The rule is partial: neither of row 56's causes, as written, explains
+  the cost.**
+  - Cause 2 fails on where the reply departs. 10 of the 64 lost replies
+    depart at an id of A or right after one, and the rule needs 32. Its
+    rate half holds: rows whose value holds an id of A are lost 56 of 880
+    times, the rest 8 of 656, about five times as often.
+  - Cause 1 fails outright. 96 rows hold 268 in a told turn, and none is
+    lost.
+  - Spread is false: 56 of the 64 hold an id of A in the value, so rule 5
+    (neither) does not fire.
+- **No lost reply is a skip, an again or a long.** 60 are `other` and 4
+  `closed`, so guess 3 fails.
+- **Guess 7 fails, reversed.** `var`'s departing step is named by a
+  `Pointer` slot on 62 of the 64 and by the ladder on 2. `ctl`'s step at
+  the same place is a `Next` slot on all 64. No `Token` slot names a
+  departing step.
+- 9 lost replies do not end: 5 on `m2-reply512` and 2 on each third panel,
+  all of them job replies.
+- **Scope.** One draw of one reader, `n2rf1`, on three development panels.
+  No milestone number is changed.
+
+Instrument:
+- `PINS OK` and `FIXTURES OK`: wick's jq gives the laptop's fixture
+  outputs byte for byte.
+- All six host reads equal row 176's GPU reads: the replies prompt by
+  prompt, the counts field by field, the same reader and panel hashes, and
+  one step list a reply.
+- `ctl` is exact on 512 of each panel. Three turns and one asked turn are
+  found on all 512 rows of each.
+- Each host read took 0.20 to 0.24 s at 183 to 193 MB peak.
+- Outputs: `decision.json` 79f9dae9cab9, `cost.m2-reply512.json`
+  dfc829248d39, `cost.third-same.json` 660645955bb4,
+  `cost.third-stated.json` 74136e46f495, `outputs.sha256` 91d5edcfb5df.
+
+The pre-registered numbers:
+
+| | m2-reply512 | third same | third stated | pooled |
+|---|---|---|---|---|
+| lost of 512 | 24 | 20 | 20 | 64 |
+| job, home lost | 6, 18 | 2, 18 | 2, 18 | 10, 54 |
+| departure p | 3 (18), 4 (3), 6, 11, 15 | 3 (18), 11 (2) | 3 (18), 11 (2) | at least 3 on all |
+| kind | other 24 | other 18, closed 2 | other 18, closed 2 | other 60, closed 4 |
+| unended | 5 | 2 | 2 | 9 |
+| rows with an id of A in the value; lost | 384; 20 | 248; 18 | 248; 18 | 880; 56 |
+| at or right after an id of A | 6 | 2 | 2 | 10 |
+| named id follows in a variety opening | 0 | 0 | 0 | 0 |
+| rows holding 268; lost | 32; 0 | 32; 0 | 32; 0 | 96; 0 |
+| asked opening ends in 268; lost | 16; 0 | 16; 0 | 16; 0 | 48; 0 |
+| named id in the other told turn | 12 | 6 | 6 | 24 |
+| of those, holding 268 | 0 | 0 | 0 | 0 |
+| `var`'s departing step | own Pointer 18, shared Pointer 4, ladder 2 | own Pointer 18, shared Pointer 2 | own Pointer 18, shared Pointer 2 | Pointer 62, ladder 2 |
+| `ctl`'s step there | own Next 18, shared Next 6 | own Next 18, shared Next 2 | own Next 18, shared Next 2 | Next 64 |
+
+Every home loss departs at p = 3, the value's first place: the reply names
+a wrong first id.
+
+Guesses:
+- Held: 1 (the instrument), 2 (p at least 3 on all 64), 4 (56 of 64 hold
+  an id of A, more than three quarters), 6 (cause 1 fails), 8 (home holds
+  18 of `m2-reply512`'s 24, not more) and 9 (under 0.25 s and 200 MB).
+- Failed: 3 (no skip or again; closed 4), 5 (cause 2 fails on place) and 7
+  (reversed: `var` Pointer, `ctl` Next).
+
+By rule 6 (partial), the flag that holds is `va`'s rate. The next is a
+host slot trace of `var`'s lost replies at the departure place, with the
+56 rows that hold an id of A first.
+
+**Read after the rule, not pre-registered.** `later.jq` (5132a652721a) ran
+in `runs/c447/costlater1` on the same files. Outputs: `later.m2-reply512.json`
+1d1ffd1b2537, and `later.third-same.json` and `later.third-stated.json`,
+both f1cf48f8b2c7.
+- **Home.** On all 256 home rows of each panel, `var` names the value's
+  first id by a `Pointer` slot and `ctl` by a `Next` slot. The rows split
+  by whether the asked opening's last token stands again later in the
+  prompt, in the value or in the other told turn when the asked turn is
+  the first:
+  - Where it stands again later (18 rows a panel), all 18 are lost.
+  - Where it does not (238 rows a panel), none is lost.
+  - So on these panels the home loss is exactly the rows where a read of
+    the opening's last token, taken at its latest stand, lands past the
+    asked opening. 315 is not an id of A, so `va` marks these rows without
+    naming their step.
+- **Job.** Each of `m2-reply512`'s 6 lost job replies copies on from the
+  later told turn: the id before p stands there, followed by the named id.
+  Each of the 2 on third same and the 2 on third stated holds the id
+  before p twice in the value, and the reply closes early (the `closed`
+  4).
+- So all 64 losses read an id that stands again later in the prompt. Taken
+  against row 56, this is a third cause, not one of the two.
+- A likely reason, not tested: both base home openings end in 315, the
+  home reply's last token, but only 10 of the 18 variety home openings do.
+  In `var`'s TRAIN the value does not always follow 315, and the form that
+  names the value's first id learned a `Pointer` slot where `ctl` learned
+  `Next`.
+
+Next:
+- By rule 6: the host slot trace of `var`'s lost replies at the departure
+  place, with the rows that hold an id of A first. After the post-hoc
+  read, it should read the `Pointer` slots' fields and the forms that hold
+  them, and the same forms in `ctl`.
+- A candidate for a later sheet only, never this trace's result: a variety
+  TRAIN whose home openings all end in 315. It would need its own plan and
+  FIT.
