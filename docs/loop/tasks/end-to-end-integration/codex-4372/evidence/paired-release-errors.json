@@ -1,0 +1,21 @@
+{
+  "total": 177,
+  "selected_eos": 98,
+  "wrong_group": 75,
+  "wrong_group_with_eos_first_within_group": 10,
+  "correct_group_wrong_fine": 4,
+  "wrong_elected_ids": {
+    "14": 24,
+    "201": 38,
+    "16": 4,
+    "265": 1,
+    "19": 1,
+    "1228": 3,
+    "223": 3,
+    "287": 1,
+    "69": 1,
+    "269": 1,
+    "21": 1,
+    "289": 1
+  }
+}

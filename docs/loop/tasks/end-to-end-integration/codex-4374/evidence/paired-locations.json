@@ -1,0 +1,85 @@
+{
+  "stop": {
+    "correct": 8
+  },
+  "continue": {
+    "coarse_cell": 6,
+    "within_cell": 2
+  },
+  "hidden_differs": 8,
+  "pkm_slots_differ": 8,
+  "pairs": [
+    {
+      "pair": 1,
+      "stop": "correct",
+      "continue": "coarse_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 1
+    },
+    {
+      "pair": 2,
+      "stop": "correct",
+      "continue": "coarse_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 1
+    },
+    {
+      "pair": 3,
+      "stop": "correct",
+      "continue": "coarse_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 1
+    },
+    {
+      "pair": 4,
+      "stop": "correct",
+      "continue": "coarse_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 1
+    },
+    {
+      "pair": 5,
+      "stop": "correct",
+      "continue": "within_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 3
+    },
+    {
+      "pair": 6,
+      "stop": "correct",
+      "continue": "within_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 3
+    },
+    {
+      "pair": 7,
+      "stop": "correct",
+      "continue": "coarse_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 15
+    },
+    {
+      "pair": 8,
+      "stop": "correct",
+      "continue": "coarse_cell",
+      "stop_winning_cell": 3,
+      "stop_target_cell": 3,
+      "continue_winning_cell": 3,
+      "continue_target_cell": 15
+    }
+  ]
+}

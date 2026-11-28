@@ -1,0 +1,65 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-two-time-scope-4378/custody.tar.zst",
+  "revision": "4880eaed2110ab36bbf32bcfd8cca47c0f4719e4",
+  "sha256": "e62ef0c8bde944102aeeabaabce54a911165e100be696f17ac561ae1c7e5a495",
+  "bytes": 23059619,
+  "packet_manifest_sha256": "d57cd29dc878112d46cbc8a1f57336d46b3f7a8f7c9c1ad9b92fa1b570b8a0b4",
+  "verified_members": 1213,
+  "forced_restore_verified": true,
+  "forced_restore_verified_utc": "2026-11-28T19:31:38Z",
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4378.9mUW7c7U/custody.cQvaD8Du/custody.tar.zst",
+  "wick_backup_verified": true,
+  "wick_backup_verified_utc": "2026-11-28T19:31:27Z",
+  "frozen_model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+  "historical_probe_model_sha256": "20262de550c2a96a9cc87a7fecfd178567a11cf58dbd6ad2cb1ffc3e5bddb589",
+  "ordinary_client_sha256": "020618baf7c631ca982c82125083fc310308b786d815efbb1bdccfa95f94e583",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "frozen_head_sha256": {
+    "early-aligned": "df94b157360dcf33e006e17b534f617a60a5948955af51ab3d5c77cf0ececbba",
+    "early-exchanged": "965556d0490b2fe9c8a1b934b6d5c5cfcfd692fa5733f646068c43cfcd9450cd",
+    "late-aligned": "7b2bf9d87ba5edc768085f13bf723a5aca2dc440051844d8fec98aace92c78c4",
+    "late-exchanged": "73f76b730b5b9121b2af2d6cf0e1ca32781e1545768a9666b885e65160028b13"
+  },
+  "stage_manifests_sha256": {
+    "frozen": "b72dc9adb51edcd8d854dea44e616d367c2f62c9f4a4d1ade27d862444988bf5",
+    "frozen/cases": "d8cdbb3466e2bed1529f8f42f1c1a59e1541b5489311c0c6b2f310b90e096ace",
+    "train": "555a42572e04ec65fe64b211b854ac759da5df577f6abde774872e8351030554",
+    "train/input": "ed4fd5261f049bd0caec2996cca4820667015512486d0bfb9dad9b28729781ad",
+    "train/early-device": "5a38fd8214b1531bf09c8b770ebe81f73e65b6fe0f0297c111c7c4ba8203217d",
+    "train/late-device": "b22d5c050a2ceaa1d3ad5b8ab708a364ddae9e9a8622643ad89836b49018583f",
+    "fit": "b7e41e3f3d2c9439f0be66b7ec89f00d30990c6a1e0309b8d7514e99e67f17e5",
+    "reserve": "d4a9538aac89ee0fbfd655139761c0f5d0b09dcd6847b500cd704e533f45db3a",
+    "reserve/input": "ae09a7d34a20eb135dec8029f73728c381abfde4e3580517896e095e9639a946",
+    "reserve/early-device": "a61b1e08d08117740a581f17df58c667bf2a771989da74034838ee7808ecd7e5",
+    "reserve/late-device": "7761150c6a0badc747be10ea1dd58a3420e2f4f571d950222a5d39d89633edb9",
+    "scores": "bd90e0c1450b45ccae36939fed261696a5da5050eb23a3b3c04e10bd65574b29",
+    "served": "afd950d0ada9ec4750a37f46917e192c4a6ff5343c48b47cb035cce80f1c8385",
+    "grades": "207db553341872ec3c63b121195d19e0f511f8f13d5159c63d1206e316c52625",
+    "tail": "8390ac5775e24f835bdf4d7ce9c7dd0f7c5fc609a5f3a6ef26fa926a2bebf8bb"
+  },
+  "upstream": {
+    "release_action": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-native-release-action-4376/custody.tar.zst",
+      "revision": "b1fcdab6bc1679d02f000992f5abef540d4b9f4e",
+      "sha256": "d6ee826cdce67e2340403039e09bc58e71b81859ca09ee57213855003dd6dc2a",
+      "bytes": 16248820,
+      "packet_manifest_sha256": "ce81fc0d8077d6f79251fc9e90a88f7efe847173658d7171d29de3291735e074"
+    },
+    "checkpoint": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-matched-human-weights-4371/zero/vast-63038841-fit.tar.zst",
+      "revision": "8e7a22fb178932442470f650da5e945d8053f944",
+      "sha256": "14d62961e469ba7e250c637858c35b25694b1631920309e43d529ba9c31fb85d",
+      "bytes": 443659884
+    },
+    "capture": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-compact-human-carry/custody.tar.zst",
+      "revision": "cd1083c0ff0eec015884c5c0be83670c79ea69e3",
+      "sha256": "180db39840e767e3e8cf517a3cc338da90bb8a0c9a9fb53844544d669c1086e9",
+      "bytes": 37538212
+    }
+  }
+}

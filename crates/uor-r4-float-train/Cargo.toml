@@ -35,12 +35,18 @@ name = "first-token-probe"
 path = "src/bin/first-token-probe.rs"
 required-features = ["cuda"]
 
-# Auto-discovered bins ignore `required-features`, so this one built without the optional
-# `uor-r4-cpu-train` dependency and failed to compile. The entry is what the `packet-parity`
-# feature name already implied.
+# Auto-discovered bins ignore `required-features`, so this one compiled without the optional
+# `uor-r4-cpu-train` dependency and failed. The entry is what the `packet-parity` feature implies.
 [[bin]]
 name = "packet-parity"
 path = "src/bin/packet-parity.rs"
 required-features = ["packet-parity"]
+[[bin]]
+name = "packet-parity"
+path = "src/bin/packet-parity.rs"
+required-features = ["packet-parity"]
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> origin/main

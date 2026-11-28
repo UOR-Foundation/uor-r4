@@ -1,0 +1,9 @@
+# Ordinary V3 serving measurement
+
+[codex] Use the authorized private release intake, both archived matched endpoints and the locked Wick build documented in the unit. Source pins are experimental inputs. Gold is used for fixture construction and independent grading; the client receives a message file and, on the intervention arms, a claim and an external pin. Native stock takes only the messages.
+
+1. Run `prepare.sh PACKET TRAIN_ARCHIVE FRESH_CASES FRESH_PREP_BUILD`. The script validates the input packet and both historical cold-client member manifests, builds the Rust preparer with the cached tokenizer, and writes a verified case manifest. Retain the manifest hash separately.
+2. Run `dispatch.sh UOR_CHAT CLIENT_SHA CASES CASE_MANIFEST_SHA TRAIN_ARCHIVE TOKENIZER FRESH_CAPTURE WORKERS`. Use the published v2 client and v5 cases digests in the ordinary GO. Each case starts a new ordinary process under the registered cap. There are 178 rows × two checkpoints × five normal conditions plus eight cap-edge controls. A full capture includes argc/argv in NUL-delimited form, status, response bytes, stderr and a trace for each process.
+3. Once `physical/COMPLETE` and the ordinary capture member manifest verify, run `grade.sh PACKET TRAIN_ARCHIVE PHYSICAL CASES CAPTURE PREP_BUILD FRESH_GRADE`. It joins the ordinary records to their original frozen references and independently computed physical releases. Keep the grade status, sealed members and per-row records. Generate the public aggregate with `jq -s -f summarize.jq FRESH_GRADE/rows.jsonl`. The summary fails closed on a missing row or reported grading error.
+
+[codex] In the absence of a decoded next ID, a cap censors the next position. Labels such as “both exact” require both original members to match through a native EOS. The physical continuation comparison uses a different pairing, described in the unit registration.

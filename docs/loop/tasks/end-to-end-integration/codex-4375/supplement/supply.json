@@ -1,0 +1,41 @@
+{
+  "coqa": {
+    "anchored_annotations": 64425,
+    "candidates": [
+      {
+        "article_sha256": "56c4d972061ff82a742b26079939e5e062c052d2565fcfaf7188f3ffe0de58a0",
+        "continue_id": 1653,
+        "continue_id_sha256": "6547af4616126cfe4f374d63da2b84df8e90278c1e096fa4d7fcf99fe1e286af",
+        "passage_sha256": "6ed138fb3900bef82a764737e207d731e2d14bdf081abbdf3cf9f9bda3be23fc",
+        "question_tokens": [
+          9,
+          9
+        ],
+        "release_offset": 7,
+        "source": "coqa",
+        "start": 519,
+        "stop_id_sha256": "3ae43581ec9991d0c43ede9c985fdb68f43d2944910f832a023a617bc40c80b2"
+      }
+    ],
+    "equal_question_tokens": 1,
+    "following_space_uppercase": 1,
+    "paragraphs": 7199,
+    "questions": 108647,
+    "same_site_proper_prefix": 200,
+    "short_ends_period": 2,
+    "source_sha256": "b0fdb2bc1bd38dd3ca2ce5fa2ac3e02c6288ac914f241ac409a655ffb6619fa6",
+    "token_prefix": 1
+  },
+  "squad": {
+    "anchored_annotations": 86821,
+    "candidates": [],
+    "equal_question_tokens": 0,
+    "following_space_uppercase": 0,
+    "paragraphs": 19035,
+    "questions": 130319,
+    "same_site_proper_prefix": 511,
+    "short_ends_period": 0,
+    "source_sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+    "token_prefix": 0
+  }
+}

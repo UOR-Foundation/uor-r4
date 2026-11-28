@@ -1,0 +1,9 @@
+{
+  "cap": 128,
+  "immediate_eos_refused": 178,
+  "longest": 73,
+  "real_reference_exact": 178,
+  "shortest": 4,
+  "swapped_reference_first_wrong_at_zero": 178,
+  "upper_median": 32
+}

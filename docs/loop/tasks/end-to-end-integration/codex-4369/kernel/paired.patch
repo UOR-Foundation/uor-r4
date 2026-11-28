@@ -1,0 +1,55 @@
+--- a/butterfly_kernels_v3.cu
++++ b/butterfly_kernels_v3.cu
+@@ -1,4 +1,5 @@
+ #include "opening_margin.cuh"
++#include "paired_opening.cuh"
+ // Pure-integer AOT CUDA kernels for UOR-R4 Butterfly-Rotor V3 (`UORBFY03`).
+ // Strictly CHARTER §3 compliant:
+ // - ZERO floating point (`f16`/`bf16`/`f32`/`f64`, zero `MUFU`/`I2F`/`F2I` SASS).
+@@ -944,4 +945,4 @@
+-extern "C" __global__ void bfy_v3_batch_fwd_bwd_kernel(
++extern "C" __global__ void bfy_v3_pair_batch_fwd_bwd_kernel(
+     const int16_t* __restrict__ weights,
+     const uint16_t* __restrict__ vocab_perm,
+     const uint16_t* __restrict__ batch_tokens,   // [batch_size * stride_tok]
+@@ -969,11 +970,25 @@
+     int32_t opening_margin_q15,
+     int32_t coarse_gain_q15,
+     int32_t fine_gain_q15,
+-    int64_t* __restrict__ out_opening_trace     // [batch_size][2][5]
++    int64_t* __restrict__ out_opening_trace,    // [batch_size][2][5]
++    const int64_t* __restrict__ pair_rows,       // [2][8] if enabled
++    uint32_t pair_row_count,                    // 0 disables, 2 enables
++    uint32_t pair_epoch,
++    int32_t pair_margin_q15,
++    int32_t pair_gain_q15,
++    int64_t* __restrict__ out_pair_trace        // [2][8] if enabled, zero-initialized
+ ) {
+     uint32_t b_idx = blockIdx.x;
+     uint32_t tid = threadIdx.x;
+     uint32_t bdim = blockDim.x;
++    const bool paired = pair_row_count != 0;
++    if (paired && (pair_row_count != 2U || gridDim.x != 2U)) {
++        if (b_idx < 2U && tid == 0U) {
++            out_pair_trace[b_idx * uor_paired_opening::trace_words + uor_paired_opening::status]
++                = uor_paired_opening::wrong_shape;
++        }
++        return;
++    }
+     uint32_t tok_len = batch_lens[b_idx];
+     if (tok_len < 2U) {
+         if (tid == 0U) {
+@@ -1201,6 +1216,13 @@
+                         s_scores64, eligibility[0], t_coarse,
+                         opening_margin_q15, coarse_gain_q15, s_dc,
+                         out_opening_trace + (size_t)b_idx * 10U + 0);
++                    if (paired) {
++                        uor_paired_opening::apply(
++                            pair_rows, b_idx, pair_epoch, t + 1U, toks[t + 1U],
++                            t_coarse, eligibility[0], pair_margin_q15, pair_gain_q15,
++                            s_scores64, s_dc,
++                            out_pair_trace + b_idx * uor_paired_opening::trace_words);
++                    }
+                 }
+             }
+             __syncthreads();

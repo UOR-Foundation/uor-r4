@@ -1,0 +1,88 @@
+{
+  "repository": "caseyallard/uor-r4-store",
+  "path": "results/codex/20261128-native-release-fit-4375/custody.tar.zst",
+  "revision": "979deb7ccbf42c4a90266d6d861940f369902ac2",
+  "sha256": "5106ff3053c28036753d803313b43c9daf0be20f2076248e7c1afffbd646766c",
+  "bytes": 81044563,
+  "packet_manifest_sha256": "1e35ce831ddbed40d2d235d303cfe9caad8776f40fbe6ce3b6943369f3d9bf88",
+  "verified_members": 1201,
+  "capture_manifests": {
+    "frozen": "853f8b2af7df9eab156324e53ee22e40947a0a4f65bb4c2e02166c1db8feb1bb",
+    "aligned": "1da94c8787616b128172bf3ab6dd38dbc42fb2dc6ede4368caaecc5745d8b0e6",
+    "exchanged": "b0b3728563a5c5b1e6f4802ed031e18654c0ee296703347d883bf4915e6b6f81",
+    "fit": "2a42eb8687f6faee1b76496da5d9f480518edd282f66a0805d44b94bd042af37"
+  },
+  "natural_cases_manifest_sha256": "f1a154477a36a093e185ef5a46353f400e1a4769a97feb07a548fbaa8a78396f",
+  "trained_state_manifest_sha256": "ae0de2fa09e7ede41f2905559bd8799e7e04a1838cf55acbde7d70f8ab6b7d3c",
+  "captures_completed_utc": "2026-11-28T18:22:08Z",
+  "wick_backup": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4375-custody.IgsbcEtV/custody.tar.zst",
+  "wick_raw_trained_states": "/mnt/plexpool/uor-r4-corpus/runs/20261128-codex-4375-custody.IgsbcEtV/zfs-final",
+  "wick_backup_verified": true,
+  "forced_restore_verified": true,
+  "all_endpoint_state_bytes_reconstructed": true,
+  "upstream": {
+    "runtime": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-native-source-release-4372/custody.tar.zst",
+      "revision": "583510c73a6270f70f70e27c32e27676a74a23b9",
+      "sha256": "10a6ce9bc70adb5d54cc2bf5d194f93ac5f0e7bdb79cd984c7e6f90e159cf122"
+    },
+    "parent": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-matched-human-weights-4371/zero/vast-63038841-fit.tar.zst",
+      "revision": "8e7a22fb178932442470f650da5e945d8053f944",
+      "sha256": "14d62961e469ba7e250c637858c35b25694b1631920309e43d529ba9c31fb85d",
+      "bytes": 443659884
+    },
+    "constructed_cases": {
+      "repository": "caseyallard/uor-r4-store",
+      "path": "results/codex/20261128-complete-span-release-4374/custody.tar.zst",
+      "revision": "cadba3c4b4e987927d215b77a07043224cbc3b79",
+      "sha256": "3c3d698044ad9851a5a646cb19973cc013b63c6877d18f9b0297c6d6dbb9e34d"
+    }
+  },
+  "aligned": {
+    "adam_m_sha256": "28a70b50e83bb7d637485957e64dfc9bc8917cb78273f186aa0f2bda4c46a550",
+    "adam_v_sha256": "775c5a71ea0f2771f896281ceaf71a04232a8b06b846a2963b51a65c735343be",
+    "identity": {
+      "aot_sha256": "d7594dab97fd490bee2cad35d595a12054f64b2cdebe1eb628ac96ac8f56328a",
+      "arm": "aligned",
+      "epsilon": 16,
+      "executable_sha256": "dc12168384691fe5104adead51381d842e1e5b143eb1e3dc765a0f4a1b4d8c19",
+      "fit_sha256": "57b9cd92403fe1387a46b42bde5309c9447d5d69a4cdaa857aaf62c5a2747415",
+      "init_m_sha256": "8b5f9d72b33a8760e37bc8853018a56502def0ec500ed38877c9d2385b19a24b",
+      "init_model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "init_v_sha256": "3c775b924badf035d034696b7f8e7c8e3b4256f2accabea9cc4c9df883763ecd",
+      "learn_pkm_keys": true,
+      "learning_rate_q8": 512,
+      "max_transitions": 3769,
+      "schema": "uor-r4.v3-release-paired-fit/1",
+      "sparse_skip": true,
+      "weight_decay_shift": 19
+    },
+    "model_sha256": "13ee4ca62aa07cf24367b22634ea4d5ddc26247a71dc45930c9662f83ebe361c",
+    "step": 3425
+  },
+  "exchanged": {
+    "adam_m_sha256": "410fe93b09d8dc92e5e6dcf02a5fd6ba86d5e813bc31b3840fabcd037c2d7caf",
+    "adam_v_sha256": "91bc0c88a41325ffb35b55272635f617438985357aec40840441697236ac7149",
+    "identity": {
+      "aot_sha256": "d7594dab97fd490bee2cad35d595a12054f64b2cdebe1eb628ac96ac8f56328a",
+      "arm": "exchanged",
+      "epsilon": 16,
+      "executable_sha256": "dc12168384691fe5104adead51381d842e1e5b143eb1e3dc765a0f4a1b4d8c19",
+      "fit_sha256": "57b9cd92403fe1387a46b42bde5309c9447d5d69a4cdaa857aaf62c5a2747415",
+      "init_m_sha256": "8b5f9d72b33a8760e37bc8853018a56502def0ec500ed38877c9d2385b19a24b",
+      "init_model_sha256": "16efde01f2ba71e762d9d61da6548265a4e50638bb382b071305c76f4ad72add",
+      "init_v_sha256": "3c775b924badf035d034696b7f8e7c8e3b4256f2accabea9cc4c9df883763ecd",
+      "learn_pkm_keys": true,
+      "learning_rate_q8": 512,
+      "max_transitions": 3769,
+      "schema": "uor-r4.v3-release-paired-fit/1",
+      "sparse_skip": true,
+      "weight_decay_shift": 19
+    },
+    "model_sha256": "4c909feb04e037e07bf9d04f632e0c5b0628905325ad2df2c536441c73936e5d",
+    "step": 3425
+  }
+}
