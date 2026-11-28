@@ -24,6 +24,82 @@ def copy_events($r):
 def selection($r):
   $r.native_interval.selection.span // $r.native_interval.supplied_source // null;
 def control: ($arm | test("supplied"));
+def stop_control: ($arm | test("(^|[.])(supplied-stop|forced-stop)$|^supplied-control-gold-stop$"));
+def natural($value): ($value|type)=="number" and $value>=0 and $value==($value|floor);
+def ordinary_bound($r;$ev;$occ;$id):
+  if $r.native_period_release!=null or
+     any($occ[]; (if $r.native_interval!=null then .decision!="disabled"
+                  else (.decision|IN("disabled","framing_rejected")|not) end) or
+                  .copied!=false or .source_admitted!=false or (natural(.native_proposal)|not))
+  then error("unbound ordinary writer proposal: "+$id)
+  elif ($ev|length)==0 then
+    if any($occ[]; .committed_id!=.native_proposal)
+    then error("ordinary commit differs from writer proposal: "+$id) else . end
+  elif any($ev|to_entries[]; . as $step | .value.ordinary_id!=$occ[$step.key].native_proposal)
+  then error("span ordinary ID differs from writer proposal: "+$id)
+  elif any($ev[]; .commit=="ordinary" and .committed_id!=.ordinary_id)
+  then error("ordinary commit differs from writer proposal: "+$id)
+  else . end;
+def selected_interval($r;$t;$ev;$id):
+  $r.native_interval as $n | selection($r) as $span | ($r.prompt_ids|length) as $end
+  | if ($n.selection==null)==($n.supplied_source==null) or
+       ($n.selection!=null and ($n.selection|type!="object" or (has("span")|not))) or
+       ($n.supplied_source!=null and (control|not))
+    then error("missing or conflicting interval selection: "+$id)
+    elif $n.supplied_stop!=stop_control
+    then error("interval stop flag does not match release control: "+$id)
+    elif $span==null then
+      if ($ev|length)>0 or $n.leading_space!=false or $n.leading_space_reached!=null
+      then error("NoRead cannot authorize a span trace: "+$id) else . end
+    elif (natural($span.start)|not) or (natural($span.end)|not) or
+         $span.start>= $span.end or $span.end>$end or $span.end-$span.start>8 or
+         ($t.user_bounds!=null and ($span.start<$t.user_bounds[0] or $span.end>$t.user_bounds[1])) or
+         any($r.prompt_ids[$span.start:$span.end][]; IN(0,1,16,201))
+    then error("invalid selected original interval: "+$id)
+    elif ($ev|length)!=($r.generated_ids|length) or ($n.leading_space|type)!="boolean"
+    then error("incomplete selected interval trace: "+$id)
+    else
+      reduce $ev[] as $step ({cursor:$span.start,leading:$n.leading_space};
+        .cursor as $cursor
+        | (if $cursor==null then "ordinary"
+           elif .leading then (if $step.ordinary_id==223 then "native_space" else "opening_mismatch" end)
+           elif $cursor==$span.end then "verified_end"
+           else "copy" end) as $event
+        | (if $event=="verified_end" then (if $n.supplied_stop then "stop" else "native" end)
+           else null end) as $action
+        | (if $event=="copy" then "copy"
+           elif $action=="stop" then "supplied_stop" else "ordinary" end) as $commit
+        | (if $event=="copy" then $r.prompt_ids[$cursor] else null end) as $source_id
+        | if $step.event!=$event or $step.action!=$action or $step.commit!=$commit or
+             $step.second_event!=null or $step.prompt_end!=$end or
+             $step.cursor!=$cursor or
+             (if $cursor==null then [$step.start,$step.end,$step.phase]!=[null,null,null]
+              else [$step.start,$step.end,$step.phase]!=[$span.start,$span.end,"first"] end) or
+             $step.source_pos!=(if $event=="copy" then $cursor else null end) or
+             $step.source_id!=$source_id or
+             ($event=="copy" and $step.committed_id!=$source_id) or
+             ($commit=="supplied_stop" and $step.committed_id!=1)
+          then error("invalid selected interval cursor or release: "+$id)
+          else .leading=false |
+            .cursor=(if $event=="copy" then $cursor+1
+                     elif $event=="native_space" then $cursor else null end)
+          end)
+      | if $n.leading_space_reached!=(if $n.leading_space and ($ev|length)>0
+                                      then $ev[0].event=="native_space" else null end)
+        then error("leading-space trace differs from opening event: "+$id) else . end
+    end;
+def legacy_release($r;$ev;$id):
+  if any($ev|to_entries[]; .key as $i | .value as $s |
+      ($s.commit=="supplied_stop" and ($s.event!="verified_end" or $s.action!="stop" or
+                                     $s.committed_id!=1 or (stop_control|not))) or
+      ($s.event=="verified_end" and
+        ((natural($s.start)|not) or (natural($s.end)|not) or $s.start>=$s.end or
+         $s.end>($r.prompt_ids|length) or $s.cursor!=$s.end or $i<($s.end-$s.start) or
+         ($ev[$i-($s.end-$s.start):$i] | map(select(.commit=="copy" and
+           ((.phase==$s.phase and .second_event==null) or
+            ($s.phase=="second" and .second_event=="copy"))) | .source_pos))
+         !=[range($s.start;$s.end)])))
+  then error("unverified legacy span release: "+$id) else . end;
 def native_release($events):
   [$events[] | select(.event=="verified_end") | {action,commit,ordinary_id,committed_id,cursor,end}][0];
 def counts:
@@ -67,9 +143,12 @@ def grades($records):
     | if $supported and $r.prompt_ids[$g.start:$g.end]!=$t.source_ids
        then error("independent source ID mismatch: "+$id) else . end
     | events($r) as $ev
+    | if ($r.decoding=="uor-r4.lut-discrete-native-interval/1" and $r.native_interval==null) or
+         ($r.decoding=="uor-r4.verified-span-release/1" and $r.verified_span_release==null)
+      then error("missing interval trace for declared decoder: "+$id) else . end
     | if ($ev|length)>0 and ($ev|map(.committed_id))!=$r.generated_ids
        then error("span trace differs from committed stream: "+$id) else . end
-    | if ($arm|test("supplied|forced")|not) and any($ev[]; .commit=="supplied_stop")
+    | if (stop_control|not) and any($ev[]; .commit=="supplied_stop")
        then error("supplied EOS on primary arm: "+$id) else . end
     | ordinary_events($r) as $occ
     | if ($r.native_interval!=null or ($ev|length)>0) and ($occ|length)!=($r.generated_ids|length)
@@ -85,6 +164,11 @@ def grades($records):
            (.kind=="span" and .pos>=($r.prompt_ids|length)) or .pos>=(($r.prompt_ids|length)+.offset) or
            .id!=($r.prompt_ids+$r.generated_ids)[.pos] or .id!=$r.generated_ids[.offset])
        then error("invalid copy address, token or duplicate commit: "+$id) else . end
+    | if $r.native_interval!=null then
+        ordinary_bound($r;$ev;$occ;$id) | selected_interval($r;$t;$ev;$id)
+      elif $r.verified_span_release!=null then
+        ordinary_bound($r;$ev;$occ;$id) | legacy_release($r;$ev;$id)
+      else . end
     | ($all_copies|map(select(.pos<($r.prompt_ids|length)))) as $copies
     | ($copies|map(.pos)) as $positions
     | (if $supported then [range($g.start;$g.end)] else [] end) as $expected_positions
