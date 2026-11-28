@@ -42,8 +42,9 @@ use uor_r4_integer::stack::{
 /// How the stack path picks each token: `IntegerStackSession::serve_step`.
 const STACK_DECODING: &str =
     "greedy serve_step with optional complete prompt/reply retrieval and artifact-bound content-readout sidecars";
+use uor_r4_integer::ordinary_p4::{encode_discrete_messages, load_discrete_tokenizer};
 use uor_r4_integer::{IntegerError, Result};
-use uor_r4_tokenizer::dialogue::{DialogueEncoder, DialogueProtocol, Message};
+use uor_r4_tokenizer::dialogue::{DialogueProtocol, Message};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
 const VERSION: &str = "0.1.0";
@@ -2541,80 +2542,6 @@ mod tests {
     }
 }
 
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct DiscreteTextMessage {
-    role: String,
-    content: String,
-}
-
-fn encode_discrete_messages(
-    bytes: &[u8],
-    encoder: &DialogueEncoder<'_>,
-    protocol: &DialogueProtocol,
-) -> Result<Vec<u32>> {
-    if bytes.len() > MAX_CHAT_SCRIPT_BYTES {
-        return Err(IntegerError::Invalid("--messages exceeds 1 MiB".into()));
-    }
-    let messages: Vec<DiscreteTextMessage> = serde_json::from_slice(bytes).map_err(|_| {
-        IntegerError::Invalid("--messages requires a JSON array of role/content objects".into())
-    })?;
-    if messages.len().is_multiple_of(2)
-        || messages.iter().enumerate().any(|(i, message)| {
-            let expected = if i % 2 == 0 { "user" } else { "assistant" };
-            message.role != expected || message.content.trim().is_empty()
-        })
-    {
-        return Err(IntegerError::Invalid(
-            "--messages requires nonempty alternating user/assistant turns ending in a user turn"
-                .into(),
-        ));
-    }
-    let roles: Vec<_> = messages
-        .iter()
-        .map(|message| Message {
-            role: &message.role,
-            content: &message.content,
-        })
-        .collect();
-    let encoded = encoder.encode_assistant_prefix(&roles);
-    if encoded.emitted_turns != roles.len()
-        || encoded.special_token_occurrences != 0
-        || encoded
-            .tokens
-            .iter()
-            .filter(|&&id| id == protocol.eos_id)
-            .count()
-            != roles.len() / 2
-    {
-        return Err(IntegerError::Invalid(
-            "--messages contains an unencodable role or an embedded special token".into(),
-        ));
-    }
-    Ok(encoded.tokens)
-}
-
-fn load_discrete_tokenizer(
-    model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
-    path: &std::path::Path,
-) -> Result<(ByteBpeTokenizer, String)> {
-    let bytes = std::fs::read(path)?;
-    let digest = hex::encode(Sha256::digest(&bytes));
-    if model.tokenizer_sha256() != Some(digest.as_str()) {
-        return Err(IntegerError::Invalid(
-            "discrete artifact does not bind this tokenizer SHA-256".into(),
-        ));
-    }
-    let tokenizer = ByteBpeTokenizer::from_tokenizer_json_bytes(&bytes)
-        .ok_or_else(|| IntegerError::Invalid("invalid discrete tokenizer JSON".into()))?;
-    if tokenizer.vocab_size() != model.shape().vocabulary as usize {
-        return Err(IntegerError::Invalid(
-            "discrete tokenizer vocabulary mismatch".into(),
-        ));
-    }
-    Ok((tokenizer, digest))
-}
-
 fn capture_interval_features(
     model: &uor_r4_integer::discrete_d11::IntegerDiscreteModel,
     tokenizer: &ByteBpeTokenizer,
@@ -2972,23 +2899,10 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     }
     #[cfg(feature = "p1-count-serving")]
     let lexical = if let Some(path) = &cli.p4_lexical {
-        use uor_r4_integer::discrete_d11::native_occurrence::lexical_commit::{
-            LexicalHead, BOUND_BYTES,
-        };
-        let state = p4
-            .as_ref()
-            .and_then(|engine| engine.inner.state_sha256())
-            .ok_or_else(|| {
-                IntegerError::Invalid("--p4-lexical requires an embedded P4 deployment".into())
-            })?;
-        let mut bytes = Vec::with_capacity(BOUND_BYTES + 1);
-        std::fs::File::open(path)?
-            .take((BOUND_BYTES + 1) as u64)
-            .read_to_end(&mut bytes)?;
-        Some((
-            LexicalHead::bind(&bytes, &state)?,
-            hex::encode(Sha256::digest(&bytes)),
-        ))
+        let engine = p4.as_ref().ok_or_else(|| {
+            IntegerError::Invalid("--p4-lexical requires an embedded P4 deployment".into())
+        })?;
+        Some(uor_r4_integer::ordinary_p4::load_lexical(path, &engine.inner)?)
     } else {
         None
     };
@@ -3331,66 +3245,16 @@ fn run_discrete_parity(cli: &CliArgs) -> Result<()> {
     for _ in 0..decode_tokens {
         #[cfg(feature = "p1-count-serving")]
         let p4_winner = if let (Some(engine), Some(session)) = (&p4, &mut p4_session) {
-            let (id, observation) = session
-                .step_with_source(
-                    &engine.inner,
-                    read_enabled,
-                    cli.p1_trace,
-                    p4_source.as_ref().map(|(gate, mode, _)| (gate, *mode)),
-                )
-                .map_err(|e| IntegerError::Invalid(e.to_string()))?;
-            let lexical_choice = lexical
-                .as_ref()
-                .map(|(head, _)| head.commit(&model, session.history(), session.last_scores_q48()))
-                .transpose()?;
-            let committed = lexical_choice.as_ref().map_or(id, |choice| choice.token);
-            if let Some(st) = observation {
-                let mut step_record = serde_json::json!({
-                    "token": st.token_id,
-                    "bucket": st.bucket,
-                    "highest_order": st.highest_order,
-                    "mass_q48": st.mass_q48,
-                    "top_ties": st.top_ties,
-                    "mass_sha256": st.mass_sha256,
-                    "prefix_sha256": st.prefix_sha256,
-                    "context_tokens": st.context_tokens,
-                    "pick_pos": st.pick_pos,
-                    "pick_distance": st.pick_distance,
-                    "pick_ties": st.pick_ties,
-                    "pick_successor": st.pick_successor,
-                    "pick_class": st.pick_class,
-                    "s3_pkey": st.s3_pkey,
-                    "s3_backoff_key": st.s3_backoff_key,
-                    "s3_mode": st.s3_mode,
-                    "s2_skip_keys": st.s2_skip_keys,
-                    "s2_skip_hit_mask": st.s2_skip_hit_mask,
-                    "cache_hit_state": st.cache_hit_state,
-                    "s4_role_scores": st.s4_role_scores,
-                    "s4_role_choice": st.s4_role_choice,
-                });
-                if let Some(source) = st.s4_source {
-                    step_record["s4_source"] = serde_json::json!({
-                        "resolved_role": source.resolved_role,
-                        "effective_role": source.effective_role,
-                        "gate_index": source.gate_index,
-                        "source_pos": source.source_pos,
-                        "source_token": source.source_token,
-                        "rival_token": source.rival_token,
-                        "weight_i8": source.weight_i8,
-                        "transfer_q48": source.transfer_q48,
-                        "source_mass_before_q48": source.source_mass_before_q48,
-                        "rival_mass_before_q48": source.rival_mass_before_q48,
-                    });
-                }
-                if let Some(choice) = &lexical_choice {
-                    step_record["prior_winner"] = serde_json::json!({
-                        "token": st.token_id, "mass_q48": st.mass_q48, "top_ties": st.top_ties,
-                    });
-                    step_record["token"] = committed.into();
-                    step_record["mass_q48"] = choice.prior_q48.into();
-                    step_record["top_ties"] = choice.top_ties.into();
-                    step_record["lexical"] = serde_json::to_value(choice)?;
-                }
+            let (committed, observation) = uor_r4_integer::ordinary_p4::step(
+                session,
+                &model,
+                &engine.inner,
+                read_enabled,
+                cli.p1_trace,
+                p4_source.as_ref().map(|(gate, mode, _)| (gate, *mode)),
+                lexical.as_ref().map(|(head, _)| head),
+            )?;
+            if let Some(step_record) = observation {
                 p4_steps.push(step_record);
             }
             Some(u32::from(committed))
@@ -4617,7 +4481,7 @@ fn run_stack_chat(cli: &CliArgs) -> std::result::Result<(), StackCliError> {
     Ok(())
 }
 
-fn main() {
+pub(super) fn main() {
     retain_kernel_symbols();
 
     let cli = parse_cli_args();

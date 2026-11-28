@@ -1,4 +1,4 @@
-#![cfg(feature = "p1-count-serving")]
+#![cfg(any(feature = "p1-count-serving", feature = "p4-only-client"))]
 #![forbid(unsafe_code)]
 
 use serde_json::json;
@@ -1303,80 +1303,83 @@ fn p4_deployment_end_to_end_bit_exact_and_uor_chat_cli() {
     check_lexical_client(&dir, &p4_path, &dc.model, &p4.inner, top_id, &pref);
     check_lexical_messages(&dir, &p4_path, p4.inner.state_sha256().unwrap());
 
-    let gate_path = dir.join("source-gate.uors4g01");
-    let digest = p4.inner.state_sha256().unwrap();
-    assert_eq!(hex::encode(digest), p4.artifact_sha256);
-    let gate = S4SourceGate::new(digest, [44; 32], [64; 20]).unwrap();
-    fs::write(&gate_path, gate.encode_bytes()).unwrap();
-    sess.sync_prompt(&pref).unwrap();
-    let (disabled, disabled_trace) = sess
-        .step_with_source(&p4.inner, true, true, Some((&gate, S4SourceMode::Disabled)))
-        .unwrap();
-    assert_eq!(disabled, top_id);
-    assert_eq!(disabled_trace.unwrap().mass_sha256, trace.mass_sha256);
-    let base = sess.last_scores_q48().to_vec();
-    let (active, active_trace) = sess
-        .step_with_source(&p4.inner, true, true, Some((&gate, S4SourceMode::Active)))
-        .unwrap();
-    let active_trace = active_trace.unwrap();
-    let source = active_trace.s4_source.unwrap();
-    assert_eq!(source.source_pos, Some(2));
-    assert_eq!(source.source_token, Some(5));
-    assert!(source.transfer_q48 > 0);
-    let mut expected = base;
-    expected[5] += source.transfer_q48;
-    expected[usize::from(source.rival_token.unwrap())] -= source.transfer_q48;
-    assert_eq!(sess.last_scores_q48(), expected);
+    #[cfg(feature = "p1-count-serving")]
+    {
+        let gate_path = dir.join("source-gate.uors4g01");
+        let digest = p4.inner.state_sha256().unwrap();
+        assert_eq!(hex::encode(digest), p4.artifact_sha256);
+        let gate = S4SourceGate::new(digest, [44; 32], [64; 20]).unwrap();
+        fs::write(&gate_path, gate.encode_bytes()).unwrap();
+        sess.sync_prompt(&pref).unwrap();
+        let (disabled, disabled_trace) = sess
+            .step_with_source(&p4.inner, true, true, Some((&gate, S4SourceMode::Disabled)))
+            .unwrap();
+        assert_eq!(disabled, top_id);
+        assert_eq!(disabled_trace.unwrap().mass_sha256, trace.mass_sha256);
+        let base = sess.last_scores_q48().to_vec();
+        let (active, active_trace) = sess
+            .step_with_source(&p4.inner, true, true, Some((&gate, S4SourceMode::Active)))
+            .unwrap();
+        let active_trace = active_trace.unwrap();
+        let source = active_trace.s4_source.unwrap();
+        assert_eq!(source.source_pos, Some(2));
+        assert_eq!(source.source_token, Some(5));
+        assert!(source.transfer_q48 > 0);
+        let mut expected = base;
+        expected[5] += source.transfer_q48;
+        expected[usize::from(source.rival_token.unwrap())] -= source.transfer_q48;
+        assert_eq!(sess.last_scores_q48(), expected);
 
-    let gated_cli = |mode: &str| {
-        Command::new(env!("CARGO_BIN_EXE_uor-chat"))
-            .args([
-                "--discrete",
-                p4_path.to_str().unwrap(),
-                "--prompt-ids",
-                "0,2,5",
-                "--max-tokens",
-                "1",
-                "--p1-trace",
-                "--p4-source-gate",
-                gate_path.to_str().unwrap(),
-                "--p4-source-mode",
-                mode,
-            ])
-            .output()
-            .unwrap()
-    };
-    let chat = gated_cli("active");
-    assert!(
-        chat.status.success(),
-        "{}",
-        String::from_utf8_lossy(&chat.stderr)
-    );
-    let parsed: serde_json::Value = serde_json::from_slice(&chat.stdout).unwrap();
-    assert_eq!(parsed["generated_ids"][0], active);
-    assert_eq!(
-        parsed["p4_steps"][0]["mass_sha256"],
-        active_trace.mass_sha256
-    );
-    assert_eq!(parsed["p4_steps"][0]["s4_source"]["source_pos"], 2);
-    assert_eq!(
-        parsed["p4_source_gate"]["p4_state_sha256"],
-        p4.artifact_sha256
-    );
+        let gated_cli = |mode: &str| {
+            Command::new(env!("CARGO_BIN_EXE_uor-chat"))
+                .args([
+                    "--discrete",
+                    p4_path.to_str().unwrap(),
+                    "--prompt-ids",
+                    "0,2,5",
+                    "--max-tokens",
+                    "1",
+                    "--p1-trace",
+                    "--p4-source-gate",
+                    gate_path.to_str().unwrap(),
+                    "--p4-source-mode",
+                    mode,
+                ])
+                .output()
+                .unwrap()
+        };
+        let chat = gated_cli("active");
+        assert!(
+            chat.status.success(),
+            "{}",
+            String::from_utf8_lossy(&chat.stderr)
+        );
+        let parsed: serde_json::Value = serde_json::from_slice(&chat.stdout).unwrap();
+        assert_eq!(parsed["generated_ids"][0], active);
+        assert_eq!(
+            parsed["p4_steps"][0]["mass_sha256"],
+            active_trace.mass_sha256
+        );
+        assert_eq!(parsed["p4_steps"][0]["s4_source"]["source_pos"], 2);
+        assert_eq!(
+            parsed["p4_source_gate"]["p4_state_sha256"],
+            p4.artifact_sha256
+        );
 
-    let wrong_gate = S4SourceGate::new([45; 32], [44; 32], [64; 20]).unwrap();
-    fs::write(&gate_path, wrong_gate.encode_bytes()).unwrap();
-    assert!(sess
-        .step_with_source(
-            &p4.inner,
-            true,
-            false,
-            Some((&wrong_gate, S4SourceMode::Active))
-        )
-        .is_err());
-    let chat = gated_cli("active");
-    assert!(!chat.status.success());
-    assert!(String::from_utf8_lossy(&chat.stderr).contains("P4 state SHA-256 mismatch"));
+        let wrong_gate = S4SourceGate::new([45; 32], [44; 32], [64; 20]).unwrap();
+        fs::write(&gate_path, wrong_gate.encode_bytes()).unwrap();
+        assert!(sess
+            .step_with_source(
+                &p4.inner,
+                true,
+                false,
+                Some((&wrong_gate, S4SourceMode::Active))
+            )
+            .is_err());
+        let chat = gated_cli("active");
+        assert!(!chat.status.success());
+        assert!(String::from_utf8_lossy(&chat.stderr).contains("P4 state SHA-256 mismatch"));
+    }
 
     // Refuse overwrite without leaving temp files behind
     assert!(write_p4_deployment(

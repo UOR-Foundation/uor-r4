@@ -49,7 +49,7 @@ pub use rival_admission::pack_rival_admission;
 
 /// Container magic (`UORLUT01`).
 pub const MAGIC: &[u8; 8] = b"UORLUT01";
-#[cfg(feature = "p1-count-serving")]
+#[cfg(any(feature = "p1-count-serving", feature = "p4-only-client"))]
 #[path = "discrete_count.rs"]
 pub mod count_deployment;
 /// Header schema of a discrete SpiralCore/FBS `UORLUT01` artifact.
@@ -4257,7 +4257,7 @@ impl IntegerDiscreteModel {
     }
 
     /// Compile the trained four-block Identity Pick codes once for A1 serving.
-    #[cfg(feature = "p1-count-serving")]
+    #[cfg(any(feature = "p1-count-serving", feature = "p4-only-client"))]
     pub fn identity_pick_codes(&self) -> Result<Vec<[u16; 4]>> {
         if !self.is_trunk_d11()
             || !matches!(self.read_mode, DiscreteReadMode::Relation { .. })
