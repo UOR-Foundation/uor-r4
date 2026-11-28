@@ -1,0 +1,99 @@
+{
+  "distinct_source_components_records_turns_and_target_families": 72,
+  "eligible_stop_continue_before_review": [
+    5199,
+    402
+  ],
+  "exact_question_length_pairs": 36,
+  "exact_release_length_pairs_train_reserve": [
+    24,
+    12
+  ],
+  "genuine_history_rows": 72,
+  "greedy_disjoint_supply_pairs": 287,
+  "human_rejected_stop_continue": [
+    0,
+    9
+  ],
+  "input_sha256": [
+    "ff5cca5a2e4b4d1cb5b5ced68b9fce88394ef6d93117426d6d4baafbcc05c56a",
+    "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "48be3bb2a3cd5a1b2832e4299d3d34c8435319208a3ce5c5d3d13f7dd50338b6",
+    "a268cd3fed9f327b3f7c1a105a3341b0a08513d1328ab72d5e3ec44d0896bbd7",
+    "d1f77c0486a5921032e654745738248396c733d6a203749008b037662efc7b73",
+    "3f3e71a536c329c1f95505bff9a188c58d17fb57c6942e34620d13b8103ec9ed"
+  ],
+  "model_executions": 0,
+  "prompt_length_delta_sorted": [
+    2,
+    3,
+    4,
+    4,
+    6,
+    6,
+    7,
+    12,
+    13,
+    13,
+    14,
+    20,
+    23,
+    29,
+    29,
+    31,
+    31,
+    32,
+    33,
+    33,
+    35,
+    37,
+    37,
+    38,
+    39,
+    40,
+    41,
+    47,
+    50,
+    54,
+    57,
+    64,
+    65,
+    67,
+    73,
+    73
+  ],
+  "question_length_histogram": {
+    "10": 3,
+    "11": 5,
+    "12": 4,
+    "13": 1,
+    "14": 4,
+    "15": 1,
+    "16": 2,
+    "18": 1,
+    "6": 3,
+    "7": 2,
+    "8": 5,
+    "9": 5
+  },
+  "review_sha256": "85b3a55197e1278750089c5162341be83803abe45fd5f00e6e7c54d631cbd6fe",
+  "schema": "uor-r4.quac-release-action-data/1",
+  "selected_train_reserve_pairs": [
+    24,
+    12
+  ],
+  "strict_candidates_stop_continue": [
+    6980,
+    410
+  ],
+  "wrong_successor_candidates_train_reserve_stop_continue": [
+    [
+      15,
+      19
+    ],
+    [
+      7,
+      8
+    ]
+  ]
+}

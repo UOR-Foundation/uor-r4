@@ -1,6 +1,6 @@
 //! Cold text serving through the lossless V3 reference transition.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::error::Error;
 use std::ffi::OsString;
@@ -9,6 +9,9 @@ use std::io::{self, Read, Write};
 use std::path::Path;
 use uor_r4_integer::ordinary_p4::{encode_discrete_messages, MAX_MESSAGE_BYTES};
 use uor_r4_native_vector::butterfly_rotor_v3::ButterflyV3Model;
+use uor_r4_native_vector::release_action::{
+    ReleaseAction, ReleaseHead, ReleaseScore, RELEASE_HEAD_BYTES, RELEASE_WIDTH,
+};
 use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
 
 #[path = "uor-chat-butterfly-v3-source.rs"]
@@ -117,6 +120,112 @@ impl Stop {
     }
 }
 
+struct Successor<'a> {
+    index: usize,
+    pin: &'a str,
+}
+
+impl Successor<'_> {
+    fn authenticated_id(&self, authority: Option<usize>, prefix: &[u16]) -> Option<u16> {
+        if authority != Some(self.index) {
+            return None;
+        }
+        let pin_input = format!(
+            "uor-r4.v3-release-successor/1\n{}\n{}\n",
+            source::prefix_hash(prefix),
+            self.index
+        );
+        verify_hash(pin_input.as_bytes(), self.pin, "release successor").ok()?;
+        prefix.get(self.index).copied().filter(|&id| id > EOS)
+    }
+}
+
+#[derive(Clone, Copy, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum EffectiveRelease {
+    Eos,
+    Advance,
+    Native,
+}
+
+#[derive(Serialize)]
+struct ReleaseDecision {
+    position: usize,
+    carry_i32le_sha256: String,
+    native_id: u16,
+    eos_distance: u64,
+    advance_distance: u64,
+    elected_action: &'static str,
+    effective_action: EffectiveRelease,
+    claimed_source_index: Option<usize>,
+    authorized_source_index: Option<usize>,
+    source_authenticated: bool,
+    committed_id: Option<u16>,
+    advance_feedback: bool,
+}
+
+impl ReleaseDecision {
+    fn new(
+        position: usize,
+        carry: &[i32; RELEASE_WIDTH],
+        native_id: u16,
+        score: ReleaseScore,
+        claim: Option<&Successor<'_>>,
+        authority: Option<usize>,
+        prefix: &[u16],
+    ) -> Self {
+        let mut hash = Sha256::new();
+        for word in carry {
+            hash.update(word.to_le_bytes());
+        }
+        let verified = claim.and_then(|claim| claim.authenticated_id(authority, prefix));
+        let (elected_action, effective_action, committed_id) = match (score.action, verified) {
+            (ReleaseAction::Eos, _) => ("eos", EffectiveRelease::Eos, Some(EOS)),
+            (ReleaseAction::Advance, Some(id)) => ("advance", EffectiveRelease::Advance, Some(id)),
+            (ReleaseAction::Advance, None) => ("advance", EffectiveRelease::Native, None),
+            (ReleaseAction::Abstain, _) => ("abstain", EffectiveRelease::Native, None),
+        };
+        Self {
+            position,
+            carry_i32le_sha256: hex::encode(hash.finalize()),
+            native_id,
+            eos_distance: score.eos_distance,
+            advance_distance: score.advance_distance,
+            elected_action,
+            effective_action,
+            claimed_source_index: claim.map(|claim| claim.index),
+            authorized_source_index: authority,
+            source_authenticated: verified.is_some(),
+            committed_id: committed_id.or_else(|| (native_id != BOS).then_some(native_id)),
+            advance_feedback: false,
+        }
+    }
+
+    fn apply(
+        &mut self,
+        ids: &mut Vec<u32>,
+        cap: usize,
+        step: impl FnOnce(u16) -> Result<u16>,
+    ) -> Result<u16> {
+        match self.effective_action {
+            EffectiveRelease::Eos => Ok(EOS),
+            EffectiveRelease::Advance => {
+                let id = self
+                    .committed_id
+                    .ok_or("authenticated advance lacks an ID")?;
+                ids.push(u32::from(id));
+                if ids.len() == cap {
+                    return Ok(self.native_id);
+                }
+                let next = step(id)?;
+                self.advance_feedback = true;
+                Ok(next)
+            }
+            EffectiveRelease::Native => Ok(self.native_id),
+        }
+    }
+}
+
 fn decode_greedy(
     mut token: u16,
     cap: usize,
@@ -148,6 +257,8 @@ fn run(args: &[OsString]) -> Result<Stop> {
     let mut options = options;
     let mut trace_path = None;
     let mut source_request = None;
+    let mut release_request = None;
+    let mut successor = None;
     while !options.is_empty() {
         match options {
             [flag, path, rest @ ..] if flag == "--trace" && trace_path.is_none() => {
@@ -160,12 +271,26 @@ fn run(args: &[OsString]) -> Result<Stop> {
                 source_request = Some((path, pin));
                 options = rest;
             }
-            _ => {
-                return Err(
-                    "expected optional --trace PATH and --source-action PATH TRUSTED_SHA256".into(),
-                )
+            [flag, path, pin, rest @ ..]
+                if flag == "--release-head" && release_request.is_none() =>
+            {
+                release_request = Some((path, pin));
+                options = rest;
             }
+            [flag, index, pin, rest @ ..]
+                if flag == "--release-successor" && successor.is_none() =>
+            {
+                successor = Some(Successor {
+                    index: index.to_str().ok_or("invalid successor index")?.parse()?,
+                    pin: pin.to_str().ok_or("invalid successor hash")?,
+                });
+                options = rest;
+            }
+            _ => return Err("unexpected Butterfly V3 option (see --help)".into()),
         }
+    }
+    if successor.is_some() && (source_request.is_none() || release_request.is_none()) {
+        return Err("--release-successor requires --source-action and --release-head".into());
     }
     let cap: usize = cap.to_str().ok_or("invalid token cap")?.parse()?;
     if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
@@ -199,6 +324,19 @@ fn run(args: &[OsString]) -> Result<Stop> {
     if model.cfg.vocab != manifest.vocab_size {
         return Err("checkpoint vocabulary does not match manifest".into());
     }
+    let release_head = release_request
+        .map(|(path, pin)| -> Result<_> {
+            if model.cfg.dim != RELEASE_WIDTH {
+                return Err("release head width does not match the native carry".into());
+            }
+            let bytes = read_bounded(Path::new(path), RELEASE_HEAD_BYTES, "release head")?;
+            let pin = pin.to_str().ok_or("invalid release head hash")?;
+            verify_hash(&bytes, pin, "release head")?;
+            let mut model_pin = [0; 32];
+            hex::decode_to_slice(&manifest.checkpoint_sha256, &mut model_pin)?;
+            Ok((ReleaseHead::from_bytes(&bytes, model_pin)?, pin))
+        })
+        .transpose()?;
     let mut session = model.new_session();
     let mut next = None;
     for &id in &ids {
@@ -206,6 +344,7 @@ fn run(args: &[OsString]) -> Result<Stop> {
     }
     let mut next = next.ok_or("empty encoded prompt")?;
     let mut response_ids = Vec::new();
+    let mut release_decision = None;
     if let Some(action) = action.as_mut() {
         action.state_before_sha256 = Some(source::state_hash(&session));
         for &id in action.planned_emitted_ids.iter().take(cap) {
@@ -225,8 +364,29 @@ fn run(args: &[OsString]) -> Result<Stop> {
         }
         action.state_after_sha256 = Some(source::state_hash(&session));
         if !response_ids.is_empty() && response_ids.len() < cap {
-            action.release_position = Some(ids.len() + response_ids.len());
+            let position = ids.len() + response_ids.len();
+            action.release_position = Some(position);
             action.native_release_id = Some(next);
+            if let Some((head, _)) = &release_head {
+                let carry = session
+                    .carry
+                    .last()
+                    .and_then(|carry| carry.as_slice().try_into().ok())
+                    .ok_or("native release carry has invalid width")?;
+                let mut decision = ReleaseDecision::new(
+                    position,
+                    carry,
+                    next,
+                    head.score(carry),
+                    successor.as_ref(),
+                    action.authorized_successor(),
+                    &ids,
+                );
+                next = decision.apply(&mut response_ids, cap, |id| {
+                    Ok(model.step(id, &mut session)?.greedy_token)
+                })?;
+                release_decision = Some(decision);
+            }
         }
     }
     let stop = if response_ids.len() == cap {
@@ -254,6 +414,12 @@ fn run(args: &[OsString]) -> Result<Stop> {
         if let Some(action) = action {
             trace["source_action"] = serde_json::to_value(action)?;
         }
+        if let Some((_, pin)) = release_head {
+            trace["release_action"] = serde_json::json!({
+                "head_sha256": pin,
+                "decision": release_decision
+            });
+        }
         let mut file = OpenOptions::new().write(true).create_new(true).open(path)?;
         serde_json::to_writer(&mut file, &trace)?;
         writeln!(file)?;
@@ -265,7 +431,7 @@ fn run(args: &[OsString]) -> Result<Stop> {
 }
 
 pub(super) fn usage() {
-    eprintln!("Usage: uor-chat --butterfly-v3 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--source-action PATH TRUSTED_SHA256]");
+    eprintln!("Usage: uor-chat --butterfly-v3 MANIFEST TRUSTED_MANIFEST_SHA256 CHECKPOINT TOKENIZER MESSAGES MAX_TOKENS [--trace PATH] [--source-action PATH TRUSTED_SHA256] [--release-head PATH SHA256] [--release-successor ABSOLUTE_INDEX SHA256]");
 }
 
 pub(super) fn try_main() -> bool {
@@ -343,6 +509,29 @@ mod tests {
         Manifest::parse(&bytes, &hex::encode(Sha256::digest(&bytes)))
     }
 
+    fn fixture_head(checkpoint: &[u8], prototypes: [[i32; RELEASE_WIDTH]; 2]) -> Vec<u8> {
+        use uor_r4_native_vector::release_action::RELEASE_STEP;
+
+        let mut bytes = b"UORREL01".to_vec();
+        for word in [1, RELEASE_WIDTH as u32, RELEASE_STEP] {
+            bytes.extend(word.to_le_bytes());
+        }
+        bytes.extend(Sha256::digest(checkpoint));
+        bytes.extend(Sha256::digest(b"finite fixture only"));
+        bytes.extend(1u32.to_le_bytes());
+        bytes.extend(1u32.to_le_bytes());
+        for word in prototypes.into_iter().flatten() {
+            bytes.extend(word.to_le_bytes());
+        }
+        bytes
+    }
+
+    fn successor_pin(prefix: &str, index: usize) -> String {
+        hex::encode(Sha256::digest(
+            format!("uor-r4.v3-release-successor/1\n{prefix}\n{index}\n").as_bytes(),
+        ))
+    }
+
     #[test]
     fn manifest_and_inputs_fail_closed() -> Result<()> {
         let tokenizer = fixture_tokenizer();
@@ -417,7 +606,7 @@ mod tests {
 
         let mut model = ButterflyV3Model::new(ButterflyV3Config {
             vocab: 259,
-            dim: 16,
+            dim: RELEASE_WIDTH,
             layers: 1,
             ffn_branches: 1,
             pkm_sub_keys: 2,
@@ -442,7 +631,7 @@ mod tests {
                 ("tokenizer.json", tokenizer.as_slice()),
                 (
                     "messages.json",
-                    br#"[{"role":"user","content":"Hi"}]"#.as_slice(),
+                    br#"[{"role":"user","content":"HiH"}]"#.as_slice(),
                 ),
             ] {
                 let path = base.join(file);
@@ -467,7 +656,7 @@ mod tests {
             let prefix = trace["prefix_u16le_sha256"]
                 .as_str()
                 .ok_or("prefix digest")?;
-            let first_user = hex::encode(Sha256::digest(b"Hi"));
+            let first_user = hex::encode(Sha256::digest(b"HiH"));
             let pin = hex::encode(Sha256::digest(
                 format!("uor-r4.v3-source-authority/1\n{prefix}\n{first_user}\n0\n2\n").as_bytes(),
             ));
@@ -564,6 +753,191 @@ mod tests {
                     }
                     _ => return Err("unnamed source action scenario".into()),
                 }
+            }
+            let prefix_ids: Vec<u16> = serde_json::from_value(trace["prefix"].clone())?;
+            let first = prefix_ids
+                .windows(4)
+                .position(|ids| ids == [35, 75, 108, 75])
+                .ok_or("fixture source not found")?;
+            let mut session = model.new_session();
+            for id in prefix_ids.iter().copied().chain([35, 75, 108]) {
+                model.step(id, &mut session)?;
+            }
+            let carry: [i32; RELEASE_WIDTH] = session.carry[0].as_slice().try_into()?;
+            let mut carry_hash = Sha256::new();
+            for word in carry {
+                carry_hash.update(word.to_le_bytes());
+            }
+            let carry_pin = hex::encode(carry_hash.finalize());
+            let mut distant = carry;
+            distant[0] += 1;
+            let valid = first + 3;
+            let same_token_wrong = first + 1;
+            let valid_pin = successor_pin(prefix, valid);
+            let wrong_pin = successor_pin(prefix, same_token_wrong);
+            std::fs::write(&action_path, serde_json::to_vec(&request)?)?;
+            let head_path = base.join("head.uorrel01");
+            for (name, cap, prototypes, claim, expected_emitted, elected, effective, feedback) in [
+                (
+                    "advance",
+                    "6",
+                    [distant, carry],
+                    Some((valid, valid_pin.as_str())),
+                    vec![35, 75, 108, 75, EOS],
+                    "advance",
+                    "advance",
+                    true,
+                ),
+                (
+                    "forged_occurrence",
+                    "6",
+                    [distant, carry],
+                    Some((same_token_wrong, wrong_pin.as_str())),
+                    vec![35, 75, 108, EOS],
+                    "advance",
+                    "native",
+                    false,
+                ),
+                (
+                    "forged_pin",
+                    "6",
+                    [distant, carry],
+                    Some((valid, wrong_pin.as_str())),
+                    vec![35, 75, 108, EOS],
+                    "advance",
+                    "native",
+                    false,
+                ),
+                (
+                    "copy_disabled",
+                    "6",
+                    [distant, carry],
+                    None,
+                    vec![35, 75, 108, EOS],
+                    "advance",
+                    "native",
+                    false,
+                ),
+                (
+                    "eos",
+                    "6",
+                    [carry, distant],
+                    Some((valid, valid_pin.as_str())),
+                    vec![35, 75, 108, EOS],
+                    "eos",
+                    "eos",
+                    false,
+                ),
+                (
+                    "tie",
+                    "6",
+                    [carry, carry],
+                    Some((valid, valid_pin.as_str())),
+                    vec![35, 75, 108, EOS],
+                    "abstain",
+                    "native",
+                    false,
+                ),
+                (
+                    "cap_on_successor",
+                    "4",
+                    [distant, carry],
+                    Some((valid, valid_pin.as_str())),
+                    vec![35, 75, 108, 75],
+                    "advance",
+                    "advance",
+                    false,
+                ),
+                (
+                    "cap_before_decision",
+                    "3",
+                    [distant, carry],
+                    Some((valid, valid_pin.as_str())),
+                    vec![35, 75, 108],
+                    "",
+                    "",
+                    false,
+                ),
+            ] {
+                let bytes = fixture_head(&checkpoint, prototypes);
+                let head_pin = hex::encode(Sha256::digest(&bytes));
+                std::fs::write(&head_path, bytes)?;
+                let trace_path = base.join(format!("release-{name}.json"));
+                copy_args[5] = cap.into();
+                let mut args = copy_args.clone();
+                args.extend([
+                    "--source-action".into(),
+                    action_path.clone().into_os_string(),
+                    pin.clone().into(),
+                    "--release-head".into(),
+                    head_path.clone().into_os_string(),
+                    head_pin.clone().into(),
+                    "--trace".into(),
+                    trace_path.clone().into_os_string(),
+                ]);
+                if let Some((address, address_pin)) = claim {
+                    args.extend([
+                        "--release-successor".into(),
+                        address.to_string().into(),
+                        address_pin.into(),
+                    ]);
+                }
+                run(&args)?;
+                let trial: serde_json::Value = serde_json::from_slice(&std::fs::read(trace_path)?)?;
+                assert_eq!(
+                    trial["source_action"]["committed_ids"],
+                    json!([35, 75, 108]),
+                    "{name}"
+                );
+                assert_eq!(trial["emitted"], json!(expected_emitted), "{name}");
+                assert_eq!(trial["release_action"]["head_sha256"], head_pin, "{name}");
+                let decision = &trial["release_action"]["decision"];
+                if name == "cap_before_decision" {
+                    assert!(decision.is_null());
+                    assert_eq!(trial["stop"], "cap");
+                    continue;
+                }
+                assert_eq!(decision["position"], prefix_ids.len() + 3, "{name}");
+                assert_eq!(decision["carry_i32le_sha256"], carry_pin, "{name}");
+                assert_eq!(decision["native_id"], EOS, "{name}");
+                assert_eq!(decision["elected_action"], elected, "{name}");
+                assert_eq!(decision["effective_action"], effective, "{name}");
+                assert_eq!(decision["advance_feedback"], feedback, "{name}");
+                assert_eq!(decision["authorized_source_index"], valid, "{name}");
+                assert_eq!(
+                    decision["claimed_source_index"],
+                    json!(claim.map(|(address, _)| address)),
+                    "{name}"
+                );
+                assert_eq!(
+                    decision["source_authenticated"],
+                    claim == Some((valid, valid_pin.as_str())),
+                    "{name}"
+                );
+                assert_eq!(
+                    decision["committed_id"],
+                    if effective == "advance" { 75 } else { EOS },
+                    "{name}"
+                );
+                assert_eq!(
+                    decision["eos_distance"],
+                    u8::from(elected == "advance"),
+                    "{name}"
+                );
+                assert_eq!(
+                    decision["advance_distance"],
+                    u8::from(elected == "eos"),
+                    "{name}"
+                );
+                assert_eq!(
+                    trial["stop"],
+                    if name == "cap_on_successor" {
+                        "cap"
+                    } else {
+                        "eos"
+                    },
+                    "{name}"
+                );
             }
             Ok(stop)
         };

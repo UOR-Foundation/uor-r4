@@ -53,6 +53,8 @@ pub(super) struct Action {
     pub state_before_sha256: Option<String>,
     pub state_before_release_feedback_sha256: Option<String>,
     pub state_after_sha256: Option<String>,
+    #[serde(skip)]
+    authorized_successor: Option<usize>,
 }
 
 impl Action {
@@ -72,7 +74,12 @@ impl Action {
             state_before_sha256: None,
             state_before_release_feedback_sha256: None,
             state_after_sha256: None,
+            authorized_successor: None,
         }
+    }
+
+    pub(super) fn authorized_successor(&self) -> Option<usize> {
+        self.authorized_successor
     }
 }
 
@@ -218,6 +225,10 @@ pub(super) fn plan(
         source_tokens_absolute: Some(source),
         source_ids: prefix[source[0]..source[1]].to_vec(),
         planned_emitted_ids: emitted,
+        authorized_successor: (route == "direct"
+            && raw_end == canonical_end
+            && source[1] < user.end)
+            .then_some(source[1]),
         ..Action::abstain("unreachable")
     })
 }
