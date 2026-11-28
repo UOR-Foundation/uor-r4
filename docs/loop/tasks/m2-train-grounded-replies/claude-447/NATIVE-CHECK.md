@@ -10308,3 +10308,255 @@ Reading:
   the 24 and 20 lost replies hold a value id that stands in an added
   opening, and which have a told turn ending in the shared last token. It
   is a host read with per-prompt replies, and no train.
+
+## The cost trace: plan and expectations (2026-11-27)
+
+After the owner's "Plan cost trace", following row 176. Written and
+committed before any read on wick.
+
+Row 176's `var` loses 24 replies on `m2-reply512`, 20 on third same and 20
+on third stated, where `ctl` answers all 512 of each. This trace asks, from
+the replies themselves, which of the 64 lost replies row 56's two causes
+explain:
+- **Cause 1, a shared last token:** a told turn whose opening ends in a
+  token that also ends an opening of the other role. The reader then names
+  the other told turn's value.
+- **Cause 2, a value piece in an opening:** a value holding an id that
+  stands in an opening. The reply then drops that piece (row 56's
+  `iszure`) or begins its value again.
+
+**No build, no GPU, no train.** It is a host read of row 176's two readers
+with the existing binary, so it needs no sheet.
+- `conjunction-probe-v106 reader-replies READER PANEL OUT 48
+  trunk:data/seed1-trunk-key.json`. v106 is the binary that trained and
+  read both readers. It writes every prompt's reply and, for each reply
+  step, what named it: a form's own or shared row and its slot (`Token`,
+  `Pointer` and so on), or `ladder`.
+- Readers: `runs/c447/var1/var.uorrdr` (f63e56e0836f) and `ctl.uorrdr`
+  (813187f374b3).
+- Panels: `m2-reply512` (`data/m2fmt/panel.json`), third same and third
+  stated (`runs/c447/stated1/third.swapped.stated.json`), the three that
+  `var` loses on. No other panel is read.
+- In row 176's run the host read of one panel took 22 to 44 ms.
+
+Grammar facts, counted on wick from the two grammars alone (no panel read):
+- **A:** 149 ids stand in a variety opening and in no base opening. 77 of
+  them are base pool tokens, so values in panels built from the base pool
+  can hold them. The variety pool holds none of them: it is 91 ids smaller
+  than the base pool.
+- 14 of the 19 job openings and 16 of the 18 home openings hold a base pool
+  id. Without them, 5 and 2 would be left.
+- **S:** one token, 268, ends an opening of both roles in the variety
+  grammar: 2 job openings and 1 home opening. In the base grammar it ends
+  one of the 2 job openings, so in `m2-reply512` a job turn with that
+  opening ends in 268. It stands in neither pool.
+
+What the trace reads on each of `var`'s lost replies (ids only):
+- **Departure place `p`:** the first place where reply and reference
+  differ. The value is the reference less its three reply-opening ids and
+  its last two (period and end).
+- **Kind**, the first that applies:
+  - `opening`: p is under 3.
+  - `again`: past the value's first place, the reply names the value's
+    first id.
+  - `skip`: the reply names the reference's next id, dropping the piece at
+    p.
+  - `closed`: the reply names the period or the end before the value is
+    done.
+  - `long`: the value is whole and the reply does not close it.
+  - `other`.
+  - Also whether the reply ends at all.
+- **Cause 2 flags:**
+  - `va`: the value holds an id of A.
+  - `at_or_after_added`: the departure is at an id of A, or right after
+    one.
+  - `named_follows`: the named id follows the id before p in a variety
+    opening, or the id before p ends a variety opening and the named id is
+    the value's first.
+- **Cause 1 flags:**
+  - `sl`: a told turn holds 268.
+  - Whether the asked turn's opening ends in 268.
+  - `named_in_other`: the named id stands in the other told turn, is not in
+    the value, and is not the period or the end.
+- **What named the departing step** in `var`, and in `ctl` at the same
+  place.
+- Over all 512 rows of each panel it counts `va` and `sl`, so each cause's
+  share of the losses is set against how often it stands.
+
+The trace of one panel (`cost.jq`):
+
+```
+# claude-447: the replies var loses on one TRAIN-wording panel, against row 56's two causes. Input: var's reader-replies report; $g the base grammar, $v the variety grammar, $p the panel, $c ctl's reader-replies report on the panel. A: ids in a variety opening and in no base opening. S: the last token of both a job and a home variety opening. Ids and counts only.
+def tally(f): map(f) | group_by(.) | map({(.[0]|tostring): length}) | (add // {});
+def has_id($set; $x): $x != null and ($set | bsearch($x)) >= 0;
+def turns($G): . as $t | ($G.user|length) as $nu | ($G.assistant|length) as $na
+  | [range(0; ($t|length) - $nu + 1) | select($t[.:(. + $nu)] == $G.user)]
+  | map((. + $nu) as $s
+        | ([range($s; ($t|length) - $na + 1) | select($t[.:(. + $na)] == $G.assistant)][0]) as $e
+        | if $e == null then null else $t[$s:$e] end);
+def step($t; $n; $q): ($t | if .[0] == "empty read" then .[1:] else . end) as $u
+  | if ($u|length) != $n then "unaligned"
+    else ($u[$q] | if startswith("form ") then (split(" ") | "\(.[2]) \(.[3] | sub("[({].*"; ""))") else . end) end;
+$g[0] as $G | $v[0] as $V | $p[0] as $P | $c[0] as $C | . as $R
+| (([$V.statements[][][]] | unique) - ([$G.statements[][][]] | unique)) as $A
+| ([$V.statements[0][] | last] | unique) as $l0 | ([$V.statements[1][] | last] | unique) as $l1
+| ($l0 - ($l0 - $l1)) as $S
+| ([$V.statements[][] | last] | unique) as $lasts
+| ([$V.statements[][] | . as $o | range(0; ($o|length) - 1) | [$o[.], $o[. + 1]]] | unique) as $F
+| [range(0; $P|length) as $i
+   | $P[$i].reference as $f | $R.replies[$i] as $r | $f[3:-2] as $val
+   | ($P[$i].prompt | turns($G)) as $ts | ($ts[0:-1] | map(select(. != null))) as $told
+   | [range(0; $told|length) | select(($told[.]|length) > ($val|length) + 1
+         and $told[.][-(($val|length) + 1):] == $val + [$G.period])] as $ai
+   | [$ai[] | $told[.]] as $asked
+   | {i: $i, role: ([range(0; $G.replies|length) | select($G.replies[.] == $f[0:3])][0]),
+      turns: ($ts|length), va: any($val[]; has_id($A; .)),
+      sl: any($told[]; any(.[]; has_id($S; .))),
+      asked_ends_s: (if ($asked|length) == 1 then has_id($S; $asked[0][-(($val|length) + 2)]) else null end),
+      exact: ($r == $f)}
+   | if .exact then . else
+       (([range(0; [($r|length), ($f|length)] | min) | select($r[.] != $f[.])][0])
+        // ([($r|length), ($f|length)] | min)) as $q
+       | $r[$q] as $named | $f[$q] as $wanted
+       | [range(0; $told|length) | select(. as $k | ($ai | index([$k])) == null) | $told[.]] as $others
+       | . + {p: $q, len: ($val|length), ended: (($r|last) == $G.eos),
+              kind: (if $q < 3 then "opening"
+                     elif $q > 3 and $named == $val[0] then "again"
+                     elif $named == $f[$q + 1] then "skip"
+                     elif ($named == $G.period or $named == $G.eos) and $q < ($f|length) - 2 then "closed"
+                     elif $q == ($f|length) - 2 then "long"
+                     else "other" end),
+              at_added: has_id($A; $wanted),
+              after_added: ($q > 3 and has_id($A; $f[$q - 1])),
+              named_follows: ($q > 3 and $named != null
+                              and (has_id($F; [$f[$q - 1], $named])
+                                   or (has_id($lasts; $f[$q - 1]) and $named == $val[0]))),
+              named_in_other: ($named != null and $named != $G.period and $named != $G.eos
+                               and ($val | index([$named])) == null
+                               and any($others[]; index([$named]) != null)),
+              by_var: step($R.trace[$i]; ($r|length); $q),
+              by_ctl: step($C.trace[$i]; ($C.replies[$i]|length); $q)}
+     end]
+| . as $rows | map(select(.exact | not)) as $m
+| {rows: ($rows|length), exact: ($rows|map(select(.exact))|length), lost: ($m|length),
+   three_turns: ($rows|map(select(.turns == 3))|length),
+   asked_found: ($rows|map(select(.asked_ends_s != null))|length),
+   ctl_exact: ([range(0; $P|length) | select($C.replies[.] == $P[.].reference)] | length),
+   added: ($A|length), shared_last: $S,
+   kind: ($m|tally(.kind)), unended: ($m|map(select(.ended | not))|length),
+   lost_role: ($m|tally(.role)),
+   va_rows: ($rows|map(select(.va))|length), va_lost: ($m|map(select(.va))|length),
+   sl_rows: ($rows|map(select(.sl))|length), sl_lost: ($m|map(select(.sl))|length),
+   asked_s_rows: ($rows|map(select(.asked_ends_s == true))|length),
+   asked_s_lost: ($m|map(select(.asked_ends_s == true))|length),
+   va_or_sl_lost: ($m|map(select(.va or .sl))|length),
+   at_or_after_added: ($m|map(select(.at_added or .after_added))|length),
+   named_follows: ($m|map(select(.named_follows))|length),
+   named_in_other: ($m|map(select(.named_in_other))|length),
+   sl_and_other: ($m|map(select(.sl and .named_in_other))|length),
+   by_var: ($m|tally(.by_var)), by_ctl: ($m|tally(.by_ctl)),
+   lost_rows: $m}
+```
+
+The decision numbers, the three panels pooled (`cost-pool.jq`):
+
+```
+# claude-447: the cost trace's decision numbers, the three panels' cost.jq outputs pooled (jq -s). Cause 2: half the lost replies depart at or right after an added id, and rows whose value holds an added id are lost at least 4 times as often as the rest. Cause 1: half the lost replies hold S in a told turn and name a token of the other told turn, and rows holding S are lost at least 4 times as often as the rest. Rates are compared by cross products. Counts only.
+def sum(f): map(f) | add;
+{panels: length, rows: sum(.rows), lost: sum(.lost), unended: sum(.unended),
+ va_rows: sum(.va_rows), va_lost: sum(.va_lost), sl_rows: sum(.sl_rows), sl_lost: sum(.sl_lost),
+ asked_s_rows: sum(.asked_s_rows), asked_s_lost: sum(.asked_s_lost),
+ va_or_sl_lost: sum(.va_or_sl_lost), at_or_after_added: sum(.at_or_after_added),
+ named_follows: sum(.named_follows), named_in_other: sum(.named_in_other), sl_and_other: sum(.sl_and_other),
+ kind: (map(.kind | to_entries[]) | group_by(.key) | map({(.[0].key): (map(.value) | add)}) | (add // {}))}
+| . + {cause2: (.at_or_after_added * 2 >= .lost
+                and .va_lost * (.rows - .va_rows) >= 4 * (.lost - .va_lost) * .va_rows),
+       cause1: (.sl_and_other * 2 >= .lost
+                and .sl_lost * (.rows - .sl_rows) >= 4 * (.lost - .sl_lost) * .sl_rows),
+       spread: (.va_or_sl_lost * 2 <= .lost)}
+| . + {rule: (if .cause2 and .cause1 then "both" elif .cause2 then "cause 2" elif .cause1 then "cause 1"
+              elif .spread then "neither" else "partial" end)}
+```
+
+Checked before this commit:
+- **`cost.jq` on seven hand-built rows** (`fx-*.json`): one exact, and one
+  each of the following. Every count and flag equals the one worked by
+  hand.
+  - `again`, unended, right after an id of A that ends a variety opening.
+  - `skip`, at an id of A.
+  - `closed`.
+  - `long`.
+  - Two `other`: one names the id that follows in a variety opening, and
+    one names a token of the other told turn under 268.
+  - The departing step is offset by an `empty read` in one row and
+    unaligned in another.
+- **A first-draft fault, fixed.** The first draft chose the other told turn
+  with `!=` between turns. The laptop's jq gives two slices of one prompt
+  as equal, so the other told turn came out empty and `named_in_other` was
+  0. The asked turn is now chosen by its index.
+- **`cost-pool.jq` at its edges:**
+  - Cause 2 holds at exactly half the lost replies and at exactly four
+    times the rate. It fails one below either.
+  - Cause 1 is the same.
+  - `neither` fires at exactly half, and `partial` just above it.
+
+The run (`cost1-run.sh`, bfe7d342c424, staged in `runs/c447/cost1` with
+`pins.sha256` 8bd4d9cef4ba):
+1. Stops if it has run. Checks every pinned input: the binary, the key,
+   both grammars, the three panels, both readers, row 176's six GPU
+   reports, the programs, the fixtures and itself.
+2. Runs both programs on the fixtures with wick's jq. Stops unless the
+   outputs equal the laptop's byte for byte.
+3. Reads each panel with `var` and `ctl` on the host, one at a time, with
+   time and peak memory.
+4. Stops unless every host read matches its GPU read: the replies prompt by
+   prompt, the counts field by field, the same reader file and panel, and
+   one step list a reply.
+5. Traces each panel, then pools the three into `decision.json`.
+
+Guesses, before the read:
+1. The instrument holds. The fixtures are equal and all six host reads
+   equal their GPU reads. `ctl` is exact on 512 of each panel. Three turns
+   and one asked turn are found on all 512 rows of `m2-reply512` and third
+   same (8/10).
+2. No lost reply departs in its opening: p is at least 3 on all 64 (8/10).
+3. `skip`, `again` and `closed` together hold at least half of the 64
+   (6/10).
+4. At least three quarters of the lost replies hold an id of A in the value
+   (7/10).
+5. Cause 2's rule holds on the pooled numbers (5/10).
+6. Cause 1's rule fails: fewer than half the lost replies hold 268 in a told
+   turn and name a token of the other told turn (7/10).
+7. On at least half the lost replies, `var`'s departing step is named by a
+   `Token` slot and `ctl`'s step at the same place by a `Pointer` slot
+   (4/10).
+8. Neither role holds more than 18 of `m2-reply512`'s 24 lost (5/10).
+9. Each host read takes under 10 s and under 4 GB peak (8/10).
+
+Decision rules, from `decision.json` (the three panels pooled):
+1. **Instrument.** If a pin, the fixtures or a host-against-GPU check
+   fails, nothing is traced or quoted. Next is the instrument.
+2. **Cause 2:** at least half the lost replies depart at or right after an
+   id of A, and rows whose value holds one are lost at least four times as
+   often as the rest.
+   - Next: plan a variety TRAIN whose pool keeps the 91 ids the variety
+     grammar took out, so every id of A that is a base pool token also
+     stands in TRAIN values. One change against `var`. Dropping the
+     openings that hold a pool id instead would leave 5 and 2, so it is not
+     the next plan. It is a GPU train and needs a sheet with a FIT.
+3. **Cause 1:** at least half the lost replies hold 268 in a told turn and
+   name a token of the other told turn, and rows holding 268 are lost at
+   least four times as often as the rest.
+   - Next: plan a variety TRAIN without the home opening that ends in 268,
+     so no last token ends both roles' openings. One change, with a sheet.
+4. **Both:** one sheet with the two changes as two arms, each alone against
+   `var`.
+5. **Neither:** at most half the lost replies hold an id of A in the value
+   or 268 in a told turn. Row 56's causes, as written, do not explain the
+   cost.
+   - Next: a host slot trace of `var`'s lost replies at the departure
+     place.
+6. **Partial (otherwise).** The flags that hold are named. Next as rule 5,
+   with those rows first.
+- Whatever the rule, the cost is one draw of one reader, `n2rf1`. A rule
+  here closes a configuration, never a mechanism.
