@@ -1,0 +1,191 @@
+{
+  "checks": {
+    "adversarial_shared_article": "covered by production-validator unit test",
+    "adversarial_shared_family": "covered by production-validator unit test",
+    "ambiguous_rows": 0,
+    "invalid_answer_termination": "covered by production-target unit test",
+    "shared_articles": 0,
+    "shared_families": 0,
+    "unknown_family_rejection": "covered by production-family unit tests"
+  },
+  "family_rule": {
+    "authentic_role": "source_question_id must join an authenticated natural row and its normalized question must be a literal suffix of the role prompt; use the same literal-question family",
+    "constructed_role": "grader_case intervention kind with article, target slot, and question slot removed; unknown origin or kind is a hard error",
+    "natural": "lowercase alphanumeric whitespace-normalized exact literal question hash; empty normalization is a hard error",
+    "unknown": "hard error before roster write, target count, or outcome join"
+  },
+  "frozen_split": {
+    "fit_articles": 32,
+    "fit_natural_rows": 236,
+    "fit_role_rows": 2,
+    "internal_articles": 7,
+    "internal_natural_rows": 58,
+    "internal_role_rows": 48
+  },
+  "inputs": {
+    "natural_rows": 294,
+    "role_rows": 50
+  },
+  "limitations": [
+    "All constructed role interventions are on frozen internal articles; only two authentic role rows are on fit articles.",
+    "A zero-leak split therefore cannot qualify role/intervention generalization from this roster alone.",
+    "All 50 role rows have full authored replies with prior agent semantic support, but no human open-ended prose-quality rating.",
+    "Exact lexical families are conservative: semantic paraphrases are not inferred."
+  ],
+  "repeated_families": {
+    "intervention:request-explicit-exclusion": {
+      "articles": 2,
+      "rows": 4,
+      "side": "internal"
+    },
+    "intervention:request-unspecified-incidental": {
+      "articles": 2,
+      "rows": 4,
+      "side": "internal"
+    },
+    "intervention:source-denial": {
+      "articles": 2,
+      "rows": 8,
+      "side": "internal"
+    },
+    "intervention:source-question-mention": {
+      "articles": 2,
+      "rows": 8,
+      "side": "internal"
+    },
+    "intervention:source-replacement": {
+      "articles": 2,
+      "rows": 8,
+      "side": "internal"
+    },
+    "intervention:source-unendorsed-quote": {
+      "articles": 2,
+      "rows": 8,
+      "side": "internal"
+    },
+    "literal-question:0b1bbf91785e855a602387123a7d5319cc140681e277015730715dc8339abd8e": {
+      "articles": 1,
+      "rows": 2,
+      "side": "fit"
+    },
+    "literal-question:1ab5c34066c0ce2e5c0c0752c5b320b79dce25c53a2424e25675b5dfd3f09647": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:44caf27136a63bc5cdb857ddcd8153c9effdcfec55229e057a574164c789f6de": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:63b145c30b7d7efabb6c9fce0d7d3612da8f2d50f6afa1834d0243cf58f48134": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:78fc7ab7e77a370e24828ebf51bf9d736145aa3d756e3462817e770699f069d4": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:79e4cd418bfbf02c49450df1a8616b611457566f16145364688423990724b954": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:8f4ceb5e8dedfff42ff0061be109d2916e8285c863b7820a51c47c4783ec7651": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:9c08dd2fe1a92fd6f1883692f7f9eb407f2cdca386fdaef1cf0787d93dc9c648": {
+      "articles": 1,
+      "rows": 2,
+      "side": "fit"
+    },
+    "literal-question:b7497db766a13398edfff56482ba4c7d515001ab5cadd56aaf297a6e896f7296": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    },
+    "literal-question:fb8aee217dff87cfb037f86f83be19dfd692fd448afd9a33dfa26e63b97b2189": {
+      "articles": 1,
+      "rows": 2,
+      "side": "internal"
+    }
+  },
+  "role_truth_join_after_blind_freeze": {
+    "direct_licensed_answers": 37,
+    "full_authored_replies": 50,
+    "prior_semantic_support": {
+      "expansion": "22/22 independently adjudicated request and value-licensing decisions; 16 direct and 6 qualified",
+      "inventory": "28/28 proposed reply meanings compatible with independent reader answers; 21 direct and 7 qualified",
+      "scope": "agent review on opened TRAIN; no human prose-quality rating"
+    },
+    "qualified_answers": 13,
+    "strata": {
+      "licensed:false": {
+        "internal": 13
+      },
+      "licensed:true": {
+        "fit": 2,
+        "internal": 35
+      },
+      "origin:authentic_opened_train": {
+        "fit": 2,
+        "internal": 8
+      },
+      "origin:constructed_request_role": {
+        "internal": 8
+      },
+      "origin:constructed_source_edit": {
+        "internal": 32
+      },
+      "request_other:explicitly_excluded": {
+        "internal": 4
+      },
+      "request_other:not_mentioned_in_request": {
+        "fit": 2,
+        "internal": 40
+      },
+      "request_other:unspecified_strict_incidental": {
+        "internal": 4
+      },
+      "stance:absent": {
+        "internal": 1
+      },
+      "stance:asserted": {
+        "fit": 1,
+        "internal": 33
+      },
+      "stance:asserted_absence_in_the_source": {
+        "internal": 1
+      },
+      "stance:asserted_exclusion_in_the_source": {
+        "internal": 1
+      },
+      "stance:attributed_quote": {
+        "fit": 1
+      },
+      "stance:denied": {
+        "internal": 4
+      },
+      "stance:interrogative_mention": {
+        "internal": 4
+      },
+      "stance:quoted_without_endorsement": {
+        "internal": 4
+      }
+    }
+  },
+  "schema": "uor-r4.4417-joint-split-feasibility/2",
+  "scope": "opened TRAIN only; no model, held, or accelerator execution",
+  "target_syntax": {
+    "natural_missing_substantive_reply": 60,
+    "natural_single_terminal_eos_and_substantive": 234,
+    "natural_total": 294,
+    "role_reference_qualification": "all 50 are full authored replies; semantic support is recorded separately from syntax",
+    "role_reference_single_terminal_eos_and_substantive": 50,
+    "role_reference_total": 50
+  }
+}
