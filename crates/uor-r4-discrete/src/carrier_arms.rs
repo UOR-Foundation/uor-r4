@@ -30,7 +30,9 @@ pub const SCHEDULES: [SchedulePolicy; 4] = [
     SchedulePolicy::CarrierUniformRowV1,
     SchedulePolicy::InterleavedReadEvery8V1,
 ];
-const COMMENT_PREFIX: &str = "https://github.com/UOR-Foundation/uor-r4/issues/2819#issuecomment-";
+/// This item's issue on the home it was copied to on 28 Nov 2026; [`ISSUE`] is its legacy
+/// number, which release records keep.
+pub const MOVED_ISSUE: u64 = 39;
 
 /// The base config with this arm's schedule and seed, on a seeded-device codebook.
 pub fn arm_config(
@@ -103,10 +105,10 @@ impl CarrierRelease {
             return Err(invalid("prep sheet bytes differ from the released sheet"));
         }
         for url in [&self.fit_url, &self.prerun_url] {
-            let id = url.strip_prefix(COMMENT_PREFIX).unwrap_or("");
-            if id.is_empty() || !id.bytes().all(|b| b.is_ascii_digit()) {
+            if crate::controller::issue_comment_id(url, ISSUE, MOVED_ISSUE).is_none() {
                 return Err(invalid(
-                    "FIT and pre-run reviews must be #2819 comment links",
+                    "FIT and pre-run reviews must be comment links on this item's issue \
+                     (legacy #2819, or #39 since 28 Nov 2026)",
                 ));
             }
         }
@@ -698,8 +700,8 @@ mod tests {
                 path: "sheet.md".into(),
                 sha256: corpus::sha256(b"sheet"),
             },
-            fit_url: format!("{COMMENT_PREFIX}1"),
-            prerun_url: format!("{COMMENT_PREFIX}2"),
+            fit_url: "https://github.com/UOR-Foundation/uor-r4/issues/2819#issuecomment-1".into(),
+            prerun_url: "https://github.com/R4-Laboratories/uor-r4/issues/39#issuecomment-2".into(),
             max_completed_batches: DOSE_BATCHES,
             fresh: FreshPin {
                 tokens_sha256: "t".into(),
@@ -728,6 +730,11 @@ mod tests {
         let mut unlinked = r.clone();
         unlinked.fit_url = "https://example.com/fit".into();
         assert!(!ok(&unlinked, b"sheet", "CarrierCreditV1-1001", 64));
+        // The item's legacy number on the new home is a different issue there.
+        let mut crossed = r.clone();
+        crossed.prerun_url =
+            "https://github.com/R4-Laboratories/uor-r4/issues/2819#issuecomment-2".into();
+        assert!(!ok(&crossed, b"sheet", "CarrierCreditV1-1001", 64));
         let mut missing = r.clone();
         missing.arms.pop();
         assert!(!ok(&missing, b"sheet", "CarrierCreditV1-1001", 64));
