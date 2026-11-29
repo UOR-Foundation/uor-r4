@@ -1,0 +1,9 @@
+# [codex] Physical finite and training release
+
+[codex] Casey authorized one temporary fifth RTX 4090 for this test, at up to USD 1.00/hour additional. Wick's 4090 was training, and four existing rentals were under another lab's ownership. The accepted Vast offer was USD 0.5437037037037037/hour for one 4090. The scoped controller used a live archive-and-teardown watcher and created one contract. Two earlier offer checks produced no contract. The fleet limits for subsequent work are unchanged.
+
+[codex] The finite device release bound the actual SM89 device, independently reviewed instructions, measured executable and prebuilt cubin. The signed witness exercised the production loss and three consecutive integer optimizer steps, including both weaker sides, lane ties, exact hinge thresholds, original-ID-zero exclusion and earlier masked inputs. The two planted coarse/fine gaps moved from −159/−159 to −149/−149 and −149/−150. The finite receipt SHA-256 is `c90986897ed563fd59366c0c60a54a445f816cb8ab090b6dcdfebf84e4081b1e`. [Independent FIT](FIT.md) · [Measured executable](evidence/build.json)
+
+[codex] The training release SHA-256 is `4e1e01bb6517db96b22aef8a7d17f28c638c27c847d0d05a8e9813da040383b1`. It authorizes the registered full original and exchanged assignments on the same device. Its plan is `7dceb135d24a16330cba3f7563f3cb9d1dd7d0322bc7a11c205a13d12d5735ba`. The evaluation release requires both completed fits, three authentic checkpoints and successful readback of the complete fit inventories. [Registered decision and held-data boundary](SHEET.md)
+
+[codex] Both 89-step arm seals and all three full checkpoints verified before the cold evaluation release. Its SHA-256 is `8a2940fe23166b38137ce136f2c52f69c1cdc4472ef3077e1b5f5058af78872f`, bound to fit receipt `b460eb523f72e19a7f174cb905e323ce5891c3284960aaba5ba6fbb0e87339c7`. The ordinary client and independent physical capture use the same projected inputs and stock writer.
