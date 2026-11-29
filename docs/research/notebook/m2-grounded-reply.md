@@ -209,3 +209,4 @@ A row needs a fixed bar, the exact saved model and panel identities, the number 
 
 - [Format and verdict words](./README.md).
 - [`CHARTER.md`](../../../CHARTER.md), sections 3.10, 4.3 and 5.6.
+| 2026-11-29 | [codex] Exact feature census of the deployed D24 ordered and neutral actions across 3,648 blind TRAIN prefixes and a finite D11 source-release check. | The ordered action permits all 3,072 role contrasts jointly, neutral permits 2,304. All 768 direct/unsupported comparisons have identical original query windows and require opposite copy eligibility. One exact source replays through EOS. | Distinguish role recovery from assertion permission before fitting. | **mixed** (finite representation and release evidence, transfer and learned behavior unmeasured) | [4393 report](../../loop/tasks/written-state-count-model/codex-4393/REPORT.md) |
