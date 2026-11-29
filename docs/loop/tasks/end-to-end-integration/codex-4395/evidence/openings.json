@@ -1,0 +1,38 @@
+[
+  {
+    "arm": "frozen",
+    "openings": [
+      {
+        "count": 16,
+        "ids": [
+          223,
+          62
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "true",
+    "openings": [
+      {
+        "count": 16,
+        "ids": [
+          287,
+          772
+        ]
+      }
+    ]
+  },
+  {
+    "arm": "exchanged",
+    "openings": [
+      {
+        "count": 16,
+        "ids": [
+          287,
+          772
+        ]
+      }
+    ]
+  }
+]

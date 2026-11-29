@@ -1,0 +1,938 @@
+[
+  {
+    "arm": "frozen",
+    "pairs": [
+      {
+        "pair": 6,
+        "shared_reply_prefix": 29,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 7,
+            "own": {
+              "offset": 0,
+              "expected": 288,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 287,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 8,
+            "own": {
+              "offset": 0,
+              "expected": 287,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 288,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 11,
+        "shared_reply_prefix": 32,
+        "identical_reply": true,
+        "rows": [
+          {
+            "id": 15,
+            "own": {
+              "offset": 0,
+              "expected": 341,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 772,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 16,
+            "own": {
+              "offset": 0,
+              "expected": 772,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 341,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 22,
+        "shared_reply_prefix": 14,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 31,
+            "own": {
+              "offset": 0,
+              "expected": 363,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 32,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 363,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 27,
+        "shared_reply_prefix": 32,
+        "identical_reply": true,
+        "rows": [
+          {
+            "id": 41,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 2216,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 42,
+            "own": {
+              "offset": 0,
+              "expected": 2216,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 32,
+        "shared_reply_prefix": 29,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 51,
+            "own": {
+              "offset": 0,
+              "expected": 671,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 52,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 671,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 47,
+        "shared_reply_prefix": 32,
+        "identical_reply": true,
+        "rows": [
+          {
+            "id": 75,
+            "own": {
+              "offset": 0,
+              "expected": 2550,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 1653,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 76,
+            "own": {
+              "offset": 0,
+              "expected": 1653,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 2550,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 49,
+        "shared_reply_prefix": 32,
+        "identical_reply": true,
+        "rows": [
+          {
+            "id": 79,
+            "own": {
+              "offset": 0,
+              "expected": 704,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 287,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 80,
+            "own": {
+              "offset": 0,
+              "expected": 287,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 704,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 60,
+        "shared_reply_prefix": 29,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 99,
+            "own": {
+              "offset": 0,
+              "expected": 809,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 598,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 100,
+            "own": {
+              "offset": 0,
+              "expected": 598,
+              "emitted": 223,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 809,
+              "emitted": 223,
+              "stop": "cap"
+            }
+          }
+        ]
+      }
+    ],
+    "shared_reply_prefix_histogram": {
+      "14": 1,
+      "29": 3,
+      "32": 4
+    },
+    "identical_pair_replies": 4,
+    "first_expected_distinct_pairs": 8,
+    "own_first_wrong": {
+      "0": 16
+    }
+  },
+  {
+    "arm": "true",
+    "pairs": [
+      {
+        "pair": 6,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 7,
+            "own": {
+              "offset": 0,
+              "expected": 288,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 1,
+              "expected": 315,
+              "emitted": 772,
+              "stop": "eos"
+            }
+          },
+          {
+            "id": 8,
+            "own": {
+              "offset": 1,
+              "expected": 315,
+              "emitted": 772,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 288,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 11,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 15,
+            "own": {
+              "offset": 0,
+              "expected": 341,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 772,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 16,
+            "own": {
+              "offset": 0,
+              "expected": 772,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 341,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 22,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 31,
+            "own": {
+              "offset": 0,
+              "expected": 363,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 32,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 363,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 27,
+        "shared_reply_prefix": 9,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 41,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 2216,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 42,
+            "own": {
+              "offset": 0,
+              "expected": 2216,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 32,
+        "shared_reply_prefix": 9,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 51,
+            "own": {
+              "offset": 0,
+              "expected": 671,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 52,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 671,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 47,
+        "shared_reply_prefix": 5,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 75,
+            "own": {
+              "offset": 0,
+              "expected": 2550,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 1653,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          },
+          {
+            "id": 76,
+            "own": {
+              "offset": 0,
+              "expected": 1653,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 2550,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 49,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 79,
+            "own": {
+              "offset": 0,
+              "expected": 704,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 1,
+              "expected": 845,
+              "emitted": 772,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 80,
+            "own": {
+              "offset": 1,
+              "expected": 845,
+              "emitted": 772,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 704,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 60,
+        "shared_reply_prefix": 10,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 99,
+            "own": {
+              "offset": 0,
+              "expected": 809,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 598,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 100,
+            "own": {
+              "offset": 0,
+              "expected": 598,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 809,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      }
+    ],
+    "shared_reply_prefix_histogram": {
+      "2": 4,
+      "5": 1,
+      "9": 2,
+      "10": 1
+    },
+    "identical_pair_replies": 0,
+    "first_expected_distinct_pairs": 8,
+    "own_first_wrong": {
+      "0": 14,
+      "1": 2
+    }
+  },
+  {
+    "arm": "exchanged",
+    "pairs": [
+      {
+        "pair": 6,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 7,
+            "own": {
+              "offset": 0,
+              "expected": 288,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 1,
+              "expected": 315,
+              "emitted": 772,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 8,
+            "own": {
+              "offset": 1,
+              "expected": 315,
+              "emitted": 772,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 288,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 11,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 15,
+            "own": {
+              "offset": 0,
+              "expected": 341,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 772,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 16,
+            "own": {
+              "offset": 0,
+              "expected": 772,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 341,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 22,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 31,
+            "own": {
+              "offset": 0,
+              "expected": 363,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 32,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 363,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 27,
+        "shared_reply_prefix": 13,
+        "identical_reply": true,
+        "rows": [
+          {
+            "id": 41,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 2216,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          },
+          {
+            "id": 42,
+            "own": {
+              "offset": 0,
+              "expected": 2216,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 32,
+        "shared_reply_prefix": 10,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 51,
+            "own": {
+              "offset": 0,
+              "expected": 671,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 52,
+            "own": {
+              "offset": 0,
+              "expected": 318,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 671,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 47,
+        "shared_reply_prefix": 13,
+        "identical_reply": true,
+        "rows": [
+          {
+            "id": 75,
+            "own": {
+              "offset": 0,
+              "expected": 2550,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 1653,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          },
+          {
+            "id": 76,
+            "own": {
+              "offset": 0,
+              "expected": 1653,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 2550,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 49,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 79,
+            "own": {
+              "offset": 0,
+              "expected": 704,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 1,
+              "expected": 845,
+              "emitted": 772,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 80,
+            "own": {
+              "offset": 1,
+              "expected": 845,
+              "emitted": 772,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 704,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          }
+        ]
+      },
+      {
+        "pair": 60,
+        "shared_reply_prefix": 2,
+        "identical_reply": false,
+        "rows": [
+          {
+            "id": 99,
+            "own": {
+              "offset": 0,
+              "expected": 809,
+              "emitted": 287,
+              "stop": "cap"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 598,
+              "emitted": 287,
+              "stop": "cap"
+            }
+          },
+          {
+            "id": 100,
+            "own": {
+              "offset": 0,
+              "expected": 598,
+              "emitted": 287,
+              "stop": "eos"
+            },
+            "partner": {
+              "offset": 0,
+              "expected": 809,
+              "emitted": 287,
+              "stop": "eos"
+            }
+          }
+        ]
+      }
+    ],
+    "shared_reply_prefix_histogram": {
+      "2": 5,
+      "10": 1,
+      "13": 2
+    },
+    "identical_pair_replies": 2,
+    "first_expected_distinct_pairs": 8,
+    "own_first_wrong": {
+      "0": 14,
+      "1": 2
+    }
+  }
+]
