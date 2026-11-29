@@ -2063,6 +2063,11 @@ fn chunked_positions(scores: &Tensor, allowed: &Tensor, k: usize) -> Result<Tens
 /// The negative mean L1 displacement of each `query` row to every table row, without gradient,
 /// in row chunks: (rows, vocabulary).
 fn nearest_scores(query: &Tensor, table: &Tensor) -> Result<Tensor> {
+    if distances_fused() {
+        // Same values as the elementwise form below, from one kernel: the selection path never
+        // differentiates these scores.
+        return Ok(crate::l1_distances::l1(query, table)?);
+    }
     let (rows, width) = query.dims2()?;
     let chunk = (NEAREST_CHUNK_ELEMENTS / (table.dim(0)? * width)).max(1);
     let table = table.detach().unsqueeze(0)?;
@@ -2191,6 +2196,15 @@ pub fn set_rival_chunked(on: bool) {
 
 fn rival_chunked() -> bool {
     RIVAL_CHUNKED.with(std::cell::Cell::get)
+}
+
+/// Fused negative-mean-L1 distances for selection.
+pub fn set_distances_fused(on: bool) {
+    DISTANCES_FUSED.with(|cell| cell.set(on));
+}
+
+fn distances_fused() -> bool {
+    DISTANCES_FUSED.with(std::cell::Cell::get)
 }
 
 fn head_margin() -> f64 {
@@ -2344,6 +2358,8 @@ thread_local! {
     /// Find the k rival rows in blocks of the fused selector's 8, instead of k rounds of
     /// argmax-plus-mask: `ceil(k/8)` launches instead of `3k`.
     static RIVAL_CHUNKED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// One fused kernel for the selection scores instead of three unfused elementwise passes.
+    static DISTANCES_FUSED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
     /// Use [`crate::top8_positions`] in place of repeated whole-table `argmax` rounds
     /// (`train-in-space --fast-rivals 1`).
     static FAST_RIVALS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };

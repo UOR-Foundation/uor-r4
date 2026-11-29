@@ -41,6 +41,8 @@ const ARMS_MODULE: &str = "uor_r4_spiralcore_fbs_arms";
 pub(crate) const FUSED_QUANTIZE_MODULE: &str = "uor_r4_fused_quantize";
 /// The Candle custom-module name `top8_positions.rs` loads the exact bounded selector under.
 pub(crate) const TOP8_POSITIONS_MODULE: &str = "uor_r4_top8_positions";
+/// The Candle custom-module name `l1_distances.rs` loads the fused selection distances under.
+pub(crate) const L1_DISTANCES_MODULE: &str = "uor_r4_l1_distances";
 
 /// The kernels of the PTX loaded under the Candle module name `module`: the
 /// list `build.rs` scanned from the sources that PTX compiles. `None` for a
@@ -52,6 +54,7 @@ pub fn module_kernels(module: &str) -> Option<&'static [&'static str]> {
         ARMS_MODULE => Some(kernel_lists::SPIRALCORE_FBS_ARMS_F32),
         FUSED_QUANTIZE_MODULE => Some(kernel_lists::FUSED_QUANTIZE_F32),
         TOP8_POSITIONS_MODULE => Some(kernel_lists::TOP8_POSITIONS_F32),
+        L1_DISTANCES_MODULE => Some(kernel_lists::L1_DISTANCES_F32),
         _ => None,
     }
 }
