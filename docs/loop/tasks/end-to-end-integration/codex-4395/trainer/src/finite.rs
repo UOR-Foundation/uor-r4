@@ -23,7 +23,7 @@ const COARSE_RIVALS: [usize; 2] = [5, 6];
 const FINE_RIVALS: [usize; 2] = [3 * H + 6, 4 * H + 8];
 const BOS_SLOT: usize = 3 * H + 2;
 
-fn planted_model() -> Result<ButterflyV4Model> {
+pub(crate) fn planted_model() -> Result<ButterflyV4Model> {
     let cfg = ButterflyV4Config {
         vocab: HIER_VOCAB,
         dim: 32,
@@ -92,8 +92,8 @@ fn planted_model() -> Result<ButterflyV4Model> {
 }
 
 const STRIDE: usize = 8;
-const LENGTHS: [u32; 2] = [7, 8];
-const TOKENS: [u16; 2 * STRIDE] = [
+pub(crate) const LENGTHS: [u32; 2] = [7, 8];
+pub(crate) const TOKENS: [u16; 2 * STRIDE] = [
     DIRTY,
     0,
     PRIOR[0][0],
@@ -111,7 +111,7 @@ const TOKENS: [u16; 2 * STRIDE] = [
     51,
     1,
 ];
-const MASK: [u8; 2 * STRIDE] = [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1];
+pub(crate) const MASK: [u8; 2 * STRIDE] = [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1];
 const STEPS: usize = 3;
 
 struct Reference {
@@ -152,26 +152,29 @@ fn portable_batch(model: &ButterflyV4Model, eos_shift: u32) -> Result<Reference>
     })
 }
 
-struct UpdateWitness {
-    support: u64,
-    gradient: Vec<i64>,
-    updated: FlatV4AdamWBuffers,
-    state: (Vec<i32>, Vec<i32>),
+pub(crate) struct UpdateWitness {
+    pub(crate) loss_q15: u128,
+    pub(crate) support: u64,
+    pub(crate) gradient: Vec<i64>,
+    pub(crate) updated: FlatV4AdamWBuffers,
+    pub(crate) state: (Vec<i32>, Vec<i32>),
 }
 
 // Each intervention starts a new engine at the same parameter and moment words.
-fn witness(
+pub(crate) fn witness(
     model: &ButterflyV4Model,
     tokens: &[u16],
     mask: &[u8],
     lengths: &[u32],
+    eos_shift: u32,
 ) -> Result<UpdateWitness> {
     let mut updated = model.clone();
     let mut moments = ButterflyV4AdamState::zeros(model.cfg);
     let mut device = CudaV4ButterflyEngine::new(model, &moments, 2, STRIDE - 1)?;
     device.reset_stream_states()?;
     device.zero_grads()?;
-    let (_, support) = device.accumulate_batch(tokens, mask, lengths, STRIDE, true, EOS_SHIFT)?;
+    let (loss_q15, support) =
+        device.accumulate_batch(tokens, mask, lengths, STRIDE, true, eos_shift)?;
     let gradient = device.download_grads()?;
     let state = device.download_carry_and_shift()?;
     device.apply_adamw_step(
@@ -184,6 +187,7 @@ fn witness(
     )?;
     device.download_into(&mut updated, &mut moments)?;
     Ok(UpdateWitness {
+        loss_q15,
         support,
         gradient,
         updated: FlatV4AdamWBuffers::pack(&updated, &moments),
@@ -191,7 +195,7 @@ fn witness(
     })
 }
 
-fn changed<T: PartialEq>(left: &[T], right: &[T]) -> usize {
+pub(crate) fn changed<T: PartialEq>(left: &[T], right: &[T]) -> usize {
     left.iter().zip(right).filter(|(a, b)| a != b).count()
 }
 
@@ -200,17 +204,17 @@ fn later_target_check(model: &ButterflyV4Model) -> Result<Value> {
     // a second content token at 6 followed by its own EOS at 7.
     let mut alternative = TOKENS;
     alternative[STRIDE + 6] = TARGETS[0];
-    let full = witness(model, &TOKENS, &MASK, &LENGTHS)?;
-    let alt = witness(model, &alternative, &MASK, &LENGTHS)?;
+    let full = witness(model, &TOKENS, &MASK, &LENGTHS, EOS_SHIFT)?;
+    let alt = witness(model, &alternative, &MASK, &LENGTHS, EOS_SHIFT)?;
     let mut no_eos = MASK;
     no_eos[6] = 0;
     no_eos[STRIDE + 7] = 0;
-    let content = witness(model, &TOKENS, &no_eos, &LENGTHS)?;
+    let content = witness(model, &TOKENS, &no_eos, &LENGTHS, EOS_SHIFT)?;
     let mut openings = [0; 2 * STRIDE];
     openings[5] = 1;
     openings[STRIDE + 5] = 1;
-    let first = witness(model, &TOKENS, &openings, &LENGTHS)?;
-    let first_alt = witness(model, &alternative, &openings, &LENGTHS)?;
+    let first = witness(model, &TOKENS, &openings, &LENGTHS, EOS_SHIFT)?;
+    let first_alt = witness(model, &alternative, &openings, &LENGTHS, EOS_SHIFT)?;
     require(
         [
             full.support,
@@ -246,8 +250,8 @@ fn later_target_check(model: &ButterflyV4Model) -> Result<Value> {
     };
     // The differing ID is now a label only. Neither engine feeds it back.
     let truncated = [LENGTHS[0], LENGTHS[1] - 1];
-    let target = witness(model, &TOKENS, &MASK, &truncated)?;
-    let target_alt = witness(model, &alternative, &MASK, &truncated)?;
+    let target = witness(model, &TOKENS, &MASK, &truncated, EOS_SHIFT)?;
+    let target_alt = witness(model, &alternative, &MASK, &truncated, EOS_SHIFT)?;
     require(
         target.support == 4 && target_alt.support == 4 && target.state == target_alt.state,
         "changed final label affected its causal history",
@@ -261,12 +265,16 @@ fn later_target_check(model: &ButterflyV4Model) -> Result<Value> {
 }
 
 pub fn run() -> Result<Value> {
+    Ok(run_with_shift(EOS_SHIFT)?.0)
+}
+
+pub(crate) fn run_with_shift(eos_shift: u32) -> Result<(Value, FlatV4AdamWBuffers)> {
     let mut model = planted_model()?;
     let later_targets = later_target_check(&model)?;
     let mut adam = ButterflyV4AdamState::zeros(model.cfg);
     let mut engine = CudaV4ButterflyEngine::new(&model, &adam, 2, STRIDE - 1)?;
     require(
-        engine.accumulate_batch(&TOKENS, &[0; 2 * STRIDE], &LENGTHS, STRIDE, true, EOS_SHIFT)?
+        engine.accumulate_batch(&TOKENS, &[0; 2 * STRIDE], &LENGTHS, STRIDE, true, eos_shift)?
             == (0, 0)
             && engine.download_grads()?.iter().all(|&g| g == 0),
         "zero-mask production kernel wrote loss or gradient",
@@ -274,19 +282,23 @@ pub fn run() -> Result<Value> {
     let mut evidence = Vec::with_capacity(STEPS);
     for _ in 0..STEPS {
         let unboosted = portable_batch(&model, 0)?;
-        let oracle = portable_batch(&model, EOS_SHIFT)?;
+        let oracle = portable_batch(&model, eos_shift)?;
         let step = model.step + 1;
         let seed = optimizer_seed(step);
         engine.reset_stream_states()?;
         engine.zero_grads()?;
-        let loss = engine.accumulate_batch(&TOKENS, &MASK, &LENGTHS, STRIDE, true, EOS_SHIFT)?;
+        let loss = engine.accumulate_batch(&TOKENS, &MASK, &LENGTHS, STRIDE, true, eos_shift)?;
         let actual = engine.download_grads()?;
         let native_gradients = FlatV4AdamWBuffers::pack_grad(&model, &oracle.gradient);
         let (carry, shift) = engine.download_carry_and_shift()?;
         require(
             loss == oracle.loss
                 && loss.1 == 5
-                && loss.0 > unboosted.loss.0
+                && if eos_shift == 0 {
+                    loss.0 == unboosted.loss.0
+                } else {
+                    loss.0 > unboosted.loss.0
+                }
                 && oracle.carry == carry
                 && oracle.shift == shift
                 && actual == native_gradients,
@@ -367,13 +379,14 @@ pub fn run() -> Result<Value> {
             "writer_positions": writer_positions, "cold_prepared_replay_boundaries": replay_boundaries,
         }));
     }
-    Ok(json!({
+    let receipt = json!({
         "schema": "uor-r4.4395-physical-finite/1",
         "stock_full_gradient_and_optimizer_match": true,
         "later_target_check": later_targets,
         "stock_carry_shift_and_writer_match": true,
         "masked_prefix_reverse_credit": true,
-        "eos_target_with_stock_shift": EOS_SHIFT,
+        "eos_target_with_stock_shift": eos_shift,
         "steps": evidence,
-    }))
+    });
+    Ok((receipt, FlatV4AdamWBuffers::pack(&model, &adam)))
 }

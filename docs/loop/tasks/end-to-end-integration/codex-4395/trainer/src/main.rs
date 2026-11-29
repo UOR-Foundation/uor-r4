@@ -10,6 +10,9 @@ mod input;
 mod plan;
 #[cfg(feature = "cuda")]
 mod train;
+#[cfg(feature = "cuda")]
+#[path = "../../../codex-4402/trainer/weighting.rs"]
+mod weighting;
 
 use serde_json::Value;
 use std::{env, error::Error, path::PathBuf};
@@ -21,6 +24,26 @@ fn run() -> Result<Value> {
     match args.as_slice() {
         [command, parent, tape, roles, candidates, tokenizer, roster] if command == "plan" => {
             Ok(plan::prepare(parent, tape, roles, candidates, tokenizer, roster)?.summary())
+        }
+        #[cfg(feature = "cuda")]
+        [command, out, go, pin] if command == "finite-weighting" => weighting::finite(out, go, pin),
+        [command, parent, tokenizer, roster, roster_pin] if command == "plan-weighting" => {
+            Ok(plan::prepare_weighting(parent, tokenizer, roster, roster_pin)?.summary())
+        }
+        #[cfg(feature = "cuda")]
+        [
+            command,
+            parent,
+            tokenizer,
+            roster,
+            roster_pin,
+            finite,
+            out,
+            go,
+            pin,
+        ] if command == "train-weighting" => {
+            let prepared = plan::prepare_weighting(parent, tokenizer, roster, roster_pin)?;
+            weighting::fit(prepared, finite, out, go, pin)
         }
         #[cfg(feature = "cuda")]
         [command, out, go, pin] if command == "finite" => train::finite(out, go, pin),
@@ -45,6 +68,10 @@ fn run() -> Result<Value> {
             "usage: v4-full-reply-train plan PARENT TAPE ROLES CANDIDATES TOKENIZER ROSTER\n",
             "       v4-full-reply-train finite OUT GO GO_SHA (CUDA build)\n",
             "       v4-full-reply-train train PARENT TAPE ROLES CANDIDATES TOKENIZER ROSTER ",
+            "FINITE_RECEIPT OUT GO GO_SHA (CUDA build)\n",
+            "       v4-full-reply-train plan-weighting PARENT TOKENIZER ROSTER ROSTER_SHA\n",
+            "       v4-full-reply-train finite-weighting OUT GO GO_SHA (CUDA build)\n",
+            "       v4-full-reply-train train-weighting PARENT TOKENIZER ROSTER ROSTER_SHA ",
             "FINITE_RECEIPT OUT GO GO_SHA (CUDA build)"
         )
         .into()),

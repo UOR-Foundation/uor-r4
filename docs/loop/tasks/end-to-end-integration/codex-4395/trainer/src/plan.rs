@@ -2,14 +2,14 @@ use crate::{Result, input};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{fs, path::Path};
+use std::{collections::HashSet, fs, path::Path};
 use uor_r4_native_vector::{butterfly_rotor::LossKind, butterfly_rotor_v4::ButterflyV4Model};
 
 pub const PARENT: &str = "7d364328d18fe79adb4ca0644ad848116eb8156a0851d6818aa3899cf6ee8cb8";
 const TAPE: &str = "04bd9afa81b3add647bfcd7d3db38ddfea4c5f5b404f74dd31aa7a1e09158072";
 const ROLES: &str = "23ee79414e0b8dca87cd3c81df8e71e2d5077973908f2ee77afac4b8cfffc92c";
 const CANDIDATES: &str = "12cd1bef84af672078cd530caa5f18da96f44cd6ef5c775d78109a2e6a53b103";
-const TOKENIZER: &str = "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
+pub const TOKENIZER: &str = "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
 const ROSTER_SHA256: &str = "8e3e9fdde924095de76bc0c825a5bd273ae4796267648d40b9153ad276b7f2dc";
 pub const PASSES: usize = 16;
 pub const PAIRS: usize = 8;
@@ -116,7 +116,11 @@ fn validate(row: &Row, original: &TapeRow, prefix: &[u16]) -> bool {
         && row.prefix == original.prefix
         && row.prefix == prefix
         && row.expected == original.expected
-        && (1..=MAX_PREFIX).contains(&row.prefix.len())
+        && valid_layout(row)
+}
+
+fn valid_layout(row: &Row) -> bool {
+    (1..=MAX_PREFIX).contains(&row.prefix.len())
         && row.prefix[0] == 0
         && row.prefix[1..].iter().all(|id| (1..4096).contains(id))
         && (2..=MAX_REPLY).contains(&row.expected.len())
@@ -167,6 +171,50 @@ pub fn prepare(
         )?;
     }
 
+    let inputs = json!({
+        "checkpoint_sha256": PARENT, "tape_sha256": TAPE, "roles_sha256": ROLES,
+        "candidates_sha256": CANDIDATES, "tokenizer_sha256": TOKENIZER,
+        "roster_sha256": sha(&roster_bytes)
+    });
+    finish(parent, pairs, PASSES, 4395, inputs)
+}
+
+pub fn prepare_weighting(
+    parent: &Path,
+    tokenizer: &Path,
+    roster: &Path,
+    pin: &Path,
+) -> Result<Prepared> {
+    pinned(tokenizer, TOKENIZER, "released tokenizer")?;
+    let pin = pin.to_str().ok_or("invalid fit roster digest")?;
+    let roster_bytes = pinned(roster, pin, "4402 fit roster")?;
+    let Roster { schema, pairs } = serde_json::from_slice(&roster_bytes)?;
+    let mut seen_rows = HashSet::new();
+    let mut seen_answers = HashSet::new();
+    require(
+        schema == "uor-v4-full-reply-roster-v1"
+            && pairs.len() == 32
+            && pairs.windows(2).all(|w| w[0].pair < w[1].pair)
+            && pairs.iter().all(|pair| pair.a.prefix != pair.b.prefix)
+            && pairs.iter().flat_map(Pair::rows).all(|row| {
+                seen_rows.insert(row.id) && seen_answers.insert(&row.expected) && valid_layout(row)
+            }),
+        "expected 32 ordered pairs, distinct histories within pairs, 64 unique row ids and 64 unique valid complete responses",
+    )?;
+    let inputs =
+        json!({ "checkpoint_sha256": PARENT, "tokenizer_sha256": TOKENIZER, "roster_sha256": pin });
+    finish(parent, pairs, 4, 4402, inputs)
+}
+
+fn finish(
+    parent: &Path,
+    pairs: Vec<Pair>,
+    passes: usize,
+    unit: u32,
+    inputs: Value,
+) -> Result<Prepared> {
+    let pair_count = pairs.len();
+    let updates = passes * pair_count;
     let parent_bytes = pinned(parent, PARENT, "original frozen 4391 parent")?;
     let parent = ButterflyV4Model::from_bytes(&parent_bytes)?;
     let cfg = parent.cfg;
@@ -181,7 +229,7 @@ pub fn prepare(
         ) == (4096, 512, 10, 4, 8, 32)
             && cfg.loss_kind == LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 }
             && parent.to_bytes() == parent_bytes
-            && parent.step.checked_add((PASSES * PAIRS) as u64).is_some(),
+            && parent.step.checked_add(updates as u64).is_some(),
         "parent configuration, native loss, checkpoint round trip, or step mismatch",
     )?;
 
@@ -199,7 +247,7 @@ pub fn prepare(
     let mut assignment = [Sha256::new(), Sha256::new()];
     let mut tokens = vec![0; 2 * STRIDE];
     let mut mask = vec![0; 2 * STRIDE];
-    for (index, pair) in pairs.iter().cycle().take(PAIRS * PASSES).enumerate() {
+    for (index, pair) in pairs.iter().cycle().take(updates).enumerate() {
         let step = parent.step + index as u64 + 1;
         schedule.update((pair.pair as u64).to_le_bytes());
         schedule.update(optimizer_seed(step).to_le_bytes());
@@ -217,13 +265,9 @@ pub fn prepare(
     }
     let [truth, exchanged] = assignment.map(|digest| hex::encode(digest.finalize()));
     require(truth != exchanged, "exchanged-label schedule matches truth")?;
-    let receipt = json!({
-        "schema": "uor-r4.4395-plan/1",
-        "inputs": {
-            "checkpoint_sha256": PARENT, "tape_sha256": TAPE, "roles_sha256": ROLES,
-            "candidates_sha256": CANDIDATES, "tokenizer_sha256": TOKENIZER,
-            "roster_sha256": sha(&roster_bytes)
-        },
+    let mut receipt = json!({
+        "schema": format!("uor-r4.{unit}-plan/1"),
+        "inputs": inputs,
         "parent_step": parent.step,
         "parameter_words": parent.param_count(),
         "permutation_u16le_sha256": sha(&parent.vocab_perm.iter().flat_map(|id| id.to_le_bytes()).collect::<Vec<_>>()),
@@ -235,12 +279,12 @@ pub fn prepare(
             "prefix_ids": pair.rows().map(|row| row.prefix.len()),
             "reply_ids_including_eos": pair.rows().map(|row| row.expected.len())
         })).collect::<Vec<_>>(),
-        "passes": PASSES,
-        "pair_batches_per_fit": PASSES * PAIRS,
-        "original_prefix_ids_per_fit": PASSES * prefix_ids,
-        "causal_ids_per_fit": PASSES * (prefix_ids + supervision - 2 * PAIRS),
-        "supervised_reply_ids_per_fit": PASSES * supervision,
-        "eos_targets_per_fit": PASSES * 2 * PAIRS,
+        "passes": passes,
+        "pair_batches_per_fit": updates,
+        "original_prefix_ids_per_fit": passes * prefix_ids,
+        "causal_ids_per_fit": passes * (prefix_ids + supervision - 2 * pair_count),
+        "supervised_reply_ids_per_fit": passes * supervision,
+        "eos_targets_per_fit": updates * 2,
         "batch_size": 2, "batch_stride": STRIDE,
         "target_mask": {"prompt": 0, "reply_including_eos": 1, "padding": 0},
         "loss": {"name": "HB64 full coarse and target fine fields", "eos_original_id": EOS, "eos_shift": EOS_SHIFT},
@@ -251,6 +295,13 @@ pub fn prepare(
             "learn_pkm_keys": true, "step_key": "seed XOR (absolute_step * 0x9e3779b97f4a7c15 mod 2^64)"
         }
     });
+    if unit == 4402 {
+        receipt["loss"]
+            .as_object_mut()
+            .ok_or("missing loss object")?
+            .remove("eos_shift");
+        receipt["loss"]["eos_shifts"] = json!({"one": 0, "four": EOS_SHIFT});
+    }
     let sha256 = sha(&serde_json::to_vec(&receipt)?);
     Ok(Prepared {
         parent,

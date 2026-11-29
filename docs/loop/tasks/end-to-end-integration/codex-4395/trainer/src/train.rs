@@ -3,8 +3,8 @@ use crate::{
     backend::{FlatV4AdamWBuffers, gpu::CudaV4ButterflyEngine},
     finite,
     plan::{
-        EOS, EOS_SHIFT, EPSILON, LR_Q8, PAIRS, PARENT, PASSES, Prepared, STRIDE,
-        WEIGHT_DECAY_SHIFT, optimizer_seed, pinned, record_batch, require, sha,
+        EOS, EOS_SHIFT, EPSILON, LR_Q8, PARENT, PASSES, Prepared, STRIDE, WEIGHT_DECAY_SHIFT,
+        optimizer_seed, pinned, record_batch, require, sha,
     },
 };
 use serde::Deserialize;
@@ -25,18 +25,19 @@ const OPTIMIZER: &str = "optimizer.bin";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Go {
+pub(crate) struct Go {
     schema: String,
     lab: String,
     unit: u32,
     mode: String,
-    fit_sha256: String,
-    executable_sha256: String,
-    cubin_sha256: String,
-    gpu_uuid: String,
-    compute_cap: String,
+    pub(crate) fit_sha256: String,
+    pub(crate) source_sha256: Option<String>,
+    pub(crate) executable_sha256: String,
+    pub(crate) cubin_sha256: String,
+    pub(crate) gpu_uuid: String,
+    pub(crate) compute_cap: String,
     plan_sha256: Option<String>,
-    finite_sha256: Option<String>,
+    pub(crate) finite_sha256: Option<String>,
 }
 
 fn digest_pin(s: &str) -> bool {
@@ -63,19 +64,26 @@ fn valid_later_target_check(check: &Value) -> bool {
             })
 }
 
-fn admitted(mode: &str, path: &Path, pin: &Path, plan: Option<&Prepared>) -> Result<(Go, Vec<u8>)> {
+pub(crate) fn admitted(
+    mode: &str,
+    path: &Path,
+    pin: &Path,
+    plan: Option<&Prepared>,
+    unit: u32,
+) -> Result<(Go, Vec<u8>)> {
     let pin = pin
         .to_str()
         .filter(|s| digest_pin(s))
         .ok_or("invalid GO digest")?;
-    let bytes = pinned(path, pin, "4395 GO")?;
+    let bytes = pinned(path, pin, "training GO")?;
     let go: Go = serde_json::from_slice(&bytes)?;
     require(
-        go.schema == "uor-r4.4395-go/1"
+        go.schema == format!("uor-r4.{unit}-go/1")
             && go.lab == "codex"
-            && go.unit == 4395
+            && go.unit == unit
             && go.mode == mode
             && digest_pin(&go.fit_sha256)
+            && go.source_sha256.as_deref().is_some_and(digest_pin) == (unit == 4402)
             && digest_pin(&go.executable_sha256)
             && sha(crate::backend::gpu::INT_V4_CUBIN_BYTES) == go.cubin_sha256
             && go.plan_sha256.as_deref() == plan.map(|p| p.sha256.as_str())
@@ -119,7 +127,7 @@ fn admitted(mode: &str, path: &Path, pin: &Path, plan: Option<&Prepared>) -> Res
     Ok((go, bytes))
 }
 
-fn mkdir(path: &Path) -> Result<()> {
+pub(crate) fn mkdir(path: &Path) -> Result<()> {
     fs::DirBuilder::new().mode(0o700).create(path)?;
     Ok(())
 }
@@ -132,7 +140,7 @@ fn create(path: &Path) -> Result<fs::File> {
         .open(path)?)
 }
 
-fn save(path: &Path, bytes: &[u8]) -> Result<String> {
+pub(crate) fn save(path: &Path, bytes: &[u8]) -> Result<String> {
     let mut file = create(path)?;
     file.write_all(bytes)?;
     file.sync_all()?;
@@ -144,7 +152,7 @@ fn save(path: &Path, bytes: &[u8]) -> Result<String> {
     Ok(hash)
 }
 
-fn seal(dir: &Path, members: &[(&str, String)]) -> Result<String> {
+pub(crate) fn seal(dir: &Path, members: &[(&str, String)]) -> Result<String> {
     let mut ledger = String::new();
     for (name, digest) in members {
         ledger.push_str(&format!("{digest}  {name}\n"));
@@ -157,7 +165,7 @@ fn seal(dir: &Path, members: &[(&str, String)]) -> Result<String> {
 }
 
 pub fn finite(out: &Path, path: &Path, pin: &Path) -> Result<Value> {
-    let (go, go_bytes) = admitted("finite", path, pin, None)?;
+    let (go, go_bytes) = admitted("finite", path, pin, None, 4395)?;
     mkdir(out)?;
     let go_sha = save(&out.join("GO.json"), &go_bytes)?;
     let evidence = finite::run()?;
@@ -174,7 +182,12 @@ pub fn finite(out: &Path, path: &Path, pin: &Path) -> Result<Value> {
     Ok(json!({ "receipt_sha256": receipt_sha, "seal_sha256": seal_sha }))
 }
 
-fn check_finite_seal(path: &Path, finite_pin: &str, fit: &Go) -> Result<(Vec<u8>, String)> {
+pub(crate) fn check_finite_seal(
+    path: &Path,
+    finite_pin: &str,
+    fit: &Go,
+    unit: u32,
+) -> Result<(Vec<u8>, String)> {
     require(
         path.file_name().is_some_and(|name| name == "COMPLETE.json"),
         "expected the sealed finite directory's COMPLETE.json",
@@ -196,13 +209,14 @@ fn check_finite_seal(path: &Path, finite_pin: &str, fit: &Go) -> Result<(Vec<u8>
     )?;
     let go: Go = serde_json::from_slice(&pinned(&root.join("GO.json"), go_sha, "finite GO")?)?;
     require(
-        go.schema == "uor-r4.4395-go/1"
+        go.schema == format!("uor-r4.{unit}-go/1")
             && go.lab == "codex"
-            && go.unit == 4395
+            && go.unit == unit
             && go.mode == "finite"
             && go.plan_sha256.is_none()
             && go.finite_sha256.is_none()
             && go.fit_sha256 == fit.fit_sha256
+            && go.source_sha256 == fit.source_sha256
             && go.executable_sha256 == fit.executable_sha256
             && go.cubin_sha256 == fit.cubin_sha256
             && go.gpu_uuid == fit.gpu_uuid
@@ -234,14 +248,14 @@ fn host_rejects_unsealed_finite_and_cross_fit_releases() -> Result<()> {
     let receipt_sha = save(&complete, &serde_json::to_vec(&receipt)?)?;
     let mut bound: Go = serde_json::from_value(registered_go)?;
     bound.mode = "train".into();
-    assert!(check_finite_seal(&complete, &receipt_sha, &bound).is_err());
+    assert!(check_finite_seal(&complete, &receipt_sha, &bound, 4395).is_err());
     seal(
         &dir,
         &[("GO.json", go_sha), ("COMPLETE.json", receipt_sha.clone())],
     )?;
-    assert!(check_finite_seal(&complete, &receipt_sha, &bound).is_ok());
+    assert!(check_finite_seal(&complete, &receipt_sha, &bound, 4395).is_ok());
     bound.fit_sha256 = "c".repeat(64);
-    assert!(check_finite_seal(&complete, &receipt_sha, &bound).is_err());
+    assert!(check_finite_seal(&complete, &receipt_sha, &bound, 4395).is_err());
     Ok(())
 }
 
@@ -255,7 +269,10 @@ fn words_changed(baseline: &[i16], current: &[i16]) -> Value {
     json!({ "words": current.len(), "changed": changed, "max_abs_delta": max_delta })
 }
 
-fn weights_changed(baseline: &FlatV4AdamWBuffers, current: &FlatV4AdamWBuffers) -> Value {
+pub(crate) fn weights_changed(
+    baseline: &FlatV4AdamWBuffers,
+    current: &FlatV4AdamWBuffers,
+) -> Value {
     let boundaries = &baseline.slices.offsets;
     let groups = [
         ("input_embeddings", 0, 1),
@@ -308,12 +325,15 @@ fn save_state(path: &Path, words: &[i32]) -> Result<String> {
     save(path, &bytes)
 }
 
-fn run_arm(
+pub(crate) fn run_arm(
     name: &str,
     prepared: &Prepared,
     out: &Path,
     baseline: &FlatV4AdamWBuffers,
+    eos_shift: u32,
+    passes: usize,
 ) -> Result<(Value, FlatV4AdamWBuffers)> {
+    let pairs = prepared.pairs.len();
     let arm = out.join(name);
     mkdir(&arm)?;
     let mut model = prepared.parent.clone();
@@ -337,7 +357,7 @@ fn run_arm(
             .pairs
             .iter()
             .cycle()
-            .take(PASSES * PAIRS)
+            .take(passes * pairs)
             .enumerate()
         {
             let exchanged = name == "exchanged";
@@ -356,7 +376,7 @@ fn run_arm(
             device.reset_stream_states()?;
             device.zero_grads()?;
             let (loss, count) =
-                device.accumulate_batch(&tokens, &mask, &lengths, STRIDE, true, EOS_SHIFT)?;
+                device.accumulate_batch(&tokens, &mask, &lengths, STRIDE, true, eos_shift)?;
             require(
                 count == support as u64 && eos == 2,
                 "device support or scheduled EOS count differs from full-reply mask",
@@ -375,15 +395,15 @@ fn run_arm(
             serde_json::to_writer(
                 &mut steps,
                 &json!({
-                    "pair": pair.pair, "pass": index / PAIRS + 1, "step": step, "rounding_key": seed,
+                    "pair": pair.pair, "pass": index / pairs + 1, "step": step, "rounding_key": seed,
                     "prefix_lengths": prefixes, "record_lengths": lengths, "causal_ids": active,
                     "supervised_reply_ids": count, "eos_targets": eos, "loss_q15": loss
                 }),
             )?;
             steps.write_all(b"\n")?;
             steps.flush()?;
-            if updates.is_multiple_of(PAIRS) {
-                eprintln!("{name} pass {}/{PASSES}", updates / PAIRS);
+            if updates.is_multiple_of(pairs) {
+                eprintln!("{name} pass {}/{passes}", updates / pairs);
             }
         }
         device.download_into(&mut model, &mut adam)?;
@@ -443,9 +463,9 @@ pub fn fit(
     path: &Path,
     pin: &Path,
 ) -> Result<Value> {
-    let (go, go_bytes) = admitted("train", path, pin, Some(&prepared))?;
+    let (go, go_bytes) = admitted("train", path, pin, Some(&prepared), 4395)?;
     let finite_pin = go.finite_sha256.as_deref().ok_or("missing finite pin")?;
-    let (finite_bytes, finite_members_sha256) = check_finite_seal(finite, finite_pin, &go)?;
+    let (finite_bytes, finite_members_sha256) = check_finite_seal(finite, finite_pin, &go, 4395)?;
     let finite: Value = serde_json::from_slice(&finite_bytes)?;
     let evidence = &finite["evidence"];
     require(
@@ -477,7 +497,7 @@ pub fn fit(
     let zero = ButterflyV4AdamState::zeros(prepared.parent.cfg);
     let baseline = FlatV4AdamWBuffers::pack(&prepared.parent, &zero);
     drop(zero);
-    let (frozen, frozen_flat) = run_arm("frozen", &prepared, out, &baseline)?;
+    let (frozen, frozen_flat) = run_arm("frozen", &prepared, out, &baseline, EOS_SHIFT, PASSES)?;
     require(
         frozen["checkpoint_sha256"] == PARENT
             && frozen_flat.adam_m.iter().all(|&word| word == 0)
@@ -485,8 +505,9 @@ pub fn fit(
         "frozen checkpoint or initial moments changed",
     )?;
     drop(frozen_flat);
-    let (truth, true_flat) = run_arm("true", &prepared, out, &baseline)?;
-    let (exchanged, exchanged_flat) = run_arm("exchanged", &prepared, out, &baseline)?;
+    let (truth, true_flat) = run_arm("true", &prepared, out, &baseline, EOS_SHIFT, PASSES)?;
+    let (exchanged, exchanged_flat) =
+        run_arm("exchanged", &prepared, out, &baseline, EOS_SHIFT, PASSES)?;
     let plan = &prepared.receipt;
     for (name, arm) in [("true", &truth), ("exchanged", &exchanged)] {
         require(
