@@ -1,0 +1,120 @@
+{
+  "schema": "uor-r4.4409-cold-readback/1",
+  "go_sha256": "e7f0ff5b8c600e1c687e8093e71c5e0eb036367f9e3cbf0306212992238b91a7",
+  "run_manifest_sha256": "e5beee039b4ae46189c3dec1036d604f0ec093443766e16f4816884ff49f1c83",
+  "grade_sha256": "f4534a5cec83cc0dc14057661c34ee3dc86bf60b6367840940f65a60d70f1ebd",
+  "ordinary_outcome_sha256": "27e7887f791304c0602f875b8de7d640078245231c5b83dc99f2e3ae25aa4793",
+  "gpu_uuid": "GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41",
+  "training_trace_summary": {
+    "boundaries": 108,
+    "all_prior_state_equal": true,
+    "head_features_equal": true,
+    "changed_final_route_or_scores": 108,
+    "changed_final_slots": 108,
+    "changed_read": 108,
+    "changed_features": 108,
+    "changed_pkm_winner": 8,
+    "changed_head_winner": 17
+  },
+  "arms": [
+    {
+      "arm": "frozen",
+      "weights_audit_sha256": "850c0783030329caada007f21d4b1dd3b60cd1d68a64fe14cb94e3e6a39a3126",
+      "training_trace_go_sha256": "2f78d526fca5f0298bc60902e94b42b546f1db7fac7ef2a01553a58fd97fcc10",
+      "training_parity": {
+        "checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+        "original_id_carry_shift_match": true,
+        "physical_sha256": "eb0cc8725160c7fc3d9285482911a015bd8bc0c7d34224b0ebde374a5f2a5edd",
+        "requests_sha256": "e247cf8077ddfe4ecb3745a6bec984d8ad4a701118e810fd20a367faff7e21cd",
+        "route_slot_score_weight_comparisons": 62208,
+        "rows": 108,
+        "schema": "uor-r4.4409-tail-pkm-parity/1",
+        "tail_word_comparisons": 774144
+      },
+      "ordinary_parity": {
+        "checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+        "ordinary_capture_sha256": "1076d88277733a49af527848d81751f91ea5f5081505511a1813bb22654ccc8a",
+        "projection_sha256": "8e55d44a0d1e5e11c59607da9b82a07f6a1539a351d8a6337521fdf6531c9df5",
+        "rows": 88,
+        "state_boundaries": 1536,
+        "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+        "stock_self_fed_cuda_matches": true
+      },
+      "ordinary_transcripts": {
+        "all_original_transcripts_match": true,
+        "capture_sha256": "1076d88277733a49af527848d81751f91ea5f5081505511a1813bb22654ccc8a",
+        "checkpoint_sha256": "0bccf4b9d1c3d1e6e9994153114121e81f83ac95e3882d711de48a47f93d138b",
+        "manifest_sha256": "6b6241c0ca45d42f3990ce9be133c04d07a2f8fd4dd37e0c29a6e96ffdbbf6f2",
+        "replies_containing_literal_eos_text": 0,
+        "rows": 88,
+        "state_boundaries": 1536
+      }
+    },
+    {
+      "arm": "head",
+      "weights_audit_sha256": "f94d905ac0319e5f334b7ddbb21eaddec2bf01137926c71350f036279a5935c0",
+      "training_trace_go_sha256": "0d606b1f34a6bf1ae73520d72888865d61fd1c4e3a843061e3d9c72df608b212",
+      "training_parity": {
+        "checkpoint_sha256": "f3cf8b129024b2bcfca5ecbea0bc57c7d764f150e7b0daf81e6fd4ceb26c2d25",
+        "original_id_carry_shift_match": true,
+        "physical_sha256": "edf9d7ee49f7827eb15cabc67cecbe1171a79933d87c470d59a03503c36e38b7",
+        "requests_sha256": "e247cf8077ddfe4ecb3745a6bec984d8ad4a701118e810fd20a367faff7e21cd",
+        "route_slot_score_weight_comparisons": 62208,
+        "rows": 108,
+        "schema": "uor-r4.4409-tail-pkm-parity/1",
+        "tail_word_comparisons": 774144
+      },
+      "ordinary_parity": {
+        "checkpoint_sha256": "f3cf8b129024b2bcfca5ecbea0bc57c7d764f150e7b0daf81e6fd4ceb26c2d25",
+        "ordinary_capture_sha256": "ac752fe6c0775938fecce30f8a8f663218d37b6cd5e513de8177317c02a25716",
+        "projection_sha256": "8e55d44a0d1e5e11c59607da9b82a07f6a1539a351d8a6337521fdf6531c9df5",
+        "rows": 88,
+        "state_boundaries": 460,
+        "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+        "stock_self_fed_cuda_matches": true
+      },
+      "ordinary_transcripts": {
+        "all_original_transcripts_match": true,
+        "capture_sha256": "ac752fe6c0775938fecce30f8a8f663218d37b6cd5e513de8177317c02a25716",
+        "checkpoint_sha256": "f3cf8b129024b2bcfca5ecbea0bc57c7d764f150e7b0daf81e6fd4ceb26c2d25",
+        "manifest_sha256": "a381a3fb31789ba93cd1322a225f9c4a282fd47b70dde8775e63c953cc49d82b",
+        "replies_containing_literal_eos_text": 0,
+        "rows": 88,
+        "state_boundaries": 460
+      }
+    },
+    {
+      "arm": "pkm",
+      "weights_audit_sha256": "d2b399aaa8ab810c3cd04c92b6a7a7f98703d48c56099f1accceafe04c067677",
+      "training_trace_go_sha256": "73ea2c19fcfcd56eb5f7b13769f4e67a0b33bbbcdc60180b08cd90ac3f570ee5",
+      "training_parity": {
+        "checkpoint_sha256": "7e61afc92333d605c97189405c55f22855fb88cf24871cebc9c5ab4630890b1f",
+        "original_id_carry_shift_match": true,
+        "physical_sha256": "7fffed309ad9c84f0f905cf9628b58391b34465b6ee8c1e6c98f99de60efab19",
+        "requests_sha256": "e247cf8077ddfe4ecb3745a6bec984d8ad4a701118e810fd20a367faff7e21cd",
+        "route_slot_score_weight_comparisons": 62208,
+        "rows": 108,
+        "schema": "uor-r4.4409-tail-pkm-parity/1",
+        "tail_word_comparisons": 774144
+      },
+      "ordinary_parity": {
+        "checkpoint_sha256": "7e61afc92333d605c97189405c55f22855fb88cf24871cebc9c5ab4630890b1f",
+        "ordinary_capture_sha256": "e46110556bcae8b65127110c8b660184230c0cdb97ba24f17c333fc7ce4c3eaf",
+        "projection_sha256": "8e55d44a0d1e5e11c59607da9b82a07f6a1539a351d8a6337521fdf6531c9df5",
+        "rows": 88,
+        "state_boundaries": 1041,
+        "stock_cubin_sha256": "35d05ee3cda65075c2c96a82e976ea25f5c28a589973380fcef98ec2a5a12b47",
+        "stock_self_fed_cuda_matches": true
+      },
+      "ordinary_transcripts": {
+        "all_original_transcripts_match": true,
+        "capture_sha256": "e46110556bcae8b65127110c8b660184230c0cdb97ba24f17c333fc7ce4c3eaf",
+        "checkpoint_sha256": "7e61afc92333d605c97189405c55f22855fb88cf24871cebc9c5ab4630890b1f",
+        "manifest_sha256": "51be0bfcd4ee7aa95e9b9cf9f1176886ffe33b3956f6566c5041b4dfe2975c33",
+        "replies_containing_literal_eos_text": 0,
+        "rows": 88,
+        "state_boundaries": 1041
+      }
+    }
+  ]
+}
